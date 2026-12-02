@@ -138,7 +138,6 @@ export interface ScraperRequest {
 }
 
 export interface ScraperInfo {
-  media_dir: string
   movie_nfo_lib: string | null
   ollama_base_url: string | null
   ollama_model: string | null

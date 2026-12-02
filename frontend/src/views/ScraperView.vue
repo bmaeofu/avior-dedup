@@ -34,16 +34,14 @@ async function handleStart(req: ScraperRequest) {
   <div>
     <v-card v-if="info" class="mb-4" variant="tonal">
       <v-card-text class="text-body-2">
-        <span>Media: <code>{{ info.media_dir }}</code></span>
-        <span v-if="info.movie_nfo_lib" class="mx-2">·</span>
         <span v-if="info.movie_nfo_lib">movie_nfo_lib: <code>{{ info.movie_nfo_lib }}</code></span>
-        <span class="mx-2">·</span>
+        <span v-if="info.movie_nfo_lib" class="mx-2">·</span>
         <span>LLM-Modelle: <code>{{ info.llm_models }}</code></span>
       </v-card-text>
     </v-card>
 
     <v-alert v-if="error" type="error" variant="tonal" class="mb-4">{{ error }}</v-alert>
 
-    <ScraperForm :media-dir="info?.media_dir" @start="handleStart" />
+    <ScraperForm @start="handleStart" />
   </div>
 </template>

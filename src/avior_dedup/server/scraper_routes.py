@@ -3,8 +3,8 @@
 Runs the scraper CLI as a subprocess (``python -m avior_dedup.scraper``),
 captures its output line by line into the shared run history and streams it
 over a WebSocket.  Only one scraper job runs at a time; the other modules are
-unaffected.  Also serves the editable ``movie_genres.yaml`` (inside
-``MEDIA_DIR``) and the scraper's own ignored-directories list.
+unaffected.  Also serves the editable ``movie_genres.yaml`` (in the scraper
+module's config directory) and the scraper's own ignored-directories list.
 """
 
 from __future__ import annotations
@@ -62,10 +62,6 @@ _executor = ThreadPoolExecutor(max_workers=1)
 _runs: dict[int, _ScraperRun] = {}
 _active_run_id: int | None = None
 _start_lock = threading.Lock()
-
-
-def _media_dir() -> str:
-    return os.getenv("MEDIA_DIR", "/media")
 
 
 def _broadcast(run: _ScraperRun, message: dict[str, Any]) -> None:
@@ -247,7 +243,6 @@ async def get_scraper_info() -> dict[str, Any]:
     model = os.getenv("OLLAMA_MODEL")
     fallback = os.getenv("OLLAMA_MODEL_FALLBACK") or model
     return {
-        "media_dir": _media_dir(),
         "movie_nfo_lib": os.getenv("MOVIE_NFO_LIB_REF"),
         "ollama_base_url": os.getenv("OLLAMA_BASE_URL"),
         "ollama_model": model,

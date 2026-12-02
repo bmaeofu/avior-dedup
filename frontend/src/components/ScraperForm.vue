@@ -1,9 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import type { ScraperRequest, SourceDir } from '../types'
 import { useScraper } from '../composables/useScraper'
-
-const props = defineProps<{ mediaDir?: string }>()
 
 const emit = defineEmits<{ start: [ScraperRequest] }>()
 
@@ -61,17 +59,10 @@ const canSave = computed(
 )
 const canRemove = computed(() => dirs.value.some((dir) => dir.path === sourceDir.value.trim()))
 
-watch(
-  () => props.mediaDir,
-  (mediaDir) => {
-    if (mediaDir && !sourceDir.value.trim()) sourceDir.value = mediaDir
-  },
-  { immediate: true },
-)
-
 onMounted(async () => {
   try {
     dirs.value = await loadSourceDirs()
+    if (dirs.value.length > 0 && !sourceDir.value.trim()) sourceDir.value = dirs.value[0].path
   } catch {
     // Suggestions are optional; the field still accepts a path.
   }
@@ -111,7 +102,7 @@ async function removePath() {
   try {
     await deleteSourceDir(stored.id)
     await refreshDirs()
-    if (props.mediaDir) sourceDir.value = props.mediaDir
+    sourceDir.value = dirs.value.length > 0 ? dirs.value[0].path : ''
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Quellverzeichnis konnte nicht entfernt werden.'
   } finally {

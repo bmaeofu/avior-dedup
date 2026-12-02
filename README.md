@@ -182,7 +182,6 @@ docker compose up -d
 | `AVIOR_DEDUP_HOST` | `0.0.0.0` | Server bind address (image default) |
 | `AVIOR_DEDUP_PORT` | `8642` | Internal server port (compose maps `10011:8642`) |
 | `AVIOR_DEDUP_CONFIG_DIR` | `/config` | Config directory (mounted volume, image default) |
-| `MEDIA_DIR` | `/media` | Media root; shown in the scraper header and used as the form's default source directory |
 | `TZ` | `Europe/Berlin` | Timezone for history and recording dates |
 | `AVIOR_GO_MONGO_URL` | `mongodb://192.168.178.75:27017` | avior-go MongoDB instance (`log_include` terms), reachable via the `local` network |
 | `TMDB_API_KEY` | – | Required to start Add Rating and Scraper jobs |
