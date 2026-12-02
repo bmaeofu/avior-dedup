@@ -1,0 +1,53 @@
+# Deployment stack for UNRAID/Komodo.
+#
+# Every value comes from the stack environment (Komodo environment variables);
+# nothing is read from a .env file in the repository. Leave optional variables
+# unset/empty to disable the corresponding feature.
+#
+# Required for Add Rating:
+#   TMDB_API_KEY
+# Recommended for Add Rating:
+#   OMDB_API_KEY
+#   OLLAMA_BASE_URL, OLLAMA_MODEL
+# Optional:
+#   OLLAMA_BASE_URL_FALLBACK, OLLAMA_MODEL_FALLBACK
+#   OLLAMA_NUM_CTX, OLLAMA_REASONING_EFFORT
+#   TRAKT_KEY
+#   AVIOR_GO_MONGO_URL (defaults to the avior-go instance below)
+#   TZ (defaults to Europe/Berlin)
+#
+# Build-time only (not part of this file): GIT_TOKEN, MOVIE_NFO_LIB_REF.
+
+services:
+  avior-dedup:
+    image: avior-dedup
+    container_name: avior-dedup
+    pull_policy: never
+    ports:
+      - 10011:8642
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Europe/Berlin}
+      TMDB_API_KEY: ${TMDB_API_KEY:-}
+      OMDB_API_KEY: ${OMDB_API_KEY:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
+      OLLAMA_BASE_URL_FALLBACK: ${OLLAMA_BASE_URL_FALLBACK:-}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+      OLLAMA_MODEL_FALLBACK: ${OLLAMA_MODEL_FALLBACK:-}
+      OLLAMA_NUM_CTX: ${OLLAMA_NUM_CTX:-}
+      OLLAMA_REASONING_EFFORT: ${OLLAMA_REASONING_EFFORT:-}
+      TRAKT_KEY: ${TRAKT_KEY:-}
+      AVIOR_GO_MONGO_URL: ${AVIOR_GO_MONGO_URL:-mongodb://192.168.178.75:27017}
+    volumes:
+      - "/mnt/user/media:/media"
+      - "/mnt/user/recording_pool:/mnt/user/recording_pool"
+      - "/mnt/user/appdata/avior-dedup:/config"
+    networks:
+      - local
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+      - "org.walzen.washb.webui=$${ADDRESS}:"
+
+networks:
+  local:
+    external: true

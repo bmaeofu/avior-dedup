@@ -126,36 +126,31 @@ Required environment for add-rating jobs: `TMDB_API_KEY`. The optional
 
 A combined image bundles the frontend and backend. Config files are seeded into the mounted volume on first start.
 
-```yaml
-# docker-compose.yaml
-services:
-  avior-dedup:
-    build: .
-    # or: image: ghcr.io/your-org/avior-dedup:latest
-    ports:
-      - "8642:8642"
-    volumes:
-      - ./config:/config         # YAML config files (seeded on first run)
-      - /mnt/media:/mnt/media    # make your media directories accessible
-    environment:
-      - AVIOR_DEDUP_PORT=8642    # optional, 8642 is default
+`compose.yaml` in the repository root is the deployment stack: it reads
+**every** value from the stack environment (Komodo environment variables, not a
+committed `.env`). Unset optional variables resolve to empty strings and simply
+disable the corresponding feature.
+
+```bash
+docker compose up -d
 ```
 
 | Variable | Default | Description |
 |---|---|---|
-| `AVIOR_DEDUP_HOST` | `0.0.0.0` | Server bind address |
-| `AVIOR_DEDUP_PORT` | `8642` | Server port |
-| `AVIOR_DEDUP_CONFIG_DIR` | `/config` | Config directory (mounted volume) |
-| `AVIOR_GO_MONGO_URL` | `mongodb://192.168.178.75:27017` | avior-go MongoDB instance (`log_include` terms) |
+| `AVIOR_DEDUP_HOST` | `0.0.0.0` | Server bind address (image default) |
+| `AVIOR_DEDUP_PORT` | `8642` | Internal server port (compose maps `10011:8642`) |
+| `AVIOR_DEDUP_CONFIG_DIR` | `/config` | Config directory (mounted volume, image default) |
+| `TZ` | `Europe/Berlin` | Timezone for history and recording dates |
+| `AVIOR_GO_MONGO_URL` | `mongodb://192.168.178.75:27017` | avior-go MongoDB instance (`log_include` terms), reachable via the `local` network |
 | `TMDB_API_KEY` | – | Required to start Add Rating jobs |
 | `OMDB_API_KEY` | – | Add Rating ratings from OMDb |
 | `OLLAMA_BASE_URL`, `OLLAMA_BASE_URL_FALLBACK`, `OLLAMA_MODEL`, `OLLAMA_MODEL_FALLBACK` | – | Add Rating LLM plot comparison (primary and fallback instance) |
 | `OLLAMA_REASONING_EFFORT`, `OLLAMA_NUM_CTX` | – | Add Rating LLM request options |
 | `TRAKT_KEY` | – | Optional, passed through by the library |
 
-```bash
-docker compose up -d
-```
+Build-time only, set in the Komodo build configuration rather than the stack
+environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.0.80`, shown
+in the Add Rating header).
 
 ### Frontend development
 
