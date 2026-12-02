@@ -27,6 +27,7 @@ from movie_metadata.config import (
     DEEPMODEL, FASTMODEL, LLM_TIMEOUT, DEBUG_LLM_SELECTION,
     max_tokens_fast, max_tokens_deep_expl, RunConfig,
 )
+from movie_metadata.llm import describe_llm_models
 from movie_metadata.text_utils import (
     read_text, has_min_words, normalize_title, similarity,
     parse_runtime, extract_description, add_title_candidate,
@@ -82,6 +83,53 @@ md_candidates = [
     ".mp4.INFO.log", ".mp2.INFO.log", ".ts.INFO.log", ".mkv.INFO.log",
 ]
 VIDEO_SUFFIXES = [".mkv", ".ts", ".mpg", ".mp4"]
+
+
+def _library_revision() -> str:
+    """Installierte bzw. gepinnte Library-Ref für den Lauf-Kopf."""
+    ref = os.getenv('MOVIE_NFO_LIB_REF')
+    if ref:
+        return ref
+    try:
+        from importlib.metadata import version
+        return version('movie-metadata')
+    except Exception:
+        return 'unbekannt'
+
+
+def _run_config_lines(source_dir: str, output_file: str, log_path: str, cfg: RunConfig) -> list[str]:
+    """Kopfzeilen mit Quell-/Zielverzeichnissen und effektiven Parametern."""
+    return [
+        f'ADD RATING MODE - scanning {os.path.abspath(source_dir)}',
+        'Run-Konfiguration:',
+        f'  Quellverzeichnis: {source_dir}',
+        f'  Output-Datei: {os.path.abspath(output_file)}',
+        f'  Log-Datei: {log_path}',
+        f'  rekursiv: {cfg.recursive}',
+        f'  Plot-Vergleich (LLM): {cfg.use_plot_similarity}',
+        f'  Plot-Vergleichsdaten schreiben: {cfg.write_plot_comparison_data}',
+        f'  Rescraping bei Problemen: {cfg.enable_rescraping}',
+        f'  NFO neu abrufen (--update-nfo): {cfg.update_nfo}',
+        f'  Score ausgeben: {cfg.print_score}',
+        f'  Erkannte Metadaten ausgeben: {cfg.print_recognized_meta_data}',
+        f'  Änderungsgrund ausgeben: {cfg.print_change_reason}',
+        f'  Bewertungen entfernen: {cfg.remove_ratings}',
+        f'  Verwaiste Metadaten entfernen: {cfg.remove_orphan_md}',
+        f'  Alle NFOs als OK markieren: {cfg.all_nfo_ok}',
+        f'  nfostatus zurücksetzen: {cfg.nfostatus_reset}',
+        f'  Suche ohne Jahr (--yearless-fallback): {cfg.yearless_fallback}',
+        f'  Alte Mehrjahres-Suche (--multilevel-query): {cfg.multilevel_query}',
+        f'  max_days: {cfg.max_days}',
+        f'  max_days_plot: {cfg.max_days_plot}',
+        f'  low-score-threshold: {cfg.low_score_threshold}',
+        f'  year-diff-threshold: {cfg.year_diff_threshold}',
+        f'  plot_min_words: {cfg.plot_min_words}',
+        f'  llm_candidate_min_score: {cfg.llm_candidate_min_score}',
+        f'  max_tokens_deep: {cfg.max_tokens_deep}',
+        f'  movie_nfo_lib: {_library_revision()}',
+        f'  LLM-Modelle: {describe_llm_models(DEEPMODEL)}',
+    ]
+
 def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file: str | None = None):
     """Search for .nfo files in source_dir and optionally recurse into subdirectories."""
 
@@ -180,6 +228,13 @@ def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file:
                 with open(log_path, 'a', encoding='utf-8') as log_file:
                     outfile.write(header)
                     log_file.write(header)
+
+                    # Run-Parameter am Anfang von Output-, Log-Datei und stdout
+                    # dokumentieren (Gleiches sieht man im GUI-Stream).
+                    for line in _run_config_lines(source_dir, output_file, log_path, cfg):
+                        print(line)
+                        outfile.write(line + '\n')
+                        log_file.write(line + '\n')
 
                     if ignored_config_path:
                         config_msg = (
