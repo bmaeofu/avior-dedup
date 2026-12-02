@@ -8,7 +8,7 @@ imports as a pinned dependency.
 Read `add_rating_ui_reference.md` first. It describes the current source repo and
 is authoritative over `add_rating_description.md`, which documents the old
 monolith `add_rating.py`. `deployment.md` is the concrete order for the
-implementing agent (target state, steps, non-goals, acceptance, cutover).
+implementing agent (target state, steps, non-goals, acceptance).
 
 Target shape: a package under `src/avior_dedup/add_rating/`, FastAPI routes, and
 Vue views **embedded in the existing job shell** (no separate menubar section).

@@ -72,6 +72,9 @@ Required environment: `TMDB_API_KEY`, `OMDB_API_KEY`, `OLLAMA_BASE_URL`,
 - No changes to the reverse proxy or port mapping.
 - No NFO creation, no `movie-scraper-ui` code.
 - No edits to `movie_nfo_lib` from this repository.
+- No cutover: the standalone `add_rating-ui` container stays untouched. Stopping
+  it, keeping or deleting its `/data` volume and retiring the repository is the
+  owner's call once the module runs cleanly in avior-dedup.
 
 ## 4. Acceptance
 
@@ -94,9 +97,3 @@ Required environment: `TMDB_API_KEY`, `OMDB_API_KEY`, `OLLAMA_BASE_URL`,
 - LLM preflight failures are configuration errors, never a zero score.
 - `OLLAMA_NUM_CTX` switches to the native `/api/chat` path; without it the
   OpenAI-compatible path is used. Neither sends `keep_alive`.
-
-## 6. Cutover
-
-Keep the standalone `add_rating-ui` container running until parity is verified.
-Then stop it, keep its `/data` volume as a backup, and leave the repository as
-the behavioral reference.

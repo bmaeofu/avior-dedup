@@ -11,7 +11,7 @@ feature module.
    Read this first; it supersedes the other two documents where they disagree.
 2. **`plan.md`** — the work order: stages, scope, acceptance criteria.
 3. **`deployment.md`** — the concrete integration order handed to the
-   implementing agent: target state, steps, non-goals, acceptance, cutover.
+   implementing agent: target state, steps, non-goals, acceptance.
 4. **`add_rating_description.md`** — legacy description of the original
    `add_rating.py` monolith. Useful for scoring details and file-extension
    semantics, but it is **not** the current architecture. Keep the behavior
