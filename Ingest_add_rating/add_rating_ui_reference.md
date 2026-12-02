@@ -70,9 +70,17 @@ python -m src.cli <source_dir> <source_dir>/rating_output.txt \
 
 | Artifact | Location | Reason |
 |---|---|---|
-| `rating_output.txt` (name configurable) | **inside the source directory** (`/media/...`) | user reaches `/media` over SMB; `/data` is appdata only |
-| `addrating_log.txt` | `/data` (container-internal), streamed to the UI | global log, not a media file |
-| `<name>.plot.txt` | **beside the media file** in `/media` | part of the media set |
+| `rating_output.txt` (name configurable) | **inside the source directory** | user reaches the media share over SMB; appdata does not |
+| `addrating_log.txt` | appdata volume (`/data` here) | global log, not a media file |
+| `<name>.plot.txt` | **beside the media file** | part of the media set |
+
+The media share is mounted **identically** in both deployments:
+`/mnt/user/media:/media` in add_rating-ui's compose and `/mnt/user/media:/media`
+in avior-dedup's compose (its README example still shows `/mnt/media`, which is
+stale). Source directories are absolute paths typed by the user, so
+`rating_output.txt` and `.plot.txt` routing is unchanged. Only the **global log**
+moves: `<config_dir>/addrating_<run_id>.log` instead of `/data/addrating_log.txt`
+— avior-dedup mounts `/config`, not `/data`.
 
 **Retry contract:** every retry creates a new job row and uses the first unused
 name in the source directory: `rating_output.txt`, `rating_output_001.txt`,
@@ -85,7 +93,7 @@ name in the source directory: `rating_output.txt`, `rating_output_001.txt`,
 | `TMDB_API_KEY` | `index.ts` | hard requirement; missing → exit 1 |
 | `OMDB_API_KEY`, `OLLAMA_*` | pipeline (library) | see library docs |
 | `DB_PATH` | server | default `/data/add_rating.db`; adopts a legacy `scraper.db` once |
-| `MEDIA_DIR`, `DATA_DIR` | server | default `/media`, `/data` |
+| `MEDIA_DIR`, `DATA_DIR` | server | defaults `/media`, `/data`; `/media` matches avior-dedup's mount as well, `DATA_DIR` becomes `<config_dir>` |
 | `PORT` | server | default 3000 |
 | `PYTHON_CMD` | runner | default `python` |
 | `APP_COMMIT_FILE`, `MOVIE_NFO_LIB_REF` | server | build/version display |
@@ -122,12 +130,13 @@ Positionals: `source_dir` (default `.`), `output_file` (default `rating_output.t
 | `--remove-ratings` | off | **destructive**: remove rating nodes |
 | `--nfostatus-reset` | off | **destructive**: reset `nfostatus` |
 | `--remove-orphan-md` | off | **destructive**: delete orphaned metadata files |
-| `--create-missing-nfo`, `--create-missing-nfo-skip-series` | off | legacy exclusive mode; **CLI-only, not in the UI** (see §5.8) |
+| `--create-missing-nfo`, `--create-missing-nfo-skip-series` | off | legacy exclusive mode, **CLI-only and to be deleted during the port** (see §5.8) |
 | `--selftest-log-extraction`, `--selftest-dir` | `Test/extraction of description` | extraction self-test, exits after running |
 
-The UI exposes the boolean flags above except `--create-missing-nfo*`,
-`--clean-nfo-filenames` and the selftest flags, and the numeric flags except
-`--max-tokens-deep`. `--multilevel-query` is disabled in the UI unless
+The UI exposes the boolean flags above except `--clean-nfo-filenames` and the
+selftest flags, and the numeric flags except `--max-tokens-deep`. The two
+`--create-missing-nfo*` flags disappear entirely during the port (§5.8).
+`--multilevel-query` is disabled in the UI unless
 `--enable-rescraping` is on and is cleared when rescraping is switched off.
 `remove_ratings`, `nfostatus_reset` and `remove_orphan_md` must never default on.
 
@@ -185,11 +194,18 @@ If no usable `.txt`/`.log` fields exist, scoring is skipped and the closest TMDb
 hit wins (`filename_only` mode, year window ± `max_year_offset`, title similarity
 as tie-break). `low_score_threshold` does not apply there.
 
-### 5.8 NFO creation
-`--create-missing-nfo` still exists in `src/cli.py` and `src/scanner.py`, but it is
-**not exposed in the UI** and per repo rule NFO creation belongs to
-`movie-scraper-ui`. Keep the code path or drop it explicitly during the port —
-do not surface it in the new UI by accident.
+### 5.8 NFO creation — remove during the port
+NFO creation belongs to `movie-scraper-ui`. Decision: **delete** the legacy path
+while porting. Removal surface in add_rating-ui:
+
+| Location | Removed |
+|---|---|
+| `src/cli.py` | both arguments, the `MODE:` banner block, the ignored-flag reporting |
+| `src/config.py` | `create_missing_nfo`, `create_missing_nfo_skip_series` and their `to_run_config()` mapping |
+| `src/scanner.py` | `create_missing_nfo_from_mkv()`, the `cfg.create_missing_nfo` branches, the `skipped_series` counter, docstring mentions |
+
+`RunConfig` in `movie_metadata` keeps its `create_missing_nfo*` fields — the
+library is shared with `movie-scraper-ui`; only this consumer stops using them.
 
 ### 5.9 Logging
 The runner persists stdout/stderr line by line. `__STATUS__<status>` lines are
@@ -221,9 +237,11 @@ Rules:
 - The library is pinned by tag (`MOVIE_NFO_LIB_REF`, currently `v1.0.80`) and
   installed via `pip install "movie-metadata @ git+…@<tag>"`.
 - avior-dedup already imports `movie_metadata.metadata.extract_txt_metadata` at
-  runtime (`dedup/scanner.py`), but **does not declare the dependency** in
-  `pyproject.toml`. The port must add the pinned dependency, otherwise the
-  integration only works where the library happens to be installed.
+  runtime (`dedup/scanner.py`) and installs the library in its `Dockerfile` via
+  `pip install "movie-metadata @ git+…@${MOVIE_NFO_LIB_REF}"` — but `pyproject.toml`
+  does not list it, and the Dockerfile pin is stale (`v1.0.9`). The port must
+  declare the dependency in `pyproject.toml` as well and bump the Dockerfile pin
+  to the current tag, otherwise local installs and the image disagree.
 
 ---
 
@@ -259,8 +277,9 @@ source directory, output file, invocation parameters, start/end (local format
 without `Z`), and the results in a framed window. Retry is offered for every job
 that is not running.
 
-These are the screens to recreate in Vue; they are a distinct feature area and
-need their own menubar section (same as search-and-move).
+These are the screens to recreate in Vue. Decision: **embed** them in the existing
+job shell instead of adding a separate menubar section, so add-rating, dedup and
+search-and-move share one navigation and one job/list layout.
 
 ---
 
@@ -290,9 +309,10 @@ No Docker build on the Windows workstation (no Docker daemon).
 | `src/cli.py` entry point | keep a CLI (`avior-dedup-add-rating` or a subcommand) for tests and manual runs |
 | FastAPI instead of Express | new router module; mount under a distinct prefix (do **not** reuse `/api/jobs`, which dedup and search-move already use) |
 | SSE `GET /api/jobs/:id/stream` | reuse the existing WebSocket progress pattern `/api/ws/jobs/{job_id}` |
-| `jobs`/`job_log`/`source_dirs` tables | either own tables or the existing run-history table — decide before implementing; the history view must not mix dedup and add-rating runs without a kind column |
-| React pages | Vue views (`AddRatingView`, `AddRatingJobView`, results component) + menubar entry |
+| `jobs`/`job_log`/`source_dirs` tables | `runs` with `module='add_rating'` in `/config/run_history.sqlite`; `source_dir`, `output_file`, `log_file` and the flag list go into `params`. Add one shared `run_log(run_id, line, created_at)` table for the output lines; keep `source_dirs` semantics as its own small table, or derive the dropdown from distinct `params.source_dir` |
+| React pages | Vue views embedded in the existing job shell (`AddRatingView`, job detail, results component) — no separate menubar section |
 | `better-sqlite3` runner | Python `subprocess.Popen` in a thread, same line-by-line capture and `__STATUS__` sentinel |
+| `--create-missing-nfo*` | deleted (see §5.8) |
 | `Dockerfile`/compose | no separate image; one service |
 
 Keep while porting:
@@ -301,18 +321,23 @@ Keep while porting:
 - One running add-rating job at a time.
 - `movie_metadata` stays an external, pinned dependency (§6).
 
-Open decisions to settle with the owner before coding:
-1. Does the module keep its own job tables, or share the dedup history table with a `kind` column?
-2. Is the add-rating UI a full page area or embedded in the existing job shell?
-3. Should `--create-missing-nfo` survive as a hidden CLI path or be deleted?
-4. Where do `rating_output.txt` and `.plot.txt` go when the source tree is not a `/media` mount?
+Decisions (settled with the owner):
+
+1. **History:** reuse `runs` in `/config/run_history.sqlite` with
+   `module='add_rating'`, plus a shared `run_log` table for output lines.
+2. **UI:** embedded in the existing job shell — no separate menubar section.
+3. **`--create-missing-nfo`: deleted** together with its config fields and the
+   scanner branch (§5.8).
+4. **Routing:** `rating_output.txt` into the source directory and `.plot.txt`
+   beside the media file, unchanged. The global log goes to
+   `<config_dir>/addrating_<run_id>.log`; `/data` does not exist in avior-dedup.
 
 ---
 
 ## 11. Pitfalls
 
 - `python -m src.cli` requires `cwd` = repo/package root; a plain script call breaks relative imports.
-- Writing `rating_output.txt` into `/data` makes it unreachable for the user.
+- Writing `rating_output.txt` into the appdata volume makes it unreachable for the user; it belongs in the source directory. The reverse applies to the global log: `/data` does not exist in avior-dedup, it goes to `<config_dir>`.
 - Without `umask(0)` (or `USER 99:100` ownership) the Windows side cannot overwrite created files.
 - Timestamps must stay in `Europe/Berlin`; naive `datetime('now')` shifts the history.
 - `remove_ratings`, `nfostatus_reset`, `remove_orphan_md` are destructive — never default them on.

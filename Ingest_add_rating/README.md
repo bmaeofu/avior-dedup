@@ -26,9 +26,10 @@ feature module.
   FastAPI, React → Vue, SQLite runner → Python subprocess), but must not change
   extraction rules, scoring, rating-ID priority, score tags, rescrape semantics
   or output routing. Those are documented in the reference, §5.
-- **NFO creation stays with `movie-scraper-ui`.** `--create-missing-nfo` still
-  exists in the pipeline but is not part of the UI; decide explicitly whether to
-  keep it as a hidden CLI path.
+- **NFO creation stays with `movie-scraper-ui`.** The legacy
+  `--create-missing-nfo` path is **deleted** during the port (flags, config
+  fields, `create_missing_nfo_from_mkv()` and its scanner branches); the library's
+  `RunConfig` fields remain for the scraper.
 - **One add-rating job at a time**, output file inside the source directory,
   retry numbering `rating_output.txt` → `_001` → `_002`.
 
@@ -44,6 +45,16 @@ feature module.
 `etmplates.json` in this folder is the old VS Code launch configuration (filename
 typo included). It documents real CLI invocations; treat it as a usage sample,
 not as configuration for the port.
+
+## Settled decisions
+
+1. **History:** `runs` table in `/config/run_history.sqlite` with
+   `module='add_rating'` + a shared `run_log` table for captured lines.
+2. **UI:** embedded in the existing job shell, no separate menubar section.
+3. **`--create-missing-nfo`:** deleted.
+4. **Routing:** output in the source directory and `.plot.txt` beside the media
+   file — unchanged, the media share is the same one. Only the global log moves
+   to `<config_dir>/addrating_<run_id>.log` (`/data` does not exist in avior-dedup).
 
 ## Test data
 

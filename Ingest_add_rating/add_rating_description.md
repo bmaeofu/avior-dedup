@@ -4,7 +4,7 @@
 > the pipeline split into `src/*.py`, an Express job runner in `server/src/` and a
 > React UI in `client/src/`. The behavior claims below still apply — the
 > architecture and paths do not. `--create-missing-nfo` still exists in the
-> pipeline but is not exposed in the UI.
+> pipeline today but is not exposed in the UI; it is deleted during the port.
 
 **Description of the add_rating Project**
 
