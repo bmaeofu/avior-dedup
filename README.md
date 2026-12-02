@@ -191,7 +191,7 @@ docker compose up -d
 | `TRAKT_KEY` | – | Optional, passed through by the library |
 
 Build-time only, set in the Komodo build configuration rather than the stack
-environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.0.80`, shown
+environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.0.81`, shown
 in the Add Rating header).
 
 ### Frontend development
