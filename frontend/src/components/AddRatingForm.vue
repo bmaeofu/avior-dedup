@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import type { AddRatingRequest, AddRatingSourceDir } from '../types'
+import type { AddRatingRequest, SourceDir } from '../types'
 import { useAddRating } from '../composables/useAddRating'
 
 const emit = defineEmits<{ start: [AddRatingRequest] }>()
@@ -36,7 +36,7 @@ const NUMBER_FLAGS = [
 const sourceDir = ref('')
 const outputFile = ref('rating_output.txt')
 const extraFlags = ref('')
-const dirs = ref<AddRatingSourceDir[]>([])
+const dirs = ref<SourceDir[]>([])
 const error = ref<string | null>(null)
 const saving = ref(false)
 const deleting = ref(false)

@@ -13,6 +13,10 @@ export default defineConfig({
         target: 'http://127.0.0.1:8642',
         ws: true,
       },
+      '/api/scraper/ws': {
+        target: 'http://127.0.0.1:8642',
+        ws: true,
+      },
       '/api/searchmove/ws': {
         target: 'http://127.0.0.1:8642',
         ws: true,

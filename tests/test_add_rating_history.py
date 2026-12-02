@@ -82,13 +82,14 @@ def test_clear_runs_removes_log_lines_for_module(history):
 
 
 def test_source_directories(history):
-    added = history.add_source_dir("/media/films")
+    added = history.add_source_dir("add_rating", "/media/films")
     assert added["path"] == "/media/films"
 
     with pytest.raises(Exception):
-        history.add_source_dir("/media/films")
+        history.add_source_dir("add_rating", "/media/films")
 
-    assert history.list_source_dirs() == [added]
-    assert history.delete_source_dir(added["id"]) is True
-    assert history.delete_source_dir(added["id"]) is False
-    assert history.list_source_dirs() == []
+    assert history.list_source_dirs("add_rating") == [added]
+    assert history.list_source_dirs("scraper") == []
+    assert history.delete_source_dir("add_rating", added["id"]) is True
+    assert history.delete_source_dir("add_rating", added["id"]) is False
+    assert history.list_source_dirs("add_rating") == []

@@ -28,6 +28,7 @@ services:
     restart: unless-stopped
     environment:
       TZ: ${TZ:-Europe/Berlin}
+      MEDIA_DIR: ${MEDIA_DIR:-/media}
       TMDB_API_KEY: ${TMDB_API_KEY:-}
       OMDB_API_KEY: ${OMDB_API_KEY:-}
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}

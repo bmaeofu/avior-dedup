@@ -116,6 +116,24 @@ class SourceDirCreate(BaseModel):
 
 
 # ---------------------------------------------------------------------------
+# Scraper schemas
+# ---------------------------------------------------------------------------
+
+class ScraperRequest(BaseModel):
+    source_dir: str
+    output_file: str = "scraper_output.txt"
+    flags: list[str] = Field(default_factory=list)
+
+
+class GenresUpdate(BaseModel):
+    genres: list[str]
+
+
+class IgnoredDirsUpdate(BaseModel):
+    dirs: list[str]
+
+
+# ---------------------------------------------------------------------------
 # Shared schemas
 # ---------------------------------------------------------------------------
 

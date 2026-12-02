@@ -1,4 +1,4 @@
-import type { AddRatingInfo, AddRatingRequest, AddRatingSourceDir, RunHistoryEntry } from '../types'
+import type { AddRatingInfo, AddRatingRequest, SourceDir, RunHistoryEntry } from '../types'
 
 export interface AddRatingRunResponse {
   run: RunHistoryEntry
@@ -57,19 +57,19 @@ export function useAddRating() {
     return readJson<AddRatingInfo>(res)
   }
 
-  async function loadSourceDirs(): Promise<AddRatingSourceDir[]> {
+  async function loadSourceDirs(): Promise<SourceDir[]> {
     const res = await fetch('/api/addrating/source-dirs')
-    const data = await readJson<{ dirs: AddRatingSourceDir[] }>(res)
+    const data = await readJson<{ dirs: SourceDir[] }>(res)
     return data.dirs
   }
 
-  async function saveSourceDir(path: string): Promise<AddRatingSourceDir> {
+  async function saveSourceDir(path: string): Promise<SourceDir> {
     const res = await fetch('/api/addrating/source-dirs', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ path }),
     })
-    const data = await readJson<{ dir: AddRatingSourceDir }>(res)
+    const data = await readJson<{ dir: SourceDir }>(res)
     return data.dir
   }
 

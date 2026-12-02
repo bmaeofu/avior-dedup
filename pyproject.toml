@@ -24,6 +24,7 @@ avior-dedup = "avior_dedup.cli:main"
 avior-dedup-server = "avior_dedup.server:run"
 avior-searchmove = "avior_dedup.searchmove.cli:main"
 avior-add-rating = "avior_dedup.add_rating.cli:main"
+avior-scraper = "avior_dedup.scraper.cli:main"
 
 [build-system]
 requires = ["hatchling"]

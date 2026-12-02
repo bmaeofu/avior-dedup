@@ -113,6 +113,35 @@ onMounted(() => {
           title="Runs"
           to="/addrating/runs"
         />
+
+        <v-divider class="my-1" />
+
+        <v-list-subheader v-show="!rail">Scraper</v-list-subheader>
+        <v-list-item
+          prepend-icon="mdi-file-document-plus"
+          title="New run"
+          to="/scraper"
+        />
+        <v-list-item
+          prepend-icon="mdi-format-list-bulleted"
+          title="Runs"
+          to="/scraper/runs"
+        />
+        <v-list-item
+          prepend-icon="mdi-format-list-checks"
+          title="Results"
+          to="/scraper/results"
+        />
+        <v-list-item
+          prepend-icon="mdi-tag-multiple"
+          title="Genres"
+          to="/scraper/genres"
+        />
+        <v-list-item
+          prepend-icon="mdi-folder-remove"
+          title="Ignored dirs"
+          to="/scraper/ignored-dirs"
+        />
       </v-list>
     </v-navigation-drawer>
 

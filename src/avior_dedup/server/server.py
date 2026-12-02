@@ -33,12 +33,17 @@ from avior_dedup.server.schemas import (
     JobStatus,
     ProgressSnapshot,
     RerunRequest,
+    ScraperRequest,
     SearchMoveRequest,
 )
 from avior_dedup.server.addrating_routes import (
-    next_free_output_file,
     router as addrating_router,
     start_add_rating_job as _start_add_rating_job,
+)
+from avior_dedup.server.run_utils import next_free_output_file
+from avior_dedup.server.scraper_routes import (
+    router as scraper_router,
+    start_scraper_job as _start_scraper_job,
 )
 from avior_dedup.server.searchmove_routes import router as searchmove_router
 from avior_dedup.server.searchmove_routes import start_searchmove_job as _start_searchmove_job
@@ -65,6 +70,9 @@ app.include_router(searchmove_router)
 
 # Register Add Rating routes (independent job storage)
 app.include_router(addrating_router)
+
+# Register Scraper routes (independent job storage)
+app.include_router(scraper_router)
 
 
 # ---------------------------------------------------------------------------
@@ -391,6 +399,12 @@ async def rerun_from_history(run_id: int, body: RerunRequest) -> dict[str, str]:
             params["source_dir"], params.get("output_file") or "rating_output.txt"
         )
         return {"job_id": str(_start_add_rating_job(AddRatingRequest(**params)))}
+    if run["module"] == "scraper":
+        params = dict(run["params"])
+        params["output_file"] = next_free_output_file(
+            params["source_dir"], params.get("output_file") or "scraper_output.txt"
+        )
+        return {"job_id": str(_start_scraper_job(ScraperRequest(**params)))}
     raise HTTPException(status_code=400, detail=f"Unknown module: {run['module']}")
 
 

@@ -7,6 +7,12 @@ import HistoryView from './views/HistoryView.vue'
 import AddRatingView from './views/AddRatingView.vue'
 import AddRatingRunsView from './views/AddRatingRunsView.vue'
 import AddRatingRunDetailView from './views/AddRatingRunDetailView.vue'
+import ScraperView from './views/ScraperView.vue'
+import ScraperRunsView from './views/ScraperRunsView.vue'
+import ScraperRunDetailView from './views/ScraperRunDetailView.vue'
+import ScraperResultsView from './views/ScraperResultsView.vue'
+import ScraperGenresView from './views/ScraperGenresView.vue'
+import ScraperIgnoredDirsView from './views/ScraperIgnoredDirsView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -20,6 +26,12 @@ const router = createRouter({
     { path: '/addrating', name: 'addrating', component: AddRatingView },
     { path: '/addrating/runs', name: 'addrating-runs', component: AddRatingRunsView },
     { path: '/addrating/runs/:id', name: 'addrating-run', component: AddRatingRunDetailView },
+    { path: '/scraper', name: 'scraper', component: ScraperView },
+    { path: '/scraper/runs', name: 'scraper-runs', component: ScraperRunsView },
+    { path: '/scraper/runs/:id', name: 'scraper-run', component: ScraperRunDetailView },
+    { path: '/scraper/results', name: 'scraper-results', component: ScraperResultsView },
+    { path: '/scraper/genres', name: 'scraper-genres', component: ScraperGenresView },
+    { path: '/scraper/ignored-dirs', name: 'scraper-ignored-dirs', component: ScraperIgnoredDirsView },
   ],
 })
 

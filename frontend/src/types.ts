@@ -122,7 +122,26 @@ export interface AddRatingInfo {
   llm_models: string
 }
 
-export interface AddRatingSourceDir {
+export interface SourceDir {
   id: number
   path: string
+}
+
+// ---------------------------------------------------------------------------
+// Scraper
+// ---------------------------------------------------------------------------
+
+export interface ScraperRequest {
+  source_dir: string
+  output_file: string
+  flags: string[]
+}
+
+export interface ScraperInfo {
+  media_dir: string
+  movie_nfo_lib: string | null
+  ollama_base_url: string | null
+  ollama_model: string | null
+  ollama_model_fallback: string | null
+  llm_models: string
 }

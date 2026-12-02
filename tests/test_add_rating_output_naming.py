@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from avior_dedup.server.addrating_routes import next_free_output_file
+from avior_dedup.server.run_utils import next_free_output_file
 
 
 def test_uses_default_name_when_free(tmp_path: Path):

@@ -35,10 +35,12 @@ CREATE TABLE IF NOT EXISTS run_log (
 );
 CREATE INDEX IF NOT EXISTS idx_run_log_run ON run_log (run_id, id);
 
-CREATE TABLE IF NOT EXISTS add_rating_source_dirs (
+CREATE TABLE IF NOT EXISTS source_dirs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    path TEXT NOT NULL UNIQUE,
-    created_at TEXT NOT NULL
+    module TEXT NOT NULL,
+    path TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    UNIQUE(module, path)
 );
 """
 
@@ -201,30 +203,32 @@ def list_result_lines(patterns: list[str]) -> list[dict[str, Any]]:
 
 
 # ---------------------------------------------------------------------------
-# add_rating source-directory suggestions
+# per-module source-directory suggestions
 # ---------------------------------------------------------------------------
 
-def add_source_dir(path: str) -> dict[str, Any]:
+def add_source_dir(module: str, path: str) -> dict[str, Any]:
     """Insert a source directory; a duplicate raises sqlite3.IntegrityError."""
     with _connect() as conn:
         cur = conn.execute(
-            "INSERT INTO add_rating_source_dirs (path, created_at) VALUES (?, ?)",
-            (path, _now()),
+            "INSERT INTO source_dirs (module, path, created_at) VALUES (?, ?, ?)",
+            (module, path, _now()),
         )
         return {"id": int(cur.lastrowid), "path": path}
 
 
-def list_source_dirs() -> list[dict[str, Any]]:
-    """Return saved source directories ordered by id."""
+def list_source_dirs(module: str) -> list[dict[str, Any]]:
+    """Return saved source directories for one module ordered by id."""
     with _connect() as conn:
         rows = conn.execute(
-            "SELECT id, path FROM add_rating_source_dirs ORDER BY id"
+            "SELECT id, path FROM source_dirs WHERE module = ? ORDER BY id", (module,)
         ).fetchall()
     return [{"id": r["id"], "path": r["path"]} for r in rows]
 
 
-def delete_source_dir(dir_id: int) -> bool:
+def delete_source_dir(module: str, dir_id: int) -> bool:
     """Delete a saved source directory. Returns True when a row was removed."""
     with _connect() as conn:
-        cur = conn.execute("DELETE FROM add_rating_source_dirs WHERE id = ?", (dir_id,))
+        cur = conn.execute(
+            "DELETE FROM source_dirs WHERE module = ? AND id = ?", (module, dir_id)
+        )
         return cur.rowcount > 0

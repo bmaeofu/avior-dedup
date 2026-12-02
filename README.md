@@ -91,8 +91,9 @@ uv run avior-dedup-server   # API + frontend on port 8642
 
 You get a job form with all the CLI options as proper controls, live progress over WebSocket, results with action stats, and a config editor for the YAML files. Supports light and dark mode.
 
-The UI hosts three modules: duplicate cleanup (**Dedup**), content-based file
-operations (**Search & Move**) and NFO ratings/plot updates (**Add Rating**).
+The UI hosts four modules: duplicate cleanup (**Dedup**), content-based file
+operations (**Search & Move**), NFO ratings/plot updates (**Add Rating**) and
+NFO creation for missing metadata (**Scraper**).
 
 ### Add Rating
 
@@ -121,6 +122,46 @@ a time.
 Required environment for add-rating jobs: `TMDB_API_KEY`. The optional
 `OMDB_API_KEY` and `OLLAMA_*` variables are passed through to the library.
 
+### Scraper
+
+The Scraper module creates missing `.nfo` files for `.mkv`/`.mp4` files. It
+searches TMDb, matches by year, plot and duration, writes the NFO through the
+pinned `movie_metadata` library and can additionally report or repair artwork.
+This is the NFO-creation path that Add Rating intentionally does not run.
+
+```bash
+uv run avior-scraper /media/films /media/films/scraper_output.txt \
+  --skip-series --recursive
+```
+
+The CLI accepts the same flags as the original movie-scraper app, including
+`--scan-all`, `--yearless-fallback`, `--multilevel-query`,
+`--use-runtime-to-validate` with the runtime percentage bounds,
+`--update-missing-artwork`, `--report-artwork`, `--mark-artwork-problems` and
+`--delete-scrapefail-marker`. `--nfo-template` is accepted but unused, matching
+the original. Files that fail permanently get a `.scrapefail` marker and are
+skipped for `--exclude-failed` days (default 60). When no `.txt`/`.log` exists,
+the filename-only mode picks the closest TMDb hit filtered by the year in the
+filename.
+
+In the web UI, open **Scraper → New run**; the run appears under **Scraper →
+Runs** with live output, and results across runs are listed under **Scraper →
+Results**. A run is reported as `completed` when the CLI exits 0 or reaches a
+`SUMMARY:` line without hitting the API limit — an all-existing scan therefore
+counts as completed while the CLI still exits 1. Output stays in the media tree:
+`scraper_output[_NNN].txt` in the source directory. Only one scraper job runs at
+a time.
+
+**Scraper → Genres** edits `movie_genres.yaml` in `MEDIA_DIR`; the library looks
+for that file in the scanned directory, so scanning a subdirectory without its
+own copy falls back to the library defaults. **Scraper → Ignored dirs** edits
+`<config_dir>/scraper_ignored_dirs.yaml` (separate from Dedup's
+`ignored_dirs.yaml`); the selection per run happens in the form.
+
+Environment for scraper jobs: `TMDB_API_KEY` (required at job start),
+`OMDB_API_KEY` (poster fallback) and the `OLLAMA_*` variables when
+`--use-plot-similarity` is enabled (the form leaves it off by default, so Ollama
+is optional for scraper runs).
 
 ### Docker
 
@@ -140,9 +181,10 @@ docker compose up -d
 | `AVIOR_DEDUP_HOST` | `0.0.0.0` | Server bind address (image default) |
 | `AVIOR_DEDUP_PORT` | `8642` | Internal server port (compose maps `10011:8642`) |
 | `AVIOR_DEDUP_CONFIG_DIR` | `/config` | Config directory (mounted volume, image default) |
+| `MEDIA_DIR` | `/media` | Media root; `movie_genres.yaml` is read/written here |
 | `TZ` | `Europe/Berlin` | Timezone for history and recording dates |
 | `AVIOR_GO_MONGO_URL` | `mongodb://192.168.178.75:27017` | avior-go MongoDB instance (`log_include` terms), reachable via the `local` network |
-| `TMDB_API_KEY` | – | Required to start Add Rating jobs |
+| `TMDB_API_KEY` | – | Required to start Add Rating and Scraper jobs |
 | `OMDB_API_KEY` | – | Add Rating ratings from OMDb |
 | `OLLAMA_BASE_URL`, `OLLAMA_BASE_URL_FALLBACK`, `OLLAMA_MODEL`, `OLLAMA_MODEL_FALLBACK` | – | Add Rating LLM plot comparison (primary and fallback instance) |
 | `OLLAMA_REASONING_EFFORT`, `OLLAMA_NUM_CTX` | – | Add Rating LLM request options |
@@ -198,9 +240,12 @@ src/avior_dedup/
 │   └── models.py       # FileRecord, MoveAction
 ├── searchmove/         # Content-based search & move module
 ├── add_rating/         # NFO ratings/plot/scrape module (movie_metadata)
+├── scraper/            # NFO creation for missing metadata (movie_metadata)
 └── server/             # Web interface
     ├── server.py       # FastAPI + WebSocket progress
     ├── addrating_routes.py  # Add Rating jobs, log stream, source dirs
+    ├── scraper_routes.py    # Scraper jobs, genres, ignored dirs
+    ├── run_utils.py    # Shared retry output naming
     ├── schemas.py      # Pydantic models
     └── progress.py     # Thread-safe progress reporter
 ```
