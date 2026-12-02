@@ -23,7 +23,6 @@ from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
 from avior_dedup import config
 from avior_dedup.server import history
 from avior_dedup.server import source_dirs
-from avior_dedup.server.run_utils import next_free_output_file
 from avior_dedup.server.schemas import AddRatingRequest, SourceDirCreate
 
 router = APIRouter(prefix="/api/addrating", tags=["addrating"])
@@ -61,25 +60,6 @@ _active_run_id: int | None = None
 _start_lock = threading.Lock()
 
 
-def next_free_output_file(source_dir: str, name: str) -> str:
-    """Return a non-conflicting output path inside *source_dir*.
-
-    ``rating_output.txt`` stays as-is when free; otherwise the first unused
-    ``rating_output_001.txt``, ``rating_output_002.txt``, … is returned.
-    Directory components in *name* are discarded so the output always stays
-    inside the source directory.
-    """
-    filename = os.path.basename((name or "").strip()) or "rating_output.txt"
-    candidate = os.path.join(source_dir, filename)
-    if not os.path.exists(candidate):
-        return candidate
-    stem, ext = os.path.splitext(filename)
-    counter = 1
-    while True:
-        candidate = os.path.join(source_dir, f"{stem}_{counter:03d}{ext}")
-        if not os.path.exists(candidate):
-            return candidate
-        counter += 1
 
 
 def _broadcast(run: _ArRun, message: dict[str, Any]) -> None:

@@ -223,7 +223,7 @@ def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file:
     
     # Öffne Dateien mit Fehlerbehandlung
     try:
-        with open(output_file, 'a', encoding='utf-8') as outfile:
+        with open(output_file, 'w', encoding='utf-8') as outfile:
             try:
                 with open(log_path, 'a', encoding='utf-8') as log_file:
                     outfile.write(header)

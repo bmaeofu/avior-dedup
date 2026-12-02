@@ -113,8 +113,9 @@ open **Add Rating → New run**, choose a source directory and the flags; the ru
 appears under **Add Rating → Runs** with live output and can be repeated with
 the same parameters.
 
-Output stays in the media tree: `rating_output[_NNN].txt` in the source
-directory and `<name>.plot.txt` beside the media file. The global log goes to
+Output stays in the media tree: `rating_output.txt` in the source directory —
+recreated (truncated) on every run, so retries reuse the same name — and
+`<name>.plot.txt` beside the media file. The global log goes to
 `<config_dir>/addrating_<run_id>.log`. History is stored in the shared
 `run_history.sqlite` with `module='add_rating'`; only one add-rating job runs at
 a time.
@@ -148,8 +149,9 @@ In the web UI, open **Scraper → New run**; the run appears under **Scraper →
 Runs** with live output, and results across runs are listed under **Scraper →
 Results**. A run is reported as `completed` when the CLI exits 0 or reaches a
 `SUMMARY:` line without hitting the API limit — an all-existing scan therefore
-counts as completed while the CLI still exits 1. Output stays in the media tree:
-`scraper_output[_NNN].txt` in the source directory. Only one scraper job runs at
+counts as completed while the CLI still exits 1. Output stays in the media
+tree: `scraper_output.txt` in the source directory, recreated on every run and
+reused by retries. Only one scraper job runs at
 a time.
 
 **Scraper → Genres** edits `<config_dir>/scraper/movie_genres.yaml`. Scraper

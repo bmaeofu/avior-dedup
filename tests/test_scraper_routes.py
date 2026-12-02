@@ -199,7 +199,7 @@ def test_ignored_dirs_roundtrip(routes):
     assert dedup_file.read_text(encoding="utf-8") == "keep: me\n"
 
 
-def test_rerun_uses_next_free_output_name(routes):
+def test_rerun_reuses_output_name(routes):
     client, tmp_path, release, started = routes
     run_id = _start(client, tmp_path)
     assert started.wait(2)
@@ -209,7 +209,7 @@ def test_rerun_uses_next_free_output_name(routes):
 
     assert _wait_finished(history, run_id) == "completed"
 
-    (tmp_path / "scraper_output.txt").write_text("", encoding="utf-8")
+    (tmp_path / "scraper_output.txt").write_text("old run", encoding="utf-8")
 
     import avior_dedup.server.server as server_module
 
@@ -224,4 +224,4 @@ def test_rerun_uses_next_free_output_name(routes):
 
     new_run = history.get_run(int(response.json()["job_id"]))
     assert new_run["module"] == "scraper"
-    assert new_run["params"]["output_file"].endswith("scraper_output_001.txt")
+    assert new_run["params"]["output_file"].endswith("scraper_output.txt")
