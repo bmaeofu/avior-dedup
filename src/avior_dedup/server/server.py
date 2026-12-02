@@ -324,10 +324,23 @@ def _run_job(job_id: str, req: JobRequest, reporter: ProgressReporter) -> None:
 # REST endpoints
 # ---------------------------------------------------------------------------
 
+def _library_version() -> str | None:
+    """Pinned movie_metadata ref, or the installed distribution version."""
+    ref = os.getenv("MOVIE_NFO_LIB_REF")
+    if ref:
+        return ref
+    try:
+        from importlib.metadata import version
+
+        return version("movie-metadata")
+    except Exception:
+        return None
+
+
 @app.get("/api/version")
-async def get_version() -> dict[str, str]:
-    """Return the current git commit hash."""
-    return {"git_hash": GIT_HASH}
+async def get_version() -> dict[str, str | None]:
+    """Return the running commit and the movie_metadata library version."""
+    return {"git_hash": GIT_HASH, "movie_nfo_lib": _library_version()}
 
 
 def _start_dedup_job(req: JobRequest) -> str:

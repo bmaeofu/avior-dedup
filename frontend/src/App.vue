@@ -3,6 +3,7 @@ import { ref, watch, onMounted } from 'vue'
 import { useTheme } from 'vuetify'
 
 const gitHash = import.meta.env.VITE_GIT_HASH || 'dev'
+const libVersion = ref('')
 const theme = useTheme()
 const drawer = ref(true)
 const rail = ref(true)
@@ -46,6 +47,14 @@ mediaQuery.addEventListener('change', () => {
 onMounted(() => {
   applyTheme()
   updateIcon()
+  void fetch('/api/version')
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data: { movie_nfo_lib?: string | null } | null) => {
+      libVersion.value = data?.movie_nfo_lib ?? ''
+    })
+    .catch(() => {
+      // Version info is display-only.
+    })
 })
 </script>
 
@@ -55,7 +64,9 @@ onMounted(() => {
       <v-app-bar-nav-icon @click="rail = !rail" />
       <v-app-bar-title>Avior-tools</v-app-bar-title>
       <v-spacer />
-      <span class="text-caption text-medium-emphasis mr-2">{{ gitHash }}</span>
+      <span class="text-caption text-medium-emphasis mr-2">
+        {{ gitHash }}<template v-if="libVersion"> · lib {{ libVersion }}</template>
+      </span>
       <v-btn
         :icon="themeIcon"
         @click="cycleTheme"
