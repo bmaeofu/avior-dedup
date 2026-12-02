@@ -47,3 +47,17 @@ def test_module_dir_creates_and_returns_path(cfg_dir):
 
     assert scraper_dir == cfg_dir / "scraper"
     assert scraper_dir.is_dir()
+
+
+def test_legacy_scraper_files_are_migrated(cfg_dir):
+    legacy_dirs = "# Vom Scraper ignorierte Verzeichnisse\n- @eaDir\n"
+    legacy_genres = "movie_genres:\n  - drama\n"
+    (cfg_dir / "scraper_ignored_dirs.yaml").write_text(legacy_dirs, encoding="utf-8")
+    (cfg_dir / "movie_genres.yaml").write_text(legacy_genres, encoding="utf-8")
+
+    scraper_dir = config.module_dir("scraper")
+
+    assert (scraper_dir / "scraper_ignored_dirs.yaml").read_text(encoding="utf-8") == legacy_dirs
+    assert (scraper_dir / "movie_genres.yaml").read_text(encoding="utf-8") == legacy_genres
+    assert not (cfg_dir / "scraper_ignored_dirs.yaml").exists()
+    assert not (cfg_dir / "movie_genres.yaml").exists()

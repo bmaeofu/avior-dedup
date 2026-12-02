@@ -31,6 +31,15 @@ _MODULE_FILES = {
     "searchmove_ignored_dirs.yaml": "searchmove",
 }
 
+# Written at runtime by the scraper module (were flat in the first layout).
+_RUNTIME_MODULE_FILES = {
+    "scraper_ignored_dirs.yaml": "scraper",
+    "movie_genres.yaml": "scraper",
+}
+
+# Files moved out of the flat layout on start (bundled seeding uses _MODULE_FILES).
+_MIGRATED_FILES = {**_MODULE_FILES, **_RUNTIME_MODULE_FILES}
+
 
 def module_dir(module: str, *, create: bool = True) -> Path:
     """Return ``<config_dir>/<module>``; created on demand unless disabled."""
@@ -60,8 +69,8 @@ def _config_path(filename: str) -> Path:
 
 
 def _migrate_flat_files(target: Path) -> None:
-    """Move configs from the old flat layout into their module directories."""
-    for filename, module in _MODULE_FILES.items():
+    """Move configs and module state from the old flat layout."""
+    for filename, module in _MIGRATED_FILES.items():
         legacy = target / filename
         if not legacy.is_file():
             continue
