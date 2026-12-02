@@ -149,8 +149,9 @@ services:
 | `AVIOR_GO_MONGO_URL` | `mongodb://192.168.178.75:27017` | avior-go MongoDB instance (`log_include` terms) |
 | `TMDB_API_KEY` | – | Required to start Add Rating jobs |
 | `OMDB_API_KEY` | – | Add Rating ratings from OMDb |
-| `OLLAMA_BASE_URL`, `OLLAMA_MODEL`, `OLLAMA_MODEL_FALLBACK` | – | Add Rating LLM plot comparison |
+| `OLLAMA_BASE_URL`, `OLLAMA_BASE_URL_FALLBACK`, `OLLAMA_MODEL`, `OLLAMA_MODEL_FALLBACK` | – | Add Rating LLM plot comparison (primary and fallback instance) |
 | `OLLAMA_REASONING_EFFORT`, `OLLAMA_NUM_CTX` | – | Add Rating LLM request options |
+| `TRAKT_KEY` | – | Optional, passed through by the library |
 
 ```bash
 docker compose up -d
