@@ -1,34 +1,24 @@
 """Tests for the strict duplicate-grouping options (txt year, video duration)."""
-def test_distinct_episode_option_rejects_unknown_episode_metadata(tmp_path):
-    for stem in ("Mystery Show (1) - Episode", "Mystery Show (2) - Episode"):
-        Path(tmp_path, stem + ".log").write_text("x", encoding="utf-8")
-    assert _groups_ep(tmp_path, discard_groups_with_distinct_episodes=True) == []
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from avior_dedup.dedup import scanner
+from avior_dedup.dedup.scanner import _cluster_by_duration, find_duplicates
 
 
-def test_distinct_episode_option_does_not_bypass_series_keep_keywords(tmp_path):
-    # 'raumpatrouille' is in series_keep_episode_nos, so same-episode files
-    # remain separate instead of being normalized into a candidate group.
-    _pair(tmp_path, "Raumpatrouille (1_7) - Orion", "Raumpatrouille (1/7)", "Orion")
-    _pair(tmp_path, "Raumpatrouille (S01_E01) - Orion", "Raumpatrouille (S01/E01)", "Orion")
-    assert _groups_ep(tmp_path, discard_groups_with_distinct_episodes=True) == []
+def _base(path: Path, name: str, txt_year: int | None = None, nfo_year: int | None = None) -> None:
+    Path(path, name + ".log").write_text("x", encoding="utf-8")
+    if txt_year is not None:
+        Path(path, name + ".txt").write_text(
+            f"Info=Spielfilm Deutschland {txt_year}\n", encoding="utf-8"
+        )
+    if nfo_year is not None:
+        Path(path, name + ".nfo").write_text(
+            f"<movie><year>{nfo_year}</year></movie>", encoding="utf-8"
+        )
 
-def test_distinct_episode_option_rejects_unknown_episode_metadata(tmp_path):
-    for stem in ("Mystery Show (1) - Episode", "Mystery Show (2) - Episode"):
-        Path(tmp_path, stem + ".log").write_text("x", encoding="utf-8")
-    assert _groups_ep(tmp_path, discard_groups_with_distinct_episodes=True) == []
-
-
-def test_distinct_episode_option_does_not_bypass_series_keep_keywords(tmp_path):
-    # 'raumpatrouille' is in series_keep_episode_nos, so same-episode files
-    # remain separate instead of being normalized into a candidate group.
-    _pair(tmp_path, "Raumpatrouille (1_7) - Orion", "Raumpatrouille (1/7)", "Orion")
-    _pair(tmp_path, "Raumpatrouille (S01_E01) - Orion", "Raumpatrouille (S01/E01)", "Orion")
-    assert _groups_ep(tmp_path, discard_groups_with_distinct_episodes=True) == []
-
-def test_distinct_episode_option_keeps_unknown_episode_metadata(tmp_path):
-    for stem in ("Mystery Show (1) - Episode", "Mystery Show (2) - Episode"):
-        Path(tmp_path, stem + ".log").write_text("x", encoding="utf-8")
-    assert len(_groups_ep(tmp_path, discard_groups_with_distinct_episodes=True)) == 1
 
 def test_nfo_year_missing_on_both_sides_still_groups(tmp_path):
     _base(tmp_path, "Film (2019)")
@@ -39,89 +29,6 @@ def test_nfo_year_known_and_missing_stay_separate(tmp_path):
     _base(tmp_path, "Film (2019)", nfo_year=2019)
     _base(tmp_path, "Film")
     assert _groups(tmp_path, require_identical_nfo_year=True) == []
-
-
-
-def test_distinct_episode_option_does_not_bypass_series_keep_keywords(tmp_path):
-    # 'raumpatrouille' is in series_keep_episode_nos, so same-episode files
-    # remain separate instead of being normalized into a candidate group.
-    _pair(tmp_path, "Raumpatrouille (1_7) - Orion", "Raumpatrouille (1/7)", "Orion")
-    _pair(tmp_path, "Raumpatrouille (S01_E01) - Orion", "Raumpatrouille (S01/E01)", "Orion")
-    assert _groups_ep(tmp_path, discard_groups_with_distinct_episodes=True) == []
-
-def test_distinct_episode_option_keeps_unknown_episode_metadata(tmp_path):
-    for stem in ("Mystery Show (1) - Episode", "Mystery Show (2) - Episode"):
-        Path(tmp_path, stem + ".log").write_text("x", encoding="utf-8")
-    assert len(_groups_ep(tmp_path, discard_groups_with_distinct_episodes=True)) == 1
-
-
-def test_distinct_episode_option_does_not_bypass_series_keep_keywords(tmp_path):
-    # 'raumpatrouille' is in series_keep_episode_nos, so same-episode files
-    # remain separate instead of being normalized into a candidate group.
-    _pair(tmp_path, "Raumpatrouille (1_7) - Orion", "Raumpatrouille (1/7)", "Orion")
-    _pair(tmp_path, "Raumpatrouille (S01_E01) - Orion", "Raumpatrouille (S01/E01)", "Orion")
-    assert _groups_ep(tmp_path, discard_groups_with_distinct_episodes=True) == []
-
-def test_distinct_episode_option_keeps_unknown_episode_metadata(tmp_path):
-    for stem in ("Mystery Show (1) - Episode", "Mystery Show (2) - Episode"):
-        Path(tmp_path, stem + ".log").write_text("x", encoding="utf-8")
-    assert len(_groups_ep(tmp_path, discard_groups_with_distinct_episodes=True)) == 1
-
-
-def test_distinct_episode_option_does_not_bypass_series_keep_keywords(tmp_path):
-    # 'raumpatrouille' is in series_keep_episode_nos, so same-episode files
-    # remain separate instead of being normalized into a candidate group.
-    _pair(tmp_path, "Raumpatrouille (1_7) - Orion", "Raumpatrouille (1/7)", "Orion")
-    _pair(tmp_path, "Raumpatrouille (S01_E01) - Orion", "Raumpatrouille (S01/E01)", "Orion")
-    assert _groups_ep(tmp_path, discard_groups_with_distinct_episodes=True) == []
-
-def test_distinct_episode_option_keeps_unknown_episode_metadata(tmp_path):
-    for stem in ("Mystery Show (1) - Episode", "Mystery Show (2) - Episode"):
-        Path(tmp_path, stem + ".log").write_text("x", encoding="utf-8")
-    assert len(_groups_ep(tmp_path, discard_groups_with_distinct_episodes=True)) == 1
-
-def test_distinct_episodes_in_info_are_discarded(tmp_path):
-    _pair(tmp_path, "Documentary (1_3) - Shared title", "Documentary", "Shared title (1/3)")
-    _pair(tmp_path, "Documentary (2_3) - Shared title", "Documentary", "Shared title (2/3)")
-    assert _groups_ep(tmp_path, discard_groups_with_distinct_episodes=True) == []
-
-
-
-def test_distinct_episode_option_does_not_bypass_series_keep_keywords(tmp_path):
-    # 'raumpatrouille' is in series_keep_episode_nos, so same-episode files
-    # remain separate instead of being normalized into a candidate group.
-    _pair(tmp_path, "Raumpatrouille (1_7) - Orion", "Raumpatrouille (1/7)", "Orion")
-    _pair(tmp_path, "Raumpatrouille (S01_E01) - Orion", "Raumpatrouille (S01/E01)", "Orion")
-    assert _groups_ep(tmp_path, discard_groups_with_distinct_episodes=True) == []
-
-def test_distinct_episode_option_keeps_unknown_episode_metadata(tmp_path):
-    for stem in ("Mystery Show (1) - Episode", "Mystery Show (2) - Episode"):
-        Path(tmp_path, stem + ".log").write_text("x", encoding="utf-8")
-    assert len(_groups_ep(tmp_path, discard_groups_with_distinct_episodes=True)) == 1
-
-
-def test_distinct_episode_option_does_not_bypass_series_keep_keywords(tmp_path):
-    # 'raumpatrouille' is in series_keep_episode_nos, so same-episode files
-    # remain separate instead of being normalized into a candidate group.
-    _pair(tmp_path, "Raumpatrouille (1_7) - Orion", "Raumpatrouille (1/7)", "Orion")
-    _pair(tmp_path, "Raumpatrouille (S01_E01) - Orion", "Raumpatrouille (S01/E01)", "Orion")
-    assert _groups_ep(tmp_path, discard_groups_with_distinct_episodes=True) == []
-
-
-from __future__ import annotations
-
-from pathlib import Path
-
-from avior_dedup.dedup import scanner
-from avior_dedup.dedup.scanner import _cluster_by_duration, find_duplicates
-
-
-def _base(path: Path, name: str, txt_year: int | None = None) -> None:
-    Path(path, name + ".log").write_text("x", encoding="utf-8")
-    if txt_year is not None:
-        Path(path, name + ".txt").write_text(
-            f"Info=Spielfilm Deutschland {txt_year}\n", encoding="utf-8"
-        )
 
 
 def _groups(path: Path, **opts) -> list:
@@ -175,9 +82,15 @@ def test_txt_year_identical_groups(tmp_path):
     assert len(_groups(tmp_path, require_identical_txt_year=True)) == 1
 
 
-def test_txt_year_missing_excluded(tmp_path):
+def test_txt_year_missing_on_both_sides_still_groups(tmp_path):
+    _base(tmp_path, "Film (2019)")
+    _base(tmp_path, "Film")
+    assert len(_groups(tmp_path, require_identical_txt_year=True)) == 1
+
+
+def test_txt_year_known_and_missing_stay_separate(tmp_path):
     _base(tmp_path, "Film (2019)", txt_year=2019)
-    _base(tmp_path, "Film")  # no .txt -> no txt_year
+    _base(tmp_path, "Film")
     assert _groups(tmp_path, require_identical_txt_year=True) == []
 
 
@@ -291,6 +204,12 @@ def test_distinct_episodes_discarded(tmp_path):
     assert groups == []
 
 
+def test_distinct_episodes_in_info_are_discarded(tmp_path):
+    _pair(tmp_path, "Documentary (1_3) - Shared title", "Documentary", "Shared title (1/3)")
+    _pair(tmp_path, "Documentary (2_3) - Shared title", "Documentary", "Shared title (2/3)")
+    assert _groups_ep(tmp_path, discard_groups_with_distinct_episodes=True) == []
+
+
 def test_same_episode_different_numbering_kept(tmp_path):
     _pair(tmp_path, "Poirot (8_71) - Kidnapper", "Poirot (8/71)", "Kidnapper")
     _pair(tmp_path, "Poirot (S01_E08) - Kidnapper", "Poirot (S01/E08)", "Kidnapper")
@@ -305,13 +224,18 @@ def test_option_is_noop_without_remove_episode_nos(tmp_path):
     assert _groups_ep(tmp_path, remove_episode_nos=False, discard_groups_with_distinct_episodes=True) == []
 
 
-def test_option_bypasses_series_keep_keywords(tmp_path):
-    # 'raumpatrouille' is in series_keep_episode_nos: stripping is normally
-    # blocked, so the option could never act. With the option it is bypassed.
+def test_distinct_episode_option_keeps_unknown_episode_metadata(tmp_path):
+    for stem in ("Mystery Show (1) - Episode", "Mystery Show (2) - Episode"):
+        Path(tmp_path, stem + ".log").write_text("x", encoding="utf-8")
+    assert len(_groups_ep(tmp_path, discard_groups_with_distinct_episodes=True)) == 1
+
+
+def test_distinct_episode_option_does_not_bypass_series_keep_keywords(tmp_path):
+    # 'raumpatrouille' is in series_keep_episode_nos, so same-episode files
+    # remain separate instead of being normalized into a candidate group.
     _pair(tmp_path, "Raumpatrouille (1_7) - Orion", "Raumpatrouille (1/7)", "Orion")
-    _pair(tmp_path, "Raumpatrouille (2_7) - Orion", "Raumpatrouille (2/7)", "Orion")
-    assert _groups_ep(tmp_path) == []                                # blocked, no group
-    assert _groups_ep(tmp_path, discard_groups_with_distinct_episodes=True) == []  # stripped + discarded
+    _pair(tmp_path, "Raumpatrouille (S01_E01) - Orion", "Raumpatrouille (S01/E01)", "Orion")
+    assert _groups_ep(tmp_path, discard_groups_with_distinct_episodes=True) == []
 
 
 def test_episode_id_helpers():
