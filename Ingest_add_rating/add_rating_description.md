@@ -1,3 +1,11 @@
+> **Status — read `add_rating_ui_reference.md` first.**
+> This document describes the historical monolith `add_rating.py`
+> (`C:/repos/add_rating`). The app being integrated is `C:/repos/add_rating-ui`:
+> the pipeline split into `src/*.py`, an Express job runner in `server/src/` and a
+> React UI in `client/src/`. The behavior claims below still apply — the
+> architecture and paths do not. `--create-missing-nfo` still exists in the
+> pipeline but is not exposed in the UI.
+
 **Description of the add_rating Project**
 
 This document summarizes the purpose and main functions of `add_rating.py`, along with the structure of the related `movie_metadata` package and the `scraper` CLI project. It explains the file extensions listed in `md_candidates` and which information is derived from which files. It also describes how this data is used to improve search queries for TMDb/OMDb/IMDb and how plot comparison with LLMs increases the reliability of the matching process.
@@ -5,11 +13,11 @@ This document summarizes the purpose and main functions of `add_rating.py`, alon
 **Project Structure**
 - `add_rating.py`: Consumer/orchestrator for the normal NFO validation and rating workflow. It imports all shared logic from `movie_metadata`.
 - `movie_metadata/`: Python package with shared modules: `config.py` (RunConfig, API keys, constants), `text_utils.py` (read_text, has_min_words, normalize_title, similarity, parse_runtime), `metadata.py` (.txt/.log extractors, country normalization, episode detection), `apis.py` (TMDb/OMDb wrappers), `llm.py` (Ollama client, smart_compare, compare_nfo_with_external), `nfo_xml.py` (NFO template, XML persistence, rating upsert), `candidates.py` (TMDb candidate search, year fallback, title-contains fallback).
-- `scraper/`: Standalone CLI project at `C:/repos/scraper`. It imports `movie_metadata` from `C:/repos/movie_nfo_lib` and creates missing `.nfo` files for `.mkv`/`.mp4` files.
+- `movie-scraper-ui`: Separate service at `C:/repos/movie-scraper-ui`. It imports `movie_metadata` from `C:/repos/movie_nfo_lib` and owns creation of missing `.nfo` files for `.mkv`/`.mp4` files.
 - `movie_metadata/nfo_template.nfo`: XML template for NFO creation (package data, loaded via importlib.resources).
 
 **Purpose of `add_rating.py`**
-- `add_rating.py` is the consumer/orchestrator that reads, enriches, and evaluates metadata from video datasets. It gathers information from .nfo/.txt/.log/plot and image files, queries external services (TMDb, OMDb), and persists updated NFO data when needed. The `--create-missing-nfo` flag is deprecated; use the standalone scraper (`python -m scraper`) at `C:/repos/scraper` instead.
+- `add_rating.py` is the consumer/orchestrator that reads, enriches, and evaluates metadata from video datasets. It gathers information from .nfo/.txt/.log/plot and image files, queries external services (TMDb, OMDb), and persists updated NFO data when needed. `--create-missing-nfo` still exists in today's pipeline but is not exposed in the UI; the `movie-scraper-ui` service owns creation of missing `.nfo` files.
 - **Core tasks**: Extraction of title/original title, year, runtime, cast, and plot; search/mapping to TMDb/IMDb; insertion/update of rating nodes in NFO; plot comparison (fast/deep) with local LLM instances; rescraping/enrichment of missing NFOs.
 
 **Explanation of the `md_candidates` extensions**
@@ -94,14 +102,15 @@ Parameter-driven side effects:
 - `--write-plot-comparison-data`: If set, `compare_nfo_with_external()` writes the main findings (normalized plots, comparison scores, recognized metadata fields) to a sibling file `*.plot.txt`. This file contains the extracted metadata from `.nfo`, `.txt`, and `.log` plus the result of the plot comparison — useful for debugging and manual review.
 
 **Missing NFO creation**
-- The `--create-missing-nfo` flag in `add_rating.py` is deprecated. It prints a message pointing to the standalone scraper project at `C:/repos/scraper`.
-- The scraper (`python -m scraper`) scans `*.mkv`/`*.mp4` files without a sibling `.nfo` and creates NFOs:
+- NFO creation is owned by `movie-scraper-ui` (`C:/repos/movie-scraper-ui`), a separate service. add_rating-ui only validates and enriches existing `.nfo` files.
+- `add_rating-ui` still ships the legacy exclusive mode `--create-missing-nfo` (plus `--create-missing-nfo-skip-series`) in `src/cli.py` and `src/scanner.py`, but the UI never exposes it. Do not surface it in the new UI.
+- The scraper service scans `*.mkv`/`*.mp4` files without a sibling `.nfo` and creates NFOs:
     1. `extract_txt_metadata()` extracts title, year, description, country, genre, and `bracketed_text_from_infoline` in one pass.
     2. Title candidates from the filename and metadata are collected.
     3. TMDb candidates are searched and evaluated (`find_matching_candidate_with_year_fallback()`, optionally `find_matching_candidate_by_title_contains_plot_fallback()`).
     4. The TMDb detail bundle is loaded, the NFO template is populated, ratings (TMDb + OMDb) are set via `upsert_rating()`, and the new `*.nfo` is persisted.
     5. `persist_nfo_and_refresh()` optionally updates `.plot.txt`.
-- CLI flags: `--recursive`, `--skip-series`, `--plot-min-words`, `--low-score-threshold`, `--year-diff-threshold`, `--use-plot-similarity`, `--write-plot-comparison-data`, `--llm-candidate-min-score`, `--max-tokens-deep`, `--nfo-template`.
+- Its CLI flags are listed in that project; they are not part of the add_rating-ui surface.
 
 **CLI parameters (short explanation)**
 
@@ -124,7 +133,7 @@ This section explains the main command-line parameters as defined in `main()` an
 - `--remove-orphan-md`: Removes orphaned metadata files (for example `.plot.txt` without a corresponding media file), if enabled.
 - `--clean-nfo-filenames`: Trims leading/trailing whitespace and `-` from NFO filenames before processing.
 - `--enable-rescraping`: Enables automatic rescraping (starting `start_rescraping()`) if score/year difference issues occur.
-- `--create-missing-nfo`: **Deprecated.** Prints a deprecation message and exits, pointing to the standalone scraper at `C:/repos/scraper`. Use `python -m scraper` instead.
+- `--create-missing-nfo`: Legacy exclusive mode (creates `.nfo` for videos without one). Still implemented in `src/`, never exposed in the UI; NFO creation belongs to `movie-scraper-ui`.
 **Which metadata is extracted from which files (concrete mapping)**
 
 The following points describe which fields `add_rating.py` typically extracts, from which files they come, and which sections within those files are used. Examples illustrate practical use.
@@ -186,8 +195,8 @@ Important: priority order for extraction and verification
 Historical note: In older archives, `txt` and `log` contents were often stored in a single `*.log` file. There are also cases where the `*.txt` was lost; in such cases, `*.log` is used as the primary local source if meaningful semantic lines are present.
 
 Implementation note (code location):
-- `add_rating.py` uses `_extract_txt_metadata()` to extract title, year, countries, and description from `*.txt`.
-- `_extract_log_meta_year_and_countries()` / `_extract_log_metadata()` extract analogous fields from `*.log` files — but these are only called when `*.txt` is absent (see `create_missing_nfo_from_mkv()` and the fallback logic when extracting `bracketed_text_from_infoline`).
+- `movie_metadata.metadata.extract_txt_meta_year_and_countries()` extracts year, countries and description from `*.txt`.
+- `extract_log_meta_year_and_countries()` / `_extract_log_metadata()` extract analogous fields from `*.log` files — but these are only called when `*.txt` is absent (see `create_missing_nfo_from_mkv()` and the fallback logic when extracting `bracketed_text_from_infoline`).
 
 Episode information in the `.mkv`/`.mp4` filename
 
@@ -214,8 +223,8 @@ Luther - Folge 5.mkv
 The `RunConfig` dataclass is the central configuration object passed through the entire pipeline. All CLI flags are mapped into `RunConfig` fields exactly once in `main()`. Global variables for configuration are forbidden.
 
 Implementation note (code location):
-- `add_rating.py` uses `extract_txt_metadata()` (from `movie_metadata.metadata`) to extract title, year, countries, and description from `*.txt`.
-- `extract_log_meta_year_and_countries()` / `_extract_log_metadata()` extract analogous fields from `*.log` files — but these are only called when `*.txt` is absent (fallback logic in `create_missing_nfo_from_mkv()` in `C:/repos/scraper`).
+- `movie_metadata.metadata.extract_txt_meta_year_and_countries()` (from `movie_metadata.metadata`) extracts year, countries and description from `*.txt`.
+- `extract_log_meta_year_and_countries()` / `_extract_log_metadata()` extract analogous fields from `*.log` files — but these are only called when `*.txt` is absent (fallback logic in `create_missing_nfo_from_mkv()` in `C:/repos/movie-scraper-ui`).
 
 Note: The known bugs around `year_diff_threshold` and `--llm-candidate-min-score` are fixed — both defaults are now `3` and `3.0` in both `RunConfig` and the `add_argument` definition.
 
@@ -228,7 +237,9 @@ Note: The known bugs around `year_diff_threshold` and `--llm-candidate-min-score
 | `LLM_TIMEOUT` | `ADD_RATING_LLM_TIMEOUT` | `2.0` seconds | Timeout for LLM availability probes |
 | `DEBUG_LLM_SELECTION` | `ADD_RATING_DEBUG_LLM=1` | `False` | Enables debug output for client selection |
 | `FASTMODEL` | – | `None` (disabled) | Fast LLM model for pre-filtering |
-| `DEEPMODEL` | – | `llama3:8b-instruct-q5_K_M` | Main LLM model for deeper analyses |
+| `DEEPMODEL` | `OLLAMA_MODEL` | `None` when unset | Requested role model; each instance may override it with its own model (`OLLAMA_MODEL` / `OLLAMA_MODEL_FALLBACK`) |
+| `LLM_REASONING_EFFORT` | `OLLAMA_REASONING_EFFORT` | unset | `none` disables thinking; `minimal…high` only for thinking models |
+| `OLLAMA_NUM_CTX` | `OLLAMA_NUM_CTX` | unset | When set, requests use Ollama's native `/api/chat` with `options.num_ctx` |
 
 Global caches (all protected by `threading.RLock`):
 - `UNAVAILABLE_MODELS_BY_CLIENT` — unavailable models per client
