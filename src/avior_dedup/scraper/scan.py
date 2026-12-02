@@ -12,6 +12,7 @@ from __future__ import annotations
 import os
 import importlib.metadata
 import sys
+from datetime import datetime
 from typing import TextIO
 
 from movie_metadata.config import RunConfig
@@ -112,6 +113,11 @@ def run_create_missing_nfo_scan(
     ignored_patterns = list(cfg.ignored_dirs)
     movie_genres = load_movie_genres(source_dir)
 
+    emit(
+        "Datum: " + datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        outfile,
+        log_file,
+    )
     emit(f"CREATE MISSING NFO MODE - scanning {source_dir}", outfile, log_file)
 
     # Run-Konfiguration anzeigen (welche Parameter den Job gestartet haben).
