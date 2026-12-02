@@ -152,12 +152,10 @@ counts as completed while the CLI still exits 1. Output stays in the media tree:
 `scraper_output[_NNN].txt` in the source directory. Only one scraper job runs at
 a time.
 
-**Scraper → Genres** edits `movie_genres.yaml` in `MEDIA_DIR`. Scraper runs
-start with `MEDIA_DIR` as their working directory (as the original runner did),
-so the library finds that file for every scan: a `movie_genres.yaml` inside the
-scanned directory takes precedence, otherwise the `MEDIA_DIR` copy applies, and
-without either the library defaults are used. If `MEDIA_DIR` does not exist, the
-run keeps its source directory as working directory. **Scraper → Ignored dirs**
+**Scraper → Genres** edits `<config_dir>/movie_genres.yaml`. Scraper runs start
+with the config directory as working directory, so the library finds that file
+for every scan; a `movie_genres.yaml` inside the scanned directory still takes
+precedence. Nothing is written into the media tree. **Scraper → Ignored dirs**
 edits `<config_dir>/scraper_ignored_dirs.yaml` (separate from Dedup's
 `ignored_dirs.yaml`); the selection per run happens in the form.
 
@@ -184,7 +182,7 @@ docker compose up -d
 | `AVIOR_DEDUP_HOST` | `0.0.0.0` | Server bind address (image default) |
 | `AVIOR_DEDUP_PORT` | `8642` | Internal server port (compose maps `10011:8642`) |
 | `AVIOR_DEDUP_CONFIG_DIR` | `/config` | Config directory (mounted volume, image default) |
-| `MEDIA_DIR` | `/media` | Media root; `movie_genres.yaml` is read/written here |
+| `MEDIA_DIR` | `/media` | Media root; shown in the scraper header and used as the form's default source directory |
 | `TZ` | `Europe/Berlin` | Timezone for history and recording dates |
 | `AVIOR_GO_MONGO_URL` | `mongodb://192.168.178.75:27017` | avior-go MongoDB instance (`log_include` terms), reachable via the `local` network |
 | `TMDB_API_KEY` | – | Required to start Add Rating and Scraper jobs |

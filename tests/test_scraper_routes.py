@@ -162,10 +162,8 @@ def test_source_directories(routes):
     assert client.delete(f"/api/scraper/source-dirs/{dir_id}").status_code == 404
 
 
-def test_genres_roundtrip(routes, monkeypatch):
+def test_genres_roundtrip(routes):
     client, tmp_path, _release, _started = routes
-    media_dir = tmp_path / "media"
-    monkeypatch.setenv("MEDIA_DIR", str(media_dir))
 
     from movie_metadata.metadata import DEFAULT_MOVIE_GENRES
 
@@ -177,7 +175,8 @@ def test_genres_roundtrip(routes, monkeypatch):
 
     saved = ["drama", "komödie"]
     assert client.put("/api/scraper/genres", json={"genres": saved}).status_code == 204
-    assert (media_dir / "movie_genres.yaml").read_text(encoding="utf-8") == (
+    genres_file = tmp_path / "movie_genres.yaml"
+    assert genres_file.read_text(encoding="utf-8") == (
         "movie_genres:\n  - drama\n  - komödie\n"
     )
     assert client.get("/api/scraper/genres").json()["genres"] == saved

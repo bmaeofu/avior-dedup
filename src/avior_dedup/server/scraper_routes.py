@@ -99,11 +99,10 @@ def _run(run_id: int, source_dir: str, output_file: str, flags: list[str]) -> No
                 "PYTHONIOENCODING": "utf-8",
                 "APP_COMMIT": os.getenv("GIT_HASH", ""),
             }
-            # Source parity: the standalone app spawned the CLI with cwd =
-            # mediaDir, so `movie_genres.yaml` in MEDIA_DIR also applied to
-            # scans of subdirectories (library falls back to ./).
-            media_dir = _media_dir()
-            run_cwd = media_dir if os.path.isdir(media_dir) else source_dir
+            # The library looks for movie_genres.yaml in the scanned directory
+            # and then in ./; run from the config dir so the app-wide genre
+            # override applies to every scan without touching the media share.
+            run_cwd = str(config.config_dir())
             try:
                 proc = subprocess.Popen(
                     args,
@@ -286,11 +285,12 @@ async def delete_scraper_source_dir(dir_id: int) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Genres (movie_genres.yaml inside MEDIA_DIR)
+# Genres (<config_dir>/movie_genres.yaml)
 # ---------------------------------------------------------------------------
 
 def _genres_file() -> str:
-    return os.path.join(_media_dir(), "movie_genres.yaml")
+    """App-wide genre override; the CLI reads it via its working directory."""
+    return str(config.config_dir() / "movie_genres.yaml")
 
 
 def _parse_genres(text: str) -> list[str]:
@@ -327,13 +327,11 @@ async def get_scraper_genres() -> dict[str, list[str]]:
 
 @router.put("/genres", status_code=204)
 async def put_scraper_genres(body: GenresUpdate) -> None:
-    """Write the keyword list to ``<MEDIA_DIR>/movie_genres.yaml``."""
+    """Write the keyword list to ``<config_dir>/movie_genres.yaml``."""
     entries = [entry.strip() for entry in body.genres if entry.strip()]
     if not entries:
         raise HTTPException(status_code=400, detail="genres must not be empty")
-    media_dir = _media_dir()
     try:
-        os.makedirs(media_dir, exist_ok=True)
         with open(_genres_file(), "w", encoding="utf-8") as handle:
             handle.write("movie_genres:\n")
             for entry in entries:
