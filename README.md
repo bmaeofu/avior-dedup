@@ -152,10 +152,13 @@ counts as completed while the CLI still exits 1. Output stays in the media tree:
 `scraper_output[_NNN].txt` in the source directory. Only one scraper job runs at
 a time.
 
-**Scraper → Genres** edits `movie_genres.yaml` in `MEDIA_DIR`; the library looks
-for that file in the scanned directory, so scanning a subdirectory without its
-own copy falls back to the library defaults. **Scraper → Ignored dirs** edits
-`<config_dir>/scraper_ignored_dirs.yaml` (separate from Dedup's
+**Scraper → Genres** edits `movie_genres.yaml` in `MEDIA_DIR`. Scraper runs
+start with `MEDIA_DIR` as their working directory (as the original runner did),
+so the library finds that file for every scan: a `movie_genres.yaml` inside the
+scanned directory takes precedence, otherwise the `MEDIA_DIR` copy applies, and
+without either the library defaults are used. If `MEDIA_DIR` does not exist, the
+run keeps its source directory as working directory. **Scraper → Ignored dirs**
+edits `<config_dir>/scraper_ignored_dirs.yaml` (separate from Dedup's
 `ignored_dirs.yaml`); the selection per run happens in the form.
 
 Environment for scraper jobs: `TMDB_API_KEY` (required at job start),

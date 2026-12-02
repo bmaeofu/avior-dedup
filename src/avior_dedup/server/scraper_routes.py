@@ -99,6 +99,11 @@ def _run(run_id: int, source_dir: str, output_file: str, flags: list[str]) -> No
                 "PYTHONIOENCODING": "utf-8",
                 "APP_COMMIT": os.getenv("GIT_HASH", ""),
             }
+            # Source parity: the standalone app spawned the CLI with cwd =
+            # mediaDir, so `movie_genres.yaml` in MEDIA_DIR also applied to
+            # scans of subdirectories (library falls back to ./).
+            media_dir = _media_dir()
+            run_cwd = media_dir if os.path.isdir(media_dir) else source_dir
             try:
                 proc = subprocess.Popen(
                     args,
@@ -109,6 +114,7 @@ def _run(run_id: int, source_dir: str, output_file: str, flags: list[str]) -> No
                     errors="replace",
                     bufsize=1,
                     env=env,
+                    cwd=run_cwd,
                 )
             except OSError as exc:
                 run.error = str(exc)
