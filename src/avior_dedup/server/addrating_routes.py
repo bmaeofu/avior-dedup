@@ -206,7 +206,7 @@ def start_add_rating_job(req: AddRatingRequest) -> int:
             "flags": list(req.flags),
         }
         run_id = history.record_run("add_rating", "run", params)
-        log_path = str(config.config_dir() / f"addrating_{run_id}.log")
+        log_path = str(config.module_dir("add_rating") / f"addrating_{run_id}.log")
         params["log_file"] = log_path
         history.update_params(run_id, params)
 

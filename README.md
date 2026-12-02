@@ -152,11 +152,11 @@ counts as completed while the CLI still exits 1. Output stays in the media tree:
 `scraper_output[_NNN].txt` in the source directory. Only one scraper job runs at
 a time.
 
-**Scraper → Genres** edits `<config_dir>/movie_genres.yaml`. Scraper runs start
-with the config directory as working directory, so the library finds that file
-for every scan; a `movie_genres.yaml` inside the scanned directory still takes
-precedence. Nothing is written into the media tree. **Scraper → Ignored dirs**
-edits `<config_dir>/scraper_ignored_dirs.yaml` (separate from Dedup's
+**Scraper → Genres** edits `<config_dir>/scraper/movie_genres.yaml`. Scraper
+runs start in that module directory, so the library finds the file for every
+scan; a `movie_genres.yaml` inside the scanned directory still takes precedence.
+Nothing is written into the media tree. **Scraper → Ignored dirs** edits
+`<config_dir>/scraper/scraper_ignored_dirs.yaml` (separate from Dedup's
 `ignored_dirs.yaml`); the selection per run happens in the form.
 
 Environment for scraper jobs: `TMDB_API_KEY` (required at job start),
@@ -209,7 +209,35 @@ pnpm build     # Production build to frontend/dist/
 
 ## Configuration
 
-Keyword lists and filters live in YAML files under `src/avior_dedup/config/`. You can edit them from the web UI or directly:
+Bundled defaults ship in `src/avior_dedup/config/`; the writable runtime copies
+live in `AVIOR_DEDUP_CONFIG_DIR` (default for the image: `/config`), grouped by
+module:
+
+```
+/config/
+├── run_history.sqlite              # shared run history (all modules)
+├── dedup/
+│   ├── ignored_files.yaml
+│   ├── ignored_dirs.yaml
+│   ├── suffixes.yaml
+│   ├── episode_keywords.yaml
+│   ├── series_marker_scores.yaml
+│   ├── semantic_prefixes.yaml
+│   └── path_suggestions.yaml
+├── searchmove/
+│   ├── searchmove_paths.yaml
+│   ├── searchmove_templates.yaml
+│   └── searchmove_ignored_dirs.yaml
+├── add_rating/
+│   └── addrating_<run_id>.log
+└── scraper/
+    ├── movie_genres.yaml
+    └── scraper_ignored_dirs.yaml
+```
+
+On start the directory is migrated once from the old flat layout (configs
+move into their module folder) and missing bundled defaults are copied in.
+You can edit the YAML files from the web UI or directly:
 
 - `ignored_files.yaml` -- filenames to skip
 - `ignored_dirs.yaml` -- directories to skip

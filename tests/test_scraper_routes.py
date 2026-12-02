@@ -175,7 +175,7 @@ def test_genres_roundtrip(routes):
 
     saved = ["drama", "komödie"]
     assert client.put("/api/scraper/genres", json={"genres": saved}).status_code == 204
-    genres_file = tmp_path / "movie_genres.yaml"
+    genres_file = tmp_path / "scraper" / "movie_genres.yaml"
     assert genres_file.read_text(encoding="utf-8") == (
         "movie_genres:\n  - drama\n  - komödie\n"
     )
@@ -184,7 +184,7 @@ def test_genres_roundtrip(routes):
 
 def test_ignored_dirs_roundtrip(routes):
     client, tmp_path, _release, _started = routes
-    dedup_file = tmp_path / "ignored_dirs.yaml"
+    dedup_file = tmp_path / "dedup" / "ignored_dirs.yaml"
     dedup_file.write_text("keep: me\n", encoding="utf-8")
 
     assert client.get("/api/scraper/ignored-dirs").json()["dirs"] == []
@@ -192,7 +192,7 @@ def test_ignored_dirs_roundtrip(routes):
         "/api/scraper/ignored-dirs", json={"dirs": ["@eaDir", "Sample"]}
     ).status_code == 204
 
-    scraper_file = tmp_path / "scraper_ignored_dirs.yaml"
+    scraper_file = tmp_path / "scraper" / "scraper_ignored_dirs.yaml"
     text = scraper_file.read_text(encoding="utf-8")
     assert text.startswith("# Vom Scraper ignorierte Verzeichnisse")
     assert client.get("/api/scraper/ignored-dirs").json()["dirs"] == ["@eaDir", "Sample"]

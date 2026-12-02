@@ -17,6 +17,72 @@ _LOG_INCLUDE_CACHE_KEY = "__log_include_terms__"
 # avior-go MongoDB instance. Override with AVIOR_GO_MONGO_URL.
 DEFAULT_AVIOR_GO_MONGO_URL = "mongodb://192.168.178.75:27017"
 
+# Bundled YAML configs grouped by owning module.
+_MODULE_FILES = {
+    "ignored_files.yaml": "dedup",
+    "ignored_dirs.yaml": "dedup",
+    "semantic_prefixes.yaml": "dedup",
+    "suffixes.yaml": "dedup",
+    "episode_keywords.yaml": "dedup",
+    "series_marker_scores.yaml": "dedup",
+    "path_suggestions.yaml": "dedup",
+    "searchmove_paths.yaml": "searchmove",
+    "searchmove_templates.yaml": "searchmove",
+    "searchmove_ignored_dirs.yaml": "searchmove",
+}
+
+
+def module_dir(module: str, *, create: bool = True) -> Path:
+    """Return ``<config_dir>/<module>``; created on demand unless disabled."""
+    path = _resolve_config_dir() / module
+    if create:
+        path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def _config_path(filename: str) -> Path:
+    """Resolve a bundled config file inside its module directory.
+
+    Falls back to the flat location for the bundled package directory (no env
+    var set) and for data directories that were never migrated.
+    """
+    base = _resolve_config_dir()
+    module = _MODULE_FILES.get(filename)
+    if module is None:
+        return base / filename
+    candidate = base / module / filename
+    if candidate.exists():
+        return candidate
+    legacy = base / filename
+    if legacy.exists():
+        return legacy
+    return candidate
+
+
+def _migrate_flat_files(target: Path) -> None:
+    """Move configs from the old flat layout into their module directories."""
+    for filename, module in _MODULE_FILES.items():
+        legacy = target / filename
+        if not legacy.is_file():
+            continue
+        dest_dir = target / module
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        dest = dest_dir / filename
+        if not dest.exists():
+            legacy.replace(dest)
+
+
+def _seed_bundled_files(target: Path) -> None:
+    for filename, module in _MODULE_FILES.items():
+        source = _BUNDLED_DIR / filename
+        if not source.is_file():
+            continue
+        dest_dir = target / module
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        dest = dest_dir / filename
+        if not dest.exists():
+            shutil.copy2(source, dest)
+
 
 def _resolve_config_dir() -> Path:
     """Return the active config directory, initialising from defaults if needed."""
@@ -28,11 +94,8 @@ def _resolve_config_dir() -> Path:
     if env:
         target = Path(env)
         target.mkdir(parents=True, exist_ok=True)
-        # Seed with bundled defaults if the directory is empty
-        for yaml_file in _BUNDLED_DIR.glob("*.yaml"):
-            dest = target / yaml_file.name
-            if not dest.exists():
-                shutil.copy2(yaml_file, dest)
+        _migrate_flat_files(target)
+        _seed_bundled_files(target)
         _CONFIG_DIR = target
     else:
         _CONFIG_DIR = _BUNDLED_DIR
@@ -42,7 +105,7 @@ def _resolve_config_dir() -> Path:
 
 def _load_yaml(filename: str) -> Any:
     if filename not in _cache:
-        with open(_resolve_config_dir() / filename, "r", encoding="utf-8") as f:
+        with open(_config_path(filename), "r", encoding="utf-8") as f:
             _cache[filename] = yaml.safe_load(f)
     return _cache[filename]
 
@@ -104,6 +167,11 @@ def episode_keep_keywords_years() -> list[str]:
 def config_dir() -> Path:
     """Return the directory containing the YAML config files."""
     return _resolve_config_dir()
+
+
+def config_path(name: str) -> Path:
+    """Absolute path of a named bundled config inside its module directory."""
+    return _config_path(config_files()[name])
 
 
 def config_files() -> dict[str, str]:

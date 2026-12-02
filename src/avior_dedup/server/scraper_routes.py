@@ -100,9 +100,9 @@ def _run(run_id: int, source_dir: str, output_file: str, flags: list[str]) -> No
                 "APP_COMMIT": os.getenv("GIT_HASH", ""),
             }
             # The library looks for movie_genres.yaml in the scanned directory
-            # and then in ./; run from the config dir so the app-wide genre
-            # override applies to every scan without touching the media share.
-            run_cwd = str(config.config_dir())
+            # and then in ./; run from the module's config directory so the
+            # app-wide genre override applies without touching the media share.
+            run_cwd = str(config.module_dir("scraper"))
             try:
                 proc = subprocess.Popen(
                     args,
@@ -285,12 +285,12 @@ async def delete_scraper_source_dir(dir_id: int) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Genres (<config_dir>/movie_genres.yaml)
+# Genres (<config_dir>/scraper/movie_genres.yaml)
 # ---------------------------------------------------------------------------
 
-def _genres_file() -> str:
+def _genres_file(create: bool = True) -> str:
     """App-wide genre override; the CLI reads it via its working directory."""
-    return str(config.config_dir() / "movie_genres.yaml")
+    return str(config.module_dir("scraper", create=create) / "movie_genres.yaml")
 
 
 def _parse_genres(text: str) -> list[str]:
@@ -309,7 +309,7 @@ def _parse_genres(text: str) -> list[str]:
 @router.get("/genres")
 async def get_scraper_genres() -> dict[str, list[str]]:
     """Return the keyword list used for genre matching."""
-    path = _genres_file()
+    path = _genres_file(create=False)
     try:
         with open(path, "r", encoding="utf-8") as handle:
             entries = _parse_genres(handle.read())
@@ -341,11 +341,11 @@ async def put_scraper_genres(body: GenresUpdate) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Ignored directories (<config_dir>/scraper_ignored_dirs.yaml)
+# Ignored directories (<config_dir>/scraper/scraper_ignored_dirs.yaml)
 # ---------------------------------------------------------------------------
 
-def _ignored_dirs_file() -> str:
-    return str(config.config_dir() / IGNORED_DIRS_FILE)
+def _ignored_dirs_file(create: bool = True) -> str:
+    return str(config.module_dir("scraper", create=create) / IGNORED_DIRS_FILE)
 
 
 def _parse_ignored_dirs(text: str) -> list[str]:
@@ -364,7 +364,7 @@ def _parse_ignored_dirs(text: str) -> list[str]:
 async def get_scraper_ignored_dirs() -> dict[str, list[str]]:
     """Return the saved ignored-directory entries."""
     try:
-        with open(_ignored_dirs_file(), "r", encoding="utf-8") as handle:
+        with open(_ignored_dirs_file(create=False), "r", encoding="utf-8") as handle:
             return {"dirs": _parse_ignored_dirs(handle.read())}
     except (OSError, UnicodeDecodeError):
         return {"dirs": []}

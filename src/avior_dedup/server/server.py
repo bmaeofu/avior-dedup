@@ -445,8 +445,7 @@ async def get_config(name: str) -> Any:
     """Return parsed YAML config by name."""
     if name not in _VALID_CONFIG_NAMES:
         raise HTTPException(status_code=404, detail=f"Unknown config '{name}'")
-    filename = config.config_files()[name]
-    path = config.config_dir() / filename
+    path = config.config_path(name)
     with open(path, "r", encoding="utf-8") as fh:
         return yaml.safe_load(fh)
 
@@ -456,8 +455,7 @@ async def put_config(name: str, body: ConfigUpdate) -> None:
     """Overwrite a YAML config file and reload the in-memory cache."""
     if name not in _VALID_CONFIG_NAMES:
         raise HTTPException(status_code=404, detail=f"Unknown config '{name}'")
-    filename = config.config_files()[name]
-    path = config.config_dir() / filename
+    path = config.config_path(name)
     with open(path, "w", encoding="utf-8") as fh:
         yaml.dump(body.content, fh, allow_unicode=True)
     config.reload()
