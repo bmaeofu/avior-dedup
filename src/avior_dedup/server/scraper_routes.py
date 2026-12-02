@@ -12,7 +12,6 @@ from __future__ import annotations
 import asyncio
 import json
 import os
-import sqlite3
 import subprocess
 import sys
 import threading
@@ -24,6 +23,7 @@ from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
 
 from avior_dedup import config
 from avior_dedup.server import history
+from avior_dedup.server import source_dirs
 from avior_dedup.server.schemas import (
     GenresUpdate,
     IgnoredDirsUpdate,
@@ -257,7 +257,7 @@ async def get_scraper_info() -> dict[str, Any]:
 @router.get("/source-dirs")
 async def get_scraper_source_dirs() -> dict[str, list[dict[str, Any]]]:
     """Return saved source directories."""
-    return {"dirs": history.list_source_dirs("scraper")}
+    return {"dirs": source_dirs.list_source_dirs("scraper")}
 
 
 @router.post("/source-dirs", status_code=201)
@@ -267,15 +267,15 @@ async def add_scraper_source_dir(body: SourceDirCreate) -> dict[str, Any]:
     if not path:
         raise HTTPException(status_code=400, detail="path is required")
     try:
-        return {"dir": history.add_source_dir("scraper", path)}
-    except sqlite3.IntegrityError:
+        return {"dir": source_dirs.add_source_dir("scraper", path)}
+    except ValueError:
         raise HTTPException(status_code=409, detail="Path already saved")
 
 
 @router.delete("/source-dirs/{dir_id}", status_code=204)
 async def delete_scraper_source_dir(dir_id: int) -> None:
     """Remove a saved source directory."""
-    if not history.delete_source_dir("scraper", dir_id):
+    if not source_dirs.delete_source_dir("scraper", dir_id):
         raise HTTPException(status_code=404, detail="Entry not found")
 
 

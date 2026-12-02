@@ -228,10 +228,12 @@ module:
 │   ├── searchmove_templates.yaml
 │   └── searchmove_ignored_dirs.yaml
 ├── add_rating/
-│   └── addrating_<run_id>.log
+│   ├── addrating_<run_id>.log
+│   └── source_dirs.yaml
 └── scraper/
     ├── movie_genres.yaml
-    └── scraper_ignored_dirs.yaml
+    ├── scraper_ignored_dirs.yaml
+    └── source_dirs.yaml
 ```
 
 On start the directory is migrated once from the old flat layout (configs
@@ -243,6 +245,11 @@ You can edit the YAML files from the web UI or directly:
 - `suffixes.yaml` -- file suffixes and video extensions
 - `episode_keywords.yaml` -- keywords that prevent episode number stripping in semantic mode; these safeguards remain active with distinct-episode filtering
 - `path_suggestions.yaml` -- directory suggestions for the web UI dropdowns
+
+Saved source directories of the Add Rating and Scraper forms live in the
+per-module `source_dirs.yaml` files, same style as `path_suggestions.yaml`.
+On start, rows previously stored in `run_history.sqlite` are moved there once
+and the `source_dirs` tables are dropped.
 
 When `--require-identical-nfo-year` is enabled, recordings with known NFO years
 must have the same year. Recordings without an NFO year remain eligible for

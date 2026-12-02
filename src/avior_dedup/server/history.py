@@ -34,14 +34,6 @@ CREATE TABLE IF NOT EXISTS run_log (
     created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_run_log_run ON run_log (run_id, id);
-
-CREATE TABLE IF NOT EXISTS source_dirs (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    module TEXT NOT NULL,
-    path TEXT NOT NULL,
-    created_at TEXT NOT NULL,
-    UNIQUE(module, path)
-);
 """
 
 
@@ -60,28 +52,13 @@ def _connect() -> sqlite3.Connection:
     return conn
 
 
-def _migrate_legacy_source_dirs(conn: sqlite3.Connection) -> None:
-    """Move rows from the add_rating-only table into the shared store."""
-    row = conn.execute(
-        "SELECT name FROM sqlite_master WHERE type='table' AND name='add_rating_source_dirs'"
-    ).fetchone()
-    if row is None:
-        return
-    conn.execute(
-        "INSERT OR IGNORE INTO source_dirs (module, path, created_at) "
-        "SELECT 'add_rating', path, created_at FROM add_rating_source_dirs"
-    )
-    conn.execute("DROP TABLE add_rating_source_dirs")
-
-
 def init_db() -> None:
-    """Create the schema, migrate legacy tables and mark orphaned runs failed.
+    """Create the schema and mark orphaned 'running' runs as failed.
 
     The runner state lives only in memory, so any run still marked 'running'
     at server start belongs to a process that is gone.
     """
     with _connect() as conn:
-        _migrate_legacy_source_dirs(conn)
         conn.execute(
             "UPDATE runs SET status='failed', finished_at=? WHERE status='running'",
             (_now(),),
@@ -217,33 +194,4 @@ def list_result_lines(patterns: list[str]) -> list[dict[str, Any]]:
     return [{"run_id": r["run_id"], "line": r["line"]} for r in rows]
 
 
-# ---------------------------------------------------------------------------
-# per-module source-directory suggestions
-# ---------------------------------------------------------------------------
 
-def add_source_dir(module: str, path: str) -> dict[str, Any]:
-    """Insert a source directory; a duplicate raises sqlite3.IntegrityError."""
-    with _connect() as conn:
-        cur = conn.execute(
-            "INSERT INTO source_dirs (module, path, created_at) VALUES (?, ?, ?)",
-            (module, path, _now()),
-        )
-        return {"id": int(cur.lastrowid), "path": path}
-
-
-def list_source_dirs(module: str) -> list[dict[str, Any]]:
-    """Return saved source directories for one module ordered by id."""
-    with _connect() as conn:
-        rows = conn.execute(
-            "SELECT id, path FROM source_dirs WHERE module = ? ORDER BY id", (module,)
-        ).fetchall()
-    return [{"id": r["id"], "path": r["path"]} for r in rows]
-
-
-def delete_source_dir(module: str, dir_id: int) -> bool:
-    """Delete a saved source directory. Returns True when a row was removed."""
-    with _connect() as conn:
-        cur = conn.execute(
-            "DELETE FROM source_dirs WHERE module = ? AND id = ?", (module, dir_id)
-        )
-        return cur.rowcount > 0

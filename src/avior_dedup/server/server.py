@@ -48,6 +48,7 @@ from avior_dedup.server.scraper_routes import (
 from avior_dedup.server.searchmove_routes import router as searchmove_router
 from avior_dedup.server.searchmove_routes import start_searchmove_job as _start_searchmove_job
 from avior_dedup.server import history
+from avior_dedup.server import source_dirs
 
 
 @dataclass
@@ -558,6 +559,7 @@ def run() -> None:
     reload = os.getenv("AVIOR_DEDUP_RELOAD", "").lower() in ("1", "true", "yes")
     try:
         history.init_db()
+        source_dirs.migrate_from_history()
     except Exception as exc:  # noqa: BLE001
         print(f"[avior-dedup] WARN: could not initialise run history: {exc}")
     print(f"[avior-dedup] Starting server (commit: {GIT_HASH})")
