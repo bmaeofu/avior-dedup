@@ -81,6 +81,23 @@ def _migrate_flat_files(target: Path) -> None:
             legacy.replace(dest)
 
 
+def _migrate_runtime_logs(target: Path) -> None:
+    """Move add-rating logs written to the config root into add_rating/."""
+    dest_dir = target / "add_rating"
+    for legacy in target.glob("addrating_*.log"):
+        if not legacy.is_file():
+            continue
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        dest = dest_dir / legacy.name
+        if dest.exists():
+            continue
+        try:
+            legacy.replace(dest)
+        except OSError:
+            # Keep the old file in place rather than losing it.
+            pass
+
+
 def _seed_bundled_files(target: Path) -> None:
     for filename, module in _MODULE_FILES.items():
         source = _BUNDLED_DIR / filename
@@ -104,6 +121,7 @@ def _resolve_config_dir() -> Path:
         target = Path(env)
         target.mkdir(parents=True, exist_ok=True)
         _migrate_flat_files(target)
+        _migrate_runtime_logs(target)
         _seed_bundled_files(target)
         _CONFIG_DIR = target
     else:

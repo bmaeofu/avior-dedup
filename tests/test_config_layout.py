@@ -61,3 +61,13 @@ def test_legacy_scraper_files_are_migrated(cfg_dir):
     assert (scraper_dir / "movie_genres.yaml").read_text(encoding="utf-8") == legacy_genres
     assert not (cfg_dir / "scraper_ignored_dirs.yaml").exists()
     assert not (cfg_dir / "movie_genres.yaml").exists()
+
+
+def test_root_addrating_logs_move_into_module_dir(cfg_dir):
+    legacy = cfg_dir / "addrating_7.log"
+    legacy.write_text("log\n", encoding="utf-8")
+
+    add_rating_dir = config.module_dir("add_rating")
+
+    assert (add_rating_dir / "addrating_7.log").read_text(encoding="utf-8") == "log\n"
+    assert not legacy.exists()
