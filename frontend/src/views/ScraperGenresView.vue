@@ -53,7 +53,7 @@ async function save() {
     <v-card-item>
       <v-card-title class="text-none">Genres</v-card-title>
       <v-card-subtitle>
-        Schlüsselwörter für die Genre-Erkennung (movie_genres.yaml im Media-Verzeichnis).
+        Schlüsselwörter für die Genre-Erkennung (movie_genres.yaml im Config-Verzeichnis).
       </v-card-subtitle>
     </v-card-item>
     <v-divider />
