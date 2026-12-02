@@ -102,6 +102,20 @@ class SearchMoveResult(BaseModel):
 
 
 # ---------------------------------------------------------------------------
+# Add Rating schemas
+# ---------------------------------------------------------------------------
+
+class AddRatingRequest(BaseModel):
+    source_dir: str
+    output_file: str = "rating_output.txt"
+    flags: list[str] = Field(default_factory=list)
+
+
+class SourceDirCreate(BaseModel):
+    path: str
+
+
+# ---------------------------------------------------------------------------
 # Shared schemas
 # ---------------------------------------------------------------------------
 

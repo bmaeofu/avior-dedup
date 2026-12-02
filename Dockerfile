@@ -46,7 +46,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /
 # Komodo reicht einen GitHub-Token als Build-Arg GIT_TOKEN durch (nur zur
 # Build-Zeit, landet nicht im finalen Image). Der Token wird URL-encoded in
 # die pip-git-URL eingebettet, damit Sonderzeichen nicht brechen.
-ARG MOVIE_NFO_LIB_REF=v1.0.9
+ARG MOVIE_NFO_LIB_REF=v1.0.80
 ARG GIT_TOKEN
 RUN if [ -z "$GIT_TOKEN" ]; then \
       echo "FEHLER: Build-Arg GIT_TOKEN ist leer. In Komodo Stack-Environment setzen."; \
@@ -57,6 +57,9 @@ RUN if [ -z "$GIT_TOKEN" ]; then \
  && echo "Klon-Zugriff auf movie_nfo_lib OK" \
  && pip install --no-cache-dir --progress-bar off "movie-metadata @ git+https://x-access-token:${TOKEN_URLENC}@github.com/bmaeofu/movie_nfo_lib@${MOVIE_NFO_LIB_REF}" \
  && unset TOKEN_URLENC
+
+# Expose the pinned library ref to the running app (add_rating info header).
+ENV MOVIE_NFO_LIB_REF=${MOVIE_NFO_LIB_REF}
 
 COPY pyproject.toml ./
 COPY src/ ./src/

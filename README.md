@@ -91,6 +91,37 @@ uv run avior-dedup-server   # API + frontend on port 8642
 
 You get a job form with all the CLI options as proper controls, live progress over WebSocket, results with action stats, and a config editor for the YAML files. Supports light and dark mode.
 
+The UI hosts three modules: duplicate cleanup (**Dedup**), content-based file
+operations (**Search & Move**) and NFO ratings/plot updates (**Add Rating**).
+
+### Add Rating
+
+The Add Rating module updates `.nfo` files in a recording library: it verifies
+year/country against the recorder `.txt`/`.log`, fetches TMDb/OMDb ratings,
+optionally compares plots with an LLM, updates score tags and can rescrape
+metadata and artwork. All metadata, API, LLM and XML work comes from the pinned
+`movie_metadata` library.
+
+```bash
+uv run avior-add-rating /media/films /media/films/rating_output.txt \
+  --print-score --use-plot-similarity
+```
+
+The CLI accepts the same flags as the original add_rating app. In the web UI,
+open **Add Rating → New run**, choose a source directory and the flags; the run
+appears under **Add Rating → Runs** with live output and can be repeated with
+the same parameters.
+
+Output stays in the media tree: `rating_output[_NNN].txt` in the source
+directory and `<name>.plot.txt` beside the media file. The global log goes to
+`<config_dir>/addrating_<run_id>.log`. History is stored in the shared
+`run_history.sqlite` with `module='add_rating'`; only one add-rating job runs at
+a time.
+
+Required environment for add-rating jobs: `TMDB_API_KEY`. The optional
+`OMDB_API_KEY` and `OLLAMA_*` variables are passed through to the library.
+
+
 ### Docker
 
 A combined image bundles the frontend and backend. Config files are seeded into the mounted volume on first start.
@@ -116,6 +147,10 @@ services:
 | `AVIOR_DEDUP_PORT` | `8642` | Server port |
 | `AVIOR_DEDUP_CONFIG_DIR` | `/config` | Config directory (mounted volume) |
 | `AVIOR_GO_MONGO_URL` | `mongodb://192.168.178.75:27017` | avior-go MongoDB instance (`log_include` terms) |
+| `TMDB_API_KEY` | – | Required to start Add Rating jobs |
+| `OMDB_API_KEY` | – | Add Rating ratings from OMDb |
+| `OLLAMA_BASE_URL`, `OLLAMA_MODEL`, `OLLAMA_MODEL_FALLBACK` | – | Add Rating LLM plot comparison |
+| `OLLAMA_REASONING_EFFORT`, `OLLAMA_NUM_CTX` | – | Add Rating LLM request options |
 
 ```bash
 docker compose up -d
@@ -165,8 +200,11 @@ src/avior_dedup/
 │   ├── normalize.py    # Filename normalization
 │   ├── suffix.py       # Suffix matching
 │   └── models.py       # FileRecord, MoveAction
+├── searchmove/         # Content-based search & move module
+├── add_rating/         # NFO ratings/plot/scrape module (movie_metadata)
 └── server/             # Web interface
     ├── server.py       # FastAPI + WebSocket progress
+    ├── addrating_routes.py  # Add Rating jobs, log stream, source dirs
     ├── schemas.py      # Pydantic models
     └── progress.py     # Thread-safe progress reporter
 ```

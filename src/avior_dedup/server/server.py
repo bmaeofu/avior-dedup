@@ -26,6 +26,7 @@ from avior_dedup.dedup.scanner import find_duplicates
 from avior_dedup.permissions import apply_runtime_umask, ensure_output_permissions
 from avior_dedup.server.progress import JobCancelled, ProgressReporter
 from avior_dedup.server.schemas import (
+    AddRatingRequest,
     ConfigUpdate,
     JobRequest,
     JobResult,
@@ -33,6 +34,11 @@ from avior_dedup.server.schemas import (
     ProgressSnapshot,
     RerunRequest,
     SearchMoveRequest,
+)
+from avior_dedup.server.addrating_routes import (
+    next_free_output_file,
+    router as addrating_router,
+    start_add_rating_job as _start_add_rating_job,
 )
 from avior_dedup.server.searchmove_routes import router as searchmove_router
 from avior_dedup.server.searchmove_routes import start_searchmove_job as _start_searchmove_job
@@ -56,6 +62,9 @@ _executor = ThreadPoolExecutor(max_workers=4)
 
 # Register Search & Move routes (independent job storage)
 app.include_router(searchmove_router)
+
+# Register Add Rating routes (independent job storage)
+app.include_router(addrating_router)
 
 
 # ---------------------------------------------------------------------------
@@ -376,6 +385,12 @@ async def rerun_from_history(run_id: int, body: RerunRequest) -> dict[str, str]:
         return {"job_id": _start_dedup_job(JobRequest(**params))}
     if run["module"] == "searchmove":
         return {"job_id": _start_searchmove_job(SearchMoveRequest(**params))}
+    if run["module"] == "add_rating":
+        params.pop("log_file", None)
+        params["output_file"] = next_free_output_file(
+            params["source_dir"], params.get("output_file") or "rating_output.txt"
+        )
+        return {"job_id": str(_start_add_rating_job(AddRatingRequest(**params)))}
     raise HTTPException(status_code=400, detail=f"Unknown module: {run['module']}")
 
 

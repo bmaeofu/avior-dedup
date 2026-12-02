@@ -9,6 +9,10 @@ export default defineConfig({
   ],
   server: {
     proxy: {
+      '/api/addrating/ws': {
+        target: 'http://127.0.0.1:8642',
+        ws: true,
+      },
       '/api/searchmove/ws': {
         target: 'http://127.0.0.1:8642',
         ws: true,

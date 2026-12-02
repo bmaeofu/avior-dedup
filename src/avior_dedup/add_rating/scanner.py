@@ -1,0 +1,383 @@
+"""add_rating-ui.scanner — extracted from add_rating.py.
+
+Contains: search_path, run_log_description_selftest. Processing logic unchanged.
+"""
+
+# -*- coding: utf-8 -*-
+import argparse
+import os
+import hashlib
+from dataclasses import dataclass, replace
+from datetime import datetime
+import xml.etree.ElementTree as ET
+import re
+import time
+from typing import Any
+import sys
+from difflib import SequenceMatcher
+import unicodedata
+import difflib
+import threading
+from openai import OpenAI
+import logging
+
+# --- movie_metadata shared library imports ---
+from movie_metadata.config import (
+    APILimitReachedException, OMDB_API_KEY, TRAKT_KEY,
+    DEEPMODEL, FASTMODEL, LLM_TIMEOUT, DEBUG_LLM_SELECTION,
+    max_tokens_fast, max_tokens_deep_expl, RunConfig,
+)
+from movie_metadata.text_utils import (
+    read_text, has_min_words, normalize_title, similarity,
+    parse_runtime, extract_description, add_title_candidate,
+)
+from movie_metadata.metadata import (
+    COUNTRY_HINT_PATTERN, split_country_list_simple as _split_country_list_simple,
+    split_country_list, canonical_country_keys, build_country_variants,
+    normalize_country_shorthand_text, extract_txt_metadata,
+    extract_txt_meta_year_and_countries, extract_log_meta_year_and_countries,
+    is_probably_episode_filename, country_map, country_shorthand_map,
+    _extract_log_metadata,
+)
+from movie_metadata.apis import (
+    get_best_tmdb_plot,
+    search_tmdb_by_title, fetch_tmdb_movie_bundle,
+    fetch_omdb_imdb_data,
+)
+from movie_metadata.llm import (
+    CLIENTS, PREFERRED, FALLBACK, client, active_client_key,
+    ensure_llm_preflight, get_client_for_call, run_llm,
+    run_llm_with_retries, smart_compare, smart_compare_cached,
+    compare_nfo_with_external, has_meaningful_content,
+    write_plot_comparison_file, extract_score_and_expl,
+    SYSTEM_PROMPT_INITIAL, FAST_PROMPT, DEEP_PROMPT, DEEP_PROMPT_SCORE_ONLY,
+)
+from movie_metadata.nfo_xml import (
+    etree_indent, write_xml_tree, persist_nfo_and_refresh,
+    insert_ratings_after_originaltitle, upsert_rating,
+    set_tag_text, get_or_create_tag, set_default_to_highest_votes,
+    update_nfo_updated_date, build_nfo_root_from_tmdb_detail,
+    load_and_populate_nfo_from_template, get_template_tag_order,
+    find_insert_index_before_fileinfo, find_insert_index_by_template,
+    STATUS_TAGS_AT_END,
+    dedupe_ratings_by_name, get_rating,
+)
+from movie_metadata.candidates import (
+    search_tmdb_candidates_for_titles,
+    find_matching_candidate_with_year_fallback,
+    find_matching_candidate_by_title_contains_plot_fallback,
+    find_matching_candidate_single_query,
+)
+
+
+
+
+from .processing import addrating2xmlfile
+from .helpers import _remove_xml_tags
+
+md_candidates = [
+    ".txt", ".log", ".mp2", ".mp4", ".mkv", ".ts", ".nfo",
+    ".mp2.log", ".mpg.log", ".mkv.log", ".plot.txt",
+    "-fanart.jpg", "-poster.jpg", "-landscape.jpg", "-thumb.jpg",
+    ".mp4.INFO.log", ".mp2.INFO.log", ".ts.INFO.log", ".mkv.INFO.log",
+]
+VIDEO_SUFFIXES = [".mkv", ".ts", ".mpg", ".mp4"]
+def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file: str | None = None):
+    """Search for .nfo files in source_dir and optionally recurse into subdirectories."""
+
+    if cfg is None:
+        cfg = RunConfig()
+
+    def _normalize_ignored_dir_entry(value):
+        entry = (value or '').strip().strip('"\'')
+        if not entry:
+            return None
+        entry = entry.replace('/', os.sep).replace('\\', os.sep).strip()
+        entry = entry.strip(os.sep)
+        return entry.casefold() if entry else None
+
+    def _load_ignored_directories(base_dir):
+        script_dir = os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else os.getcwd()
+        candidate_paths = []
+        for candidate in (
+            os.path.join(base_dir, 'ignored_dirs.yaml'),
+            os.path.join(script_dir, 'ignored_dirs.yaml'),
+            os.path.join(os.getcwd(), 'ignored_dirs.yaml'),
+        ):
+            normalized_candidate = os.path.normcase(os.path.abspath(candidate))
+            if normalized_candidate not in candidate_paths:
+                candidate_paths.append(normalized_candidate)
+
+        for config_path in candidate_paths:
+            if not os.path.isfile(config_path):
+                continue
+
+            ignored = set()
+            try:
+                with open(config_path, 'r', encoding='utf-8') as handle:
+                    for raw_line in handle:
+                        line = raw_line.strip()
+                        if not line or line.startswith('#'):
+                            continue
+                        if line.startswith('-'):
+                            normalized_entry = _normalize_ignored_dir_entry(line[1:])
+                            if normalized_entry:
+                                ignored.add(normalized_entry)
+                return ignored, config_path
+            except Exception as e:
+                print(f'WARNING: Could not read ignored directories config {config_path}: {e}')
+                return set(), config_path
+
+        return set(), None
+
+    def _is_ignored_directory(dir_path, base_dir, ignored_directories):
+        if not ignored_directories:
+            return False
+
+        dir_name = os.path.basename(dir_path).strip().casefold()
+        if dir_name in ignored_directories:
+            return True
+
+        try:
+            relative_dir = os.path.relpath(dir_path, base_dir)
+        except ValueError:
+            relative_dir = dir_name
+        relative_dir = relative_dir.replace('/', os.sep).replace('\\', os.sep).strip(os.sep).casefold()
+        return relative_dir in ignored_directories
+    
+    # Validiere source_dir
+    if not os.path.exists(source_dir):
+        print(f'ERROR: Source directory does not exist: {source_dir}')
+        return
+    
+    if not os.path.isdir(source_dir):
+        print(f'ERROR: Source path is not a directory: {source_dir}')
+        return
+    
+    # Erstelle Verzeichnisse falls nötig
+    try:
+        output_dir = os.path.dirname(os.path.abspath(output_file))
+        if output_dir:
+            os.makedirs(output_dir, exist_ok=True)
+        
+        # log_path ist standardmäßig im source_dir; containerisierte Aufrufe
+        # können ihn über log_file nach /data umleiten (verhindert Root-Ownership
+        # bzw. Schreibrechte-Probleme im Media-Share).
+        log_path = log_file if log_file else os.path.join(source_dir, 'addrating_log.txt')
+        
+    except Exception as e:
+        print(f'ERROR: Cannot create directories: {e}')
+        return
+
+    ignored_directories, ignored_config_path = _load_ignored_directories(source_dir)
+    
+    header = 'Datum: ' + datetime.now().strftime('%Y-%m-%d %H:%M:%S') + '\n'
+    
+    # Öffne Dateien mit Fehlerbehandlung
+    try:
+        with open(output_file, 'a', encoding='utf-8') as outfile:
+            try:
+                with open(log_path, 'a', encoding='utf-8') as log_file:
+                    outfile.write(header)
+                    log_file.write(header)
+
+                    if ignored_config_path:
+                        config_msg = (
+                            f'IGNORED DIRECTORIES CONFIG: {ignored_config_path} '
+                            f'({len(ignored_directories)} entries)'
+                        )
+                        print(config_msg)
+                        outfile.write(config_msg + '\n')
+                        log_file.write(config_msg + '\n')
+                    
+                    # Verarbeite .nfo Dateien
+                    processed_count = 0
+                    if cfg.recursive:
+                        dir_iter = os.walk(source_dir)
+                    else:
+                        try:
+                            top_files = [f for f in os.listdir(source_dir) if os.path.isfile(os.path.join(source_dir, f))]
+                        except Exception as e:
+                            print(f'ERROR: Cannot list source directory {source_dir}: {e}')
+                            return
+                        dir_iter = [(source_dir, [], top_files)]
+
+                    for root_dir, dirs, files in dir_iter:
+                        if cfg.recursive and dirs:
+                            kept_dirs = []
+                            skipped_dirs = []
+                            for directory in dirs:
+                                directory_path = os.path.join(root_dir, directory)
+                                if _is_ignored_directory(directory_path, source_dir, ignored_directories):
+                                    skipped_dirs.append(directory_path)
+                                else:
+                                    kept_dirs.append(directory)
+                            if skipped_dirs:
+                                dirs[:] = kept_dirs
+                                for skipped_dir in skipped_dirs:
+                                    msg = f'SKIP DIRECTORY: {skipped_dir} (ignored_dirs.yaml)'
+                                    print(msg)
+                                    outfile.write(msg + '\n')
+                                    log_file.write(msg + '\n')
+
+                        for file in files:
+                            if file.lower().endswith('.nfo'):
+                                if cfg.clean_nfo_filenames:
+                                    old_name = file
+                                    stem, ext = os.path.splitext(old_name)
+                                    cleaned_stem = re.sub(r'^[\s-]+|[\s-]+$', '', stem)
+
+                                    if cleaned_stem:
+                                        cleaned_name = cleaned_stem + ext
+                                        if cleaned_name != old_name:
+                                            old_base = stem
+                                            new_base = cleaned_stem
+                                            rename_suffixes = list(dict.fromkeys(md_candidates + VIDEO_SUFFIXES))
+
+                                            for suffix in rename_suffixes:
+                                                old_path = os.path.join(root_dir, old_base + suffix)
+                                                new_path = os.path.join(root_dir, new_base + suffix)
+
+                                                if not os.path.exists(old_path):
+                                                    continue
+
+                                                if os.path.exists(new_path):
+                                                    msg = f'SKIP RENAME FILE: target already exists: {new_path}'
+                                                    print(msg)
+                                                    outfile.write(msg + '\n')
+                                                    log_file.write(msg + '\n')
+                                                    continue
+
+                                                try:
+                                                    os.rename(old_path, new_path)
+                                                    msg = f'RENAMED FILE: {old_path} -> {new_path}'
+                                                    print(msg)
+                                                    outfile.write(msg + '\n')
+                                                    log_file.write(msg + '\n')
+                                                except Exception as e:
+                                                    msg = f'ERROR renaming file {old_path}: {e}'
+                                                    print(msg)
+                                                    outfile.write(msg + '\n')
+                                                    log_file.write(msg + '\n')
+
+                                            file = cleaned_name
+
+                                nfo_path = os.path.join(root_dir, file)
+                                filename = os.path.splitext(os.path.basename(nfo_path))[0]
+                                video_exists = False
+                                if cfg.remove_orphan_md:
+                                    for suff in VIDEO_SUFFIXES:
+                                        video_file = os.path.join(root_dir, filename + suff)
+                                        if os.path.exists(video_file):
+                                            video_exists = True
+                                            break  # Video-Datei existiert, MD wird nicht entfernt
+                                    if not video_exists:
+                                        for md_suff in md_candidates:
+                                            md_path = os.path.join(root_dir, filename + md_suff)
+                                            if os.path.exists(md_path):
+                                                try:
+                                                    os.remove(md_path)
+                                                    msg = f'REMOVED ORPHAN MD: {md_path} (no corresponding video files found)'
+                                                    print(msg)
+                                                    outfile.write(msg + '\n')
+                                                    log_file.write(msg + '\n')
+                                                except Exception as e:
+                                                    msg = f'ERROR removing orphan MD {md_path}: {e}'
+                                                    print(msg)
+                                                    outfile.write(msg + '\n')
+                                                    log_file.write(msg + '\n')
+                                try:
+                                    addrating2xmlfile(
+                                        nfo_path,
+                                        outfile,
+                                        log_file,
+                                        cfg
+                                    )
+                                    processed_count += 1
+                                except APILimitReachedException as e:
+                                    error_msg = f'API LIMIT ERREICHT: {e}\nScript wird beendet. Verarbeitete Dateien: {processed_count}\n'
+                                    print(error_msg)
+                                    outfile.write(error_msg)
+                                    log_file.write(error_msg)
+                                    sys.exit(1)
+                                except Exception as e:
+                                    error_msg = f'ERROR processing {nfo_path}: {e}\n'
+                                    print(error_msg)
+                                    outfile.write(error_msg)
+                                    log_file.write(error_msg)
+
+                    summary = f'\nProcessed {processed_count} .nfo files\n'
+                    print(summary)
+                    outfile.write(summary)
+                    log_file.write(summary)
+                    
+            except IOError as e:
+                print(f'ERROR: Cannot open/write log file {log_path}: {e}')
+                return
+                
+    except IOError as e:
+        print(f'ERROR: Cannot open/write output file {output_file}: {e}')
+        return
+
+
+
+def run_log_description_selftest(test_dir):
+    """Run a focused selftest for log description extraction.
+    Fails if extracted descriptions contain technical recorder/encoder lines.
+    """
+    if not os.path.isdir(test_dir):
+        print(f'SELFTEST ERROR: Directory not found: {test_dir}')
+        return False
+
+    log_files = [
+        os.path.join(test_dir, name)
+        for name in os.listdir(test_dir)
+        if name.lower().endswith(('.log', '.mkv.log'))
+    ]
+
+    if not log_files:
+        print(f'SELFTEST ERROR: No .log/.mkv.log files found in: {test_dir}')
+        return False
+
+    base_paths = sorted({
+        os.path.splitext(path)[0].replace('.mkv', '')
+        for path in log_files
+    })
+
+    technical_marker_pattern = re.compile(
+        r'(?:'
+        r'^\d{1,2}:\d{2}:\d{2}\s+(?:start|stop|video:|audio:)|'
+        r'\btotal\s+size\b|\bavior-go\s+info\b|\bvdr-u\b|'
+        r'\boriginalpath:|\brecorded/length:|\bencodeparams:|'
+        r'\bmodule\s+results:|\bencoder\s+info:|\boutputpath:|'
+        r'\bduration:|\bparameters:'
+        r')',
+        re.IGNORECASE | re.MULTILINE
+    )
+
+    passed = 0
+    failed = 0
+    print(f'SELFTEST START: log description extraction in {test_dir}')
+
+    for base_path in base_paths:
+        meta = _extract_log_metadata(base_path) or {}
+        _description = meta.get('description')
+        description = (_description if isinstance(_description, str) else '').strip()
+        file_label = os.path.basename(base_path)
+
+        has_technical_leak = bool(description and technical_marker_pattern.search(description))
+        if has_technical_leak:
+            failed += 1
+            preview = description[:220].replace('\n', ' ')
+            print(f"FAIL: {file_label} - technical lines leaked into description: {preview}")
+        else:
+            passed += 1
+            desc_len = len(description)
+            print(f"PASS: {file_label} - description_len={desc_len}, year={meta.get('year')}, country={meta.get('country')}")
+
+    total = passed + failed
+    print(f'SELFTEST SUMMARY: total={total}, passed={passed}, failed={failed}')
+    return failed == 0
+
+
+

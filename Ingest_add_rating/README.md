@@ -1,7 +1,8 @@
 # Ingest_add_rating — integration package
 
-Everything an agent needs to move **add_rating-ui** into avior-dedup as a separate
-feature module.
+The merge into avior-dedup is implemented: the pipeline lives in
+`src/avior_dedup/add_rating/`, the API under `/api/addrating`, and the Vue views
+under `/addrating`. The documents below remain as the reference for the port.
 
 ## Reading order
 

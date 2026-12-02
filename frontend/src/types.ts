@@ -103,3 +103,26 @@ export interface SearchMoveJobStatus {
   result: SearchMoveResult | null
   error: string | null
 }
+
+// ---------------------------------------------------------------------------
+// Add Rating
+// ---------------------------------------------------------------------------
+
+export interface AddRatingRequest {
+  source_dir: string
+  output_file: string
+  flags: string[]
+}
+
+export interface AddRatingInfo {
+  movie_nfo_lib: string | null
+  ollama_base_url: string | null
+  ollama_model: string | null
+  ollama_model_fallback: string | null
+  llm_models: string
+}
+
+export interface AddRatingSourceDir {
+  id: number
+  path: string
+}

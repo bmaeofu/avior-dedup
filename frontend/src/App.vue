@@ -99,6 +99,20 @@ onMounted(() => {
           title="History"
           to="/searchmove/history"
         />
+
+        <v-divider class="my-1" />
+
+        <v-list-subheader v-show="!rail">Add Rating</v-list-subheader>
+        <v-list-item
+          prepend-icon="mdi-star-plus"
+          title="New run"
+          to="/addrating"
+        />
+        <v-list-item
+          prepend-icon="mdi-format-list-bulleted"
+          title="Runs"
+          to="/addrating/runs"
+        />
       </v-list>
     </v-navigation-drawer>
 

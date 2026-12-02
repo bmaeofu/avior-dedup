@@ -26,6 +26,20 @@ CREATE TABLE IF NOT EXISTS runs (
     summary TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_runs_module ON runs (module, id DESC);
+
+CREATE TABLE IF NOT EXISTS run_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    run_id INTEGER NOT NULL,
+    line TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_run_log_run ON run_log (run_id, id);
+
+CREATE TABLE IF NOT EXISTS add_rating_source_dirs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    path TEXT NOT NULL UNIQUE,
+    created_at TEXT NOT NULL
+);
 """
 
 
@@ -118,17 +132,99 @@ def get_run(run_id: int) -> dict[str, Any] | None:
 
 
 def delete_run(run_id: int) -> bool:
-    """Delete a single run. Returns True when a row was removed."""
+    """Delete a single run and its log lines. Returns True when a row was removed."""
     with _connect() as conn:
         cur = conn.execute("DELETE FROM runs WHERE id = ?", (run_id,))
-        return cur.rowcount > 0
+        removed = cur.rowcount > 0
+        if removed:
+            conn.execute("DELETE FROM run_log WHERE run_id = ?", (run_id,))
+        return removed
 
 
 def clear_runs(module: str | None = None) -> int:
-    """Delete runs (all, or only the given module). Returns the row count removed."""
+    """Delete runs (all, or only the given module) and their log lines."""
     with _connect() as conn:
         if module:
+            conn.execute(
+                "DELETE FROM run_log WHERE run_id IN (SELECT id FROM runs WHERE module = ?)",
+                (module,),
+            )
             cur = conn.execute("DELETE FROM runs WHERE module = ?", (module,))
         else:
+            conn.execute("DELETE FROM run_log")
             cur = conn.execute("DELETE FROM runs")
         return int(cur.rowcount)
+
+
+# ---------------------------------------------------------------------------
+# Run log (captured subprocess output, used by add_rating)
+# ---------------------------------------------------------------------------
+
+def update_params(run_id: int, params: dict[str, Any]) -> None:
+    """Rewrite the stored parameters of a run."""
+    with _connect() as conn:
+        conn.execute(
+            "UPDATE runs SET params = ? WHERE id = ?",
+            (json.dumps(params, ensure_ascii=False), run_id),
+        )
+
+
+def append_run_log(run_id: int, line: str) -> None:
+    """Append one output line for a run."""
+    with _connect() as conn:
+        conn.execute(
+            "INSERT INTO run_log (run_id, line, created_at) VALUES (?, ?, ?)",
+            (run_id, line, _now()),
+        )
+
+
+def list_run_log(run_id: int) -> list[str]:
+    """Return the captured output lines of a run in insertion order."""
+    with _connect() as conn:
+        rows = conn.execute(
+            "SELECT line FROM run_log WHERE run_id = ? ORDER BY id", (run_id,)
+        ).fetchall()
+    return [r["line"] for r in rows]
+
+
+def list_result_lines(patterns: list[str]) -> list[dict[str, Any]]:
+    """Return result-bearing log lines across runs, newest run first."""
+    if not patterns:
+        return []
+    where = " OR ".join("line LIKE ?" for _ in patterns)
+    with _connect() as conn:
+        rows = conn.execute(
+            f"SELECT run_id, line FROM run_log WHERE {where} ORDER BY run_id DESC, id",
+            [f"%{pattern}%" for pattern in patterns],
+        ).fetchall()
+    return [{"run_id": r["run_id"], "line": r["line"]} for r in rows]
+
+
+# ---------------------------------------------------------------------------
+# add_rating source-directory suggestions
+# ---------------------------------------------------------------------------
+
+def add_source_dir(path: str) -> dict[str, Any]:
+    """Insert a source directory; a duplicate raises sqlite3.IntegrityError."""
+    with _connect() as conn:
+        cur = conn.execute(
+            "INSERT INTO add_rating_source_dirs (path, created_at) VALUES (?, ?)",
+            (path, _now()),
+        )
+        return {"id": int(cur.lastrowid), "path": path}
+
+
+def list_source_dirs() -> list[dict[str, Any]]:
+    """Return saved source directories ordered by id."""
+    with _connect() as conn:
+        rows = conn.execute(
+            "SELECT id, path FROM add_rating_source_dirs ORDER BY id"
+        ).fetchall()
+    return [{"id": r["id"], "path": r["path"]} for r in rows]
+
+
+def delete_source_dir(dir_id: int) -> bool:
+    """Delete a saved source directory. Returns True when a row was removed."""
+    with _connect() as conn:
+        cur = conn.execute("DELETE FROM add_rating_source_dirs WHERE id = ?", (dir_id,))
+        return cur.rowcount > 0

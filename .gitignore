@@ -9,6 +9,9 @@ result.txt
 *.mkv
 *.mp4
 
+# TypeScript sources are not video transport streams
+!frontend/src/**/*.ts
+
 # Frontend
 frontend/node_modules/
 frontend/dist/
