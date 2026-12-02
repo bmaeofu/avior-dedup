@@ -29,3 +29,25 @@ def test_custom_name_keeps_stem_and_extension(tmp_path: Path):
     (tmp_path / "movies.txt").write_text("x", encoding="utf-8")
 
     assert Path(next_free_output_file(str(tmp_path), "movies.txt")).name == "movies_001.txt"
+
+
+def test_repeated_retries_count_on_instead_of_stacking(tmp_path: Path):
+    """Retrying a retry must produce _002, not rating_output_001_001.txt."""
+    (tmp_path / "rating_output.txt").write_text("x", encoding="utf-8")
+    (tmp_path / "rating_output_001.txt").write_text("x", encoding="utf-8")
+
+    name = Path(
+        next_free_output_file(str(tmp_path), "rating_output_001.txt")
+    ).name
+
+    assert name == "rating_output_002.txt"
+
+
+def test_counter_like_suffix_without_base_is_kept(tmp_path: Path):
+    """movies_2026.txt is a name, not a retry chain — count from it."""
+    (tmp_path / "movies_2026.txt").write_text("x", encoding="utf-8")
+
+    name = Path(next_free_output_file(str(tmp_path), "movies_2026.txt")).name
+
+    assert name == "movies_2026_001.txt"
+
