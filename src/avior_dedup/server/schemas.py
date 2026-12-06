@@ -119,6 +119,12 @@ class SourceDirCreate(BaseModel):
 # Scraper schemas
 # ---------------------------------------------------------------------------
 
+class MoveTranscodedRequest(BaseModel):
+    kind: str
+    only: str | None = None
+    undo_file: str | None = None
+
+
 class ScraperRequest(BaseModel):
     source_dir: str
     output_file: str = "scraper_output.txt"

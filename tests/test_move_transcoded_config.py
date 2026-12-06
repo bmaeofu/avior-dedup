@@ -1,0 +1,65 @@
+"""Tests for configuration paths and platform-native joining."""
+
+import os
+import tempfile
+import unittest
+from pathlib import Path
+
+# The module config path resolves (and seeds) inside the avior config dir:
+# keep it in a throwaway directory so the checkout is never written.
+os.environ["AVIOR_DEDUP_CONFIG_DIR"] = tempfile.mkdtemp(prefix="avior-movetc-")
+
+from avior_dedup.move_transcoded.config import (
+    default_config_path,
+    load_config,
+    module_data_dir,
+)
+
+
+class TestFixedPaths(unittest.TestCase):
+    def test_module_data_dir_and_config_path(self):
+        self.assertTrue(str(module_data_dir()).endswith("move_transcoded"))
+        config = default_config_path()
+        self.assertTrue(config.endswith(str(Path("move_transcoded") / "config.yaml")))
+        self.assertTrue(os.path.isfile(config))
+
+    def test_log_and_plan_file_keys_load(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "c.yaml")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write('log_file: "custom.log"\nplan_file: "plan.txt"\n')
+            cfg = load_config(path)
+        self.assertEqual(cfg.log_file, "custom.log")
+        self.assertEqual(cfg.plan_file, "plan.txt")
+
+    def test_container_config_uses_linux_runtime_paths(self):
+        cfg = load_config(default_config_path())
+        self.assertEqual(cfg.media_root, "/media")
+        self.assertEqual(cfg.searches_xml, "/dvbms/config/searches.xml")
+        self.assertEqual(cfg.plan_file, "/state/moveplan.txt")
+        self.assertEqual(cfg.log_file, "/state/transfer.log")
+        self.assertEqual(cfg.undo_file, "/state/undo.txt")
+        self.assertEqual(cfg.genres["filme"], "FilmeHD/FilmeHD7")
+        self.assertEqual(cfg.genres["dok"], "DokHD")
+        configured_paths = [
+            cfg.media_root,
+            cfg.searches_xml,
+            cfg.plan_file,
+            cfg.log_file,
+            cfg.undo_file,
+            *cfg.source_dirs.values(),
+            *cfg.genres.values(),
+        ]
+        self.assertTrue(all("\\" not in value for value in configured_paths))
+        self.assertEqual(cfg.tv_dir, os.path.join("/media", "tv"))
+
+    def test_windows_defaults_remain_available_for_cli(self):
+        from avior_dedup.move_transcoded.config import Config
+
+        cfg = Config()
+        self.assertTrue(cfg.media_root.startswith(r"\\"))
+        self.assertTrue(cfg.searches_xml.startswith("C:\\"))
+
+
+if __name__ == "__main__":
+    unittest.main()

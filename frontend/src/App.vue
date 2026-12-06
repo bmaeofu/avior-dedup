@@ -153,6 +153,35 @@ onMounted(() => {
           title="Ignored dirs"
           to="/scraper/ignored-dirs"
         />
+
+        <v-divider class="my-1" />
+
+        <v-list-subheader v-show="!rail">Move Transcoded</v-list-subheader>
+        <v-list-item
+          prepend-icon="mdi-swap-horizontal"
+          title="New run"
+          to="/movetranscoded"
+        />
+        <v-list-item
+          prepend-icon="mdi-format-list-bulleted"
+          title="Runs"
+          to="/movetranscoded/runs"
+        />
+        <v-list-item
+          prepend-icon="mdi-file-tree"
+          title="Plan"
+          to="/movetranscoded/plan"
+        />
+        <v-list-item
+          prepend-icon="mdi-folder-multiple"
+          title="Duplicates"
+          to="/movetranscoded/duplicates"
+        />
+        <v-list-item
+          prepend-icon="mdi-cog"
+          title="Config"
+          to="/movetranscoded/config"
+        />
       </v-list>
     </v-navigation-drawer>
 

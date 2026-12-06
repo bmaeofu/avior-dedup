@@ -32,6 +32,7 @@ from avior_dedup.server.schemas import (
     JobResult,
     JobStatus,
     ProgressSnapshot,
+    MoveTranscodedRequest,
     RerunRequest,
     ScraperRequest,
     SearchMoveRequest,
@@ -43,6 +44,10 @@ from avior_dedup.server.addrating_routes import (
 from avior_dedup.server.scraper_routes import (
     router as scraper_router,
     start_scraper_job as _start_scraper_job,
+)
+from avior_dedup.server.movetranscoded_routes import (
+    router as movetranscoded_router,
+    start_move_transcoded_job as _start_move_transcoded_job,
 )
 from avior_dedup.server.searchmove_routes import router as searchmove_router
 from avior_dedup.server.searchmove_routes import start_searchmove_job as _start_searchmove_job
@@ -73,6 +78,9 @@ app.include_router(addrating_router)
 
 # Register Scraper routes (independent job storage)
 app.include_router(scraper_router)
+
+# Register Move Transcoded routes (independent job storage)
+app.include_router(movetranscoded_router)
 
 
 # ---------------------------------------------------------------------------
@@ -411,6 +419,9 @@ async def rerun_from_history(run_id: int, body: RerunRequest) -> dict[str, str]:
         return {"job_id": str(_start_add_rating_job(AddRatingRequest(**params)))}
     if run["module"] == "scraper":
         return {"job_id": str(_start_scraper_job(ScraperRequest(**dict(run["params"]))))}
+    if run["module"] == "move_transcoded":
+        params.pop("flags", None)  # re-derived on start, not a request field
+        return {"job_id": str(_start_move_transcoded_job(MoveTranscodedRequest(**params)))}
     raise HTTPException(status_code=400, detail=f"Unknown module: {run['module']}")
 
 

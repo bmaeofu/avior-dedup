@@ -1,0 +1,567 @@
+"""Tests for the case-variant duplicate merge (cleanup.py).
+
+Uses an in-memory FS because Windows cannot hold 'ROTE ROSEN' and 'Rote
+Rosen' as two directories — the very reason the bug only shows on Linux.
+"""
+
+import os
+import tempfile
+import unittest
+from pathlib import Path
+
+from avior_dedup.move_transcoded.cleanup import (CONFLICT_DIR, collapse_episode_dirs, duplicate_groups,
+                                     merge_duplicates)
+from avior_dedup.move_transcoded.config import Config
+
+
+class MemFs:
+    """Minimal in-memory filesystem with '/' separators."""
+
+    def __init__(self):
+        self.dirs: set[str] = set()
+        self.files: set[str] = set()
+        self.sizes: dict[str, int] = {}
+
+    def join(self, *parts):
+        return "/".join(p.strip("/") for p in parts if p)
+
+    def dirname(self, path):
+        i = path.rfind("/")
+        return path[:i] if i > 0 else ""
+
+    def basename(self, path):
+        return path.rsplit("/", 1)[-1]
+
+    def listdir(self, path):
+        if path not in self.dirs:
+            raise OSError(f"no such dir: {path}")
+        prefix = path + "/"
+        names = []
+        for entry in list(self.dirs) + list(self.files):
+            if entry.startswith(prefix) and "/" not in entry[len(prefix):]:
+                names.append(entry[len(prefix):])
+        return names
+
+    def isdir(self, path):
+        return path in self.dirs
+
+    def lexists(self, path):
+        return path in self.dirs or path in self.files
+
+    def size(self, path):
+        return self.sizes.get(path, 0) if path in self.files else None
+
+    def scandir(self, path):
+        if path not in self.dirs:
+            raise OSError(f"no such dir: {path}")
+        return [(n, self.join(path, n) in self.dirs) for n in self.listdir(path)]
+
+    # tests may force a shared inode (case-insensitive FS simulation)
+    same_inode = False
+
+    def identity(self, path):
+        if self.same_inode and path in self.dirs:
+            return ("dev", 1)
+        return ("dev", path)
+
+    def makedirs(self, path):
+        parts = path.split("/")
+        for i in range(1, len(parts) + 1):
+            self.dirs.add("/".join(parts[:i]))
+
+    def rename(self, src, dst):
+        if src in self.files:
+            # POSIX semantics: rename overwrites an existing destination —
+            # the merge must prevent ever reaching that case.
+            self.files.discard(src)
+            self.files.add(dst)
+            self.sizes[dst] = self.sizes.pop(src, 0)
+            return
+        raise OSError(f"not a file: {src}")
+
+    def rmdir(self, path):
+        if self.listdir(path):
+            raise OSError(f"dir not empty: {path}")
+        self.dirs.discard(path)
+
+
+def make_cfg(fs: MemFs, roots=("KrimiHD", "SerienHD", "DokHD")) -> Config:
+    cfg = Config(media_root="media", searches_xml="media/searches.xml")
+    cfg.organize_dirs = list(roots)
+    return cfg
+
+
+def add_series_dir(fs: MemFs, root: str, name: str, files):
+    d = fs.join(root, name)
+    fs.makedirs(d)
+    for f in files:
+        p = fs.join(d, f)
+        fs.files.add(p)
+        fs.sizes[p] = len(f)
+
+
+class DuplicateGroupTests(unittest.TestCase):
+    def test_groups_every_root_with_case_variants(self):
+        fs = MemFs()
+        cfg = make_cfg(fs)
+        for root_name in cfg.organize_dirs:
+            root = fs.join(cfg.tv_dir, root_name)
+            fs.makedirs(root)
+            add_series_dir(fs, root, "DAS BAYERISCHE JAHRTAUSEND", ["a.mkv"])
+            add_series_dir(fs, root, "Das bayerische Jahrtausend", ["b.mkv"])
+            add_series_dir(fs, root, "SOKO", ["c.mkv"])  # unique -> no group
+        groups = duplicate_groups([fs.join(cfg.tv_dir, d) for d in cfg.organize_dirs], fs=fs)
+        self.assertEqual(len(groups), 3, groups)
+        for _root, names in groups:
+            self.assertEqual(sorted(names), ["DAS BAYERISCHE JAHRTAUSEND", "Das bayerische Jahrtausend"])
+
+    def test_scaffolding_dirs_are_ignored(self):
+        fs = MemFs()
+        cfg = make_cfg(fs, roots=("SerienHD",))
+        root = fs.join(cfg.tv_dir, "SerienHD")
+        fs.makedirs(root)
+        add_series_dir(fs, root, "DAS BAYERISCHE JAHRTAUSEND", ["a.mkv"])
+        add_series_dir(fs, root, "_merge_conflicts", ["x.mkv"])
+        add_series_dir(fs, root, ".hidden", ["y.mkv"])
+        groups = duplicate_groups([root], fs=fs)
+        self.assertEqual(groups, [])
+
+
+class MergeTests(unittest.TestCase):
+    def setUp(self):
+        self.fs = MemFs()
+        self.cfg = make_cfg(self.fs)
+        self.root_serien = self.fs.join(self.cfg.tv_dir, "SerienHD")
+        self.root_dok = self.fs.join(self.cfg.tv_dir, "DokHD")
+        self.fs.makedirs(self.root_serien)
+        self.fs.makedirs(self.root_dok)
+        # SerienHD: three case variants, one file each
+        add_series_dir(self.fs, self.root_serien, "DAS BAYERISCHE JAHRTAUSEND", ["alt-1.mkv"])
+        add_series_dir(self.fs, self.root_serien, "Das Bayerische Jahrtausend", ["alt-2.mkv"])
+        add_series_dir(self.fs, self.root_serien, "Das bayerische Jahrtausend", ["alt-3.mkv"])
+        # DokHD: another duplicate group (proves all roots are covered)
+        add_series_dir(self.fs, self.root_dok, "TERRA X", ["t1.mkv"])
+        add_series_dir(self.fs, self.root_dok, "Terra X", ["t2.mkv"])
+        self.lines = []
+
+    def test_dry_run_changes_nothing(self):
+        before = (set(self.fs.dirs), set(self.fs.files))
+        summary = merge_duplicates(self.cfg, self.lines.append, apply=False, searches={}, fs=self.fs)
+        self.assertEqual(summary["groups"], 2)
+        self.assertEqual(summary["moved"], 3)  # 2 in SerienHD + 1 in DokHD
+        self.assertEqual((set(self.fs.dirs), set(self.fs.files)), before)
+
+    def test_apply_merges_all_roots_into_one_dir(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            undo = os.path.join(tmp, "merge_undo.txt")
+            summary = merge_duplicates(self.cfg, self.lines.append, apply=True, searches={},
+                                       fs=self.fs, undo_path=undo)
+            content = Path(undo).read_text(encoding="utf-8")
+        self.assertEqual(summary["groups"], 2)
+        self.assertEqual(summary["removed_dirs"], 3)
+        # SerienHD: exactly one dir left, holding all three files
+        serien = [d for d in self.fs.dirs if d.startswith(self.root_serien + "/")]
+        self.assertEqual(serien, [self.fs.join(self.root_serien, "Das bayerische Jahrtausend")])
+        self.assertEqual(sorted(self.fs.listdir(serien[0])), ["alt-1.mkv", "alt-2.mkv", "alt-3.mkv"])
+        # DokHD: exactly one dir left
+        dok = [d for d in self.fs.dirs if d.startswith(self.root_dok + "/")]
+        self.assertEqual(len(dok), 1)
+        self.assertEqual(sorted(self.fs.listdir(dok[0])), ["t1.mkv", "t2.mkv"])
+        # undo log pairs every moved entry: <new-path>|<original-dir>
+        moves = [ln for ln in content.splitlines() if "|" in ln and not ln.startswith("#")]
+        self.assertEqual(len(moves), 3)
+        self.assertTrue(all(ln.split("|", 1)[1] for ln in moves))
+
+    def test_conflicting_name_is_quarantined_not_overwritten(self):
+        # target already holds a same-named file -> conflict, no overwrite
+        add_series_dir(self.fs, self.root_serien, "Das bayerische Jahrtausend", ["alt-1.mkv"])
+        summary = merge_duplicates(self.cfg, self.lines.append, apply=True, searches={}, fs=self.fs)
+        self.assertEqual(summary["conflicts"], 1)
+        quarantined = [f for f in self.fs.files if CONFLICT_DIR in f]
+        self.assertEqual(len(quarantined), 1, quarantined)
+        self.assertTrue(quarantined[0].endswith("alt-1.mkv"))
+        # quarantine sits above the genre roots (hidden under tv), never inside
+        # a root — else PoolIndex/discover_series_dirs would index it
+        self.assertNotIn(self.root_serien + "/", quarantined[0])
+        self.assertTrue(quarantined[0].startswith(self.fs.join(self.cfg.tv_dir, CONFLICT_DIR)))
+        self.assertTrue(CONFLICT_DIR.startswith("."))
+        # both originals survive
+        self.assertIn(self.fs.join(self.root_serien, "Das bayerische Jahrtausend", "alt-1.mkv"),
+                      self.fs.files)
+
+    def test_searches_spelling_wins(self):
+        # searches.xml knows the series as 'SOKO Wien'
+        searches = {"soko wien": "SOKO Wien"}
+        add_series_dir(self.fs, self.root_serien, "soko wien", ["s1.mkv"])
+        add_series_dir(self.fs, self.root_serien, "SOKO WIEN", ["s2.mkv"])
+        merge_duplicates(self.cfg, self.lines.append, apply=True, searches=searches, fs=self.fs)
+        self.assertTrue(self.fs.isdir(self.fs.join(self.root_serien, "SOKO Wien")))
+        self.assertFalse(self.fs.isdir(self.fs.join(self.root_serien, "soko wien")))
+
+
+class OverrideTests(unittest.TestCase):
+    def setUp(self):
+        self.fs = MemFs()
+        self.cfg = make_cfg(self.fs, roots=("DokHD",))
+        self.root = self.fs.join(self.cfg.tv_dir, "DokHD")
+        self.fs.makedirs(self.root)
+        add_series_dir(self.fs, self.root, "DAS BAYERISCHE JAHRTAUSEND", ["a.mkv"])
+        add_series_dir(self.fs, self.root, "Das Bayerische Jahrtausend", ["b.mkv"])
+        add_series_dir(self.fs, self.root, "Das bayerische Jahrtausend", ["c.mkv"])
+        self.lines = []
+
+    def _overrides(self, text: str) -> str:
+        import tempfile
+        p = os.path.join(tempfile.mkdtemp(), "merge_overrides.txt")
+        Path(p).write_text(text, encoding="utf-8")
+        return p
+
+    def test_override_pins_target_spelling(self):
+        path = self._overrides("# pin it\nDas bayerische Jahrtausend = Das Bayerische Jahrtausend\n")
+        summary = merge_duplicates(self.cfg, self.lines.append, apply=True, searches={},
+                                   fs=self.fs, overrides_path=path)
+        self.assertEqual(summary["groups"], 1)
+        self.assertTrue(self.fs.isdir(self.fs.join(self.root, "Das Bayerische Jahrtausend")))
+        self.assertFalse(self.fs.isdir(self.fs.join(self.root, "Das bayerische Jahrtausend")))
+        # all three files are in the pinned dir
+        self.assertEqual(sorted(self.fs.listdir(self.fs.join(self.root, "Das Bayerische Jahrtausend"))),
+                         ["a.mkv", "b.mkv", "c.mkv"])
+
+    def test_override_may_introduce_a_new_name(self):
+        path = self._overrides("Das bayerische Jahrtausend = DER BAYERISCHE JAHRTAUSEND\n")
+        merge_duplicates(self.cfg, self.lines.append, apply=True, searches={}, fs=self.fs,
+                         overrides_path=path)
+        self.assertTrue(self.fs.isdir(self.fs.join(self.root, "DER BAYERISCHE JAHRTAUSEND")))
+
+    def test_unused_override_is_reported(self):
+        path = self._overrides("gibt es nicht = Foo\n")
+        merge_duplicates(self.cfg, self.lines.append, apply=False, searches={}, fs=self.fs,
+                         overrides_path=path)
+        self.assertTrue(any("MERGE OVERRIDE unused" in ln for ln in self.lines), self.lines)
+
+
+class IndistinctInodeTests(unittest.TestCase):
+    def test_shared_inode_aborts_without_touching_anything(self):
+        fs = MemFs()
+        cfg = make_cfg(fs, roots=("DokHD",))
+        root = fs.join(cfg.tv_dir, "DokHD")
+        fs.makedirs(root)
+        add_series_dir(fs, root, "Totally Phenomenal", ["a.mkv"])
+        add_series_dir(fs, root, "totally phenomenal", ["b.mkv"])
+        fs.same_inode = True          # SMB/shfs resolves both to one directory
+        lines = []
+        summary = merge_duplicates(cfg, lines.append, apply=True, searches={}, fs=fs)
+        self.assertEqual(summary["groups"], 0)
+        self.assertEqual(summary["indistinct_groups"], 1)
+        self.assertGreater(summary["errors"], 0)
+        self.assertEqual(summary["moved"], 0)
+        self.assertEqual(summary["removed_dirs"], 0)
+        # nothing was touched
+        self.assertTrue(fs.isdir(fs.join(root, "Totally Phenomenal")))
+        self.assertTrue(fs.isdir(fs.join(root, "totally phenomenal")))
+        self.assertEqual(sorted(fs.listdir(fs.join(root, "Totally Phenomenal"))), ["a.mkv"])
+        self.assertEqual(sorted(fs.listdir(fs.join(root, "totally phenomenal"))), ["b.mkv"])
+        self.assertTrue(any("MERGE ABORT" in ln for ln in lines), lines)
+
+    def test_distinct_inodes_still_merge(self):
+        fs = MemFs()
+        cfg = make_cfg(fs, roots=("DokHD",))
+        root = fs.join(cfg.tv_dir, "DokHD")
+        fs.makedirs(root)
+        add_series_dir(fs, root, "Das Bayerische Jahrtausend", ["a.mkv"])
+        add_series_dir(fs, root, "Das bayerische Jahrtausend", ["b.mkv"])
+        lines = []
+        summary = merge_duplicates(cfg, lines.append, apply=True, searches={}, fs=fs)
+        self.assertEqual(summary["indistinct_groups"], 0)
+        self.assertEqual(summary["groups"], 1)
+        self.assertEqual(summary["moved"], 1)
+        self.assertEqual(len([d for d in fs.dirs if d.startswith(root + "/")]), 1)
+
+
+class ReportTests(unittest.TestCase):
+    def setUp(self):
+        self.fs = MemFs()
+        self.cfg = make_cfg(self.fs, roots=("DokHD",))
+        self.root = self.fs.join(self.cfg.tv_dir, "DokHD")
+        self.fs.makedirs(self.root)
+        add_series_dir(self.fs, self.root, "DAS BAYERISCHE JAHRTAUSEND", ["a.mkv"])
+        add_series_dir(self.fs, self.root, "Das bayerische Jahrtausend", ["b.mkv"])
+
+    def test_reports_written(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report = os.path.join(tmp, "merge_report.txt")
+            summary = os.path.join(tmp, "merge_summary.txt")
+            merge_duplicates(self.cfg, [].append, apply=False, searches={}, fs=self.fs,
+                             report_path=report, summary_path=summary)
+            report_text = Path(report).read_text(encoding="utf-8")
+            summary_text = Path(summary).read_text(encoding="utf-8")
+        # detailed report: self-contained, includes every logged line
+        self.assertIn("mode      : dry run", report_text)
+        self.assertIn("MERGE GROUP", report_text)
+        self.assertIn("MERGE MOVE", report_text)
+        self.assertIn("MERGE SUMMARY", report_text)
+        # summary table: one row per group + variant list
+        self.assertIn("TOTAL", summary_text)
+        self.assertIn("Das bayerische Jahrtausend", summary_text)
+        self.assertIn("DAS BAYERISCHE JAHRTAUSEND", summary_text)
+        self.assertIn("Variants per group", summary_text)
+
+    def test_report_paths_live_next_to_the_undo_log(self):
+        from avior_dedup.move_transcoded.cleanup import report_paths
+        report, summary = report_paths("/state/merge_undo.txt")
+        self.assertEqual(report, "/state/merge_report.txt")
+        self.assertEqual(summary, "/state/merge_summary.txt")
+
+    def test_abort_also_writes_a_report(self):
+        self.fs.same_inode = True
+        with tempfile.TemporaryDirectory() as tmp:
+            report = os.path.join(tmp, "merge_report.txt")
+            merge_duplicates(self.cfg, [].append, apply=True, searches={}, fs=self.fs,
+                             report_path=report)
+            text = Path(report).read_text(encoding="utf-8")
+        self.assertIn("MERGE ABORT", text)
+
+
+class DataLossGuardTests(unittest.TestCase):
+    """The merge must never overwrite, never delete on failure, and must
+    account for every entry it saw."""
+
+    def setUp(self):
+        self.fs = MemFs()
+        self.cfg = make_cfg(self.fs, roots=("DokHD",))
+        self.root = self.fs.join(self.cfg.tv_dir, "DokHD")
+        self.fs.makedirs(self.root)
+
+    def test_quarantine_never_clobbers_a_previous_run(self):
+        # target already holds 'a.mkv' -> sibling's copy is a conflict; the
+        # quarantine slot is already taken by an earlier run
+        add_series_dir(self.fs, self.root, "Das Bayerische Jahrtausend", ["a.mkv"])
+        add_series_dir(self.fs, self.root, "Das bayerische Jahrtausend", ["a.mkv"])
+        quarantine_dir = self.fs.join(self.cfg.tv_dir, ".merge_conflicts", "DokHD",
+                                      "Das Bayerische Jahrtausend")
+        self.fs.makedirs(quarantine_dir)
+        parked = self.fs.join(quarantine_dir, "a.mkv")
+        self.fs.files.add(parked)
+        self.fs.sizes[parked] = 999
+        summary = merge_duplicates(self.cfg, [].append, apply=True, searches={}, fs=self.fs)
+        # the previously parked file is untouched, the new one got a free slot
+        self.assertIn(parked, self.fs.files)
+        self.assertEqual(self.fs.sizes[parked], 999)
+        self.assertIn(self.fs.join(quarantine_dir, "a__1.mkv"), self.fs.files)
+        self.assertEqual(summary["conflicts"], 1)
+        self.assertTrue(summary["verified"])
+        self.assertEqual(summary["skipped_existing"], 0)
+
+    def test_existing_destination_is_skipped_never_overwritten(self):
+        add_series_dir(self.fs, self.root, "Das Bayerische Jahrtausend", ["a.mkv"])
+        add_series_dir(self.fs, self.root, "Das bayerische Jahrtausend", ["b.mkv"])
+        # the file that will be MOVED into the canonical dir
+        target_file = self.fs.join(self.root, "Das bayerische Jahrtausend", "a.mkv")
+        original_lexists = self.fs.lexists
+        # simulate the destination appearing after the plan was built
+        self.fs.lexists = lambda p: True if p == target_file else original_lexists(p)
+        lines = []
+        summary = merge_duplicates(self.cfg, lines.append, apply=True, searches={}, fs=self.fs)
+        self.fs.lexists = original_lexists
+        self.assertEqual(summary["skipped_existing"], 1)
+        self.assertEqual(summary["moved"], 0)
+        self.assertGreater(summary["errors"], 0)
+        self.assertTrue(any("MERGE SKIP" in ln for ln in lines), lines)
+        # the source file is still there (nothing was moved or lost)
+        self.assertIn(self.fs.join(self.root, "Das Bayerische Jahrtausend", "a.mkv"), self.fs.files)
+
+    def test_every_entry_is_accounted_for(self):
+        # canonical spelling is 'Das bayerische Jahrtausend'; only the sibling's
+        # entries are candidates to relocate and must all be accounted for
+        add_series_dir(self.fs, self.root, "DAS BAYERISCHE JAHRTAUSEND", ["a.mkv", "a.txt"])
+        add_series_dir(self.fs, self.root, "Das bayerische Jahrtausend", ["b.mkv", "b.txt", "b.log"])
+        lines = []
+        summary = merge_duplicates(self.cfg, lines.append, apply=True, searches={}, fs=self.fs)
+        self.assertTrue(summary["verified"])
+        self.assertEqual(summary["entries_seen"], 2)
+        self.assertEqual(summary["moved"], 2)
+        self.assertEqual(summary["moved"] + summary["conflicts"]
+                         + summary["skipped_existing"] + summary["errors"], 2)
+        self.assertTrue(any("MERGE VERIFY:" in ln for ln in lines), lines)
+        # the target's own files are untouched
+        for name in ("b.mkv", "b.txt", "b.log"):
+            self.assertIn(self.fs.join(self.root, "Das bayerische Jahrtausend", name), self.fs.files)
+
+    def test_failed_move_leaves_the_source_in_place(self):
+        add_series_dir(self.fs, self.root, "Das Bayerische Jahrtausend", ["a.mkv"])
+        add_series_dir(self.fs, self.root, "Das bayerische Jahrtausend", ["b.mkv"])
+        src = self.fs.join(self.root, "Das Bayerische Jahrtausend", "a.mkv")
+        original_rename = self.fs.rename
+
+        def failing_rename(s, d):
+            if s == src:
+                raise OSError("simulated I/O failure")
+            return original_rename(s, d)
+
+        self.fs.rename = failing_rename
+        lines = []
+        summary = merge_duplicates(self.cfg, lines.append, apply=True, searches={}, fs=self.fs)
+        self.fs.rename = original_rename
+        self.assertGreater(summary["errors"], 0)
+        self.assertIn(src, self.fs.files)          # source untouched
+        self.assertTrue(any("left untouched" in ln for ln in lines), lines)
+
+    def test_size_mismatch_is_reported(self):
+        add_series_dir(self.fs, self.root, "Das Bayerische Jahrtausend", ["a.mkv"])
+        add_series_dir(self.fs, self.root, "Das bayerische Jahrtausend", ["bb.mkv"])
+        lines = []
+        original_rename = self.fs.rename
+
+        def sneaky_rename(s, d):
+            original_rename(s, d)
+            self.fs.sizes[d] = 4242      # wrong size at the destination
+
+        self.fs.rename = sneaky_rename
+        summary = merge_duplicates(self.cfg, lines.append, apply=True, searches={}, fs=self.fs)
+        self.fs.rename = original_rename
+        self.assertGreater(summary["errors"], 0)
+        self.assertTrue(any("MERGE VERIFY ERROR" in ln for ln in lines), lines)
+        self.assertFalse(summary["verified"])
+
+
+class OnlyFilterTests(unittest.TestCase):
+    """A single group must be testable in isolation."""
+
+    def setUp(self):
+        self.fs = MemFs()
+        self.cfg = make_cfg(self.fs, roots=("DokHD",))
+        self.root = self.fs.join(self.cfg.tv_dir, "DokHD")
+        self.fs.makedirs(self.root)
+        add_series_dir(self.fs, self.root, "Das Bayerische Jahrtausend", ["a.mkv"])
+        add_series_dir(self.fs, self.root, "Das bayerische Jahrtausend", ["b.mkv"])
+        add_series_dir(self.fs, self.root, "TERRA X", ["t.mkv"])
+        add_series_dir(self.fs, self.root, "Terra X", ["t2.mkv"])
+
+    def test_only_restricts_to_the_named_group(self):
+        lines = []
+        summary = merge_duplicates(self.cfg, lines.append, apply=True, searches={},
+                                   fs=self.fs, only=["Terra X"])
+        self.assertEqual(summary["groups"], 1)
+        self.assertEqual(summary["filtered_out"], 1)
+        self.assertEqual(summary["moved"], 1)
+        # the selected group was merged into exactly one dir
+        terra_dirs = [d for d in self.fs.dirs if d.startswith(self.root + "/")
+                      and d.rsplit("/", 1)[-1].casefold() == "terra x"]
+        self.assertEqual(len(terra_dirs), 1, terra_dirs)
+        # the untouched group is still split (both spellings present)
+        bayerische = [d for d in self.fs.dirs if d.startswith(self.root + "/")
+                      and d.rsplit("/", 1)[-1].casefold() == "das bayerische jahrtausend"]
+        self.assertEqual(len(bayerische), 2, bayerische)
+
+    def test_only_matches_any_spelling(self):
+        summary = merge_duplicates(self.cfg, [].append, apply=False, searches={},
+                                   fs=self.fs, only=["terra x"])
+        self.assertEqual(summary["groups"], 1)
+        self.assertEqual(summary["filtered_out"], 1)
+
+    def test_unknown_only_name_does_nothing(self):
+        lines = []
+        summary = merge_duplicates(self.cfg, lines.append, apply=True, searches={},
+                                   fs=self.fs, only=["does not exist"])
+        self.assertEqual(summary["groups"], 0)
+        self.assertEqual(summary["moved"], 0)
+        self.assertEqual(summary["filtered_out"], 2)
+        self.assertTrue(any("MERGE FILTER" in ln for ln in lines), lines)
+
+    def test_filter_is_applied_before_the_abort_prescan(self):
+        # a broken (indistinct) group must not block a single-group test
+        terra = self.fs.join(self.root, "Terra X")
+        upper = self.fs.join(self.root, "TERRA X")
+        original_identity = self.fs.identity
+
+        def identity(path):
+            if path in (terra, upper):
+                return ("dev", path)      # distinct -> usable
+            return ("dev", 1)             # every other group shares one dir
+
+        self.fs.identity = identity
+        lines = []
+        summary = merge_duplicates(self.cfg, lines.append, apply=True, searches={},
+                                   fs=self.fs, only=["Terra X"])
+        self.fs.identity = original_identity
+        self.assertEqual(summary["indistinct_groups"], 0)
+        self.assertEqual(summary["groups"], 1)
+        self.assertEqual(summary["moved"], 1)
+        self.assertFalse(any("MERGE ABORT" in ln for ln in lines), lines)
+
+
+class CollapseEpisodeDirTests(unittest.TestCase):
+    """Per-episode dirs ('<Series>-Folge N...', '<Series> - <episode>') must fold
+    into the existing series dir - never inventing a target, never overwriting."""
+
+    def setUp(self):
+        self.fs = MemFs()
+        self.cfg = make_cfg(self.fs, roots=("SerienHD",))
+        self.root = self.fs.join(self.cfg.tv_dir, "SerienHD")
+        self.fs.makedirs(self.root)
+        add_series_dir(self.fs, self.root, "Himmelstal", ["Himmelstal (1) - a.mkv"])
+        self.lines = []
+
+    def test_folge_dir_is_collapsed_into_the_series_dir(self):
+        add_series_dir(self.fs, self.root, "Himmelstal-Folge 1_ Die Besucherin", ["f1.mkv", "f1.txt"])
+        s = collapse_episode_dirs(self.cfg, self.lines.append, apply=True, fs=self.fs)
+        self.assertEqual(s["groups"], 1)
+        self.assertEqual(s["moved"], 2)
+        self.assertEqual(s["removed_dirs"], 1)
+        self.assertTrue(s["verified"])
+        self.assertFalse(self.fs.isdir(self.fs.join(self.root, "Himmelstal-Folge 1_ Die Besucherin")))
+        self.assertEqual(sorted(self.fs.listdir(self.fs.join(self.root, "Himmelstal"))),
+                         ["Himmelstal (1) - a.mkv", "f1.mkv", "f1.txt"])
+
+    def test_dash_dir_is_collapsed_into_the_series_dir(self):
+        add_series_dir(self.fs, self.root, "Madita", ["m0.mkv"])
+        add_series_dir(self.fs, self.root, "Madita - Der Ausflug", ["m1.mkv"])
+        s = collapse_episode_dirs(self.cfg, self.lines.append, apply=True, fs=self.fs)
+        self.assertEqual(s["groups"], 1)
+        self.assertFalse(self.fs.isdir(self.fs.join(self.root, "Madita - Der Ausflug")))
+        self.assertIn(self.fs.join(self.root, "Madita", "m1.mkv"), self.fs.files)
+
+    def test_no_target_means_no_action(self):
+        add_series_dir(self.fs, self.root, "Ohne Serie - Der Ausflug", ["x.mkv"])
+        s = collapse_episode_dirs(self.cfg, self.lines.append, apply=True, fs=self.fs)
+        self.assertEqual(s["groups"], 0)
+        self.assertTrue(self.fs.isdir(self.fs.join(self.root, "Ohne Serie - Der Ausflug")))
+
+    def test_skips_file_is_respected(self):
+        add_series_dir(self.fs, self.root, "Terra X", ["t.mkv"])
+        add_series_dir(self.fs, self.root, "Terra X - History", ["h.mkv"])
+        with tempfile.TemporaryDirectory() as tmp:
+            skips = os.path.join(tmp, "collapse_skips.txt")
+            Path(skips).write_text("Terra X - History\n", encoding="utf-8")
+            s = collapse_episode_dirs(self.cfg, self.lines.append, apply=True,
+                                      fs=self.fs, skips_path=skips)
+        self.assertEqual(s["groups"], 0)
+        self.assertTrue(self.fs.isdir(self.fs.join(self.root, "Terra X - History")))
+
+    def test_nested_dir_is_left_alone(self):
+        add_series_dir(self.fs, self.root, "Madita", ["m0.mkv"])
+        add_series_dir(self.fs, self.root, "Madita - Der Ausflug", ["m1.mkv"])
+        self.fs.makedirs(self.fs.join(self.root, "Madita - Der Ausflug", "extra"))
+        s = collapse_episode_dirs(self.cfg, self.lines.append, apply=True, fs=self.fs)
+        self.assertEqual(s["groups"], 0)
+        self.assertTrue(self.fs.isdir(self.fs.join(self.root, "Madita - Der Ausflug")))
+
+    def test_name_collision_is_not_overwritten(self):
+        add_series_dir(self.fs, self.root, "Madita", ["same.mkv"])
+        add_series_dir(self.fs, self.root, "Madita - Der Ausflug", ["same.mkv"])
+        s = collapse_episode_dirs(self.cfg, self.lines.append, apply=True, fs=self.fs)
+        self.assertEqual(s["skipped_existing"], 1)
+        self.assertGreater(s["errors"], 0)
+        self.assertFalse(s["verified"])
+
+    def test_dry_run_changes_nothing(self):
+        add_series_dir(self.fs, self.root, "Himmelstal-Folge 1_ Die Besucherin", ["f1.mkv"])
+        before = (set(self.fs.dirs), set(self.fs.files))
+        s = collapse_episode_dirs(self.cfg, self.lines.append, apply=False, fs=self.fs)
+        self.assertEqual(s["moved"], 1)
+        self.assertEqual((set(self.fs.dirs), set(self.fs.files)), before)
+
+
+if __name__ == "__main__":
+    unittest.main()

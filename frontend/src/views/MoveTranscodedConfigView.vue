@@ -1,0 +1,115 @@
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+import MoveTranscodedConfigEditor from '../components/MoveTranscodedConfigEditor.vue'
+import { useMoveTranscoded } from '../composables/useMoveTranscoded'
+
+const { loadConfig, validateConfig, saveConfig } = useMoveTranscoded()
+
+const mode = ref<'structured' | 'yaml'>('structured')
+const data = ref<Record<string, unknown>>({})
+const yamlText = ref('')
+const error = ref<string | null>(null)
+const message = ref<string | null>(null)
+const loading = ref(true)
+const busy = ref(false)
+
+async function refresh() {
+  error.value = null
+  try {
+    const config = await loadConfig()
+    data.value = config.data
+    yamlText.value = config.yaml
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : 'Die Konfiguration konnte nicht geladen werden.'
+  } finally {
+    loading.value = false
+  }
+}
+
+async function check() {
+  busy.value = true
+  error.value = null
+  message.value = null
+  try {
+    await validateConfig(yamlText.value)
+    message.value = 'Konfiguration ist gültig'
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : 'Die Konfiguration ist ungültig.'
+  } finally {
+    busy.value = false
+  }
+}
+
+async function persist(raw: string) {
+  busy.value = true
+  error.value = null
+  message.value = null
+  try {
+    await saveConfig(raw)
+    message.value = 'Konfiguration gespeichert'
+    await refresh()
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : 'Die Konfiguration konnte nicht gespeichert werden.'
+  } finally {
+    busy.value = false
+  }
+}
+
+function saveStructured(raw: string) {
+  void persist(raw)
+}
+
+function saveYaml() {
+  void persist(yamlText.value)
+}
+
+onMounted(() => {
+  void refresh()
+})
+</script>
+
+<template>
+  <v-card>
+    <v-card-item>
+      <v-card-title class="text-none">Move-Transcoded-Konfiguration</v-card-title>
+      <v-card-subtitle>Pfade, Quellen, Genres und Regelwerke der Konfigurationsdatei.</v-card-subtitle>
+    </v-card-item>
+    <v-divider />
+
+    <v-card-text>
+      <v-alert v-if="error" type="error" variant="tonal" class="mb-3">{{ error }}</v-alert>
+      <v-alert v-if="message" type="success" variant="tonal" class="mb-3">{{ message }}</v-alert>
+
+      <div class="d-flex align-center flex-wrap ga-2 mb-4">
+        <v-btn-toggle v-model="mode" density="compact" variant="tonal" mandatory divided>
+          <v-btn value="structured" size="small" prepend-icon="mdi-format-list-bulleted">Structured</v-btn>
+          <v-btn value="yaml" size="small" prepend-icon="mdi-code-braces">YAML</v-btn>
+        </v-btn-toggle>
+        <v-btn size="small" variant="tonal" prepend-icon="mdi-refresh" :loading="loading" @click="refresh">
+          Neu laden
+        </v-btn>
+      </div>
+
+      <div v-if="loading" class="text-medium-emphasis">Konfiguration wird geladen …</div>
+
+      <template v-else-if="mode === 'structured'">
+        <MoveTranscodedConfigEditor :data="data" @save="saveStructured" />
+      </template>
+
+      <template v-else>
+        <v-textarea v-model="yamlText" rows="24" density="compact" class="config-yaml" spellcheck="false" />
+        <div class="d-flex flex-wrap ga-2">
+          <v-btn variant="tonal" :loading="busy" @click="check">Prüfen</v-btn>
+          <v-btn color="primary" variant="tonal" :loading="busy" @click="saveYaml">Speichern</v-btn>
+        </div>
+      </template>
+    </v-card-text>
+  </v-card>
+</template>
+
+<style scoped>
+.config-yaml :deep(textarea) {
+  font-family: monospace;
+  font-size: 0.8rem;
+}
+</style>

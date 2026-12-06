@@ -144,3 +144,49 @@ export interface ScraperInfo {
   ollama_model_fallback: string | null
   llm_models: string
 }
+
+// ---------------------------------------------------------------------------
+// Move Transcoded
+// ---------------------------------------------------------------------------
+
+export type MoveTranscodedKind =
+  | 'scan'
+  | 'apply'
+  | 'undo'
+  | 'merge_check'
+  | 'merge_apply'
+  | 'collapse_check'
+  | 'collapse_apply'
+
+export interface MoveTranscodedJobRequest {
+  kind: MoveTranscodedKind
+  only?: string | null
+  undo_file?: string | null
+}
+
+export interface MoveTranscodedStatus {
+  status: string
+  application: string
+  version: string | null
+  commit: string | null
+  config_path: string
+  last_job: RunHistoryEntry | null
+}
+
+export interface MoveTranscodedConfig {
+  data: Record<string, unknown>
+  yaml: string
+}
+
+export interface MoveTranscodedPlan {
+  entries: Array<Record<string, unknown>>
+  transfer: number
+  organize: number
+}
+
+export interface MoveTranscodedReport {
+  report_path: string
+  summary_path: string
+  report: string
+  summary: string
+}

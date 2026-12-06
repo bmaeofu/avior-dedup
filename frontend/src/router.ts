@@ -13,6 +13,12 @@ import ScraperRunDetailView from './views/ScraperRunDetailView.vue'
 import ScraperResultsView from './views/ScraperResultsView.vue'
 import ScraperGenresView from './views/ScraperGenresView.vue'
 import ScraperIgnoredDirsView from './views/ScraperIgnoredDirsView.vue'
+import MoveTranscodedView from './views/MoveTranscodedView.vue'
+import MoveTranscodedRunsView from './views/MoveTranscodedRunsView.vue'
+import MoveTranscodedRunDetailView from './views/MoveTranscodedRunDetailView.vue'
+import MoveTranscodedPlanView from './views/MoveTranscodedPlanView.vue'
+import MoveTranscodedDuplicatesView from './views/MoveTranscodedDuplicatesView.vue'
+import MoveTranscodedConfigView from './views/MoveTranscodedConfigView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -32,6 +38,12 @@ const router = createRouter({
     { path: '/scraper/results', name: 'scraper-results', component: ScraperResultsView },
     { path: '/scraper/genres', name: 'scraper-genres', component: ScraperGenresView },
     { path: '/scraper/ignored-dirs', name: 'scraper-ignored-dirs', component: ScraperIgnoredDirsView },
+    { path: '/movetranscoded', name: 'movetranscoded', component: MoveTranscodedView },
+    { path: '/movetranscoded/runs', name: 'movetranscoded-runs', component: MoveTranscodedRunsView },
+    { path: '/movetranscoded/runs/:id', name: 'movetranscoded-run', component: MoveTranscodedRunDetailView },
+    { path: '/movetranscoded/plan', name: 'movetranscoded-plan', component: MoveTranscodedPlanView },
+    { path: '/movetranscoded/duplicates', name: 'movetranscoded-duplicates', component: MoveTranscodedDuplicatesView },
+    { path: '/movetranscoded/config', name: 'movetranscoded-config', component: MoveTranscodedConfigView },
   ],
 })
 

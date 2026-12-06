@@ -1,0 +1,313 @@
+"""Deterministic tests for the move_transcoded API and its CLI pipeline.
+
+The runner is replaced by a blocking stub for the router tests; one test runs
+the real CLI subprocess end-to-end (scan only, no network, temp media tree).
+"""
+
+from __future__ import annotations
+
+import importlib
+import os
+import threading
+import time
+
+import pytest
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+VALID_CONFIG = """
+media_root: "{root}/media"
+searches_xml: "{root}/searches.xml"
+log_file: "{root}/transfer.log"
+plan_file: "{root}/moveplan.txt"
+undo_file: "{root}/undo.txt"
+source_dirs:
+  hd720: "transcoded/HD720"
+active_sources: ["hd720"]
+"""
+
+INVALID_CONFIG = """media_root: "{root}/media"
+totally_unknown_key: 1
+"""
+
+
+def _write_config(path, root, template=VALID_CONFIG):
+    path.write_text(template.format(root=str(root).replace("\\", "/")), encoding="utf-8")
+    return str(path)
+
+
+def _build_client(monkeypatch, tmp_path, *, stub: bool):
+    """Router on a temp config dir; ``stub`` replaces the CLI worker."""
+    config_file = _write_config(tmp_path / "config.yaml", tmp_path)
+    monkeypatch.setenv("AVIOR_DEDUP_CONFIG_DIR", str(tmp_path))
+    monkeypatch.setenv("AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG", config_file)
+
+    from avior_dedup import config
+
+    config.reload()
+    config._CONFIG_DIR = None
+
+    from avior_dedup.server import history as history_module
+
+    importlib.reload(history_module)
+    history_module.init_db()
+
+    from avior_dedup.server import movetranscoded_routes as routes
+
+    release = threading.Event()
+    started = threading.Event()
+
+    if stub:
+
+        def fake_run(run_id, config_path, kind, flags):
+            started.set()
+            release.wait(5)
+            entry = routes._runs.get(run_id)
+            state = "cancelled" if entry is not None and entry.cancelled else "completed"
+            history_module.append_run_log(run_id, "NEUER VORGANG: scan")
+            history_module.finish_run(run_id, state, {"kind": kind, "flags": flags})
+            if entry is not None:
+                entry.state = state
+            with routes._start_lock:
+                routes._active_run_id = None
+
+        monkeypatch.setattr(routes, "_run", fake_run)
+
+    app = FastAPI()
+    app.include_router(routes.router)
+    return TestClient(app), routes, history_module, release, started, config_file
+
+
+def _teardown(routes, release, config):
+    release.set()
+    deadline = time.time() + 5
+    while routes._active_run_id is not None and time.time() < deadline:
+        time.sleep(0.01)
+    routes._runs.clear()
+    with routes._start_lock:
+        routes._active_run_id = None
+    config.reload()
+    config._CONFIG_DIR = None
+
+
+@pytest.fixture()
+def routes_env(tmp_path, monkeypatch):
+    client, routes, history_module, release, started, config_file = _build_client(
+        monkeypatch, tmp_path, stub=True
+    )
+    from avior_dedup import config
+
+    try:
+        yield client, tmp_path, release, started, history_module, config_file
+    finally:
+        _teardown(routes, release, config)
+
+
+def _wait_finished(history_module, run_id: int) -> str:
+    deadline = time.time() + 5
+    while time.time() < deadline:
+        row = history_module.get_run(run_id)
+        if row is not None and row["status"] != "running":
+            return row["status"]
+        time.sleep(0.01)
+    raise AssertionError("run did not finish")
+
+
+def _start(client: TestClient, **payload) -> int:
+    response = client.post("/api/movetranscoded/jobs", json={"kind": "scan", **payload})
+    assert response.status_code == 201, response.text
+    return int(response.json()["job_id"])
+
+
+def test_one_job_at_a_time_and_unknown_kind(routes_env):
+    client, _tmp, _release, started, _history, _cfg = routes_env
+    first = _start(client)
+    assert started.wait(2)
+
+    second = client.post("/api/movetranscoded/jobs", json={"kind": "scan"})
+    assert second.status_code == 409
+    assert "already running" in second.json()["detail"]
+
+    unknown = client.post("/api/movetranscoded/jobs", json={"kind": "frobnicate"})
+    assert unknown.status_code == 400
+
+    detail = client.get(f"/api/movetranscoded/runs/{first}")
+    assert detail.status_code == 200
+    body = detail.json()
+    assert body["lines"] == []
+    assert body["run"]["module"] == "move_transcoded"
+    assert body["run"]["mode"] == "scan"
+
+
+def test_invalid_configuration_is_rejected_at_job_start(routes_env, tmp_path):
+    client, _tmp, _release, _started, _history, config_file = routes_env
+
+    broken = tmp_path / "broken.yaml"
+    broken.write_text(INVALID_CONFIG.format(root=str(tmp_path).replace("\\", "/")), encoding="utf-8")
+    os.environ["AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG"] = str(broken)
+    try:
+        response = client.post("/api/movetranscoded/jobs", json={"kind": "scan"})
+    finally:
+        os.environ["AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG"] = config_file
+
+    assert response.status_code == 400
+    assert "Configuration invalid" in response.json()["detail"]
+
+
+def test_unknown_and_foreign_runs_return_404(routes_env):
+    client, _tmp, _release, _started, history_module, _cfg = routes_env
+
+    assert client.get("/api/movetranscoded/runs/99999").status_code == 404
+
+    dedup_id = history_module.record_run("dedup", "m", {})
+    assert client.get(f"/api/movetranscoded/runs/{dedup_id}").status_code == 404
+
+
+def test_cancel_marks_run_cancelled(routes_env):
+    client, _tmp, release, started, history_module, _cfg = routes_env
+    run_id = _start(client)
+    assert started.wait(2)
+
+    assert client.delete(f"/api/movetranscoded/runs/{run_id}").status_code == 204
+    release.set()
+
+    assert _wait_finished(history_module, run_id) == "cancelled"
+    assert client.delete(f"/api/movetranscoded/runs/{run_id}").status_code == 409
+
+
+def test_status_reports_module_and_config_path(routes_env):
+    client, _tmp, _release, _started, _history, config_file = routes_env
+
+    response = client.get("/api/movetranscoded/status")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "ok"
+    assert body["application"] == "move_transcoded"
+    assert body["config_path"] == config_file
+    assert body["last_job"] is None
+
+
+def test_plan_counts_are_zero_without_plan_file(routes_env):
+    client, _tmp, _release, _started, _history, _cfg = routes_env
+
+    response = client.get("/api/movetranscoded/plan")
+    assert response.status_code == 200
+    assert response.json() == {"entries": [], "transfer": 0, "organize": 0}
+
+
+def test_plan_file_roundtrip(routes_env):
+    client, _tmp, _release, _started, _history, _cfg = routes_env
+
+    read = client.get("/api/movetranscoded/plan-files/to_be_moved")
+    assert read.status_code == 200
+    assert read.json() == {"name": "to_be_moved", "content": ""}
+
+    saved = client.put(
+        "/api/movetranscoded/plan-files/to_be_moved",
+        json={"content": "/a b.mkv|/media/tv/SerienHD/Serie/x.mkv\n"},
+    )
+    assert saved.status_code == 200
+    assert saved.json()["lines"] == 1
+
+    read = client.get("/api/movetranscoded/plan-files/to_be_moved")
+    assert read.json()["content"].endswith("x.mkv\n")
+
+    assert client.get("/api/movetranscoded/plan-files/nope").status_code == 404
+    assert (
+        client.put("/api/movetranscoded/plan-files/moveplan", json={"content": 5}).status_code
+        == 422
+    )
+
+
+def test_patch_plan_rejects_unknown_ids(routes_env):
+    client, tmp_path, _release, _started, _history, _cfg = routes_env
+
+    (tmp_path / "moveplan.txt").write_text(
+        "/src/film.mkv|/media/tv/FilmeHD/film.mkv\n", encoding="utf-8"
+    )
+
+    response = client.patch("/api/movetranscoded/plan", json={"deadbeef": False})
+    assert response.status_code == 409
+    assert "plan changed" in response.json()["detail"]
+
+
+def test_config_endpoints(routes_env):
+    client, _tmp, _release, _started, _history, _cfg = routes_env
+
+    document = client.get("/api/movetranscoded/config")
+    assert document.status_code == 200
+    assert document.json()["data"]["media_root"]
+    assert "media_root" in document.json()["yaml"]
+
+    assert (
+        client.post("/api/movetranscoded/config/validate", json={"yaml": "not a mapping"}).status_code
+        == 422
+    )
+
+    new_yaml = 'media_root: "/media2"\n'
+    saved = client.put("/api/movetranscoded/config", json={"yaml": new_yaml})
+    assert saved.status_code == 200
+    assert saved.json() == {"status": "saved", "media_root": "/media2"}
+    assert client.get("/api/movetranscoded/config").json()["data"]["media_root"] == "/media2"
+
+
+def test_undo_history_and_reports_are_empty_without_files(routes_env):
+    client, _tmp, _release, _started, _history, _cfg = routes_env
+
+    undo = client.get("/api/movetranscoded/undo-history")
+    assert undo.status_code == 200
+    assert undo.json() == {"files": []}
+
+    for endpoint in ("merge-report", "collapse-report"):
+        response = client.get(f"/api/movetranscoded/{endpoint}")
+        assert response.status_code == 200
+        body = response.json()
+        assert set(body) == {"report_path", "summary_path", "report", "summary"}
+        assert body["report"] == ""
+        assert body["summary"] == ""
+        assert body["report_path"]
+
+
+def test_scan_runs_the_real_cli_end_to_end(tmp_path, monkeypatch):
+    media = tmp_path / "media"
+    (media / "transcoded" / "HD720").mkdir(parents=True)
+    # The organize phase walks the configured genre roots; they must exist or
+    # the run reports errors and exits 1.
+    (media / "tv" / "KrimiHD").mkdir(parents=True)
+    (media / "tv" / "SerienHD").mkdir(parents=True)
+    (tmp_path / "searches.xml").write_text("<searches/>", encoding="utf-8")
+
+    config_file = tmp_path / "config.yaml"
+    config_file.write_text(
+        "\n".join(
+            [
+                f'media_root: "{media.as_posix()}"',
+                f'searches_xml: "{(tmp_path / "searches.xml").as_posix()}"',
+                f'log_file: "{(tmp_path / "transfer.log").as_posix()}"',
+                f'plan_file: "{(tmp_path / "moveplan.txt").as_posix()}"',
+                f'undo_file: "{(tmp_path / "undo.txt").as_posix()}"',
+                'source_dirs: {hd720: "transcoded/HD720"}',
+                'active_sources: ["hd720"]',
+                "",
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    client, routes, history_module, release, _started, _cfg = _build_client(
+        monkeypatch, tmp_path, stub=False
+    )
+    monkeypatch.setenv("AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG", str(config_file))
+    from avior_dedup import config
+
+    try:
+        response = client.post("/api/movetranscoded/jobs", json={"kind": "scan"})
+        assert response.status_code == 201, response.text
+        run_id = int(response.json()["job_id"])
+
+        assert _wait_finished(history_module, run_id) == "completed"
+        assert (tmp_path / "moveplan.txt").exists()
+        lines = history_module.list_run_log(run_id)
+        assert any("NEUER VORGANG: scan" in line for line in lines)
+    finally:
+        _teardown(routes, release, config)

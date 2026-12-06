@@ -91,9 +91,10 @@ uv run avior-dedup-server   # API + frontend on port 8642
 
 You get a job form with all the CLI options as proper controls, live progress over WebSocket, results with action stats, and a config editor for the YAML files. Supports light and dark mode.
 
-The UI hosts four modules: duplicate cleanup (**Dedup**), content-based file
-operations (**Search & Move**), NFO ratings/plot updates (**Add Rating**) and
-NFO creation for missing metadata (**Scraper**).
+The UI hosts five modules: duplicate cleanup (**Dedup**), content-based file
+operations (**Search & Move**), NFO ratings/plot updates (**Add Rating**), NFO
+creation for missing metadata (**Scraper**) and transcode transfers into the TV
+pool (**Move Transcoded**).
 
 ### Add Rating
 
@@ -166,6 +167,42 @@ Environment for scraper jobs: `TMDB_API_KEY` (required at job start),
 `--use-plot-similarity` is enabled (the form leaves it off by default, so Ollama
 is optional for scraper runs).
 
+### Move Transcoded
+
+The Move Transcoded module moves avior-go transcodes from `transcoded/` into
+the TV media pool, groups loose series and cleans up per-episode directories
+and case-variant duplicate series folders. It is the former standalone
+`move_transcoded` app, now the fifth module: same CLI, same plan/undo model,
+same config file.
+
+```bash
+uv run avior-move-transcoded                      # dry-run: write the plan
+uv run avior-move-transcoded --apply              # execute to_be_moved.txt
+uv run avior-move-transcoded --undo               # roll back the last apply
+uv run avior-move-transcoded --merge-duplicates   # dry-run duplicate report
+uv run avior-move-transcoded --collapse-episode-dirs --apply
+```
+
+Other flags: `--merge-only NAMES` (restrict a merge run to specific groups),
+`--undo-file PATH` (undo from an archived `undo_NNN.txt`), `--genres all|serien,krimi,dok`,
+`--merge-overrides PATH`, `--collapse-skips PATH`, `--config PATH`.
+
+In the web UI, **Move Transcoded → New run** starts Scan/Apply/Undo (Undo takes
+an optional archive file), **Runs** lists every run with live output, **Plan**
+edits `moveplan.txt` and `to_be_moved.txt`, **Duplicates** runs and reports
+merge/collapse, and **Config** edits the YAML file structurally or as raw YAML.
+Only one move-transcoded job runs at a time; history is stored in the shared
+`run_history.sqlite` with `module='move_transcoded'`.
+
+The configuration lives at `<config_dir>/move_transcoded/config.yaml` and is
+seeded from the bundled `default_config.yaml` on first use (the shipped default
+uses the container paths `/media`, `/state/...` and `/dvbms/config/searches.xml`).
+An invalid configuration no longer stops the server: it is rejected at job
+start and by the Config page. Plans, undo logs and archive files live in the
+`/state` volume; the live DVBMS `searches.xml` comes from the CIFS-mounted
+`/dvbms/config` volume. Merge/collapse only work on the container's
+case-sensitive filesystem — over SMB they abort without changing anything.
+
 ### Docker
 
 A combined image bundles the frontend and backend. Config files are seeded into the mounted volume on first start.
@@ -191,6 +228,8 @@ docker compose up -d
 | `OLLAMA_BASE_URL`, `OLLAMA_BASE_URL_FALLBACK`, `OLLAMA_MODEL`, `OLLAMA_MODEL_FALLBACK` | – | Add Rating LLM plot comparison (primary and fallback instance) |
 | `OLLAMA_REASONING_EFFORT`, `OLLAMA_NUM_CTX` | – | Add Rating LLM request options |
 | `TRAKT_KEY` | – | Optional, passed through by the library |
+| `DVBMS_USER`, `DVBMS_PASS` | – | Required for the Move Transcoded CIFS mount (`dvbms-config-live` → `/dvbms/config:ro`) |
+| `AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG` | `/config/move_transcoded/config.yaml` | Optional override of the Move Transcoded config path; leave unset in the stack so the bundled default is seeded |
 
 Build-time only, set in the Komodo build configuration rather than the stack
 environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.0.81`, shown
@@ -232,11 +271,18 @@ module:
 ├── add_rating/
 │   ├── addrating_<run_id>.log
 │   └── source_dirs.yaml
-└── scraper/
-    ├── movie_genres.yaml
-    ├── scraper_ignored_dirs.yaml
-    └── source_dirs.yaml
+├── scraper/
+│   ├── movie_genres.yaml
+│   ├── scraper_ignored_dirs.yaml
+│   └── source_dirs.yaml
+└── move_transcoded/
+    ├── config.yaml               # seeded from the bundled default
+    ├── merge_overrides.txt
+    └── collapse_skips.txt
 ```
+
+Move Transcoded keeps its runtime state (`moveplan.txt`, `to_be_moved.txt`,
+`undo.txt`, reports) in the `/state` volume defined by its `config.yaml` paths.
 
 On start the directory is migrated once from the old flat layout (configs
 move into their module folder) and missing bundled defaults are copied in.
@@ -247,6 +293,10 @@ You can edit the YAML files from the web UI or directly:
 - `suffixes.yaml` -- file suffixes and video extensions
 - `episode_keywords.yaml` -- keywords that prevent episode number stripping in semantic mode; these safeguards remain active with distinct-episode filtering
 - `path_suggestions.yaml` -- directory suggestions for the web UI dropdowns
+
+The Move Transcoded `config.yaml` is the single source for its paths and
+genre rules; relative paths in it (log, plan, undo) resolve inside
+`<config_dir>/move_transcoded/`.
 
 Saved source directories of the Add Rating and Scraper forms live in the
 per-module `source_dirs.yaml` files, same style as `path_suggestions.yaml`.
@@ -278,10 +328,12 @@ src/avior_dedup/
 ├── searchmove/         # Content-based search & move module
 ├── add_rating/         # NFO ratings/plot/scrape module (movie_metadata)
 ├── scraper/            # NFO creation for missing metadata (movie_metadata)
+├── move_transcoded/    # Transcode transfers, plan/undo, merge & collapse
 └── server/             # Web interface
     ├── server.py       # FastAPI + WebSocket progress
     ├── addrating_routes.py  # Add Rating jobs, log stream, source dirs
     ├── scraper_routes.py    # Scraper jobs, genres, ignored dirs
+    ├── movetranscoded_routes.py  # Move Transcoded jobs, plan/undo/reports/config
     ├── run_utils.py    # Shared retry output naming
     ├── schemas.py      # Pydantic models
     └── progress.py     # Thread-safe progress reporter
