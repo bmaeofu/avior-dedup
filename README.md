@@ -313,7 +313,8 @@ leftovers, so a scan with clean rules never calls it. Verdicts are validated
 against the configured genres (excluded genres are never offered), logged as
 `LLM GENRE: …`, counted as `llm=N` in the summary and cached in
 `<config_dir>/move_transcoded/llm_genre_cache.json` (keyed by model), so a
-re-scan is stable and free. Any failure — timeout, HTTP error, unusable answer —
+re-scan is stable and free. Delete that file to force fresh verdicts (e.g. after
+changing the prompt); a model change invalidates it automatically. Any failure — timeout, HTTP error, unusable answer —
 logs `LLM GENRE ERROR` and leaves the file in the queue.
 
 On start the directory is migrated once from the old flat layout (configs
