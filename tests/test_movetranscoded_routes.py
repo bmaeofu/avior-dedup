@@ -17,7 +17,6 @@ from fastapi.testclient import TestClient
 
 VALID_CONFIG = """
 media_root: "{root}/media"
-searches_xml: "{root}/searches.xml"
 log_file: "{root}/transfer.log"
 plan_file: "{root}/moveplan.txt"
 undo_file: "{root}/undo.txt"
@@ -275,14 +274,12 @@ def test_scan_runs_the_real_cli_end_to_end(tmp_path, monkeypatch):
     # the run reports errors and exits 1.
     (media / "tv" / "KrimiHD").mkdir(parents=True)
     (media / "tv" / "SerienHD").mkdir(parents=True)
-    (tmp_path / "searches.xml").write_text("<searches/>", encoding="utf-8")
 
     config_file = tmp_path / "config.yaml"
     config_file.write_text(
         "\n".join(
             [
                 f'media_root: "{media.as_posix()}"',
-                f'searches_xml: "{(tmp_path / "searches.xml").as_posix()}"',
                 f'log_file: "{(tmp_path / "transfer.log").as_posix()}"',
                 f'plan_file: "{(tmp_path / "moveplan.txt").as_posix()}"',
                 f'undo_file: "{(tmp_path / "undo.txt").as_posix()}"',

@@ -86,7 +86,7 @@ class MemFs:
 
 
 def make_cfg(fs: MemFs, roots=("KrimiHD", "SerienHD", "DokHD")) -> Config:
-    cfg = Config(media_root="media", searches_xml="media/searches.xml")
+    cfg = Config(media_root="media")
     cfg.organize_dirs = list(roots)
     return cfg
 
@@ -146,7 +146,7 @@ class MergeTests(unittest.TestCase):
 
     def test_dry_run_changes_nothing(self):
         before = (set(self.fs.dirs), set(self.fs.files))
-        summary = merge_duplicates(self.cfg, self.lines.append, apply=False, searches={}, fs=self.fs)
+        summary = merge_duplicates(self.cfg, self.lines.append, apply=False, fs=self.fs)
         self.assertEqual(summary["groups"], 2)
         self.assertEqual(summary["moved"], 3)  # 2 in SerienHD + 1 in DokHD
         self.assertEqual((set(self.fs.dirs), set(self.fs.files)), before)
@@ -155,7 +155,7 @@ class MergeTests(unittest.TestCase):
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
             undo = os.path.join(tmp, "merge_undo.txt")
-            summary = merge_duplicates(self.cfg, self.lines.append, apply=True, searches={},
+            summary = merge_duplicates(self.cfg, self.lines.append, apply=True,
                                        fs=self.fs, undo_path=undo)
             content = Path(undo).read_text(encoding="utf-8")
         self.assertEqual(summary["groups"], 2)
@@ -176,7 +176,7 @@ class MergeTests(unittest.TestCase):
     def test_conflicting_name_is_quarantined_not_overwritten(self):
         # target already holds a same-named file -> conflict, no overwrite
         add_series_dir(self.fs, self.root_serien, "Das bayerische Jahrtausend", ["alt-1.mkv"])
-        summary = merge_duplicates(self.cfg, self.lines.append, apply=True, searches={}, fs=self.fs)
+        summary = merge_duplicates(self.cfg, self.lines.append, apply=True, fs=self.fs)
         self.assertEqual(summary["conflicts"], 1)
         quarantined = [f for f in self.fs.files if CONFLICT_DIR in f]
         self.assertEqual(len(quarantined), 1, quarantined)
@@ -189,16 +189,6 @@ class MergeTests(unittest.TestCase):
         # both originals survive
         self.assertIn(self.fs.join(self.root_serien, "Das bayerische Jahrtausend", "alt-1.mkv"),
                       self.fs.files)
-
-    def test_searches_spelling_wins(self):
-        # searches.xml knows the series as 'SOKO Wien'
-        searches = {"soko wien": "SOKO Wien"}
-        add_series_dir(self.fs, self.root_serien, "soko wien", ["s1.mkv"])
-        add_series_dir(self.fs, self.root_serien, "SOKO WIEN", ["s2.mkv"])
-        merge_duplicates(self.cfg, self.lines.append, apply=True, searches=searches, fs=self.fs)
-        self.assertTrue(self.fs.isdir(self.fs.join(self.root_serien, "SOKO Wien")))
-        self.assertFalse(self.fs.isdir(self.fs.join(self.root_serien, "soko wien")))
-
 
 class OverrideTests(unittest.TestCase):
     def setUp(self):
@@ -219,7 +209,7 @@ class OverrideTests(unittest.TestCase):
 
     def test_override_pins_target_spelling(self):
         path = self._overrides("# pin it\nDas bayerische Jahrtausend = Das Bayerische Jahrtausend\n")
-        summary = merge_duplicates(self.cfg, self.lines.append, apply=True, searches={},
+        summary = merge_duplicates(self.cfg, self.lines.append, apply=True,
                                    fs=self.fs, overrides_path=path)
         self.assertEqual(summary["groups"], 1)
         self.assertTrue(self.fs.isdir(self.fs.join(self.root, "Das Bayerische Jahrtausend")))
@@ -230,13 +220,13 @@ class OverrideTests(unittest.TestCase):
 
     def test_override_may_introduce_a_new_name(self):
         path = self._overrides("Das bayerische Jahrtausend = DER BAYERISCHE JAHRTAUSEND\n")
-        merge_duplicates(self.cfg, self.lines.append, apply=True, searches={}, fs=self.fs,
+        merge_duplicates(self.cfg, self.lines.append, apply=True, fs=self.fs,
                          overrides_path=path)
         self.assertTrue(self.fs.isdir(self.fs.join(self.root, "DER BAYERISCHE JAHRTAUSEND")))
 
     def test_unused_override_is_reported(self):
         path = self._overrides("gibt es nicht = Foo\n")
-        merge_duplicates(self.cfg, self.lines.append, apply=False, searches={}, fs=self.fs,
+        merge_duplicates(self.cfg, self.lines.append, apply=False, fs=self.fs,
                          overrides_path=path)
         self.assertTrue(any("MERGE OVERRIDE unused" in ln for ln in self.lines), self.lines)
 
@@ -251,7 +241,7 @@ class IndistinctInodeTests(unittest.TestCase):
         add_series_dir(fs, root, "totally phenomenal", ["b.mkv"])
         fs.same_inode = True          # SMB/shfs resolves both to one directory
         lines = []
-        summary = merge_duplicates(cfg, lines.append, apply=True, searches={}, fs=fs)
+        summary = merge_duplicates(cfg, lines.append, apply=True, fs=fs)
         self.assertEqual(summary["groups"], 0)
         self.assertEqual(summary["indistinct_groups"], 1)
         self.assertGreater(summary["errors"], 0)
@@ -272,7 +262,7 @@ class IndistinctInodeTests(unittest.TestCase):
         add_series_dir(fs, root, "Das Bayerische Jahrtausend", ["a.mkv"])
         add_series_dir(fs, root, "Das bayerische Jahrtausend", ["b.mkv"])
         lines = []
-        summary = merge_duplicates(cfg, lines.append, apply=True, searches={}, fs=fs)
+        summary = merge_duplicates(cfg, lines.append, apply=True, fs=fs)
         self.assertEqual(summary["indistinct_groups"], 0)
         self.assertEqual(summary["groups"], 1)
         self.assertEqual(summary["moved"], 1)
@@ -292,7 +282,7 @@ class ReportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             report = os.path.join(tmp, "merge_report.txt")
             summary = os.path.join(tmp, "merge_summary.txt")
-            merge_duplicates(self.cfg, [].append, apply=False, searches={}, fs=self.fs,
+            merge_duplicates(self.cfg, [].append, apply=False, fs=self.fs,
                              report_path=report, summary_path=summary)
             report_text = Path(report).read_text(encoding="utf-8")
             summary_text = Path(summary).read_text(encoding="utf-8")
@@ -317,7 +307,7 @@ class ReportTests(unittest.TestCase):
         self.fs.same_inode = True
         with tempfile.TemporaryDirectory() as tmp:
             report = os.path.join(tmp, "merge_report.txt")
-            merge_duplicates(self.cfg, [].append, apply=True, searches={}, fs=self.fs,
+            merge_duplicates(self.cfg, [].append, apply=True, fs=self.fs,
                              report_path=report)
             text = Path(report).read_text(encoding="utf-8")
         self.assertIn("MERGE ABORT", text)
@@ -344,7 +334,7 @@ class DataLossGuardTests(unittest.TestCase):
         parked = self.fs.join(quarantine_dir, "a.mkv")
         self.fs.files.add(parked)
         self.fs.sizes[parked] = 999
-        summary = merge_duplicates(self.cfg, [].append, apply=True, searches={}, fs=self.fs)
+        summary = merge_duplicates(self.cfg, [].append, apply=True, fs=self.fs)
         # the previously parked file is untouched, the new one got a free slot
         self.assertIn(parked, self.fs.files)
         self.assertEqual(self.fs.sizes[parked], 999)
@@ -362,7 +352,7 @@ class DataLossGuardTests(unittest.TestCase):
         # simulate the destination appearing after the plan was built
         self.fs.lexists = lambda p: True if p == target_file else original_lexists(p)
         lines = []
-        summary = merge_duplicates(self.cfg, lines.append, apply=True, searches={}, fs=self.fs)
+        summary = merge_duplicates(self.cfg, lines.append, apply=True, fs=self.fs)
         self.fs.lexists = original_lexists
         self.assertEqual(summary["skipped_existing"], 1)
         self.assertEqual(summary["moved"], 0)
@@ -377,7 +367,7 @@ class DataLossGuardTests(unittest.TestCase):
         add_series_dir(self.fs, self.root, "DAS BAYERISCHE JAHRTAUSEND", ["a.mkv", "a.txt"])
         add_series_dir(self.fs, self.root, "Das bayerische Jahrtausend", ["b.mkv", "b.txt", "b.log"])
         lines = []
-        summary = merge_duplicates(self.cfg, lines.append, apply=True, searches={}, fs=self.fs)
+        summary = merge_duplicates(self.cfg, lines.append, apply=True, fs=self.fs)
         self.assertTrue(summary["verified"])
         self.assertEqual(summary["entries_seen"], 2)
         self.assertEqual(summary["moved"], 2)
@@ -401,7 +391,7 @@ class DataLossGuardTests(unittest.TestCase):
 
         self.fs.rename = failing_rename
         lines = []
-        summary = merge_duplicates(self.cfg, lines.append, apply=True, searches={}, fs=self.fs)
+        summary = merge_duplicates(self.cfg, lines.append, apply=True, fs=self.fs)
         self.fs.rename = original_rename
         self.assertGreater(summary["errors"], 0)
         self.assertIn(src, self.fs.files)          # source untouched
@@ -418,7 +408,7 @@ class DataLossGuardTests(unittest.TestCase):
             self.fs.sizes[d] = 4242      # wrong size at the destination
 
         self.fs.rename = sneaky_rename
-        summary = merge_duplicates(self.cfg, lines.append, apply=True, searches={}, fs=self.fs)
+        summary = merge_duplicates(self.cfg, lines.append, apply=True, fs=self.fs)
         self.fs.rename = original_rename
         self.assertGreater(summary["errors"], 0)
         self.assertTrue(any("MERGE VERIFY ERROR" in ln for ln in lines), lines)
@@ -440,7 +430,7 @@ class OnlyFilterTests(unittest.TestCase):
 
     def test_only_restricts_to_the_named_group(self):
         lines = []
-        summary = merge_duplicates(self.cfg, lines.append, apply=True, searches={},
+        summary = merge_duplicates(self.cfg, lines.append, apply=True,
                                    fs=self.fs, only=["Terra X"])
         self.assertEqual(summary["groups"], 1)
         self.assertEqual(summary["filtered_out"], 1)
@@ -455,14 +445,14 @@ class OnlyFilterTests(unittest.TestCase):
         self.assertEqual(len(bayerische), 2, bayerische)
 
     def test_only_matches_any_spelling(self):
-        summary = merge_duplicates(self.cfg, [].append, apply=False, searches={},
+        summary = merge_duplicates(self.cfg, [].append, apply=False,
                                    fs=self.fs, only=["terra x"])
         self.assertEqual(summary["groups"], 1)
         self.assertEqual(summary["filtered_out"], 1)
 
     def test_unknown_only_name_does_nothing(self):
         lines = []
-        summary = merge_duplicates(self.cfg, lines.append, apply=True, searches={},
+        summary = merge_duplicates(self.cfg, lines.append, apply=True,
                                    fs=self.fs, only=["does not exist"])
         self.assertEqual(summary["groups"], 0)
         self.assertEqual(summary["moved"], 0)
@@ -482,7 +472,7 @@ class OnlyFilterTests(unittest.TestCase):
 
         self.fs.identity = identity
         lines = []
-        summary = merge_duplicates(self.cfg, lines.append, apply=True, searches={},
+        summary = merge_duplicates(self.cfg, lines.append, apply=True,
                                    fs=self.fs, only=["Terra X"])
         self.fs.identity = original_identity
         self.assertEqual(summary["indistinct_groups"], 0)

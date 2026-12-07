@@ -166,7 +166,7 @@ _DEFAULT_TITLE_GENRE_RULES: dict[str, list[str]] = {
     ],
     "krimi": [
         # series-title rules from the script's Krimi block (prefix match);
-        # existing dirs/searches win first, these cover new/unmatched variants.
+        # existing dirs win first, these cover new/unmatched variants.
         "tatort", "soko", "polizeiruf 110", "the rookie", "inspector barnaby",
         "heiter bis tödlich", "die rosenheim-cops", "mord mit aussicht",
         "der kommissar und die alpen", "der dicke", "sherlock", "dan sommerdahl",
@@ -282,7 +282,7 @@ _DEFAULT_KRIMI_SERIES_KEYWORDS = [
 ]
 
 # Series names matching these keywords land in the musik root when they are
-# only known via searches.xml (concerts, big bands, jazz festivals).
+# only known by keyword (concerts, big bands, jazz festivals).
 _DEFAULT_MUSIK_SERIES_KEYWORDS = [
     "jazz", "bigband", "orchester", "orchestra", "konzert", "jazztage",
     "philharmon", "symphonie", "sinfonie", "rockpalast", "livekonzert",
@@ -300,7 +300,7 @@ _DEFAULT_MUSIK_COMPOSERS = [
 ]
 
 # Series names matching these keywords land in the dok genre root when they are
-# only known via searches.xml (harvested from the legacy UNRAID script).
+# only known by keyword (harvested from the legacy UNRAID script).
 _DEFAULT_DOK_SERIES_KEYWORDS = [
     "terra", "quarks", "geo", "planet", "universum", "natur", "wildnis", "ozean",
     "traum", "garten", "abenteuer", "expedition", "wissen", "reportage", "welt der",
@@ -321,7 +321,6 @@ class Config:
     undo_file: str = "undo.txt"
     source_dirs: dict[str, str] = field(default_factory=lambda: dict(_DEFAULT_SOURCE_DIRS))
     active_sources: list[str] = field(default_factory=lambda: ["hd720"])
-    searches_xml: str = r"C:\repos\DVBviewer_config\searches.xml"
     genres: dict[str, str] = field(default_factory=lambda: dict(_DEFAULT_GENRES))
     organize_dirs: list[str] = field(default_factory=lambda: ["KrimiHD", "SerienHD"])
     series_genre_overrides: dict[str, str] = field(default_factory=dict)
@@ -372,6 +371,12 @@ def load_config(path: str) -> Config:
     """
     with open(path, encoding="utf-8") as fh:
         data = yaml.safe_load(fh) or {}
+
+    # The DVBViewer searches.xml series list was dropped: its timers are
+    # managed by avior-mediamanagement now, so the file carries no series
+    # identity. The old key is dropped silently to keep migrated configs
+    # loadable (series identity comes from existing dirs and episode markers).
+    data.pop("searches_xml", None)
 
     valid = {f.name for f in fields(Config)}
     unknown = set(data) - valid

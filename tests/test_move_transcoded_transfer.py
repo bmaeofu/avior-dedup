@@ -9,14 +9,6 @@ from pathlib import Path
 from avior_dedup.move_transcoded.config import Config
 from avior_dedup.move_transcoded.transfer import apply_plan, run_organize, run_transfer
 
-SEARCHES_XML = """<?xml version="1.0" encoding="UTF-8"?>
-<Searches>
-  <Search Name="Tatort" ID="1"><Series>Tatort</Series></Search>
-  <Search Name="42" ID="2"><Series>42 - Die Antwort auf fast alles</Series></Search>
-  <Search Name="docs" ID="3"><Series>Die Ernährungs-Docs</Series></Search>
-</Searches>
-"""
-
 class TestTransferOrganizeEndToEnd(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -26,10 +18,7 @@ class TestTransferOrganizeEndToEnd(unittest.TestCase):
         self.tv = os.path.join(self.media, "tv")
         os.makedirs(os.path.join(self.tv, "SerienHD", "Tierärztin Dr. Mertens"), exist_ok=True)
         os.makedirs(os.path.join(self.tv, "KrimiHD", "SOKO"), exist_ok=True)
-        searches = os.path.join(self.media, "searches.xml")
-        with open(searches, "w", encoding="utf-8") as fh:
-            fh.write(SEARCHES_XML)
-        self.cfg = Config(media_root=self.media, searches_xml=searches)
+        self.cfg = Config(media_root=self.media)
         self.lines: list[str] = []
     def test_organize_groups_common_dash_prefix(self):
         for episode in ("Altlasten", "Arbeit am Limit", "Baby an Bord"):
@@ -70,8 +59,8 @@ class TestTransferOrganizeEndToEnd(unittest.TestCase):
         self.assertTrue(any("repeated EPG title" in ln for ln in self.lines))
 
     def test_new_series_dir_case_is_consistent_across_episodes(self):
-        # Same series, differing filename casing, no existing dir and no
-        # searches entry -> all episodes must land in ONE dir. Linux
+        # Same series, differing filename casing, no existing dir -> all
+        # episodes must land in ONE dir. Linux
         # filesystems are case-sensitive, so 'ROTE ROSEN' / 'Rote Rosen' /
         # 'rote rosen' would otherwise become three directories (duplicates).
         for fn in ("Rote Rosen (3901).mkv", "ROTE ROSEN (3902).mkv", "rote rosen (3903).mkv"):
@@ -382,7 +371,7 @@ class TestTransferOrganizeEndToEnd(unittest.TestCase):
         self.assertIn("Terra Xplore", lines[0])
         self.assertTrue(any("TRANSFER ERROR" in ln for ln in self.lines))
     def test_pool_presence_routes_docu_series_to_dok(self):
-        # searches-known 'Die Ernährungs-Docs' has no dir and no docu keyword;
+        # marker series 'Die Ernährungs-Docs' has no dir and no docu keyword;
         # the pool index finds it predominantly in DokHD -> flat DokHD batch.
         self._write(r"tv\DokHD\DokHD5\Die Ernährungs-Docs (63) - Endometriose.mkv")
         self._write(r"tv\DokHD\DokHD5\Die Ernährungs-Docs (65) - PCOS.mkv")

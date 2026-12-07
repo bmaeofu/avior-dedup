@@ -1,8 +1,9 @@
 """Classification pipelines: transfer (transcoded -> tv) and organize (loose -> series dir).
 
 The precedence in ``classify_transfer`` is a fixed contract (see AGENTS.md):
-skip -> known series dir -> searches.xml series -> episode-marker queue ->
-EPG genre rules -> filename keyword rules -> review queue.
+skip -> known series dir -> episode-marker queue -> EPG genre rules ->
+filename keyword rules -> review queue. Series identity comes from existing
+directories and episode markers only; there is no external series list.
 """
 
 from __future__ import annotations
@@ -175,32 +176,6 @@ def _match_title_rule(rules: dict[str, list[str]], title_norm: str) -> str | Non
     return None
 
 
-def pool_majority_override(
-    series_name: str, current_root: str, current_genre: str | None,
-    cfg: Config, pool,
-) -> tuple[str, str] | None:
-    """Pool majority vote: when another root holds strictly more occurrences
-    of the series (>= pool_min_occurrences) than the root the fixed rules
-    chose, the majority wins ('größte Anzahl von Vorkommen gewinnt').
-    Excluded genres never win. Returns (reason_suffix, winner_key) or None."""
-    if pool is None:
-        return None
-    counts = pool.root_counts(normalize_name(series_name))
-    if not counts:
-        return None
-    current_count = counts.get(current_root, 0)
-    best_root = max(counts, key=lambda r: counts[r])
-    if best_root == current_root or counts[best_root] <= current_count:
-        return None
-    if counts[best_root] < cfg.pool_min_occurrences:
-        return None
-    winner = pool.key_for_root(best_root)
-    if winner in cfg.excluded_genres:
-        return None
-    return (f"pool majority overrides {current_genre or current_root}: "
-            f"{winner} ({counts[best_root]} > {current_count})", winner)
-
-
 def _series_target(
     tv_dir: str, cfg: Config, root: str, name: str, reason: str,
 ) -> Target:
@@ -216,7 +191,6 @@ def classify_transfer(
     epg: str,
     tv_dir: str,
     known_dirs: dict[str, tuple[str, str]],
-    known_searches: dict[str, str],
     cfg: Config,
     title: str = "",
     text: str = "",
@@ -225,11 +199,11 @@ def classify_transfer(
     repeated_prefixes: set[str] | None = None,
 ) -> Target:
     """Decide where a transcoded file (by its stem) belongs. Fixed order:
-    skip -> known dir -> searches -> EPG-title rules -> episode-marker series
-    (routed to dok/krimi/serien root — never queue, never excluded) -> EPG
-    text rules (Info+Title metadata) -> description rules (specific event
-    phrases only) -> filename keywords -> review queue (non-marker files
-    without classification only)."""
+    skip -> known dir -> EPG-title rules -> episode-marker series (routed to
+    dok/krimi/serien root — never queue, never excluded) -> EPG text rules
+    (Info+Title metadata) -> description rules (specific event phrases only)
+    -> filename keywords -> review queue (non-marker files without
+    classification only)."""
     stem_norm = normalize_name(stem)
 
     # 1. scratch markers -> skip
@@ -245,22 +219,7 @@ def classify_transfer(
         genre = {"KrimiHD": "krimi", "SerienHD": "serien"}.get(genre_root)
         return Target("series", dst, series_name=original, reason=f"existing dir '{original}'", genre=genre)
 
-    # 3. searches.xml series -> genre root via override/EPG/keyword/dok/serien;
-    #    a pool majority elsewhere overrides the chosen root (majority wins).
-    hit = longest_prefix_match(stem_norm, known_searches)
-    if hit is not None:
-        cand, original = hit
-        root = _genre_root_for_series(original, stem_norm, epg, cfg, pool=pool)
-        root_top = cfg.genres[root].replace("\\", "/").split("/")[0]
-        override = pool_majority_override(original, root_top, root, cfg, pool)
-        if override is not None:
-            suffix, root = override
-            return _series_target(tv_dir, cfg, root, original,
-                                  f"searches.xml '{original}' — {suffix}")
-        return _series_target(tv_dir, cfg, root, original,
-                              f"searches.xml '{original}' -> {root}")
-
-    # 4. EPG-title genre rule (curated 'Title=' rules from the legacy script,
+    # 3. EPG-title genre rule (curated 'Title=' rules from the legacy script,
     #    PREFIX match on the .txt Title line) — fires even for episodes, like
     #    the script's Title= pass (flat roots).
     key = _match_title_rule(cfg.title_genre_rules, title)
@@ -268,7 +227,7 @@ def classify_transfer(
         dst = os.path.join(tv_dir, cfg.genres[key])
         return Target("genre", dst, reason=f"EPG title rule '{key}'", genre=key)
 
-    # 5. Episode marker -> a SERIES by definition (movies carry no SxxExx /
+    # 4. Episode marker -> a SERIES by definition (movies carry no SxxExx /
     #    (N_N) markers). Route to its genre root: clearly dok/krimi (keyword,
     #    EPG or pool) else SerienHD — never queue, never excluded as filme.
     if has_episode_marker(stem):
@@ -352,7 +311,7 @@ def classify_transfer(
                     return _series_target(tv_dir, cfg, root, name,
                                           f"EPG title '{name}' pool-known -> {root}")
 
-    # 6. EPG genre word -> genre dir (flat). Matched against the Info+Title
+    # 5. EPG genre word -> genre dir (flat). Matched against the Info+Title
     #    metadata only (NOT the plot description — generic words like 'musik'
     #    or 'dokumentation' inside a plot caused false positives).
     key = _match_rule(cfg.epg_genre_rules, epg)
@@ -367,7 +326,7 @@ def classify_transfer(
         dst = os.path.join(tv_dir, cfg.genres[key])
         return Target("genre", dst, reason=f"description rule '{key}'", genre=key)
 
-    # 7. filename keyword -> genre dir (flat)
+    # 6. filename keyword -> genre dir (flat)
     #    musik performance rule first: 'spielt' only counts together with a
     #    composer name ('András Schiff spielt Bach …') — the bare word
     #    appears in unrelated titles.
@@ -379,7 +338,7 @@ def classify_transfer(
         dst = os.path.join(tv_dir, cfg.genres[key])
         return Target("genre", dst, reason=f"filename keyword '{key}'", genre=key)
 
-    # 8. review queue
+    # 7. review queue
     return Target("queue", reason="no classification")
 
 
@@ -388,7 +347,6 @@ def classify_organize(
     genre_root: str,
     tv_dir: str,
     known_dirs_this_root: dict[str, str],
-    known_searches: dict[str, str],
     cfg: Config,
     pool=None,
     title: str = "",
@@ -419,19 +377,7 @@ def classify_organize(
         dst = os.path.join(tv_dir, genre_root, name)
         return Target("series", dst, series_name=name, genre=genre, reason=f"episode marker -> '{name}'")
 
-    # 4. searches.xml series -> group under new series dir in this root
-    hit = longest_prefix_match(stem_norm, known_searches)
-    if hit is not None:
-        cand, original = hit
-        override = pool_majority_override(original, genre_root, genre, cfg, pool)
-        if override is not None:
-            suffix, winner = override
-            return _series_target(tv_dir, cfg, winner, original,
-                                  f"searches.xml '{original}' — {suffix}")
-        dst = os.path.join(tv_dir, genre_root, original)
-        return Target("series", dst, series_name=original, genre=genre, reason=f"searches.xml '{original}'")
-
-    # 5. repeated EPG title prefix before ':' — group loose episodes under
+    # 4. repeated EPG title prefix before ':' — group loose episodes under
     # EPG Title is the series name when Info= carries the episode title
     # ('Was wir fürchten' / 'Narren'). This is stronger than filename
     # heuristics and applies only when at least two real videos share Title=.

@@ -42,7 +42,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from .config import Config, version_label
-from .series import load_searches_series, normalize_name, pick_canonical_spelling
+from .series import normalize_name, pick_canonical_spelling
 
 CONFLICT_DIR = ".merge_conflicts"
 
@@ -440,7 +440,6 @@ def merge_duplicates(
     cfg: Config,
     log: Callable[[str], None],
     apply: bool = False,
-    searches: dict[str, str] | None = None,
     fs: Any = FS,
     undo_path: str | None = None,
     overrides_path: str | None = None,
@@ -451,10 +450,9 @@ def merge_duplicates(
     """Merge case-variant series dirs under every organize root.
 
     Dry run (``apply=False``) only logs the plan. With ``apply`` the entries
-    are moved and emptied siblings removed. ``searches`` (normalized name ->
-    original spelling) is authoritative for the target spelling; it is loaded
-    from ``cfg.searches_xml`` when omitted. ``overrides_path`` (optional) pins
-    individual target spellings and beats everything else. ``report_path`` /
+    are moved and emptied siblings removed. ``overrides_path`` (optional) pins
+    individual target spellings and beats the existing-directory spelling.
+    ``report_path`` /
     ``summary_path`` (optional) receive the self-contained run report and the
     per-group summary table. ``only`` (optional) restricts the run to groups
     whose spelling matches one of the given names (case-insensitive) — used to
@@ -499,10 +497,8 @@ def merge_duplicates(
         f"overrides : {overrides_path or '-'}",
         f"filter    : {sorted(only_keys) if only_keys else '-'}",
     ]
-    if searches is None:
-        searches = load_searches_series(cfg.searches_xml)
     overrides = load_merge_overrides(overrides_path) if overrides_path else {}
-    authoritative = {**searches, **overrides}   # explicit overrides win
+    authoritative = dict(overrides)   # explicit overrides win over existing dirs
     used_overrides: set[str] = set()
 
     # Fail fast on a case-insensitive view (SMB from Windows, or shfs): when
@@ -550,7 +546,7 @@ def merge_duplicates(
         try:
             target_names = {n.casefold() for n in fs.listdir(target)}
         except OSError:
-            # searches.xml may prescribe a spelling no current dir uses; the
+            # an override may prescribe a spelling no current dir uses; the
             # target is then created and the siblings' contents move into it
             # (a directory rename). Dry run: treat it as empty.
             target_names = set()

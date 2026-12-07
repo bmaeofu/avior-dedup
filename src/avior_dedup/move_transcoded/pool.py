@@ -131,10 +131,6 @@ class PoolIndex:
         self._counts_cache[name_norm] = counts
         return counts
 
-    def key_for_root(self, root: str) -> str:
-        """Genre key for an indexed root (falls back to the root name)."""
-        return self._root_to_key.get(root, root)
-
     def dominant_root(self, series_name: str, min_count: int = 1) -> str | None:
         """Genre key (or top-level dir name when no mapping was given) where
         ``series_name`` predominantly occurs, or None.

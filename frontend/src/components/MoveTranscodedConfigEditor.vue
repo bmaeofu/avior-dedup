@@ -35,7 +35,6 @@ function save() {
       <v-expansion-panel title="Pfade">
         <v-expansion-panel-text>
           <v-text-field v-model="form.media_root" label="media_root (Media-Basis, enthält /tv)" density="compact" />
-          <v-text-field v-model="form.searches_xml" label="searches_xml (Live-DVBMS-Pfad)" density="compact" />
           <v-row dense>
             <v-col><v-text-field v-model="form.log_file" label="log_file" density="compact" /></v-col>
             <v-col><v-text-field v-model="form.plan_file" label="plan_file" density="compact" /></v-col>

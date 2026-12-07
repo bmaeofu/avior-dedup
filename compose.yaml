@@ -16,8 +16,6 @@
 #   AVIOR_GO_MONGO_URL (defaults to the avior-go instance below)
 #   TZ (defaults to Europe/Berlin)
 #
-# Required for Move Transcoded (live DVBMS config mount):
-#   DVBMS_USER, DVBMS_PASS
 # Optional override:
 #   AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG (defaults to
 #   /config/move_transcoded/config.yaml, seeded from the bundled default).
@@ -50,27 +48,16 @@ services:
       OLLAMA_REASONING_EFFORT: ${OLLAMA_REASONING_EFFORT:-}
       TRAKT_KEY: ${TRAKT_KEY:-}
       AVIOR_GO_MONGO_URL: ${AVIOR_GO_MONGO_URL:-mongodb://192.168.178.75:27017}
-      DVBMS_USER: ${DVBMS_USER:-}
-      DVBMS_PASS: ${DVBMS_PASS:-}
     volumes:
       - "/mnt/user/media:/media"
       - "/mnt/user/recording_pool:/mnt/user/recording_pool"
       - "/mnt/user/appdata/avior-dedup:/config"
       - "/mnt/user/appdata/avior-dedup/move_transcoded/state:/state"
-      - "dvbms-config-live:/dvbms/config:ro"
     networks:
       - local
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
       - "org.walzen.washb.webui=$${ADDRESS}:"
-
-volumes:
-  dvbms-config-live:
-    driver: local
-    driver_opts:
-      type: cifs
-      device: //192.168.178.103/Config
-      o: "username=${DVBMS_USER:-},password=${DVBMS_PASS:-},ro,uid=99,gid=100,iocharset=utf8,vers=3.0"
 
 networks:
   local:

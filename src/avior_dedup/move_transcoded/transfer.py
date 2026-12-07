@@ -28,7 +28,7 @@ from .classify import (
 from .config import Config
 from .mover import move_set, strip_to_stem
 from .pool import PoolIndex
-from .series import discover_series_dirs, load_searches_series, normalize_name, pick_canonical_spelling
+from .series import discover_series_dirs, normalize_name, pick_canonical_spelling
 
 VIDEO_ENDS = (".mkv", ".mp4")
 
@@ -301,12 +301,8 @@ def run_transfer(
     """
     started = time.perf_counter()
     known_dirs = discover_series_dirs(cfg.tv_dir, cfg.organize_dirs)
-    known_searches = load_searches_series(cfg.searches_xml)
     log(f"TRANSFER MODE: planning (dry run)")
-    log(
-        f"TRANSFER INFO: known series dirs={len(known_dirs)} "
-        f"searches.xml series={len(known_searches)}"
-    )
+    log(f"TRANSFER INFO: known series dirs={len(known_dirs)}")
 
     # In-memory pool index for the genre-root fallback; shared across phases
     # when the caller passes one in (built lazily on first use, see pool.py).
@@ -391,7 +387,7 @@ def run_transfer(
             if inherited_description is not None and _match_rule(cfg.description_genre_rules, text) is None:
                 classification_text = f"{text} {inherited_description}"
             target = classify_transfer(
-                stem, epg, cfg.tv_dir, known_dirs, known_searches, cfg,
+                stem, epg, cfg.tv_dir, known_dirs, cfg,
                 title=title, text=classification_text, pool=pool, repeated_titles=repeated_titles,
                 repeated_prefixes=repeated_prefixes,
             )
@@ -457,7 +453,6 @@ def run_organize(
     into series dirs; appends its plan lines to ``plan_path``."""
     organize_started = time.perf_counter()
     known_dirs_all = discover_series_dirs(cfg.tv_dir, cfg.organize_dirs)
-    known_searches = load_searches_series(cfg.searches_xml)
     log(f"ORGANIZE MODE: planning (dry run) for {cfg.organize_dirs}")
 
     summary = {"scanned": 0, "planned": 0, "left": 0, "skipped": 0,
@@ -552,7 +547,7 @@ def run_organize(
             stem = strip_to_stem(name)
             target = classify_organize(
                 stem, genre_dir, cfg.tv_dir,
-                known_dirs_this_root, known_searches, cfg, pool=pool,
+                known_dirs_this_root, cfg, pool=pool,
                 title=titles.get(video_path, ""), repeated_titles=repeated_titles,
                 repeated_prefixes=repeated_prefixes,
                 repeated_dash_prefixes=repeated_dash_prefixes,

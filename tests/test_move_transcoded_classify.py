@@ -19,7 +19,6 @@ from avior_dedup.move_transcoded.config import Config
 def make_cfg(media_root: str, **kwargs) -> Config:
     defaults = dict(
         media_root=media_root,
-        searches_xml=os.path.join(media_root, "searches.xml"),
         organize_dirs=["KrimiHD", "SerienHD"],
     )
     defaults.update(kwargs)
@@ -105,20 +104,13 @@ class TestClassifyTransfer(unittest.TestCase):
             "soko": ("KrimiHD", "SOKO"),
             "agatha christie": ("KrimiHD", "Agatha Christie"),
         }
-        self.known_searches = {
-            "tatort": "Tatort",
-            "42 - die antwort auf fast alles": "42 - Die Antwort auf fast alles",
-            "geheimserie": "Geheimserie",
-            "schnittgut. alles aus dem garten": "Schnittgut. Alles aus dem Garten",
-            "der kommissar und die alpen - gute gesellschaft": "Der Kommissar und die Alpen - Gute Gesellschaft",
-        }
 
     def tearDown(self):
         self.tmp.cleanup()
 
     def classify(self, stem, epg="", title="", text=""):
         return classify_transfer(
-            stem, epg, self.tv, self.known_dirs, self.known_searches, self.cfg,
+            stem, epg, self.tv, self.known_dirs, self.cfg,
             title=title, text=text,
         )
 
@@ -141,49 +133,13 @@ class TestClassifyTransfer(unittest.TestCase):
             t.dst_dir,
         )
 
-    def test_searches_series_default_serien(self):
-        t = self.classify("42 - Die Antwort auf fast alles - Ist der Mensch böse")
-        self.assertEqual(t.kind, "series")
-        self.assertTrue(
-            t.dst_dir.endswith(os.path.join("SerienHD", "42 - Die Antwort auf fast alles")),
-            t.dst_dir,
-        )
-
-    def test_searches_krimi_via_keyword(self):
-        t = self.classify("Tatort  Borowski und der Engel")
-        self.assertEqual(t.kind, "series")
-        self.assertTrue(t.dst_dir.endswith(os.path.join("KrimiHD", "Tatort")), t.dst_dir)
-
-    def test_searches_krimi_via_epg(self):
-        t = self.classify("Geheimserie - Der Fall", epg="krimiserie deutschland 2020")
-        self.assertEqual(t.kind, "series")
-        self.assertTrue(t.dst_dir.endswith(os.path.join("KrimiHD", "Geheimserie")), t.dst_dir)
-
-    def test_searches_override_to_flat_dok(self):
-        cfg = make_cfg(self.tmp.name, series_genre_overrides={
-            "42 - die antwort auf fast alles": "dok",
-        })
-        t = classify_transfer(
-            "42 - Die Antwort auf fast alles - Ist der Mensch böse", "",
-            self.tv, self.known_dirs, self.known_searches, cfg,
-        )
-        self.assertEqual(t.kind, "series")
-        # dok is a flat genre root: no series subdir is created.
-        self.assertTrue(t.dst_dir.endswith(os.path.join("DokHD", "DokHD5")), t.dst_dir)
-
-    def test_searches_docu_keyword_flat_dok(self):
-        t = self.classify("Schnittgut. Alles aus dem Garten - Blumenerde anreichern")
-        self.assertEqual(t.kind, "series")
-        self.assertTrue(t.dst_dir.endswith(os.path.join("DokHD", "DokHD5")), t.dst_dir)
-        self.assertEqual(t.series_name, "Schnittgut. Alles aus dem Garten")
-
-    def test_krimi_keyword_beats_dok_keyword(self):
+    def test_krimi_keyword_routes_unmarked_episode(self):
+        # no series dir and no episode marker: the krimi filename keyword puts
+        # it into the (flat) krimi root instead of a series subdir.
         t = self.classify("Der Kommissar und die Alpen - Gute Gesellschaft")
-        self.assertEqual(t.kind, "series")
-        self.assertTrue(
-            t.dst_dir.endswith(os.path.join("KrimiHD", "Der Kommissar und die Alpen - Gute Gesellschaft")),
-            t.dst_dir,
-        )
+        self.assertEqual(t.kind, "genre")
+        self.assertEqual(t.genre, "krimi")
+        self.assertTrue(t.dst_dir.endswith("KrimiHD"), t.dst_dir)
 
     def test_unknown_episode_routes_to_serien(self):
         # episode markers define a SERIES: not queue, not excluded — SerienHD
@@ -290,23 +246,8 @@ class TestClassifyTransfer(unittest.TestCase):
         self.assertEqual(t.kind, "genre")
         self.assertEqual(t.genre, "krimi")
 
-    def test_docu_series_override_routes_to_flat_dok(self):
-        # 'Die 2010er - Jahrzehnt der Illusionen' is a ZDFinfo docu series in
-        # searches.xml; the override must send it to the flat DokHD batch.
-        cfg = make_cfg(self.tmp.name, series_genre_overrides={
-            "die 2010er - jahrzehnt der illusionen": "dok",
-        })
-        t = classify_transfer(
-            "Die 2010er - Jahrzehnt der Illusionen - 2010-2011 Atom-Abschied und Euro-Rettung",
-            "", self.tv, self.known_dirs,
-            {"die 2010er - jahrzehnt der illusionen": "Die 2010er - Jahrzehnt der Illusionen"},
-            cfg,
-        )
-        self.assertEqual(t.kind, "series")
-        self.assertTrue(t.dst_dir.endswith(os.path.join("DokHD", "DokHD5")), t.dst_dir)
-
     def test_pool_presence_routes_docu_series(self):
-        # searches-known series without dir/keyword/override: the pool presence
+        # marker series without dir/keyword/override: the pool presence
         # decides — 'Die Ernährungs-Docs' predominantly lives in DokHD.
         from avior_dedup.move_transcoded.pool import PoolIndex
         os.makedirs(os.path.join(self.tv, "DokHD", "DokHD5"), exist_ok=True)
@@ -320,8 +261,7 @@ class TestClassifyTransfer(unittest.TestCase):
                                       "Unterhaltung, Kabarret & Comedy": "unterhaltung"})
         t = classify_transfer(
             "Die Ernährungs-Docs (63) - Endometriose, Morbus Crohn, Akne _ Schuppenflechte",
-            "", self.tv, self.known_dirs,
-            {"die ernährungs-docs": "Die Ernährungs-Docs"}, self.cfg, pool=pool,
+            "", self.tv, self.known_dirs, self.cfg, pool=pool,
         )
         self.assertEqual(t.kind, "series")
         self.assertTrue(t.dst_dir.endswith(os.path.join("DokHD", "DokHD5")), t.dst_dir)
@@ -342,7 +282,7 @@ class TestClassifyTransfer(unittest.TestCase):
                          root_to_key={"KrimiHD": "krimi", "DokHD": "dok"})
         t = classify_transfer(
             "GRIPS Englisch - will-Future", "", self.tv, known_dirs,
-            {}, self.cfg, pool=pool,
+            self.cfg, pool=pool,
         )
         self.assertEqual(t.kind, "series")
         self.assertEqual(t.genre, "krimi")
@@ -361,7 +301,7 @@ class TestClassifyTransfer(unittest.TestCase):
                          root_to_key={"KrimiHD": "krimi", "DokHD": "dok"})
         t = classify_transfer(
             "GRIPS Englisch - will-Future", "", self.tv, known_dirs,
-            {}, self.cfg, pool=pool,
+            self.cfg, pool=pool,
         )
         self.assertEqual(t.genre, "krimi")
         self.assertTrue(t.dst_dir.endswith(os.path.join("KrimiHD", "GRIPS Englisch")), t.dst_dir)
@@ -378,13 +318,13 @@ class TestClassifyTransfer(unittest.TestCase):
                          root_to_key={"SerienHD": "serien", "DokHD": "dok"})
         t = classify_transfer(
             "Les Gammas! Les Gammas! (5) - Neue Folge", "", self.tv, known_dirs,
-            {}, self.cfg, pool=pool,
+            self.cfg, pool=pool,
         )
         self.assertEqual(t.genre, "serien")
         self.assertTrue(t.dst_dir.endswith(os.path.join("SerienHD", "Les Gammas! Les Gammas!")), t.dst_dir)
 
     def test_pool_never_chooses_excluded_genre(self):
-        # searches-known 'Raumpatrouille' with a single movie copy in FilmeHD:
+        # marker-known 'Raumpatrouille' with a single movie copy in FilmeHD:
         # the pool must NOT route it to the excluded filme root -> serien.
         from avior_dedup.move_transcoded.pool import PoolIndex
         os.makedirs(os.path.join(self.tv, "FilmeHD", "FilmeHD_sonst"), exist_ok=True)
@@ -393,7 +333,7 @@ class TestClassifyTransfer(unittest.TestCase):
         t = classify_transfer(
             "Raumpatrouille (3_7) - Die phantastischen Abenteuer des Raumschiffes Orion",
             "", self.tv, self.known_dirs,
-            {"raumpatrouille": "Raumpatrouille"}, self.cfg, pool=pool,
+            self.cfg, pool=pool,
         )
         self.assertEqual(t.kind, "series")
         self.assertEqual(t.genre, "serien")
@@ -403,24 +343,13 @@ class TestClassifyTransfer(unittest.TestCase):
         t = classify_transfer(
             "Die Ernährungs-Docs (63) - Endometriose",
             "", self.tv, self.known_dirs,
-            {"die ernährungs-docs": "Die Ernährungs-Docs"}, self.cfg,
+            self.cfg,
         )
         self.assertEqual(t.kind, "series")
         self.assertTrue(
             t.dst_dir.endswith(os.path.join("SerienHD", "Die Ernährungs-Docs")),
             t.dst_dir,
         )
-
-    def test_music_series_searches_known_routes_flat_musik(self):
-        t = classify_transfer(
-            "hr-Bigband mit Stefanie Heinzmann Pop Goes Big",
-            "", self.tv, self.known_dirs,
-            {"hr-bigband mit stefanie heinzmann: pop goes big": "hr-Bigband mit Stefanie Heinzmann: Pop Goes Big"},
-            self.cfg,
-        )
-        self.assertEqual(t.kind, "series")
-        self.assertEqual(t.genre, "musik")
-        self.assertTrue(t.dst_dir.endswith("MusikvideosHD"), t.dst_dir)  # flat
 
     def test_music_concert_filename_routes_flat_musik(self):
         # ' - 55. ' matches the numbered-episode marker, so it is a series
@@ -437,7 +366,7 @@ class TestClassifyTransfer(unittest.TestCase):
         # a real WIR episode still groups
         t2 = classify_transfer(
             "WIR - Abschied", "", self.tv, {"wir": ("SerienHD", "WIR")},
-            self.known_searches, self.cfg,
+            self.cfg,
         )
         self.assertEqual(t2.kind, "series")
         self.assertTrue(t2.dst_dir.endswith(os.path.join("SerienHD", "WIR")), t2.dst_dir)
@@ -452,20 +381,19 @@ class TestClassifyTransfer(unittest.TestCase):
         pool = PoolIndex(self.tv, ["DokHD"], root_to_key={"DokHD": "dok"})
         t = classify_transfer(
             "Zeitreise Heimat (1_3) - München", "", self.tv, self.known_dirs,
-            {}, self.cfg, pool=pool,
+            self.cfg, pool=pool,
         )
         self.assertEqual(t.kind, "series")
         self.assertEqual(t.genre, "dok")
         self.assertTrue(t.dst_dir.endswith(os.path.join("DokHD", "DokHD5")), t.dst_dir)
 
-    def test_police_keyword_routes_searches_series_to_krimi(self):
+    def test_police_keyword_routes_marker_series_to_krimi(self):
         t = classify_transfer(
-            "Paris Police 1905 (S02_E04)", "", self.tv, self.known_dirs,
-            {"paris police": "Paris Police"}, self.cfg,
+            "Paris Police 1905 (S02_E04)", "", self.tv, self.known_dirs, self.cfg,
         )
         self.assertEqual(t.kind, "series")
         self.assertEqual(t.genre, "krimi")
-        self.assertTrue(t.dst_dir.endswith(os.path.join("KrimiHD", "Paris Police")), t.dst_dir)
+        self.assertTrue(t.dst_dir.endswith(os.path.join("KrimiHD", "Paris Police 1905")), t.dst_dir)
 
     def test_title_rule_oxen_krimi(self):
         t = self.classify("Oxen - Angriff aus dem Dunkeln", title="oxen - angriff aus dem dunkeln")
@@ -528,21 +456,20 @@ class TestClassifyTransfer(unittest.TestCase):
         self.assertTrue(t.dst_dir.endswith(os.path.join("FilmeHD", "FilmeHD7")), t.dst_dir)
 
     def test_cooking_series_override_routes_to_flat_dok(self):
-        # 'Zora kocht's einfach' is in searches.xml and documentary — the
-        # override must send it (and its episode variants) to flat DokHD.
+        # 'Zora kocht's einfach' is documentary — the override must send it
+        # (and its episode variants) to flat DokHD.
         cfg = make_cfg(self.tmp.name, series_genre_overrides={
             "zora kocht's einfach": "dok",
         })
         t = classify_transfer(
             "Zora kocht's einfach (2_10) - Variationen mit Ziegenfrischkäse",
-            "", self.tv, self.known_dirs,
-            {"zora kocht's einfach": "Zora kocht's einfach"}, cfg,
+            "", self.tv, self.known_dirs, cfg,
         )
         self.assertEqual(t.kind, "series")
         self.assertTrue(t.dst_dir.endswith(os.path.join("DokHD", "DokHD5")), t.dst_dir)
 
     def test_cooking_series_title_rule(self):
-        # without searches/override, the title rule routes it to dok as well
+        # without an override, the title rule routes it to dok as well
         t = self.classify(
             "Zora kocht's einfach - Frischer Fisch mit Fenchel",
             title="zora kocht's einfach - frischer fisch mit fenchel",
@@ -564,10 +491,17 @@ class TestClassifyTransfer(unittest.TestCase):
         self.assertEqual(t2.kind, "series")
         self.assertEqual(t2.genre, "serien")
 
+    def test_series_without_dir_or_marker_falls_back_to_queue(self):
+        # '42 - Die Antwort auf fast alles' used to be known only through the
+        # DVBViewer searches.xml list. Without it a single recording with no
+        # marker and no existing dir must queue instead of inventing a series
+        # directory (the documented safe failure mode).
+        t = self.classify("42 - Die Antwort auf fast alles - Ist der Mensch böse")
+        self.assertEqual(t.kind, "queue")
+
     def test_target_genre_is_set(self):
         self.assertEqual(self.classify("SOKO Wismar - Ein Wolf kommt selten allein").genre, "krimi")
         self.assertEqual(self.classify("Tatort  Borowski und der Engel").genre, "krimi")
-        self.assertEqual(self.classify("42 - Die Antwort auf fast alles - Ist der Mensch böse").genre, "serien")
         self.assertEqual(self.classify("Nemophelia", epg="info=spielfilm deutschland 2019").genre, "filme")
         self.assertEqual(self.classify("Terra Xplore - Fantasiewelten").genre, "dok")
         self.assertEqual(self.classify("11er Haus (3_5) - 1976 - 1980 Cordoba").genre, "serien")
@@ -579,14 +513,13 @@ class TestClassifyOrganize(unittest.TestCase):
         self.tv = os.path.join(self.tmp.name, "tv")
         os.makedirs(os.path.join(self.tv, "SerienHD", "Der Alte"), exist_ok=True)
         self.cfg = make_cfg(self.tmp.name)
-        self.known_searches = {"tatort": "Tatort", "11er haus": "11er Haus"}
 
     def tearDown(self):
         self.tmp.cleanup()
 
     def organize(self, stem, root="SerienHD", known_dirs=None):
         return classify_organize(
-            stem, root, self.tv, known_dirs or {}, self.known_searches, self.cfg
+            stem, root, self.tv, known_dirs or {}, self.cfg
         )
 
     def test_movie_stays(self):
@@ -602,11 +535,6 @@ class TestClassifyOrganize(unittest.TestCase):
         t = self.organize("Der Alte - Das perfekte Opfer", known_dirs={"der alte": "Der Alte"})
         self.assertIsNotNone(t)
         self.assertTrue(t.dst_dir.endswith(os.path.join("SerienHD", "Der Alte")), t.dst_dir)
-
-    def test_searches_groups(self):
-        t = self.organize("Tatort  Borowski und der Engel")
-        self.assertIsNotNone(t)
-        self.assertTrue(t.dst_dir.endswith(os.path.join("SerienHD", "Tatort")), t.dst_dir)
 
     def test_scratch_skips(self):
         t = self.organize("Grantchester (S07_E01)-failed-2026-04-30 002801")

@@ -35,7 +35,6 @@ class TestFixedPaths(unittest.TestCase):
     def test_container_config_uses_linux_runtime_paths(self):
         cfg = load_config(default_config_path())
         self.assertEqual(cfg.media_root, "/media")
-        self.assertEqual(cfg.searches_xml, "/dvbms/config/searches.xml")
         self.assertEqual(cfg.plan_file, "/state/moveplan.txt")
         self.assertEqual(cfg.log_file, "/state/transfer.log")
         self.assertEqual(cfg.undo_file, "/state/undo.txt")
@@ -43,7 +42,6 @@ class TestFixedPaths(unittest.TestCase):
         self.assertEqual(cfg.genres["dok"], "DokHD")
         configured_paths = [
             cfg.media_root,
-            cfg.searches_xml,
             cfg.plan_file,
             cfg.log_file,
             cfg.undo_file,
@@ -58,7 +56,6 @@ class TestFixedPaths(unittest.TestCase):
 
         cfg = Config()
         self.assertTrue(cfg.media_root.startswith(r"\\"))
-        self.assertTrue(cfg.searches_xml.startswith("C:\\"))
 
 
 if __name__ == "__main__":

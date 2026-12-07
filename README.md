@@ -199,12 +199,14 @@ Only one move-transcoded job runs at a time; history is stored in the shared
 
 The configuration lives at `<config_dir>/move_transcoded/config.yaml` and is
 seeded from the bundled `default_config.yaml` on first use (the shipped default
-uses the container paths `/media`, `/state/...` and `/dvbms/config/searches.xml`).
+uses the container path `/media` and keeps plans, undo and log in `/state`).
 An invalid configuration no longer stops the server: it is rejected at job
 start and by the Config page. Plans, undo logs and archive files live in the
-`/state` volume; the live DVBMS `searches.xml` comes from the CIFS-mounted
-`/dvbms/config` volume. Merge/collapse only work on the container's
-case-sensitive filesystem — over SMB they abort without changing anything.
+`/state` volume. Series identity comes from the existing series directories and
+episode markers only — there is no external series list (the DVBViewer
+`searches.xml` is gone: its timers are managed by avior-mediamanagement).
+Merge/collapse only work on the container's case-sensitive filesystem — over SMB
+they abort without changing anything.
 
 ### Docker
 
@@ -231,7 +233,6 @@ docker compose up -d
 | `OLLAMA_BASE_URL`, `OLLAMA_BASE_URL_FALLBACK`, `OLLAMA_MODEL`, `OLLAMA_MODEL_FALLBACK` | – | Add Rating LLM plot comparison (primary and fallback instance) |
 | `OLLAMA_REASONING_EFFORT`, `OLLAMA_NUM_CTX` | – | Add Rating LLM request options |
 | `TRAKT_KEY` | – | Optional, passed through by the library |
-| `DVBMS_USER`, `DVBMS_PASS` | – | Required for the Move Transcoded CIFS mount (`dvbms-config-live` → `/dvbms/config:ro`) |
 | `AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG` | `/config/move_transcoded/config.yaml` | Optional override of the Move Transcoded config path; leave unset in the stack so the bundled default is seeded |
 
 Build-time only, set in the Komodo build configuration rather than the stack

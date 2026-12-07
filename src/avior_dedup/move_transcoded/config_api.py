@@ -37,6 +37,9 @@ def load_config_document(path: str) -> tuple[dict[str, Any], str]:
     if not isinstance(data, dict):
         raise ValueError("configuration must be a YAML mapping")
     validate_config_yaml(raw, path)
+    # load_config ignores the retired DVBViewer ``searches_xml`` key; drop it
+    # from the structured document too so a save writes it away.
+    data.pop("searches_xml", None)
     return data, raw
 
 

@@ -1,4 +1,4 @@
-"""Unit tests for series.py — normalization, searches.xml, dir discovery, prefix match."""
+"""Unit tests for series.py — normalization, dir discovery, prefix match."""
 
 import os
 import tempfile
@@ -7,22 +7,11 @@ from pathlib import Path
 
 from avior_dedup.move_transcoded.series import (
     discover_series_dirs,
-    load_searches_series,
     longest_prefix_match,
     normalize_name,
     tokens_contain,
     tokens_prefix_match,
 )
-
-SEARCHES_XML = """<?xml version="1.0" encoding="UTF-8"?>
-<Searches>
-  <Search Name="Tatort" ID="1"><Series>Tatort</Series></Search>
-  <Search Name="42" ID="2"><Series>42 - Die Antwort auf fast alles</Series></Search>
-  <Search Name="rock" ID="3"><Series>Rock &amp; Roll Story</Series></Search>
-  <Search Name="empty" ID="4"><Series>   </Series></Search>
-</Searches>
-"""
-
 
 class TestNormalize(unittest.TestCase):
     def test_casefold_and_collapse(self):
@@ -30,21 +19,6 @@ class TestNormalize(unittest.TestCase):
 
     def test_umlaut_casefold(self):
         self.assertEqual(normalize_name("Österreich"), "österreich")
-
-
-class TestLoadSearches(unittest.TestCase):
-    def test_parse_and_entity_decode(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            path = os.path.join(tmp, "searches.xml")
-            Path(path).write_text(SEARCHES_XML, encoding="utf-8")
-            result = load_searches_series(path)
-        self.assertEqual(result["tatort"], "Tatort")
-        self.assertEqual(result["42 - die antwort auf fast alles"], "42 - Die Antwort auf fast alles")
-        self.assertEqual(result["rock & roll story"], "Rock & Roll Story")  # &amp; decoded
-        self.assertNotIn("", result)
-
-    def test_missing_file_returns_empty(self):
-        self.assertEqual(load_searches_series("Z:/nonexistent/searches.xml"), {})
 
 
 class TestDiscoverDirs(unittest.TestCase):

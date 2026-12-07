@@ -1,10 +1,9 @@
-"""Known-series index: searches.xml + existing series dirs, prefix matching."""
+"""Known-series index: existing series dirs, prefix matching."""
 
 from __future__ import annotations
 
 import os
 import re
-import xml.etree.ElementTree as ET
 from typing import TypeVar
 
 T = TypeVar("T")
@@ -16,28 +15,6 @@ _NON_SERIES_DIR_RE = re.compile(r"^\d+$")
 def normalize_name(name: str) -> str:
     """casefold + collapse all whitespace runs to single spaces."""
     return " ".join(name.casefold().split())
-
-
-def load_searches_series(xml_path: str) -> dict[str, str]:
-    """Parse DVBviewer searches.xml -> {normalized series name: original name}.
-
-    First occurrence wins. Missing/unreadable file yields an empty dict
-    (caller treats it as "no series known from searches").
-    """
-    result: dict[str, str] = {}
-    if not os.path.isfile(xml_path):
-        return result
-    try:
-        tree = ET.parse(xml_path)
-    except (ET.ParseError, OSError):
-        return result
-    for search in tree.iter("Search"):
-        series = search.findtext("Series")
-        if series and series.strip():
-            key = normalize_name(series)
-            if key and key not in result:
-                result[key] = series.strip()
-    return result
 
 
 def discover_series_dirs(

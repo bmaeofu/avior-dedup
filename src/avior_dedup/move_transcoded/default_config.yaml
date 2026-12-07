@@ -7,7 +7,6 @@ source_dirs:
   hd1080: "transcoded/HD1080"
   sd: "transcoded/SD"
 active_sources: ["hd720"]
-searches_xml: "/dvbms/config/searches.xml"
 genres:
   krimi: "KrimiHD"
   serien: "SerienHD"
@@ -23,7 +22,7 @@ series_genre_overrides:        # normalized series name -> genre key (krimi|seri
   "die 2010er - jahrzehnt der illusionen": "dok"
   "zora kocht's einfach": "dok"
 krimi_series_keywords: ["tatort", "soko", "kommissar", "polizeiruf", "krimi", "mord", "detektiv", "ermittler", "verbrechen", "inspector", "police"]
-# searches-known series whose name matches these land in the dok root (flat).
+# keyword-known series whose name matches these land in the dok root (flat).
 dok_series_keywords: ["terra", "quarks", "geo", "planet", "universum", "natur", "wildnis", "ozean", "traum", "garten", "abenteuer", "expedition", "wissen", "reportage", "welt der", "erlebnis", "schätze", "nordstory", "mythen", "faszination", "wunder", "frontmen", "puls", "stille wasser", "konquistadoren", "wanderparadies", "kesslers", "schnittgut", "mit offenen karten", "geschichte der", "spiele der welt", "momente der geschichte", "arktis", "eisige welten"]
 musik_series_keywords: ["jazz", "bigband", "orchester", "orchestra", "konzert", "jazztage", "philharmon", "symphonie", "sinfonie", "rockpalast", "livekonzert"]
 # '<artist> spielt <composer>' performance rule (AND-combined; bare 'spielt'
