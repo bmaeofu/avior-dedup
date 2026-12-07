@@ -16,11 +16,12 @@ import time
 from datetime import datetime
 from typing import Callable
 
+from movie_metadata.metadata import epg_description
+
 from .classify import (
     Target,
     classify_organize,
     classify_transfer,
-    epg_description,
     epg_fields,
     has_episode_marker,
     marker_series_name,

@@ -17,7 +17,7 @@ dependencies = [
 # Installed from git by the Dockerfile with a build token; the installed
 # distribution reports 1.0.0, so the requirement stays unversioned and the
 # release tag is pinned here and in the Dockerfile ARG.
-movie-metadata = { git = "https://github.com/bmaeofu/movie_nfo_lib", tag = "v1.2.0" }
+movie-metadata = { git = "https://github.com/bmaeofu/movie_nfo_lib", tag = "v1.2.2" }
 
 [project.scripts]
 avior-dedup = "avior_dedup.cli:main"
