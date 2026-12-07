@@ -30,7 +30,7 @@ from .classify import (
 from .config import Config
 from .mover import move_set, strip_to_stem
 from .pool import PoolIndex
-from .llm_genre import suggest_genres
+from .llm_genre import UNKNOWN, suggest_genres
 from .series import discover_series_dirs, known_series_index, normalize_name, pick_canonical_spelling
 
 VIDEO_ENDS = (".mkv", ".mp4")
@@ -458,6 +458,12 @@ def run_transfer(
         for video_path, stem, _epg, _plot, target in weak:
             summary["weak"] += 1
             verdict = verdicts.get(normalize_name(stem))
+            if verdict is not None and verdict.genre == UNKNOWN:
+                summary["queued"] += 1
+                log(f"TRANSFER QUEUE: {video_path} (LLM unsure"
+                    + (f": {verdict.reason}" if verdict.reason else "")
+                    + ") — left in source")
+                continue
             if verdict is not None and verdict.genre in cfg.excluded_genres:
                 # the model recognized a film/show: those are never moved
                 summary["queued"] += 1
@@ -494,6 +500,12 @@ def run_transfer(
                 summary["queued"] += 1
                 log(f"TRANSFER QUEUE: {video_path} (LLM: "
                     f"'{verdict.genre}' — handled manually after scraping)")
+                continue
+            if verdict is not None and verdict.genre == UNKNOWN:
+                summary["queued"] += 1
+                log(f"TRANSFER QUEUE: {video_path} (LLM unsure"
+                    + (f": {verdict.reason}" if verdict.reason else "")
+                    + ") — left in source")
                 continue
             if verdict is None:
                 summary["queued"] += 1

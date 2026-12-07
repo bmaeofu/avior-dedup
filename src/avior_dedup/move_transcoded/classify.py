@@ -253,12 +253,13 @@ def classify_transfer(
                                   f"known series '{original}'", confidence)
 
     # 4. EPG-title genre rule (curated 'Title=' rules from the legacy script,
-    #    PREFIX match on the .txt Title line) — fires even for episodes, like
-    #    the script's Title= pass (flat roots).
+    #    PREFIX match on the .txt Title line) — a prefix can collide ('musik'
+    #    in an unrelated title), so this stays weak and is LLM-confirmed.
     key = _match_title_rule(cfg.title_genre_rules, title)
     if key is not None:
         dst = os.path.join(tv_dir, cfg.genres[key])
-        return Target("genre", dst, reason=f"EPG title rule '{key}'", genre=key)
+        return Target("genre", dst, reason=f"EPG title rule '{key}'", genre=key,
+                      confidence="weak")
 
     # 5. Episode marker -> a SERIES by definition (movies carry no SxxExx /
     #    (N_N) markers). Route to its genre root: clearly dok/krimi (keyword,
@@ -298,7 +299,8 @@ def classify_transfer(
     description_key = _match_rule(cfg.description_genre_rules, text)
     if description_key is not None:
         dst = os.path.join(tv_dir, cfg.genres[description_key])
-        return Target("genre", dst, reason=f"description rule '{description_key}'", genre=description_key)
+        return Target("genre", dst, reason=f"description rule '{description_key}'",
+                      genre=description_key, confidence="weak")
 
     # 5b. repeated EPG title: >=2 recordings share the same .txt Title= and
     #     differ only in Info= (episode title) — that IS a series without
@@ -362,7 +364,8 @@ def classify_transfer(
     key = _match_rule(cfg.description_genre_rules, text)
     if key is not None:
         dst = os.path.join(tv_dir, cfg.genres[key])
-        return Target("genre", dst, reason=f"description rule '{key}'", genre=key)
+        return Target("genre", dst, reason=f"description rule '{key}'", genre=key,
+                      confidence="weak")
 
     # 7. filename keyword -> genre dir (flat)
     #    musik performance rule first: 'spielt' only counts together with a

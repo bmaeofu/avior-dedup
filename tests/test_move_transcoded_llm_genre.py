@@ -221,7 +221,9 @@ class SuggestGenresTests(unittest.TestCase):
     def test_unknown_is_logged_and_not_cached(self):
         answer = self._answer_with_reason("unknown", "Titel nennt weder Serie noch Genre")
         verdicts, _calls = self._run([("Sommerfest 2024", "")], posts=[answer])
-        self.assertEqual(verdicts, {})
+        key = llm_genre.normalize_name("Sommerfest 2024")
+        self.assertEqual(verdicts[key].genre, "unknown")
+        self.assertEqual(verdicts[key].reason, "Titel nennt weder Serie noch Genre")
         self.assertTrue(any(
             "LLM GENRE UNKNOWN: Sommerfest 2024 — Titel nennt weder Serie noch "
             "Genre" in line for line in self.lines), self.lines)
@@ -399,13 +401,15 @@ class WeakKeywordTests(unittest.TestCase):
         self.assertTrue(plan[0].endswith("MusikvideosHD"), plan[0])
         self.assertTrue(any("LLM bestätigt" in line for line in self.lines), self.lines)
 
-    def test_unconfirmed_keyword_guess_keeps_the_rule_by_default(self):
+    def test_llm_unknown_queues_even_with_rule_fallback(self):
+        # 'unknown' is an answer, not an absence: never fall back to the keyword
         self._write("Das große Konzert der Ländermusik.mkv")
         summary, plan = self._run([{"index": 1, "genre": "unknown"}])
         self.assertEqual(summary["weak"], 1)
-        self.assertEqual(summary["planned"], 1)
-        self.assertEqual(summary["queued"], 0)
-        self.assertTrue(any("unverified" in line for line in self.lines), self.lines)
+        self.assertEqual(summary["planned"], 0)
+        self.assertEqual(summary["queued"], 1)
+        self.assertEqual(plan, [])
+        self.assertTrue(any("LLM unsure" in line for line in self.lines), self.lines)
 
     def test_unconfirmed_keyword_guess_can_queue_instead(self):
         self.cfg.weak_genre_fallback = "queue"

@@ -69,11 +69,11 @@ _DEFAULT_EPG_GENRE_RULES: dict[str, list[str]] = {
             "documentary"],
     "krimi": ["krimi", "thriller", "krimiserie", "polizeiserie", "mordkommission",
               "kriminalfilm", "crime"],
-    "musik": ["musik", "konzert", "livekonzert", "opern", "bigband", "jazztage",
+    "musik": ["konzert", "livekonzert", "opern", "bigband", "jazztage",
                "gesangswettbewerb", "musical", "sinfonie", "symphonie", "philharmoni",
                "liveübertragung", "rockpalast", "dirigiert", "br-klassik", "in concert",
                "last night of the proms", "new pop festival", "musik festival", "crossroads", "jazzline", "schönsten hits der"],
-    "unterhaltung": ["komödie", "komoedie", "kabarett", "comedy", "show", "magazin",
+    "unterhaltung": ["komödie", "komoedie", "kabarett", "comedy", "show",
                      "zirkus", "quiz", "talk", "gipfeltreffen", "liveprogramm",
                      "pratersterne", "zirkusfestival", "weltfestival des zirkus"],
 }
@@ -113,7 +113,7 @@ _DEFAULT_FILENAME_KEYWORD_RULES: dict[str, list[str]] = {
                "jazzline", "back on stage", "heimatsound", "new pop", "jazz",
                "orchestra", "orchester", "jazzwoche"],
     "unterhaltung": ["comedy", "kabarett", "show", "zirkus", "sketch", "quiz", "talk",
-                     "gala", "festival", "preisverleihung", "gipfeltreffen",
+                     "gala", "gipfeltreffen",
                      "liveprogramm", "pratersterne", "zirkusfestival", "weltfestival"],
     "filme": [],
 }

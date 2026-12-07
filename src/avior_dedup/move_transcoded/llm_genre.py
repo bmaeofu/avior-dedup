@@ -505,7 +505,7 @@ def suggest_genres(
             if genre == UNKNOWN:
                 unknown += 1
                 chunk_unknown += 1
-                verdicts.pop(key, None)
+                verdicts[key] = Verdict(UNKNOWN, reason)  # never cached
                 log(f"LLM GENRE UNKNOWN: {stem}"
                     + (f" — {reason}" if reason else "")
                     + " (stays in the queue)")
