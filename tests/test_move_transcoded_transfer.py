@@ -7,7 +7,12 @@ import unittest
 from pathlib import Path
 
 from avior_dedup.move_transcoded.config import Config
-from avior_dedup.move_transcoded.transfer import apply_plan, run_organize, run_transfer
+from avior_dedup.move_transcoded.transfer import (
+    apply_plan,
+    run_organize,
+    run_transfer,
+    write_split_plans,
+)
 
 class TestTransferOrganizeEndToEnd(unittest.TestCase):
     def setUp(self):
@@ -20,6 +25,33 @@ class TestTransferOrganizeEndToEnd(unittest.TestCase):
         os.makedirs(os.path.join(self.tv, "KrimiHD", "SOKO"), exist_ok=True)
         self.cfg = Config(media_root=self.media)
         self.lines: list[str] = []
+
+    def test_entertainment_show_moves_into_its_own_root_and_plan_file(self):
+        # 'unterhaltung' is no longer excluded: a quiz-show EPG genre decides it
+        # and the line lands in its own split plan for review.
+        # no episode marker: the EPG genre word decides (marker-less show)
+        self._write(r"transcoded\HD720\Wer weiss denn sowas.mkv")
+        self._write(r"transcoded\HD720\Wer weiss denn sowas.txt",
+                    "Title=Wer weiss denn sowas\nInfo=Quizshow\n")
+        plan_path = os.path.join(self.media, "moveplan.txt")
+        summary = run_transfer(self.cfg, self.lines.append, plan_path, set(self.cfg.genres))
+        self.assertEqual(summary["excluded"], 0)
+        self.assertEqual(summary["planned"], 1)
+        write_split_plans(self.cfg, plan_path, self.lines.append)
+        split = os.path.join(self.media, "moveplan_unterhaltung.txt")
+        self.assertTrue(os.path.isfile(split))
+        with open(split, encoding="utf-8") as fh:
+            lines = [ln.strip() for ln in fh if "|" in ln and not ln.startswith("#")]
+        self.assertEqual(len(lines), 1)
+        self.assertIn("Unterhaltung, Kabarret & Comedy", lines[0])
+
+    def test_film_verdict_stays_excluded(self):
+        self._write(r"transcoded\HD720\Nemophelia.mkv")
+        self._write(r"transcoded\HD720\Nemophelia.txt", "Info=spielfilm deutschland 2019\n")
+        plan_path = os.path.join(self.media, "moveplan.txt")
+        summary = run_transfer(self.cfg, self.lines.append, plan_path, set(self.cfg.genres))
+        self.assertEqual(summary["excluded"], 1)
+        self.assertEqual(summary["planned"], 0)
 
     def test_known_series_creates_dir_for_one_off(self):
         # a single recording of a series that only the config knows about

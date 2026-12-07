@@ -353,7 +353,9 @@ class Config:
     # and left in the source dir. The user processes them in a separate step
     # after successful scraping (feature films) or because the classification
     # is unreliable (Unterhaltung/Kabarett & Comedy).
-    excluded_genres: list[str] = field(default_factory=lambda: ["filme", "unterhaltung"])
+    # Films need scraping first and stay in the source; shows/entertainment are
+    # movable since the LLM confirms keyword-only genre guesses.
+    excluded_genres: list[str] = field(default_factory=lambda: ["filme"])
     epg_genre_rules: dict[str, list[str]] = field(
         default_factory=lambda: {k: list(v) for k, v in _DEFAULT_EPG_GENRE_RULES.items()}
     )

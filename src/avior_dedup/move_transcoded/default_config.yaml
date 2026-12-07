@@ -46,7 +46,7 @@ pool_min_occurrences: 3
 # genres NEVER moved by this tool: recognized + logged as EXCLUDED, left in the
 # source dir — feature films are processed manually after scraping; the
 # Unterhaltung/Kabarett & Comedy classification is currently unreliable.
-excluded_genres: ["filme", "unterhaltung"]
+excluded_genres: ["filme"]
 epg_genre_rules:
   filme: ["spielfilm", "fernsehfilm", "liebesfilm", "kinofilm", "animationsfilm", "zeichentrickfilm", "abenteuerfilm", "melodram"]
   dok: ["dokumentation", "doku", "reportage", "film von", "dokumentarfilm", "documentary"]

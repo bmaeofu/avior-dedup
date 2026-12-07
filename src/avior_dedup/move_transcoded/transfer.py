@@ -53,11 +53,13 @@ SPLIT_PLAN_FILES = {
     "serien": "moveplan_serie.txt",
     "krimi": "moveplan_krimi.txt",
     "musik": "moveplan_musikvideos.txt",
+    "unterhaltung": "moveplan_unterhaltung.txt",
 }
 ORG_SPLIT_PLAN_FILES = {
     "KrimiHD": "moveplan_org_krimi.txt",
     "SerienHD": "moveplan_org_serie.txt",
     "DokHD": "moveplan_org_dok.txt",
+    "Unterhaltung, Kabarret & Comedy": "moveplan_org_unterhaltung.txt",
 }
 
 

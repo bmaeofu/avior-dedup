@@ -47,8 +47,11 @@ PLAN_FILE_NAMES = (
     "moveplan_dok",
     "moveplan_krimi",
     "moveplan_musikvideos",
+    "moveplan_unterhaltung",
     "moveplan_org_krimi",
     "moveplan_org_serie",
+    "moveplan_org_dok",
+    "moveplan_org_unterhaltung",
 )
 
 
