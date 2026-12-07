@@ -241,6 +241,11 @@ CHUNK_SIZE = 20
 # the chunk immediately.
 TRANSIENT_STATUS = frozenset({429, 500, 502, 503, 504})
 RETRY_DELAY_SECONDS = 2.0
+# An exhausted quota does not recover inside a run: Google answers 429 with
+# "... exceeded your current quota ... check your plan and billing ...". Stop
+# asking instead of burning minutes per chunk; the verdicts of the finished
+# chunks are cached, so the next run continues where this one stopped.
+QUOTA_HINTS = ("quota", "billing", "rate-limits")
 
 
 def _ask(settings: Settings, messages: Sequence[dict[str, str]]) -> str:
@@ -412,6 +417,7 @@ def suggest_genres(
     for number, chunk in enumerate(chunks, start=1):
         started = time.perf_counter()
         assignments: dict[int, tuple[str, str]] = {}
+        quota_exhausted = False
         for attempt in (1, 2):
             try:
                 answer = _ask(
@@ -426,6 +432,11 @@ def suggest_genres(
                 assignments = _parse_assignments(answer, len(chunk))
                 break
             except RequestError as exc:
+                if exc.status == 429 and any(
+                    hint in str(exc).lower() for hint in QUOTA_HINTS
+                ):
+                    quota_exhausted = True
+                    break
                 if exc.status in TRANSIENT_STATUS and attempt == 1:
                     log(f"LLM GENRE RETRY: chunk={number}/{len(chunks)} {exc}")
                     time.sleep(RETRY_DELAY_SECONDS)
@@ -442,12 +453,22 @@ def suggest_genres(
                     f"{len(chunk)} recording(s) stay in the queue")
                 break
         elapsed = time.perf_counter() - started
+        if quota_exhausted:
+            remaining = len(chunks) - number + 1
+            log(f"LLM GENRE ABORT: quota exhausted at chunk={number}/{len(chunks)} — "
+                f"{remaining} chunk(s) skipped, {len(verdicts)} verdict(s) cached, "
+                "re-run later to continue")
+            failed_chunks += remaining
+            break
 
+        chunk_unknown = 0
+        chunk_rejected = 0
         for index, (genre, reason) in assignments.items():
             stem = chunk[index - 1][0]
             key = normalize_name(stem)
             if genre == UNKNOWN:
                 unknown += 1
+                chunk_unknown += 1
                 verdicts.pop(key, None)
                 log(f"LLM GENRE UNKNOWN: {stem}"
                     + (f" — {reason}" if reason else "")
@@ -455,6 +476,7 @@ def suggest_genres(
                 continue
             if genre not in offered:
                 rejected += 1
+                chunk_rejected += 1
                 log(f"LLM GENRE REJECTED: {stem} -> {genre!r} is not an offered genre")
                 continue
             verdicts[key] = Verdict(genre, reason)
@@ -463,8 +485,8 @@ def suggest_genres(
         # Persist per chunk: a later failing chunk must not lose these verdicts.
         _store_cache(settings.model, dict(cache))
         log(f"LLM GENRE RESPONSE: chunk={number}/{len(chunks)} {elapsed:.2f}s "
-            f"answers={len(assignments)} unknown={unknown} rejected={rejected} "
-            f"model={settings.model}")
+            f"answers={len(assignments)} unknown={chunk_unknown} "
+            f"rejected={chunk_rejected} model={settings.model}")
 
     log(f"LLM GENRE SUMMARY: chunks={len(chunks)} failed_chunks={failed_chunks} "
         f"verdicts={len(verdicts)} unknown={unknown} rejected={rejected}")

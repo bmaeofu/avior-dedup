@@ -251,6 +251,31 @@ class SuggestGenresTests(unittest.TestCase):
         self.assertEqual(len(verdicts), 1)
         self.assertTrue(any(line.startswith("LLM GENRE RETRY:") for line in self.lines))
 
+    def test_quota_exhaustion_aborts_the_run(self):
+        items = [(f"Sendung {i}", "") for i in range(1, 46)]  # 3 chunks
+        answer = {"choices": [{"message": {"content": json.dumps(
+            {"assignments": [{"index": 1, "genre": "dok"}]}
+        )}}]}
+        quota = (429, '{"error":{"message":"You exceeded your current quota"}}')
+        verdicts, calls = self._run(items, posts=[answer, quota])
+        # chunk 1 answered, then the run stops instead of retrying the rest
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(len(verdicts), 1)
+        self.assertTrue(any(line.startswith("LLM GENRE ABORT:") for line in self.lines),
+                        self.lines)
+        self.assertTrue(any("failed_chunks=2" in line for line in self.lines), self.lines)
+
+    def test_rate_limit_without_quota_is_retried(self):
+        answer = {"choices": [{"message": {"content": json.dumps(
+            {"assignments": [{"index": 1, "genre": "dok"}]}
+        )}}]}
+        verdicts, calls = self._run(
+            [("Fragwürdige Doku - Teil 1", "")],
+            posts=[(429, '{"error":{"message":"Resource exhausted: try again"}}'), answer],
+        )
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(len(verdicts), 1)
+
     def test_disabled_feature_makes_no_request(self):
         with patch.dict(os.environ, {"LLM_CHAT_MODEL": ""}):
             verdicts, calls = self._run([("Irgendwas - Folge 1", "")])
