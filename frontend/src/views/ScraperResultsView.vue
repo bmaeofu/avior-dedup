@@ -32,7 +32,7 @@ onMounted(() => {
 <template>
   <v-card>
     <v-card-item>
-      <v-card-title class="text-none">Scraper-Ergebnisse</v-card-title>
+      <v-card-title class="text-none">Ergebnisse</v-card-title>
       <v-card-subtitle>NFO-Erstellung, Fehlschläge und Zusammenfassungen.</v-card-subtitle>
     </v-card-item>
     <v-divider />

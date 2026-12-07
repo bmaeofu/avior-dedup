@@ -1,9 +1,11 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import type { RouteRecordRaw } from 'vue-router'
+import ModuleLayout from './layouts/ModuleLayout.vue'
 import JobView from './views/JobView.vue'
 import ConfigView from './views/ConfigView.vue'
+import HistoryView from './views/HistoryView.vue'
 import SearchMoveView from './views/SearchMoveView.vue'
 import SearchMoveConfigView from './views/SearchMoveConfigView.vue'
-import HistoryView from './views/HistoryView.vue'
 import AddRatingView from './views/AddRatingView.vue'
 import AddRatingRunsView from './views/AddRatingRunsView.vue'
 import AddRatingRunDetailView from './views/AddRatingRunDetailView.vue'
@@ -20,31 +22,79 @@ import MoveTranscodedPlanView from './views/MoveTranscodedPlanView.vue'
 import MoveTranscodedDuplicatesView from './views/MoveTranscodedDuplicatesView.vue'
 import MoveTranscodedConfigView from './views/MoveTranscodedConfigView.vue'
 
+declare module 'vue-router' {
+  interface RouteMeta {
+    /** Module key from moduleNav.ts; set on every module layout route. */
+    module?: string
+    /** Page label for the breadcrumb; set on every leaf route. */
+    page?: string
+  }
+}
+
+// One layout route per module: the layout renders the module header and its
+// tabs, the children keep their URLs exactly as before.
+const routes: RouteRecordRaw[] = [
+  {
+    path: '/',
+    component: ModuleLayout,
+    meta: { module: 'dedup' },
+    children: [
+      { path: '', name: 'job', component: JobView, meta: { page: 'Scan' } },
+      { path: 'config', name: 'config', component: ConfigView, meta: { page: 'Settings' } },
+      { path: 'history', name: 'history', component: HistoryView, props: { module: 'dedup' }, meta: { page: 'History' } },
+    ],
+  },
+  {
+    path: '/searchmove',
+    component: ModuleLayout,
+    meta: { module: 'searchmove' },
+    children: [
+      { path: '', name: 'searchmove', component: SearchMoveView, meta: { page: 'Search' } },
+      { path: 'config', name: 'searchmove-config', component: SearchMoveConfigView, meta: { page: 'Settings' } },
+      { path: 'history', name: 'searchmove-history', component: HistoryView, props: { module: 'searchmove' }, meta: { page: 'History' } },
+    ],
+  },
+  {
+    path: '/addrating',
+    component: ModuleLayout,
+    meta: { module: 'addrating' },
+    children: [
+      { path: '', name: 'addrating', component: AddRatingView, meta: { page: 'New run' } },
+      { path: 'runs', name: 'addrating-runs', component: AddRatingRunsView, meta: { page: 'Runs' } },
+      { path: 'runs/:id', name: 'addrating-run', component: AddRatingRunDetailView, meta: { page: 'Run detail' } },
+    ],
+  },
+  {
+    path: '/scraper',
+    component: ModuleLayout,
+    meta: { module: 'scraper' },
+    children: [
+      { path: '', name: 'scraper', component: ScraperView, meta: { page: 'New run' } },
+      { path: 'runs', name: 'scraper-runs', component: ScraperRunsView, meta: { page: 'Runs' } },
+      { path: 'runs/:id', name: 'scraper-run', component: ScraperRunDetailView, meta: { page: 'Run detail' } },
+      { path: 'results', name: 'scraper-results', component: ScraperResultsView, meta: { page: 'Results' } },
+      { path: 'genres', name: 'scraper-genres', component: ScraperGenresView, meta: { page: 'Genres' } },
+      { path: 'ignored-dirs', name: 'scraper-ignored-dirs', component: ScraperIgnoredDirsView, meta: { page: 'Ignored dirs' } },
+    ],
+  },
+  {
+    path: '/movetranscoded',
+    component: ModuleLayout,
+    meta: { module: 'movetranscoded' },
+    children: [
+      { path: '', name: 'movetranscoded', component: MoveTranscodedView, meta: { page: 'New run' } },
+      { path: 'runs', name: 'movetranscoded-runs', component: MoveTranscodedRunsView, meta: { page: 'Runs' } },
+      { path: 'runs/:id', name: 'movetranscoded-run', component: MoveTranscodedRunDetailView, meta: { page: 'Run detail' } },
+      { path: 'plan', name: 'movetranscoded-plan', component: MoveTranscodedPlanView, meta: { page: 'Plan' } },
+      { path: 'duplicates', name: 'movetranscoded-duplicates', component: MoveTranscodedDuplicatesView, meta: { page: 'Duplicates' } },
+      { path: 'config', name: 'movetranscoded-config', component: MoveTranscodedConfigView, meta: { page: 'Config' } },
+    ],
+  },
+]
+
 const router = createRouter({
   history: createWebHistory(),
-  routes: [
-    { path: '/', name: 'job', component: JobView },
-    { path: '/config', name: 'config', component: ConfigView },
-    { path: '/history', name: 'history', component: HistoryView, props: { module: 'dedup' } },
-    { path: '/searchmove', name: 'searchmove', component: SearchMoveView },
-    { path: '/searchmove/config', name: 'searchmove-config', component: SearchMoveConfigView },
-    { path: '/searchmove/history', name: 'searchmove-history', component: HistoryView, props: { module: 'searchmove' } },
-    { path: '/addrating', name: 'addrating', component: AddRatingView },
-    { path: '/addrating/runs', name: 'addrating-runs', component: AddRatingRunsView },
-    { path: '/addrating/runs/:id', name: 'addrating-run', component: AddRatingRunDetailView },
-    { path: '/scraper', name: 'scraper', component: ScraperView },
-    { path: '/scraper/runs', name: 'scraper-runs', component: ScraperRunsView },
-    { path: '/scraper/runs/:id', name: 'scraper-run', component: ScraperRunDetailView },
-    { path: '/scraper/results', name: 'scraper-results', component: ScraperResultsView },
-    { path: '/scraper/genres', name: 'scraper-genres', component: ScraperGenresView },
-    { path: '/scraper/ignored-dirs', name: 'scraper-ignored-dirs', component: ScraperIgnoredDirsView },
-    { path: '/movetranscoded', name: 'movetranscoded', component: MoveTranscodedView },
-    { path: '/movetranscoded/runs', name: 'movetranscoded-runs', component: MoveTranscodedRunsView },
-    { path: '/movetranscoded/runs/:id', name: 'movetranscoded-run', component: MoveTranscodedRunDetailView },
-    { path: '/movetranscoded/plan', name: 'movetranscoded-plan', component: MoveTranscodedPlanView },
-    { path: '/movetranscoded/duplicates', name: 'movetranscoded-duplicates', component: MoveTranscodedDuplicatesView },
-    { path: '/movetranscoded/config', name: 'movetranscoded-config', component: MoveTranscodedConfigView },
-  ],
+  routes,
 })
 
 export default router

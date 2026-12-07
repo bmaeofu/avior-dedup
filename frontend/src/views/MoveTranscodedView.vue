@@ -55,7 +55,7 @@ onMounted(() => {
 <template>
   <v-card>
     <v-card-item>
-      <v-card-title class="text-none">Move Transcoded</v-card-title>
+      <v-card-title class="text-none">Neuer Lauf</v-card-title>
       <v-card-subtitle>Transcodes in den TV-Pool verschieben und lose Serien gruppieren.</v-card-subtitle>
     </v-card-item>
     <v-divider />

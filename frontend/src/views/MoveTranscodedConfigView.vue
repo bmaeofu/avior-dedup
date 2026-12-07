@@ -71,7 +71,7 @@ onMounted(() => {
 <template>
   <v-card>
     <v-card-item>
-      <v-card-title class="text-none">Move-Transcoded-Konfiguration</v-card-title>
+      <v-card-title class="text-none">Konfiguration</v-card-title>
       <v-card-subtitle>Pfade, Quellen, Genres und Regelwerke der Konfigurationsdatei.</v-card-subtitle>
     </v-card-item>
     <v-divider />

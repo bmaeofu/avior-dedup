@@ -67,7 +67,7 @@ onUnmounted(() => {
 <template>
   <v-card>
     <v-card-item>
-      <v-card-title class="text-none">Move-Transcoded-Läufe</v-card-title>
+      <v-card-title class="text-none">Läufe</v-card-title>
       <v-card-subtitle>Alle Läufe mit Status und Parametern.</v-card-subtitle>
     </v-card-item>
     <v-divider />
