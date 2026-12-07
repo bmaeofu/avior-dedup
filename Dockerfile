@@ -46,7 +46,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /
 # Komodo reicht einen GitHub-Token als Build-Arg GIT_TOKEN durch (nur zur
 # Build-Zeit, landet nicht im finalen Image). Der Token wird URL-encoded in
 # die pip-git-URL eingebettet, damit Sonderzeichen nicht brechen.
-ARG MOVIE_NFO_LIB_REF=v1.0.81
+ARG MOVIE_NFO_LIB_REF=v1.1.0
 ARG GIT_TOKEN
 RUN if [ -z "$GIT_TOKEN" ]; then \
       echo "FEHLER: Build-Arg GIT_TOKEN ist leer. In Komodo Stack-Environment setzen."; \

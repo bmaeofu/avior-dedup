@@ -16,6 +16,11 @@ from avior_dedup.dedup.io_utils import read_text
 from avior_dedup.dedup.models import FileRecord, GroupKeys
 from avior_dedup.dedup.normalize import _TRAILING_YEAR_RE, normalize_film_name
 from avior_dedup.dedup.suffix import match_suffix
+from movie_metadata.recording_log import (
+    ac3_audio_state_from_line as _ac3_audio_state_from_line,
+    count_errors,
+    is_multichannel_from_log,
+)
 
 
 def _canonical_case_key(name: str) -> str:
@@ -39,109 +44,8 @@ def _format_seconds_hhmmss(seconds: float) -> str:
     secs = total % 60
     return f"{hours:02d}:{minutes:02d}:{secs:02d}"
 
-def count_errors(lines: list[str]) -> int:
-    """Count encoding errors from log lines.
-
-    Historically we looked for lines containing 'MB) Errors:', but some
-    log formats use 'Errors: N' (e.g. '02:18:00 Errors: 1 @5889,6 MB').
-    This function now recognizes both variants.
-    """
-    error_count = 0
-    for line in lines:
-        try:
-            # Preferred pattern: 'Errors: <num>' anywhere in the line
-            m = re.search(r'Errors:\s*(\d+)', line)
-            if m:
-                error_count += int(m.group(1))
-                continue
-
-            # Backwards-compatible: '...MB) Errors: <num>'
-            if "MB) Errors:" in line:
-                parts = line.split("MB) Errors:")
-                if len(parts) > 1:
-                    error_count += int(parts[1].strip().split()[0])
-        except ValueError:
-            continue
-    return error_count
 
 
-def _ac3_audio_state_from_line(line: str) -> Optional[bool]:
-    """Return AC3 channel state from a recording line: True=MC, False=stereo, None=not an AC3 audio-state line."""
-    lower = line.lower()
-    if "ac3" not in lower:
-        return None
-
-    # Ignore non-audio AC3 mentions (e.g. channel/program headers)
-    if "audio" not in lower and not re.search(r"\bac3\s+\d\s*/\s*\d\b", lower):
-        return None
-
-    if "stereo" in lower:
-        return False
-
-    # Common notation in VDR logs (e.g. "AC3 Audio 5.1")
-    if re.search(r"\b([5-9])\.[01]\b", lower):
-        return True
-
-    # Channel pair notation (e.g. "AC3 3/2" -> 5 channels, "AC3 2/0" -> stereo)
-    m = re.search(r"\bac3(?:\s+audio)?\s+(\d)\s*/\s*(\d)\b", lower)
-    if m:
-        front = int(m.group(1))
-        rear = int(m.group(2))
-        return (front + rear) > 2
-
-    if re.search(r"\b([12])\.[01]\b", lower):
-        return False
-
-    return None
-
-
-def _recording_elapsed_seconds_from_line(line: str, plain_start_seconds: int | None) -> Optional[int]:
-    """Extract seconds elapsed since recording start for a log line."""
-    slash_time_re = re.compile(r"/\s*(\d+):(\d+):(\d+)")
-    plain_time_re = re.compile(r"^\s*(\d+):(\d+):(\d+)\b")
-    m = slash_time_re.search(line)
-    if m:
-        h, mi, s = map(int, m.groups())
-        return h * 3600 + mi * 60 + s
-
-    m = plain_time_re.search(line)
-    if not m:
-        return None
-    h, mi, s = map(int, m.groups())
-    current_seconds = h * 3600 + mi * 60 + s
-    if plain_start_seconds is None:
-        return current_seconds
-    seconds = current_seconds - plain_start_seconds
-    if seconds < 0:
-        seconds += 86400
-    return seconds
-
-
-def _recording_start_window_lines(lines: list[str], max_seconds: int = 25) -> list[str]:
-    """Return lines in the first max_seconds after Start/Start Recording."""
-    plain_time_re = re.compile(r"^\s*(\d+):(\d+):(\d+)\b")
-    recording_started = False
-    plain_start_seconds: int | None = None
-    window_lines: list[str] = []
-
-    for line in lines:
-        if not recording_started:
-            if line.strip().endswith("Start") or "Start Recording" in line:
-                recording_started = True
-                m_start = plain_time_re.search(line)
-                if m_start:
-                    h, mi, s = map(int, m_start.groups())
-                    plain_start_seconds = h * 3600 + mi * 60 + s
-            continue
-
-        seconds = _recording_elapsed_seconds_from_line(line, plain_start_seconds)
-        if seconds is None:
-            continue
-        if seconds > max_seconds:
-            break
-        window_lines.append(line)
-
-    return window_lines
 
 
 def _recording_lines(lines: list[str]) -> list[str]:
@@ -168,28 +72,6 @@ def _recording_lines(lines: list[str]) -> list[str]:
     return block_lines
 
 
-def is_multichannel_from_log(lines: list[str], max_seconds: int = 25) -> bool:
-    """Determine AC3 channel mode from the recording start window.
-
-    The decisive signal is the *last* AC3 audio state line found within the
-    first ``max_seconds`` after recording start.
-    """
-    last_audio_state: Optional[bool] = None
-    window_lines = _recording_start_window_lines(lines, max_seconds=max_seconds)
-    for line in window_lines:
-        ac3_state = _ac3_audio_state_from_line(line)
-        if ac3_state is not None:
-            last_audio_state = ac3_state
-
-    # Fallback: if no start-window lines found (some logs lack Start/Stop),
-    # search the entire log for the last AC3 audio-state line and use that.
-    if last_audio_state is None:
-        for line in lines:
-            ac3_state = _ac3_audio_state_from_line(line)
-            if ac3_state is not None:
-                last_audio_state = ac3_state
-
-    return bool(last_audio_state)
 
 
 def _video_resolution_from_line(line: str) -> Optional[int]:
