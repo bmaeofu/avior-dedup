@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Zwei ungleiche Freunde</title>
+  <originaltitle>Je préfère qu'on reste amis…</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>5.500000</value>
+      <votes>101</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>6.000000</value>
+      <votes>1243</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>Die zwei Freunde Claude und Serge sind von ihrem Temperament her grundverschieden. Ähnlichkeiten ergeben sich nur, wenn sie versuchen eine Beziehung mit einer Frau zu führen, denn beide scheitern gleichermaßen. Während Claude schlichtweg zu schüchtern ist, um überhaupt eine Beziehung anzufangen, geschweige denn eine Frau kennen zu lernen, ist Serge zu sprunghaft, um eine Beziehung zu führen. Zusammen begeben sie sich auf der Suche nach der großen Liebe in allerlei kuriose Situationen, von der Selbsthilfegruppe über Speed-Dating bis zu Hochzeitsfeiern fremder Leute – auf der Jagd nach der passenden Frau ist ihnen kein Weg zu weit.</plot>
+  <tagline />
+  <runtime>100</runtime>
+  <thumb />
+  <mpaa />
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">40192</uniqueid>
+  <uniqueid type="imdb">tt0399222</uniqueid>
+  <premiered>2005-02-23</premiered>
+  <year>2005</year>
+  <genre>Komödie</genre>
+  <country>France</country>
+  <director>Éric Toledano</director>
+  <director>Olivier Nakache</director>
+  <status />
+  <code />
+  <aired />
+  <studio>Yumé</studio>
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Jean-Paul Rouve</name>
+    <role>Claude Mendelbaum</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/kU1AyNsgsyEGjNbvBo9EOHJaeUz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Annie Girardot</name>
+    <role>Mme Mendelbaum</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/b5duc4Nvz1xc4ue7XFaqcEoPvBR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jonathan Lambert</name>
+    <role>Totof</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/scQLnfutvoFLJ20qNklE2nW7ATA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Isabelle Renauld</name>
+    <role>Sophie</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/sFCZqQFyxiznqsCIJZ1FPDNqgLQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yves Jacques</name>
+    <role>Germain</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/69P0T544kWgzuxvOqHYmLpLZdqI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Xavier de Guillebon</name>
+    <role>Philippe</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/nJodWtr4S6Gzo8XdvE9EUzFN2a9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Valérie Benguigui</name>
+    <role>Eva</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/34p0SqBWArDGgrRMZvTdHh1P2BC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gérard Depardieu</name>
+    <role>Serge</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/cibkIAJN6ctlqHohhdDEcfbiCAL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lionel Abelanski</name>
+    <role>Daniel</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/z1cw7HrXU6IKpwhkZwN8iXK8qEa.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mar Sodupe</name>
+    <role>Julia Marquez</role>
+    <order>9</order>
+  </actor>
+  <actor>
+    <name>Élisabeth Vitali</name>
+    <role>Véronique</role>
+    <order>10</order>
+    <thumb>http://image.tmdb.org/t/p/original/2hydpVewqqe3fxbubCMm365gYVV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Flore Grimaud</name>
+    <role>Sylvie</role>
+    <order>11</order>
+  </actor>
+  <actor>
+    <name>Michel Winogradoff</name>
+    <role>Serveur mariage Manon</role>
+    <order>12</order>
+    <thumb>http://image.tmdb.org/t/p/original/8x0FoQ0hFcHvinzCNippBjQ1Y4F.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jérôme Benilouz</name>
+    <role>Le photographe</role>
+    <order>13</order>
+    <thumb>http://image.tmdb.org/t/p/original/pMhLuRd0N92UGiBrcOyqNWCbmnH.jpg</thumb>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score />
+  <plot_sim_score_date />
+  <nfostatus>created</nfostatus>
+  <nfo_updated>2026-07-18</nfo_updated>
+</movie>

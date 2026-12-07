@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>…und dann kam Wanda</title>
+    <originaltitle>…und dann kam Wanda</originaltitle>
+    <ratings>
+        <rating name="imdb" max="10" default="true">
+            <value>6.000000</value>
+            <votes>49</votes>
+        </rating>
+        <rating name="themoviedb" max="10">
+            <value>4.500000</value>
+            <votes>4</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>Der bodenständige Berliner Bauunternehmer Karlheinz schimpft lautstark auf polnische Schwarzarbeiter, die ihm angeblich alle Aufträge wegschnappen. Es sieht nicht gut aus für seine kleine Firma, der die Pleite droht. Gezwungenermaßen nimmt er den schlecht bezahlten Job eines zwielichtigen Unternehmers an. Dummerweise ist gerade Ferienzeit, weswegen der alleinerziehende Vater ein Kindermädchen für seine kleine Tochter engagieren muss. Die sympathische Wanda, alles andere als eine typische Hausfrau, wirbelt nicht nur sein Familienleben gehörig durcheinander - zwischen beiden funkt es gewaltig.</plot>
+    <tagline />
+    <runtime>89</runtime>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/v9oDAnBSIujSYv2226Nghe213sc.jpg">https://image.tmdb.org/t/p/original/v9oDAnBSIujSYv2226Nghe213sc.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2xNCjKbf1mczF6jR3UMncxsDirV.jpg">https://image.tmdb.org/t/p/original/2xNCjKbf1mczF6jR3UMncxsDirV.jpg</thumb>
+    <fanart />
+    <mpaa />
+    <playcount>0</playcount>
+    <lastplayed />
+    <id>tt5742352</id>
+    <uniqueid type="imdb" default="true">tt5742352</uniqueid>
+    <uniqueid type="tmdb">298938</uniqueid>
+    <genre>TV-Film</genre>
+    <genre>Komödie</genre>
+    <genre>Liebesfilm</genre>
+    <genre>Familie</genre>
+    <country>Germany</country>
+    <videoassettitle>Standard Edition</videoassettitle>
+    <videoassetid>40400</videoassetid>
+    <videoassettype>0</videoassettype>
+    <hasvideoversions>false</hasvideoversions>
+    <hasvideoextras>false</hasvideoextras>
+    <isdefaultvideoversion>true</isdefaultvideoversion>
+    <credits>Florian Schumacher</credits>
+    <director>Holger Haase</director>
+    <premiered>2014-10-24</premiered>
+    <year>2014</year>
+    <status />
+    <code />
+    <aired />
+    <trailer />
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>av1</codec>
+                <aspect>1.777780</aspect>
+                <width>1280</width>
+                <height>720</height>
+                <durationinseconds>5347</durationinseconds>
+                <stereomode />
+                <hdrtype />
+            </video>
+            <audio>
+                <codec>opus</codec>
+                <language>deu</language>
+                <channels>8</channels>
+            </audio>
+            <subtitle>
+                <language />
+            </subtitle>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Hannes Jaenicke</name>
+        <role>Karlheinz Kluss</role>
+        <order>0</order>
+        <thumb>https://image.tmdb.org/t/p/original/v8tuXD74U4ZBf2q0PmCK5VZ5m1n.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Adrian Topol</name>
+        <role>Marek</role>
+        <order>1</order>
+        <thumb>https://image.tmdb.org/t/p/original/b1drpNMaHU5DuX2qs4yEgfO1DDm.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Wilfried Hochholdinger</name>
+        <role>Biekmann</role>
+        <order>2</order>
+        <thumb>https://image.tmdb.org/t/p/original/gtJ3bulxrEUQ5UzCLLiiTKPW7FU.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Karolina Lodyga</name>
+        <role>Wanda</role>
+        <order>3</order>
+        <thumb>https://image.tmdb.org/t/p/original/mKiTn7jW2eS0dOWv96ksaqJgBq4.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Matti Schmidt-Schaller</name>
+        <role>Vincent</role>
+        <order>4</order>
+        <thumb>https://image.tmdb.org/t/p/original/hu860Dc7zW9Kw4eyxWl0QkYkSYj.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Bella Bading</name>
+        <role>Vivi</role>
+        <order>5</order>
+        <thumb>https://image.tmdb.org/t/p/original/s30xQYOlX0GpOMfCGNLVADriPjb.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Andreas Guenther</name>
+        <role>Ronny</role>
+        <order>6</order>
+        <thumb>https://image.tmdb.org/t/p/original/my63x0bhGQXAPemlM95upcrp9JT.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Michael Keseroglu</name>
+        <role>Hakan</role>
+        <order>7</order>
+        <thumb>https://image.tmdb.org/t/p/original/eeStgtgngH0SBAbSZSyHvAxkxpv.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Karina Krawczyk</name>
+        <role>Maria</role>
+        <order>8</order>
+        <thumb>https://image.tmdb.org/t/p/original/ijrot7TceuB9RYATq0Y3DZZmI1B.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Stefan Faupel</name>
+        <role>Zollbeamter</role>
+        <order>9</order>
+        <thumb />
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2024-09-07 01:30:46</dateadded>
+    <ratings_updated>2026-03-24</ratings_updated>
+</movie>

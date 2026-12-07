@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=22.06.2015 01:05:29
+Channel=Das Erste HD (AC3,deu)
+
+[0]
+Id=36447
+Date=22.06.2015
+Time=01:00:00
+Duration=01:38:00
+Title=Zwei ungleiche Freunde
+Info=(Je préfère qu'on reste amis) Spielfilm Frankreich 2005
+Series=
+Description=Seitdem Claude vor zwei Jahren geschieden wurde, hat er keine Frau mehr kennengelernt. Er ist einfach zu schüchtern und zugegebenermaßen auch nicht gerade ein Frauentyp. Auf der Hochzeit seines Bruders wird Claude schließlich von dem ausgelassenen Charmeur Serge angesprochen, der wie er geschieden ist und ein Singledasein führt. Doch Serge ist wild entschlossen, seine Traumfrau kennenzulernen, und verrät Claude auch, wie er das anstellen will: Immer wieder mischt Serge sich unter die Gäste von wildfremden Hochzeiten, wo er auch stets eine Damenbekanntschaft macht. Als Claude dem Beispiel seines Freundes folgt, geschieht ein Wunder.|[16:9] [H.264] [HD]|[stereo] [deu]|[Dolby Digital 5.1] [deu]|[stereo] [deu]|[DVB subtitles] [deu]|PDC: 22.06. 01:00 (733248)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={1AD374C9-4BBB-42CE-AE5C-C92665D53122}
+
+[Stats]
+Errors=0
+Size=4,94 GB (5305351728 bytes)
+Avr. Datarate=0,890 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+

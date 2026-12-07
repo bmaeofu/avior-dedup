@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<movie>
+    <title>Benedetta</title>
+    <originaltitle>Benedetta</originaltitle>
+    <ratings>
+        <rating name="imdb" max="10">
+            <value>6.700000</value>
+            <votes>27198</votes>
+        </rating>
+        <rating name="themoviedb" max="10" default="true">
+            <value>6.600000</value>
+            <votes>1013</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline></outline>
+    <plot>Italien im 17. Jahrhundert: Hinter den Mauern des Klosters von Pescia versetzt die Novizin Benedetta Carlini (Virginie Efira) die Oberhäupter der katholischen Kirche in Aufregung, als die Wundmale Christi an ihrem Körper auftreten. Trotz anfänglicher Zweifel an der Echtheit der Stigmata steigt Benedetta als „Auserwählte Gottes“ zur Äbtissin auf. Von nun an genießt sie Privilegien in der Ordensgemeinschaft, die ihr ein geheimes Doppelleben erleichtern: Sie lässt sich von der Nonnenschülerin Bartolomea (Daphné Patakia) in die Geheimnisse körperlicher Lust einführen. Doch die ehemalige Klostervorsteherin Felicita (Charlotte Rampling) kommt dem verbotenen Treiben auf die Spur …</plot>
+    <tagline>I don&apos;t know God&apos;s ways, but he works his will through me.</tagline>
+    <runtime>126</runtime>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/4barSHdlYpCEGdUedIB03IXwtfp.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/kn8zGZA6D1qaNIH2j2bA41NkBdc.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://assets.fanart.tv/fanart/movies/454527/movieposter/blessed-virgin-61586e9d6e740.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://assets.fanart.tv/fanart/movies/454527/movieposter/benedetta-616a681d7aa4f.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/3N39KDnL3d6eP6sGvERPRKyQ8PJ.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/yofVXmLYQbr8pdOeyDRrf9N8rF4.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/nKs7cofC5S9aomWKdQvISEI6sMn.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/bzJwyDeckOu6ojzHmwTJBkNn6Co.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/hvjecxDRF5MsUlMLqV8LuTTjZ2b.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/5blUJh5RAHqSBebap4zePBxJSaP.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://assets.fanart.tv/fanart/movies/454527/moviethumb/benedetta-6235e9e660c95.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/87DIEQ5Oh2BwSUrXRCWD6IXR1ob.jpg</thumb>
+    <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/gi4kwJXtPQE63pj5PySXreEEc4h.png</thumb>
+    <thumb spoof="" cache="" aspect="clearlogo" preview="">https://assets.fanart.tv/fanart/movies/454527/hdmovielogo/blessed-virgin-61586b8191142.png</thumb>
+    <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/dtS6owQVaAd5s7ix3oGWCsVx98r.png</thumb>
+    <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/9icM9qSHAsepZyOfwdB3XH2WAcG.png</thumb>
+    <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/ePnAxmeM5AuCH9cMbvm7fk9VCFt.png</thumb>
+    <thumb spoof="" cache="" aspect="clearart" preview="">https://assets.fanart.tv/fanart/movies/454527/hdmovieclearart/benedetta-618c186574fc4.png</thumb>
+    <thumb spoof="" cache="" aspect="keyart" preview="">https://assets.fanart.tv/fanart/movies/454527/movieposter/blessed-virgin-61586e80eed7d.jpg</thumb>
+    <thumb spoof="" cache="" aspect="keyart" preview="">https://assets.fanart.tv/fanart/movies/454527/movieposter/benedetta-616a683213c1c.jpg</thumb>
+    <thumb spoof="" cache="" aspect="banner" preview="">https://assets.fanart.tv/fanart/movies/454527/moviebanner/benedetta-618c188b1fbeb.jpg</thumb>
+    <thumb spoof="" cache="" aspect="discart" preview="">https://assets.fanart.tv/fanart/movies/454527/moviedisc/benedetta-61a69cc5bd7a5.png</thumb>
+    <fanart>
+        <thumb colors="" preview="https://assets.fanart.tv/preview/movies/454527/moviebackground/benedetta-623620d651d01.jpg">https://assets.fanart.tv/fanart/movies/454527/moviebackground/benedetta-623620d651d01.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/b2L7jOgo5cHiRIvljD2GCqZiYO2.jpg">https://image.tmdb.org/t/p/original/b2L7jOgo5cHiRIvljD2GCqZiYO2.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/voi88IfoNAykXAEd0zrnczNM8LF.jpg">https://image.tmdb.org/t/p/original/voi88IfoNAykXAEd0zrnczNM8LF.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/z2tj94Di4fCqDnjUbZhwQkxESVV.jpg">https://image.tmdb.org/t/p/original/z2tj94Di4fCqDnjUbZhwQkxESVV.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/o2XXsviuwHaiRkyeukAmq0b8nNj.jpg">https://image.tmdb.org/t/p/original/o2XXsviuwHaiRkyeukAmq0b8nNj.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/8CD1h3mcsRcTGzgquSQ4nAITfe8.jpg">https://image.tmdb.org/t/p/original/8CD1h3mcsRcTGzgquSQ4nAITfe8.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/qiKm33qpSTJsBm0s6qPNNEv4Rfz.jpg">https://image.tmdb.org/t/p/original/qiKm33qpSTJsBm0s6qPNNEv4Rfz.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/qDlRrS9aRJrd5C5nF9g0VrXL90v.jpg">https://image.tmdb.org/t/p/original/qDlRrS9aRJrd5C5nF9g0VrXL90v.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/dRgAwND3pUU7HabwJRYR3wE6s69.jpg">https://image.tmdb.org/t/p/original/dRgAwND3pUU7HabwJRYR3wE6s69.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/fmoANd5RJYEGenruTjBovSxdn4G.jpg">https://image.tmdb.org/t/p/original/fmoANd5RJYEGenruTjBovSxdn4G.jpg</thumb>
+    </fanart>
+    <mpaa>Rated 16</mpaa>
+    <playcount>0</playcount>
+    <lastplayed></lastplayed>
+    <id>454527</id>
+    <uniqueid type="imdb">tt6823148</uniqueid>
+    <uniqueid type="tmdb" default="true">454527</uniqueid>
+    <genre>Historie</genre>
+    <genre>Drama</genre>
+    <genre>Liebesfilm</genre>
+    <country>Belgium</country>
+    <country>France</country>
+    <country>Netherlands</country>
+    <tag>based on novel or book</tag>
+    <tag>suicide</tag>
+    <tag>17th century</tag>
+    <tag>lgbt</tag>
+    <tag>based on true story</tag>
+    <tag>trial</tag>
+    <tag>italy</tag>
+    <tag>lesbian relationship</tag>
+    <tag>torture</tag>
+    <tag>nun</tag>
+    <tag>mother superior</tag>
+    <tag>convent (nunnery)</tag>
+    <tag>plague</tag>
+    <tag>nunsploitation</tag>
+    <tag>flagellation</tag>
+    <tag>peep hole</tag>
+    <tag>lesbian nun</tag>
+    <tag>visions</tag>
+    <tag>provocative</tag>
+    <videoassettitle>Standard Edition</videoassettitle>
+    <videoassetid>40400</videoassetid>
+    <videoassettype>0</videoassettype>
+    <hasvideoversions>false</hasvideoversions>
+    <hasvideoextras>false</hasvideoextras>
+    <isdefaultvideoversion>true</isdefaultvideoversion>
+    <credits>David Birke</credits>
+    <credits>Paul Verhoeven</credits>
+    <director>Paul Verhoeven</director>
+    <premiered>2021-07-09</premiered>
+    <year>2021</year>
+    <status></status>
+    <code></code>
+    <aired></aired>
+    <studio>SBS Productions</studio>
+    <trailer>plugin://plugin.video.youtube/play/?video_id=lqvmcsIijjU</trailer>
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>av1</codec>
+                <aspect>1.777780</aspect>
+                <width>1280</width>
+                <height>720</height>
+                <durationinseconds>7574</durationinseconds>
+                <stereomode></stereomode>
+                <hdrtype></hdrtype>
+            </video>
+            <audio>
+                <codec>opus</codec>
+                <language>deu</language>
+                <channels>8</channels>
+            </audio>
+            <subtitle>
+                <language></language>
+            </subtitle>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Virginie Efira</name>
+        <role>Sister Benedetta Carlini</role>
+        <order>0</order>
+        <thumb>https://image.tmdb.org/t/p/original/sJFBDkZ2AMAkQBsSZricrUnZv50.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Charlotte Rampling</name>
+        <role>Sister Felicita</role>
+        <order>1</order>
+        <thumb>https://image.tmdb.org/t/p/original/7fhg5FCcl0VfYERP5D0unpybqgx.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Daphné Patakia</name>
+        <role>Bartolomea</role>
+        <order>2</order>
+        <thumb>https://image.tmdb.org/t/p/original/fg0TDBJLI5X1WVBtvqHo0Fx80KL.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Lambert Wilson</name>
+        <role>Nuncio</role>
+        <order>3</order>
+        <thumb>https://image.tmdb.org/t/p/original/5Fx2vg8Qux0LcOFLAGJK6VzET.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Olivier Rabourdin</name>
+        <role>Alfonso Cecchi</role>
+        <order>4</order>
+        <thumb>https://image.tmdb.org/t/p/original/r15C7VnXnyMJk8JyNQOJGaauiKA.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Louise Chevillotte</name>
+        <role>Sister Christina</role>
+        <order>5</order>
+        <thumb>https://image.tmdb.org/t/p/original/sk7IqGiEFezQMdLXmmIHOD0wBz3.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Hervé Pierre</name>
+        <role>Paolo Ricordati</role>
+        <order>6</order>
+        <thumb>https://image.tmdb.org/t/p/original/zrorzRqdKqbZVNws404U13Ypxf.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Clotilde Courau</name>
+        <role>Midea Carlini</role>
+        <order>7</order>
+        <thumb>https://image.tmdb.org/t/p/original/kUHtBSbclTDMbsj49U2DwRLUnXW.jpg</thumb>
+    </actor>
+    <actor>
+        <name>David Clavel</name>
+        <role>Giuliano Carlini</role>
+        <order>8</order>
+        <thumb>https://image.tmdb.org/t/p/original/1uuzzk045DSa0n1EBwQ9iQsK4r7.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Guilaine Londez</name>
+        <role>Sister Jacopa</role>
+        <order>9</order>
+        <thumb>https://image.tmdb.org/t/p/original/mJcfcAJAbIbbQNhxHw2KAa37Pd5.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Gaëlle Jeantet</name>
+        <role>Sister Petra</role>
+        <order>10</order>
+        <thumb>https://image.tmdb.org/t/p/original/c1v2sDTyawEfA83X4bnuZBCnGWd.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Justine Bachelet</name>
+        <role>Sister Juliana</role>
+        <order>11</order>
+        <thumb>https://image.tmdb.org/t/p/original/sYOfFtIerTapDzOstir1SAcpesD.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Lauriane Riquet</name>
+        <role>Sister Roasanna</role>
+        <order>12</order>
+        <thumb>https://image.tmdb.org/t/p/original/ywFUdqOLRbO89VK0TSu7b2zJfJV.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Eléna Plonka</name>
+        <role>Young Benedetta</role>
+        <order>13</order>
+        <thumb>https://image.tmdb.org/t/p/original/5LwNvBZcpdUkDkqgjXWTK4c45w8.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Héloïse Bresc</name>
+        <role>Christina enfant</role>
+        <order>14</order>
+        <thumb>https://image.tmdb.org/t/p/original/g4sZ2mIjYuQsSyPkK8YO0C1G53r.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Jonathan Couzinié</name>
+        <role>Jésus-Christ</role>
+        <order>15</order>
+        <thumb>https://image.tmdb.org/t/p/original/eTCZ0ilRLcO6eJhDQYRzKM8DDx1.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Vinciane Millereau</name>
+        <role>Doctor</role>
+        <order>16</order>
+        <thumb>https://image.tmdb.org/t/p/original/7ghi6FbMzcjTb7XaLKXrrzD9qfy.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Jérôme Chappatte</name>
+        <role>Secretary</role>
+        <order>17</order>
+        <thumb>https://image.tmdb.org/t/p/original/9thOxuSqeRCUfgr5buvKK5vO17z.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Ewan Ribard</name>
+        <role>Executioner</role>
+        <order>18</order>
+        <thumb></thumb>
+    </actor>
+    <actor>
+        <name>Nicolas Béguinot</name>
+        <role>Writer</role>
+        <order>19</order>
+        <thumb>https://image.tmdb.org/t/p/original/pkPdiBylO32X7tbiDSTOwQwVvMY.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Satya Dusaugey</name>
+        <role>Mercenary Dragon</role>
+        <order>20</order>
+        <thumb>https://image.tmdb.org/t/p/original/AnOg7xtMKTe5BFjmqLY0BQFtkS4.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Nicolas Gaspar</name>
+        <role>Captain of the Mercenaries</role>
+        <order>21</order>
+        <thumb>https://image.tmdb.org/t/p/original/wPmE4CScP6tXWAQxTQOamWUFn8z.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Benjamin Penemaria</name>
+        <role>Captain of Soldiers</role>
+        <order>22</order>
+        <thumb>https://image.tmdb.org/t/p/original/98waFvuyL0WRyJ0oMAPwfIbQkPs.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Antoine Lelandais</name>
+        <role>Lieutenant</role>
+        <order>23</order>
+        <thumb>https://image.tmdb.org/t/p/original/uKUSYtHw1epIf8axJWIOwUtmwZT.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Frédéric Sauzay</name>
+        <role>Shepherd</role>
+        <order>24</order>
+        <thumb>https://image.tmdb.org/t/p/original/3a3EdAmrnCbSEJ35BrQYS1bWEpb.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Sophie Breyer</name>
+        <role>Novice</role>
+        <order>25</order>
+        <thumb>https://image.tmdb.org/t/p/original/kVbf946XRQ8xDFDWkUZcqMUjXYc.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Célia Kaci</name>
+        <role>Young Novice</role>
+        <order>26</order>
+        <thumb>https://image.tmdb.org/t/p/original/p4rIbjKO6HiwRC0Bvm2F682RVK.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Alexia Chardard</name>
+        <role>Sister Giulia</role>
+        <order>27</order>
+        <thumb>https://image.tmdb.org/t/p/original/kGvVLkE9nKJaXsiiiociKpkedRb.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Sébastien Chabane</name>
+        <role>Passerby</role>
+        <order>28</order>
+        <thumb>https://image.tmdb.org/t/p/original/mmHFmldYxk6daJSYqMi85mpa3Mn.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Boris Gillot</name>
+        <role>Merchant</role>
+        <order>29</order>
+        <thumb>https://image.tmdb.org/t/p/original/9XZL4bDQipI8oV4qoLrEwtdxFVR.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Léa Lopez</name>
+        <role>Teenager from Pescia #1</role>
+        <order>30</order>
+        <thumb>https://image.tmdb.org/t/p/original/1bQKdQroJRgFdMwAhNlju2TMQXF.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Olga Milshtein</name>
+        <role>Teenager from Pescia #2</role>
+        <order>31</order>
+        <thumb>https://image.tmdb.org/t/p/original/hi0c69o54UEHPIl699epesIFFIw.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Pascal Le Corre</name>
+        <role>Flagellant</role>
+        <order>32</order>
+        <thumb>https://image.tmdb.org/t/p/original/j8szCfTypPYSMApJsPDzgM9KRJZ.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Raphaël Potier</name>
+        <role>Plague Victim</role>
+        <order>33</order>
+        <thumb></thumb>
+    </actor>
+    <actor>
+        <name>Philippe Saunier</name>
+        <role>Resident of Pescia</role>
+        <order>34</order>
+        <thumb></thumb>
+    </actor>
+    <actor>
+        <name>Fabrice Cals</name>
+        <role>City Resident</role>
+        <order>35</order>
+        <thumb>https://image.tmdb.org/t/p/original/u30RE05YoFqEqIR1ZjngoMkJlee.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Quentin D&apos;Hainaut</name>
+        <role>Villager (uncredited)</role>
+        <order>36</order>
+        <thumb>https://image.tmdb.org/t/p/original/355IjF5LitXkTGQUZ4nl3yNaGcN.jpg</thumb>
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2025-01-09 10:06:00</dateadded>
+</movie>

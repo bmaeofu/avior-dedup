@@ -1,0 +1,276 @@
+CREATE MISSING NFO MODE - scanning C:\repos\scraper\Test\tobescraped
+CREATE NFO SEARCH TITLES: C:\repos\scraper\Test\tobescraped\Der große Eisenbahnüberfall.mkv - ['The Great Train Robbery', 'Der große Eisenbahnüberfall']
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=1903)
+  Trying: year=1903
+    Search title 'The Great Train Robbery' -> 1 raw result(s), 1 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Der große Eisenbahnraub] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Der große Eisenbahnraub' (id=5698) via compare_nfo_with_external...
+      [1] 'Der große Eisenbahnraub' (1903): title_sim=1.00 nfo_score=8.5 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 8.5 < threshold 12.0
+  Trying: year=1904
+    Search title 'The Great Train Robbery' -> 2 raw result(s), 2 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[The Great Train Robbery] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=1, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'The Great Train Robbery' (id=214311) via compare_nfo_with_external...
+      [1] 'The Great Train Robbery' (1904): title_sim=1.00 nfo_score=7.0 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 7.0 < threshold 12.0
+  Trying: year=1902
+    Search title 'The Great Train Robbery' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=1905
+    Search title 'The Great Train Robbery' -> 1 raw result(s), 1 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate 'Der große Eisenbahnraub' llm_plot_sim=0.0
+    -> Filtered candidates: kept=1 titles=[Der große Eisenbahnraub] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=1, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Der große Eisenbahnraub' (id=5698) via compare_nfo_with_external...
+      [1] 'Der große Eisenbahnraub' (1903): title_sim=1.00 nfo_score=8.5 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 8.5 < threshold 12.0
+  Trying: year=1901
+    Search title 'The Great Train Robbery' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=1906
+    Search title 'The Great Train Robbery' -> 1 raw result(s), 1 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate 'Der große Eisenbahnraub' llm_plot_sim=0.0
+    -> Filtered candidates: kept=1 titles=[Der große Eisenbahnraub] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=1, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Der große Eisenbahnraub' (id=5698) via compare_nfo_with_external...
+      [1] 'Der große Eisenbahnraub' (1903): title_sim=1.00 nfo_score=8.5 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 8.5 < threshold 12.0
+  Trying: year=1900
+    Search title 'The Great Train Robbery' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=1907
+    Search title 'The Great Train Robbery' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=1899
+    Search title 'The Great Train Robbery' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+RESCRAPE: No suitable match found.
+CREATE NFO FALLBACK: retrying without year filter for title-contained candidates with sufficient plot
+    Search title 'The Great Train Robbery' -> 14 raw result(s), 14 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    [2] 'Der große Eisenbahnraub' (1903): fallback-eval title contains 'the great train robbery', nfo_score=8.5
+    [3] 'The Great Train Robbery' (1941): fallback-eval title contains 'the great train robbery', nfo_score=3.5
+    [4] 'The Great Train Robbery' (2012): fallback-eval title contains 'the great train robbery', nfo_score=3.5
+    [5] 'The Great Train Robbery' (1904): fallback-eval title contains 'the great train robbery', nfo_score=7.0
+    [6] 'The Great Train Robbery: The Hidden Tapes' (2019): fallback-eval title contains 'the great train robbery', nfo_score=2.0
+    [9] 'Old No. 587: The Great Train Robbery' (2000): fallback-eval title contains 'the great train robbery', nfo_score=2.5
+    [11] 'The Great Train Robbery: A Copper's Tale' (2013): fallback-eval title contains 'the great train robbery', nfo_score=2.0
+    [12] 'The Movies Begin - The Great Train Robbery And Other Primary Works 1894-1913' (2002): fallback-eval title contains 'the great train robbery', nfo_score=0.0
+    -> Fallback evaluated 8 candidate(s), but best nfo_score 8.5 stayed below threshold 12.0
+CREATE NFO FAIL: C:\repos\scraper\Test\tobescraped\Der große Eisenbahnüberfall.mkv - no matching TMDB result for ['The Great Train Robbery', 'Der große Eisenbahnüberfall'] year=1903
+CREATE NFO SEARCH TITLES: C:\repos\scraper\Test\tobescraped\Gegen den Strom.mkv - ['Gegen den Strom']
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=1997)
+  Trying: year=1997
+    Search title 'Gegen den Strom' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Gegen den Strom] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Gegen den Strom' (id=285729) via compare_nfo_with_external...
+      [1] 'Gegen den Strom' (1997): title_sim=1.00 nfo_score=14.5 (threshold=12.0, mode=low-score-threshold)
+      -> EARLY EXIT near-year (±2): score 14.5 >= low_score_threshold 12.0 -> 'Gegen den Strom' (1997)
+      -> Near-year re-eval final_score=14.5 accept_threshold=12.0 plot_sim=None plot_status=not-run
+CREATE NFO: created C:\repos\scraper\Test\tobescraped\Gegen den Strom.nfo
+CREATE NFO SEARCH TITLES: C:\repos\scraper\Test\tobescraped\Out of the Blue.mkv - ['Out of the Blue']
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=1980)
+  Trying: year=1980
+    Search title 'Out of the Blue' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Out of the Blue] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Out of the Blue' (id=39269) via compare_nfo_with_external...
+      [1] 'Out of the Blue' (1981): title_sim=1.00 nfo_score=11.0 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 11.0 < threshold 12.0
+  Trying: year=1981
+    Search title 'Out of the Blue' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate 'Out of the Blue' llm_plot_sim=0.5
+    -> Filtered candidates: kept=1 titles=[Out of the Blue] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=1, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Out of the Blue' (id=39269) via compare_nfo_with_external...
+      [1] 'Out of the Blue' (1981): title_sim=1.00 nfo_score=11.0 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 11.0 < threshold 12.0
+  Trying: year=1979
+    Search title 'Out of the Blue' -> 2 raw result(s), 2 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Out of the Blue] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=1, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Out of the Blue' (id=10071) via compare_nfo_with_external...
+      [1] 'Out of the Blue' (1979): title_sim=1.00 nfo_score=7.0 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 7.0 < threshold 12.0
+  Trying: year=1982
+    Search title 'Out of the Blue' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate 'Out of the Blue' llm_plot_sim=0.5
+    -> Filtered candidates: kept=1 titles=[Out of the Blue] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=1, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Out of the Blue' (id=39269) via compare_nfo_with_external...
+      [1] 'Out of the Blue' (1981): title_sim=1.00 nfo_score=11.0 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 11.0 < threshold 12.0
+  Trying: year=1978
+    Search title 'Out of the Blue' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate 'Electric Light Orchestra: Out of the Blue - Live at Wembley' llm_plot_sim=0.0
+    -> Filtered candidates: kept=1 titles=[Electric Light Orchestra: Out of the Blue - Live at Wembley] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=1, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Electric Light Orchestra: Out of the Blue - Live at Wembley' (id=80504) via compare_nfo_with_external...
+      [1] 'Electric Light Orchestra: Out of the Blue - Live at Wembley' (1978): title_sim=0.42 nfo_score=1.0 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 1.0 < threshold 12.0
+  Trying: year=1983
+    Search title 'Out of the Blue' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate 'Out of the Blue' llm_plot_sim=0.5
+    -> Filtered candidates: kept=1 titles=[Out of the Blue] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=1, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Out of the Blue' (id=39269) via compare_nfo_with_external...
+      [1] 'Out of the Blue' (1981): title_sim=1.00 nfo_score=11.0 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 11.0 < threshold 12.0
+  Trying: year=1977
+    Search title 'Out of the Blue' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=1984
+    Search title 'Out of the Blue' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate '小爸爸的天空' llm_plot_sim=0.0
+    -> Filtered candidates: kept=1 titles=[小爸爸的天空] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=1, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: '小爸爸的天空' (id=639772) via compare_nfo_with_external...
+      [1] '小爸爸的天空' (1984): title_sim=0.00 nfo_score=0.0 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 0.0 < threshold 12.0
+  Trying: year=1976
+    Search title 'Out of the Blue' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+RESCRAPE: No suitable match found.
+CREATE NFO FALLBACK: retrying without year filter for title-contained candidates with sufficient plot
+    Search title 'Out of the Blue' -> 20 raw result(s), 20 new unique candidate(s)
+    [1] 'Out of the Blue - Gefährliche Lust' (2022): fallback-eval title contains 'out of the blue', nfo_score=4.5
+    [2] 'Out of the Blue - 22 Stunden Angst' (2006): fallback-eval title contains 'out of the blue', nfo_score=4.5
+    [3] 'Out of the Blue' (2013): fallback-eval title contains 'out of the blue', nfo_score=3.5
+    [4] 'Out of the Blue' (1981): fallback-eval title contains 'out of the blue', nfo_score=11.0
+    [5] 'Out of the Blue' (1991): fallback-eval title contains 'out of the blue', nfo_score=3.5
+    [6] 'Out of the Blue' (1947): fallback-eval title contains 'out of the blue', nfo_score=3.5
+    [7] 'Out of the Blue' (2008): fallback-eval title contains 'out of the blue', nfo_score=3.5
+    [8] 'Out of the Blue' (2006): fallback-eval title contains 'out of the blue', nfo_score=3.5
+    [9] 'Out of the Blue' (1991): fallback-eval title contains 'out of the blue', nfo_score=3.5
+    [10] 'Out of the Blue' (1931): fallback-eval title contains 'out of the blue', nfo_score=3.5
+    [11] 'Out of the Blue' (2025): fallback-eval title contains 'out of the blue', nfo_score=3.5
+    [12] 'Out of the Blue' (2003): fallback-eval title contains 'out of the blue', nfo_score=4.5
+    [13] 'Out of the Blue' (2026): fallback-eval title contains 'out of the blue', nfo_score=3.5
+    [14] 'Out of the Blue' (2026): fallback-eval title contains 'out of the blue', nfo_score=3.5
+    [15] 'Out of the Blue' (?): skipped in fallback (title contains 'out of the blue', but plot too short)
+    [16] 'Out of the Blue' (2026): fallback-eval title contains 'out of the blue', nfo_score=3.5
+    [17] 'Out of the Blue' (2023): fallback-eval title contains 'out of the blue', nfo_score=3.5
+    [18] 'Out of the Blue' (2021): fallback-eval title contains 'out of the blue', nfo_score=3.5
+    [19] 'Out of the Blue' (2020): fallback-eval title contains 'out of the blue', nfo_score=3.5
+    -> Fallback evaluated 18 candidate(s), but best nfo_score 11.0 stayed below threshold 12.0
+CREATE NFO FAIL: C:\repos\scraper\Test\tobescraped\Out of the Blue.mkv - no matching TMDB result for ['Out of the Blue'] year=1980
+CREATE NFO SEARCH TITLES: C:\repos\scraper\Test\tobescraped\Verloren im Cyberspace.mkv - ['Déjà vu', 'Verloren im Cyberspace']
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=2007)
+  Trying: year=2007
+    Search title 'Déjà vu' -> 4 raw result(s), 4 new unique candidate(s)
+    Search title 'Verloren im Cyberspace' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=2 titles=[Déjà Vu - Wettlauf gegen die Zeit, Déjà vu] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=2, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 2 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/2]: 'Déjà Vu - Wettlauf gegen die Zeit' (id=7551) via compare_nfo_with_external...
+      [1] 'Déjà Vu - Wettlauf gegen die Zeit' (2006): title_sim=1.00 nfo_score=7.0 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 7.0 < threshold 12.0
+      -> Evaluating candidate [2/2]: 'Déjà vu' (id=1022356) via compare_nfo_with_external...
+      [2] 'Déjà vu' (2007): title_sim=1.00 nfo_score=11.5 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 11.5 < threshold 12.0
+  Trying: year=2008
+    Search title 'Déjà vu' -> 2 raw result(s), 2 new unique candidate(s)
+    Search title 'Verloren im Cyberspace' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Cliché - Déjà Vu] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=1, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Cliché - Déjà Vu' (id=1231708) via compare_nfo_with_external...
+      [1] 'Cliché - Déjà Vu' (2008): title_sim=0.67 nfo_score=3.5 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 3.5 < threshold 12.0
+  Trying: year=2006
+    Search title 'Déjà vu' -> 2 raw result(s), 2 new unique candidate(s)
+    Search title 'Verloren im Cyberspace' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Déjà Vu] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=1, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Déjà Vu' (id=177128) via compare_nfo_with_external...
+      [1] 'Déjà Vu' (2006): title_sim=1.00 nfo_score=7.0 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 7.0 < threshold 12.0
+  Trying: year=2009
+    Search title 'Déjà vu' -> 4 raw result(s), 4 new unique candidate(s)
+    Search title 'Verloren im Cyberspace' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=2 titles=[Déjà vu, КПД & Deja Vu] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=1, skipped_year=1, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 2 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/2]: 'Déjà vu' (id=995129) via compare_nfo_with_external...
+      [1] 'Déjà vu' (2009): title_sim=1.00 nfo_score=5.5 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 5.5 < threshold 12.0
+      -> Evaluating candidate [2/2]: 'КПД & Deja Vu' (id=144714) via compare_nfo_with_external...
+      [2] 'КПД & Deja Vu' (2009): title_sim=0.56 nfo_score=0.0 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 0.0 < threshold 12.0
+  Trying: year=2005
+    Search title 'Déjà vu' -> 3 raw result(s), 3 new unique candidate(s)
+    Search title 'Verloren im Cyberspace' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[deja vu] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=2, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'deja vu' (id=1138045) via compare_nfo_with_external...
+      [1] 'deja vu' (2005): title_sim=0.71 nfo_score=2.0 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 2.0 < threshold 12.0
+  Trying: year=2010
+    Search title 'Déjà vu' -> 1 raw result(s), 1 new unique candidate(s)
+    Search title 'Verloren im Cyberspace' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Déjà Vu] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Déjà Vu' (id=229924) via compare_nfo_with_external...
+      [1] 'Déjà Vu' (2010): title_sim=1.00 nfo_score=3.5 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 3.5 < threshold 12.0
+  Trying: year=2004
+    Search title 'Déjà vu' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Verloren im Cyberspace' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2011
+    Search title 'Déjà vu' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Verloren im Cyberspace' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2003
+    Search title 'Déjà vu' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Verloren im Cyberspace' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+RESCRAPE: No suitable match found.
+CREATE NFO FALLBACK: retrying without year filter for title-contained candidates with sufficient plot
+    Search title 'Déjà vu' -> 20 raw result(s), 20 new unique candidate(s)
+    Search title 'Verloren im Cyberspace' -> 0 raw result(s), 0 new unique candidate(s)
+    [1] 'Déjà Vu - Wettlauf gegen die Zeit' (2006): fallback-eval title contains 'déjà vu', nfo_score=7.0
+    [2] 'Déjà Vu' (1985): fallback-eval title contains 'déjà vu', nfo_score=3.5
+    [3] 'Déjà vu' (2007): skipped in fallback (title contains 'déjà vu', but plot too short)
+    [4] 'Déjà-vu – Ein neuer Blick auf die 80er Jahre' (2017): fallback-eval title contains 'déjà vu', nfo_score=3.5
+    [5] 'Déjà Vu' (2013): fallback-eval title contains 'déjà vu', nfo_score=3.5
+    [6] 'Déjà vu' (1987): fallback-eval title contains 'déjà vu', nfo_score=3.5
+    [7] 'Déjà Vu' (1998): fallback-eval title contains 'déjà vu', nfo_score=3.5
+    [8] 'Déjà vu' (2017): fallback-eval title contains 'déjà vu', nfo_score=3.5
+    [10] 'Déjà Vu' (1973): skipped in fallback (title contains 'déjà vu', but plot too short)
+    [11] 'Déjà Vu' (2016): fallback-eval title contains 'déjà vu', nfo_score=3.5
+    [13] 'Déjà vu' (2015): fallback-eval title contains 'déjà vu', nfo_score=5.5
+    [14] 'Déjà Vu' (2022): fallback-eval title contains 'déjà vu', nfo_score=3.5
+    [15] 'I Spit on Your Grave: Déjà Vu' (2019): fallback-eval title contains 'déjà vu', nfo_score=0.0
+    [16] 'Christmas Déjà Vu' (2021): fallback-eval title contains 'déjà vu', nfo_score=0.0
+    [19] 'Déjà Vu: Surveillance Window' (2007): fallback-eval title contains 'déjà vu', nfo_score=3.0
+    [20] 'Déjà Vu' (2010): fallback-eval title contains 'déjà vu', nfo_score=3.5
+    -> Fallback evaluated 14 candidate(s), but best nfo_score 7.0 stayed below threshold 12.0
+CREATE NFO FAIL: C:\repos\scraper\Test\tobescraped\Verloren im Cyberspace.mkv - no matching TMDB result for ['Déjà vu', 'Verloren im Cyberspace'] year=2007
+SUMMARY: created=1 skipped=3 failed=0 exists=0 skipped_series=0

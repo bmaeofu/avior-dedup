@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=30.06.2024 00:21:49
+Channel=SWR BW HD (AC3,deu)
+
+[0]
+Id=50338
+Date=30.06.2024
+Time=00:20:00
+Duration=01:30:00
+Title=Flug in die Nacht - Das Unglück von Überlingen
+Info=Fernsehfilm Deutschland/Schweiz 2009
+Description=Flughafen Zürich-Kloten: Der Fluglotse Johann Lenders hat allein Dienst, als am 1. Juli 2002 in seinem Überwachungssektor ein russisches Passagierflugzeug und eine Frachtmaschine zusammenstoßen und bei Überlingen am Bodensee abstürzen. Der Film verarbeitet die Katastrophe, bei der zwei Flugzeuge kurz vor Mitternacht über dem Bodensee kollidierten, zu einem eindringlichen Drama über persönliche Verantwortung, die Suche nach Erklärungen und dem Wunsch nach Vergebung. Unter der Regie von Till Endemann, der zusammen mit Don Bohlinger auch das Drehbuch verfasste, übernimmt Ken Duken die Hauptrolle des traumatisierten Fluglotsen Johann Lenders. In weiteren zentralen Rollen dieses bewegenden Dramas sind Evgeni Sitochin als der trauernde Vater Juri Balkajew sowie Sophie von Kessel als Lenders' Ehefrau Sabine zu sehen. ||[16:9] [SUB] [12+]   [PDC 30.06. 00:20]
+Charset=255
+Content=16
+MinimumAge=12
+TimerID={CFA2AA5E-683D-4611-85BA-391DC312905B}
+
+[Stats]
+Errors=8
+Size=8,34 GB (8951896360 bytes)
+Avr. Datarate=1,563 MB/s
+Device=Tvheadend:9983 20d48b009f 6
+

@@ -1,0 +1,23 @@
+Datum: 2026-07-18 11:01:52 Deep Model: llama3:8b-instruct-q5_K_M Used Instance: mmdg
+#####
+NFO:
+Die zwei Freunde Claude und Serge sind von ihrem Temperament her grundverschieden. Ähnlichkeiten ergeben sich nur, wenn sie versuchen eine Beziehung mit einer Frau zu führen, denn beide scheitern gleichermaßen. Während Claude schlichtweg zu schüchtern ist, um überhaupt eine Beziehung anzufangen, geschweige denn eine Frau kennen zu lernen, ist Serge zu sprunghaft, um eine Beziehung zu führen. Zusammen begeben sie sich auf der Suche nach der großen Liebe in allerlei kuriose Situationen, von der Selbsthilfegruppe über Speed-Dating bis zu Hochzeitsfeiern fremder Leute – auf der Jagd nach der passenden Frau ist ihnen kein Weg zu weit.
+______
+
+TXT:
+seitdem claude vor zwei jahren geschieden wurde, hat er keine frau mehr kennengelernt. er ist einfach zu schüchtern und zugegebenermaßen auch nicht gerade ein frauentyp. auf der hochzeit seines bruders wird claude schließlich von dem ausgelassenen charmeur serge angesprochen, der wie er geschieden ist und ein singledasein führt. doch serge ist wild entschlossen, seine traumfrau kennenzulernen, und verrät claude auch, wie er das anstellen will: immer wieder mischt serge sich unter die gäste von wildfremden hochzeiten, wo er auch stets eine damenbekanntschaft macht. als claude dem beispiel seines freundes folgt, geschieht ein wunder.|
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:15.5000
+txt_year: 2005
+nfo_year: 2005
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: (Je préfère qu'on reste amis) Spielfilm Frankreich 2005
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

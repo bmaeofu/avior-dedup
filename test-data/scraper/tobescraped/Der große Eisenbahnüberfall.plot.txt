@@ -1,0 +1,29 @@
+Datum: 2026-07-18 11:01:48 Deep Model: llama3:8b-instruct-q5_K_M Used Instance: mmdg
+#####
+NFO:
+A remake of Edwin S. Porter's film of the same title.
+______
+
+TXT:
+der erste western und actionfilm der filmgeschichte im fernsehen: am 1. dezember 1903 stellte der amerikaner edwin s. porter seinen film "the great train robbery" zum ersten mal öffentlich vor. in vierzehn szenen erzählt porter die geschichte eines eisenbahnüberfalls vom vorbereitenden überfall auf ein telegrafenamt bis zum blutigen showdown zwischen den banditen und ihren verfolgern.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Deep model used: llama3:8b-instruct-q5_K_M
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 377
+Time deepcompare: 0.393s
+
+Score:15.0000
+txt_year: 1903
+nfo_year: 1904
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm USA 1903 (The Great Train Robbery)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america

@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>The Great Train Robbery</title>
+  <originaltitle>The Great Train Robbery</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>6.100000</value>
+      <votes>14</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>6.900000</value>
+      <votes>534</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>A remake of Edwin S. Porter's film of the same title.</plot>
+  <tagline />
+  <runtime>12</runtime>
+  <thumb />
+  <mpaa />
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">214311</uniqueid>
+  <uniqueid type="imdb">tt0000487</uniqueid>
+  <premiered>1904-06-26</premiered>
+  <year>1904</year>
+  <genre>Western</genre>
+  <genre>Action</genre>
+  <country>United States of America</country>
+  <director>Siegmund Lubin</director>
+  <status />
+  <code />
+  <aired />
+  <studio>S. Lubin</studio>
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Emily Lowry</name>
+    <role>Little Girl (Telegrapher's daughter)</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/86lP816gp4BkEykklDOsShyOL2y.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emily Lubin</name>
+    <role>Telegrapher's Daughter</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/86lP816gp4BkEykklDOsShyOL2y.jpg</thumb>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score />
+  <plot_sim_score_date />
+  <nfostatus>created</nfostatus>
+  <nfo_updated>2026-07-18</nfo_updated>
+</movie>

@@ -1,0 +1,23 @@
+Datum: 2026-07-18 11:48:43 Deep Model: llama3:8b-instruct-q5_K_M Used Instance: mmdg
+#####
+NFO:
+Italien im 17. Jahrhundert: Hinter den Mauern des Klosters von Pescia versetzt die Novizin Benedetta Carlini (Virginie Efira) die Oberhäupter der katholischen Kirche in Aufregung, als die Wundmale Christi an ihrem Körper auftreten. Trotz anfänglicher Zweifel an der Echtheit der Stigmata steigt Benedetta als „Auserwählte Gottes“ zur Äbtissin auf. Von nun an genießt sie Privilegien in der Ordensgemeinschaft, die ihr ein geheimes Doppelleben erleichtern: Sie lässt sich von der Nonnenschülerin Bartolomea (Daphné Patakia) in die Geheimnisse körperlicher Lust einführen. Doch die ehemalige Klostervorsteherin Felicita (Charlotte Rampling) kommt dem verbotenen Treiben auf die Spur …
+______
+
+TXT:
+historiendrama, frankreich / belgien / niederlande 2021|ein frauenkloster im 17. jahrhundert: als sich bei benedetta geheimnisvolle stigmata zeigen, steigt sie zur äbtissin auf und erlebt durch eine novizin die geheimnisse körperlicher lust.||ein provozierender film des niederländischen regisseurs paul verhoeven, der im setting eines italienischen klosters sinnliche erotik und religiöse inbrunst aufeinanderprallen lässt. virginie efira und charlotte rampling spielen als kontrahentinnen die hauptrollen.|darsteller:|benedetta - virginie efira|felicita - charlotte rampling|nuntius - lambert wilson|bartolomea - daphné patakia|alfonso cecchi - oliver rabourdin|regie: paul verhoeven||hd-produktion||
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:36.5000
+txt_year: 2021
+nfo_year: 2021
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Historiendrama, Frankreich / Belgien / Niederlande 2021
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:belgium, france, netherlands

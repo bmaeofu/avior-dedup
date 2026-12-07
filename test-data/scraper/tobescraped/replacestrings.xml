@@ -1,0 +1,179 @@
+<!DOCTYPE KRename>
+<KRename version="1.0">
+<FindReplaceList rows="29">
+<Row num="0">
+<RegularExpression>0</RegularExpression>
+<Find> - Familienkomödie</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="1">
+<RegularExpression>0</RegularExpression>
+<Find> - Ukraine_Polen_</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="2">
+<RegularExpression>0</RegularExpression>
+<Find> - Frankreich_</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="3">
+<RegularExpression>0</RegularExpression>
+<Find> - Agentenkomödie</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="4">
+<RegularExpression>0</RegularExpression>
+<Find> - Schweiz_</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="5">
+<RegularExpression>0</RegularExpression>
+<Find> - Fernsehfim</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="6">
+<RegularExpression>0</RegularExpression>
+<Find> - Kanada_</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="7">
+<RegularExpression>0</RegularExpression>
+<Find> - Weihnachtsfilm</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="8">
+<RegularExpression>0</RegularExpression>
+<Find> - Literaturverfilmung,</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="9">
+<RegularExpression>0</RegularExpression>
+<Find> - Literaturverfilmung</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="10">
+<RegularExpression>0</RegularExpression>
+<Find> - Georgien_</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="11">
+<RegularExpression>0</RegularExpression>
+<Find> - Tschechisch-slowakischer</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="12">
+<RegularExpression>0</RegularExpression>
+<Find> - Dänemark 1975 (Olsen-banden på sporet)</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="13">
+<RegularExpression>0</RegularExpression>
+<Find> - UdSSR 1966 (Sneshnaja Korolewa)</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="14">
+<RegularExpression>0</RegularExpression>
+<Find> - Litauen _</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="15">
+<RegularExpression>0</RegularExpression>
+<Find> - Historischer</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="16">
+<RegularExpression>0</RegularExpression>
+<Find> - Turbulente</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="17">
+<RegularExpression>0</RegularExpression>
+<Find> - Deutscher</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="18">
+<RegularExpression>0</RegularExpression>
+<Find> - Polen 2022</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="19">
+<RegularExpression>0</RegularExpression>
+<Find> - Indien 2022</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="20">
+<RegularExpression>0</RegularExpression>
+<Find> - Episodenfilm</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="21">
+<RegularExpression>0</RegularExpression>
+<Find> - Australien_</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="22">
+<RegularExpression>0</RegularExpression>
+<Find> - Rumänien_Bulgarien 2022 (Oameni de treaba)</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="23">
+<RegularExpression>0</RegularExpression>
+<Find> - Slowakei_Tschechien 2022 (Svetlonoc)</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="24">
+<RegularExpression>0</RegularExpression>
+<Find> - Norwegen_Iran</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="25">
+<RegularExpression>0</RegularExpression>
+<Find> - Gaunerkomödie</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="26">
+<RegularExpression>0</RegularExpression>
+<Find> - Tschechien_Slowakei_</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="27">
+<RegularExpression>0</RegularExpression>
+<Find> - Erotisches Herzkino</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+<Row num="28">
+<RegularExpression>0</RegularExpression>
+<Find> - Tschechoslowakei  1987 (O princezne Jasnence a létajícím sevci)</Find>
+<ReplaceWith></ReplaceWith>
+<ProcessTokens>0</ProcessTokens>
+</Row>
+</FindReplaceList>
+</KRename>

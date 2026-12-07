@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=04.11.2022 00:55:00
+Channel=ServusTV HD Deutschland (AC3,ger)
+
+[0]
+Id=55281
+Date=04.11.2022
+Time=00:58:00
+Duration=01:42:00
+Title=Der Flug des Phönix
+Info=
+Description=Wegen eines Sandsturms muss das Transportflugzeug einer Ölgesellschaft in der Wüste Gobi notlanden. Dabei sterben drei Passagiere. Die Überlebenden, darunter der Pilot Frank Towns (Dennis Quaid), hoffen auf Rettung durch eine Suchmannschaft. Doch die Zeit vergeht und die Vorräte werden langsam knapp. Als ein weiterer Passagier umkommt, beginnt sich Verzweiflung breit zu machen. Der egozentrische Flugzeug-Ingenieur Elliott (Giovanni Ribisi) hat die Idee, aus den Resten der abgestürzten Maschine ein neues Fluggerät zu konstruieren. Towns hält zuerst nichts von dem Plan, willigt aber schließlich in den Bau der "Phönix" ein. In der Zwischenzeit ereignet sich ein weiterer Todesfall, verursacht durch eine Bande von bewaffneten Nomaden. Ein Angriff auf ihr Lager wird nicht lange auf sich warten lassen. Doch dann erfährt Towns, dass Elliott bisher nur Modellflugzeuge konstruiert hat. Aber den Überlebenden bleibt keine Alternative. Nur die "Phoenix" kann sie retten.  ||Der irische Regisseur John Moore ("Max Payne") hat die Neuauflage des Abenteuerfilm-Klassiker "Der Flug des Phoenix" mit weitaus mehr Tempo und Action inszeniert als in dem berühmten Vorgänger. Dennoch wirkt der Überlebenskampf der in der Wüste notgelandeten Protagonisten jederzeit glaubhaft. Im Original lieferten sich James Stewart als Flugkapitän und Hardy Krüger als Flugentwickler ein heißes Privatduell. Hier sind es Dennis Quaid (Pilot Frank Towns) und "Sneaky Pete" Giovanni Ribisi (Elliott).|Abenteuer, Vereinigte Staaten Von Amerika 2004, R: John Moore||[16:9] [5.1]   [PDC 04.11. 01:00]
+Charset=255
+Content=0
+MinimumAge=0
+TimerID={3B64207B-2BF3-4542-BE92-A2E7068B21CB}
+
+[Stats]
+Errors=0
+Size=7,60 GB (8158759516 bytes)
+Avr. Datarate=1,037 MB/s
+Device=Digital Devices DVB-S2X Tuner 5 (5)
+

@@ -1,0 +1,25 @@
+Datum: 2026-08-13 09:00:12 Deep Model: llama3:8b-instruct-q5_K_M Used Instance: mmdg
+#####
+NFO:
+Im September 1942 versenkt ein deutsche U-Boot den britischen Truppentransporter Laconia. Früher fungierte die Laconia als Luxus-Passagierdampfer; jetzt ist sie ein Kriegsschiff und befördert Zivilisten, verwundete Soldaten, Kinder und Kriegsgefangene.
+
+U-Boot-Kapitän Hartenstein will die Überlebenden retten, doch trotz Lichtzeichen wird das Schiff von einem amerikanischen Bomber angegriffen. Hartenstein jedoch gibt nicht auf und bewahrt schließlich über eintausend Menschen vor dem sicheren Tod.
+______
+
+TXT:
+1942 torpediert ein deutsches u-boot den englischen truppentransporter "laconia". als werner hartenstein, kommandant von u 156, britische offiziere des sinkenden schiffes gefangen nehmen will, werden er und seine crew unerwartet zeugen eines infernos: unzählige menschen kämpfen im wasser verzweifelt um ihr leben. in der hoffnung auf hilfe gibt hartenstein in einem funkspruch seine koordinaten durch und setzt damit sich und seine besatzung einer tödlichen gefahr aus. ken duken spielt den u-boot-kommandanten werner hartenstein, an seiner seite sind franka potente, lindsay duncan, thomas kretschmann und andrew buchan zu sehen.|produziert in hd|
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:28.5000
+txt_year: 2011
+nfo_year: 2011
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: (Laconia) Spielfilm Deutschland/Großbritannien 2011
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany, united kingdom

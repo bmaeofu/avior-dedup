@@ -96,6 +96,9 @@ operations (**Search & Move**), NFO ratings/plot updates (**Add Rating**), NFO
 creation for missing metadata (**Scraper**) and transcode transfers into the TV
 pool (**Move Transcoded**).
 
+What was carried over from the original repositories, and the remaining test
+gaps, are recorded in `docs/integration-gaps.md`.
+
 ### Add Rating
 
 The Add Rating module updates `.nfo` files in a recording library: it verifies

@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=01.06.2026 23:14:46
+Channel=NDR FS HH HD (AC3,deu)
+
+[0]
+Id=10095
+Date=01.06.2026
+Time=23:15:00
+Duration=01:30:00
+Title=Gegen den Strom
+Info=Spielfilm Deutschland 1997
+Description=Steevenburg, eine Kleinstadt in Niedersachsen; Razzia im Asylbewerberheim: Ein Schuss fällt, Polizist Lemle bricht tödlich getroffen zusammen. Ziemlich schnell wird ein ortsbekannter Waffennarr als Täter eingebuchtet. Aber irgendetwas ist an der Sache faul. Kurzentschlossen wird der junge Hamburger Kriminalrat Bregert in das Revier Lemles eingeschleust. Dabei sieht Bregert seinen Auftrag mit gemischten Gefühlen: Er stammt von hier, und seine Erinnerungen an die Vergangenheit sind nicht gerade die besten. Schon die Ankunft des verdeckten Ermittlers verläuft unglückselig.||[16:9] [SUB]   [PDC 01.06. 23:15]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={7EE996C7-B553-454E-9BB7-F6CBC31C4341}
+
+[Stats]
+Errors=0
+Size=7,87 GB (8449624656 bytes)
+Avr. Datarate=1,524 MB/s
+Device=Tvheadend:9983 20d48b009f 4
+

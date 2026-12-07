@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Flug in die Nacht - Das Unglück von Überlingen</title>
+  <originaltitle>Flug in die Nacht - Das Unglück von Überlingen</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>4.400000</value>
+      <votes>5</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>6.300000</value>
+      <votes>138</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>Fluglotse Johann Lenders hat gerade die Nachtschicht im Tower des Züricher Flughafens übernommen, als er eine Unregelmäßigkeit auf dem Radarschirm bemerkt: Zwei Flugzeuge auf Kollisionskurs. Seine Bemühungen, den drohenden Zusammenstoß abzuwenden, scheitern. Ein russisches Passagierflugzeug und eine deutsche Frachtmaschine kollidieren, 71 Menschen kommen ums Leben. Währenddessen wartet Yuri Balkajew  am Flughafen von Barcelona auf die Ankunft seiner Frau und seiner beiden Kinder - vergebens. Seine Familie gehört zu den Opfern des Unglücks von Überlingen. Unfähig, die Nachricht von seinem Verlust zu begreifen, macht er sich auf die Suche nach den Schuldigen. Auch Johann Lenders ist völlig verstört, er kann das Unglück kaum fassen. Es drängt ihn, sich bei den Angehörigen der Opfer zu entschuldigen - doch Katharina Rohl  Juristin bei der Flugsicherung, untersagt ihm dies im Auftrag des Firmenchefs</plot>
+  <tagline />
+  <runtime>90</runtime>
+  <thumb />
+  <mpaa />
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">89122</uniqueid>
+  <uniqueid type="imdb">tt1370431</uniqueid>
+  <premiered>2009-07-29</premiered>
+  <year>2009</year>
+  <genre>TV-Film</genre>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <director>Till Endemann</director>
+  <status />
+  <code />
+  <aired />
+  <studio>ARD</studio>
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Ken Duken</name>
+    <role>Johann Lenders</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/y0W1vcjV7RWmVAIgm03erG47fHs.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sophie von Kessel</name>
+    <role>Katharina Rohl</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/10dqrNT3dsgmv2pItOgNqWO2QnK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sabine Timoteo</name>
+    <role>Marita Lenders</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/84rbRaC1elfzmCxWo1KLXIZKdVF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Charlotte Schwab</name>
+    <role>Iris Hager</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/8HT8wHWE7xlAzM2xWkDxqFpxqle.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mike Müller</name>
+    <role>Peter Althaus</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/n0GeP5iYYS6dVUnVdCrstCWoBOY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Heinrich Schmieder</name>
+    <role>Bernd Wegmann</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/20GGKEGU5tIdh0GXbnNoONJqapr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Susanne-Marie Wrage</name>
+    <role>Clara Wegmann</role>
+    <order>6</order>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score />
+  <plot_sim_score_date />
+  <nfostatus>created</nfostatus>
+  <nfo_updated>2026-08-13</nfo_updated>
+</movie>

@@ -1,0 +1,23 @@
+Datum: 2026-08-17 13:31:00 Deep Model: llama3:8b-instruct-q5_K_M Used Instance: mmdg
+#####
+NFO:
+Pilot Frank Towns soll die Mannschaft einer entlegenen und unprofitablen Ölbohr-Station ausfliegen. Die Maschine wird eilig beladen, mit verschiedenem Material und unterschiedlichsten Menschen. Dann startet der metallene Vogel auch schon wieder, nur um wenige Minuten später abzustürzen. Jetzt sitzen sie fest, in den endlosen Sanddünen der Wüste Gobi, mit Proviant, der gerade mal für 30 Tage reicht. Die Zeit drängt, die Menschen streiten, und mittendrin bastelt Technikfreak Elliott an einem neuen Flugzeug.
+______
+
+TXT:
+wegen eines sandsturms muss das transportflugzeug einer ölgesellschaft in der wüste gobi notlanden. dabei sterben drei passagiere. die überlebenden, darunter der pilot frank towns (dennis quaid), hoffen auf rettung durch eine suchmannschaft. doch die zeit vergeht und die vorräte werden langsam knapp. als ein weiterer passagier umkommt, beginnt sich verzweiflung breit zu machen. der egozentrische flugzeug-ingenieur elliott (giovanni ribisi) hat die idee, aus den resten der abgestürzten maschine ein neues fluggerät zu konstruieren. towns hält zuerst nichts von dem plan, willigt aber schließlich in den bau der "phönix" ein. in der zwischenzeit ereignet sich ein weiterer todesfall, verursacht durch eine bande von bewaffneten nomaden. ein angriff auf ihr lager wird nicht lange auf sich warten lassen. doch dann erfährt towns, dass elliott bisher nur modellflugzeuge konstruiert hat. aber den überlebenden bleibt keine alternative. nur die "phoenix" kann sie retten.  ||der irische regisseur john moore ("max payne") hat die neuauflage des abenteuerfilm-klassiker "der flug des phoenix" mit weitaus mehr tempo und action inszeniert als in dem berühmten vorgänger. dennoch wirkt der überlebenskampf der in der wüste notgelandeten protagonisten jederzeit glaubhaft. im original lieferten sich james stewart als flugkapitän und hardy krüger als flugentwickler ein heißes privatduell. hier sind es dennis quaid (pilot frank towns) und "sneaky pete" giovanni ribisi (elliott).|abenteuer, vereinigte staaten von amerika 2004, r: john moore||
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:21.8846
+txt_year: 2004
+nfo_year: 2004
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Abenteuer, Vereinigte Staaten Von Amerika 2004, R: John Moore
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america, von

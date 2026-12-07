@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=03.01.2025 22:33:18
+Channel=3sat HD (AC3,deu)
+
+[0]
+Id=29476
+Date=03.01.2025
+Time=22:29:00
+Duration=02:07:00
+Title=Benedetta
+Info=Spielfilm, Frankreich/Belgien/Niederlande 2021
+Description=Historiendrama, Frankreich / Belgien / Niederlande 2021|Ein Frauenkloster im 17. Jahrhundert: Als sich bei Benedetta geheimnisvolle Stigmata zeigen, steigt sie zur Äbtissin auf und erlebt durch eine Novizin die Geheimnisse körperlicher Lust.||Ein provozierender Film des niederländischen Regisseurs Paul Verhoeven, der im Setting eines italienischen Klosters sinnliche Erotik und religiöse Inbrunst aufeinanderprallen lässt. Virginie Efira und Charlotte Rampling spielen als Kontrahentinnen die Hauptrollen.|Darsteller:|Benedetta - Virginie Efira|Felicita - Charlotte Rampling|Nuntius - Lambert Wilson|Bartolomea - Daphné Patakia|Alfonso Cecchi - Oliver Rabourdin|Regie: Paul Verhoeven||HD-Produktion||[16:9] [OA] [5.1]   [PDC 03.01. 22:25]
+Charset=255
+Content=112
+MinimumAge=0
+TimerID={F8996E0F-99EB-424B-80D9-3E6E1EB86653}
+
+[Stats]
+Errors=0
+Size=9,91 GB (10638939928 bytes)
+Avr. Datarate=1,339 MB/s
+Device=Tvheadend:9983 20d48b009f 7
+

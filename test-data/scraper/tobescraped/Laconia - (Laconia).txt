@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=07.02.2015 20:14:48
+Channel=Das Erste HD (AC3,deu)
+
+[0]
+Id=31424
+Date=07.02.2015
+Time=20:15:00
+Duration=02:50:00
+Title=Laconia
+Info=(Laconia) Spielfilm Deutschland/Großbritannien 2011
+Series=
+Description=1942 torpediert ein deutsches U-Boot den englischen Truppentransporter "Laconia". Als Werner Hartenstein, Kommandant von U 156, britische Offiziere des sinkenden Schiffes gefangen nehmen will, werden er und seine Crew unerwartet Zeugen eines Infernos: Unzählige Menschen kämpfen im Wasser verzweifelt um ihr Leben. In der Hoffnung auf Hilfe gibt Hartenstein in einem Funkspruch seine Koordinaten durch und setzt damit sich und seine Besatzung einer tödlichen Gefahr aus. Ken Duken spielt den U-Boot-Kommandanten Werner Hartenstein, an seiner Seite sind Franka Potente, Lindsay Duncan, Thomas Kretschmann und Andrew Buchan zu sehen.|Produziert in HD|[16:9] [H.264] [HD]|[stereo] [deu]|[Dolby Digital 5.1] [deu]|mit Audiodeskription [deu]|[Teletext subtitles] [deu]|[DVB subtitles] [deu]|PDC: 07.02. 20:15 (234767)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={9C4BBC89-CE4A-4E72-8565-AA1E98BC4D84}
+
+[Stats]
+Errors=0
+Size=13,09 GB (14050496592 bytes)
+Avr. Datarate=1,313 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 2 (2)
+

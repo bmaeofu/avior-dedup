@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=03.09.2022 21:36:27
+Channel=zdf_neo HD (AC3,deu)
+
+[0]
+Id=23247
+Date=03.09.2022
+Time=21:35:00
+Duration=01:25:00
+Title=... und dann kam Polly
+Info=
+Description=USA 2003|Risikoanalyst Reuben glaubt in Lisa die Frau fürs Leben gefunden zu haben. Doch bereits am ersten Tag der Flitterwochen vergnügt sie sich mit einem anderen.||So kehrt Reuben allein nach New York zurück und begegnet dort unverhofft seiner alten Schulfreundin Polly Prince. Doch die chaotisch-spontane Polly will so gar nicht zu Reubens strukturiertem Lebensstil passen.|Darsteller:|Reuben Feffer - Ben Stiller|Polly Prince - Jennifer Aniston|Sandy Lyle - Philip Seymor Hoffman|Lisa Kramer - Debra Messing|Stan Indursky - Alec Baldwin|Claude - Hank Azaria|Regie: John Hamburg||HD-Produktion||[16:9] [5.1] [SUB]   [PDC 03.09. 21:35]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={9FCDC311-0731-4E88-9DAA-13F657755213}
+
+[Stats]
+Errors=0
+Size=8,23 GB (8836758392 bytes)
+Avr. Datarate=1,722 MB/s
+Device=Digital Devices DVB-S2X Tuner 6 (6)
+

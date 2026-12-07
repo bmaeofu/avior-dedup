@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Benedetta</title>
+  <originaltitle>Benedetta</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>6.593000</value>
+      <votes>1175</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>6.700000</value>
+      <votes>28633</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>Italien im 17. Jahrhundert: Hinter den Mauern des Klosters von Pescia versetzt die Novizin Benedetta Carlini (Virginie Efira) die Oberhäupter der katholischen Kirche in Aufregung, als die Wundmale Christi an ihrem Körper auftreten. Trotz anfänglicher Zweifel an der Echtheit der Stigmata steigt Benedetta als „Auserwählte Gottes“ zur Äbtissin auf. Von nun an genießt sie Privilegien in der Ordensgemeinschaft, die ihr ein geheimes Doppelleben erleichtern: Sie lässt sich von der Nonnenschülerin Bartolomea (Daphné Patakia) in die Geheimnisse körperlicher Lust einführen. Doch die ehemalige Klostervorsteherin Felicita (Charlotte Rampling) kommt dem verbotenen Treiben auf die Spur …</plot>
+  <tagline />
+  <runtime>131</runtime>
+  <thumb />
+  <mpaa />
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">454527</uniqueid>
+  <uniqueid type="imdb">tt6823148</uniqueid>
+  <premiered>2021-07-09</premiered>
+  <year>2021</year>
+  <genre>Historie</genre>
+  <genre>Drama</genre>
+  <genre>Liebesfilm</genre>
+  <country>Belgium</country>
+  <country>France</country>
+  <country>Netherlands</country>
+  <credits>Paul Verhoeven</credits>
+  <credits>David Birke</credits>
+  <director>Paul Verhoeven</director>
+  <status />
+  <code />
+  <aired />
+  <studio>SBS Productions</studio>
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Virginie Efira</name>
+    <role>Sister Benedetta Carlini</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/2X80oDZF14w8oLYJ7XK8QHypEI7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Charlotte Rampling</name>
+    <role>Sister Felicita</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/Htvl9mN6mlf2a18RAFzNXF3RiG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Daphné Patakia</name>
+    <role>Bartolomea</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/vpk284xJs2TfPvA1BLrfOpiZ3oX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lambert Wilson</name>
+    <role>Nuncio</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/pFuLPZtgrKsnRXJCKWILQ69k6Ta.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Olivier Rabourdin</name>
+    <role>Alfonso Cecchi</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/r15C7VnXnyMJk8JyNQOJGaauiKA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Louise Chevillotte</name>
+    <role>Sister Christina</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/sk7IqGiEFezQMdLXmmIHOD0wBz3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hervé Pierre</name>
+    <role>Paolo Ricordati</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/dFjFLiRdyLGkMFlHed7aNRPiJrK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Clotilde Courau</name>
+    <role>Midea Carlini</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/kUHtBSbclTDMbsj49U2DwRLUnXW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Clavel</name>
+    <role>Giuliano Carlini</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/1uuzzk045DSa0n1EBwQ9iQsK4r7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Guilaine Londez</name>
+    <role>Sister Jacopa</role>
+    <order>9</order>
+    <thumb>http://image.tmdb.org/t/p/original/mJcfcAJAbIbbQNhxHw2KAa37Pd5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gaëlle Jeantet</name>
+    <role>Sister Petra</role>
+    <order>10</order>
+    <thumb>http://image.tmdb.org/t/p/original/c1v2sDTyawEfA83X4bnuZBCnGWd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Justine Bachelet</name>
+    <role>Sister Juliana</role>
+    <order>11</order>
+    <thumb>http://image.tmdb.org/t/p/original/sYOfFtIerTapDzOstir1SAcpesD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lauriane Riquet</name>
+    <role>Sister Roasanna</role>
+    <order>12</order>
+    <thumb>http://image.tmdb.org/t/p/original/ywFUdqOLRbO89VK0TSu7b2zJfJV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eléna Plonka</name>
+    <role>Young Benedetta</role>
+    <order>13</order>
+    <thumb>http://image.tmdb.org/t/p/original/5LwNvBZcpdUkDkqgjXWTK4c45w8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Héloïse Bresc</name>
+    <role>Christina enfant</role>
+    <order>14</order>
+    <thumb>http://image.tmdb.org/t/p/original/g4sZ2mIjYuQsSyPkK8YO0C1G53r.jpg</thumb>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score />
+  <plot_sim_score_date />
+  <nfo_updated>2026-07-18</nfo_updated>
+</movie>

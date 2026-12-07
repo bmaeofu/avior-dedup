@@ -1,0 +1,70 @@
+CREATE MISSING NFO MODE - scanning C:\repos\scraper\Test\tobescraped
+CREATE NFO SEARCH TITLES: C:\repos\scraper\Test\tobescraped\Der große Eisenbahnüberfall.mkv - ['The Great Train Robbery', 'Der große Eisenbahnüberfall']
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=1903)
+  Trying: year=1903
+    Search title 'The Great Train Robbery' -> 1 raw result(s), 1 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Der große Eisenbahnraub] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Der große Eisenbahnraub' (id=5698) via compare_nfo_with_external...
+ERROR processing C:\repos\scraper\Test\tobescraped\Der große Eisenbahnüberfall.mkv: name 'candidate' is not defined
+CREATE NFO SEARCH TITLES: C:\repos\scraper\Test\tobescraped\Gegen den Strom.mkv - ['Gegen den Strom']
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=1997)
+  Trying: year=1997
+    Search title 'Gegen den Strom' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Gegen den Strom] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Gegen den Strom' (id=285729) via compare_nfo_with_external...
+ERROR processing C:\repos\scraper\Test\tobescraped\Gegen den Strom.mkv: name 'candidate' is not defined
+CREATE NFO SEARCH TITLES: C:\repos\scraper\Test\tobescraped\Out of the Blue.mkv - ['Out of the Blue']
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=1980)
+  Trying: year=1980
+    Search title 'Out of the Blue' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Out of the Blue] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Out of the Blue' (id=39269) via compare_nfo_with_external...
+ERROR processing C:\repos\scraper\Test\tobescraped\Out of the Blue.mkv: name 'candidate' is not defined
+CREATE NFO SEARCH TITLES: C:\repos\scraper\Test\tobescraped\Verloren im Cyberspace.mkv - ['Verloren im Cyberspace']
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=2007)
+  Trying: year=2007
+    Search title 'Verloren im Cyberspace' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2008
+    Search title 'Verloren im Cyberspace' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2006
+    Search title 'Verloren im Cyberspace' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2009
+    Search title 'Verloren im Cyberspace' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2005
+    Search title 'Verloren im Cyberspace' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2010
+    Search title 'Verloren im Cyberspace' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2004
+    Search title 'Verloren im Cyberspace' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2011
+    Search title 'Verloren im Cyberspace' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2003
+    Search title 'Verloren im Cyberspace' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+RESCRAPE: No suitable match found.
+CREATE NFO FALLBACK: retrying without year filter for title-contained candidates with sufficient plot
+    Search title 'Verloren im Cyberspace' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Fallback search returned no candidates
+CREATE NFO FAIL: C:\repos\scraper\Test\tobescraped\Verloren im Cyberspace.mkv - no matching TMDB result for ['Verloren im Cyberspace'] year=2007
+SUMMARY: created=0 skipped=1 failed=3 exists=0 skipped_series=0

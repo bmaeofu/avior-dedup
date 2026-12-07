@@ -1,0 +1,23 @@
+Datum: 2026-08-13 09:11:18 Deep Model: llama3:8b-instruct-q5_K_M Used Instance: mmdg
+#####
+NFO:
+Nachdem ein Polizist erschossen wurde, bekommt die Kripo Hannover einen anonymen Hinweis, dass der Täter ebenfalls ein Polizist sein soll
+______
+
+TXT:
+steevenburg, eine kleinstadt in niedersachsen; razzia im asylbewerberheim: ein schuss fällt, polizist lemle bricht tödlich getroffen zusammen. ziemlich schnell wird ein ortsbekannter waffennarr als täter eingebuchtet. aber irgendetwas ist an der sache faul. kurzentschlossen wird der junge hamburger kriminalrat bregert in das revier lemles eingeschleust. dabei sieht bregert seinen auftrag mit gemischten gefühlen: er stammt von hier, und seine erinnerungen an die vergangenheit sind nicht gerade die besten. schon die ankunft des verdeckten ermittlers verläuft unglückselig.||
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:14.5000
+txt_year: 1997
+nfo_year: 1997
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 1997
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

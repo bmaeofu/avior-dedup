@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Gegen den Strom</title>
+    <originaltitle>Gegen den Strom</originaltitle>
+    <ratings>
+        <rating name="themoviedb" max="10">
+            <value>7.000000</value>
+            <votes>1</votes>
+        </rating>
+        <rating name="imdb" max="10" default="true">
+            <value>7.500000</value>
+            <votes>27</votes>
+        </rating>
+    </ratings>
+    <userrating />
+    <top250 />
+    <outline />
+    <plot>Nachdem ein Polizist erschossen wurde, bekommt die Kripo Hannover einen anonymen Hinweis, dass der Täter ebenfalls ein Polizist sein soll</plot>
+    <tagline />
+    <runtime>90</runtime>
+    <thumb />
+    <mpaa />
+    <playcount />
+    <lastplayed />
+    <id />
+    <uniqueid type="tmdb" default="true">285729</uniqueid>
+    <uniqueid type="imdb">tt0119180</uniqueid>
+    <premiered>1998-06-16</premiered>
+    <year>1998</year>
+    <genre>Krimi</genre>
+    <country>Germany</country>
+    <director>Thorsten Näter</director>
+    <status />
+    <code />
+    <aired />
+    <studio>NDR</studio>
+    <trailer />
+    <fileinfo />
+    <actor>
+        <name>Ben Becker</name>
+        <role>Stefan Bregert</role>
+        <order>0</order>
+        <thumb>http://image.tmdb.org/t/p/original/iSQifJQyugD1XBTJdMXG17qbR2W.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Bibiana Beglau</name>
+        <role>Jenny</role>
+        <order>1</order>
+        <thumb>http://image.tmdb.org/t/p/original/8jBplK38ySUGcGUatrdTu31EqXz.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Loni von Friedl</name>
+        <role>Angelika</role>
+        <order>2</order>
+        <thumb>http://image.tmdb.org/t/p/original/sdGP2m8W7SlsbTobC6laaaLk6T7.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Jürgen Schmidt</name>
+        <role>Massmann</role>
+        <order>3</order>
+    </actor>
+    <actor>
+        <name>Peter Heinrich Brix</name>
+        <role>Unger</role>
+        <order>4</order>
+        <thumb>http://image.tmdb.org/t/p/original/eAycc3SkthXlPAvY7eVDEm14b0a.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Rolf Nagel</name>
+        <role />
+        <order>5</order>
+        <thumb>http://image.tmdb.org/t/p/original/1ydnABg3Qy9uQqlsl3l1vv1y3IY.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Marina Krogull</name>
+        <role />
+        <order>6</order>
+        <thumb>http://image.tmdb.org/t/p/original/8v46psXYafMv9qlVV2l4gEdapyO.jpg</thumb>
+    </actor>
+    <resume />
+    <dateadded />
+    <plot_sim_score />
+    <plot_sim_score_date />
+    <nfostatus />
+    <nfo_updated>2026-07-03</nfo_updated>
+    <rescrape_status>create missing nfo success (tmdb_id=285729, score=13.00)</rescrape_status>
+    <rescrape_date>2026-07-03</rescrape_date>
+</movie>

@@ -1,0 +1,28 @@
+Job_Start:	2026-07-08 20:12:48
+Source:	/media/tv/FilmeHD/FilmeHD3/Kurzfilme
+Dest:	/media/tv/tobescraped
+Mode:	TEST
+Extensions:	.nfo
+Recursive:	False
+Preserve_Dirs:	False
+Ignored_Directories:	
+Search_Expressions:	rating:>7.0&nfostatus:!exists,rating:>7.0&nfostatus:,rating:>7.0&nfostatus:nfo file ok
+Output_File:	/media/tv/tobescraped/results.txt
+Log_Path:	/media/tv/tobescraped/searchmove_log.txt
+---
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Charlie & Carl.nfo	rating:>7.0 & nfostatus:!exists	7.3 | !exists
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Gartenfeind.nfo	rating:>7.0 & nfostatus:!exists	8.9 | !exists
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Kippa.nfo	rating:>7.0 & nfostatus:!exists	7.7 | !exists
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Backflip.nfo	rating:>7.0 & nfostatus:!exists	7.4 | !exists
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Von der Flüchtigkeit eines Geschmacks.nfo	rating:>7.0 & nfostatus:!exists	7.5 | !exists
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Tala'vision.nfo	rating:>7.0 & nfostatus:!exists	7.3 | !exists
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Der Grüffelo - Kleine Maus auf großer Mission.nfo	rating:>7.0 & nfostatus:nfo file ok	7.5 | nfo file ok
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Bullmastiff.nfo	rating:>7.0 & nfostatus:nfo file ok	7.2 | nfo file ok
+--- JOB SUMMARY ---
+Job_End:	2026-07-08 20:12:49
+Duration_Seconds:	0.869
+Files_Scanned:	132
+Files_Matched:	8
+Action_Counts:	{'test run': 49}
+Action_test run:	49
+--- END JOB SUMMARY ---

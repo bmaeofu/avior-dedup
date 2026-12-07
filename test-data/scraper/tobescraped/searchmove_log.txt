@@ -1,0 +1,82 @@
+Job ID:	b8411fca-e866-429f-9630-be0178125af4
+Timestamp:	2026-07-08 20:12:48
+Source:	/media/tv/FilmeHD/FilmeHD3/Kurzfilme
+Dest:	/media/tv/tobescraped
+Mode:	test
+Extensions:	.nfo
+Recursive:	False
+Preserve_Dirs:	False
+Ignored_Directories:	
+Search_Expressions:	rating:>7.0&nfostatus:!exists,rating:>7.0&nfostatus:,rating:>7.0&nfostatus:nfo file ok
+Output_File:	/media/tv/tobescraped/results.txt
+---
+Datum: 26-07-08 20:12:48
+Source:	/media/tv/FilmeHD/FilmeHD3/Kurzfilme
+Dest:	/media/tv/tobescraped
+Mode:	TEST
+Extensions:	.nfo
+Recursive:	False
+Preserve_Dirs:	False
+Ignored_Directories:	
+Search_Expressions:	rating:>7.0&nfostatus:!exists,rating:>7.0&nfostatus:,rating:>7.0&nfostatus:nfo file ok
+Output_File:	/media/tv/tobescraped/results.txt
+Log_Path:	/media/tv/tobescraped/searchmove_log.txt
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Charlie & Carl.plot.txt	/media/tv/tobescraped/Charlie & Carl.plot.txt	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Charlie & Carl.log	/media/tv/tobescraped/Charlie & Carl.log	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Charlie & Carl.mkv	/media/tv/tobescraped/Charlie & Carl.mkv	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Charlie & Carl.nfo	/media/tv/tobescraped/Charlie & Carl.nfo	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Charlie & Carl.txt	/media/tv/tobescraped/Charlie & Carl.txt	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Gartenfeind-poster.jpg	/media/tv/tobescraped/Gartenfeind-poster.jpg	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Gartenfeind.plot.txt	/media/tv/tobescraped/Gartenfeind.plot.txt	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Gartenfeind.log	/media/tv/tobescraped/Gartenfeind.log	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Gartenfeind.mkv	/media/tv/tobescraped/Gartenfeind.mkv	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Gartenfeind.nfo	/media/tv/tobescraped/Gartenfeind.nfo	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Gartenfeind.txt	/media/tv/tobescraped/Gartenfeind.txt	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Kippa-thumb.jpg	/media/tv/tobescraped/Kippa-thumb.jpg	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Kippa.plot.txt	/media/tv/tobescraped/Kippa.plot.txt	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Kippa.log	/media/tv/tobescraped/Kippa.log	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Kippa.mkv	/media/tv/tobescraped/Kippa.mkv	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Kippa.nfo	/media/tv/tobescraped/Kippa.nfo	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Kippa.txt	/media/tv/tobescraped/Kippa.txt	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Backflip-poster.jpg	/media/tv/tobescraped/Backflip-poster.jpg	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Backflip.plot.txt	/media/tv/tobescraped/Backflip.plot.txt	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Backflip.log	/media/tv/tobescraped/Backflip.log	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Backflip.mkv	/media/tv/tobescraped/Backflip.mkv	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Backflip.nfo	/media/tv/tobescraped/Backflip.nfo	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Backflip.txt	/media/tv/tobescraped/Backflip.txt	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Von der Flüchtigkeit eines Geschmacks-poster.jpg	/media/tv/tobescraped/Von der Flüchtigkeit eines Geschmacks-poster.jpg	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Von der Flüchtigkeit eines Geschmacks-thumb.jpg	/media/tv/tobescraped/Von der Flüchtigkeit eines Geschmacks-thumb.jpg	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Von der Flüchtigkeit eines Geschmacks.plot.txt	/media/tv/tobescraped/Von der Flüchtigkeit eines Geschmacks.plot.txt	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Von der Flüchtigkeit eines Geschmacks.log	/media/tv/tobescraped/Von der Flüchtigkeit eines Geschmacks.log	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Von der Flüchtigkeit eines Geschmacks.mkv	/media/tv/tobescraped/Von der Flüchtigkeit eines Geschmacks.mkv	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Von der Flüchtigkeit eines Geschmacks.nfo	/media/tv/tobescraped/Von der Flüchtigkeit eines Geschmacks.nfo	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Von der Flüchtigkeit eines Geschmacks.txt	/media/tv/tobescraped/Von der Flüchtigkeit eines Geschmacks.txt	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Tala'vision-poster.jpg	/media/tv/tobescraped/Tala'vision-poster.jpg	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Tala'vision-thumb.jpg	/media/tv/tobescraped/Tala'vision-thumb.jpg	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Tala'vision.plot.txt	/media/tv/tobescraped/Tala'vision.plot.txt	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Tala'vision.log	/media/tv/tobescraped/Tala'vision.log	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Tala'vision.mkv	/media/tv/tobescraped/Tala'vision.mkv	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Tala'vision.nfo	/media/tv/tobescraped/Tala'vision.nfo	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Tala'vision.txt	/media/tv/tobescraped/Tala'vision.txt	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Der Grüffelo - Kleine Maus auf großer Mission-fanart.jpg	/media/tv/tobescraped/Der Grüffelo - Kleine Maus auf großer Mission-fanart.jpg	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Der Grüffelo - Kleine Maus auf großer Mission-poster.jpg	/media/tv/tobescraped/Der Grüffelo - Kleine Maus auf großer Mission-poster.jpg	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Der Grüffelo - Kleine Maus auf großer Mission.log	/media/tv/tobescraped/Der Grüffelo - Kleine Maus auf großer Mission.log	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Der Grüffelo - Kleine Maus auf großer Mission.mkv	/media/tv/tobescraped/Der Grüffelo - Kleine Maus auf großer Mission.mkv	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Der Grüffelo - Kleine Maus auf großer Mission.nfo	/media/tv/tobescraped/Der Grüffelo - Kleine Maus auf großer Mission.nfo	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Der Grüffelo - Kleine Maus auf großer Mission.txt	/media/tv/tobescraped/Der Grüffelo - Kleine Maus auf großer Mission.txt	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Bullmastiff-poster.jpg	/media/tv/tobescraped/Bullmastiff-poster.jpg	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Bullmastiff-thumb.jpg	/media/tv/tobescraped/Bullmastiff-thumb.jpg	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Bullmastiff.log	/media/tv/tobescraped/Bullmastiff.log	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Bullmastiff.mkv	/media/tv/tobescraped/Bullmastiff.mkv	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Bullmastiff.nfo	/media/tv/tobescraped/Bullmastiff.nfo	test run
+/media/tv/FilmeHD/FilmeHD3/Kurzfilme/Bullmastiff.txt	/media/tv/tobescraped/Bullmastiff.txt	test run
+--- STATS ---
+SCAN_SECONDS	0.005
+SEARCH_SECONDS	0.861
+EXECUTE_SECONDS	0.003
+TOTAL_SECONDS	0.869
+Files_Scanned:	132
+Files_Matched:	8
+Action_Counts:	{'test run': 49}
+Action_test run:	49
+--- END STATS ---

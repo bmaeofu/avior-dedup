@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=30.11.2024 02:00:11
+Channel=BR Fernsehen Süd HD (AC3,deu)
+
+[0]
+Id=56941
+Date=30.11.2024
+Time=02:00:00
+Duration=00:10:00
+Title=Der große Eisenbahnüberfall
+Info=Spielfilm USA 1903 (The Great Train Robbery)
+Description=Der erste Western und Actionfilm der Filmgeschichte im Fernsehen: Am 1. Dezember 1903 stellte der Amerikaner Edwin S. Porter seinen Film "The Great Train Robbery" zum ersten Mal öffentlich vor. In vierzehn Szenen erzählt Porter die Geschichte eines Eisenbahnüberfalls vom vorbereitenden Überfall auf ein Telegrafenamt bis zum blutigen Showdown zwischen den Banditen und ihren Verfolgern.||[16:9] [SUB]   [PDC 30.11. 02:00]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={FB4A5E63-95FB-4912-AB32-A67B04F57D29}
+
+[Stats]
+Errors=0
+Size=1,20 GB (1288029924 bytes)
+Avr. Datarate=1,781 MB/s
+Device=Tvheadend:9983 20d48b009f 5
+

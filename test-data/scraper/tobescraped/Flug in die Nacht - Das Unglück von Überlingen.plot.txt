@@ -1,0 +1,23 @@
+Datum: 2026-08-13 08:40:31 Deep Model: llama3:8b-instruct-q5_K_M Used Instance: mmdg
+#####
+NFO:
+Fluglotse Johann Lenders hat gerade die Nachtschicht im Tower des Züricher Flughafens übernommen, als er eine Unregelmäßigkeit auf dem Radarschirm bemerkt: Zwei Flugzeuge auf Kollisionskurs. Seine Bemühungen, den drohenden Zusammenstoß abzuwenden, scheitern. Ein russisches Passagierflugzeug und eine deutsche Frachtmaschine kollidieren, 71 Menschen kommen ums Leben. Währenddessen wartet Yuri Balkajew  am Flughafen von Barcelona auf die Ankunft seiner Frau und seiner beiden Kinder - vergebens. Seine Familie gehört zu den Opfern des Unglücks von Überlingen. Unfähig, die Nachricht von seinem Verlust zu begreifen, macht er sich auf die Suche nach den Schuldigen. Auch Johann Lenders ist völlig verstört, er kann das Unglück kaum fassen. Es drängt ihn, sich bei den Angehörigen der Opfer zu entschuldigen - doch Katharina Rohl  Juristin bei der Flugsicherung, untersagt ihm dies im Auftrag des Firmenchefs
+______
+
+TXT:
+flughafen zürich-kloten: der fluglotse johann lenders hat allein dienst, als am 1. juli 2002 in seinem überwachungssektor ein russisches passagierflugzeug und eine frachtmaschine zusammenstoßen und bei überlingen am bodensee abstürzen. der film verarbeitet die katastrophe, bei der zwei flugzeuge kurz vor mitternacht über dem bodensee kollidierten, zu einem eindringlichen drama über persönliche verantwortung, die suche nach erklärungen und dem wunsch nach vergebung. unter der regie von till endemann, der zusammen mit don bohlinger auch das drehbuch verfasste, übernimmt ken duken die hauptrolle des traumatisierten fluglotsen johann lenders. in weiteren zentralen rollen dieses bewegenden dramas sind evgeni sitochin als der trauernde vater juri balkajew sowie sophie von kessel als lenders' ehefrau sabine zu sehen. ||
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:27.5000
+txt_year: 2009
+nfo_year: 2009
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland/Schweiz 2009
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany, switzerland

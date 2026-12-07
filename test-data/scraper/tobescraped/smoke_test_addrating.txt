@@ -1,0 +1,80 @@
+Datum: 2026-07-18 11:48:43
+IGNORED DIRECTORIES CONFIG: c:\repos\add_rating_main\ignored_dirs.yaml (2 entries)
+nfostatus CLEARED: C:/repos/scraper/Test/tobescraped\Benedetta.nfo - no check reasons remain
+UPDATED: C:/repos/scraper/Test/tobescraped\Benedetta.nfo - 
+RATINGS:	C:/repos/scraper/Test/tobescraped\Benedetta.nfo	themoviedb	value=6.593	votes=1175
+RATINGS:	C:/repos/scraper/Test/tobescraped\Benedetta.nfo	imdb	value=6.7	votes=28633 (default)
+RESCRAPE START: C:/repos/scraper/Test/tobescraped\Der große Eisenbahnüberfall.nfo - reason=low_score
+RESCRAPE SEARCH TITLES: C:/repos/scraper/Test/tobescraped\Der große Eisenbahnüberfall.nfo - ['The Great Train Robbery', 'Der große Eisenbahnüberfall']
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=1903)
+  Trying: year=1903
+    Search title 'The Great Train Robbery' -> 1 raw result(s), 1 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Der große Eisenbahnraub] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Der große Eisenbahnraub' (id=5698) via compare_nfo_with_external...
+      [1] 'Der große Eisenbahnraub' (1903): title_sim=1.00 nfo_score=8.5 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 8.5 < threshold 12.0
+  Trying: year=1904
+    Search title 'The Great Train Robbery' -> 2 raw result(s), 2 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[The Great Train Robbery] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=1, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'The Great Train Robbery' (id=214311) via compare_nfo_with_external...
+      [1] 'The Great Train Robbery' (1904): title_sim=1.00 nfo_score=7.0 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 7.0 < threshold 12.0
+  Trying: year=1902
+    Search title 'The Great Train Robbery' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=1905
+    Search title 'The Great Train Robbery' -> 1 raw result(s), 1 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate 'Der große Eisenbahnraub' llm_plot_sim=0.0
+    -> Filtered candidates: kept=1 titles=[Der große Eisenbahnraub] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=1, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Der große Eisenbahnraub' (id=5698) via compare_nfo_with_external...
+      [1] 'Der große Eisenbahnraub' (1903): title_sim=1.00 nfo_score=8.5 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 8.5 < threshold 12.0
+  Trying: year=1901
+    Search title 'The Great Train Robbery' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=1906
+    Search title 'The Great Train Robbery' -> 1 raw result(s), 1 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate 'Der große Eisenbahnraub' llm_plot_sim=0.0
+    -> Filtered candidates: kept=1 titles=[Der große Eisenbahnraub] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=1, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Der große Eisenbahnraub' (id=5698) via compare_nfo_with_external...
+      [1] 'Der große Eisenbahnraub' (1903): title_sim=1.00 nfo_score=8.5 (threshold=12.0, mode=low-score-threshold)
+         rejected: nfo_score 8.5 < threshold 12.0
+  Trying: year=1900
+    Search title 'The Great Train Robbery' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=1907
+    Search title 'The Great Train Robbery' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=1899
+    Search title 'The Great Train Robbery' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+RESCRAPE: No suitable match found.
+CREATE NFO FALLBACK: retrying without year filter for title-contained candidates with sufficient plot
+    Search title 'The Great Train Robbery' -> 13 raw result(s), 13 new unique candidate(s)
+    Search title 'Der große Eisenbahnüberfall' -> 0 raw result(s), 0 new unique candidate(s)
+    [2] 'Der große Eisenbahnraub' (1903): fallback-eval title contains 'the great train robbery', nfo_score=8.5
+    [3] 'The Great Train Robbery' (1941): fallback-eval title contains 'the great train robbery', nfo_score=3.5
+    [4] 'The Great Train Robbery' (2012): fallback-eval title contains 'the great train robbery', nfo_score=3.5
+    [5] 'The Great Train Robbery' (1904): fallback-eval title contains 'the great train robbery', nfo_score=7.0
+    [6] 'The Great Train Robbery: The Hidden Tapes' (2019): fallback-eval title contains 'the great train robbery', nfo_score=2.0
+    [9] 'Old No. 587: The Great Train Robbery' (2000): fallback-eval title contains 'the great train robbery', nfo_score=2.5

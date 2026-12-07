@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Laconia</title>
+  <originaltitle>The Sinking of the Laconia</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10" default="true">
+      <value>6.424000</value>
+      <votes>33</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>Im September 1942 versenkt ein deutsche U-Boot den britischen Truppentransporter Laconia. Früher fungierte die Laconia als Luxus-Passagierdampfer; jetzt ist sie ein Kriegsschiff und befördert Zivilisten, verwundete Soldaten, Kinder und Kriegsgefangene.
+
+U-Boot-Kapitän Hartenstein will die Überlebenden retten, doch trotz Lichtzeichen wird das Schiff von einem amerikanischen Bomber angegriffen. Hartenstein jedoch gibt nicht auf und bewahrt schließlich über eintausend Menschen vor dem sicheren Tod.</plot>
+  <tagline />
+  <runtime>90</runtime>
+  <thumb />
+  <mpaa />
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">38723</uniqueid>
+  <uniqueid type="imdb" />
+  <premiered>2011-01-06</premiered>
+  <year>2011</year>
+  <genre>Drama</genre>
+  <genre>War &amp; Politics</genre>
+  <country>Germany</country>
+  <country>United Kingdom</country>
+  <status />
+  <code />
+  <aired />
+  <studio>Talkback Thames</studio>
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Franka Potente</name>
+    <role>Hilda Smith</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/aU6f9UemZsTkqKEG4l77zf6masg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ken Duken</name>
+    <role>Werner Hartenstein</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/y0W1vcjV7RWmVAIgm03erG47fHs.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jacob Matschenz</name>
+    <role>Mannesmann</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/15AzdlqD13Bw0pLZC5pEItDFx0T.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stefan Rudolf</name>
+    <role>Remmert</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/hBkTewHH29SndzIYAyejknkWLSj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Matthias Koeberlin</name>
+    <role>Rostau</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/c8NeOISGKyT3cmk16qOZWPvbZ8R.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Frederick Lau</name>
+    <role>Fiedler</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/4ukrX8OPPsD06YMFoTL00uZrwa4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Andrew Buchan</name>
+    <role>Thomas Mortimer</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/3HvxEwBYJT2C07zJzTecOCYayo6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lindsay Duncan</name>
+    <role>Elisabeth Fullwood</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/sgyf4vOUs5KlRmp4Uuw7UXKjU2b.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thomas Kretschmann</name>
+    <role>Karl Dönitz</role>
+    <order>9</order>
+    <thumb>http://image.tmdb.org/t/p/original/7M0P39a3CVA22dJyv5YQEkTThU7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jodi Balfour</name>
+    <role>Sarah Fullwood</role>
+    <order>10</order>
+    <thumb>http://image.tmdb.org/t/p/original/6MbFmoFtHdxcy6CPTJJhTu2FBGp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nikolai Kinski</name>
+    <role>Walter Drexler</role>
+    <order>11</order>
+    <thumb>http://image.tmdb.org/t/p/original/hN81FHqEqFjLvU0x4Cy4Zni4n1v.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nicholas Burns</name>
+    <role>Benjamin Coutts</role>
+    <order>12</order>
+    <thumb>http://image.tmdb.org/t/p/original/x8ETzUUeTrmBRuVdvPEaZ23Focf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Brian Cox</name>
+    <role>Captain Sharp</role>
+    <order>13</order>
+    <thumb>http://image.tmdb.org/t/p/original/scSjbFCTRngXlkJRoKptM5kQGw7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Morven Christie</name>
+    <role>Laura Ferguson</role>
+    <order>14</order>
+    <thumb>http://image.tmdb.org/t/p/original/fTlG9uWyaiQt9UATyPYswjo9EGh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ben Crompton</name>
+    <role>Harry Townes</role>
+    <order>15</order>
+    <thumb>http://image.tmdb.org/t/p/original/tsHOfCvdONdzVun4xaWGE4a8t8S.jpg</thumb>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score />
+  <plot_sim_score_date />
+  <nfostatus>created</nfostatus>
+  <nfo_updated>2026-08-13</nfo_updated>
+</movie>

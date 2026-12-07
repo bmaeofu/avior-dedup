@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Der Flug des Phoenix</title>
+  <originaltitle>Flight of the Phoenix</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>6.002000</value>
+      <votes>956</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>6.100000</value>
+      <votes>58208</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>Pilot Frank Towns soll die Mannschaft einer entlegenen und unprofitablen Ölbohr-Station ausfliegen. Die Maschine wird eilig beladen, mit verschiedenem Material und unterschiedlichsten Menschen. Dann startet der metallene Vogel auch schon wieder, nur um wenige Minuten später abzustürzen. Jetzt sitzen sie fest, in den endlosen Sanddünen der Wüste Gobi, mit Proviant, der gerade mal für 30 Tage reicht. Die Zeit drängt, die Menschen streiten, und mittendrin bastelt Technikfreak Elliott an einem neuen Flugzeug.</plot>
+  <tagline>Aus der Asche wird Hoffnung entstehen.</tagline>
+  <runtime>113</runtime>
+  <thumb />
+  <mpaa />
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">11866</uniqueid>
+  <uniqueid type="imdb">tt0377062</uniqueid>
+  <premiered>2004-12-17</premiered>
+  <year>2004</year>
+  <genre>Action</genre>
+  <genre>Abenteuer</genre>
+  <genre>Drama</genre>
+  <country>United States of America</country>
+  <credits>Edward Burns</credits>
+  <credits>Scott Frank</credits>
+  <director>John Moore</director>
+  <status />
+  <code />
+  <aired />
+  <studio>Optional Pictures</studio>
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Dennis Quaid</name>
+    <role>Frank Towns</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/lMaDAJHzsKH7U3dln2B3kY3rOhE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tyrese Gibson</name>
+    <role>AJ</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/jxoy4fbXNKFQtBdK73cLXEz3ufS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Giovanni Ribisi</name>
+    <role>Elliott</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/8EAiS9D3YtGOrwNM0OrwmDpWK7s.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Miranda Otto</name>
+    <role>Kelly</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/szME1IBVTLgiKrO5D5wvOGnvUDW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tony Curran</name>
+    <role>Rodney</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/s50kh2ubcoCV6rvXobebvcyNALE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sticky Fingaz</name>
+    <role>Jeremy</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/21IRexFdibIGWyKpb4T2nyi8Q78.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jacob Vargas</name>
+    <role>Sammi</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/hq5SIxyGHGTBCxc9LPpyeHmOjkU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hugh Laurie</name>
+    <role>Ian</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/akArncggHnusP5jxzMBKmJDRrMo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Scott Michael Campbell</name>
+    <role>Liddle</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/p1fKMI59U489Rys9xvqzdTLxPrL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kevork Malikyan</name>
+    <role>Rady</role>
+    <order>9</order>
+    <thumb>http://image.tmdb.org/t/p/original/6rIgKwXjAFo2x4fEBuqOYC9oFq6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jared Padalecki</name>
+    <role>Davis</role>
+    <order>10</order>
+    <thumb>http://image.tmdb.org/t/p/original/dTV5ImKP5uIdFShiG3VFbbjLFWo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Paul Ditchfield</name>
+    <role>Dr. Gerber</role>
+    <order>11</order>
+    <thumb>http://image.tmdb.org/t/p/original/33F3NMBWhpIEu5Ih6w0m2dNA6Vn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Martin 'Mako' Hindy</name>
+    <role>Newman</role>
+    <order>12</order>
+    <thumb>http://image.tmdb.org/t/p/original/jXjE94PF83Fda25KqG6WVgNMZT1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bob Brown</name>
+    <role>Kyle</role>
+    <order>13</order>
+  </actor>
+  <actor>
+    <name>Anthony Brandon Wong</name>
+    <role>Lead Smuggler</role>
+    <order>14</order>
+    <thumb>http://image.tmdb.org/t/p/original/4QEeh3j7DG6uduyRHGLF6b1KJix.jpg</thumb>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score />
+  <plot_sim_score_date />
+  <nfostatus>created</nfostatus>
+  <nfo_updated>2026-08-17</nfo_updated>
+</movie>
