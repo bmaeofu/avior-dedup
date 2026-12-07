@@ -569,6 +569,20 @@ class TestEpgDescription(unittest.TestCase):
             "Ein Mord im Reihenhaus beschäftigt die Ermittler.",
         )
 
+    def test_cp1252_sibling_is_decoded(self):
+        # DVB exports are not always UTF-8; the shared reader falls back to
+        # cp1252/latin-1 instead of mangling umlauts with errors="replace".
+        with tempfile.TemporaryDirectory() as tmp:
+            base = os.path.join(tmp, "epg")
+            with open(base + ".txt", "wb") as fh:
+                fh.write("Title=Grüße aus den Alpen\n"
+                         "Description=Über die Berge und Täler.".encode("cp1252"))
+            title, _info, text = epg_fields(base)
+        # casefold() turns the cp1252 'ß' into 'ss' — no replacement char
+        self.assertIn("grüsse", title)
+        self.assertIn("über die berge", text)
+        self.assertNotIn("\ufffd", text)
+
     def test_missing_description_falls_back_to_the_whole_text(self):
         # .log/.nfo fallbacks carry no EPG fields; the recorder log still helps
         self.assertEqual(epg_description("Start Recording\nErrors: 0\n"),

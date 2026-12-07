@@ -13,6 +13,8 @@ import os
 import re
 from dataclasses import dataclass
 
+from movie_metadata.text_utils import read_text_raw
+
 from .config import Config
 from .series import longest_prefix_match, normalize_name
 
@@ -93,10 +95,12 @@ def _extract_info(text: str) -> str:
 def epg_description(text: str) -> str:
     """Plot text from a DVBviewer .txt: everything after ``Description=``.
 
-    Falls back to the whole read when no such line exists (a ``.log``/``.nfo``
-    fallback carries no EPG fields, but the recorder log is still a useful hint
-    for the genre). Casefolded by the caller's source text, like the other EPG
-    helpers.
+    Deliberately not ``movie_metadata.text_utils.extract_description``: that
+    helper parses ONE line (and drops everything after ``[``), while real
+    DVBViewer exports continue the plot on the following lines - 599 characters
+    on the line plus 240 more in the sample file. Falls back to the whole read
+    when no ``Description=`` line exists (a ``.log``/``.nfo`` fallback carries
+    no EPG fields, but the recorder log is still a useful genre hint).
     """
     match = _DESCRIPTION_LINE_RE.search(text)
     if match is None:
@@ -117,9 +121,10 @@ def epg_fields(base_path: str) -> tuple[str, str, str]:
     for ext in (".txt", ".log", ".nfo"):
         path = base_path + ext
         try:
-            with open(path, encoding="utf-8", errors="replace") as fh:
-                text = fh.read(_EPG_READ_CHARS)
-        except OSError:
+            # Shared reader: utf-8, then cp1252/latin-1 (DVB exports are not
+            # always UTF-8); errors="replace" used to mangle those umlauts.
+            text = read_text_raw(path)[:_EPG_READ_CHARS]
+        except (OSError, UnicodeDecodeError):
             continue
         if ext == ".txt":
             return _extract_title(text).casefold(), _extract_info(text).casefold(), text.casefold()
