@@ -1,5 +1,6 @@
 """Tests for the simplified CLI parser."""
 
+import io
 import os
 import sys
 import tempfile
@@ -99,6 +100,28 @@ class TestParser(unittest.TestCase):
     def test_dry_run_and_apply_are_exclusive(self):
         with self.assertRaises(SystemExit):
             build_parser().parse_args(["--dry-run", "--apply"])
+
+    def test_unwritable_log_path_fails_with_a_message(self):
+        # a state dir that cannot be created (here: a FILE in the way) must not
+        # end in a traceback on the first log line
+        import contextlib
+        from avior_dedup.move_transcoded.cli import main
+
+        with tempfile.TemporaryDirectory() as tmp:
+            blocker = Path(tmp) / "state"
+            blocker.write_text("not a directory", encoding="utf-8")
+            config = Path(tmp) / "c.yaml"
+            config.write_text(
+                f"media_root: '{Path(tmp).as_posix()}'\n"
+                f"log_file: '{Path(tmp).as_posix()}/state/transfer.log'\n",
+                encoding="utf-8",
+            )
+            stderr = io.StringIO()
+            with contextlib.redirect_stderr(stderr), contextlib.redirect_stdout(io.StringIO()):
+                code = main(["--config", str(config)])
+
+        self.assertEqual(code, 1)
+        self.assertIn("cannot write log file", stderr.getvalue())
 
     def test_module_exit_code_propagates(self):
         # `python -m avior_dedup.move_transcoded` must return main()'s code (broken once:

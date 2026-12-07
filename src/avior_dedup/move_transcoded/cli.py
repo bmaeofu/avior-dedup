@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -98,7 +99,23 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     data_dir = module_data_dir()
-    log = make_logger(str(data_dir / cfg.log_file))
+    log_path = str(data_dir / cfg.log_file)
+    # Fail once with an actionable message instead of a traceback on the first
+    # log line: a bind-mounted state dir created by Docker is root-owned, while
+    # the container runs as nobody (uid 99/gid 100).
+    try:
+        os.makedirs(os.path.dirname(log_path) or ".", exist_ok=True)
+        with open(log_path, "a", encoding="utf-8"):
+            pass
+    except OSError as exc:
+        print(
+            f"ERROR: cannot write log file '{log_path}': {exc}\n"
+            "The state directory must exist and be writable by the container "
+            "user (uid 99/gid 100).",
+            file=sys.stderr,
+        )
+        return 1
+    log = make_logger(log_path)
     plan_path = str(data_dir / cfg.plan_file)
     undo_path = str(data_dir / cfg.undo_file)
     log(version_label())
