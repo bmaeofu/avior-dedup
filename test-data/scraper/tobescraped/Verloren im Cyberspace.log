@@ -1,0 +1,39 @@
+arte HD 11.04.2011
+
+Verloren im Cyberspace
+00:30..01:55
+
+Fernsehfilm Frankreich 2007 (Déjà vu)
+
+Nordfrankreich, irgendwann in naher Zukunft: Eine Familie wird durch den Tod der Mutter empfindlich getroffen. Während Vater Franck sich aber schon bald mit der schönen Chloé tröstet, finden seine Kinder nicht in das Leben zurück.
+
+00:25:00 Start
+00:25:09 Video: 16:9 / 1280x720 @0,9 MB
+00:25:09 Audio: AC3 2/0 / 256 kbps / 48 khz @0,9 MB
+00:56:01 Errors: 2 @2740,1 MB
+00:56:32 Errors: 2 @2786,0 MB
+02:05:00 Stop
+
+Total Size 8860,4 MB (9290790065 Bytes)
+
+avior-go info
+VDR-U - Saturday 2023-07-15 15:21:57 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Verloren im Cyberspace.mkv
+Recorded/Length: -1m/-1m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\Verloren im Cyberspace.mkv
+Duration: 7m0.5215669s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\Verloren im Cyberspace.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD7\Verloren im Cyberspace.mkv
+Durations inconsistent!
+Audio: 5056.245
+Video: 5056.24
+Reclength: 6000

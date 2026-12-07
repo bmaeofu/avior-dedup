@@ -1,0 +1,53 @@
+hr-fernsehen HD (AC3,deu) 06/09/2024
+\\192.168.178.75\recording_pool\recording\... und dann kam Wanda_2024-09-06-14-28-00-hr-fernsehen HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 7
+EventID: 57946, PDC: 0x34B9E
+Timer Name: ... und dann kam Wanda - Spielfilm Deutschland 2014
+Timer Start: 06/09/2024 14:28:00
+Timer Duration: 01:34:00 (94 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Search:Regex Fernsehfilm|Spielfilm|Liebesfilm|Thriller|Liebes
+Monitoring Mode: Start/stop by running status
+
+14:28:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+14:28:00 / 00:00:00 (~ 0,00 MB) ... und dann kam Wanda starts in a few seconds | EventID: 57946 PDC: 0x34B9E
+14:28:01 / 00:00:00 (~ 0,00 MB) Familie Dr. Kleist (90) not running | EventID: 57945 PDC: 0x34B68
+14:29:56 / 00:01:56 (~ 0,00 MB) ... und dann kam Wanda running | EventID: 57946 PDC: 0x34B9E
+
+14:29:56 / 00:00:00 (~ 0,00 MB) Start Recording
+14:29:57 / 00:00:00 (~ 0,00 MB) hallo hessen not running | EventID: 57947 PDC: 0x34C00
+14:29:58 / 00:00:01 (~ 0,73 MB) PID 5351: H.264 Video, 16:9, 1280x720, 50 fps
+14:29:58 / 00:00:01 (~ 0,73 MB) PID 5356: AC3 Audio 5.1, 48 khz, 448 kbps
+15:59:03 / 01:29:06 (~ 6835,97 MB) ... und dann kam Wanda not running | EventID: 57946 PDC: 0x34B9E
+15:59:04 / 01:29:07 (~ 6835,97 MB) hallo hessen starts in a few seconds | EventID: 57947 PDC: 0x34C00
+15:59:04 / 01:29:07 (~ 6836,99 MB) Stop
+
+Average Data Rate: 1,279 MB/s
+Total Size: 6837,0 MB (7169104392 Bytes)
+Removed Filler Data: 44,9 MB (0,7%)
+
+avior-go info
+VDR-U - Saturday 2024-09-07 01:30:47 +0200 CEST 
+
+OriginalPath: \\192.168.178.75\recording_pool\recording\... und dann kam Wanda_2024-09-06-14-28-00-hr-fernsehen HD (AC3,deu).ts
+Recorded/Length: 89m/90m
+Audio: MULTI
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:89m / l:90m (d:1% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Dupe Module Results:
+DupPath: \\192.168.178.75\media\transcoded\HD720\... und dann kam Wanda.mkv
+DuplicateLengthCheckModule: noch nicht - ok (n:89m/d:89m) with diff: 0%, t:3%
+ErrorReplaceModule: noch nicht - ok
+LegacyModule: noch nicht - ok
+AudioModule: allow replacement - new file better: n:MULTI vs o:STEREO
+
+Encoder Info:
+OutputPath: \\192.168.178.75\media\transcoded\HD720\... und dann kam Wanda.mkv
+Duration: 15m52.5343652s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\192.168.178.75\recording_pool\recording\... und dann kam Wanda_2024-09-06-14-28-00-hr-fernsehen HD (AC3,deu).ts -map 0 -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af pan=7.1|FL=c0|FR=c1|FC=c2|LFE=c3|SL=c4|SR=c5 -b:a 320k \\192.168.178.75\media\transcoded\HD720\... und dann kam Wanda.mkv

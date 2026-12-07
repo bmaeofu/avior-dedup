@@ -1,0 +1,35 @@
+ZDF HD 05.02.2012
+
+Tsunami - Das Leben danach
+20:15..21:50
+
+Drama D/2012
+
+Thailand im Dezember 2004. Billi Cramer verliert durch den Tsunami ihren Mann und ihre beiden Söhne. Zurück in Deutschland, gerät ihr Leben völlig aus den Fugen, bis sie auf Michael Schäffer trifft. Auch er hat seine Familie bei dem tragischen Unglück verloren. 
+Mit ihrem gegenseitigen Verständnis für das Nicht-Verstehbare des Todes ihrer Familien sind sich die beiden gegenseitig rettender Anker. Basierend auf der wahren Geschichte von Billi Cramer und Michael Schäffer. 
+Deutschland, 2012
+
+20:10:03 Start
+20:10:05 Video: 16:9 / 1280x720 @1,2 MB
+20:10:05 Audio: AC3 2/0 / 448 kbps / 48 khz @1,2 MB
+22:06:59 Stop
+
+Total Size 10114,6 MB (10605897093 Bytes)
+
+avior-go info
+VDR-U - Saturday 2023-06-24 19:27:53 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD_sonst\tobecut\Tsunami - Das Leben danach.mkv
+Recorded/Length: -1m/-1m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD_sonst\tobecut\Tsunami - Das Leben danach.mkv
+Duration: 6m16.2378445s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD_sonst\tobecut\Tsunami - Das Leben danach.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD_sonst\tobecut\Tsunami - Das Leben danach.mkv

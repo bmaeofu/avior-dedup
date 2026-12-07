@@ -1,0 +1,55 @@
+SWR BW HD (AC3,deu) 30/06/2024
+\\192.168.178.75\recording_pool\recording\Flug in die Nacht - Das Unglück von Überlingen_2024-06-30-00-18-00-SWR BW HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 6
+EventID: 50338, PDC: 0xF3014
+Timer Name: Flug in die Nacht - Das Unglück von Überlingen - Spielfilm Deutschland/Schweiz 2009
+Timer Start: 30/06/2024 00:18:00
+Timer Duration: 01:34:00 (94 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Search:Regex Fernsehfilm|Spielfilm|Liebesfilm|Thriller|Liebes
+Monitoring Mode: Start/stop by running status
+
+00:18:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+00:18:00 / 00:00:00 (~ 0,00 MB) Flug in die Nacht - Das Unglück von Überlingen not running | EventID: 50338 PDC: 0xF3014
+00:18:01 / 00:00:01 (~ 0,00 MB) Die größten Kulthits aus Italien (1) running | EventID: 50337 PDC: 0xEB5B2
+00:21:49 / 00:03:49 (~ 0,00 MB) Flug in die Nacht - Das Unglück von Überlingen running | EventID: 50338 PDC: 0xF3014
+
+00:21:49 / 00:00:00 (~ 0,00 MB) Start Recording
+00:21:50 / 00:00:00 (~ 0,00 MB) Dr. Sommerfeld - Alte Träume, neue Liebe not running | EventID: 50343 PDC: 0xF3072
+00:21:50 / 00:00:01 (~ 0,49 MB) PID 5121: H.264 Video, 16:9, 1280x720, 50 fps
+00:21:50 / 00:00:01 (~ 0,49 MB) PID 5126: AC3 Audio Stereo, 48 khz, 448 kbps
+00:44:01 / 00:22:12 (~ 1939,20 MB) Errors: 8
+01:48:01 / 01:26:12 (~ 8121,85 MB) Dr. Sommerfeld - Alte Träume, neue Liebe not running | EventID: 50343 PDC: 0xF3072
+01:48:02 / 01:26:13 (~ 8123,13 MB) Flug in die Nacht - Das Unglück von Überlingen running | EventID: 50338 PDC: 0xF3014
+01:52:51 / 01:31:01 (~ 8535,64 MB) Dr. Sommerfeld - Alte Träume, neue Liebe running | EventID: 50343 PDC: 0xF3072
+01:52:51 / 01:31:02 (~ 8535,64 MB) Die grünen Hügel von Wales not running | EventID: 50344 PDC: 0xF30D4
+01:52:52 / 01:31:02 (~ 8537,19 MB) Stop
+
+Average Data Rate: 1,563 MB/s
+Total Size: 8537,2 MB (8951896360 Bytes)
+
+avior-go info
+VDR-U - Sunday 2024-06-30 02:08:15 +0200 CEST 
+
+OriginalPath: \\192.168.178.75\recording_pool\recording\Flug in die Nacht - Das Unglück von Überlingen_2024-06-30-00-18-00-SWR BW HD (AC3,deu).ts
+Recorded/Length: 91m/90m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+ErrorSkipModule: noch nicht - ok
+MaxSizeModule: noch nicht - ok
+LengthModule: noch nicht - ok: r:91m / l:90m (d:-1% / t:20%)
+
+Dupe Module Results:
+DupPath: \\192.168.178.75\media\tv\FilmeHD\FilmeHD1\Flug in die Nacht - Das Unglück von Überlingen.mkv
+DuplicateLengthCheckModule: noch nicht - ok (n:91m/d:91m) with diff: 0%, t:3%
+AudioModule: noch nicht - no action: n:STEREO vs n:MULTI_MAYBE
+ResolutionModule: noch nicht - resolution is the same
+LogMatchModule: allow replacement - include match (mode include): -af aformat=channel_layouts=5.1
+
+Encoder Info:
+OutputPath: \\192.168.178.75\media\tv\FilmeHD\FilmeHD1\Flug in die Nacht - Das Unglück von Überlingen.mkv
+Duration: 10m14.1263136s
+Parameters: -y -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\192.168.178.75\recording_pool\recording\Flug in die Nacht - Das Unglück von Überlingen_2024-06-30-00-18-00-SWR BW HD (AC3,deu).ts -map 0 -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\192.168.178.75\media\tv\FilmeHD\FilmeHD1\Flug in die Nacht - Das Unglück von Überlingen.mkv

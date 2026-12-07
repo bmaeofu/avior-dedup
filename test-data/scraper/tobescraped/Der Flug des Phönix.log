@@ -1,0 +1,54 @@
+ServusTV HD Deutschland (AC3,ger) 04.11.2022
+\\UMS\recording_pool\recording\Der Flug des Phönix_2022-11-04-00-55-00-ServusTV HD Deutschland (AC3,ger).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Digital Devices DVB-S2X Tuner 5 (5)
+EventID: 55281, PDC: 0x25840
+Timer Name: Der Flug des Phönix
+Timer Start: 04.11.2022 00:55:00
+Timer Duration: 02:05:00 (125 min. incl. 5 min. lead time, 20 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/end update by EPG
+
+00:55:00 / 00:00:00 (~ 0,00 MB) Start Recording
+00:55:01 / 00:00:00 (~ 0,00 MB) Talk im Hangar-7 running | EventID: 55280 PDC: 0x1DDF0
+00:55:02 / 00:00:01 (~ 0,00 MB) Der Flug des Phönix not running | EventID: 55281 PDC: 0x25839
+00:55:02 / 00:00:01 (~ 0,74 MB) PID 4920: H.264 Video, 16:9, 1920x1080, 25 fps
+00:55:02 / 00:00:01 (~ 0,74 MB) PID 4924: AC3 Audio 5.1, 48 khz, 384 kbps
+00:57:42 / 00:02:42 (~ 178,87 MB) Talk im Hangar-7 running | EventID: 55280 PDC: 0x1DDF0
+00:57:43 / 00:02:43 (~ 179,96 MB) Der Flug des Phönix starts in a few seconds | EventID: 55281 PDC: 0x25839
+00:57:56 / 00:02:56 (~ 193,68 MB) Der Flug des Phönix running | EventID: 55281 PDC: 0x25839
+00:57:57 / 00:02:56 (~ 194,86 MB) These Final Hours not running | EventID: 55282 PDC: 0x258A7
+02:35:01 / 01:40:01 (~ 6277,91 MB) These Final Hours not running | EventID: 55282 PDC: 0x258A7
+02:35:02 / 01:40:02 (~ 6279,07 MB) Der Flug des Phönix running | EventID: 55281 PDC: 0x25839
+02:39:44 / 01:44:44 (~ 6593,91 MB) Der Flug des Phönix running | EventID: 55281 PDC: 0x25839
+02:39:46 / 01:44:45 (~ 6595,05 MB) These Final Hours starts in a few seconds | EventID: 55282 PDC: 0x258A7
+02:39:58 / 01:44:58 (~ 6609,72 MB) These Final Hours running | EventID: 55282 PDC: 0x258A7
+02:40:00 / 01:44:59 (~ 6611,99 MB) BilderWelten not running | EventID: 55283 PDC: 0x258FA
+03:00:00 / 02:04:59 (~ 7780,80 MB) Stop
+
+Average Data Rate: 1,037 MB/s
+Total Size: 7780,8 MB (8158759516 Bytes)
+Removed Filler Data: 672,5 MB (8,3%)
+
+avior-go info
+PHOENIX - Saturday 2022-11-05 13:43:39 +0100 CET 
+
+OriginalPath: \\UMS\recording_pool\recording\Der Flug des Phönix_2022-11-04-00-55-00-ServusTV HD Deutschland (AC3,ger).ts
+Recorded/Length: 124m/102m
+Audio: MULTI
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:124m / l:102m (d:-22% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Encoder Info:
+OutputPath: \\UMS\media\transcoded\HD1080\Der Flug des Phönix.mkv
+Duration: 20m30.7540136s
+Parameters: -n -i \\UMS\recording_pool\recording\Der Flug des Phönix_2022-11-04-00-55-00-ServusTV HD Deutschland (AC3,ger).ts -c:v hevc_nvenc -vf yadif=0:-1:0 -preset p7 -tune hq -rc vbr -rc-lookahead 32 -cq 28 -multipass fullres -r 25 -acodec copy \\UMS\media\transcoded\HD1080\Der Flug des Phönix.mkv
+Durations inconsistent!
+Audio: 6070.032
+Video: 6070.0
+Reclength: 7499

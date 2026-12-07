@@ -1,0 +1,40 @@
+Das Erste HD (AC3,deu) 07.02.2015
+
+I:\Recording\Laconia - (Laconia) Spielfilm Deutschland Groﬂbritannien 201_2015-02-07-20-14-48-Das Erste HD (AC3,deu).ts
+
+Device: Digital Devices DVB-S/S2 Tuner 2 (2)
+
+20:14:48 / 00:00:00 (~ 0,00 MB) Start
+20:14:49 / 00:00:00 (~ 0,11 MB) PID 5101: H.264 Video, 16:9, 1280x720, 50 fps
+20:14:49 / 00:00:00 (~ 0,11 MB) PID 5106: AC3 Audio Stereo, 48 khz, 448 kbps
+20:14:50 / 00:00:01 (~ 0,28 MB) PID 5106: AC3 Audio 5.1, 48 khz, 448 kbps
+23:04:22 / 02:49:34 (~ 13378,73 MB) PID 5106: AC3 Audio Stereo, 48 khz, 448 kbps
+23:04:53 / 02:50:04 (~ 13399,60 MB) Stop
+
+Average Data Rate: 1,313 MB/s
+Total Size: 13399,6 MB (14050496592 Bytes)
+Removed Filler Data: 2164,5 MB (14,5%)
+ 
+Coded by: VDR - VDR$ 
+Denoise:--denoise="1:3:2:4" 
+HD CRF:23 
+Coded from:07.02.2015 - 23:04:55 
+Coded To:08.02.2015 -  1:55:27 
+
+avior-go info
+VDR-U - Sunday 2023-07-16 08:55:56 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Laconia - (Laconia).mkv
+Recorded/Length: 170m/170m
+Audio: MULTI_PROBABLY
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\Laconia - (Laconia).mkv
+Duration: 9m58.6707837s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\Laconia - (Laconia).mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=5.1 -b:a 320k \\UMS\media\re_encode\FilmeHD7\Laconia - (Laconia).mkv

@@ -1,0 +1,51 @@
+zdf_neo HD (AC3,deu) 03.09.2022
+\\UMS\recording_pool\recording\... und dann kam Polly_2022-09-03-21-33-00-zdf_neo HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Digital Devices DVB-S2X Tuner 6 (6)
+EventID: 23247, PDC: 0x1CD63
+Timer Name: ... und dann kam Polly
+Timer Start: 03.09.2022 21:33:00
+Timer Duration: 01:29:00 (89 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+21:33:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+21:33:00 / 00:00:00 (~ 0,00 MB) ... und dann kam Polly not running | EventID: 23247 PDC: 0x1CD63
+21:33:00 / 00:00:00 (~ 0,00 MB) Bride Wars - Beste Feindinnen running | EventID: 23246 PDC: 0x1CD0F
+21:36:07 / 00:03:07 (~ 0,00 MB) Bride Wars - Beste Feindinnen not running | EventID: 23246 PDC: 0x1CD0F
+21:36:07 / 00:03:07 (~ 0,00 MB) ... und dann kam Polly starts in a few seconds | EventID: 23247 PDC: 0x1CD63
+21:36:27 / 00:03:27 (~ 0,00 MB) ... und dann kam Polly running | EventID: 23247 PDC: 0x1CD63
+
+21:36:27 / 00:00:00 (~ 0,00 MB) Start Recording
+21:36:27 / 00:00:00 (~ 0,00 MB) Hudson Hawk - Der Meisterdieb not running | EventID: 23248 PDC: 0x1CDC0
+21:36:28 / 00:00:00 (~ 0,34 MB) PID 6310: H.264 Video, 16:9, 1280x720, 50 fps
+21:36:28 / 00:00:00 (~ 0,34 MB) PID 6322: AC3 Audio 5.1, 48 khz, 448 kbps
+22:14:35 / 00:38:07 (~ 3939,04 MB) ... und dann kam Polly running | EventID: 23247 PDC: 0x1CD63
+22:14:35 / 00:38:07 (~ 3939,04 MB) Hudson Hawk - Der Meisterdieb not running | EventID: 23248 PDC: 0x1CDC0
+22:57:59 / 01:21:31 (~ 8427,20 MB) ... und dann kam Polly not running | EventID: 23247 PDC: 0x1CD63
+22:57:59 / 01:21:31 (~ 8427,20 MB) Hudson Hawk - Der Meisterdieb starts in a few seconds | EventID: 23248 PDC: 0x1CDC0
+22:58:00 / 01:21:32 (~ 8427,38 MB) PID 6322: AC3 Audio Stereo, 48 khz, 448 kbps
+22:58:00 / 01:21:32 (~ 8427,39 MB) Stop
+
+Average Data Rate: 1,722 MB/s
+Total Size: 8427,4 MB (8836758392 Bytes)
+Removed Filler Data: 42,1 MB (0,5%)
+
+avior-go info
+PHOENIX - Saturday 2022-09-03 23:06:51 +0200 CEST 
+
+OriginalPath: \\UMS\recording_pool\recording\... und dann kam Polly_2022-09-03-21-33-00-zdf_neo HD (AC3,deu).ts
+Recorded/Length: 81m/85m
+Audio: MULTI_MAYBE
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:81m / l:85m (d:5% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Encoder Info:
+OutputPath: \\UMS\media\transcoded\HD720\... und dann kam Polly.mkv
+Duration: 7m17.2074765s
+Parameters: -n -i \\UMS\recording_pool\recording\... und dann kam Polly_2022-09-03-21-33-00-zdf_neo HD (AC3,deu).ts -c:v hevc_nvenc -preset p7 -tune hq -rc vbr -rc-lookahead 32 -cq 28 -multipass fullres -r 25 -acodec copy \\UMS\media\transcoded\HD720\... und dann kam Polly.mkv

@@ -1,0 +1,39 @@
+Das Erste HD (AC3,deu) 22.06.2015
+
+I:\Recording\Zwei ungleiche Freunde - (Je pr�f�re qu on reste amis) Spielfilm Frankreich_2015-06-22-01-05-29-Das Erste HD (AC3,deu).ts
+
+Device: Digital Devices DVB-S/S2 Tuner 1 (1)
+
+01:05:29 / 00:00:00 (~ 0,00 MB) Start
+01:05:30 / 00:00:01 (~ 0,53 MB) PID 5101: H.264 Video, 16:9, 1280x720, 50 fps
+01:05:30 / 00:00:01 (~ 0,53 MB) PID 5106: AC3 Audio Stereo, 48 khz, 448 kbps
+01:05:31 / 00:00:02 (~ 1,08 MB) PID 5106: AC3 Audio 5.1, 48 khz, 448 kbps
+02:40:13 / 01:34:43 (~ 5059,58 MB) Stop
+
+Average Data Rate: 0,890 MB/s
+Total Size: 5059,6 MB (5305351728 Bytes)
+Removed Filler Data: 2720,6 MB (37,1%)
+ 
+Coded by: VDR - VDR$ 
+Denoise:--denoise="1:3:2:4" 
+HD CRF:21 
+Coded from:22.06.2015 -  2:40:48 
+Coded To:22.06.2015 -  3:50:19 
+
+avior-go info
+VDR-U - Tuesday 2023-06-27 17:03:16 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD1\Zwei ungleiche Freunde - (Je préfère qu'on reste amis).mkv
+Recorded/Length: 94m/98m
+Audio: MULTI_PROBABLY
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD1\Zwei ungleiche Freunde - (Je préfère qu'on reste amis).mkv
+Duration: 7m1.8935319s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD1\Zwei ungleiche Freunde - (Je préfère qu'on reste amis).mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=5.1 -b:a 320k \\UMS\media\re_encode\FilmeHD1\Zwei ungleiche Freunde - (Je préfère qu'on reste amis).mkv

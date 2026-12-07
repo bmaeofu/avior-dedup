@@ -1,0 +1,37 @@
+arte HD 29.11.2011
+
+Out of the Blue
+03:10..05:00
+
+Spielfilm USA 1980
+
+Dennis Hopper übernahm im Laufe der Dreharbeiten auch die Arbeit des Regisseurs. Herausgekommen ist dabei ein düsteres Porträt, das schonungslos den Zerfall der Familie und das Scheitern des amerikansichen Traums beschreibt.
+
+03:05:01 Start
+03:05:03 Video: 16:9 / 1280x720 @1,1 MB
+03:05:03 Audio: AC3 2/0 / 256 kbps / 48 khz @1,1 MB
+05:09:59 Stop
+
+Total Size 10637,7 MB (11154412130 Bytes)
+
+avior-go info
+VDR-U - Friday 2023-07-14 03:47:24 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Out of the Blue.mkv
+Recorded/Length: -1m/-1m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\Out of the Blue.mkv
+Duration: 8m9.4129255s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\Out of the Blue.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD7\Out of the Blue.mkv
+Durations inconsistent!
+Audio: 5377.888
+Video: 5377.8
+Reclength: 7498

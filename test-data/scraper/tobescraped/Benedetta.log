@@ -1,0 +1,58 @@
+3sat HD (AC3,deu) 03/01/2025
+\\192.168.178.75\recording_pool\recording\Benedetta_2025-01-03-22-27-00-3sat HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 7
+EventID: 29476, PDC: 0x18D99
+Timer Name: Benedetta - Spielfilm, Frankreich/Belgien/Niederlande 2021
+Timer Start: 03/01/2025 22:27:00
+Timer Duration: 02:11:00 (131 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Search:Regex Fernsehfilm|Spielfilm|Liebesfilm|Thriller|Liebes
+Monitoring Mode: Start/stop by running status
+
+22:27:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+22:27:01 / 00:00:00 (~ 0,00 MB) ZIB 2 running | EventID: 29475 PDC: 0x18D80
+22:27:01 / 00:00:00 (~ 0,00 MB) Benedetta not running | EventID: 29476 PDC: 0x18D99
+22:32:18 / 00:05:17 (~ 0,00 MB) ZIB 2 not running | EventID: 29475 PDC: 0x18D80
+22:32:18 / 00:05:17 (~ 0,00 MB) Benedetta starts in a few seconds | EventID: 29476 PDC: 0x18D99
+22:33:18 / 00:06:18 (~ 0,00 MB) Benedetta running | EventID: 29476 PDC: 0x18D99
+22:33:18 / 00:06:18 (~ 0,00 MB) 10 vor 10 not running | EventID: 29477 PDC: 0x18D72
+
+22:33:18 / 00:00:00 (~ 0,00 MB) Start Recording
+22:33:20 / 00:00:01 (~ 1,01 MB) PID 6510: H.264 Video, 16:9, 1280x720, 50 fps
+22:33:20 / 00:00:01 (~ 1,01 MB) PID 6522: AC3 Audio 5.1, 48 khz, 448 kbps
+22:33:45 / 00:00:26 (~ 19,81 MB) Benedetta running | EventID: 29476 PDC: 0x18D99
+22:33:45 / 00:00:26 (~ 19,81 MB) End time change 00:36:00 to 00:40:00
+22:33:45 / 00:00:26 (~ 19,81 MB) 10 vor 10 not running | EventID: 29477 PDC: 0x18D72
+22:46:02 / 00:12:43 (~ 933,63 MB) Benedetta running | EventID: 29476 PDC: 0x18D99
+22:46:02 / 00:12:43 (~ 933,63 MB) 10 vor 10 not running | EventID: 29477 PDC: 0x18D72
+23:49:54 / 01:16:35 (~ 6122,43 MB) Benedetta running | EventID: 29476 PDC: 0x18D99
+23:49:54 / 01:16:35 (~ 6122,43 MB) 10 vor 10 not running | EventID: 29477 PDC: 0x18D72
+00:00:49 / 01:27:30 (~ 7051,80 MB) Benedetta running | EventID: 29476 PDC: 0x18D99
+00:00:49 / 01:27:30 (~ 7051,80 MB) 10 vor 10 not running | EventID: 29477 PDC: 0x18D72
+00:39:32 / 02:06:13 (~ 10145,13 MB) PID 6522: AC3 Audio Stereo, 48 khz, 448 kbps
+00:39:32 / 02:06:14 (~ 10145,13 MB) Benedetta not running | EventID: 29476 PDC: 0x18D99
+00:39:33 / 02:06:14 (~ 10145,13 MB) 10 vor 10 starts in a few seconds | EventID: 29477 PDC: 0x18D72
+00:39:33 / 02:06:14 (~ 10146,08 MB) Stop
+
+Average Data Rate: 1,339 MB/s
+Total Size: 10146,1 MB (10638939928 Bytes)
+Removed Filler Data: 402,4 MB (4,0%)
+
+avior-go info
+VDR-U - Thursday 2025-01-09 10:06:00 +0100 CET 
+
+OriginalPath: \\192.168.178.75\recording_pool\re_encode\Benedetta_2025-01-03-22-27-00-3sat HD (AC3,deu).ts
+Recorded/Length: 126m/127m
+Audio: MULTI_MAYBE
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:126m / l:127m (d:1% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Encoder Info:
+OutputPath: \\192.168.178.75\media\transcoded\HD720\Benedetta.mkv
+Duration: 13m46.4622354s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\192.168.178.75\recording_pool\re_encode\Benedetta_2025-01-03-22-27-00-3sat HD (AC3,deu).ts -map 0 -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af pan=7.1|FL=c0|FR=c1|FC=c2|LFE=c3|SL=c4|SR=c5 -b:a 320k \\192.168.178.75\media\transcoded\HD720\Benedetta.mkv

@@ -1,0 +1,56 @@
+BR Fernsehen Süd HD (AC3,deu) 30/11/2024
+\\192.168.178.75\recording_pool\recording\Der große Eisenbahnüberfall_2024-11-30-01-58-00-BR Fernsehen Süd HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 5
+EventID: 56941, PDC: 0xF5880
+Timer Name: Der große Eisenbahnüberfall - Spielfilm USA 1903 (The Great Train Robbery)
+Timer Start: 30/11/2024 01:58:00
+Timer Duration: 00:14:00 (14 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Search:Regex Fernsehfilm|Spielfilm|Liebesfilm|Thriller|Liebes
+Monitoring Mode: Start/stop by running status
+
+01:58:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+01:58:00 / 00:00:00 (~ 0,00 MB) Der große Eisenbahnüberfall not running | EventID: 56941 PDC: 0xF5880
+01:58:01 / 00:00:00 (~ 0,00 MB) Sartana kommt running | EventID: 56940 PDC: 0xF5814
+01:59:24 / 00:01:24 (~ 0,00 MB) Sartana kommt not running | EventID: 56940 PDC: 0xF5814
+01:59:25 / 00:01:25 (~ 0,00 MB) Der große Eisenbahnüberfall starts in a few seconds | EventID: 56941 PDC: 0xF5880
+02:00:11 / 00:02:10 (~ 0,00 MB) Der große Eisenbahnüberfall running | EventID: 56941 PDC: 0xF5880
+
+02:00:11 / 00:00:00 (~ 0,00 MB) Start Recording
+02:00:12 / 00:00:00 (~ 0,00 MB) Wir in Bayern not running | EventID: 56942 PDC: 0xF588A
+02:00:12 / 00:00:01 (~ 1,31 MB) PID 5201: H.264 Video, 16:9, 1280x720, 50 fps
+02:00:12 / 00:00:01 (~ 1,31 MB) PID 5206: AC3 Audio Stereo, 48 khz, 448 kbps
+02:11:40 / 00:11:29 (~ 1227,36 MB) Der große Eisenbahnüberfall not running | EventID: 56941 PDC: 0xF5880
+02:11:41 / 00:11:29 (~ 1228,36 MB) Stop
+
+Average Data Rate: 1,781 MB/s
+Total Size: 1228,4 MB (1288029924 Bytes)
+Removed Filler Data: 10,9 MB (0,9%)
+
+avior-go info
+VDR-U - Saturday 2024-11-30 02:13:48 +0100 CET 
+
+OriginalPath: \\192.168.178.75\recording_pool\recording\Der große Eisenbahnüberfall_2024-11-30-01-58-00-BR Fernsehen Süd HD (AC3,deu).ts
+Recorded/Length: 11m/10m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:11m / l:10m (d:-10% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Dupe Module Results:
+DupPath: \\192.168.178.75\media\tv\FilmeHD\FilmeHD2\Der große Eisenbahnüberfall.mkv
+DuplicateLengthCheckModule: noch nicht - ok (n:11m/d:11m) with diff: 0%, t:3%
+ErrorReplaceModule: noch nicht - ok
+LegacyModule: noch nicht - ok
+AudioModule: noch nicht - no action: n:STEREO vs n:STEREO
+ResolutionModule: noch nicht - resolution is the same
+LogMatchModule: allow replacement - include match (mode include): -c:v av1_qsv -global_quality:v
+
+Encoder Info:
+OutputPath: \\192.168.178.75\media\tv\FilmeHD\FilmeHD2\Der große Eisenbahnüberfall.mkv
+Duration: 1m18.3752875s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\192.168.178.75\recording_pool\recording\Der große Eisenbahnüberfall_2024-11-30-01-58-00-BR Fernsehen Süd HD (AC3,deu).ts -map 0 -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\192.168.178.75\media\tv\FilmeHD\FilmeHD2\Der große Eisenbahnüberfall.mkv

@@ -1,0 +1,54 @@
+NDR FS HH HD (AC3,deu) 01/06/2026
+\\192.168.178.75\recording_pool\recording\Gegen den Strom_2026-06-01-23-13-00-NDR FS HH HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 4
+EventID: 10095, PDC: 0x0B5CF
+Timer Name: Gegen den Strom - Spielfilm Deutschland 1997
+Timer Start: 01/06/2026 23:13:00
+Timer Duration: 01:34:00 (94 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Search:Regex Fernsehfilm|Spielfilm|Liebesfilm|Thriller|Liebes
+Monitoring Mode: Start/stop by running status
+
+23:13:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+23:13:00 / 00:00:00 (~ 0,00 MB) Gegen den Strom not running | EventID: 10095 PDC: 0x0B5CF
+23:13:01 / 00:00:01 (~ 0,00 MB) NDR Kultur - Das Journal running | EventID: 10094 PDC: 0x0B5AD
+23:14:07 / 00:01:07 (~ 0,00 MB) NDR Kultur - Das Journal not running | EventID: 10094 PDC: 0x0B5AD
+23:14:08 / 00:01:07 (~ 0,00 MB) Gegen den Strom starts in a few seconds | EventID: 10095 PDC: 0x0B5CF
+23:14:46 / 00:01:46 (~ 0,00 MB) Gegen den Strom running | EventID: 10095 PDC: 0x0B5CF
+
+23:14:46 / 00:00:00 (~ 0,00 MB) Start Recording
+23:14:47 / 00:00:00 (~ 0,00 MB) Markt not running | EventID: 10130 PDC: 0x1302D
+23:14:48 / 00:00:01 (~ 1,86 MB) PID 5221: H.264 Video, 16:9, 1280x720, 50 fps
+23:14:48 / 00:00:01 (~ 1,86 MB) PID 5226: AC3 Audio Stereo, 48 khz, 448 kbps
+00:42:54 / 01:28:08 (~ 8057,55 MB) Gegen den Strom not running | EventID: 10095 PDC: 0x0B5CF
+00:42:55 / 01:28:08 (~ 8058,19 MB) Stop
+
+Average Data Rate: 1,524 MB/s
+Total Size: 8058,2 MB (8449624656 Bytes)
+Removed Filler Data: 20,0 MB (0,3%)
+
+avior-go info
+VDR-U - Tuesday 2026-06-02 01:38:20 +0200 CEST 
+
+OriginalPath: \\192.168.178.75\recording_pool\recording\Gegen den Strom_2026-06-01-23-13-00-NDR FS HH HD (AC3,deu).ts
+Recorded/Length: 88m/90m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+LengthModule: noch nicht - disabled
+
+Dupe Module Results:
+DupPath: \\192.168.178.75\media\tv\FilmeHD\FilmeHD2\Gegen den Strom.mkv
+ErrorReplaceModule: noch nicht - ok
+LegacyModule: noch nicht - ok
+ResolutionModule: noch nicht - resolution is the same
+LogMatchModule: allow replacement - include match (mode include): -c:v av1_qsv -global_quality:v
+
+Encoder Info:
+OutputPath: \\192.168.178.75\media\tv\FilmeHD\FilmeHD2\Gegen den Strom.mkv
+Duration: 10m18.975847s
+Parameters: -y -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\192.168.178.75\recording_pool\recording\Gegen den Strom_2026-06-01-23-13-00-NDR FS HH HD (AC3,deu).ts -map 0 -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\192.168.178.75\media\tv\FilmeHD\FilmeHD2\Gegen den Strom.mkv

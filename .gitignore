@@ -197,3 +197,14 @@ cython_debug/
 
 # Temporary output used by test runs
 tmp_out/
+
+# Example media and recorder logs are test fixtures, not runtime media.
+# Only the small carried-over sets are tracked; the 1.6 GB dedupe videos stay ignored.
+!test-data/add_rating/add-rating-ui-examples/*.ts
+!test-data/add_rating/add-rating-ui-examples/*.mkv
+!test-data/add_rating/add-rating-ui-examples/*.mp4
+!test-data/add_rating/add-rating-ui-examples/*.log
+!test-data/scraper/tobescraped/**/*.ts
+!test-data/scraper/tobescraped/**/*.mkv
+!test-data/scraper/tobescraped/**/*.mp4
+!test-data/scraper/tobescraped/**/*.log
