@@ -98,6 +98,10 @@ class Settings:
     timeout: float = 15.0
     slow_timeout: float = 45.0
     result_chars: int = 4000
+    # Requests per minute the host allows (Gemini free tier: 15). 0 disables
+    # pacing. The pace is applied BETWEEN chunks, because a scan sends one
+    # request per chunk and a burst is what gets answered with 429.
+    rpm: int = 15
 
     def enabled(self) -> bool:
         return bool(self.base_url.strip() and self.model.strip())
@@ -133,6 +137,7 @@ class Settings:
             timeout=number("TIMEOUT_SECONDS", 15.0),
             slow_timeout=number("SLOW_TIMEOUT_SECONDS", 45.0),
             result_chars=int(number("RESULT_CHARS", 4000)),
+            rpm=int(number("RPM", 15)),
         )
 
 
@@ -187,6 +192,20 @@ def _store_cache(model: str, entries: dict[str, Verdict]) -> None:
         # A read-only config dir must not break the run; the next scan simply
         # asks again.
         pass
+
+
+def _request_interval(settings: Settings) -> float:
+    """Seconds between two requests so the host's requests-per-minute fit."""
+    return 60.0 / settings.rpm if settings.rpm > 0 else 0.0
+
+
+def _pace(interval: float, last_request: float) -> float:
+    """Sleep until the interval has passed; returns the new timestamp."""
+    if interval > 0 and last_request:
+        wait = interval - (time.monotonic() - last_request)
+        if wait > 0:
+            time.sleep(wait)
+    return time.monotonic()
 
 
 def _endpoint_base(settings: Settings) -> str:
@@ -408,9 +427,11 @@ def suggest_genres(
         return verdicts
 
     chunks = [pending[i:i + CHUNK_SIZE] for i in range(0, len(pending), CHUNK_SIZE)]
+    interval = _request_interval(settings)
+    last_request = 0.0
     log(f"LLM GENRE REQUEST: items={len(pending)} chunks={len(chunks)} "
-        f"chunk_size={CHUNK_SIZE} model={settings.model} api={settings.api} "
-        f"genres={offered}")
+        f"chunk_size={CHUNK_SIZE} rpm={settings.rpm} model={settings.model} "
+        f"api={settings.api} genres={offered}")
     unknown = 0
     rejected = 0
     failed_chunks = 0
@@ -419,6 +440,7 @@ def suggest_genres(
         assignments: dict[int, tuple[str, str]] = {}
         quota_exhausted = False
         for attempt in (1, 2):
+            last_request = _pace(interval, last_request)
             try:
                 answer = _ask(
                     settings,
@@ -439,7 +461,8 @@ def suggest_genres(
                     break
                 if exc.status in TRANSIENT_STATUS and attempt == 1:
                     log(f"LLM GENRE RETRY: chunk={number}/{len(chunks)} {exc}")
-                    time.sleep(RETRY_DELAY_SECONDS)
+                    # a rate limit needs at least one full interval, not just 2s
+                    time.sleep(max(RETRY_DELAY_SECONDS, interval))
                     continue
                 assignments = {}
                 failed_chunks += 1

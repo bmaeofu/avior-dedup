@@ -239,6 +239,7 @@ docker compose up -d
 | `LLM_CHAT_API_KEY` | – | Bearer token of an OpenAI-compatible host (Gemini AI Studio); a local Ollama needs none |
 | `LLM_CHAT_NUM_CTX`, `LLM_CHAT_REASONING_EFFORT` | – | Per-request context (native Ollama only) and thinking budget (`none` … `high`) |
 | `LLM_CHAT_TIMEOUT_SECONDS`, `LLM_CHAT_SLOW_TIMEOUT_SECONDS`, `LLM_CHAT_RESULT_CHARS` | `15`, `45`, `4000` | First attempt, one retry for a slow model, and the answer cut-off |
+| `LLM_CHAT_RPM` | `15` | Requests per minute the host allows (Gemini free tier); the scan paces the chunks accordingly. `0` disables pacing |
 
 Build-time only, set in the Komodo build configuration rather than the stack
 environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.2`, shown
@@ -343,6 +344,12 @@ TRANSFER PLAN: … -> /media/tv/DokHD/DokHD5 (LLM genre 'dok' — Dokureihe laut
 A verdict in an excluded genre (`filme`, `unterhaltung`) is never moved: the
 run logs `TRANSFER QUEUE: … (LLM: 'filme' — handled manually after scraping)`,
 which is also the case for a weak keyword guess that the model calls a film.
+Requests are paced to `LLM_CHAT_RPM` (default 15 = one chunk every 4 s) because a
+burst is answered with `429`. Quota answers ("exceeded your current quota") stop
+the run at once — `LLM GENRE ABORT` names the skipped chunks and the cached
+verdicts — while a plain rate limit is retried once after a full interval, so a
+later scan simply continues where the cache left off.
+
 `LLM GENRE CACHE:` counts verdicts answered without a request, `REJECTED` names
 an answer outside the scope, `ERROR` an unusable answer (the recording stays
 queued), and the transfer summary repeats the counters as

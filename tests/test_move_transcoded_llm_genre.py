@@ -27,6 +27,7 @@ ENV = {
     "LLM_CHAT_RESULT_CHARS": "4000",
     "LLM_CHAT_TIMEOUT_SECONDS": "15",
     "LLM_CHAT_SLOW_TIMEOUT_SECONDS": "45",
+    "LLM_CHAT_RPM": "0",          # no pacing in tests unless a test asks for it
 }
 
 
@@ -73,8 +74,14 @@ class SuggestGenresTests(unittest.TestCase):
         self.cfg = Config(media_root=os.path.join(self.tmp.name, "media"))
         self.lines: list[str] = []
 
-    def _run(self, items, posts=None):
+    def _run(self, items, posts=None, env=None):
         llm_genre.RETRY_DELAY_SECONDS = 0
+        if env:
+            self.env.stop()
+            self.env = patch.dict(os.environ, {
+                "AVIOR_DEDUP_CONFIG_DIR": self.tmp.name, **ENV, **env,
+            })
+            self.env.start()
         posts = posts if posts is not None else [CHAT_ANSWER]
         calls: list[dict] = []
 
@@ -250,6 +257,29 @@ class SuggestGenresTests(unittest.TestCase):
         self.assertEqual(len(calls), 2)
         self.assertEqual(len(verdicts), 1)
         self.assertTrue(any(line.startswith("LLM GENRE RETRY:") for line in self.lines))
+
+    def test_requests_are_paced_to_the_rpm_limit(self):
+        # Gemini free tier allows 15 rpm -> one request every 4 s
+        waits: list[float] = []
+        real_sleep = llm_genre.time.sleep
+
+        def fake_sleep(seconds):
+            waits.append(seconds)
+
+        items = [(f"Sendung {i}", "") for i in range(1, 46)]  # 3 chunks
+        answer = {"choices": [{"message": {"content": json.dumps(
+            {"assignments": [{"index": 1, "genre": "dok"}]}
+        )}}]}
+        llm_genre.time.sleep = fake_sleep
+        try:
+            _verdicts, calls = self._run(items, posts=[answer],
+                                         env={"LLM_CHAT_RPM": "15"})
+        finally:
+            llm_genre.time.sleep = real_sleep
+        self.assertEqual(len(calls), 3)
+        # two gaps between three requests, each about 60/15 seconds
+        self.assertEqual(len(waits), 2, waits)
+        self.assertTrue(all(3.5 <= w <= 4.1 for w in waits), waits)
 
     def test_quota_exhaustion_aborts_the_run(self):
         items = [(f"Sendung {i}", "") for i in range(1, 46)]  # 3 chunks
