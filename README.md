@@ -240,6 +240,7 @@ docker compose up -d
 | `LLM_CHAT_NUM_CTX`, `LLM_CHAT_REASONING_EFFORT` | – | Per-request context (native Ollama only) and thinking budget (`none` … `high`) |
 | `LLM_CHAT_TIMEOUT_SECONDS`, `LLM_CHAT_SLOW_TIMEOUT_SECONDS`, `LLM_CHAT_RESULT_CHARS` | `15`, `45`, `4000` | First attempt, one retry for a slow model, and the answer cut-off |
 | `LLM_CHAT_RPM` | `15` | Requests per minute the host allows (Gemini free tier); the scan paces the chunks accordingly. `0` disables pacing |
+| `LLM_CHAT_CHUNK_SIZE` | `20` | Recordings per request; `40` halves the request count (and the daily quota use) at the cost of a larger prompt |
 
 Build-time only, set in the Komodo build configuration rather than the stack
 environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.2`, shown

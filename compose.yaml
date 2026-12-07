@@ -63,6 +63,8 @@ services:
       # Requests per minute the host allows (Gemini free tier: 15); 0 disables
       # the pacing between chunks.
       LLM_CHAT_RPM: ${LLM_CHAT_RPM:-}
+      # Items per request; 40 halves the request count of a full scan.
+      LLM_CHAT_CHUNK_SIZE: ${LLM_CHAT_CHUNK_SIZE:-}
       LLM_CHAT_TIMEOUT_SECONDS: ${LLM_CHAT_TIMEOUT_SECONDS:-}
       LLM_CHAT_SLOW_TIMEOUT_SECONDS: ${LLM_CHAT_SLOW_TIMEOUT_SECONDS:-}
     volumes:

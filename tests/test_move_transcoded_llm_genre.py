@@ -39,6 +39,15 @@ class SettingsTests(unittest.TestCase):
         )
         self.assertTrue(llm_genre.Settings.from_env(ENV).enabled())
 
+    def test_chunk_size_from_env_is_bounded(self):
+        self.assertEqual(llm_genre.Settings.from_env({}).chunk_size, 20)
+        self.assertEqual(
+            llm_genre.Settings.from_env({"LLM_CHAT_CHUNK_SIZE": "40"}).chunk_size, 40
+        )
+        self.assertEqual(
+            llm_genre.Settings.from_env({"LLM_CHAT_CHUNK_SIZE": "500"}).chunk_size, 50
+        )
+
     def test_defaults_and_overrides(self):
         settings = llm_genre.Settings.from_env(ENV)
         self.assertEqual(settings.api, "openai")

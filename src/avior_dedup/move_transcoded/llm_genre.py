@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import socket
 import time
 import urllib.error
@@ -102,6 +103,9 @@ class Settings:
     # pacing. The pace is applied BETWEEN chunks, because a scan sends one
     # request per chunk and a burst is what gets answered with 429.
     rpm: int = 15
+    # Items per request. 20 is conservative; 40 halves the request count at the
+    # cost of a larger prompt (Gemini free tier: 250K TPM).
+    chunk_size: int = 20
 
     def enabled(self) -> bool:
         return bool(self.base_url.strip() and self.model.strip())
@@ -138,6 +142,7 @@ class Settings:
             slow_timeout=number("SLOW_TIMEOUT_SECONDS", 45.0),
             result_chars=int(number("RESULT_CHARS", 4000)),
             rpm=int(number("RPM", 15)),
+            chunk_size=max(1, min(50, int(number("CHUNK_SIZE", 20)))),
         )
 
 
@@ -249,13 +254,11 @@ class RequestError(RuntimeError):
     """A request that produced a non-2xx answer; ``status`` drives the retry."""
 
     def __init__(self, status: int, detail: str) -> None:
-        super().__init__(f"HTTP {status}: {detail}")
+        super().__init__(f"HTTP {status}: {detail[:1000]}")
         self.status = status
+        self.detail = detail
 
 
-# A single request with hundreds of items is answered with 503 (measured: 596
-# recordings in one call). Chunks keep the prompt small and isolate a failure.
-CHUNK_SIZE = 20
 # One retry for transient answers (rate limit, overload); anything else fails
 # the chunk immediately.
 TRANSIENT_STATUS = frozenset({429, 500, 502, 503, 504})
@@ -426,11 +429,14 @@ def suggest_genres(
     if not pending:
         return verdicts
 
-    chunks = [pending[i:i + CHUNK_SIZE] for i in range(0, len(pending), CHUNK_SIZE)]
+    chunks = [
+        pending[i:i + settings.chunk_size]
+        for i in range(0, len(pending), settings.chunk_size)
+    ]
     interval = _request_interval(settings)
     last_request = 0.0
     log(f"LLM GENRE REQUEST: items={len(pending)} chunks={len(chunks)} "
-        f"chunk_size={CHUNK_SIZE} rpm={settings.rpm} model={settings.model} "
+        f"chunk_size={settings.chunk_size} rpm={settings.rpm} model={settings.model} "
         f"api={settings.api} genres={offered}")
     unknown = 0
     rejected = 0
@@ -455,9 +461,16 @@ def suggest_genres(
                 break
             except RequestError as exc:
                 if exc.status == 429 and any(
-                    hint in str(exc).lower() for hint in QUOTA_HINTS
+                    hint in exc.detail.lower() for hint in QUOTA_HINTS
                 ):
                     quota_exhausted = True
+                    metric = re.search(
+                        r"quota exceeded for metric\s+([^,\n]+)", exc.detail, re.I
+                    )
+                    limit = re.search(r"limit[:=]\s*([0-9]+)", exc.detail, re.I)
+                    log(f"LLM GENRE QUOTA: metric={metric.group(1).strip() if metric else '?'} "
+                        f"limit={limit.group(1) if limit else '?'} "
+                        f"model={settings.model}")
                     break
                 if exc.status in TRANSIENT_STATUS and attempt == 1:
                     log(f"LLM GENRE RETRY: chunk={number}/{len(chunks)} {exc}")
