@@ -316,13 +316,15 @@ def run_transfer(
 
     summary = {"scanned": 0, "planned": 0, "queued": 0, "skipped": 0,
                "excluded": 0, "out_of_scope": 0, "errors": 0, "llm": 0,
-               "by_kind": {}}
+               "weak": 0, "llm_overridden": 0, "by_kind": {}}
     plan_lines: list[str] = []
     # two-pass: first collect EPG titles per video, then classify with the
     # set of repeated titles (series without numeric episode markers)
     title_counts: Counter[str] = Counter()
     pending: list[tuple[str, str, str, str, str]] = []
     queued: list[tuple[str, str, str]] = []
+    # keyword-only genre guesses: the LLM gets a second opinion before planning
+    weak: list[tuple[str, str, str, Target]] = []
 
     for source in cfg.active_sources:
         sub = cfg.source_dirs.get(source, "")
@@ -429,16 +431,49 @@ def run_transfer(
                 queued.append((video_path, stem, epg))
                 continue
 
+            if target.confidence == "weak":
+                # only a keyword heuristic decided this genre — confirm it with
+                # the LLM instead of trusting the substring match.
+                weak.append((video_path, stem, epg, target))
+                continue
+
             dst = target.dst_dir
             plan_lines.append(f"{video_path}|{dst}")
             summary["planned"] += 1
             log(f"TRANSFER PLAN: {video_path} -> {dst} ({target.reason})")
-    if queued:
-        # ONE batched request for everything the rules could not classify;
-        # cached verdicts answer re-scans without any request.
-        verdicts = suggest_genres(
-            [(stem, epg) for _path, stem, epg in queued], cfg, scope, log
-        )
+    if queued or weak:
+        # ONE batched request for everything the rules could not classify AND
+        # for every keyword-only genre guess; cached verdicts answer re-scans
+        # without any request.
+        candidates = [(stem, epg) for _path, stem, epg in queued]
+        candidates += [(stem, epg) for _path, stem, epg, _target in weak]
+        verdicts = suggest_genres(candidates, cfg, scope, log)
+
+        for video_path, stem, epg, target in weak:
+            summary["weak"] += 1
+            genre = verdicts.get(normalize_name(stem))
+            if genre is not None and genre != target.genre:
+                dst = os.path.join(cfg.tv_dir, cfg.genres[genre])
+                summary["llm_overridden"] += 1
+                log(f"LLM GENRE OVERRIDE: {stem}: keyword rule "
+                    f"'{target.genre}' -> '{genre}'")
+                reason = (f"LLM genre '{genre}' overrides keyword rule "
+                          f"'{target.genre}' ({target.reason})")
+            elif genre is not None:
+                dst = target.dst_dir
+                reason = f"{target.reason} — LLM bestätigt"
+            elif cfg.weak_genre_fallback == "queue":
+                summary["queued"] += 1
+                log(f"TRANSFER QUEUE: {video_path} (keyword guess "
+                    f"'{target.genre}' unconfirmed) — left in source")
+                continue
+            else:
+                dst = target.dst_dir
+                reason = f"{target.reason} — keyword guess, unverified"
+            plan_lines.append(f"{video_path}|{dst}")
+            summary["planned"] += 1
+            log(f"TRANSFER PLAN: {video_path} -> {dst} ({reason})")
+
         for video_path, stem, epg in queued:
             genre = verdicts.get(normalize_name(stem))
             if genre is None:
@@ -467,7 +502,9 @@ def run_transfer(
         f"TRANSFER SUMMARY: scanned={summary['scanned']} planned={summary['planned']} "
         f"queued={summary['queued']} skipped={summary['skipped']} "
         f"excluded={summary['excluded']} out_of_scope={summary['out_of_scope']} "
-        f"errors={summary['errors']} llm={summary['llm']} by_kind={summary['by_kind']}"
+        f"errors={summary['errors']} llm={summary['llm']} "
+        f"weak={summary['weak']} llm_overridden={summary['llm_overridden']} "
+        f"by_kind={summary['by_kind']}"
     )
     log(f"TRANSFER TIMING: total={time.perf_counter() - started:.3f}s")
     return summary

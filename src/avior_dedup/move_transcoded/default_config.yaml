@@ -22,6 +22,9 @@ organize_dirs: ["KrimiHD", "SerienHD", "DokHD"]
 # 'Name: genre' creates '<genre root>/Name'; omit the genre to let
 # series_genre_overrides / EPG / keywords / pool presence decide the root.
 # List form ("known_series: [Tatort, Abenteuer Wildnis]") is accepted as well.
+# Unconfirmed KEYWORD genre guesses (substring heuristics): 'rule' keeps the
+# guess and logs it as unverified, 'queue' leaves the file in the review queue.
+#weak_genre_fallback: rule
 #known_series:
 #  "Tatort": krimi
 #  "Mord mit Aussicht": krimi

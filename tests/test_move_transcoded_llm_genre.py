@@ -149,6 +149,107 @@ class SuggestGenresTests(unittest.TestCase):
         self.assertEqual(calls, [])
 
 
+def _answer(assignments):
+    return {"choices": [{"message": {"content": json.dumps({"assignments": assignments})}}]}
+
+
+class WeakKeywordTests(unittest.TestCase):
+    """Keyword-only genre guesses ask the LLM before they are planned."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.media = os.path.join(self.tmp.name, "media")
+        self.source = os.path.join(self.media, "transcoded", "HD720")
+        os.makedirs(self.source)
+        for root in ("KrimiHD", "SerienHD", "DokHD", "MusikvideosHD"):
+            os.makedirs(os.path.join(self.media, "tv", root))
+        self.cfg = Config(media_root=self.media)
+        self._env(os.environ)
+
+    def _env(self, target, **overrides):
+        env = patch.dict(target, {"AVIOR_DEDUP_CONFIG_DIR": self.tmp.name,
+                                  **ENV, **overrides})
+        env.start()
+        self.addCleanup(env.stop)
+        # config_dir() memoizes: without the reset the cache of a previous test
+        # (or of a real run) would answer this test's verdicts.
+        from avior_dedup import config as app_config
+
+        app_config.reload()
+        app_config._CONFIG_DIR = None
+        self.addCleanup(setattr, app_config, "_CONFIG_DIR", None)
+
+    def _write(self, name):
+        open(os.path.join(self.source, name), "w").close()
+
+    def _run(self, assignments, posts=None):
+        self.plan_path = os.path.join(self.media, "moveplan.txt")
+        self.lines: list[str] = []
+        answers = list(posts or [_answer(assignments)])
+        self.calls = 0
+
+        def fake_post(*_args, **_kwargs):
+            self.calls += 1
+            return 200, json.dumps(answers[min(self.calls - 1, len(answers) - 1)])
+
+        with patch.object(llm_genre, "_http_post", fake_post):
+            summary = run_transfer(self.cfg, self.lines.append, self.plan_path,
+                                   set(self.cfg.genres))
+        plan = [
+            line.strip()
+            for line in open(self.plan_path, encoding="utf-8")
+            if "|" in line and not line.startswith("#")
+        ]
+        return summary, plan
+
+    def test_keyword_guess_is_overridden_by_the_llm(self):
+        # 'konzert' is a filename keyword -> musik (a guess, not a verdict)
+        self._write("Das große Konzert der Ländermusik.mkv")
+        summary, plan = self._run([{"index": 1, "genre": "dok"}])
+        self.assertEqual(summary["weak"], 1)
+        self.assertEqual(summary["llm_overridden"], 1)
+        self.assertEqual(summary["planned"], 1)
+        self.assertTrue(plan[0].endswith(os.path.join("DokHD", "DokHD5"))
+                        or plan[0].endswith("DokHD"), plan[0])
+        self.assertTrue(any("LLM GENRE OVERRIDE: Das große Konzert" in line
+                            for line in self.lines), self.lines)
+
+    def test_confirmed_keyword_guess_keeps_its_target(self):
+        self._write("Das große Konzert der Ländermusik.mkv")
+        summary, plan = self._run([{"index": 1, "genre": "musik"}])
+        self.assertEqual(summary["llm_overridden"], 0)
+        self.assertEqual(summary["planned"], 1)
+        self.assertTrue(plan[0].endswith("MusikvideosHD"), plan[0])
+        self.assertTrue(any("LLM bestätigt" in line for line in self.lines), self.lines)
+
+    def test_unconfirmed_keyword_guess_keeps_the_rule_by_default(self):
+        self._write("Das große Konzert der Ländermusik.mkv")
+        summary, plan = self._run([{"index": 1, "genre": "unknown"}])
+        self.assertEqual(summary["weak"], 1)
+        self.assertEqual(summary["planned"], 1)
+        self.assertEqual(summary["queued"], 0)
+        self.assertTrue(any("unverified" in line for line in self.lines), self.lines)
+
+    def test_unconfirmed_keyword_guess_can_queue_instead(self):
+        self.cfg.weak_genre_fallback = "queue"
+        self._write("Das große Konzert der Ländermusik.mkv")
+        summary, plan = self._run([{"index": 1, "genre": "unknown"}])
+        self.assertEqual(summary["planned"], 0)
+        self.assertEqual(summary["queued"], 1)
+        self.assertEqual(plan, [])
+
+    def test_strong_target_asks_no_llm(self):
+        # an existing series dir is evidence, not a guess
+        os.makedirs(os.path.join(self.media, "tv", "KrimiHD", "SOKO"))
+        self._write("SOKO Wismar - Ein Wolf kommt selten allein.mkv")
+        summary, plan = self._run([{"index": 1, "genre": "dok"}])
+        self.assertEqual(self.calls, 0)
+        self.assertEqual(summary["weak"], 0)
+        self.assertEqual(summary["planned"], 1)
+        self.assertTrue(plan[0].endswith(os.path.join("KrimiHD", "SOKO")), plan[0])
+
+
 class TransferIntegrationTests(unittest.TestCase):
     def test_queued_recording_is_planned_by_the_llm_verdict(self):
         tmp = tempfile.TemporaryDirectory()
@@ -166,6 +267,11 @@ class TransferIntegrationTests(unittest.TestCase):
         })
         env.start()
         self.addCleanup(env.stop)
+        from avior_dedup import config as app_config
+
+        app_config.reload()
+        app_config._CONFIG_DIR = None
+        self.addCleanup(setattr, app_config, "_CONFIG_DIR", None)
 
         lines: list[str] = []
         with patch.object(

@@ -492,6 +492,21 @@ class TestClassifyTransfer(unittest.TestCase):
         self.assertEqual(t2.kind, "series")
         self.assertEqual(t2.genre, "serien")
 
+    def test_keyword_guess_is_marked_weak(self):
+        # 'konzert' is a filename keyword: a guess, not evidence
+        t = self.classify("Das große Konzert der Ländermusik")
+        self.assertEqual(t.genre, "musik")
+        self.assertEqual(t.confidence, "weak")
+
+    def test_curated_rule_is_marked_strong(self):
+        # the EPG title rule list is curated (prefix match), not a guess
+        t = self.classify("SOKO Wismar - Ein Wolf kommt selten allein", title="soko wismar")
+        self.assertEqual(t.kind, "series")
+        self.assertEqual(t.confidence, "strong")
+
+        # an existing series dir is evidence as well
+        self.assertEqual(self.classify("SOKO Stuttgart - Abgestürzt").confidence, "strong")
+
     def test_known_series_creates_series_dir(self):
         # known_series replaced the retired searches.xml identity source: a
         # one-off without marker/dir still gets its series dir.

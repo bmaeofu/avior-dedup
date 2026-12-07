@@ -325,6 +325,11 @@ class Config:
     # episode marker: name -> genre key ("" derives the root from
     # override/EPG/keywords/pool presence). Replaces the DVBViewer searches.xml.
     known_series: dict[str, str] = field(default_factory=dict)
+    # What to do with a genre that only a KEYWORD heuristic decided and the LLM
+    # did not confirm: "rule" keeps the keyword guess (logged as unverified),
+    # "queue" leaves the file in the review queue (very conservative — needs a
+    # configured LLM, otherwise every keyword decision ends up queued).
+    weak_genre_fallback: str = "rule"
     genres: dict[str, str] = field(default_factory=lambda: dict(_DEFAULT_GENRES))
     organize_dirs: list[str] = field(default_factory=lambda: ["KrimiHD", "SerienHD"])
     series_genre_overrides: dict[str, str] = field(default_factory=dict)
@@ -420,5 +425,11 @@ def load_config(path: str) -> Config:
             raise ValueError(f"known_series genre not in genres: {value!r} for {spelling!r}")
         known[spelling] = value
     cfg.known_series = known
+
+    if cfg.weak_genre_fallback not in ("rule", "queue"):
+        raise ValueError(
+            "weak_genre_fallback must be 'rule' or 'queue', got "
+            f"{cfg.weak_genre_fallback!r}"
+        )
 
     return cfg

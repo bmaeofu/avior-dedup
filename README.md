@@ -306,6 +306,15 @@ known_series:            # 'Name: genre' creates '<genre root>/Name'
 The mapping is hand-maintained (Config page → *Bekannte Serien*, `Name = genre`
 per line); a plain name list is accepted too.
 
+Genre detection by **keyword** is deliberately conservative: a filename or
+EPG keyword is a substring guess, so such a target is marked *weak* and handed
+to the LLM for confirmation (`LLM GENRE OVERRIDE:` when it disagrees). Existing
+series dirs, `known_series` entries with a genre, curated title/EPG/description
+rules and pool evidence stay *strong* and are trusted without asking. If the
+model cannot confirm a weak guess, `weak_genre_fallback` decides: `rule`
+(default) keeps the guess and logs it as unverified, `queue` leaves the file in
+the review queue — the very conservative setting, which needs a working LLM.
+
 Recordings that no rule classifies land in the **review queue**. With a chat
 endpoint configured (`LLM_CHAT_BASE_URL` + `LLM_CHAT_MODEL`) one batched request
 asks a model for a genre per queued recording — not per file, and only for the

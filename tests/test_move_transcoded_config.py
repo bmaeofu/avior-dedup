@@ -68,6 +68,18 @@ class TestFixedPaths(unittest.TestCase):
             cfg = load_config(path)
         self.assertEqual(cfg.known_series, {"Tatort": "", "Terra X": ""})
 
+    def test_weak_genre_fallback_values(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "c.yaml")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write("weak_genre_fallback: queue\n")
+            self.assertEqual(load_config(path).weak_genre_fallback, "queue")
+
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write("weak_genre_fallback: maybe\n")
+            with self.assertRaises(ValueError):
+                load_config(path)
+
     def test_known_series_rejects_unknown_genre(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "c.yaml")

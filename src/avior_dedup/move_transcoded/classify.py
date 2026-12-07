@@ -122,6 +122,11 @@ class Target:
     series_name: str | None = None
     reason: str = ""
     genre: str | None = None  # genre-root key ("krimi"/"serien"/"filme"...); None for queue/skip
+    # "weak" = the genre came from a keyword heuristic (substring match), so it
+    # is only a guess: run_transfer hands those to the LLM for a second opinion.
+    # Existing dirs, known_series with an explicit genre, curated title/EPG/
+    # description rules and pool evidence are "strong".
+    confidence: str = "strong"
 
 
 def _is_scratch(stem_norm: str) -> bool:
@@ -130,19 +135,25 @@ def _is_scratch(stem_norm: str) -> bool:
 
 def _genre_root_for_series(
     series_name: str, stem_norm: str, epg: str, cfg: Config, pool=None,
-) -> str:
+) -> tuple[str, str]:
+    """(genre root, confidence) for a series name without an explicit genre.
+
+    Keyword hits are substring guesses and therefore "weak" — the caller marks
+    the target so the LLM can confirm or override it. Everything else (explicit
+    override, EPG genre, pool presence, the serien default) is "strong".
+    """
     name_norm = normalize_name(series_name)
     override = cfg.series_genre_overrides.get(name_norm)
     if override:
-        return override
+        return override, "strong"
     if "krimi" in epg or "thriller" in epg:
-        return "krimi"
+        return "krimi", "strong"
     if any(kw in stem_norm for kw in cfg.krimi_series_keywords):
-        return "krimi"
+        return "krimi", "weak"
     if any(kw in name_norm for kw in cfg.dok_series_keywords):
-        return "dok"
+        return "dok", "weak"
     if any(kw in name_norm for kw in cfg.musik_series_keywords):
-        return "musik"
+        return "musik", "weak"
     # Pool presence decides before the serien default: where does the series
     # predominantly live today (in-memory index of all tv video files)? An
     # excluded genre (filme/unterhaltung) can never be chosen here — movies
@@ -150,8 +161,8 @@ def _genre_root_for_series(
     if pool is not None:
         root = pool.dominant_root(name_norm, min_count=cfg.pool_min_occurrences)
         if root and root not in cfg.excluded_genres:
-            return root
-    return "serien"
+            return root, "strong"
+    return "serien", "strong"
 
 
 def _match_rule(rules: dict[str, list[str]], text: str) -> str | None:
@@ -179,12 +190,14 @@ def _match_title_rule(rules: dict[str, list[str]], title_norm: str) -> str | Non
 
 def _series_target(
     tv_dir: str, cfg: Config, root: str, name: str, reason: str,
+    confidence: str = "strong",
 ) -> Target:
     if root in cfg.flat_series_genres:
         dst = os.path.join(tv_dir, cfg.genres[root])
     else:
         dst = os.path.join(tv_dir, cfg.genres[root], name)
-    return Target("series", dst, series_name=name, reason=reason, genre=root)
+    return Target("series", dst, series_name=name, reason=reason, genre=root,
+                  confidence=confidence)
 
 
 def classify_transfer(
@@ -228,8 +241,14 @@ def classify_transfer(
         hit = longest_prefix_match(stem_norm, known_series)
         if hit is not None:
             cand, (original, genre) = hit
-            root = genre or _genre_root_for_series(original, stem_norm, epg, cfg, pool=pool)
-            return _series_target(tv_dir, cfg, root, original, f"known series '{original}'")
+            if genre:
+                return _series_target(tv_dir, cfg, genre, original,
+                                      f"known series '{original}'")
+            root, confidence = _genre_root_for_series(
+                original, stem_norm, epg, cfg, pool=pool
+            )
+            return _series_target(tv_dir, cfg, root, original,
+                                  f"known series '{original}'", confidence)
 
     # 4. EPG-title genre rule (curated 'Title=' rules from the legacy script,
     #    PREFIX match on the .txt Title line) — fires even for episodes, like
@@ -249,13 +268,14 @@ def classify_transfer(
             dst = os.path.join(tv_dir, cfg.genres[description_key])
             return Target("series", dst, series_name=name, genre=description_key,
                           reason=f"episode series '{name}' -> {description_key} (description)")
-        root = _genre_root_for_series(name, stem_norm, epg, cfg, pool=pool)
+        root, confidence = _genre_root_for_series(name, stem_norm, epg, cfg, pool=pool)
         if root in cfg.flat_series_genres:
             dst = os.path.join(tv_dir, cfg.genres[root])
         else:
             dst = os.path.join(tv_dir, cfg.genres[root], name)
         return Target("series", dst, series_name=name, genre=root,
-                      reason=f"episode series '{name}' -> {root}")
+                      reason=f"episode series '{name}' -> {root}",
+                      confidence=confidence)
 
     # An explicit excluded-genre signal in the EPG metadata ('Spielfilm …')
     # beats every INFERRED series rule below (5b/5c/5d) — 'Heinz Erhardt:
@@ -284,9 +304,9 @@ def classify_transfer(
     #     = EPG title, original casing recovered from the stem.
     if repeated_titles and title and title in repeated_titles and stem_norm.startswith(title):
         name = stem[:len(title)].strip().rstrip(" _-.,;:") or stem
-        root = _genre_root_for_series(name, stem_norm, epg, cfg, pool=pool)
+        root, confidence = _genre_root_for_series(name, stem_norm, epg, cfg, pool=pool)
         return _series_target(tv_dir, cfg, root, name,
-                              f"repeated EPG title '{name}' -> {root}")
+                              f"repeated EPG title '{name}' -> {root}", confidence)
 
     # 5c. repeated EPG title PREFIX before ':': >=2 recordings like
     #     'Arne Dahl: Bußestunde' / 'Arne Dahl: Rosenrot' share one series
@@ -295,9 +315,12 @@ def classify_transfer(
         prefix = title.split(":", 1)[0].strip()
         if prefix in repeated_prefixes and stem_norm.startswith(prefix):
             name = stem[:len(prefix)].strip().rstrip(" _-.,;:") or stem
-            root = _genre_root_for_series(name, stem_norm, epg, cfg, pool=pool)
+            root, confidence = _genre_root_for_series(
+                name, stem_norm, epg, cfg, pool=pool
+            )
             return _series_target(tv_dir, cfg, root, name,
-                                  f"repeated EPG title prefix '{name}' -> {root}")
+                                  f"repeated EPG title prefix '{name}' -> {root}",
+                                  confidence)
 
     # 5d. lone recording whose EPG Title= names a series that already lives
     #     in the pool (e.g. '37°' — 12 files in DokHD). The comparison uses
@@ -329,7 +352,8 @@ def classify_transfer(
     key = _match_rule(cfg.epg_genre_rules, epg)
     if key is not None:
         dst = os.path.join(tv_dir, cfg.genres[key])
-        return Target("genre", dst, reason=f"EPG rule '{key}'", genre=key)
+        return Target("genre", dst, reason=f"EPG rule '{key}'", genre=key,
+                      confidence="weak")
 
     # 6b. Description rules: ONLY specific event/performance phrases are allowed
     #     to classify from the plot text (e.g. 'in concert' -> musik).
@@ -348,7 +372,8 @@ def classify_transfer(
     key = _match_rule(cfg.filename_keyword_rules, stem_norm)
     if key is not None:
         dst = os.path.join(tv_dir, cfg.genres[key])
-        return Target("genre", dst, reason=f"filename keyword '{key}'", genre=key)
+        return Target("genre", dst, reason=f"filename keyword '{key}'", genre=key,
+                      confidence="weak")
 
     # 8. review queue
     return Target("queue", reason="no classification")
