@@ -412,6 +412,22 @@ def load_config(path: str) -> Config:
     if bad_excluded:
         raise ValueError(f"excluded_genres not in genres: {sorted(bad_excluded)}")
 
+    # organize_dirs names directories under tv/, not genre keys - a wrong value
+    # ('unterhaltung' instead of 'Unterhaltung, Kabarret & Comedy') silently
+    # produced 'cannot list' errors in the organize phase.
+    genre_roots = {
+        value.replace("\\", "/").split("/")[0] for value in cfg.genres.values()
+    }
+    bad_roots = [
+        d for d in cfg.organize_dirs
+        if d.replace("\\", "/").split("/")[0] not in genre_roots
+    ]
+    if bad_roots:
+        raise ValueError(
+            f"organize_dirs are directory names under media_root/tv, not genre "
+            f"keys: {bad_roots}; available: {sorted(genre_roots)}"
+        )
+
     raw_known = data.get("known_series") or {}
     if isinstance(raw_known, list):
         raw_known = {str(name): "" for name in raw_known}

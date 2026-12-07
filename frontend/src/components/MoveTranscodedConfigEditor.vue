@@ -18,6 +18,11 @@ function setLineList(key: string, raw: string) {
 
 const genreKeys = computed<string[]>(() => Object.keys(form.value.genres || {}))
 const sourceKeys = computed<string[]>(() => Object.keys(form.value.source_dirs || {}))
+// organize_dirs holds directory names under media_root/tv, NOT genre keys
+const genreDirs = computed<string[]>(() => Array.from(new Set(
+  Object.values(form.value.genres || {}).map((path) =>
+    String(path).replace(/\\/g, '/').split('/')[0])
+)))
 const applyPath = computed<string>(() => {
   const plan: string = form.value.plan_file || 'moveplan.txt'
   const i = plan.lastIndexOf('/')
@@ -92,8 +97,10 @@ function save() {
           </v-row>
           <v-select
             v-model="form.organize_dirs"
-            :items="genreKeys"
+            :items="genreDirs"
             label="organize_dirs (Organize-Roots)"
+            hint="Verzeichnisnamen unter media_root/tv, keine Genre-Keys"
+            persistent-hint
             multiple
             chips
             density="compact"

@@ -68,6 +68,20 @@ class TestFixedPaths(unittest.TestCase):
             cfg = load_config(path)
         self.assertEqual(cfg.known_series, {"Tatort": "", "Terra X": ""})
 
+    def test_organize_dirs_must_be_directory_names(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "c.yaml")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write('organize_dirs: ["KrimiHD", "unterhaltung"]\n')
+            with self.assertRaises(ValueError) as caught:
+                load_config(path)
+            self.assertIn("not genre keys", str(caught.exception))
+
+            # a full genre path is fine: its top-level dir is the organize root
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write('organize_dirs: ["FilmeHD/FilmeHD7"]\n')
+            self.assertEqual(load_config(path).organize_dirs, ["FilmeHD/FilmeHD7"])
+
     def test_weak_genre_fallback_values(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "c.yaml")
