@@ -223,6 +223,23 @@ def _post_with_timeouts(url: str, payload: dict[str, Any], headers: dict[str, st
         return _http_post(url, payload, headers, settings.slow_timeout)
 
 
+class RequestError(RuntimeError):
+    """A request that produced a non-2xx answer; ``status`` drives the retry."""
+
+    def __init__(self, status: int, detail: str) -> None:
+        super().__init__(f"HTTP {status}: {detail}")
+        self.status = status
+
+
+# A single request with hundreds of items is answered with 503 (measured: 596
+# recordings in one call). Chunks keep the prompt small and isolate a failure.
+CHUNK_SIZE = 20
+# One retry for transient answers (rate limit, overload); anything else fails
+# the chunk immediately.
+TRANSIENT_STATUS = frozenset({429, 500, 502, 503, 504})
+RETRY_DELAY_SECONDS = 2.0
+
+
 def _ask(settings: Settings, messages: Sequence[dict[str, str]]) -> str:
     """One chat turn; returns the assistant text (or raises)."""
     headers = {"Authorization": f"Bearer {settings.api_key}"} if settings.api_key else {}
@@ -243,7 +260,7 @@ def _ask(settings: Settings, messages: Sequence[dict[str, str]]) -> str:
             _endpoint_base(settings) + "/api/chat", payload, headers, settings
         )
         if status >= 400:
-            raise RuntimeError(f"HTTP {status}: {body[:300]}")
+            raise RequestError(status, body[:300])
         return str(json.loads(body)["message"].get("content") or "")
 
     payload = {
@@ -264,7 +281,7 @@ def _ask(settings: Settings, messages: Sequence[dict[str, str]]) -> str:
             _endpoint_base(settings) + "/chat/completions", payload, headers, settings
         )
     if status >= 400:
-        raise RuntimeError(f"HTTP {status}: {body[:300]}")
+        raise RequestError(status, body[:300])
     return str(json.loads(body)["choices"][0]["message"].get("content") or "")
 
 
@@ -385,44 +402,71 @@ def suggest_genres(
     if not pending:
         return verdicts
 
-    log(f"LLM GENRE REQUEST: items={len(pending)} model={settings.model} "
-        f"api={settings.api} genres={offered}")
-    started = time.perf_counter()
-    try:
-        answer = _ask(
-            settings,
-            [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": _user_message(pending, offered)},
-            ],
-        )
-        if len(answer) > settings.result_chars:
-            answer = answer[: settings.result_chars]
-        assignments = _parse_assignments(answer, len(pending))
-    except Exception as exc:  # noqa: BLE001 - the queue is the safe fallback
-        log(f"LLM GENRE ERROR: {exc} — {len(pending)} recording(s) stay in the queue")
-        return {}
-    elapsed = time.perf_counter() - started
-
+    chunks = [pending[i:i + CHUNK_SIZE] for i in range(0, len(pending), CHUNK_SIZE)]
+    log(f"LLM GENRE REQUEST: items={len(pending)} chunks={len(chunks)} "
+        f"chunk_size={CHUNK_SIZE} model={settings.model} api={settings.api} "
+        f"genres={offered}")
     unknown = 0
-    for index, (genre, reason) in assignments.items():
-        stem = pending[index - 1][0]
-        key = normalize_name(stem)
-        if genre == UNKNOWN:
-            unknown += 1
-            verdicts.pop(key, None)
-            log(f"LLM GENRE UNKNOWN: {stem}"
-                + (f" — {reason}" if reason else "")
-                + " (stays in the queue)")
-            continue
-        if genre not in offered:
-            log(f"LLM GENRE REJECTED: {stem} -> {genre!r} is not an offered genre")
-            continue
-        verdicts[key] = Verdict(genre, reason)
-        cache[key] = Verdict(genre, reason)
-        log(f"LLM GENRE: {stem} -> {Verdict(genre, reason).label()} ({settings.model})")
-    _store_cache(settings.model, dict(cache))
-    log(f"LLM GENRE RESPONSE: {elapsed:.2f}s, answers={len(assignments)} "
-        f"verdicts={len(verdicts)} unknown={unknown} model={settings.model}")
+    rejected = 0
+    failed_chunks = 0
+    for number, chunk in enumerate(chunks, start=1):
+        started = time.perf_counter()
+        assignments: dict[int, tuple[str, str]] = {}
+        for attempt in (1, 2):
+            try:
+                answer = _ask(
+                    settings,
+                    [
+                        {"role": "system", "content": SYSTEM_PROMPT},
+                        {"role": "user", "content": _user_message(chunk, offered)},
+                    ],
+                )
+                if len(answer) > settings.result_chars:
+                    answer = answer[: settings.result_chars]
+                assignments = _parse_assignments(answer, len(chunk))
+                break
+            except RequestError as exc:
+                if exc.status in TRANSIENT_STATUS and attempt == 1:
+                    log(f"LLM GENRE RETRY: chunk={number}/{len(chunks)} {exc}")
+                    time.sleep(RETRY_DELAY_SECONDS)
+                    continue
+                assignments = {}
+                failed_chunks += 1
+                log(f"LLM GENRE ERROR: chunk={number}/{len(chunks)} {exc} — "
+                    f"{len(chunk)} recording(s) stay in the queue")
+                break
+            except Exception as exc:  # noqa: BLE001 - the queue is the safe fallback
+                assignments = {}
+                failed_chunks += 1
+                log(f"LLM GENRE ERROR: chunk={number}/{len(chunks)} {exc} — "
+                    f"{len(chunk)} recording(s) stay in the queue")
+                break
+        elapsed = time.perf_counter() - started
+
+        for index, (genre, reason) in assignments.items():
+            stem = chunk[index - 1][0]
+            key = normalize_name(stem)
+            if genre == UNKNOWN:
+                unknown += 1
+                verdicts.pop(key, None)
+                log(f"LLM GENRE UNKNOWN: {stem}"
+                    + (f" — {reason}" if reason else "")
+                    + " (stays in the queue)")
+                continue
+            if genre not in offered:
+                rejected += 1
+                log(f"LLM GENRE REJECTED: {stem} -> {genre!r} is not an offered genre")
+                continue
+            verdicts[key] = Verdict(genre, reason)
+            cache[key] = Verdict(genre, reason)
+            log(f"LLM GENRE: {stem} -> {Verdict(genre, reason).label()} ({settings.model})")
+        # Persist per chunk: a later failing chunk must not lose these verdicts.
+        _store_cache(settings.model, dict(cache))
+        log(f"LLM GENRE RESPONSE: chunk={number}/{len(chunks)} {elapsed:.2f}s "
+            f"answers={len(assignments)} unknown={unknown} rejected={rejected} "
+            f"model={settings.model}")
+
+    log(f"LLM GENRE SUMMARY: chunks={len(chunks)} failed_chunks={failed_chunks} "
+        f"verdicts={len(verdicts)} unknown={unknown} rejected={rejected}")
     return verdicts
 

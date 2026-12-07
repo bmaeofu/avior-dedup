@@ -74,6 +74,7 @@ class SuggestGenresTests(unittest.TestCase):
         self.lines: list[str] = []
 
     def _run(self, items, posts=None):
+        llm_genre.RETRY_DELAY_SECONDS = 0
         posts = posts if posts is not None else [CHAT_ANSWER]
         calls: list[dict] = []
 
@@ -198,6 +199,43 @@ class SuggestGenresTests(unittest.TestCase):
         # not cached: the next scan asks again instead of freezing the negative
         _verdicts, calls = self._run([("Sommerfest 2024", "")])
         self.assertEqual(len(calls), 1)
+
+    def test_many_items_are_sent_in_chunks(self):
+        items = [(f"Sendung {i}", "") for i in range(1, 26)]
+        answer = {"choices": [{"message": {"content": json.dumps(
+            {"assignments": [{"index": 1, "genre": "dok"}]}
+        )}}]}
+        verdicts, calls = self._run(items, posts=[answer])
+        # 25 items at CHUNK_SIZE=20 -> 20 + 5
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(len(verdicts), 2)
+        self.assertTrue(any("chunks=2" in line for line in self.lines), self.lines)
+        self.assertTrue(any("chunk=1/2" in line for line in self.lines), self.lines)
+        self.assertTrue(any("chunk=2/2" in line for line in self.lines), self.lines)
+
+    def test_failing_chunk_keeps_the_verdicts_of_the_others(self):
+        items = [(f"Sendung {i}", "") for i in range(1, 26)]
+        answer = {"choices": [{"message": {"content": json.dumps(
+            {"assignments": [{"index": 1, "genre": "dok"}]}
+        )}}]}
+        # chunk 1 succeeds, chunk 2 fails twice (transient, then gives up)
+        verdicts, calls = self._run(
+            items, posts=[answer, (503, "overloaded"), (503, "overloaded")]
+        )
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(len(verdicts), 1)
+        self.assertTrue(any("failed_chunks=1" in line for line in self.lines), self.lines)
+
+    def test_transient_answer_is_retried_once(self):
+        answer = {"choices": [{"message": {"content": json.dumps(
+            {"assignments": [{"index": 1, "genre": "dok"}]}
+        )}}]}
+        verdicts, calls = self._run(
+            [("Fragwürdige Doku - Teil 1", "")], posts=[(503, "overloaded"), answer]
+        )
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(len(verdicts), 1)
+        self.assertTrue(any(line.startswith("LLM GENRE RETRY:") for line in self.lines))
 
     def test_disabled_feature_makes_no_request(self):
         with patch.dict(os.environ, {"LLM_CHAT_MODEL": ""}):
