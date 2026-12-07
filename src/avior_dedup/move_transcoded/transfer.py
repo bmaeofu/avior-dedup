@@ -456,6 +456,12 @@ def run_transfer(
         for video_path, stem, _epg, _plot, target in weak:
             summary["weak"] += 1
             verdict = verdicts.get(normalize_name(stem))
+            if verdict is not None and verdict.genre in cfg.excluded_genres:
+                # the model recognized a film/show: those are never moved
+                summary["queued"] += 1
+                log(f"TRANSFER QUEUE: {video_path} (LLM: "
+                    f"'{verdict.genre}' — handled manually after scraping)")
+                continue
             if verdict is not None and verdict.genre != target.genre:
                 dst = os.path.join(cfg.tv_dir, cfg.genres[verdict.genre])
                 summary["llm_overridden"] += 1
@@ -482,6 +488,11 @@ def run_transfer(
 
         for video_path, stem, _epg, _plot in queued:
             verdict = verdicts.get(normalize_name(stem))
+            if verdict is not None and verdict.genre in cfg.excluded_genres:
+                summary["queued"] += 1
+                log(f"TRANSFER QUEUE: {video_path} (LLM: "
+                    f"'{verdict.genre}' — handled manually after scraping)")
+                continue
             if verdict is None:
                 summary["queued"] += 1
                 log(

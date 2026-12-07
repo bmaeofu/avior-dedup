@@ -107,8 +107,10 @@ class SuggestGenresTests(unittest.TestCase):
         user = body["messages"][1]["content"]
         self.assertIn("Fragwürdige Doku - Teil 1", user)
         self.assertIn("- dok:", user)
-        # excluded genres are never offered to the model
-        self.assertNotIn("- filme", user)
+        # excluded genres ARE offered: naming a film honestly beats forcing it
+        # into a series, and the caller keeps it in the queue
+        self.assertIn("- filme:", user)
+        self.assertIn("- unterhaltung:", user)
 
     def test_verdicts_are_cached_per_model(self):
         items = [("Fragwürdige Doku - Teil 1", "")]
@@ -117,6 +119,18 @@ class SuggestGenresTests(unittest.TestCase):
         verdicts, calls = self._run(items)
         self.assertEqual(calls, [])
         self.assertEqual([v.genre for v in verdicts.values()], ["dok"])
+
+    def test_excluded_genre_is_returned_as_a_verdict(self):
+        # the caller decides: films/shows are never moved but the answer is kept
+        answer = {"choices": [{"message": {"content": json.dumps(
+            {"assignments": [{"index": 1, "genre": "filme",
+                              "grund": "Spielfilm laut EPG"}]}
+        )}}]}
+        verdicts, _calls = self._run([("A Quiet Place Tag Eins", "")], posts=[answer])
+        key = llm_genre.normalize_name("A Quiet Place Tag Eins")
+        self.assertEqual(verdicts[key].genre, "filme")
+        self.assertEqual(verdicts[key].reason, "Spielfilm laut EPG")
+        self.assertTrue(any("-> filme — Spielfilm laut EPG" in line for line in self.lines))
 
     def test_unknown_genre_is_ignored(self):
         answer = {"choices": [{"message": {"content": json.dumps(
@@ -367,6 +381,14 @@ class WeakKeywordTests(unittest.TestCase):
         # EPG fields reach the model casefolded (same as the rule pipeline)
         self.assertIn("blasmusik und ch", user)
         self.assertIn("volksmusik", user)
+
+    def test_excluded_verdict_queues_a_weak_target(self):
+        self._write("Das große Konzert der Ländermusik.mkv")
+        summary, plan = self._run([{"index": 1, "genre": "filme"}])
+        self.assertEqual(summary["planned"], 0)
+        self.assertEqual(summary["queued"], 1)
+        self.assertEqual(plan, [])
+        self.assertTrue(any("LLM: 'filme'" in line for line in self.lines), self.lines)
 
     def test_strong_target_asks_no_llm(self):
         # an existing series dir is evidence, not a guess

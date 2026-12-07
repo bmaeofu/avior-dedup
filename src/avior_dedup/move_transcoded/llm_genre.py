@@ -56,6 +56,9 @@ Serie (krimi/dok/serien/musik), eine Einzelsendung ohne Serienbezug eher ihr \
 Sachgenre.
 - Eine Dokumentarserie ist "dok", auch wenn sie wie ein Spielfilm klingt. \
 "filme" nur bei einem echten Spielfilm/Fernsehfilm.
+- Nenne "filme" und "unterhaltung" ruhig dann, wenn sie zutreffen: solche \
+Aufnahmen werden NICHT verschoben, aber wir wollen den wahren Inhalt wissen, \
+statt sie in ein unpassendes Genre zu drängen.
 - Konzert, Oper, Ballett, Bigband, Jazz, Musikdokumentation → "musik".
 - Show, Quiz, Comedy, Kabarett, Talk → "unterhaltung".
 - Die EPG-Beschreibung (Plot) ist oft der einzige Hinweis auf eine \
@@ -377,13 +380,10 @@ def suggest_genres(
     if not settings.enabled():
         return {}
 
-    # Excluded genres (films) are processed manually after scraping: never
-    # offer them, so the model cannot route into a category the tool refuses
-    # to move.
-    offered = [
-        key for key in cfg.genres
-        if key in allowed and key not in cfg.excluded_genres
-    ]
+    # Excluded genres (films, shows) are offered as well: naming them is the
+    # honest answer and keeps the model from forcing a concert into "musik" or
+    # a film into a series. The caller keeps those recordings in the queue.
+    offered = [key for key in cfg.genres if key in allowed]
     if not offered:
         return {}
 

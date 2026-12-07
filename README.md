@@ -319,7 +319,9 @@ Recordings that no rule classifies land in the **review queue**. With a chat
 endpoint configured (`LLM_CHAT_BASE_URL` + `LLM_CHAT_MODEL`) one batched request
 asks a model for a genre per queued recording — not per file, and only for the
 leftovers, so a scan with clean rules never calls it. Verdicts are validated
-against the configured genres (excluded genres are never offered), logged as
+against the genres in the run's scope — films and shows included, so the model
+can name what a recording really is instead of forcing it into a concert — and
+logged as
 `LLM GENRE: …`, counted as `llm=N` in the summary and cached in
 `<config_dir>/move_transcoded/llm_genre_cache.json` (keyed by model, the short
 reason included), so a re-scan is stable and free. Delete that file to force
@@ -338,9 +340,12 @@ LLM GENRE SUMMARY: weak=1 queue_promoted=1 overridden=1 verdicts=2
 TRANSFER PLAN: … -> /media/tv/DokHD/DokHD5 (LLM genre 'dok' — Dokureihe laut EPG)
 ```
 
+A verdict in an excluded genre (`filme`, `unterhaltung`) is never moved: the
+run logs `TRANSFER QUEUE: … (LLM: 'filme' — handled manually after scraping)`,
+which is also the case for a weak keyword guess that the model calls a film.
 `LLM GENRE CACHE:` counts verdicts answered without a request, `REJECTED` names
-an answer outside the offered genres, `ERROR` an unusable answer (the recording
-stays queued), and the transfer summary repeats the counters as
+an answer outside the scope, `ERROR` an unusable answer (the recording stays
+queued), and the transfer summary repeats the counters as
 `llm=N weak=N llm_overridden=N`. Any failure — timeout, HTTP error, unusable answer —
 logs `LLM GENRE ERROR` and leaves the file in the queue.
 
