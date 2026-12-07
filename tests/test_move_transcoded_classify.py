@@ -8,6 +8,7 @@ from pathlib import Path
 from avior_dedup.move_transcoded.classify import (
     classify_organize,
     classify_transfer,
+    epg_description,
     epg_fields,
     epg_text,
     has_episode_marker,
@@ -557,6 +558,21 @@ class TestClassifyTransfer(unittest.TestCase):
         self.assertEqual(self.classify("Nemophelia", epg="info=spielfilm deutschland 2019").genre, "filme")
         self.assertEqual(self.classify("Terra Xplore - Fantasiewelten").genre, "dok")
         self.assertEqual(self.classify("11er Haus (3_5) - 1976 - 1980 Cordoba").genre, "serien")
+
+
+class TestEpgDescription(unittest.TestCase):
+    def test_description_line_is_extracted(self):
+        text = ("Title=Der Alte\ninfo=krimiserie zdf\n"
+                "Description=Ein Mord im Reihenhaus beschäftigt die Ermittler.\n")
+        self.assertEqual(
+            epg_description(text),
+            "Ein Mord im Reihenhaus beschäftigt die Ermittler.",
+        )
+
+    def test_missing_description_falls_back_to_the_whole_text(self):
+        # .log/.nfo fallbacks carry no EPG fields; the recorder log still helps
+        self.assertEqual(epg_description("Start Recording\nErrors: 0\n"),
+                         "Start Recording\nErrors: 0")
 
 
 class TestClassifyOrganize(unittest.TestCase):

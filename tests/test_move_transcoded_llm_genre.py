@@ -137,6 +137,16 @@ class SuggestGenresTests(unittest.TestCase):
         self.assertEqual(verdicts, {})
         self.assertTrue(any(line.startswith("LLM GENRE ERROR:") for line in self.lines))
 
+    def test_plot_text_is_sent_and_truncated(self):
+        long_plot = "wort " * 200
+        verdicts, calls = self._run([("Irgendwas - Folge 1", "info=x", long_plot)])
+        self.assertEqual(list(verdicts.values()), ["dok"])
+        user = calls[0]["payload"]["messages"][1]["content"]
+        self.assertIn('"beschreibung"', user)
+        sent = json.loads(user.split("Aufnahmen:\n", 1)[1].split("\n\nAntworte", 1)[0])
+        self.assertLessEqual(len(sent[0]["beschreibung"]), 400)
+        self.assertTrue(sent[0]["beschreibung"].startswith("wort wort"))
+
     def test_plain_index_map_shape_is_accepted(self):
         answer = {"choices": [{"message": {"content": '{"1": "serien"}'}}]}
         verdicts, _calls = self._run([("Irgendwas - Folge 1", "")], posts=[answer])
@@ -189,8 +199,11 @@ class WeakKeywordTests(unittest.TestCase):
         answers = list(posts or [_answer(assignments)])
         self.calls = 0
 
-        def fake_post(*_args, **_kwargs):
+        self.requests: list[dict] = []
+
+        def fake_post(_url, payload, _headers, _timeout):
             self.calls += 1
+            self.requests.append(payload)
             return 200, json.dumps(answers[min(self.calls - 1, len(answers) - 1)])
 
         with patch.object(llm_genre, "_http_post", fake_post):
@@ -238,6 +251,24 @@ class WeakKeywordTests(unittest.TestCase):
         self.assertEqual(summary["planned"], 0)
         self.assertEqual(summary["queued"], 1)
         self.assertEqual(plan, [])
+
+    def test_plot_description_reaches_the_model(self):
+        # the .txt Description= is often the only genre hint
+        # 'Sommerfest' matches no curated title rule, so the Info= keyword
+        # decides (weak) and the plot travels along as the deciding hint.
+        self._write("Sommerfest.mkv")
+        with open(os.path.join(self.source, "Sommerfest.txt"),
+                  "w", encoding="utf-8") as fh:
+            fh.write("Title=Sommerfest\n"
+                     "Info=Volksmusik\n"
+                     "Description=Aufzeichnung aus dem Festspielhaus mit "
+                     "Blasmusik und Chören.\n")
+        self._run([{"index": 1, "genre": "musik"}])
+        user = self.requests[0]["messages"][1]["content"]
+        self.assertIn("beschreibung", user)
+        # EPG fields reach the model casefolded (same as the rule pipeline)
+        self.assertIn("blasmusik und ch", user)
+        self.assertIn("volksmusik", user)
 
     def test_strong_target_asks_no_llm(self):
         # an existing series dir is evidence, not a guess

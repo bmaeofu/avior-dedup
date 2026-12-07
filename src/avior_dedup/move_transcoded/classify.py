@@ -74,6 +74,8 @@ def marker_series_name(stem: str) -> str | None:
 _TITLE_LINE_RE = re.compile(r"^Title=(.*)$", re.MULTILINE | re.IGNORECASE)
 _INFO_LINE_RE = re.compile(r"^Info=(.*)$", re.MULTILINE | re.IGNORECASE)
 
+_DESCRIPTION_LINE_RE = re.compile(r"^Description=(.*)$", re.MULTILINE | re.IGNORECASE)
+
 
 def _extract_title(text: str) -> str:
     """Value of the first 'Title=' line in a DVBviewer .txt (EPG event title)."""
@@ -86,6 +88,24 @@ def _extract_info(text: str) -> str:
     e.g. 'Spielfilm Deutschland 1997', 'Krimiserie ...', 'Wembley-Arena, 1979')."""
     m = _INFO_LINE_RE.search(text)
     return m.group(1).strip() if m else ""
+
+
+def epg_description(text: str) -> str:
+    """Plot text from a DVBviewer .txt: everything after ``Description=``.
+
+    Falls back to the whole read when no such line exists (a ``.log``/``.nfo``
+    fallback carries no EPG fields, but the recorder log is still a useful hint
+    for the genre). Casefolded by the caller's source text, like the other EPG
+    helpers.
+    """
+    match = _DESCRIPTION_LINE_RE.search(text)
+    if match is None:
+        return text.strip()
+    # The value follows '=' on the same line; longer plots continue on the
+    # following lines and belong to the description as well.
+    value = match.group(1).strip()
+    tail = text[match.end():].strip()
+    return f"{value}\n{tail}".strip() if tail else value
 
 
 def epg_fields(base_path: str) -> tuple[str, str, str]:

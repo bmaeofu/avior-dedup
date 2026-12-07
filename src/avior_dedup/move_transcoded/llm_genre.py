@@ -43,7 +43,8 @@ GENRE_MEANINGS: dict[str, str] = {
 SYSTEM_PROMPT = """\
 Du sortierst TV-Aufnahmen aus einem Transcode-Ordner in die Genre-Ordner einer \
 Mediathek. Eine Aufnahme ist genau ein Element der Liste: Dateiname (meist \
-"<Serientitel> - <Episodentitel>"), optional EPG-Titel und EPG-Beschreibung.
+"<Serientitel> - <Episodentitel>"), optional EPG-Metadaten und die \
+EPG-Beschreibung (Plot).
 
 Regeln:
 - Ordne jede Aufnahme GENAU EINEM Genre aus der vorgegebenen Genre-Liste zu.
@@ -56,6 +57,9 @@ Sachgenre.
 "filme" nur bei einem echten Spielfilm/Fernsehfilm.
 - Konzert, Oper, Ballett, Bigband, Jazz, Musikdokumentation → "musik".
 - Show, Quiz, Comedy, Kabarett, Talk → "unterhaltung".
+- Die EPG-Beschreibung (Plot) ist oft der einzige Hinweis auf eine \
+Dokureihe, ein Konzert oder eine Show — nutze sie, wenn der Dateiname \
+nichtssagend ist.
 - Erfinde keine Genres, keine Ordner, keine Seriennamen.
 
 Antworte AUSSCHLIESSLICH mit JSON in dieser Form, ohne Text davor oder danach:
@@ -269,12 +273,18 @@ def _genre_menu(allowed: Sequence[str]) -> str:
     return "\n".join(lines)
 
 
-def _user_message(items: Sequence[tuple[str, str]], allowed: Sequence[str]) -> str:
-    """``items`` is (stem, epg metadata) per queued recording."""
-    payload = [
-        {"index": index, "dateiname": stem, "epg": epg[:300]}
-        for index, (stem, epg) in enumerate(items, start=1)
-    ]
+def _user_message(items: Sequence[tuple[str, ...]], allowed: Sequence[str]) -> str:
+    """``items`` is (stem, epg metadata[, plot text]) per recording."""
+    payload = []
+    for index, item in enumerate(items, start=1):
+        stem, epg = item[0], item[1]
+        description = item[2] if len(item) > 2 else ""
+        payload.append({
+            "index": index,
+            "dateiname": stem,
+            "epg": epg[:300],
+            "beschreibung": description[:400],
+        })
     return (
         "Genre-Liste:\n"
         f"{_genre_menu(allowed)}\n\n"
@@ -285,7 +295,7 @@ def _user_message(items: Sequence[tuple[str, str]], allowed: Sequence[str]) -> s
 
 
 def suggest_genres(
-    items: Sequence[tuple[str, str]],
+    items: Sequence[tuple[str, ...]],
     cfg: Config,
     allowed: set[str],
     log: Callable[[str], None],
@@ -293,7 +303,8 @@ def suggest_genres(
 ) -> dict[str, str]:
     """Genre per queued recording: ``{normalized stem: genre}``.
 
-    ``items`` is (stem, epg metadata). Cached verdicts for the configured model
+    ``items`` is (stem, epg metadata, plot text); the third element is optional
+    so older callers keep working. Cached verdicts for the configured model
     answer first, so a re-scan asks nothing new; only the unresolved remainder
     goes out as ONE request. Returns ``{}`` when the feature is off or fails.
     """
@@ -315,14 +326,14 @@ def suggest_genres(
 
     cache = _load_cache(settings.model)
     verdicts: dict[str, str] = {}
-    pending: list[tuple[str, str]] = []
-    for stem, epg in items:
-        key = normalize_name(stem)
+    pending: list[tuple[str, ...]] = []
+    for item in items:
+        key = normalize_name(item[0])
         cached = cache.get(key)
         if cached in offered:
             verdicts[key] = cached
         else:
-            pending.append((stem, epg))
+            pending.append(tuple(item))
     if not pending:
         log(f"LLM GENRE: {len(verdicts)} verdict(s) from cache ({settings.model})")
         return verdicts

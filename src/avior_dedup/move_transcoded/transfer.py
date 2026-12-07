@@ -20,6 +20,7 @@ from .classify import (
     Target,
     classify_organize,
     classify_transfer,
+    epg_description,
     epg_fields,
     has_episode_marker,
     marker_series_name,
@@ -322,9 +323,9 @@ def run_transfer(
     # set of repeated titles (series without numeric episode markers)
     title_counts: Counter[str] = Counter()
     pending: list[tuple[str, str, str, str, str]] = []
-    queued: list[tuple[str, str, str]] = []
+    queued: list[tuple[str, str, str, str]] = []
     # keyword-only genre guesses: the LLM gets a second opinion before planning
-    weak: list[tuple[str, str, str, Target]] = []
+    weak: list[tuple[str, str, str, str, Target]] = []
 
     for source in cfg.active_sources:
         sub = cfg.source_dirs.get(source, "")
@@ -428,13 +429,13 @@ def run_transfer(
             if target.kind == "queue":
                 # no rule matched: the LLM fallback gets one batched chance
                 # further down; without a verdict the file stays in the source.
-                queued.append((video_path, stem, epg))
+                queued.append((video_path, stem, epg, epg_description(text)))
                 continue
 
             if target.confidence == "weak":
                 # only a keyword heuristic decided this genre — confirm it with
                 # the LLM instead of trusting the substring match.
-                weak.append((video_path, stem, epg, target))
+                weak.append((video_path, stem, epg, epg_description(text), target))
                 continue
 
             dst = target.dst_dir
@@ -445,11 +446,13 @@ def run_transfer(
         # ONE batched request for everything the rules could not classify AND
         # for every keyword-only genre guess; cached verdicts answer re-scans
         # without any request.
-        candidates = [(stem, epg) for _path, stem, epg in queued]
-        candidates += [(stem, epg) for _path, stem, epg, _target in weak]
+        candidates = [(stem, epg, plot) for _path, stem, epg, plot in queued]
+        candidates += [
+            (stem, epg, plot) for _path, stem, epg, plot, _target in weak
+        ]
         verdicts = suggest_genres(candidates, cfg, scope, log)
 
-        for video_path, stem, epg, target in weak:
+        for video_path, stem, _epg, _plot, target in weak:
             summary["weak"] += 1
             genre = verdicts.get(normalize_name(stem))
             if genre is not None and genre != target.genre:
@@ -474,7 +477,7 @@ def run_transfer(
             summary["planned"] += 1
             log(f"TRANSFER PLAN: {video_path} -> {dst} ({reason})")
 
-        for video_path, stem, epg in queued:
+        for video_path, stem, _epg, _plot in queued:
             genre = verdicts.get(normalize_name(stem))
             if genre is None:
                 summary["queued"] += 1
