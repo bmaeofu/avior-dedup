@@ -1,0 +1,195 @@
+"""Tests for the LLM genre fallback: settings, prompt contract, parsing, cache."""
+
+from __future__ import annotations
+
+import json
+import os
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from avior_dedup.move_transcoded import llm_genre
+from avior_dedup.move_transcoded.config import Config
+from avior_dedup.move_transcoded.transfer import run_transfer
+
+CHAT_ANSWER = {
+    "choices": [
+        {"message": {"content": json.dumps({"assignments": [{"index": 1, "genre": "dok"}]})}}
+    ]
+}
+
+ENV = {
+    "LLM_CHAT_API": "openai",
+    "LLM_CHAT_BASE_URL": "https://example.test/v1beta/openai",
+    "LLM_CHAT_MODEL": "gemini-3.5-flash-lite",
+    "LLM_CHAT_API_KEY": "test-key",
+    "LLM_CHAT_REASONING_EFFORT": "none",
+    "LLM_CHAT_RESULT_CHARS": "4000",
+    "LLM_CHAT_TIMEOUT_SECONDS": "15",
+    "LLM_CHAT_SLOW_TIMEOUT_SECONDS": "45",
+}
+
+
+class SettingsTests(unittest.TestCase):
+    def test_disabled_without_base_url_or_model(self):
+        self.assertFalse(llm_genre.Settings.from_env({}).enabled())
+        self.assertFalse(
+            llm_genre.Settings.from_env({"LLM_CHAT_BASE_URL": "http://x"}).enabled()
+        )
+        self.assertTrue(llm_genre.Settings.from_env(ENV).enabled())
+
+    def test_defaults_and_overrides(self):
+        settings = llm_genre.Settings.from_env(ENV)
+        self.assertEqual(settings.api, "openai")
+        self.assertEqual(settings.reasoning, "none")
+        self.assertEqual(settings.timeout, 15.0)
+        self.assertEqual(settings.slow_timeout, 45.0)
+        self.assertEqual(settings.result_chars, 4000)
+        self.assertIsNone(settings.num_ctx)
+
+        custom = llm_genre.Settings.from_env(
+            {**ENV, "LLM_CHAT_API": "Ollama", "LLM_CHAT_NUM_CTX": "8192",
+             "LLM_CHAT_TIMEOUT_SECONDS": "7"}
+        )
+        self.assertEqual(custom.api, "ollama")
+        self.assertEqual(custom.num_ctx, 8192)
+        self.assertEqual(custom.timeout, 7.0)
+
+
+class SuggestGenresTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.env = patch.dict(os.environ, {
+            "AVIOR_DEDUP_CONFIG_DIR": self.tmp.name, **ENV,
+        })
+        self.env.start()
+        self.addCleanup(self.env.stop)
+        from avior_dedup import config as app_config
+
+        app_config.reload()
+        app_config._CONFIG_DIR = None
+        self.addCleanup(setattr, app_config, "_CONFIG_DIR", None)
+        self.cfg = Config(media_root=os.path.join(self.tmp.name, "media"))
+        self.lines: list[str] = []
+
+    def _run(self, items, posts=None):
+        posts = posts if posts is not None else [CHAT_ANSWER]
+        calls: list[dict] = []
+
+        def fake_post(url, payload, headers, timeout):
+            calls.append({"url": url, "payload": payload, "headers": headers,
+                          "timeout": timeout})
+            answer = posts[min(len(calls) - 1, len(posts) - 1)]
+            if isinstance(answer, tuple):
+                return answer
+            return 200, json.dumps(answer)
+
+        with patch.object(llm_genre, "_http_post", fake_post):
+            verdicts = llm_genre.suggest_genres(
+                items, self.cfg, set(self.cfg.genres), self.lines.append
+            )
+        return verdicts, calls
+
+    def test_verdict_is_applied_and_request_carries_the_genre_menu(self):
+        verdicts, calls = self._run(
+            [("Fragwürdige Doku - Teil 1", "info=dokureihe zdf 2024")]
+        )
+        self.assertEqual(verdicts, {llm_genre.normalize_name("Fragwürdige Doku - Teil 1"): "dok"})
+        self.assertEqual(len(calls), 1)
+        body = calls[0]["payload"]
+        self.assertEqual(calls[0]["url"], "https://example.test/v1beta/openai/chat/completions")
+        self.assertEqual(calls[0]["headers"]["Authorization"], "Bearer test-key")
+        self.assertEqual(body["temperature"], 0)
+        self.assertEqual(body["reasoning_effort"], "none")
+        user = body["messages"][1]["content"]
+        self.assertIn("Fragwürdige Doku - Teil 1", user)
+        self.assertIn("- dok:", user)
+        # excluded genres are never offered to the model
+        self.assertNotIn("- filme", user)
+
+    def test_verdicts_are_cached_per_model(self):
+        items = [("Fragwürdige Doku - Teil 1", "")]
+        self._run(items)
+        # second call must not hit the API again
+        verdicts, calls = self._run(items)
+        self.assertEqual(calls, [])
+        self.assertEqual(list(verdicts.values()), ["dok"])
+
+    def test_unknown_genre_is_ignored(self):
+        answer = {"choices": [{"message": {"content": json.dumps(
+            {"assignments": [{"index": 1, "genre": "spielshow"}]}
+        )}}]}
+        verdicts, _calls = self._run([("Irgendwas - Folge 1", "")], posts=[answer])
+        self.assertEqual(verdicts, {})
+        self.assertFalse(any(line.startswith("LLM GENRE:") for line in self.lines))
+
+    def test_http_error_keeps_the_queue_and_does_not_raise(self):
+        verdicts, _calls = self._run(
+            [("Irgendwas - Folge 1", "")], posts=[(500, "boom")]
+        )
+        self.assertEqual(verdicts, {})
+        self.assertTrue(any(line.startswith("LLM GENRE ERROR:") for line in self.lines))
+
+    def test_unparsable_answer_is_tolerated(self):
+        answer = {"choices": [{"message": {"content": "Keine Ahnung, eher Doku?"}}]}
+        verdicts, _calls = self._run([("Irgendwas - Folge 1", "")], posts=[answer])
+        self.assertEqual(verdicts, {})
+        self.assertTrue(any(line.startswith("LLM GENRE ERROR:") for line in self.lines))
+
+    def test_plain_index_map_shape_is_accepted(self):
+        answer = {"choices": [{"message": {"content": '{"1": "serien"}'}}]}
+        verdicts, _calls = self._run([("Irgendwas - Folge 1", "")], posts=[answer])
+        self.assertEqual(list(verdicts.values()), ["serien"])
+
+    def test_disabled_feature_makes_no_request(self):
+        with patch.dict(os.environ, {"LLM_CHAT_MODEL": ""}):
+            verdicts, calls = self._run([("Irgendwas - Folge 1", "")])
+        self.assertEqual(verdicts, {})
+        self.assertEqual(calls, [])
+
+
+class TransferIntegrationTests(unittest.TestCase):
+    def test_queued_recording_is_planned_by_the_llm_verdict(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        media = os.path.join(tmp.name, "media")
+        source = os.path.join(media, "transcoded", "HD720")
+        os.makedirs(source)
+        os.makedirs(os.path.join(media, "tv", "KrimiHD"))
+        os.makedirs(os.path.join(media, "tv", "SerienHD"))
+        open(os.path.join(source, "Fragwürdige Doku - Teil 1.mkv"), "w").close()
+
+        cfg = Config(media_root=media)
+        env = patch.dict(os.environ, {
+            "AVIOR_DEDUP_CONFIG_DIR": tmp.name, **ENV,
+        })
+        env.start()
+        self.addCleanup(env.stop)
+
+        lines: list[str] = []
+        with patch.object(
+            llm_genre, "_http_post",
+            lambda *args, **kwargs: (200, json.dumps(CHAT_ANSWER)),
+        ):
+            summary = run_transfer(
+                cfg, lines.append, os.path.join(media, "moveplan.txt"), set(cfg.genres)
+            )
+
+        self.assertEqual(summary["llm"], 1)
+        self.assertEqual(summary["planned"], 1)
+        self.assertEqual(summary["queued"], 0)
+        plan = [
+            line.strip()
+            for line in open(os.path.join(media, "moveplan.txt"), encoding="utf-8")
+            if "|" in line and not line.startswith("#")
+        ]
+        self.assertEqual(len(plan), 1)
+        self.assertTrue(plan[0].endswith(os.path.join("DokHD", "DokHD5")) or
+                        plan[0].endswith("DokHD"), plan[0])
+        self.assertTrue(any("LLM GENRE: Fragwürdige Doku - Teil 1 -> dok" in line
+                            for line in lines), lines)
+
+
+if __name__ == "__main__":
+    unittest.main()

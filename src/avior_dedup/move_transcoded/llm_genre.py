@@ -1,0 +1,355 @@
+"""LLM fallback: let a chat model pick the genre of otherwise unclassifiable recordings.
+
+The rule pipeline (existing series dirs -> known_series -> episode markers ->
+EPG title rules -> EPG genre words -> filename keywords) is deterministic and
+decides almost everything; whatever is left lands in the review queue. When a
+chat endpoint is configured (``LLM_CHAT_*``), ONE batched request asks for a
+genre per queued recording. The answers are validated against the configured
+genres and cached in the module config dir, so re-scans stay stable and cheap.
+
+Nothing in here may break a run: every failure logs and yields no verdicts,
+which keeps the queue as the safe fallback.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import socket
+import urllib.error
+import urllib.request
+from dataclasses import dataclass
+from typing import Any, Callable, Sequence
+
+from .config import Config, module_data_dir
+from .series import normalize_name
+
+CACHE_NAME = "llm_genre_cache.json"
+UNKNOWN = "unknown"
+
+# What each genre means for the model. Only genres that may actually be planned
+# are offered (excluded genres such as films are handled manually after
+# scraping and never offered, so the model cannot route into them).
+GENRE_MEANINGS: dict[str, str] = {
+    "krimi": "Krimi-/Thriller-/Ermittlerserie (Tatort, SOKO, Polizeiruf, Mord …)",
+    "serien": "fiktionale Serie, die in keine andere Kategorie passt "
+              "(Drama, Familienserie, Sitcom, Arztserie)",
+    "dok": "Dokumentation, Reportage, Wissen, Natur, Geschichte, Wissenschaft",
+    "musik": "Konzert, Oper, Ballett, Bigband, Jazz, Musiksendung",
+    "unterhaltung": "Show, Quiz, Comedy, Kabarett, Talk, Reality",
+    "filme": "Spielfilm / Fernsehfilm / Kinofilm",
+}
+
+SYSTEM_PROMPT = """\
+Du sortierst TV-Aufnahmen aus einem Transcode-Ordner in die Genre-Ordner einer \
+Mediathek. Eine Aufnahme ist genau ein Element der Liste: Dateiname (meist \
+"<Serientitel> - <Episodentitel>"), optional EPG-Titel und EPG-Beschreibung.
+
+Regeln:
+- Ordne jede Aufnahme GENAU EINEM Genre aus der vorgegebenen Genre-Liste zu.
+- Passt keine Kategorie sicher, antworte "unknown". Raten ist verboten; \
+"unknown" ist ein korrektes Ergebnis.
+- Richte dich am Format der Aufnahme aus: eine Serie mit Episodentitel ist eine \
+Serie (krimi/dok/serien/musik), eine Einzelsendung ohne Serienbezug eher ihr \
+Sachgenre.
+- Eine Dokumentarserie ist "dok", auch wenn sie wie ein Spielfilm klingt. \
+"filme" nur bei einem echten Spielfilm/Fernsehfilm.
+- Konzert, Oper, Ballett, Bigband, Jazz, Musikdokumentation → "musik".
+- Show, Quiz, Comedy, Kabarett, Talk → "unterhaltung".
+- Erfinde keine Genres, keine Ordner, keine Seriennamen.
+
+Antworte AUSSCHLIESSLICH mit JSON in dieser Form, ohne Text davor oder danach:
+{"assignments": [{"index": 1, "genre": "dok"}]}
+Genau ein Eintrag pro Element der Liste, "genre" ist ein Wert der Genre-Liste \
+oder "unknown"."""
+
+
+@dataclass
+class Settings:
+    """``LLM_CHAT_*`` environment contract (shared with avior-mediamanagement)."""
+
+    api: str = "openai"
+    base_url: str = ""
+    model: str = ""
+    api_key: str = ""
+    num_ctx: int | None = None
+    reasoning: str = ""
+    timeout: float = 15.0
+    slow_timeout: float = 45.0
+    result_chars: int = 4000
+
+    def enabled(self) -> bool:
+        return bool(self.base_url.strip() and self.model.strip())
+
+    @classmethod
+    def from_env(cls, env: dict[str, str] | None = None) -> "Settings":
+        source = os.environ if env is None else env
+
+        def text(name: str) -> str:
+            return (source.get(f"LLM_CHAT_{name}") or "").strip()
+
+        def number(name: str, default: float) -> float:
+            raw = text(name)
+            if not raw:
+                return default
+            try:
+                return float(raw)
+            except ValueError:
+                return default
+
+        num_ctx_raw = text("NUM_CTX")
+        try:
+            num_ctx = int(num_ctx_raw) if num_ctx_raw else None
+        except ValueError:
+            num_ctx = None
+        return cls(
+            api=(text("API") or "openai").lower(),
+            base_url=text("BASE_URL"),
+            model=text("MODEL"),
+            api_key=text("API_KEY"),
+            num_ctx=num_ctx,
+            reasoning=text("REASONING_EFFORT").lower(),
+            timeout=number("TIMEOUT_SECONDS", 15.0),
+            slow_timeout=number("SLOW_TIMEOUT_SECONDS", 45.0),
+            result_chars=int(number("RESULT_CHARS", 4000)),
+        )
+
+
+def _cache_path() -> str:
+    return str(module_data_dir() / CACHE_NAME)
+
+
+def _load_cache(model: str) -> dict[str, str]:
+    """Cached verdicts for THIS model; a model change invalidates them."""
+    try:
+        with open(_cache_path(), encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict) or data.get("model") != model:
+        return {}
+    entries = data.get("genres")
+    return {k: v for k, v in entries.items() if isinstance(k, str) and isinstance(v, str)} \
+        if isinstance(entries, dict) else {}
+
+
+def _store_cache(model: str, entries: dict[str, str]) -> None:
+    path = _cache_path()
+    try:
+        temporary = path + ".tmp"
+        with open(temporary, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump({"model": model, "genres": entries}, fh, ensure_ascii=False,
+                      indent=1, sort_keys=True)
+            fh.write("\n")
+        os.replace(temporary, path)
+    except OSError:
+        # A read-only config dir must not break the run; the next scan simply
+        # asks again.
+        pass
+
+
+def _endpoint_base(settings: Settings) -> str:
+    base = settings.base_url.rstrip("/")
+    if settings.api == "ollama":
+        # The native API lives one level above /v1: both forms are accepted so
+        # a base URL can be shared with the OpenAI-compatible path.
+        return base[: -len("/v1")] if base.endswith("/v1") else base
+    if base.count("/") <= 2:  # "http://host:11434" carries no path
+        return base + "/v1"
+    return base
+
+
+def _http_post(url: str, payload: dict[str, Any], headers: dict[str, str],
+               timeout: float) -> tuple[int, str]:
+    """POST JSON and return (status, body). Module-level so tests can stub it."""
+    data = json.dumps(payload).encode("utf-8")
+    request = urllib.request.Request(
+        url, data=data, method="POST",
+        headers={"Content-Type": "application/json", **headers},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return response.status, response.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as exc:
+        return exc.code, exc.read().decode("utf-8", "replace")
+
+
+def _post_with_timeouts(url: str, payload: dict[str, Any], headers: dict[str, str],
+                        settings: Settings) -> tuple[int, str]:
+    """One request; a slow model gets a single retry with the long timeout."""
+    try:
+        return _http_post(url, payload, headers, settings.timeout)
+    except (socket.timeout, TimeoutError):
+        if settings.slow_timeout <= settings.timeout:
+            raise
+        return _http_post(url, payload, headers, settings.slow_timeout)
+
+
+def _ask(settings: Settings, messages: Sequence[dict[str, str]]) -> str:
+    """One chat turn; returns the assistant text (or raises)."""
+    headers = {"Authorization": f"Bearer {settings.api_key}"} if settings.api_key else {}
+    if settings.api == "ollama":
+        options: dict[str, Any] = {"temperature": 0}
+        if settings.num_ctx:
+            options["num_ctx"] = settings.num_ctx
+        payload: dict[str, Any] = {
+            "model": settings.model,
+            "messages": list(messages),
+            "stream": False,
+            "options": options,
+        }
+        if settings.reasoning:
+            # Native Ollama knows only on/off; "none" is the off switch.
+            payload["think"] = settings.reasoning != "none"
+        status, body = _post_with_timeouts(
+            _endpoint_base(settings) + "/api/chat", payload, headers, settings
+        )
+        if status >= 400:
+            raise RuntimeError(f"HTTP {status}: {body[:300]}")
+        return str(json.loads(body)["message"].get("content") or "")
+
+    payload = {
+        "model": settings.model,
+        "messages": list(messages),
+        "temperature": 0,
+    }
+    if settings.reasoning:
+        payload["reasoning_effort"] = settings.reasoning
+    status, body = _post_with_timeouts(
+        _endpoint_base(settings) + "/chat/completions", payload, headers, settings
+    )
+    if status == 400 and "reasoning_effort" in payload:
+        # The field is our own addition and optional; Google rejects the OpenAI
+        # spelling with a bare "invalid argument", so any 400 drops it.
+        payload.pop("reasoning_effort", None)
+        status, body = _post_with_timeouts(
+            _endpoint_base(settings) + "/chat/completions", payload, headers, settings
+        )
+    if status >= 400:
+        raise RuntimeError(f"HTTP {status}: {body[:300]}")
+    return str(json.loads(body)["choices"][0]["message"].get("content") or "")
+
+
+def _parse_assignments(text: str, count: int) -> dict[int, str]:
+    """Lenient JSON parsing: accept the documented shape and a plain index map."""
+    cleaned = text.strip()
+    if cleaned.startswith("```"):
+        cleaned = cleaned.strip("`")
+        cleaned = cleaned.split("\n", 1)[1] if "\n" in cleaned else cleaned
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    if start < 0 or end <= start:
+        raise ValueError("no JSON object in the answer")
+    data = json.loads(cleaned[start:end + 1])
+    if not isinstance(data, dict):
+        raise ValueError("answer is not a JSON object")
+
+    result: dict[int, str] = {}
+    assignments = data.get("assignments")
+    if isinstance(assignments, list):
+        for item in assignments:
+            if not isinstance(item, dict):
+                continue
+            index, genre = item.get("index"), item.get("genre")
+            if isinstance(index, int) and isinstance(genre, str):
+                result[index] = genre.strip().lower()
+    if not result:
+        # Fallback shape: {"1": "dok", "2": "unknown"}
+        for key, value in data.items():
+            if isinstance(key, str) and key.isdigit() and isinstance(value, str):
+                result[int(key)] = value.strip().lower()
+    return {index: genre for index, genre in result.items() if 1 <= index <= count}
+
+
+def _genre_menu(allowed: Sequence[str]) -> str:
+    lines = []
+    for key in allowed:
+        meaning = GENRE_MEANINGS.get(key)
+        lines.append(f"- {key}: {meaning}" if meaning else f"- {key}")
+    return "\n".join(lines)
+
+
+def _user_message(items: Sequence[tuple[str, str]], allowed: Sequence[str]) -> str:
+    """``items`` is (stem, epg metadata) per queued recording."""
+    payload = [
+        {"index": index, "dateiname": stem, "epg": epg[:300]}
+        for index, (stem, epg) in enumerate(items, start=1)
+    ]
+    return (
+        "Genre-Liste:\n"
+        f"{_genre_menu(allowed)}\n\n"
+        "Aufnahmen:\n"
+        f"{json.dumps(payload, ensure_ascii=False, indent=1)}\n\n"
+        "Antworte mit dem JSON-Objekt aus der Anweisung."
+    )
+
+
+def suggest_genres(
+    items: Sequence[tuple[str, str]],
+    cfg: Config,
+    allowed: set[str],
+    log: Callable[[str], None],
+    settings: Settings | None = None,
+) -> dict[str, str]:
+    """Genre per queued recording: ``{normalized stem: genre}``.
+
+    ``items`` is (stem, epg metadata). Cached verdicts for the configured model
+    answer first, so a re-scan asks nothing new; only the unresolved remainder
+    goes out as ONE request. Returns ``{}`` when the feature is off or fails.
+    """
+    if not items:
+        return {}
+    settings = settings or Settings.from_env()
+    if not settings.enabled():
+        return {}
+
+    # Excluded genres (films) are processed manually after scraping: never
+    # offer them, so the model cannot route into a category the tool refuses
+    # to move.
+    offered = [
+        key for key in cfg.genres
+        if key in allowed and key not in cfg.excluded_genres
+    ]
+    if not offered:
+        return {}
+
+    cache = _load_cache(settings.model)
+    verdicts: dict[str, str] = {}
+    pending: list[tuple[str, str]] = []
+    for stem, epg in items:
+        key = normalize_name(stem)
+        cached = cache.get(key)
+        if cached in offered:
+            verdicts[key] = cached
+        else:
+            pending.append((stem, epg))
+    if not pending:
+        log(f"LLM GENRE: {len(verdicts)} verdict(s) from cache ({settings.model})")
+        return verdicts
+
+    try:
+        answer = _ask(
+            settings,
+            [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": _user_message(pending, offered)},
+            ],
+        )
+        if len(answer) > settings.result_chars:
+            answer = answer[: settings.result_chars]
+        assignments = _parse_assignments(answer, len(pending))
+    except Exception as exc:  # noqa: BLE001 - the queue is the safe fallback
+        log(f"LLM GENRE ERROR: {exc} — {len(pending)} recording(s) stay in the queue")
+        return {}
+
+    for index, genre in assignments.items():
+        if genre not in offered:
+            continue
+        stem = pending[index - 1][0]
+        key = normalize_name(stem)
+        verdicts[key] = genre
+        cache[key] = genre
+        log(f"LLM GENRE: {stem} -> {genre} ({settings.model})")
+    _store_cache(settings.model, dict(cache))
+    return verdicts
+

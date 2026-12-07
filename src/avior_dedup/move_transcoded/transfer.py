@@ -28,6 +28,7 @@ from .classify import (
 from .config import Config
 from .mover import move_set, strip_to_stem
 from .pool import PoolIndex
+from .llm_genre import suggest_genres
 from .series import discover_series_dirs, known_series_index, normalize_name, pick_canonical_spelling
 
 VIDEO_ENDS = (".mkv", ".mp4")
@@ -314,12 +315,14 @@ def run_transfer(
         pool = build_pool(cfg, log)
 
     summary = {"scanned": 0, "planned": 0, "queued": 0, "skipped": 0,
-               "excluded": 0, "out_of_scope": 0, "errors": 0, "by_kind": {}}
+               "excluded": 0, "out_of_scope": 0, "errors": 0, "llm": 0,
+               "by_kind": {}}
     plan_lines: list[str] = []
     # two-pass: first collect EPG titles per video, then classify with the
     # set of repeated titles (series without numeric episode markers)
     title_counts: Counter[str] = Counter()
     pending: list[tuple[str, str, str, str, str]] = []
+    queued: list[tuple[str, str, str]] = []
 
     for source in cfg.active_sources:
         sub = cfg.source_dirs.get(source, "")
@@ -421,16 +424,36 @@ def run_transfer(
                 continue
 
             if target.kind == "queue":
-                # unclassified files stay in the source dir: after fixing the
-                # keyword rules in config.yaml, a re-run reclassifies them.
-                summary["queued"] += 1
-                log(f"TRANSFER QUEUE: {video_path} (reason={target.reason}) — left in source; re-run after config keyword fixes")
+                # no rule matched: the LLM fallback gets one batched chance
+                # further down; without a verdict the file stays in the source.
+                queued.append((video_path, stem, epg))
                 continue
 
             dst = target.dst_dir
             plan_lines.append(f"{video_path}|{dst}")
             summary["planned"] += 1
             log(f"TRANSFER PLAN: {video_path} -> {dst} ({target.reason})")
+    if queued:
+        # ONE batched request for everything the rules could not classify;
+        # cached verdicts answer re-scans without any request.
+        verdicts = suggest_genres(
+            [(stem, epg) for _path, stem, epg in queued], cfg, scope, log
+        )
+        for video_path, stem, epg in queued:
+            genre = verdicts.get(normalize_name(stem))
+            if genre is None:
+                summary["queued"] += 1
+                log(
+                    f"TRANSFER QUEUE: {video_path} (no rule matched) — left in "
+                    "source; re-run after config/LLM fixes"
+                )
+                continue
+            dst = os.path.join(cfg.tv_dir, cfg.genres[genre])
+            plan_lines.append(f"{video_path}|{dst}")
+            summary["planned"] += 1
+            summary["llm"] += 1
+            log(f"TRANSFER PLAN: {video_path} -> {dst} (LLM genre '{genre}')")
+
     classify_finished = time.perf_counter()
     log(f"TRANSFER TIMING: classification={classify_finished - scan_finished:.3f}s total={classify_finished - started:.3f}s")
 
@@ -444,7 +467,7 @@ def run_transfer(
         f"TRANSFER SUMMARY: scanned={summary['scanned']} planned={summary['planned']} "
         f"queued={summary['queued']} skipped={summary['skipped']} "
         f"excluded={summary['excluded']} out_of_scope={summary['out_of_scope']} "
-        f"errors={summary['errors']} by_kind={summary['by_kind']}"
+        f"errors={summary['errors']} llm={summary['llm']} by_kind={summary['by_kind']}"
     )
     log(f"TRANSFER TIMING: total={time.perf_counter() - started:.3f}s")
     return summary

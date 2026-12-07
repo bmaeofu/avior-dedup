@@ -234,6 +234,11 @@ docker compose up -d
 | `OLLAMA_REASONING_EFFORT`, `OLLAMA_NUM_CTX` | – | Add Rating LLM request options |
 | `TRAKT_KEY` | – | Optional, passed through by the library |
 | `AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG` | `/config/move_transcoded/config.yaml` | Optional override of the Move Transcoded config path; leave unset in the stack so the bundled default is seeded |
+| `LLM_CHAT_BASE_URL`, `LLM_CHAT_MODEL` | – | Enable the Move Transcoded LLM genre fallback for recordings no rule classifies |
+| `LLM_CHAT_API` | `openai` | `openai` posts to `/chat/completions`, `ollama` to the native `/api/chat` |
+| `LLM_CHAT_API_KEY` | – | Bearer token of an OpenAI-compatible host (Gemini AI Studio); a local Ollama needs none |
+| `LLM_CHAT_NUM_CTX`, `LLM_CHAT_REASONING_EFFORT` | – | Per-request context (native Ollama only) and thinking budget (`none` … `high`) |
+| `LLM_CHAT_TIMEOUT_SECONDS`, `LLM_CHAT_SLOW_TIMEOUT_SECONDS`, `LLM_CHAT_RESULT_CHARS` | `15`, `45`, `4000` | First attempt, one retry for a slow model, and the answer cut-off |
 
 Build-time only, set in the Komodo build configuration rather than the stack
 environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.0.81`, shown
@@ -299,8 +304,17 @@ known_series:            # 'Name: genre' creates '<genre root>/Name'
 ```
 
 The mapping is hand-maintained (Config page → *Bekannte Serien*, `Name = genre`
-per line); a plain name list is accepted too. Unmatched single recordings still
-fall back to the review queue instead of inventing a directory.
+per line); a plain name list is accepted too.
+
+Recordings that no rule classifies land in the **review queue**. With a chat
+endpoint configured (`LLM_CHAT_BASE_URL` + `LLM_CHAT_MODEL`) one batched request
+asks a model for a genre per queued recording — not per file, and only for the
+leftovers, so a scan with clean rules never calls it. Verdicts are validated
+against the configured genres (excluded genres are never offered), logged as
+`LLM GENRE: …`, counted as `llm=N` in the summary and cached in
+`<config_dir>/move_transcoded/llm_genre_cache.json` (keyed by model), so a
+re-scan is stable and free. Any failure — timeout, HTTP error, unusable answer —
+logs `LLM GENRE ERROR` and leaves the file in the queue.
 
 On start the directory is migrated once from the old flat layout (configs
 move into their module folder) and missing bundled defaults are copied in.
