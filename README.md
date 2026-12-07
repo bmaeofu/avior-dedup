@@ -321,9 +321,27 @@ asks a model for a genre per queued recording — not per file, and only for the
 leftovers, so a scan with clean rules never calls it. Verdicts are validated
 against the configured genres (excluded genres are never offered), logged as
 `LLM GENRE: …`, counted as `llm=N` in the summary and cached in
-`<config_dir>/move_transcoded/llm_genre_cache.json` (keyed by model), so a
-re-scan is stable and free. Delete that file to force fresh verdicts (e.g. after
-changing the prompt); a model change invalidates it automatically. Any failure — timeout, HTTP error, unusable answer —
+`<config_dir>/move_transcoded/llm_genre_cache.json` (keyed by model, the short
+reason included), so a re-scan is stable and free. Delete that file to force
+fresh verdicts (e.g. after changing the prompt); a model change invalidates it
+automatically.
+
+The run log documents every step, so the quality can be judged without the UI:
+
+```
+LLM GENRE REQUEST: items=3 model=gemini-3.5-flash-lite api=openai genres=[krimi, serien, dok, musik]
+LLM GENRE: Wilde Wälder -> dok — Dokumentation über den Böhmerwald (gemini-3.5-flash-lite)
+LLM GENRE UNKNOWN: Sommerfest 2024 — Titel nennt weder Serie noch Genre (stays in the queue)
+LLM GENRE OVERRIDE: Das große Konzert: keyword rule 'musik' -> dok — Blasmusik-Doku
+LLM GENRE RESPONSE: 4.32s, answers=3 verdicts=2 unknown=1 model=gemini-3.5-flash-lite
+LLM GENRE SUMMARY: weak=1 queue_promoted=1 overridden=1 verdicts=2
+TRANSFER PLAN: … -> /media/tv/DokHD/DokHD5 (LLM genre 'dok' — Dokureihe laut EPG)
+```
+
+`LLM GENRE CACHE:` counts verdicts answered without a request, `REJECTED` names
+an answer outside the offered genres, `ERROR` an unusable answer (the recording
+stays queued), and the transfer summary repeats the counters as
+`llm=N weak=N llm_overridden=N`. Any failure — timeout, HTTP error, unusable answer —
 logs `LLM GENRE ERROR` and leaves the file in the queue.
 
 On start the directory is migrated once from the old flat layout (configs

@@ -95,7 +95,8 @@ class SuggestGenresTests(unittest.TestCase):
         verdicts, calls = self._run(
             [("Fragwürdige Doku - Teil 1", "info=dokureihe zdf 2024")]
         )
-        self.assertEqual(verdicts, {llm_genre.normalize_name("Fragwürdige Doku - Teil 1"): "dok"})
+        key = llm_genre.normalize_name("Fragwürdige Doku - Teil 1")
+        self.assertEqual(verdicts[key].genre, "dok")
         self.assertEqual(len(calls), 1)
         body = calls[0]["payload"]
         self.assertEqual(calls[0]["url"], "https://example.test/v1beta/openai/chat/completions")
@@ -114,7 +115,7 @@ class SuggestGenresTests(unittest.TestCase):
         # second call must not hit the API again
         verdicts, calls = self._run(items)
         self.assertEqual(calls, [])
-        self.assertEqual(list(verdicts.values()), ["dok"])
+        self.assertEqual([v.genre for v in verdicts.values()], ["dok"])
 
     def test_unknown_genre_is_ignored(self):
         answer = {"choices": [{"message": {"content": json.dumps(
@@ -140,7 +141,7 @@ class SuggestGenresTests(unittest.TestCase):
     def test_plot_text_is_sent_and_truncated(self):
         long_plot = "wort " * 200
         verdicts, calls = self._run([("Irgendwas - Folge 1", "info=x", long_plot)])
-        self.assertEqual(list(verdicts.values()), ["dok"])
+        self.assertEqual([v.genre for v in verdicts.values()], ["dok"])
         user = calls[0]["payload"]["messages"][1]["content"]
         self.assertIn('"beschreibung"', user)
         sent = json.loads(user.split("Aufnahmen:\n", 1)[1].split("\n\nAntworte", 1)[0])
@@ -150,7 +151,53 @@ class SuggestGenresTests(unittest.TestCase):
     def test_plain_index_map_shape_is_accepted(self):
         answer = {"choices": [{"message": {"content": '{"1": "serien"}'}}]}
         verdicts, _calls = self._run([("Irgendwas - Folge 1", "")], posts=[answer])
-        self.assertEqual(list(verdicts.values()), ["serien"])
+        self.assertEqual([v.genre for v in verdicts.values()], ["serien"])
+
+    def _answer_with_reason(self, genre, reason):
+        return {"choices": [{"message": {"content": json.dumps(
+            {"assignments": [{"index": 1, "genre": genre, "grund": reason}]}
+        )}}]}
+
+    def test_reason_is_logged_and_cached(self):
+        answer = self._answer_with_reason("dok", "Dokureihe laut EPG-Beschreibung")
+        verdicts, _calls = self._run([("Fragwürdige Doku - Teil 1", "")], posts=[answer])
+        key = llm_genre.normalize_name("Fragwürdige Doku - Teil 1")
+        self.assertEqual(verdicts[key].reason, "Dokureihe laut EPG-Beschreibung")
+        self.assertTrue(any(
+            "LLM GENRE: Fragwürdige Doku - Teil 1 -> dok — Dokureihe laut "
+            "EPG-Beschreibung" in line for line in self.lines), self.lines)
+        self.assertTrue(any(line.startswith("LLM GENRE REQUEST:") for line in self.lines))
+        self.assertTrue(any(line.startswith("LLM GENRE RESPONSE:") for line in self.lines))
+
+        # the reason survives in the cache: second run asks nothing
+        verdicts, calls = self._run([("Fragwürdige Doku - Teil 1", "")])
+        self.assertEqual(calls, [])
+        self.assertEqual(verdicts[key].reason, "Dokureihe laut EPG-Beschreibung")
+        self.assertTrue(any(line.startswith("LLM GENRE CACHE:") for line in self.lines))
+
+    def test_legacy_cache_without_reason_is_still_used(self):
+        import os as _os
+
+        path = _os.path.join(llm_genre.module_data_dir(), llm_genre.CACHE_NAME)
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump({"model": "gemini-3.5-flash-lite",
+                       "genres": {"fragwürdige doku - teil 1": "dok"}}, fh)
+        verdicts, calls = self._run([("Fragwürdige Doku - Teil 1", "")])
+        self.assertEqual(calls, [])
+        self.assertEqual(verdicts[llm_genre.normalize_name("Fragwürdige Doku - Teil 1")].genre,
+                         "dok")
+
+    def test_unknown_is_logged_and_not_cached(self):
+        answer = self._answer_with_reason("unknown", "Titel nennt weder Serie noch Genre")
+        verdicts, _calls = self._run([("Sommerfest 2024", "")], posts=[answer])
+        self.assertEqual(verdicts, {})
+        self.assertTrue(any(
+            "LLM GENRE UNKNOWN: Sommerfest 2024 — Titel nennt weder Serie noch "
+            "Genre" in line for line in self.lines), self.lines)
+
+        # not cached: the next scan asks again instead of freezing the negative
+        _verdicts, calls = self._run([("Sommerfest 2024", "")])
+        self.assertEqual(len(calls), 1)
 
     def test_disabled_feature_makes_no_request(self):
         with patch.dict(os.environ, {"LLM_CHAT_MODEL": ""}):
@@ -251,6 +298,19 @@ class WeakKeywordTests(unittest.TestCase):
         self.assertEqual(summary["planned"], 0)
         self.assertEqual(summary["queued"], 1)
         self.assertEqual(plan, [])
+
+    def test_override_reason_is_logged(self):
+        self._write("Das große Konzert der Ländermusik.mkv")
+        answer = {"choices": [{"message": {"content": json.dumps(
+            {"assignments": [{"index": 1, "genre": "dok",
+                              "grund": "Dokumentation über Blasmusik"}]})}}]}
+        summary, plan = self._run([{"index": 1, "genre": "dok"}], posts=[answer])
+        self.assertEqual(summary["llm_overridden"], 1)
+        self.assertTrue(any(
+            "LLM GENRE OVERRIDE: Das große Konzert der Ländermusik: keyword "
+            "rule 'musik' -> dok — Dokumentation über Blasmusik" in line
+            for line in self.lines), self.lines)
+        self.assertTrue(any("LLM GENRE SUMMARY:" in line for line in self.lines))
 
     def test_plot_description_reaches_the_model(self):
         # the .txt Description= is often the only genre hint

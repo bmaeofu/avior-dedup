@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import os
 import socket
+import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -63,9 +64,22 @@ nichtssagend ist.
 - Erfinde keine Genres, keine Ordner, keine Seriennamen.
 
 Antworte AUSSCHLIESSLICH mit JSON in dieser Form, ohne Text davor oder danach:
-{"assignments": [{"index": 1, "genre": "dok"}]}
-Genau ein Eintrag pro Element der Liste, "genre" ist ein Wert der Genre-Liste \
-oder "unknown"."""
+{"assignments": [{"index": 1, "genre": "dok", "grund": "Dokureihe laut EPG-Beschreibung"}]}
+Genau ein Eintrag pro Element der Liste. "genre" ist ein Wert der Genre-Liste \
+oder "unknown"; "grund" ist eine Begründung in höchstens 12 Wörtern auf \
+Deutsch, die sich auf Dateiname oder EPG-Beschreibung bezieht."""
+
+
+@dataclass(frozen=True)
+class Verdict:
+    """One model answer: the genre plus the short reason it gave."""
+
+    genre: str
+    reason: str = ""
+
+    def label(self) -> str:
+        """Log fragment: ``dok — Begründung`` (reason omitted when empty)."""
+        return f"{self.genre} — {self.reason}" if self.reason else self.genre
 
 
 @dataclass
@@ -123,8 +137,12 @@ def _cache_path() -> str:
     return str(module_data_dir() / CACHE_NAME)
 
 
-def _load_cache(model: str) -> dict[str, str]:
-    """Cached verdicts for THIS model; a model change invalidates them."""
+def _load_cache(model: str) -> dict[str, Verdict]:
+    """Cached verdicts for THIS model; a model change invalidates them.
+
+    Accepts the older shape (``{key: "dok"}`` without a reason) so an existing
+    cache keeps working after the rationale was added.
+    """
     try:
         with open(_cache_path(), encoding="utf-8") as fh:
             data = json.load(fh)
@@ -133,17 +151,33 @@ def _load_cache(model: str) -> dict[str, str]:
     if not isinstance(data, dict) or data.get("model") != model:
         return {}
     entries = data.get("genres")
-    return {k: v for k, v in entries.items() if isinstance(k, str) and isinstance(v, str)} \
-        if isinstance(entries, dict) else {}
+    if not isinstance(entries, dict):
+        return {}
+    verdicts: dict[str, Verdict] = {}
+    for key, value in entries.items():
+        if not isinstance(key, str):
+            continue
+        if isinstance(value, str):
+            verdicts[key] = Verdict(value)
+        elif isinstance(value, dict) and isinstance(value.get("genre"), str):
+            verdicts[key] = Verdict(value["genre"], str(value.get("reason") or ""))
+    return verdicts
 
 
-def _store_cache(model: str, entries: dict[str, str]) -> None:
+def _store_cache(model: str, entries: dict[str, Verdict]) -> None:
     path = _cache_path()
     try:
         temporary = path + ".tmp"
         with open(temporary, "w", encoding="utf-8", newline="\n") as fh:
-            json.dump({"model": model, "genres": entries}, fh, ensure_ascii=False,
-                      indent=1, sort_keys=True)
+            json.dump(
+                {
+                    "model": model,
+                    "genres": {
+                        key: {"genre": v.genre, "reason": v.reason}
+                        for key, v in entries.items()
+                    },
+                },
+                fh, ensure_ascii=False, indent=1, sort_keys=True)
             fh.write("\n")
         os.replace(temporary, path)
     except OSError:
@@ -234,8 +268,20 @@ def _ask(settings: Settings, messages: Sequence[dict[str, str]]) -> str:
     return str(json.loads(body)["choices"][0]["message"].get("content") or "")
 
 
-def _parse_assignments(text: str, count: int) -> dict[int, str]:
-    """Lenient JSON parsing: accept the documented shape and a plain index map."""
+_REASON_KEYS = ("grund", "reason", "begruendung", "begründung", "rationale")
+
+
+def _reason_of(item: dict[str, Any]) -> str:
+    """First non-empty reason field of one assignment (the prompt asks 'grund')."""
+    for key in _REASON_KEYS:
+        value = item.get(key)
+        if isinstance(value, str) and value.strip():
+            return " ".join(value.split())[:200]
+    return ""
+
+
+def _parse_assignments(text: str, count: int) -> dict[int, tuple[str, str]]:
+    """Lenient JSON parsing: documented shape, plain index map, optional reason."""
     cleaned = text.strip()
     if cleaned.startswith("```"):
         cleaned = cleaned.strip("`")
@@ -248,7 +294,7 @@ def _parse_assignments(text: str, count: int) -> dict[int, str]:
     if not isinstance(data, dict):
         raise ValueError("answer is not a JSON object")
 
-    result: dict[int, str] = {}
+    result: dict[int, tuple[str, str]] = {}
     assignments = data.get("assignments")
     if isinstance(assignments, list):
         for item in assignments:
@@ -256,13 +302,13 @@ def _parse_assignments(text: str, count: int) -> dict[int, str]:
                 continue
             index, genre = item.get("index"), item.get("genre")
             if isinstance(index, int) and isinstance(genre, str):
-                result[index] = genre.strip().lower()
+                result[index] = (genre.strip().lower(), _reason_of(item))
     if not result:
         # Fallback shape: {"1": "dok", "2": "unknown"}
         for key, value in data.items():
             if isinstance(key, str) and key.isdigit() and isinstance(value, str):
-                result[int(key)] = value.strip().lower()
-    return {index: genre for index, genre in result.items() if 1 <= index <= count}
+                result[int(key)] = (value.strip().lower(), "")
+    return {index: pair for index, pair in result.items() if 1 <= index <= count}
 
 
 def _genre_menu(allowed: Sequence[str]) -> str:
@@ -300,8 +346,8 @@ def suggest_genres(
     allowed: set[str],
     log: Callable[[str], None],
     settings: Settings | None = None,
-) -> dict[str, str]:
-    """Genre per queued recording: ``{normalized stem: genre}``.
+) -> dict[str, Verdict]:
+    """Genre per queued recording: ``{normalized stem: Verdict}``.
 
     ``items`` is (stem, epg metadata, plot text); the third element is optional
     so older callers keep working. Cached verdicts for the configured model
@@ -325,19 +371,23 @@ def suggest_genres(
         return {}
 
     cache = _load_cache(settings.model)
-    verdicts: dict[str, str] = {}
+    verdicts: dict[str, Verdict] = {}
     pending: list[tuple[str, ...]] = []
     for item in items:
         key = normalize_name(item[0])
         cached = cache.get(key)
-        if cached in offered:
+        if cached is not None and cached.genre in offered:
             verdicts[key] = cached
         else:
             pending.append(tuple(item))
+    if verdicts:
+        log(f"LLM GENRE CACHE: {len(verdicts)} verdict(s) reused ({settings.model})")
     if not pending:
-        log(f"LLM GENRE: {len(verdicts)} verdict(s) from cache ({settings.model})")
         return verdicts
 
+    log(f"LLM GENRE REQUEST: items={len(pending)} model={settings.model} "
+        f"api={settings.api} genres={offered}")
+    started = time.perf_counter()
     try:
         answer = _ask(
             settings,
@@ -352,15 +402,27 @@ def suggest_genres(
     except Exception as exc:  # noqa: BLE001 - the queue is the safe fallback
         log(f"LLM GENRE ERROR: {exc} — {len(pending)} recording(s) stay in the queue")
         return {}
+    elapsed = time.perf_counter() - started
 
-    for index, genre in assignments.items():
-        if genre not in offered:
-            continue
+    unknown = 0
+    for index, (genre, reason) in assignments.items():
         stem = pending[index - 1][0]
         key = normalize_name(stem)
-        verdicts[key] = genre
-        cache[key] = genre
-        log(f"LLM GENRE: {stem} -> {genre} ({settings.model})")
+        if genre == UNKNOWN:
+            unknown += 1
+            verdicts.pop(key, None)
+            log(f"LLM GENRE UNKNOWN: {stem}"
+                + (f" — {reason}" if reason else "")
+                + " (stays in the queue)")
+            continue
+        if genre not in offered:
+            log(f"LLM GENRE REJECTED: {stem} -> {genre!r} is not an offered genre")
+            continue
+        verdicts[key] = Verdict(genre, reason)
+        cache[key] = Verdict(genre, reason)
+        log(f"LLM GENRE: {stem} -> {Verdict(genre, reason).label()} ({settings.model})")
     _store_cache(settings.model, dict(cache))
+    log(f"LLM GENRE RESPONSE: {elapsed:.2f}s, answers={len(assignments)} "
+        f"verdicts={len(verdicts)} unknown={unknown} model={settings.model}")
     return verdicts
 

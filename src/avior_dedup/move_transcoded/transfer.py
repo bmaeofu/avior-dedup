@@ -455,17 +455,19 @@ def run_transfer(
 
         for video_path, stem, _epg, _plot, target in weak:
             summary["weak"] += 1
-            genre = verdicts.get(normalize_name(stem))
-            if genre is not None and genre != target.genre:
-                dst = os.path.join(cfg.tv_dir, cfg.genres[genre])
+            verdict = verdicts.get(normalize_name(stem))
+            if verdict is not None and verdict.genre != target.genre:
+                dst = os.path.join(cfg.tv_dir, cfg.genres[verdict.genre])
                 summary["llm_overridden"] += 1
                 log(f"LLM GENRE OVERRIDE: {stem}: keyword rule "
-                    f"'{target.genre}' -> '{genre}'")
-                reason = (f"LLM genre '{genre}' overrides keyword rule "
-                          f"'{target.genre}' ({target.reason})")
-            elif genre is not None:
+                    f"'{target.genre}' -> {verdict.label()}")
+                reason = (f"LLM genre '{verdict.genre}' overrides keyword rule "
+                          f"'{target.genre}'"
+                          + (f" — {verdict.reason}" if verdict.reason else ""))
+            elif verdict is not None:
                 dst = target.dst_dir
-                reason = f"{target.reason} — LLM bestätigt"
+                reason = (f"{target.reason} — LLM bestätigt"
+                          + (f": {verdict.reason}" if verdict.reason else ""))
             elif cfg.weak_genre_fallback == "queue":
                 summary["queued"] += 1
                 log(f"TRANSFER QUEUE: {video_path} (keyword guess "
@@ -479,19 +481,27 @@ def run_transfer(
             log(f"TRANSFER PLAN: {video_path} -> {dst} ({reason})")
 
         for video_path, stem, _epg, _plot in queued:
-            genre = verdicts.get(normalize_name(stem))
-            if genre is None:
+            verdict = verdicts.get(normalize_name(stem))
+            if verdict is None:
                 summary["queued"] += 1
                 log(
                     f"TRANSFER QUEUE: {video_path} (no rule matched) — left in "
                     "source; re-run after config/LLM fixes"
                 )
                 continue
-            dst = os.path.join(cfg.tv_dir, cfg.genres[genre])
+            dst = os.path.join(cfg.tv_dir, cfg.genres[verdict.genre])
             plan_lines.append(f"{video_path}|{dst}")
             summary["planned"] += 1
             summary["llm"] += 1
-            log(f"TRANSFER PLAN: {video_path} -> {dst} (LLM genre '{genre}')")
+            log(f"TRANSFER PLAN: {video_path} -> {dst} "
+                f"(LLM genre '{verdict.genre}'"
+                + (f" — {verdict.reason}" if verdict.reason else "") + ")")
+
+    if queued or weak:
+        log(f"LLM GENRE SUMMARY: weak={summary['weak']} "
+            f"queue_promoted={summary['llm']} "
+            f"overridden={summary['llm_overridden']} "
+            f"verdicts={len(verdicts)}")
 
     classify_finished = time.perf_counter()
     log(f"TRANSFER TIMING: classification={classify_finished - scan_finished:.3f}s total={classify_finished - started:.3f}s")
