@@ -202,7 +202,9 @@ seeded from the bundled `default_config.yaml` on first use (the shipped default
 uses the container path `/media` and keeps plans, undo and log in `/state`).
 An invalid configuration no longer stops the server: it is rejected at job
 start and by the Config page. Plans, undo logs and archive files live in the
-`/state` volume. Series identity comes from the existing series directories,
+`/state` volume. Before each scan the previous plans, undo log and transfer
+log are moved into a dated folder under `/state` (the ten newest dates are
+kept), matching the standalone app's behaviour. Series identity comes from the existing series directories,
 episode markers and the `known_series` list in the config (the DVBViewer
 `searches.xml` is gone: its timers are managed by avior-mediamanagement).
 Merge/collapse only work on the container's case-sensitive filesystem — over SMB

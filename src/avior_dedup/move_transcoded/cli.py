@@ -15,6 +15,7 @@ from pathlib import Path
 from avior_dedup.permissions import apply_runtime_umask
 
 from .config import default_config_path, load_config, module_data_dir, version_label
+from .state_archive import archive_state_before_scan
 from .cleanup import collapse_episode_dirs, merge_duplicates, report_paths, sibling_path
 from .transfer import apply_plan, build_pool, make_logger, next_undo_archive_path, publish_to_be_moved, run_organize, run_transfer, write_split_plans
 
@@ -190,6 +191,9 @@ def main(argv: list[str] | None = None) -> int:
         summary = apply_plan(cfg, log, undo_path, scope)
         return 1 if summary["errors"] > 0 else 0
 
+    # Same rotation the standalone app's scan worker did: keep the previous
+    # plans/undo/log in a dated folder before writing the new ones.
+    archive_state_before_scan(os.path.dirname(plan_path) or ".", log)
     log("")
     log(f"NEUER VORGANG: scan — schreibt {plan_path} und {Path(plan_path).with_name('to_be_moved.txt')}")
 

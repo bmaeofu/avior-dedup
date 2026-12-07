@@ -272,27 +272,36 @@ def test_scan_runs_the_real_cli_end_to_end(tmp_path, monkeypatch):
     (media / "transcoded" / "HD720").mkdir(parents=True)
     # The organize phase walks the configured genre roots; they must exist or
     # the run reports errors and exits 1.
-    (media / "tv" / "KrimiHD").mkdir(parents=True)
-    (media / "tv" / "SerienHD").mkdir(parents=True)
+    for root in ("KrimiHD", "SerienHD"):
+        (media / "tv" / root).mkdir(parents=True)
 
-    config_file = tmp_path / "config.yaml"
+    # Real layout: /config holds config + history, /state holds plans/undo/log.
+    # The state archiver moves every loose file in the state dir, so the
+    # history DB must NOT live there.
+    config_dir = tmp_path / "config"
+    state_dir = tmp_path / "state"
+    config_dir.mkdir()
+    state_dir.mkdir()
+
+    # _build_client writes its own config.yaml first - our config must be
+    # written afterwards, otherwise the fixture's template wins.
+    client, routes, history_module, release, _started, _cfg = _build_client(
+        monkeypatch, config_dir, stub=False
+    )
+    config_file = config_dir / "config.yaml"
     config_file.write_text(
         "\n".join(
             [
                 f'media_root: "{media.as_posix()}"',
-                f'log_file: "{(tmp_path / "transfer.log").as_posix()}"',
-                f'plan_file: "{(tmp_path / "moveplan.txt").as_posix()}"',
-                f'undo_file: "{(tmp_path / "undo.txt").as_posix()}"',
+                f'log_file: "{(state_dir / "transfer.log").as_posix()}"',
+                f'plan_file: "{(state_dir / "moveplan.txt").as_posix()}"',
+                f'undo_file: "{(state_dir / "undo.txt").as_posix()}"',
                 'source_dirs: {hd720: "transcoded/HD720"}',
                 'active_sources: ["hd720"]',
                 "",
             ]
         ),
         encoding="utf-8",
-    )
-
-    client, routes, history_module, release, _started, _cfg = _build_client(
-        monkeypatch, tmp_path, stub=False
     )
     monkeypatch.setenv("AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG", str(config_file))
     from avior_dedup import config
@@ -302,9 +311,11 @@ def test_scan_runs_the_real_cli_end_to_end(tmp_path, monkeypatch):
         assert response.status_code == 201, response.text
         run_id = int(response.json()["job_id"])
 
-        assert _wait_finished(history_module, run_id) == "completed"
-        assert (tmp_path / "moveplan.txt").exists()
+        assert _wait_finished(history_module, run_id) == "completed", \
+            history_module.list_run_log(run_id)
+        assert (state_dir / "moveplan.txt").exists()
         lines = history_module.list_run_log(run_id)
         assert any("NEUER VORGANG: scan" in line for line in lines)
+        assert any("STATE ARCHIVE:" in line for line in lines)
     finally:
         _teardown(routes, release, config)
