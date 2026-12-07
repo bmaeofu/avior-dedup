@@ -18,6 +18,14 @@ log_file: "/state/transfer.log"
 plan_file: "/state/moveplan.txt"
 undo_file: "/state/undo.txt"
 organize_dirs: ["KrimiHD", "SerienHD", "DokHD"]
+# Series identity for files with no existing series dir and no episode marker.
+# 'Name: genre' creates '<genre root>/Name'; omit the genre to let
+# series_genre_overrides / EPG / keywords / pool presence decide the root.
+# List form ("known_series: [Tatort, Abenteuer Wildnis]") is accepted as well.
+#known_series:
+#  "Tatort": krimi
+#  "Mord mit Aussicht": krimi
+#  "Abenteuer Wildnis": dok
 series_genre_overrides:        # normalized series name -> genre key (krimi|serien|dok)
   "die 2010er - jahrzehnt der illusionen": "dok"
   "zora kocht's einfach": "dok"

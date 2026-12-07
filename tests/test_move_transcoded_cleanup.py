@@ -190,6 +190,27 @@ class MergeTests(unittest.TestCase):
         self.assertIn(self.fs.join(self.root_serien, "Das bayerische Jahrtausend", "alt-1.mkv"),
                       self.fs.files)
 
+class KnownSeriesTests(unittest.TestCase):
+    def setUp(self):
+        self.fs = MemFs()
+        known = Config(media_root="media")
+        self.cfg = make_cfg(self.fs, roots=("SerienHD",))
+        self.root_serien = self.fs.join(self.cfg.tv_dir, "SerienHD")
+        self.fs.makedirs(self.root_serien)
+        self.lines = []
+
+    def test_known_series_spelling_wins(self):
+        # the config knows the series as 'SOKO Wien'
+        add_series_dir(self.fs, self.root_serien, "soko wien", ["s1.mkv"])
+        add_series_dir(self.fs, self.root_serien, "SOKO WIEN", ["s2.mkv"])
+        merge_duplicates(
+            self.cfg, self.lines.append, apply=True, fs=self.fs,
+            known_series={"soko wien": "SOKO Wien"},
+        )
+        self.assertTrue(self.fs.isdir(self.fs.join(self.root_serien, "SOKO Wien")))
+        self.assertFalse(self.fs.isdir(self.fs.join(self.root_serien, "soko wien")))
+
+
 class OverrideTests(unittest.TestCase):
     def setUp(self):
         self.fs = MemFs()

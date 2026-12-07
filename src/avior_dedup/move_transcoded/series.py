@@ -17,6 +17,22 @@ def normalize_name(name: str) -> str:
     return " ".join(name.casefold().split())
 
 
+def known_series_index(entries: dict[str, str]) -> dict[str, tuple[str, str]]:
+    """Map ``known_series`` config entries -> normalized name -> (spelling, genre).
+
+    The config keeps the user's spelling as the key (``"Tatort": krimi``) so the
+    created directory and the log stay readable; the lookup index is normalized
+    like the existing-dir index. An empty genre means "derive the root".
+    """
+    index: dict[str, tuple[str, str]] = {}
+    for name, genre in entries.items():
+        spelling = name.strip()
+        key = normalize_name(spelling)
+        if key and key not in index:
+            index[key] = (spelling, (genre or "").strip())
+    return index
+
+
 def discover_series_dirs(
     tv_dir: str, genre_dirs: list[str]
 ) -> dict[str, tuple[str, str]]:

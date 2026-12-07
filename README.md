@@ -202,8 +202,8 @@ seeded from the bundled `default_config.yaml` on first use (the shipped default
 uses the container path `/media` and keeps plans, undo and log in `/state`).
 An invalid configuration no longer stops the server: it is rejected at job
 start and by the Config page. Plans, undo logs and archive files live in the
-`/state` volume. Series identity comes from the existing series directories and
-episode markers only — there is no external series list (the DVBViewer
+`/state` volume. Series identity comes from the existing series directories,
+episode markers and the `known_series` list in the config (the DVBViewer
 `searches.xml` is gone: its timers are managed by avior-mediamanagement).
 Merge/collapse only work on the container's case-sensitive filesystem — over SMB
 they abort without changing anything.
@@ -287,6 +287,20 @@ module:
 
 Move Transcoded keeps its runtime state (`moveplan.txt`, `to_be_moved.txt`,
 `undo.txt`, reports) in the `/state` volume defined by its `config.yaml` paths.
+
+`known_series` restores series identity for files that match no existing series
+directory and carry no episode marker — the job the retired `searches.xml` did:
+
+```yaml
+known_series:            # 'Name: genre' creates '<genre root>/Name'
+  "Tatort": krimi
+  "Abenteuer Wildnis": dok
+  "Die Ernährungs-Docs": # no genre: override/EPG/keywords/pool presence decide
+```
+
+The mapping is hand-maintained (Config page → *Bekannte Serien*, `Name = genre`
+per line); a plain name list is accepted too. Unmatched single recordings still
+fall back to the review queue instead of inventing a directory.
 
 On start the directory is migrated once from the old flat layout (configs
 move into their module folder) and missing bundled defaults are copied in.

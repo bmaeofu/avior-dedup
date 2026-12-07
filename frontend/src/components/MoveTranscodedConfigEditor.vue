@@ -24,6 +24,27 @@ const applyPath = computed<string>(() => {
   return i >= 0 ? `${plan.slice(0, i + 1)}to_be_moved.txt` : 'to_be_moved.txt'
 })
 
+function knownSeriesText(): string {
+  const value = form.value.known_series
+  // A plain name list ('known_series: [Tatort, ...]') is valid config too.
+  if (Array.isArray(value)) return (value as string[]).join('\n')
+  if (!value || typeof value !== 'object') return ''
+  return Object.entries(value as Record<string, string>)
+    .map(([name, genre]) => (genre ? `${name} = ${genre}` : name))
+    .join('\n')
+}
+
+function setKnownSeries(raw: string) {
+  const entries: Record<string, string> = {}
+  for (const line of raw.split('\n')) {
+    const [name, genre] = line.split('=')
+    const key = (name ?? '').trim()
+    if (!key) continue
+    entries[key] = (genre ?? '').trim()
+  }
+  form.value.known_series = entries
+}
+
 function save() {
   emit('save', stringify(form.value))
 }
@@ -99,6 +120,24 @@ function save() {
             label="pool_min_occurrences (min. Pool-Vorkommen)"
             type="number"
             density="compact"
+          />
+        </v-expansion-panel-text>
+      </v-expansion-panel>
+
+      <v-expansion-panel title="Bekannte Serien (known_series)">
+        <v-expansion-panel-text>
+          <p class="text-caption mb-2">
+            Serien ohne vorhandenen Ordner und ohne Episoden-Marker: eine Zeile
+            <code>Name = genre</code> erzeugt <code>Zielordner/Name</code>; ohne
+            Genre entscheiden Override/EPG/Keywords/Pool. Eine reine Namensliste
+            (ohne <code>= genre</code>) ist ebenfalls gültig.
+          </p>
+          <v-textarea
+            :model-value="knownSeriesText()"
+            label="known_series (Name = genre, eine pro Zeile)"
+            rows="8"
+            density="compact"
+            @update:model-value="setKnownSeries"
           />
         </v-expansion-panel-text>
       </v-expansion-panel>

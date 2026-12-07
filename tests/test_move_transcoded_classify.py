@@ -14,6 +14,7 @@ from avior_dedup.move_transcoded.classify import (
     marker_series_name,
 )
 from avior_dedup.move_transcoded.config import Config
+from avior_dedup.move_transcoded.series import known_series_index
 
 
 def make_cfg(media_root: str, **kwargs) -> Config:
@@ -491,6 +492,42 @@ class TestClassifyTransfer(unittest.TestCase):
         self.assertEqual(t2.kind, "series")
         self.assertEqual(t2.genre, "serien")
 
+    def test_known_series_creates_series_dir(self):
+        # known_series replaced the retired searches.xml identity source: a
+        # one-off without marker/dir still gets its series dir.
+        t = classify_transfer(
+            "42 - Die Antwort auf fast alles - Ist der Mensch böse",
+            "", self.tv, self.known_dirs, self.cfg,
+            known_series=known_series_index({"42 - Die Antwort auf fast alles": ""}),
+        )
+        self.assertEqual(t.kind, "series")
+        self.assertEqual(t.genre, "serien")
+        self.assertTrue(
+            t.dst_dir.endswith(os.path.join("SerienHD", "42 - Die Antwort auf fast alles")),
+            t.dst_dir,
+        )
+
+    def test_known_series_explicit_genre_decides_the_root(self):
+        t = classify_transfer(
+            "Schnittgut. Alles aus dem Garten - Blumenerde anreichern", "",
+            self.tv, self.known_dirs, self.cfg,
+            known_series=known_series_index({"Schnittgut. Alles aus dem Garten": "dok"}),
+        )
+        self.assertEqual(t.kind, "series")
+        self.assertEqual(t.genre, "dok")
+        # dok is flat: no series subdir
+        self.assertTrue(t.dst_dir.endswith(os.path.join("DokHD", "DokHD5")), t.dst_dir)
+
+    def test_known_series_loses_to_existing_dir(self):
+        cfg = make_cfg(self.tmp.name, known_series={"SOKO": "dok"})
+        t = classify_transfer(
+            "SOKO Wismar - Ein Wolf kommt selten allein", "",
+            self.tv, self.known_dirs, cfg,
+            known_series=known_series_index(cfg.known_series),
+        )
+        # step 2 (existing dir) still wins over the configured genre
+        self.assertTrue(t.dst_dir.endswith(os.path.join("KrimiHD", "SOKO")), t.dst_dir)
+
     def test_series_without_dir_or_marker_falls_back_to_queue(self):
         # '42 - Die Antwort auf fast alles' used to be known only through the
         # DVBViewer searches.xml list. Without it a single recording with no
@@ -535,6 +572,15 @@ class TestClassifyOrganize(unittest.TestCase):
         t = self.organize("Der Alte - Das perfekte Opfer", known_dirs={"der alte": "Der Alte"})
         self.assertIsNotNone(t)
         self.assertTrue(t.dst_dir.endswith(os.path.join("SerienHD", "Der Alte")), t.dst_dir)
+
+    def test_known_series_groups(self):
+        t = classify_organize(
+            "Tatort  Borowski und der Engel", "SerienHD", self.tv, {},
+            self.cfg, known_series=known_series_index({"Tatort": "krimi"}),
+        )
+        self.assertIsNotNone(t)
+        self.assertEqual(t.kind, "series")
+        self.assertTrue(t.dst_dir.endswith(os.path.join("SerienHD", "Tatort")), t.dst_dir)
 
     def test_scratch_skips(self):
         t = self.organize("Grantchester (S07_E01)-failed-2026-04-30 002801")

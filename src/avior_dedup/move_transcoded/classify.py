@@ -1,9 +1,10 @@
 """Classification pipelines: transfer (transcoded -> tv) and organize (loose -> series dir).
 
 The precedence in ``classify_transfer`` is a fixed contract (see AGENTS.md):
-skip -> known series dir -> episode-marker queue -> EPG genre rules ->
-filename keyword rules -> review queue. Series identity comes from existing
-directories and episode markers only; there is no external series list.
+skip -> known series dir -> configured known series -> episode-marker queue
+-> EPG genre rules -> filename keyword rules -> review queue. Series identity
+comes from existing directories, the ``known_series`` config list and episode
+markers; there is no external series list.
 """
 
 from __future__ import annotations
@@ -192,6 +193,7 @@ def classify_transfer(
     tv_dir: str,
     known_dirs: dict[str, tuple[str, str]],
     cfg: Config,
+    known_series: dict[str, tuple[str, str]] | None = None,
     title: str = "",
     text: str = "",
     pool=None,
@@ -199,7 +201,8 @@ def classify_transfer(
     repeated_prefixes: set[str] | None = None,
 ) -> Target:
     """Decide where a transcoded file (by its stem) belongs. Fixed order:
-    skip -> known dir -> EPG-title rules -> episode-marker series (routed to
+    skip -> known dir -> known series (from config) -> EPG-title rules ->
+    episode-marker series (routed to
     dok/krimi/serien root — never queue, never excluded) -> EPG text rules
     (Info+Title metadata) -> description rules (specific event phrases only)
     -> filename keywords -> review queue (non-marker files without
@@ -219,7 +222,16 @@ def classify_transfer(
         genre = {"KrimiHD": "krimi", "SerienHD": "serien"}.get(genre_root)
         return Target("series", dst, series_name=original, reason=f"existing dir '{original}'", genre=genre)
 
-    # 3. EPG-title genre rule (curated 'Title=' rules from the legacy script,
+    # 3. configured known series -> series dir in its genre root; without an
+    #    explicit genre the fixed rules decide (override/EPG/keyword/pool).
+    if known_series:
+        hit = longest_prefix_match(stem_norm, known_series)
+        if hit is not None:
+            cand, (original, genre) = hit
+            root = genre or _genre_root_for_series(original, stem_norm, epg, cfg, pool=pool)
+            return _series_target(tv_dir, cfg, root, original, f"known series '{original}'")
+
+    # 4. EPG-title genre rule (curated 'Title=' rules from the legacy script,
     #    PREFIX match on the .txt Title line) — fires even for episodes, like
     #    the script's Title= pass (flat roots).
     key = _match_title_rule(cfg.title_genre_rules, title)
@@ -227,7 +239,7 @@ def classify_transfer(
         dst = os.path.join(tv_dir, cfg.genres[key])
         return Target("genre", dst, reason=f"EPG title rule '{key}'", genre=key)
 
-    # 4. Episode marker -> a SERIES by definition (movies carry no SxxExx /
+    # 5. Episode marker -> a SERIES by definition (movies carry no SxxExx /
     #    (N_N) markers). Route to its genre root: clearly dok/krimi (keyword,
     #    EPG or pool) else SerienHD — never queue, never excluded as filme.
     if has_episode_marker(stem):
@@ -311,7 +323,7 @@ def classify_transfer(
                     return _series_target(tv_dir, cfg, root, name,
                                           f"EPG title '{name}' pool-known -> {root}")
 
-    # 5. EPG genre word -> genre dir (flat). Matched against the Info+Title
+    # 6. EPG genre word -> genre dir (flat). Matched against the Info+Title
     #    metadata only (NOT the plot description — generic words like 'musik'
     #    or 'dokumentation' inside a plot caused false positives).
     key = _match_rule(cfg.epg_genre_rules, epg)
@@ -326,7 +338,7 @@ def classify_transfer(
         dst = os.path.join(tv_dir, cfg.genres[key])
         return Target("genre", dst, reason=f"description rule '{key}'", genre=key)
 
-    # 6. filename keyword -> genre dir (flat)
+    # 7. filename keyword -> genre dir (flat)
     #    musik performance rule first: 'spielt' only counts together with a
     #    composer name ('András Schiff spielt Bach …') — the bare word
     #    appears in unrelated titles.
@@ -338,7 +350,7 @@ def classify_transfer(
         dst = os.path.join(tv_dir, cfg.genres[key])
         return Target("genre", dst, reason=f"filename keyword '{key}'", genre=key)
 
-    # 7. review queue
+    # 8. review queue
     return Target("queue", reason="no classification")
 
 
@@ -348,6 +360,7 @@ def classify_organize(
     tv_dir: str,
     known_dirs_this_root: dict[str, str],
     cfg: Config,
+    known_series: dict[str, tuple[str, str]] | None = None,
     pool=None,
     title: str = "",
     repeated_prefixes: set[str] | None = None,
@@ -377,7 +390,16 @@ def classify_organize(
         dst = os.path.join(tv_dir, genre_root, name)
         return Target("series", dst, series_name=name, genre=genre, reason=f"episode marker -> '{name}'")
 
-    # 4. repeated EPG title prefix before ':' — group loose episodes under
+    # 4. configured known series -> its dir in this root
+    if known_series:
+        hit = longest_prefix_match(stem_norm, known_series)
+        if hit is not None:
+            cand, (original, _genre) = hit
+            dst = os.path.join(tv_dir, genre_root, original)
+            return Target("series", dst, series_name=original, genre=genre,
+                          reason=f"known series '{original}'")
+
+    # 5. repeated EPG title prefix before ':' — group loose episodes under
     # EPG Title is the series name when Info= carries the episode title
     # ('Was wir fürchten' / 'Narren'). This is stronger than filename
     # heuristics and applies only when at least two real videos share Title=.

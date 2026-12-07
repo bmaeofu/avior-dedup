@@ -321,6 +321,10 @@ class Config:
     undo_file: str = "undo.txt"
     source_dirs: dict[str, str] = field(default_factory=lambda: dict(_DEFAULT_SOURCE_DIRS))
     active_sources: list[str] = field(default_factory=lambda: ["hd720"])
+    # Series identity for files that match no existing dir and carry no
+    # episode marker: name -> genre key ("" derives the root from
+    # override/EPG/keywords/pool presence). Replaces the DVBViewer searches.xml.
+    known_series: dict[str, str] = field(default_factory=dict)
     genres: dict[str, str] = field(default_factory=lambda: dict(_DEFAULT_GENRES))
     organize_dirs: list[str] = field(default_factory=lambda: ["KrimiHD", "SerienHD"])
     series_genre_overrides: dict[str, str] = field(default_factory=dict)
@@ -400,5 +404,21 @@ def load_config(path: str) -> Config:
     bad_excluded = set(cfg.excluded_genres) - set(cfg.genres)
     if bad_excluded:
         raise ValueError(f"excluded_genres not in genres: {sorted(bad_excluded)}")
+
+    raw_known = data.get("known_series") or {}
+    if isinstance(raw_known, list):
+        raw_known = {str(name): "" for name in raw_known}
+    elif not isinstance(raw_known, dict):
+        raise ValueError("known_series must be a mapping 'Name: genre' or a list of names")
+    known: dict[str, str] = {}
+    for name, genre in raw_known.items():
+        spelling = str(name).strip()
+        if not spelling:
+            continue
+        value = "" if genre is None else str(genre).strip()
+        if value and value not in cfg.genres:
+            raise ValueError(f"known_series genre not in genres: {value!r} for {spelling!r}")
+        known[spelling] = value
+    cfg.known_series = known
 
     return cfg

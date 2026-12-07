@@ -51,6 +51,31 @@ class TestFixedPaths(unittest.TestCase):
         self.assertTrue(all("\\" not in value for value in configured_paths))
         self.assertEqual(cfg.tv_dir, os.path.join("/media", "tv"))
 
+    def test_known_series_mapping_and_list_forms(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "c.yaml")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write("known_series:\n  'Tatort': krimi\n  'Serie ohne Genre':\n")
+            cfg = load_config(path)
+        self.assertEqual(
+            cfg.known_series, {"Tatort": "krimi", "Serie ohne Genre": ""}
+        )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "c.yaml")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write("known_series: [Tatort, Terra X]\n")
+            cfg = load_config(path)
+        self.assertEqual(cfg.known_series, {"Tatort": "", "Terra X": ""})
+
+    def test_known_series_rejects_unknown_genre(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "c.yaml")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write("known_series:\n  Tatort: spielshow\n")
+            with self.assertRaises(ValueError):
+                load_config(path)
+
     def test_windows_defaults_remain_available_for_cli(self):
         from avior_dedup.move_transcoded.config import Config
 

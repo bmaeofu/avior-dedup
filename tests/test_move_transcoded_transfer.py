@@ -20,6 +20,22 @@ class TestTransferOrganizeEndToEnd(unittest.TestCase):
         os.makedirs(os.path.join(self.tv, "KrimiHD", "SOKO"), exist_ok=True)
         self.cfg = Config(media_root=self.media)
         self.lines: list[str] = []
+
+    def test_known_series_creates_dir_for_one_off(self):
+        # a single recording of a series that only the config knows about
+        self.cfg.known_series = {"42 - Die Antwort auf fast alles": "serien"}
+        self._write(r"transcoded\HD720\42 - Die Antwort auf fast alles - Ist der Mensch böse.mkv")
+        plan_path = os.path.join(self.media, "moveplan.txt")
+        summary = run_transfer(self.cfg, self.lines.append, plan_path, set(self.cfg.genres))
+        self.assertEqual(summary["planned"], 1)
+        lines = [ln.strip() for ln in open(plan_path, encoding="utf-8")
+                 if "|" in ln and not ln.startswith("#")]
+        self.assertEqual(len(lines), 1)
+        self.assertTrue(
+            lines[0].endswith(os.path.join("SerienHD", "42 - Die Antwort auf fast alles")),
+            lines[0],
+        )
+
     def test_organize_groups_common_dash_prefix(self):
         for episode in ("Altlasten", "Arbeit am Limit", "Baby an Bord"):
             self._write(rf"tv\SerienHD\Die Drei von der Müllabfuhr - {episode}.mkv")

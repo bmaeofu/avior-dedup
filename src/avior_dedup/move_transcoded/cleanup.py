@@ -42,7 +42,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from .config import Config, version_label
-from .series import normalize_name, pick_canonical_spelling
+from .series import known_series_index, normalize_name, pick_canonical_spelling
 
 CONFLICT_DIR = ".merge_conflicts"
 
@@ -440,6 +440,7 @@ def merge_duplicates(
     cfg: Config,
     log: Callable[[str], None],
     apply: bool = False,
+    known_series: dict[str, str] | None = None,
     fs: Any = FS,
     undo_path: str | None = None,
     overrides_path: str | None = None,
@@ -450,8 +451,9 @@ def merge_duplicates(
     """Merge case-variant series dirs under every organize root.
 
     Dry run (``apply=False``) only logs the plan. With ``apply`` the entries
-    are moved and emptied siblings removed. ``overrides_path`` (optional) pins
-    individual target spellings and beats the existing-directory spelling.
+    are moved and emptied siblings removed. ``known_series`` (normalized name ->
+    spelling) and ``overrides_path`` (optional) are authoritative for the target
+    spelling; ``known_series`` defaults to the config's ``known_series`` list.
     ``report_path`` /
     ``summary_path`` (optional) receive the self-contained run report and the
     per-group summary table. ``only`` (optional) restricts the run to groups
@@ -497,8 +499,13 @@ def merge_duplicates(
         f"overrides : {overrides_path or '-'}",
         f"filter    : {sorted(only_keys) if only_keys else '-'}",
     ]
+    if known_series is None:
+        known_series = {
+            key: spelling
+            for key, (spelling, _genre) in known_series_index(cfg.known_series).items()
+        }
     overrides = load_merge_overrides(overrides_path) if overrides_path else {}
-    authoritative = dict(overrides)   # explicit overrides win over existing dirs
+    authoritative = {**known_series, **overrides}   # explicit overrides win
     used_overrides: set[str] = set()
 
     # Fail fast on a case-insensitive view (SMB from Windows, or shfs): when
