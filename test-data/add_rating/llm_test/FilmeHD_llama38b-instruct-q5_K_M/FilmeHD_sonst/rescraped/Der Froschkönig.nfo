@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Froschkönig</title>
+  <originaltitle>Froschkönig</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10" default="true">
+      <value>4.600000</value>
+      <votes>17</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Eine Prinzessin lässt beim Spiel eine goldene Kugel in den Brunnen fallen, und ein Frosch gibt sie ihr wieder – unter der Bedingung, dass sie fortan mit ihm Speise, Trank und Bett teilt. Das Versprechen ist schnell gegeben, doch als der Frosch in ihr Bett will, wirft sie ihn empört an die Wand. Er verwandelt sich in einen schönen Prinzen, muss sie aber verlassen, weil sie ihr Versprechen gebrochen hat. Die Prinzessin macht sich auf die Suche nach ihm, übersteht vielfältige Gefahren und gerät zum Schloss des Froschkönigs. Als Junge verkleidet, gelingt es ihr hineinzukommen. Als Gehilfe bei Küfer, Koch und Kammerherrn kann sie ihr Versprechen doch noch erfüllen und den Prinzen erlösen.</plot>
+  <tagline />
+  <runtime>64</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/ufPCL1akoESZ2VflaqpchJjPblZ.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/91OCA3g69F0pjDrvNq7zL7vKgJu.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/fhQjUPzn7aP8LtMAGtzhxcNjY2p.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/l5sP3sPCKCFQBWCS2RadPCw3eHa.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/llMGCkjMbeqT1Q5aayqihhUx9JG.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/5fwJZRrzUn5lFPScr6QgbS9y5fn.jpg</thumb>
+  <fanart>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/5fwJZRrzUn5lFPScr6QgbS9y5fn.jpg">https://image.tmdb.org/t/p/original/5fwJZRrzUn5lFPScr6QgbS9y5fn.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 0</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>13104</id>
+  <uniqueid type="imdb">tt0093052</uniqueid>
+  <uniqueid type="tmdb" default="true">13104</uniqueid>
+  <genre>Fantasy</genre>
+  <genre>Familie</genre>
+  <country>East Germany</country>
+  <tag>fairy tale</tag>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Walter Beck</credits>
+  <credits>Brigitte Bernert</credits>
+  <director>Walter Beck</director>
+  <premiered>1988-06-26</premiered>
+  <year>1988</year>
+  <status />
+  <code />
+  <aired />
+  <studio>DEFA-Studio für Spielfilme</studio>
+  <trailer>plugin://plugin.video.youtube/play/?video_id=scXlKCxfWk4</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>3847</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Jana Mattukat</name>
+    <role>Henriette</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/tQizd2l5wzRftrpvNxrqMenkU4z.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jens-Uwe Bogadtke</name>
+    <role>Froschkönig</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/eOqaPNHIMFasVmj1emcwXSC53GW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Peter Sodann</name>
+    <role>König</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/p9TYMUxyvvgnsS9OeOzVagns16M.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Franziska Glöss-Ebermann</name>
+    <role>Florentine</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Susanne Lüning</name>
+    <role>Geraldine</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/uLK37pGhz4YQVSIagIDvGzdYU3J.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thomas Wolff</name>
+    <role>Askold</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/2ugeXLy1LRkemhZB3uLfyTYvK0W.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pedro Hebenstreit</name>
+    <role>Barnabas</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/sGu8KgIr6WU3rnQIbkV2nV8Maj5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dieter Wien</name>
+    <role>Carbinian</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/5JKAVLSipjhT5V0JJsfxfW2Wln6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Günter Schubert</name>
+    <role>Dagobert</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/h39szOOnjCChsSBtk54K8pjJlpJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gerd Blahuschek</name>
+    <role>Fire (voice)</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Janina Hartwig</name>
+    <role>Water (voice)</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/eFUsUZEfVq3W5sTnIsUqaryL3EU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Carl-Martin Spengler</name>
+    <role>Wind (voice)</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gunter Friedrich</name>
+    <role>1. Reiter</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/8aFYnc8rYKl7uAcSJgLUwj7KKKC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Karl Sturm</name>
+    <role>2. Reiter</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/qaOxY4IKMW0J53bKB3Fn2bgAdzl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gunnar Helm</name>
+    <role>3. Reiter</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/mUAisZU34cNJsTAvBwu13wQA2Y6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jürgen Hölzel</name>
+    <role>4. Reiter</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2019-01-01 08:09:23</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.77</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

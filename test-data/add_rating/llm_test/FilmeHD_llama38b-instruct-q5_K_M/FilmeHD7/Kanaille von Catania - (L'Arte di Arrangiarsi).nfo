@@ -1,0 +1,170 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>L'arte di arrangiarsi</title>
+  <originaltitle>L'arte di arrangiarsi</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.600000</value>
+      <votes>157</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.300000</value>
+      <votes>4</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>Rosario Scimoni is twenty years old and lives in Catania at the beginning of this century. He loves two things in life: women and money and he is the secretary of the mayor who is his uncle...</outline>
+  <plot>Rosario Scimoni is twenty years old and lives in Catania at the beginning of this century. He loves two things in life: women and money and he is the secretary of the mayor who is his uncle, and the lover of the mayor's wife, but, unfortunately, he isn't paid for neither of his two jobs. When Rosario falls in love with Paola, partner af a socialist, he becames socialist and let the man of Paola go to jail to have her, but he has no success. When Mussolini and his fascists take the power, Rosario found himself fascist and he marries a women ugly but rich. He becames a gerarca (high fascist authority). When during World War II Sicily is invaded by the allied troops he camouflages himself as communist and at the end of the war he goes to Rome after losing all the money he had. In Rome Rosario changes again his skin and becames a Chistian Democrat after the Christian Democrat's victory in the elections of 1948. Trying to speculate on the land near Rome he ends in prison for five years and...</plot>
+  <tagline />
+  <runtime>77</runtime>
+  <mpaa />
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/qXUOxwP9F9uk5luEgnMly38ltrS.jpg">https://image.tmdb.org/t/p/original/qXUOxwP9F9uk5luEgnMly38ltrS.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/oMkXCpcqR3rSqWq6UKol9anfaeV.jpg">https://image.tmdb.org/t/p/original/oMkXCpcqR3rSqWq6UKol9anfaeV.jpg</thumb>
+  </fanart>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0047839</id>
+  <uniqueid type="imdb" default="true">tt0047839</uniqueid>
+  <uniqueid type="tmdb">82470</uniqueid>
+  <genre>Comedy</genre>
+  <country>Italy</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Vitaliano Brancati</credits>
+  <credits>Luigi Zampa</credits>
+  <director>Luigi Zampa</director>
+  <premiered>1954-12-28</premiered>
+  <year>1954</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Documento Film</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>4657</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>ger</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Alberto Sordi</name>
+    <role>Rosario 'Sasà' Scimoni</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/qfrgQ551SxM2i4LMIFLX7kScUc7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Carlo Sposito</name>
+    <role>Il duca di Lanocita</role>
+    <order>1</order>
+    <thumb>https://images-na.ssl-images-amazon.com/images/M/MV5BMGY2YTI3MTgtM2VlMS00ZWYxLWExYWMtZjFhMTA3MGVhYzFkXkEyXkFqcGdeQXVyMjIxMzMyMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marco Guglielmi</name>
+    <role>L'avvocato Giardini</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/3yykbxhQVZYGgykw1D7DScfCnI4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Franco Coop</name>
+    <role>Il sindaco di Catania</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Luisa Della Noce</name>
+    <role>Paola Toscano</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Franco Jamonte</name>
+    <role>Luigi 'Pizzaro'</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Elena Gini</name>
+    <role>Mariuccia Giardini</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Elli Parvo</name>
+    <role>Emma - la moglie del sindaco</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/l6XkDgcATIee9h6ywTQkGPMAH4f.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Armenia Balducci</name>
+    <role>Lilli Di Angelis</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Giovanni Di Benedetto</name>
+    <role>Onorevole Toscano</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/yknDKsf8plEdYXKI9nbiyNF344f.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Antonio Acqua</name>
+    <role>L'ingegner Raoul Casamattola</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gino Baghetti</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gino Buzzanca</name>
+    <role>Il barone Mazzei</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Fernando Cerulli</name>
+    <role>Borrella</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/vVDKiADQRwxp7SGPA0K0s5FdOge.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Giacomo Furia</name>
+    <role>Maggiordomo di Sasà</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/jq1esrs0k3EtG9QacjmoFvYQRJ5.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2016-06-30 06:02:01</dateadded>
+  <nfo_score>17.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+</movie>

@@ -1,0 +1,232 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Nach dem Urteil</title>
+  <originaltitle>Jusqu'à la garde</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.500000</value>
+      <votes>9355</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.600000</value>
+      <votes>507</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Miriam ist fassungslos, als das Gericht ihrem unberechenbaren Ex-Mann Antoine das Besuchsrecht für den gemeinsamen Sohn Julien zuspricht. Von nun an soll der 11-Jährige jedes zweite Wochenende bei seinem Vater verbringen. Die Besuche bei Antoine werden für Julien zur Tortur. Während Miriam daheim krank vor Sorge wartet, setzt Julien alles daran, seinen um Annäherung bemühten Vater nicht zu provozieren. Aber ist Antoine wirklich ein Pulverfass?</plot>
+  <tagline />
+  <runtime>86</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ppKfLQuKDDSELHPuEwQYVQKGo1q.jpg">https://image.tmdb.org/t/p/original/ppKfLQuKDDSELHPuEwQYVQKGo1q.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7WtqYQAJCsslcxKnCE5wYaTwyCD.jpg">https://image.tmdb.org/t/p/original/7WtqYQAJCsslcxKnCE5wYaTwyCD.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/Aovc3FHXPzjWb3XZSNDfC2CPLKM.jpg">https://image.tmdb.org/t/p/original/Aovc3FHXPzjWb3XZSNDfC2CPLKM.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/cT0lXtRK4Nxw6OQq9EhVzcpHgeT.jpg">https://image.tmdb.org/t/p/original/cT0lXtRK4Nxw6OQq9EhVzcpHgeT.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/zcitn7crZP5ufX2ZWMhyByW68XZ.jpg">https://image.tmdb.org/t/p/original/zcitn7crZP5ufX2ZWMhyByW68XZ.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2IBgvP9GLjkTgixUh8FdU5DhQzS.jpg">https://image.tmdb.org/t/p/original/2IBgvP9GLjkTgixUh8FdU5DhQzS.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/84Lo6a6VIu8IX3so0DitcedeYXs.jpg">https://image.tmdb.org/t/p/original/84Lo6a6VIu8IX3so0DitcedeYXs.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/fvCVwNHhF3nxnsEiXTl2npHaXIN.jpg">https://image.tmdb.org/t/p/original/fvCVwNHhF3nxnsEiXTl2npHaXIN.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/wzTuMOW06MKdUzXLHw2Xnj6d9So.jpg">https://image.tmdb.org/t/p/original/wzTuMOW06MKdUzXLHw2Xnj6d9So.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/o2FzVaJWezruchErcPMBT7iSIXe.jpg">https://image.tmdb.org/t/p/original/o2FzVaJWezruchErcPMBT7iSIXe.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/r0aUpWzxFbaS1u9w0rOkkZnzvnl.jpg">https://image.tmdb.org/t/p/original/r0aUpWzxFbaS1u9w0rOkkZnzvnl.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt6002232</id>
+  <uniqueid type="imdb" default="true">tt6002232</uniqueid>
+  <uniqueid type="tmdb">451657</uniqueid>
+  <genre>Drama</genre>
+  <genre>Thriller</genre>
+  <country>France</country>
+  <credits>Xavier Legrand</credits>
+  <director>Xavier Legrand</director>
+  <premiered>2018-02-07</premiered>
+  <year>2018</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Canal+</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=bp79ucg69_c</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5196</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Léa Drucker</name>
+    <role>Miriam Besson</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/n2AG5cA6pbEFuBn8zDd4Boj0em4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Denis Ménochet</name>
+    <role>Antoine Besson</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/n5xfK8tJlmR9I2d4yJe0ySB0kUP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thomas Gioria</name>
+    <role>Julien Besson</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/8ykDcjZElnZdaVmmU2EqKEEDxRU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mathilde Auneveux</name>
+    <role>Joséphine Besson</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/whBAZhVIfPPGhgJr0qvsnEUSdFk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mathieu Saikaly</name>
+    <role>Samuel</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/m9DKQn3UHoKibbKWD7c38DvpBNh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Florence Janas</name>
+    <role>Sylvia</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/bVX3qULhckMh8myBMt7BwXjJY20.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Saadia Bentaïeb</name>
+    <role>The Judge</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/tQXSCqgjJdAC9eXrnjZ4BFJWSr7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sophie Pincemaille</name>
+    <role>Maître Davigny, Miriam's lawyer</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/60QPxm5VULkVWPi3F5jtqne4vao.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emilie Incerti-Formentini</name>
+    <role>Maître Ghenen, Antoine's lawyer</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/ke5uPDoCRL1RDeZlfr3QwzHeGgY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Coralie Russier</name>
+    <role>The court clerk</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/sBp2rdg8hcUCwJyCaMiIkpyLnKD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jérome Care-Aulanier</name>
+    <role>Operator agent of 'Police Secours'</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/iIG4HPxTKXlz8vdLiwr2GUItj1I.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jenny Bellay</name>
+    <role>The neighbor</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/Al6rGKr8UmOqepPhbBXFup3tvD1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Martine Vandeville</name>
+    <role>Madeleine, Antoine's mother</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/2otDAnTh0ZLhwzWAWZw0FEpqT36.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean-Marie Winling</name>
+    <role>Joël, , Antoine's father</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/sDkMLMRmDVlXeKbzRIL9uYyJS0u.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Martine Schambacher</name>
+    <role>Nanny, Miriam's mother</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/7PjrNmdbyscqkZPJQ6dFvzP3som.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean-Claude Leguay</name>
+    <role>André, Miriam's father</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/xmpIbYAY8PiHSBbwHhFh9vrI4zV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Julien Lucas</name>
+    <role>Cyril</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/sZzXeKIxQY88tTWLr2BYTCfVgDr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Laurence Besson</name>
+    <role>The policewoman</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anne-Gaëlle Jourdain</name>
+    <role>The OPAC agent</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/wslDnPSLKmz5C0OetKFtr80LMqD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alain ALIVON</name>
+    <role>Police officer BAC</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/3fKIjZvR8c5BnGkY3g0SfKzd1fH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Laurent Moreau</name>
+    <role>Police officer BAC</role>
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/vCbxZ56fTkB0CPHFTmUEzslnFnu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sylvain Pajot</name>
+    <role>Sylvia's husband</role>
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lola Frichet</name>
+    <role>Bass musician</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Charlie Ballaloud</name>
+    <role>Sylvia's daughter</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Baptiste Lonjaret</name>
+    <role>A high school student on the bus</role>
+    <order>24</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-07-20 16:57:04</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>13.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

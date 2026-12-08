@@ -1,0 +1,28 @@
+[General]
+Version=1.1
+
+[Media]
+Created=12.09.2018 22:54:23
+Channel=arte HD (AC3,deu)
+
+[0]
+Id=43216
+Date=12.09.2018
+Time=22:55:00
+Duration=01:25:00
+Title=Angst
+Info=Spielfilm Frankreich / Kanada 2015 (La Peur)
+Series=
+Description=Frankreich 1914. Der 19-jährige Gabriel und seine Freunde melden sich freiwillig zum Krieg. Für sie ist das alles ein großes Abenteuer, bis sie die Realität an der Front erleben und alle Neugier und Vorfreude von reiner Angst erstickt werden. Um sich ein Stück Menschlichkeit zu bewahren, teilt Gabriel seine Erfahrungen mit seiner Freundin Marguerite, der er regelmäßig Briefe schreibt. Lange ist die Liebe zu ihr das Einzige, was ihn bei Verstand hält. Bis der Krieg zu Ende ist und dem erbarmungslosen Wüten eine Stille folgt, die fast noch schwerer zu ertragen ist: die Stille der Sinnlosigkeit.|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [deu]|[stereo] [fra]|[AC-3] [mul]|[DVB subtitles] [deu]|[DVB subtitles] [fra]|[DVB subtitles] [deu]|PDC: 12.09. 22:55 (413111)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={6600A75F-863C-4D35-A2E6-83591BE24E02}
+
+[Stats]
+Errors=0
+Size=3,58 GB (3844875608 bytes)
+Avr. Datarate=0,697 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 2 (2)
+
+ 

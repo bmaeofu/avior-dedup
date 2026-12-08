@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Bel Antonio</title>
+  <originaltitle>Il bell'Antonio</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.300000</value>
+      <votes>1716</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.200000</value>
+      <votes>80</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Die Nachricht von der Rückkehr des gut aussehenden Antonio verbreitet sich in seiner sizilianischen Heimatstadt wie ein Lauffeuer. Denn alle heiratsfähigen jungen Frauen schwärmen für den unwiderstehlichen Adonis. Antonios Entschluss, die Notartochter Barbara zu heiraten, wird dementsprechend von der Damenwelt mit großer Enttäuschung aufgenommen. Bald jedoch spricht sich herum, dass Antonio offenbar Probleme mit seinen ehelichen Pflichten hat. Die Bewunderung verwandelt sich in Spott.  Der gut aussehende Antonio hat das gewisse Etwas, das Frauen schwach werden lässt. Seit Jahren führt der junge Mann in Rom das sorglose Leben eines Playboys, doch der finanzielle Niedergang seines herzkranken Vaters Alfio...</plot>
+  <tagline>...the frank story of a marital challenge</tagline>
+  <runtime>105</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/n01lVy3oGBMD2YZ4iHlhq9nBMIw.jpg">https://image.tmdb.org/t/p/original/n01lVy3oGBMD2YZ4iHlhq9nBMIw.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/j3inmLWDgtFqXSG8sdAZ75dzpZj.jpg">https://image.tmdb.org/t/p/original/j3inmLWDgtFqXSG8sdAZ75dzpZj.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/51MeB9IACyV8L9zIE0Ac6a7GNkn.jpg">https://image.tmdb.org/t/p/original/51MeB9IACyV8L9zIE0Ac6a7GNkn.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/aGAief7lxSiEOAf82fKKlVxJCTl.jpg">https://image.tmdb.org/t/p/original/aGAief7lxSiEOAf82fKKlVxJCTl.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/2aYy647MNqmEfo0D0kM7LnrlnLx.jpg">https://image.tmdb.org/t/p/original/2aYy647MNqmEfo0D0kM7LnrlnLx.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/uS3mC8AcvZJzN3hzRcj6f1xEHqN.jpg">https://image.tmdb.org/t/p/original/uS3mC8AcvZJzN3hzRcj6f1xEHqN.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/203bXvNwwDajPvYEk9bax80o5RO.jpg">https://image.tmdb.org/t/p/original/203bXvNwwDajPvYEk9bax80o5RO.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0053643</id>
+  <uniqueid type="imdb" default="true">tt0053643</uniqueid>
+  <uniqueid type="tmdb">76157</uniqueid>
+  <genre>Drama</genre>
+  <country>France</country>
+  <credits>Pier Paolo Pasolini</credits>
+  <credits>Mauro Bolognini</credits>
+  <credits>Gino Visentini</credits>
+  <credits>Vitaliano Brancati</credits>
+  <director>Mauro Bolognini</director>
+  <premiered>1960-03-04</premiered>
+  <year>1960</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Arco Film</studio>
+  <trailer />
+  <actor>
+    <name>Marcello Mastroianni</name>
+    <role>Antonio Magnano</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/6SZruohSSQNvG3Urgo73KGLSbJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Claudia Cardinale</name>
+    <role>Barbara Puglisi</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/o8M2ARwkhePrPnuMU4hT2W1C5HQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pierre Brasseur</name>
+    <role>Alfio Magnano</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/y9moezayXgiGbJWa9V1tFuljjc8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rina Morelli</name>
+    <role>Rosaria Magnano</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/z6SkcMn2DM58Kg9n7MCN1Pjxhn6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tomas Milian</name>
+    <role>Edoardo</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/2DdkIBuNPADh05mzY4KOHvpI7xO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Fulvia Mammi</name>
+    <role>Elena Ardizzone</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/5b1keGVLczlrTXx5JUEwJmPfdmg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Patrizia Bini</name>
+    <role>Santuzza</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anna Arena</name>
+    <role>Signora Puglisi</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-04-16 02:15:09</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

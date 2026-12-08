@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:35 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+England im späten 19. Jahrhundert:  Die Gouvernante Miss Giddens wird in einem entlegenen Landhaus mit der Erziehung der wohlerzogenen Weisenkinder Flora und Miles beauftragt. Voller Eifer widmet sich Miss Giddens der Arbeit, die Kinder sind gehorsam, doch der wohlige Schein trügt. Furchtbares hat sich bereits in dem Landhaus ereignet. Mysteriöse Umstände und geisterhafte Erscheinungen lassen die Gouvernante befürchten, die beiden Kinder seien besessen...
+______
+
+TXT:
+england, 20er jahre: die gouvernante ann giddens wird auf einem entlegenen herrschaftlichen landhaus mit der erziehung von zwei waisenkindern beauftragt. der schöne schein trügt: das schloss wird von mysteriösen erscheinungen heimgesucht.
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 2009
+nfo_year: 2009
+year_diff: 0.0
+file_type: log
+recognized_meta_line: Fernsehfilm Großbritannien 2009 (The Turn of the Screw)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united kingdom

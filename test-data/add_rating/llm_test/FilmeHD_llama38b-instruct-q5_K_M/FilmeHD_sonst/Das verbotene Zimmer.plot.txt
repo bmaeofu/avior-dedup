@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:13 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Als Kind muss die kleine Alexandra den Mord an ihrer Tante Judith mit ansehen und hält in ihrer Erinnerung ihre geistesgestörte Mutter für die Täterin. Traumatisiert durch dieses Erlebnis wird sie jahrelang von dem Psychiater und Freund der Familie, Dr. Sam Bradburn, betreut. Nach der Scheidung von ihrem Mann Dan zieht Alexandra als erwachsene Frau ins Haus ihrer Kindheit, ein luxuriöses Stadthaus in der New Yorker Eastside. Sofort beginnen sie die Bilder der Vergangenheit von Neuem zu bedrängen, sie lässt sich wieder von Sam behandeln und bittet ihre Freundin Gina zu ihr zu ziehen. Zudem lernt sie den sympathischen Mike kennen, der sich als der Arzt ihrer Mutter entpuppt und Alexandra zu einem Treffen mit ihr in der geschlossenen Anstalt verhilft. Sie will unbedingt herausfinden, was damals wirklich passiert ist, doch ihre Mutter reagiert panisch und nimmt sich nach ihrem Besuch das Leben ...
+______
+
+TXT:
+die junge alexandra kehrt nach der scheidung von ihrem mann dan in ihr elternhaus zurück, wo sie zunehmend von den traumatischen erinnerungen an den gewaltsamen tod ihrer tante heimgesucht wird. dies und weitere mysteriöse vorfälle bringen sie auf die spur eines jahre zurückliegenden mordes. "frauenaffiner" kriminal-thriller mit starken spannungsmomenten und attraktiver besetzung.
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 2005
+nfo_year: 2005
+year_diff: 0.0
+file_type: log
+recognized_meta_line: CDN / USA, 2005
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:canada, united states of america

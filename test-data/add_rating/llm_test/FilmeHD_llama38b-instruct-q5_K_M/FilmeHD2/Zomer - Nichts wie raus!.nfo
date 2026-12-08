@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Zomer</title>
+  <originaltitle>Zomer</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.300000</value>
+      <votes>289</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.700000</value>
+      <votes>5</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Die schweigsame Anne ist sechzehn. Sie lebt in einem südholländischen Kaff, wo die Menschen entweder an die heilige Maria oder an die alles bestimmende Kraft des nahen Kraftwerks glauben. Vielleicht ist es Magie, die aufgeladene Atmosphäre oder einfach nur Annes Sehnsucht nach Veränderung, die in diesem heißen Sommer alles anders werden lassen. Es ist der Sommer, in dem Anne anfängt, sich zu schminken, in dem sie zum letzten Mal mit ihren Schulfreunden die Nachmittage am Fluss verbringt, in dem ihr Bruder aus dem Haus in die Garage zieht, und es ist der Sommer, in dem Lena, die schönste Frau der Welt, auf einem Motorrad ins Dorf kommt und bleibt.</plot>
+  <tagline>Nichts wie raus!</tagline>
+  <runtime>85</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/6wEAZi17jGeuYlCi6ygjJu8SjjQ.jpg">https://image.tmdb.org/t/p/original/6wEAZi17jGeuYlCi6ygjJu8SjjQ.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/eDdgFR6cWxuNB6wUYogcnOUJWcx.jpg">https://image.tmdb.org/t/p/original/eDdgFR6cWxuNB6wUYogcnOUJWcx.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/s2EpPJSee2Apsjlvozv4bMOdIj0.jpg">https://image.tmdb.org/t/p/original/s2EpPJSee2Apsjlvozv4bMOdIj0.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/vmnRH6UDDUmFl1x1s06r6T97l9E.jpg">https://image.tmdb.org/t/p/original/vmnRH6UDDUmFl1x1s06r6T97l9E.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt2691102</id>
+  <uniqueid type="imdb" default="true">tt2691102</uniqueid>
+  <uniqueid type="tmdb">295485</uniqueid>
+  <genre>Drama</genre>
+  <country>Netherlands</country>
+  <credits>Marjolein Bierens</credits>
+  <director>Colette Bothof</director>
+  <premiered>2014-09-28</premiered>
+  <year>2014</year>
+  <status />
+  <code />
+  <aired />
+  <studio>De Productie</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=xHo6C8J9TEw</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5130</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Sigrid ten Napel</name>
+    <role>Anne</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/sp9CSIjxPnkkeqU20jIDCDYi0zn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jade Olieberg</name>
+    <role>Lena</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/aqdjc0iL5VTQ7IBthHZjgi8rRiB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lisa Smit</name>
+    <role>Carlijn</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/mLp7JVqi8EcA0y19uypzc1RmNqu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ella-June Henrard</name>
+    <role>Ruby</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/9FEbqxdMPulVCcpV7StkLIcNh9q.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Martijn Lakemeier</name>
+    <role>De Peer</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/6Iul6fqTjEFzXZW21aailmj8BwN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rik Verheye</name>
+    <role />
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/nwKnztmiy6pRJwB826AqN9W3uY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Guido Pollemans</name>
+    <role />
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/6qq5T6UpJEq4MFMw1RXtvcjiUqB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eva van der Gucht</name>
+    <role>Aunt Door</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/m9e3BNT7PumE0X8Mn6DP0ynVm8P.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Steef Cuijpers</name>
+    <role>Anne's Father</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/AkBxTBrlIiLmZ9rHziPVXcu9IS6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lisanne Sweere</name>
+    <role>Agnes</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-07-08 01:09:02</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

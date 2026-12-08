@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:49 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der 22-jährige Thomas ist drogensüchtig. Um seine Heroinabhängigkeit zu überwinden, tritt er einer katholischen Gemeinschaft bei, die aus ehemaligen Süchtigen besteht. Das Konzept ist radikal: keine Drogen, keine Zigaretten, kein Alkohol, kein Fernsehen und vor allem kein Kontakt zur Außenwelt. Anfänglich ist Thomas noch voller Zorn, entdeckt aber während dieser Zeit die Liebe und den Glauben.
+______
+
+TXT:
+thomas ist 22 und drogensüchtig. um seine heroinabhängigkeit zu überwinden, tritt er einer katholischen gemeinschaft bei, die nur aus ehemaligen süchtigen besteht. das konzept ist radikal: keine drogen, keine zigaretten, kein alkohol, kein fernsehen, keine frauen und vor allem kein kontakt zur außenwelt. thomas soll und muss sich nur mit arbeit und gebet heilen. anfänglich ist er noch voller zorn, entdeckt aber während dieser zeit die liebe, die freundschaft und den glauben - er, der nichts mehr hatte. "auferstehen" des regisseurs und schauspielers cédric kahn, eine arte-koproduktion, lief im wettbewerb der berlinale 2018.||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.5000
+txt_year: 2016
+nfo_year: 2018
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Thomas ist 22 und drogensüchtig. Um seine Heroinabhängigkeit zu überwinden, tritt er einer katholischen Gemeinschaft bei, die nur aus ehemaligen Süchtigen besteht. Das Konzept ist radikal: keine Drogen, keine Zigaretten, kein Alkohol, kein Fernsehen, keine Frauen und vor allem kein Kontakt zur Außenwelt. Thomas soll und muss sich nur mit Arbeit und Gebet heilen. Anfänglich ist er noch voller Zorn, entdeckt aber während dieser Zeit die Liebe, die Freundschaft und den Glauben - er, der nichts mehr hatte. "Auferstehen" des Regisseurs und Schauspielers Cédric Kahn, eine ARTE-Koproduktion, lief im Wettbewerb der Berlinale 2018.
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

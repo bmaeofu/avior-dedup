@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Euch zu lieben ist mein Leben</title>
+  <originaltitle>C'est ça l'amour</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.600000</value>
+      <votes>646</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.200000</value>
+      <votes>50</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Mario lebt in Forbach mit seinen zwei Töchtern Frida und Niki. Die Mutter Armelle hat die Familie für eine unbestimmte Zeit verlassen, um wieder zu sich selbst zu finden. Doch schnell wird klar: Die Familie steckt in der Krise. Frida entdeckt ihre Liebe zu Frauen, Mario ist überfordert und Armelle hat jemand Neues kennengelernt.</plot>
+  <tagline>Tragikkomödie über eine Familie im Wandel mit LGBTI Hintergrund</tagline>
+  <runtime>92</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/c57VybgJzqiAp9uozh2xrcZupL6.jpg">https://image.tmdb.org/t/p/original/c57VybgJzqiAp9uozh2xrcZupL6.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ccidSJk4PVDH7j5m1PbkLlyfiwe.jpg">https://image.tmdb.org/t/p/original/ccidSJk4PVDH7j5m1PbkLlyfiwe.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2FH0cCTa6svC6bRdSZg5YhUpjDV.jpg">https://image.tmdb.org/t/p/original/2FH0cCTa6svC6bRdSZg5YhUpjDV.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/4Z0r2A2WB6pK4CaHeNbT0eLPfKU.jpg">https://image.tmdb.org/t/p/original/4Z0r2A2WB6pK4CaHeNbT0eLPfKU.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/tru1I4uXcX9DMxoRbq9rZkXwEan.jpg">https://image.tmdb.org/t/p/original/tru1I4uXcX9DMxoRbq9rZkXwEan.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt7397338</id>
+  <uniqueid type="imdb" default="true">tt7397338</uniqueid>
+  <uniqueid type="tmdb">512865</uniqueid>
+  <genre>Drama</genre>
+  <genre>Komödie</genre>
+  <genre>Familie</genre>
+  <country>Belgium</country>
+  <credits>Claire Burger</credits>
+  <director>Claire Burger</director>
+  <premiered>2019-03-27</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Dharamsala</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=LPmXETMj5mY</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5572</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Bouli Lanners</name>
+    <role>Mario</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/b5RO3EEJoLWyj5np5bGQBikAP3q.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Justine Lacroix</name>
+    <role>Frida</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/wa8EtkRFS3TVhOH8i5oZiyjPzYr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sarah Henochsberg</name>
+    <role>Niki</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/b9HeaKx4e8mKblsNyjh2BeEcAXi.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Cécile Remy-Boutang</name>
+    <role>Armelle</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Antonia Buresi</name>
+    <role />
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/3mwECz8zYVGWaSYn9LXBpTPWWxJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Célia Mayer</name>
+    <role />
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lorenzo Demanget</name>
+    <role />
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/7HdtaPr6O3CRZGNXyMba2M68iH9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tiago Gandra</name>
+    <role />
+    <order>8</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-11-18 00:36:44</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

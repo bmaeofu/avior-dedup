@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:20 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+In Daniels Leben scheint es selten Anlass zur Fröhlichkeit zu geben. Die meiste Zeit verbringt er mit mürrischer Miene, und schnell bringen ihn andere Personen, vor allem seine Freundin Sonia, zum Explodieren. Er ist rechthaberisch und psychisch labil. Dies wird zunächst noch verstärkt, als plötzlich ein unbekannter Stalker in Daniels Leben auftaucht. Der unscheinbare Mann beobachtet ihn, bricht sogar mehrmals in seine Wohnung ein und behauptet, Daniel sei die Liebe seines Lebens ...
+______
+
+TXT:
+daniel ist ein mürrischer typ, choleriker noch dazu. die beziehung zu seiner freundin sonia leidet unter seinem ständigen schwanken zwischen radikaler, unbeherrschter abweisung und krankhafter inbesitznahme. eines tages wird daniel gewahr, dass er verfolgt wird. die tatsache, plötzlich selbst opfer eines launischen, unbeherrschbaren stalkers zu sein, veranlasst daniel zum umdenken, lässt ihn sich infrage stellen. dafür ist es schließlich nie zu spät, oder?
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 2009
+nfo_year: 2009
+year_diff: 0.0
+file_type: log
+recognized_meta_line: Spielfilm Frankreich / Deutschland 2009
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france, germany

@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=27.11.2023 01:51:02
+Channel=Das Erste HD (AC3,deu)
+
+[0]
+Id=41466
+Date=27.11.2023
+Time=01:45:00
+Duration=02:03:00
+Title=Sabrina
+Info=Spielfilm Deutschland 2015
+Description=Industriemagnat Linus Larrabee hat ein Problem: Die lukrative Fusion seines Geschäftsimperiums mit der Elektronikfirma Tyson hängt von der Heirat seines kleinen Bruders David mit der Tyson-Tochter Elizabeth ab. Als David kurz vor der Hochzeit romantische Gefühle für die bezaubernde Chauffeurstochter Sabrina entwickelt, setzt der abgebrühte Linus alles daran, um Sabrina von seinem Bruder abzulenken. Doch als Linus, der bislang nur für seine Arbeit lebte, mit Sabrina ausgiebig flirtet, geschieht das Unerwartete: Linus verliebt sich bis über beide Ohren.||[16:9] [5.1] [SUB]   [PDC 27.11. 01:45]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={3715E295-AE88-4090-9AF6-161DBC486E39}
+
+[Stats]
+Errors=0
+Size=8,18 GB (8787096500 bytes)
+Avr. Datarate=1,175 MB/s
+Device=Tvheadend:9983 20d48b009f 7
+

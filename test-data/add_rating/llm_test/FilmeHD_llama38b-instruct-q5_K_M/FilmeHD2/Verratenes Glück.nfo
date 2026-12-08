@@ -1,0 +1,171 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Un adultère</title>
+  <originaltitle>Un adultère</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.400000</value>
+      <votes>58</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.000000</value>
+      <votes>5</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>The tale of duplicitous husband and father Julien, a real estate agent who falls in love with Alice, a young client - who, it turns out, works in Julien's wife Marie's tea shop.</outline>
+  <plot>Setting out on her own, 25-year-old Alice visits several apartments with the help of real estate agent Julien, a married man with children. They soon fall in love. Around the same time, Alice takes work at Julien's wife Marie's tea shop. Charmed by the interest Alice shows in her, Marie lets her guard down and starts confiding in her. In return, Alice, tells Marie about her affair with a married man. Things come to a head when Julien has a car accident and the affair is exposed.</plot>
+  <tagline />
+  <runtime>98</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/wIG5u2AQpHzARCEKCpF7qbvA6oZ.jpg">http://image.tmdb.org/t/p/original/wIG5u2AQpHzARCEKCpF7qbvA6oZ.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/56i9FoXzppaJ6999EiWulbHsvuw.jpg">http://image.tmdb.org/t/p/original/56i9FoXzppaJ6999EiWulbHsvuw.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/6DlFldUUlyGrnItqoh7EaHChoce.jpg">http://image.tmdb.org/t/p/original/6DlFldUUlyGrnItqoh7EaHChoce.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/xATTlOOcAr3APivKvBtWeZoToqU.jpg">http://image.tmdb.org/t/p/original/xATTlOOcAr3APivKvBtWeZoToqU.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/lnGgd2o3r3BPQBcgQsiEuO77VUk.jpg">http://image.tmdb.org/t/p/original/lnGgd2o3r3BPQBcgQsiEuO77VUk.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/aq0DIMOYgqEEzdkL4GEeoDYZdMG.jpg">http://image.tmdb.org/t/p/original/aq0DIMOYgqEEzdkL4GEeoDYZdMG.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/s21BGK80gTvgMwycukxtoBUrZ2X.jpg">http://image.tmdb.org/t/p/original/s21BGK80gTvgMwycukxtoBUrZ2X.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt7362252</id>
+  <uniqueid type="imdb" default="true">tt7362252</uniqueid>
+  <genre>Drama</genre>
+  <country>France</country>
+  <credits>Stéphanie Vasseur</credits>
+  <credits>Eric Assous</credits>
+  <director>Philippe Harel</director>
+  <premiered>2018-10-05</premiered>
+  <year>2018</year>
+  <uniqueid type="tmdb">497925</uniqueid>
+  <status />
+  <code />
+  <aired />
+  <studio>Scarlett Production</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5939</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>mul</language>
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Isabelle Carré</name>
+    <role>Marie Lemonnier</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/phcKjntsViGBvj2NVNIYXutDDvn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Xavier Lemaître</name>
+    <role />
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTU1OTAwOTI1OF5BMl5BanBnXkFtZTgwOTk3NjUwOTE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Roxane Arnal</name>
+    <role />
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZGEyMjM0OTctZmRlZC00MjE0LWJjNmEtNGRhZTZjYzI3YWJjXkEyXkFqcGdeQXVyNDY5MTYyNTQ@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Arnaud Viard</name>
+    <role />
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/6gaQZpU9K6HsQZ2C1SurVF2QYfm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Romane Portail</name>
+    <role />
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNDg0Zjk5MmQtZGQwNC00MGQxLWFkOGQtMGFmNjEyNDI2M2M3XkEyXkFqcGdeQXVyNjQ3MTUxNDc@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Stone</name>
+    <role>David Loussine</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anna Mihalcea</name>
+    <role />
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Virgil Leclaire</name>
+    <role />
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Aurélia Petit</name>
+    <role />
+    <order>11</order>
+    <thumb>http://image.tmdb.org/t/p/original/4a5lhGwOEOjM1WyTjALPe7cNzxK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alain Guillo</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ange Dargent</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Olivier Cruveiller</name>
+    <role />
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Germain Boissy</name>
+    <role />
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lola Cès</name>
+    <role />
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Xavier Aubert</name>
+    <role />
+    <order>19</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2018-10-08 03:40:59</dateadded>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

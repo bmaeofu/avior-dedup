@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Die Kinder von Bullerbü</title>
+    <originaltitle>Bara roligt i Bullerbyn</originaltitle>
+    <ratings>
+        <rating name="themoviedb" max="10" default="true">
+            <value>4.000000</value>
+            <votes>5</votes>
+        </rating>
+    </ratings>
+    <year>1961</year>
+    <runtime>75</runtime>
+    <plot>Lasse und seine Freunde genießen ihre unbeschwerte Kindheit im schwedischen Dorf Bullerbü, denn stets erleben sie kleine Abenteuer. Im Winter gilt es, durch die Eisdecke gebrochene Schlittschuhläufer zu befreien und im Frühling sorgt des Schusters bissiger Hund für Nervenkitzel. Höhepunkt bleibt jedoch das Mittsommernachtsfest, das die Kinder bis zum frühen Morgen mitfeiern dürfen.</plot>
+    <country>Sweden</country>
+    <actor>
+        <name>Kaj Andersson</name>
+        <role>Bosse</role>
+        <order>0</order>
+    </actor>
+    <actor>
+        <name>Tove Hellbom</name>
+        <role>Kerstin</role>
+        <order>1</order>
+    </actor>
+    <actor>
+        <name>Jan Erik Husbom</name>
+        <role>Olle</role>
+        <order>2</order>
+    </actor>
+    <actor>
+        <name>Tomas Johansson</name>
+        <role>Lasse</role>
+        <order>3</order>
+    </actor>
+    <actor>
+        <name>Elisabeth Nordkvist</name>
+        <role>Anna</role>
+        <order>4</order>
+        <thumb>http://image.tmdb.org/t/p/original/6TIEXP9kmqZO8OUf1Q7LzCEKMHO.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Lena Wixell</name>
+        <role>Lisa</role>
+        <order>5</order>
+    </actor>
+    <actor>
+        <name>Kim Åsberg</name>
+        <role>Britta</role>
+        <order>6</order>
+    </actor>
+    <actor>
+        <name>Catti Edfeldt</name>
+        <role>Narrator (Lisa)</role>
+        <order>7</order>
+        <thumb>http://image.tmdb.org/t/p/original/IWOEuE1kJ9KK42R0hAKCtg1YGd.jpg</thumb>
+    </actor>
+    <uniqueid type="tmdb" default="true">70232</uniqueid>
+    <nfo_updated>2026-05-11</nfo_updated>
+    <plot_sim_score>0.9000</plot_sim_score>
+    <plot_sim_score_date>2026-05-11</plot_sim_score_date>
+    <premiered>1961-12-16</premiered>
+    <director>Olle Hellbom</director>
+    <credits>Astrid Lindgren</credits>
+</movie>

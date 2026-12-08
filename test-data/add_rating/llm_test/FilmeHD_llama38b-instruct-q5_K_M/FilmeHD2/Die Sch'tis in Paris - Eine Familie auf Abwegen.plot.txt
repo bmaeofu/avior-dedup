@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:19 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Valentin ist aktuell der größte Star der Pariser Architektur- und Kunstszene. Mit seiner Frau Constance verkehrt er in der High Society der französischen Hauptstadt. Doch in Wahrheit macht Valentin seinen Bewunderern und Freunden schon seit langem etwas vor: Er behauptet, vom iranischen Schah abzustammen, doch tatsächlich kommt er aus dem Arbeitermilieu des ärmlichen Norden Frankreichs – er ist, mit anderen Worten, ein Sch’ti. Valentins Bruder Gustave lebt mit seiner Frau Louloute und der gemeinsamen Tochter in einem Wohnwagen zwischen dem Haus der Mutter und dem Autoschrottplatz des Vaters. Als Gustave in Geldsorgen gerät, soll Valentin ihm aushelfen und so lotst er die ganze Familie unter einem Vorwand nach Paris. Da ist das Chaos natürlich vorprogrammiert...
+______
+
+TXT:
+valentin und constance gehören zu den angesagtesten designern frankreichs. doch gerade, als eine retrospektive ihres schaffens eröffnet wird, hält das chaos einzug in ihr leben.|weil er sich für seine herkunft schämt, hat sich valentin als vollwaise ausgegeben. doch nun steht plötzlich seine familie vor der tür: die sch'tis haben sich zu einem spontanbesuch entschieden und stellen in ihrer unkonventionellen art ganz paris auf den kopf.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 2018
+nfo_year: 2018
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 2018 (La Ch'tite Famille)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

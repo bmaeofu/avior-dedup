@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Der Kater mit Hut feiert Weihnachten</title>
+  <originaltitle>The Cat in the Hat Knows a Lot About Christmas!</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.700000</value>
+      <votes>159</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.600000</value>
+      <votes>5</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>In diesem Weihnachts-Special helfen Nick und Sally einem kleinen Rentier, das nicht mehr nach Hause zurückfindet. Die beiden Nachbarskinder müssen sich beeilen, damit das Rentier rechtzeitig zum Heiligen Abend wieder bei seinen Eltern ist. Natürlich können sie dabei wieder auf die Hilfe des Katers setzen.</plot>
+  <tagline />
+  <runtime>53</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/jhvVMDFX8BDQlQiZE2jalMgj7Os.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/epgiJeuG9CCIr9vkKHovK5NWd5K.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/d18VioMNz5CL4gKTidX0hquYCnL.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://assets.fanart.tv/fanart/movies/145152/moviethumb/the-cat-in-the-hat-knows-a-lot-about-christmas-5de07bf44d0dd.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/pDfLWp5BudVccSn10wDWYgUhXLv.jpg</thumb>
+  <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/lYa47lkLFBbWTmmM7ZWNnrxWyQh.png</thumb>
+  <fanart>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/3NyYlW9OFhxsst7A9fXBRAGdxIa.jpg">https://image.tmdb.org/t/p/original/3NyYlW9OFhxsst7A9fXBRAGdxIa.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/3F1Yoanl06mojEPJNzzCHEopsfv.jpg">https://image.tmdb.org/t/p/original/3F1Yoanl06mojEPJNzzCHEopsfv.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>145152</id>
+  <uniqueid type="imdb">tt2383446</uniqueid>
+  <uniqueid type="tmdb" default="true">145152</uniqueid>
+  <genre>Fantasy</genre>
+  <genre>Familie</genre>
+  <genre>Animation</genre>
+  <genre>TV-Film</genre>
+  <country>United States of America</country>
+  <tag>christmas</tag>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <director>Steve Neilson</director>
+  <director>Tony Collingwood</director>
+  <premiered>2012-11-21</premiered>
+  <year>2012</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Collingwood &amp; Co.</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>3233</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Martin Short</name>
+    <role>The Cat in the Hat</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/1x1LI8VagTlznrQWcMYrR6cCGUc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alexa Torrington</name>
+    <role>Sally</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jacob Ewaniuk</name>
+    <role>Nick</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/1HDPfOiVF58uLavz9c8LQGZthoY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rob Tinkler</name>
+    <role>Fish / Thing 1 / Thing 2 (voice)</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/luSDBGEICyGPJghHyXc9rOVIVGE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tracey Hoyt</name>
+    <role>Sally's Mom / Nick's Mom (voice)</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/hBmGGk7WVu7mFJQn5dV866gd5M1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Shawn Meunier</name>
+    <role>Ralph's Dad (voice)</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Annick Obonsawin</name>
+    <role>Ralph (voice)</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/uIpVshYTP0C6KtzUmP7WkJmTCNL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Naomi Snieckus</name>
+    <role>(voice)</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/3rsL3fhmal8ypCS3CQqt9EiF2nj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Julie Lemieux</name>
+    <role>(voice)</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/tBhc82xjYHrnx0HDTz2STBfA5Vz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Andrea Martin</name>
+    <role>(voice)</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/lOP6nvTOvqpdHtEMfLCvNqUaRnp.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-12-23 09:39:19</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>14.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

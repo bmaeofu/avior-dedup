@@ -1,0 +1,183 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Adiós Buenos Aires</title>
+  <originaltitle>Chau Buenos Aires</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.600000</value>
+      <votes>343</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.700000</value>
+      <votes>11</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Julio Färber (Diego Cremonesi) ist Mitte 40, als 2001 in Argentinien die Wirtschaft vor die Wand fährt und er deshalb noch einmal die Koffer packen will, um vor der Krise zu fliehen. Zurück würde er einen kleinen Schuhladen in Buenos Aires lassen. Er macht Deutschland als Ziel aus, wo einst seine Mutter geboren wurde. Doch bevor er sich auf die Reise machen kann, lernt er durch einen Autofunfall die Taxifahrerin Mariela (Marina Bellati) kennen. Lange dauert es nicht, bis sich die beiden gegenseitig in ihre Herzen schließen. Und auch Julios Band bekommt noch einmal neues Leben eingehaucht. Und so beginnt er zu zweifeln, ob es immer noch so ein guter Plan ist, auszuwandern.</plot>
+  <tagline />
+  <runtime>86</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/hBUeFyAL3KK3sA1ZBp8lFTqxxQG.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/jsR7vtjS7LCNSJxfkwEDTP1huWd.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/6xwRjow3DgHW69CVnHKw1VKaSg2.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/mduiTrXJ66wCABr1I2PCO56CM3W.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/4weEK4JJXyOZcReXi76rcxtw6rr.jpg</thumb>
+  <fanart>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/6xwRjow3DgHW69CVnHKw1VKaSg2.jpg">https://image.tmdb.org/t/p/original/6xwRjow3DgHW69CVnHKw1VKaSg2.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/mduiTrXJ66wCABr1I2PCO56CM3W.jpg">https://image.tmdb.org/t/p/original/mduiTrXJ66wCABr1I2PCO56CM3W.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/4weEK4JJXyOZcReXi76rcxtw6rr.jpg">https://image.tmdb.org/t/p/original/4weEK4JJXyOZcReXi76rcxtw6rr.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>1084920</id>
+  <uniqueid type="imdb">tt27042638</uniqueid>
+  <uniqueid type="tmdb" default="true">1084920</uniqueid>
+  <genre>Liebesfilm</genre>
+  <genre>Komödie</genre>
+  <genre>Drama</genre>
+  <genre>Musik</genre>
+  <country>Germany</country>
+  <country>Argentina</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Stephan Puchner</credits>
+  <credits>Germán Kral</credits>
+  <credits>Fernando Castets</credits>
+  <director>Germán Kral</director>
+  <premiered>2023-05-11</premiered>
+  <year>2023</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Lailaps Pictures</studio>
+  <trailer>plugin://plugin.video.youtube/play/?video_id=CGCRONMHlEU</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5184</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Diego Cremonesi</name>
+    <role>Julio Färber</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/2p6iBhM6HCYaeJdWuDmlbk0DMNA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marina Bellati</name>
+    <role>Mariela</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/paLF8lIlwpWkAu5SJDVFSuTrLWW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Manuel Vicente</name>
+    <role />
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/6uA1omUHPYBn6oKN3iRUpyDf5Fy.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Regina Lamm</name>
+    <role />
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/jAjEjLhKxzcLNG44qTLcX1Lm00A.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rafael Spregelburd</name>
+    <role />
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/lAFPZatnVqGjB4NRfVFxdk033ZT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Carlos Portaluppi</name>
+    <role />
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/eCxnS3mUQoHtBKaMpD5tNXPJfTk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mario Alarcón</name>
+    <role />
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/2V0IBpQrKMTmQ4kwC4bdWsHlIYB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Luis Ziembrowski</name>
+    <role />
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/8ePSSKG8Kjf6ZEnANnWhCXwu6Jv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Masajnik</name>
+    <role />
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/4wG2ww0SlWBzhEfTe4kVElnKuSO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Violeta Narvay</name>
+    <role />
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Matías Luque Benante</name>
+    <role />
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alexia Moyano</name>
+    <role />
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/oXpC3xRnUujZhqs1U59fjHX7pl0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mario Mahler</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Roberto Minondi</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Horacio Marassi</name>
+    <role />
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/yeZFsleHotG5Vcep9wMJJx1ya1O.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2025-03-27 01:36:04</dateadded>
+  <plot_sim_score_date>2026-03-24</plot_sim_score_date>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>13.50</nfo_score>
+  <nfo_score_type>base</nfo_score_type>
+  <year_diff>3</year_diff>
+  <nfostatus>Check nfo file (year_difference=3)</nfostatus>
+</movie>

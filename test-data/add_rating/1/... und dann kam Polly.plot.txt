@@ -1,0 +1,18 @@
+Datum: 2026-03-24 20:53:22 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+Jede siebte Erdnuss in einer Bar weist Spuren von Urin auf. Salsatanzen birgt ein 50-prozentiges Verletzungsrisiko. Und beim Konsum von Alkohol muss mit Trunkenheit gerechnet werden. Das Leben ist extrem gefährlich! Reuben Feffer ist ein professioneller Risikoanalytiker und geht auch privat auf Nummer sicher. Immer und überall! Doch als er seine frisch angetraute Ehefrau in den Armen des gut gebauten Tauchlehrers erwischt, kommt er ins Stolpern und taumelt auf direktem Wege in die Arme einer alten Schulfreundin - Polly. Mit ihrer unkonventioneller Art krempelt sie schon bald Feffers gut durchgeplantes Leben völlig um und bringt ihn dazu, dem Risiko eine Chance zu geben.
+______
+
+TXT:
+USA 2003|Risikoanalyst Reuben glaubt in Lisa die Frau fürs Leben gefunden zu haben. Doch bereits am ersten Tag der Flitterwochen vergnügt sie sich mit einem anderen.||So kehrt Reuben allein nach New York zurück und begegnet dort unverhofft seiner alten Schulfreundin Polly Prince. Doch die chaotisch-spontane Polly will so gar nicht zu Reubens strukturiertem Lebensstil passen.|Darsteller:|Reuben Feffer - Ben Stiller|Polly Prince - Jennifer Aniston|Sandy Lyle - Philip Seymor Hoffman|Lisa Kramer - Debra Messing|Stan Indursky - Alec Baldwin|Claude - Hank Azaria|Regie: John Hamburg||HD-Produktion||
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:11.0000
+txt_year: 2003
+nfo_year: 2004
+year_diff: 1.0

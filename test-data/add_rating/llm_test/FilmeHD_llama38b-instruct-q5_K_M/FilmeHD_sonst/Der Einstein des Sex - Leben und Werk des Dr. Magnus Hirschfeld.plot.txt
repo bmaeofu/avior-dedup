@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:16 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+The life story of Dr. Magnus Hirschfeld, a German Jew, who as a physician established the field of sexology, and fought militantly against German anti-sodomy laws in the late 19th century. The script reveals main characters in Hirschfeld's life including impossible love interest Baron von Teschenberg, and Hirschfeld's aids- young Karl Giese and guardian angel, the transvestite Dorchen, as they establish the First Institute of Sexual Sciences in Berlin in 1920, and follows their struggles to keep it open, up to the rise of the Third Reich in the mid 1930s.
+______
+
+TXT:
+kultregisseur rosa von praunheim beschreibt das leben von magnus hirschfeld (1868-1935), einem sexologen, der großen einfluss auf die politische und wissenschaftliche auseinandersetzung mit homosexualität gehabt hat. als homosexueller, jude und sozialist muss magnus in den 30er jahren fliehen. der "einstein des sex" - ein spitzname, der ihm von amerikanischen journalisten während seines aufenthalts in los angeles gegeben wird - stirbt 1935 in nizza.||produziert in hd|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 1999
+nfo_year: 2000
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Kultregisseur Rosa von Praunheim beschreibt das Leben von Magnus Hirschfeld (1868-1935), einem Sexologen, der großen Einfluss auf die politische und wissenschaftliche Auseinandersetzung mit Homosexualität gehabt hat. Als Homosexueller, Jude und Sozialist muss Magnus in den 30er Jahren fliehen. Der "Einstein des Sex" - ein Spitzname, der ihm von amerikanischen Journalisten während seines Aufenthalts in Los Angeles gegeben wird - stirbt 1935 in Nizza.
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

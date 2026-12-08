@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:39 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Auf der einen Seite das Meer, auf der anderen das Haff: und zwischen der litauischen Mutter und dem deutschen Vater der 13-jährige Linus. Auf einer Urlaubsreise in die Heimat der Mutter, Litauen, erholt sich die Familie vom hektischen Alltag in Deutschland. Während der Vater sich bald wieder um seine nächsten Karriereschritte kümmert, lernt Linus den Fischer Arūnas kennen. Was bedeutet es für Linus, einen Menschen zu treffen, der immer Fischer war und immer Fischer sein wird?
+______
+
+TXT:
+der 13-jährige linus, sohn erfolgsorientierter deutsch-litauischer eltern, beginnt die werte der erwachsenenwelt zu hinterfragen, als er während eines litauen-urlaubs den fischer ar_nas kennenlernt.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 2023
+nfo_year: 2023
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2023
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:08 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Die Nachricht von der Rückkehr des gut aussehenden Antonio verbreitet sich in seiner sizilianischen Heimatstadt wie ein Lauffeuer. Denn alle heiratsfähigen jungen Frauen schwärmen für den unwiderstehlichen Adonis. Antonios Entschluss, die Notartochter Barbara zu heiraten, wird dementsprechend von der Damenwelt mit großer Enttäuschung aufgenommen. Bald jedoch spricht sich herum, dass Antonio offenbar Probleme mit seinen ehelichen Pflichten hat. Die Bewunderung verwandelt sich in Spott.  Der gut aussehende Antonio hat das gewisse Etwas, das Frauen schwach werden lässt. Seit Jahren führt der junge Mann in Rom das sorglose Leben eines Playboys, doch der finanzielle Niedergang seines herzkranken Vaters Alfio...
+______
+
+TXT:
+der gut aussehende antonio hat das gewisse etwas, das alle frauen schwach werden lässt. seit jahren führt er in rom das sorglose leben eines playboys, doch der finanzielle niedergang seines herzkranken vaters alfio, der die ausschweifungen seines sohnes immer großzügig unterstützte, zwingt den müßiggänger zur rückkehr in seine sizilianische heimatstadt catania. alfio will die geldsorgen der familie durch eine arrangierte ehe antonios mit der tochter eines wohlhabenden notars regeln. von diesen plänen ist antonio nicht begeistert.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 1960
+nfo_year: 1960
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Italien/Frankreich 1960 (Il Bel' Antonio)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france, italy

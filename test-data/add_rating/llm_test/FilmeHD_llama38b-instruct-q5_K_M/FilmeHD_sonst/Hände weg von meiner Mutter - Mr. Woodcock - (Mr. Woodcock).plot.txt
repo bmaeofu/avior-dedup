@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:15 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+John Farley war nicht immer der selbstbewusste Bestseller-Autor von Selbsthilfebüchern, der er heute ist. Es brauchte fast zwei Jahrzehnte, bis er sich von seinem ehemaligen, furchterregenden Highschool Sportlehrer Mr. Woodcock erholen konnte. Denn dieser machte ihm seine gesamte Schulzeit schlicht zur Hölle.  Als John nach Jahren wieder in seine alte Heimatstadt zurückkehrt, muss er jedoch mit Schrecken feststellen, dass sich seine Mutter ausgerechnet in jenen Mr. Woodcock verliebt hat und gedenkt ihn zu heiraten.  Fest entschlossen seiner Mutter zu beweisen, dass sie vor dem größten Fehler ihres Lebens steht, setzt er alles daran diese Hochzeit zu verhindern. Doch je mehr er versucht Mr. Woodcock schlecht aussehen zu lassen, desto schlechter kommt er selbst dabei weg.
+______
+
+TXT:
+der sportunterricht in der high-school kann eine traumatische erfahrung sein - vor allem dann, wenn man es mit einem lehrer wie mr. woodcock zu tun bekommt. bei dem sadisten musste sich auch john farley durch die sportstunden quälen. aber diese zeiten sind vorbei, heute ist john ein erfolgreicher autor. anlässlich einer ehrung, die man ihm in nebraska verleihen will, kehrt er nach längerer abwesenheit in seinen heimatort zurück. dort muss er erfahren, dass der neue freund seiner verwitweten mutter beverly ausgerechnet eben jener mr. woodcock ist, der john auch nach 20 jahren noch für ein hoffnungsloses weichei hält.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 2007
+nfo_year: 2007
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: (Mr. Woodcock) Spielfilm USA 2007
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america

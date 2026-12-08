@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:51 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Gundula und Gerald Bundschuh bleibt auch nichts erspart. Gerade haben sie sich von der geplatzten Hochzeit ihres ältesten Sohnes Rolfi erholt, da hält am Haus gegenüber ein großer Möbelwagen.  Schwager Hadi und seine hochschwangere Frau Rose klettern heraus und verkünden, dass sie nun die neuen Nachbarn sind.  Gundula hat ganz andere Probleme. Sie ist frischgebackene Elternratsvorsitzende, und ausgerechnet die Klassenlehrerin ihres jüngsten Sohnes Matz ist krank. Und nun soll Gundula als Ersatz für die kranke Lehrerin einspringen. Nur ein paar Tage.  Gundula ahnt nicht, welche Probleme ihr mit den temperamentvollen und bockigen Kindern ins Haus stehen. Hadi und die beiden Großmütter Ilse und Susanne sparen nicht mit mehr oder weniger hilfreichen Ratschlägen. Alle wissen besser als Gundula, was man mit renitenten Migrantenkindern anstellen muss.  Hadi begleitet Rose in den Kreißsaal und fällt bei der Geburt in Ohnmacht: Das Baby ist schwarz! Familie Bundschuh steht kopf.
+______
+
+TXT:
+komödie, deutschland 2019|turbulente ereignisse halten gundula und gerald bundschuh auch in der folge "familie bundschuh - wir machen abitur" in trab.||gundula und gerald bleibt nichts erspart. gerade haben sie sich von der geplatzten hochzeit ihres ältesten sohnes erholt, da fährt ein altmodisches wohnmobil vor.|darsteller:|gundula bundschuh - andrea sawatzki|gerald bundschuh - axel milberg|ricarda - amber marie bongard|matz - levis kachel|ilse schultze - thekla carola wied|hadi schultze - stephan grossmann|regie: thomas nennstiel|buch/autor: florian hanig|kamera: reiner lauter|schnitt: marco baumhof|musik: jacki engelken|hd-produktion||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.5000
+txt_year: 2019
+nfo_year: 2019
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Komödie, Deutschland 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

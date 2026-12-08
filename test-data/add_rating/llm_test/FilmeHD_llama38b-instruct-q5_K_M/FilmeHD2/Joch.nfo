@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Joch</title>
+  <originaltitle>Yugo</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.100000</value>
+      <votes>24</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.500000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Im Laufe ihres Lebens beschreiten eine Frau und ein Mann, die gezwungen sind, ihre Heimat zu verlassen, einen Weg, der die kapitalistische und liberale Wirtschaftsentwicklung Lateinamerikas und ihre Folgen für die Menschen in Frage stellt.</plot>
+  <tagline />
+  <runtime>11</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/biDWRUSODgV9DpdcrUAsPnpcv6v.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/mPzyjq0IMtwCZGVPF7KISfUIgCS.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/ujQLg76qcalF6n0BgHPA913ajvA.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/5KXC7yC1vywKMDXWetk7C72YNuW.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/wxyBAK51gAvCwr3oB8i7ujZqNsR.jpg</thumb>
+  <fanart>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/mPzyjq0IMtwCZGVPF7KISfUIgCS.jpg">https://image.tmdb.org/t/p/original/mPzyjq0IMtwCZGVPF7KISfUIgCS.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/ujQLg76qcalF6n0BgHPA913ajvA.jpg">https://image.tmdb.org/t/p/original/ujQLg76qcalF6n0BgHPA913ajvA.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/5KXC7yC1vywKMDXWetk7C72YNuW.jpg">https://image.tmdb.org/t/p/original/5KXC7yC1vywKMDXWetk7C72YNuW.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/wxyBAK51gAvCwr3oB8i7ujZqNsR.jpg">https://image.tmdb.org/t/p/original/wxyBAK51gAvCwr3oB8i7ujZqNsR.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>892198</id>
+  <uniqueid type="imdb">tt20242204</uniqueid>
+  <uniqueid type="tmdb" default="true">892198</uniqueid>
+  <genre>Animation</genre>
+  <country>Colombia</country>
+  <country>France</country>
+  <tag>short film</tag>
+  <tag>experimental film</tag>
+  <tag>drawing on film</tag>
+  <tag>animating objects</tag>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Carlos Gómez Salamanca</credits>
+  <director>Carlos Gómez Salamanca</director>
+  <premiered>2022-06-12</premiered>
+  <year>2022</year>
+  <status />
+  <code />
+  <aired />
+  <studio>JPL Films</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>661</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Benigno Nomesque</name>
+    <role>narrator</role>
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Maria Camila Rubiano</name>
+    <role>narrator</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2024-08-27 17:06:46</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

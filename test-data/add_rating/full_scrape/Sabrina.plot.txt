@@ -1,0 +1,29 @@
+Datum: 2026-06-08 00:01:35 Deep Model: llama3:8b-instruct-q4_K_S Used Instance: mmdg
+#####
+NFO:
+Sabrina the Teenage Witch has a bad date with a warlock, cares for a baby dragon and rescues a friend from a sprite in this collection of animated tales featuring Ashley Tisdale as the voice of the main character.
+______
+
+TXT:
+industriemagnat linus larrabee hat ein problem: die lukrative fusion seines geschäftsimperiums mit der elektronikfirma tyson hängt von der heirat seines kleinen bruders david mit der tyson-tochter elizabeth ab. als david kurz vor der hochzeit romantische gefühle für die bezaubernde chauffeurstochter sabrina entwickelt, setzt der abgebrühte linus alles daran, um sabrina von seinem bruder abzulenken. doch als linus, der bislang nur für seine arbeit lebte, mit sabrina ausgiebig flirtet, geschieht das unerwartete: linus verliebt sich bis über beide ohren.||
+#####
+
+End of Plot
+
+similarity_score:0.0000
+explanation:Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 1500
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 466
+Time deepcompare: 0.503s
+
+Score:7.0000
+txt_year: 2015
+nfo_year: 2015
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2015
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

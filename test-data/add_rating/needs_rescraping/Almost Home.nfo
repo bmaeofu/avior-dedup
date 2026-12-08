@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Almost Home</title>
+    <originaltitle>Almost Home</originaltitle>
+    <ratings>
+        </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>Als sie kurz vor ihrer lang erwarteten Rückkehr zur Erde vom Ausbruch eines gefährlichen Virus erfahren, müssen ein Teenager und seine Mutter entscheiden, ob sie an Bord ihres Raumschiffs landen oder in den Weltraum zurückkehren sollen.</plot>
+    <tagline />
+    <runtime>4</runtime>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7lPoRg3XasFnjTFJqWwvaJKPq3J.jpg">https://image.tmdb.org/t/p/original/7lPoRg3XasFnjTFJqWwvaJKPq3J.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/bwG6eNxGAy4qNJpzo6OjDFmKpFi.jpg">https://image.tmdb.org/t/p/original/bwG6eNxGAy4qNJpzo6OjDFmKpFi.jpg</thumb>
+    <fanart>
+        <thumb preview="https://image.tmdb.org/t/p/w780/dLCvlONfKZ3xCx6YleqY2udjwp6.jpg">https://image.tmdb.org/t/p/original/dLCvlONfKZ3xCx6YleqY2udjwp6.jpg</thumb>
+        <thumb preview="https://image.tmdb.org/t/p/w780/3otKTQuwlghddzT2iZztExLoNd3.jpg">https://image.tmdb.org/t/p/original/3otKTQuwlghddzT2iZztExLoNd3.jpg</thumb>
+        <thumb preview="https://image.tmdb.org/t/p/w780/srgzsnpbKYIX5YJ9Z6JAPQ7tK8U.jpg">https://image.tmdb.org/t/p/original/srgzsnpbKYIX5YJ9Z6JAPQ7tK8U.jpg</thumb>
+        <thumb preview="https://image.tmdb.org/t/p/w780/z8CPI2CozEx5imKEc3vz6qgMyAm.jpg">https://image.tmdb.org/t/p/original/z8CPI2CozEx5imKEc3vz6qgMyAm.jpg</thumb>
+    </fanart>
+    <mpaa />
+    <playcount>0</playcount>
+    <lastplayed />
+    <genre>Abenteuer</genre>
+    <uniqueid type="tmdb" default="true">1051046</uniqueid>
+    <uniqueid type="imdb">tt22096370</uniqueid>
+    <genre>Animation</genre>
+    <genre>Science Fiction</genre>
+    <country>Germany</country>
+    <credits>Maximilian Richert</credits>
+    <credits>Nils Keller</credits>
+    <director>Nils Keller</director>
+    <premiered>2022-07-19</premiered>
+    <year>2022</year>
+    <status />
+    <code />
+    <aired />
+    <studio>DreamWorks Animation</studio>
+    <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=FavW-Y1kaxs</trailer>
+    <actor>
+        <name>Susanne Wolff</name>
+        <role>Nico</role>
+        <order>0</order>
+        <thumb>http://image.tmdb.org/t/p/original/sSRzIz5TGJWsvHyMeZluZOxFJKN.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Jeremias Meyer</name>
+        <role>Jakob</role>
+        <order>1</order>
+        <thumb>http://image.tmdb.org/t/p/original/oVoao6JfAsGQx3HGqSP4daObLM9.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Stephan Kampwirth</name>
+        <role>Tom</role>
+        <order>2</order>
+        <thumb>http://image.tmdb.org/t/p/original/A9B8Qdrej95XaNzEmZBsaR5IxwV.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Patricia Meeden</name>
+        <role>Salma</role>
+        <order>3</order>
+        <thumb>http://image.tmdb.org/t/p/original/Arnnj5tJqGAYvGe3nyyvKR040C5.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Malaya Stern Takeda</name>
+        <role>Lisa</role>
+        <order>4</order>
+        <thumb>http://image.tmdb.org/t/p/original/yWTDo2UTmW83Tq68j4miBIDhuq4.jpg</thumb>
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2023-10-15 20:27:04</dateadded>
+    <nfo_updated>2026-05-02</nfo_updated>
+    <rescrape_status>rescrape success[low_score,year_diff] (old_tmdb=256346, new_tmdb=1051046, old_imdb=tt3597380, new_imdb=tt22096370, old_score=3.50)</rescrape_status>
+    <rescrape_date>2026-05-02</rescrape_date>
+</movie>

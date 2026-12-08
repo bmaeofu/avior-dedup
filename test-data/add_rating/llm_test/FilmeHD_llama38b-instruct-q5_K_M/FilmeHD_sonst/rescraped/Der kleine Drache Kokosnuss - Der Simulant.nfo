@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Der kleine Drache Kokosnuss</title>
+  <originaltitle>Der kleine Drache Kokosnuss</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>5.200000</value>
+      <votes>20</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>4.600000</value>
+      <votes>236</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>Der kleine Drache Kokosnuss lebt auf der Dracheninsel zusammen mit seinen Freunden Oscar und Matilda. Die drei haben zusammengefunden, weil sie alle etwas anders sind als der Rest der Dracheninselbevölkerung. Kokosnuss ist zwar ein Drache, kann aber nicht fliegen, Oscar ist ein Fressdrache, ernährt sich aber lieber vegetarisch und Matilda ist ein Stachelschwein, wohnt aber unglücklicherweise trotzdem auf der Dracheninsel. Eines Tages wird das wertvolle Feuergras aus dem Dorf der Feuerdrachen gestohlen. Kokosnuss, der wegen seiner Flugunfähigkeit von seiner Mutter Adele und anderen Familienmitgliedern als Drache noch nicht für voll genommen wird, sieht jetzt seine Chance gekommen, doch noch allen zu beweisen, dass ein echtes Ungeheuer in ihm steckt. Gemeinsam mit Oscar und Matilda macht er sich auf, das Feuergras zurückzubringen und lernt dabei viel über Freundschaft und Zusammenhalt...</plot>
+  <tagline>Sturzflug ins Abenteuer</tagline>
+  <runtime>83</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/a26CbLib31xyq4obaFu2DChjzB3.jpg">https://image.tmdb.org/t/p/original/a26CbLib31xyq4obaFu2DChjzB3.jpg</thumb>
+  <mpaa />
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/6I1gtqRJbAvgDtTVhPltaEKGIgz.jpg">https://image.tmdb.org/t/p/original/6I1gtqRJbAvgDtTVhPltaEKGIgz.jpg</thumb>
+  </fanart>
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">308167</uniqueid>
+  <uniqueid type="imdb">tt3726220</uniqueid>
+  <premiered>2014-12-18</premiered>
+  <year>2014</year>
+  <genre>Familie</genre>
+  <genre>Animation</genre>
+  <country>Germany</country>
+  <credits>Gabriele M. Walther</credits>
+  <credits>Mark Slater</credits>
+  <director>Hubert Weiland</director>
+  <director>Nina Wels</director>
+  <status />
+  <code />
+  <aired />
+  <studio>Virgin Lands Animated Pictures</studio>
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Claudia Michelsen</name>
+    <role>Adele (voice)</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/fsXA7ysKZ00Re2d6qZqrIuREf5J.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Max von der Groeben</name>
+    <role>Kokosnuss (voice)</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/izWHeMb3t5137H7guTqsKnOFSkT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dustin Semmelrogge</name>
+    <role>Oskar (voice)</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/of9VQj2ouLYR1nPOH3lOLerNbXT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Carolin Kebekus</name>
+    <role>Matilda (voice)</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/82z2QGHvY8t4Koej2PtYaDxMRnr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sarah Alles</name>
+    <role>Ananas (voice)</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/lII2EctWiUdxDYOCy8P7PGbZtu8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sabine Falkenberg</name>
+    <role>Mette</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/9By2UBqbh6C5pfFztkJYNcyXVTa.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Fred Maire</name>
+    <role>Jörgen (voice)</role>
+    <order>6</order>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>12.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:18 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Endlich ist es dem zugezogenen Discount-Backwaren-Fabrikant Manfred Frisch gelungen: Er den Traditionsbäcker Walter Laible aus dessen Wohnort, dem beschaulichen Schafferdingen in Baden-Württemberg, vertrieben.Doch das Lachen bleibt dem Großindustriellen aus Hamburg bald im Munde stecken. Denn gerade auf dem Höhepunkt des Erfolges funkt ein anderer Kontrahent dazwischen – sein Vater.
+______
+
+TXT:
+traditionsbäcker walter laible kehrt verfrüht von einem kuraufenthalt in seinen heimatort schafferdingen zurück. seine frau marga und sein sohn florian teilen dem vater mit, dass sie aufgrund drückender schulden bäckerei und heim verkaufen mussten - und zwar ausgerechnet an walters konkurrenten, den industriebäcker manfred frisch. manfred scheint als sieger aus dem lang andauernden bäckerstreit hervor zu gehen ...|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.9032
+txt_year: 2017
+nfo_year: 2017
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2017
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

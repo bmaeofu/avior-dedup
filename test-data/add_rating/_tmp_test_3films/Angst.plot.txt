@@ -1,0 +1,18 @@
+Datum: 2026-04-27 16:48:58 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+1914 - Bertrand, Théophile und Gabriel, drei Kindheitsfreunde, ziehen leichtsinnig zur Front, da sie überzeugt davon sind, dass der Krieg nicht lange dauern wird. Sehr schnell weichen die Träume vom schnellen Ruhm vor der rauen Wirklichkeit. Gabriel und seine Freunde erfahren bald vom Schrecken der Schützengräben, des Bluts und des Todes. Jeder versucht inmitten dieser Barbarei zu überleben und trotz der nackten Angst ein gewisses Maß an Menschlichkeit zu bewahren.
+______
+
+TXT:
+frankreich 1914. der 19-jährige gabriel und seine freunde melden sich freiwillig zum krieg. für sie ist das alles ein großes abenteuer, bis sie die realität an der front erleben und alle neugier und vorfreude von reiner angst erstickt werden. um sich ein stück menschlichkeit zu bewahren, teilt gabriel seine erfahrungen mit seiner freundin marguerite, der er regelmäßig briefe schreibt. lange ist die liebe zu ihr das einzige, was ihn bei verstand hält. bis der krieg zu ende ist und dem erbarmungslosen wüten eine stille folgt, die fast noch schwerer zu ertragen ist: die stille der sinnlosigkeit.|
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:18.5000
+txt_year: 2015
+nfo_year: 2015
+year_diff: 0.0

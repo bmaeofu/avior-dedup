@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Van Veeteren - Die Schwalbe, die Katze, die Rose und der Tod</title>
+  <originaltitle>Svalan, katten, rosen, döden</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.800000</value>
+      <votes>401</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>4.700000</value>
+      <votes>10</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Münster stumbles upon the body of a young woman who has been strangled in her home and surprises the killer, who is still at the scene. The killer flees, but an unusual book is found at the scene, dedicated to the killer. When another victim is found, Van Veeteren's literary expertise is put to the test when it becomes clear that they are dealing with a serial killer who chooses his victims based on the names of characters from 19th-century crime novels. What will be the name of the next victim?</plot>
+  <tagline />
+  <runtime>0</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/iamLeZ4t6SO9aTdGLdtuBmM19aT.jpg">https://image.tmdb.org/t/p/original/iamLeZ4t6SO9aTdGLdtuBmM19aT.jpg</thumb>
+  <mpaa />
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/g4lPWi6R9uT6YlL6msmkncjpWe7.jpg">https://image.tmdb.org/t/p/original/g4lPWi6R9uT6YlL6msmkncjpWe7.jpg</thumb>
+  </fanart>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0871900</id>
+  <uniqueid type="imdb" default="true">tt0871900</uniqueid>
+  <uniqueid type="tmdb">80621</uniqueid>
+  <genre>Krimi</genre>
+  <country>Sweden</country>
+  <set>
+    <name>Van Veeteren Collection</name>
+    <overview>Retired Detective, Chief Inspector Van Veeteren. Based on a character by novelist Håkan Nesser,</overview>
+  </set>
+  <credits>Niklas Rockström</credits>
+  <credits>Håkan Nesser</credits>
+  <director>Daniel Lind Lagerlöf</director>
+  <premiered>2006-06-14</premiered>
+  <year>2006</year>
+  <status />
+  <code />
+  <aired />
+  <studio>SF Studios</studio>
+  <trailer />
+  <actor>
+    <name>Sven Wollter</name>
+    <role>Van Veeteren</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/17OHnl9BVLRAoLspH0M2DNDTjip.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thomas Hanzon</name>
+    <role>Münster</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/1R7nqajJ0825wZHGww6xej5TT2J.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gerhard Hoberstorfer</name>
+    <role>Maarten</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Eva Rexed</name>
+    <role>Moreno</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Agnes Hargne Wallander</name>
+    <role>Monica</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anna Pettersson</name>
+    <role>Martina</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tobias Aspelin</name>
+    <role>Jung</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/5wG9ae6qDaZ2Aafsh8NPfOACR0P.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sven Angleflod</name>
+    <role>Krause</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marta Oldenburg</name>
+    <role>Elise de Fraan</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/4JZcmny2HzeGIpeD95rNOSEkFz8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lotta Östlin Stenshäll</name>
+    <role>Anna Kristeva</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/dWLEhKbTgWHmRT1MK28ngqYC139.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jan Modin</name>
+    <role>Peter Zern</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/e8WXKL1UzXqC5XYKssVKok0k4x2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Philip Zandén</name>
+    <role>Reinhart</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/5ZEuUo0oXFIc3RHUCNRBJWxY7it.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-10-18 22:56:29</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

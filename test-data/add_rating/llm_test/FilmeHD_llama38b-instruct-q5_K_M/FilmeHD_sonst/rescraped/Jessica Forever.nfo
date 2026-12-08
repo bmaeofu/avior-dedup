@@ -1,0 +1,158 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Jessica Forever</title>
+  <originaltitle>Jessica Forever</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.800000</value>
+      <votes>893</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>4.600000</value>
+      <votes>41</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>In einer ansonsten perfekt erscheinenden Wohlstandsgesellschaft werden kriminelle Jugendliche mit Flug-Drohnen gesucht und von diesen per Kopfschuss getötet. Jessica, eine junge Frau, hat ein Dutzend dieser sogenannten „Orphans“ (Waisen), vor dem sicheren Tod gerettet und mit Armeewaffen ausgestattet. Es bleibt unklar, ob es ihre eigene Wohnung ist, in der sie mit den Orphans lebt, oder eine „besetzte“. In einer der ersten Szenen fokussieren ihre Pupillen wie bei einem Cyborg, aber im weiteren Film handelt sie wie ein menschliches Wesen aus Fleisch und Blut, sowie mit einem ausgeprägten Mutterinstinkt. Sie verzichtet bei Fehlverhalten auf Zurechtweisungen, streichelt ihre Schützlinge, wenn diese sich allein fühlen, beschenkt sie und verordnet feste Erholungsschlaf- und Trainingszeiten. Als einer der „Orphans“ von einer Drohne erkannt und erschossen wird, sendet sie zunächst zwei andere als Kundschafter</plot>
+  <tagline />
+  <runtime>91</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/wzfxrR5rXI5KtD21rKARd5qNmcd.jpg">https://image.tmdb.org/t/p/original/wzfxrR5rXI5KtD21rKARd5qNmcd.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/4fK6hEgE22DLAptQa1QGxqQygyF.jpg">https://image.tmdb.org/t/p/original/4fK6hEgE22DLAptQa1QGxqQygyF.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/bT2luHK1qnctcdOPvDZDCakERwp.jpg">https://image.tmdb.org/t/p/original/bT2luHK1qnctcdOPvDZDCakERwp.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt7209350</id>
+  <uniqueid type="imdb" default="true">tt7209350</uniqueid>
+  <uniqueid type="tmdb">515048</uniqueid>
+  <genre>Drama</genre>
+  <genre>Fantasy</genre>
+  <genre>Science Fiction</genre>
+  <country>France</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Caroline Poggi</credits>
+  <credits>Jonathan Vinel</credits>
+  <director>Caroline Poggi</director>
+  <director>Jonathan Vinel</director>
+  <premiered>2019-05-01</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Ecce Films</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=m67XBI3nO0c</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5471</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Aomi Muyock</name>
+    <role>Jessica</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/iU05t946KkwRInlBnxq5SQLBemS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sebastian Urzendowsky</name>
+    <role>Michael</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/giM7sUkKMjSLtAE6PXlFAHIJrLw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Augustin Raguenet</name>
+    <role>Lucas</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/oMijb1TjzWlj5UxHA0KuSVjUcQM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lukas Ionesco</name>
+    <role>Julien</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/zMB3gKPhE2yQa5WMDo8t3rduK1N.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Paul Hamy</name>
+    <role>Raiden</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/yuohAjOIlj3HUfMfeh7LxwcPVyg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eddy Suiveng</name>
+    <role>Kevin</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/mnGSQCXCn8xSbQO6QpW42c6elPI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maya Coline</name>
+    <role>Camille</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/aHOmzIojOpjwlMbICn4ttaIbF9P.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Angelina Woreth</name>
+    <role>Andrea</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Théo Costa Marini</name>
+    <role>Trésor</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/sudh3ObdoNGrwcgwC55seJZfqbB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Franck Falise</name>
+    <role>Sasha</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/nbUDR9wPslk3SC7iahIU2SPihHT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ymanol Perset</name>
+    <role>Léopard</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/jhwqSvpRojKnibLzzw2fmeh8Ucy.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-10-10 00:29:07</dateadded>
+  <videostatus>shorter:00:03:49</videostatus>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>13.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>3</year_diff>
+  <nfostatus>Check nfo file (year_difference=3 plot_sim=0.8000)</nfostatus>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

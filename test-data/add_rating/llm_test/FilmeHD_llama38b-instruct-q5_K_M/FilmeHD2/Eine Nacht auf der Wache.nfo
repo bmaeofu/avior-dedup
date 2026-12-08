@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Eine Nacht Auf Der Wache</title>
+  <originaltitle>Nocturnal Burger</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10" default="true">
+      <value>7.200000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Zwischen Leidenschaft, Trauma und dem Versprechen eines Hamburgers erzählt der Film die einfache Geschichte einer Untersuchung, die sich im Laufe einer Nacht in einem kleinen Kommissariat in Mumbai abspielt.</plot>
+  <tagline />
+  <runtime>28</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/82BWW2eGvlAiRmggs6D0MiFM1X3.jpg">https://image.tmdb.org/t/p/original/82BWW2eGvlAiRmggs6D0MiFM1X3.jpg</thumb>
+  <fanart />
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt24400506</id>
+  <uniqueid type="imdb" default="true">tt24400506</uniqueid>
+  <uniqueid type="tmdb">1063371</uniqueid>
+  <genre>Drama</genre>
+  <country>India</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Reema Maya</credits>
+  <director>Reema Maya</director>
+  <premiered>2023-01-21</premiered>
+  <year>2023</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>1716</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Trupti Khamkar</name>
+    <role />
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/epbldV67JyiI83bR3dwYkQKMHbA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pushpendra Singh</name>
+    <role />
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/5p4kzyr7Xtg7qZkEh0rDHKfAdDb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Shrikant Yadav</name>
+    <role />
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/6tnPShHr9SosqeFHY917RNMjUna.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Millo Sunka</name>
+    <role />
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Somnath Mondal</name>
+    <role />
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mukesh Pachode</name>
+    <role />
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Bebo Madiwal</name>
+    <role />
+    <order>6</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2024-12-08 02:12:35</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+  <ratings_updated>2026-10-13</ratings_updated>
+</movie>

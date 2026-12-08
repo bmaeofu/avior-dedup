@@ -1,0 +1,184 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Judge Dredd</title>
+  <originaltitle>Judge Dredd</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.600000</value>
+      <votes>131046</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.845000</value>
+      <votes>2671</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Man schreibt das dritte Jahrtausend. Nukleare Kriege und ökologische Katastrophen haben die Erde verwüstet. Die Menschen leben in Mega-Städten zusammengepfercht, in denen Anarchie und Chaos herrschen. Die Lösung: Machtvolle Kampfmaschinen wurden kreiert und ausgestattet mit allumfassender Macht: Recht, Gesetz und Justiz in einer Hand – die Judges. In Mega City One lebt der beste unter ihnen – Judge Dredd, das Produkt eines geheimen DNA-Experiments. Sein Bruder Rico will die Herrschaft an sich reißen. Dazu muss er zuerst Dredd aus dem Verkehr ziehen und hängt ihm einen Mord an. Von nun an muss Dredd auf eigene Faust um Recht und Ehre kämpfen. Um seine Unschuld zu beweisen, flieht er aus dem Gefängnis, denn alle Beweise sprechen gegen ihn.</plot>
+  <tagline>In der Zukunft ist ein Mann das Gesetz</tagline>
+  <runtime>104</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/1aDgrqvwphbn9Gj1P3ecisoWiyl.jpg">http://image.tmdb.org/t/p/original/1aDgrqvwphbn9Gj1P3ecisoWiyl.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/p82CjEeX0dDmmyGRKBUig4NzOtb.jpg">http://image.tmdb.org/t/p/original/p82CjEeX0dDmmyGRKBUig4NzOtb.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/r17S4XlQ3Jq5U1KRovFUwU8P4aG.jpg">http://image.tmdb.org/t/p/original/r17S4XlQ3Jq5U1KRovFUwU8P4aG.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/yDcVnC9Homd2Trt1rz7AzB7lx73.jpg">http://image.tmdb.org/t/p/original/yDcVnC9Homd2Trt1rz7AzB7lx73.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/m6KCzmI9FiozvcuaL1bukLQvTuC.jpg">http://image.tmdb.org/t/p/original/m6KCzmI9FiozvcuaL1bukLQvTuC.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/rIi37Y5XZjaeJpDpRB1kER5VIC7.jpg">http://image.tmdb.org/t/p/original/rIi37Y5XZjaeJpDpRB1kER5VIC7.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/s78y8TlMYwhVRaZrr5x0RLy2Kqu.jpg">http://image.tmdb.org/t/p/original/s78y8TlMYwhVRaZrr5x0RLy2Kqu.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/bGOKS4IPU3mVlYizCgaVKlSofJW.jpg">http://image.tmdb.org/t/p/original/bGOKS4IPU3mVlYizCgaVKlSofJW.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/wDldFKJaR6FycJTHWg2PvGwzz1C.jpg">http://image.tmdb.org/t/p/original/wDldFKJaR6FycJTHWg2PvGwzz1C.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/vOH25fjQhFUiXNbXIgVZIq6qEtM.jpg">http://image.tmdb.org/t/p/original/vOH25fjQhFUiXNbXIgVZIq6qEtM.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/mSZADd1N0wWkkNJmwcpYAq93bke.jpg">http://image.tmdb.org/t/p/original/mSZADd1N0wWkkNJmwcpYAq93bke.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/jQZ3N989W2IpbrekAYhATJu0ShE.jpg">http://image.tmdb.org/t/p/original/jQZ3N989W2IpbrekAYhATJu0ShE.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/oln6xWk7o8aRx7xOYp7yTdJSVyS.jpg">http://image.tmdb.org/t/p/original/oln6xWk7o8aRx7xOYp7yTdJSVyS.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/ggI9QTHfNL6zHDEZ7O3USrKve3b.jpg">http://image.tmdb.org/t/p/original/ggI9QTHfNL6zHDEZ7O3USrKve3b.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/rOWeLCrH7GGxO3rOlCimA2QgkPm.jpg">http://image.tmdb.org/t/p/original/rOWeLCrH7GGxO3rOlCimA2QgkPm.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/dDV44z97ICc0xUxke4CfNO2Yd3Y.jpg">http://image.tmdb.org/t/p/original/dDV44z97ICc0xUxke4CfNO2Yd3Y.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/i2nJEonm3kraGajp4QBvwKmj7J1.jpg">http://image.tmdb.org/t/p/original/i2nJEonm3kraGajp4QBvwKmj7J1.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/4vHMUh1VgAhNMl86nXnKXTpJw5F.jpg">http://image.tmdb.org/t/p/original/4vHMUh1VgAhNMl86nXnKXTpJw5F.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/yP6bUUeRtLM8aprRfvMiCW1YtFL.jpg">http://image.tmdb.org/t/p/original/yP6bUUeRtLM8aprRfvMiCW1YtFL.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/ldBeARAyPhJ9a2LuVNeOGxyU5tI.jpg">http://image.tmdb.org/t/p/original/ldBeARAyPhJ9a2LuVNeOGxyU5tI.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/zEHIaDREen8IGxdZXIMECSlIvGh.jpg">http://image.tmdb.org/t/p/original/zEHIaDREen8IGxdZXIMECSlIvGh.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/kS4EaM4BXEuwlbFYoTuRYMasfff.jpg">http://image.tmdb.org/t/p/original/kS4EaM4BXEuwlbFYoTuRYMasfff.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/nNIYrPCR0kJOqtf4gHU10aTt2Fa.jpg">http://image.tmdb.org/t/p/original/nNIYrPCR0kJOqtf4gHU10aTt2Fa.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/5iUVUab9DrdE2mcYJu4A6BbvMQB.jpg">http://image.tmdb.org/t/p/original/5iUVUab9DrdE2mcYJu4A6BbvMQB.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0113492</id>
+  <uniqueid type="imdb" default="true">tt0113492</uniqueid>
+  <genre>Science Fiction</genre>
+  <country>United States of America</country>
+  <credits>William Wisher Jr.</credits>
+  <credits>Steven E. de Souza</credits>
+  <director>Danny Cannon</director>
+  <year>1995</year>
+  <uniqueid type="tmdb">9482</uniqueid>
+  <status />
+  <code />
+  <aired />
+  <studio>Cinergi Pictures Entertainment</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=43-BefmjMFg</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6298</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Sylvester Stallone</name>
+    <role>Judge Joseph Dredd</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/qDRGPAcQoW8Wuig9bvoLpHwf1gU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Diane Lane</name>
+    <role>Judge Hershey</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/tUPAKAtstqeQrAKhkQge9jV7Owz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Armand Assante</name>
+    <role>Rico</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/shxALvLVIGDF46jVmKZs0GGZpg4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rob Schneider</name>
+    <role>Herman 'Fergee' Ferguson</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/vDbjHkAc4OMKObi9W5xW9OuDhDI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jürgen Prochnow</name>
+    <role>Judge Griffin</role>
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTgyNzQ3NDk4OF5BMl5BanBnXkFtZTYwMDgxMjA3._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Max von Sydow</name>
+    <role>Chief Justice Fargo</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/nwRB1DDylWFC4120kfbtPq2pZzA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christopher Adamson</name>
+    <role>Mean Machine</role>
+    <order>6</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTAwMDAyNTc2ODleQTJeQWpwZ15BbWU3MDk5NTQ0MDg@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joanna Miles</name>
+    <role>Judge Evelyn McGruder</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/pLxo4VRibbJWjWkjuudGQPYWPSX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joan Chen</name>
+    <role>Dr. Ilsa Hayden</role>
+    <order>8</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTMxNTA3MTQxNV5BMl5BanBnXkFtZTYwNjY2NDk3._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Balthazar Getty</name>
+    <role>Cadet Nathan Olmeyer</role>
+    <order>9</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BOTA4NzU1OTk2Ml5BMl5BanBnXkFtZTcwMjU0NTk1NQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maurice Roëves</name>
+    <role>Warden Miller</role>
+    <order>10</order>
+    <thumb>http://image.tmdb.org/t/p/original/qXYjnIHClkey4QQxPG5D5JD7Y74.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ewen Bremner</name>
+    <role>Junior Angel</role>
+    <order>11</order>
+    <thumb>http://image.tmdb.org/t/p/original/7CQBnBHSNDcbY2LucqWqEpKWsCH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Peter Marinker</name>
+    <role>Judge Carlos Esposito</role>
+    <order>12</order>
+    <thumb>http://image.tmdb.org/t/p/original/yY3zB4Jof1tfDcr4hJLqdHeEQZK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ian Dury</name>
+    <role>Geiger</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Martin McDougall</name>
+    <role>Twist</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2013-04-05 18:32:29</dateadded>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

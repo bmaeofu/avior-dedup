@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:12 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Man schreibt das dritte Jahrtausend. Nukleare Kriege und ökologische Katastrophen haben die Erde verwüstet. Die Menschen leben in Mega-Städten zusammengepfercht, in denen Anarchie und Chaos herrschen. Die Lösung: Machtvolle Kampfmaschinen wurden kreiert und ausgestattet mit allumfassender Macht: Recht, Gesetz und Justiz in einer Hand – die Judges. In Mega City One lebt der beste unter ihnen – Judge Dredd, das Produkt eines geheimen DNA-Experiments. Sein Bruder Rico will die Herrschaft an sich reißen. Dazu muss er zuerst Dredd aus dem Verkehr ziehen und hängt ihm einen Mord an. Von nun an muss Dredd auf eigene Faust um Recht und Ehre kämpfen. Um seine Unschuld zu beweisen, flieht er aus dem Gefängnis, denn alle Beweise sprechen gegen ihn.
+______
+
+TXT:
+man schreibt das dritte jahrtausend. die welt, wie wir sie kennen, existiert nicht mehr. kriege, atomare zerstörung und naturkatastrophen haben die erde in einen unwirtlichen, lebensfeindlichen ort verwandelt. in dieser postapokalyptischen welt leben die menschen zu millionen in sogenannten "megacities". hier haben die "judges" das sagen: sie sind polizisten, richter und henker in einer person. der gefürchtetste unter ihnen ist der legendäre judge dredd. er ist ebenso gnadenlos wie unbestechlich. umso größer ist das entsetzen seines väterlichen mentors, chief judge fargo, als ausgerechnet dredd wegen mordes angeklagt wird.
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 1995
+nfo_year: 1995
+year_diff: 0.0
+file_type: log
+recognized_meta_line: Judge Dredd
+meta_line_present: True
+meta_line_contains_year: False
+recognized_txt_countries_canonical:united states of america

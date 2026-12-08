@@ -1,0 +1,18 @@
+Datum: 2026-04-27 16:48:42 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+Weihnachten 2004: Beim Tsunami in Thailand verliert Billi Cramer (Veronica Ferres) ihren Mann und die beiden Söhne. Zurück in München verkriecht sie sich starr vor Trauer in ihrem Haus, bis ein Psychiater ihr die Nummer von Michael Schäffer (Hans-Werner Meyer) gibt, der das Gleiche erlebt hat… Fängt stark an, gleitet aber schnell ins Melodram ab. Dem emotional komplexen Stoff wäre ein Mehrteiler besser gerecht geworden.
+______
+
+TXT:
+thailand im dezember 2004. billi cramer verliert durch den tsunami ihren mann und ihre beiden söhne. zurück in deutschland, gerät ihr leben völlig aus den fugen, bis sie auf michael schäffer trifft. auch er hat seine familie bei dem tragischen unglück verloren. mit ihrem gegenseitigen verständnis für das nicht-verstehbare des todes ihrer familien sind sich die beiden gegenseitig rettender anker. basierend auf der wahren geschichte von billi cramer und michael schäffer.
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:16.5000
+txt_year: 2012
+nfo_year: 2012
+year_diff: 0.0

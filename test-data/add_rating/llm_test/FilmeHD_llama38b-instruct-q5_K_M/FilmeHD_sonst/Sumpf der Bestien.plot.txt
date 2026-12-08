@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:20 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Inmitten einer Zuckerrohrplantage, deren große Zeiten schon längst vorbei sind, befindet sich ein kleines, verarmtes Dorf, in dem die junge Auxiliadora mit ihrem Großvater lebt. Der behandelt seine Enkelin nicht mit Liebe und Zuneigung, sondern wie eine Haussklavin. Ihr Großvater stellt sie gegen Bezahlung an einer Tankstelle nackt zur Schau, wo die betrunkenen Männer des Dorfes Schlange stehen, um einen Blick auf sie zu erhaschen und sich dann im lokalen Bordell befriedigen. Betrunken, auf Randale aus, machen einige junge Männer die Straßen unsicher, der hochprozentige Zuckerrohrschnaps lässt sie alle Grenzen überschreiten und die Scham vergessen. Gewalt, Sex und völlige Hemmungslosigkeit dominieren das nächtliche Leben. Frauen werden für die Männer zum Objekt und sie ergeben sich ihrer Rolle ohne Widerstand, weil sie keinen Ausweg kennen.
+______
+
+TXT:
+die junge auxiliadora lebt mit ihrem großvater in einem verarmten dorf inmitten einer zuckerrohrplantage. um an geld zu kommen, stellt der großvater seine enkelin nachts nackt an einer tankstelle aus, wo die männer des dorfes sie begaffen.
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 2006
+nfo_year: 2006
+year_diff: 0.0
+file_type: log
+recognized_meta_line: Spielfilm Brasilien 2006 (Baixio das bestas) - Filmreihe "Viva América Latina!"
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:brazil

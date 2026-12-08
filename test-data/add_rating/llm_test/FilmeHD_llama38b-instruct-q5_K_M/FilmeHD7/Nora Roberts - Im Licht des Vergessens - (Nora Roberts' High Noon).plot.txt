@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:34 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Female police lieutenant Phoebe McNamara is a success as a hostage negotiator. She and their toddler daughter Carly live with her devoted, but agoraphobic mother, Essie. Disagreement of policy implementation by a uniformed cop during a hostage negotiation, leads to a grim feud with one of them, cocky Arnie Meeks. Captain David McVee and businessman-philanthropist Duncan Swift, her patient new boy friend, side with her and the assumption Meeks is behind a violence wave targeting her, but that proves dead-wrong.
+______
+
+TXT:
+phoebe macnamara ist polizistin mit leib und seele. das spezialgebiet der psychologisch geschulten ermittlerin sind verhandlungen mit entführern und geiselnehmern. trotz dieses aufreibenden jobs kümmert sich die alleinerziehende junge frau liebevoll um ihre kleine tochter und ihre psychisch labile mutter. in dem smarten barbesitzer duncan scheint phoebe endlich auch eine neue liebe zu finden. dann aber gerät die polizistin selbst ins visier eines psychopathischen killers, der nicht nur ihre karriere, sondern auch ihr leben zerstören will.|produziert in hd|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.0000
+txt_year: 2009
+nfo_year: 2009
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: (Nora Roberts' High Noon) Spielfilm USA 2009
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america

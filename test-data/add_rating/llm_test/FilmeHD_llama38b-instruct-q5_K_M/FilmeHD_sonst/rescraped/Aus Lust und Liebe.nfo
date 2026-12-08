@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Aus Lust und Liebe</title>
+  <originaltitle>The Truth About Love</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.300000</value>
+      <votes>4503</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>4.561000</value>
+      <votes>82</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Yuppie Archie ist verliebt in die Arzthelferin Alice und schickt ihr volltrunken ein Valentinskärtchen - was er schon bald bereut, denn Alice ist die Frau seines besten Kumpels Sam. Doch auch Sam nimmt es mit der Moral nicht so genau, betrügt Alice vielmehr nach Stich und Faden. Alice will's nicht glauben und schickt ihrerseits Sam einen Liebesbrief unter falschem Namen und der Adresse ihrer Schwester. Prompt kann der Schwerenöter der Versuchung nicht widerstehen und flirtet alsbald wild mit seiner Frau.</plot>
+  <tagline />
+  <runtime>90</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/m24kvO41bTZKo3oL7DP3IsPbXwi.jpg">http://image.tmdb.org/t/p/original/m24kvO41bTZKo3oL7DP3IsPbXwi.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/eKxBMmg1y3GTbQGptgsXVemlGIV.jpg">http://image.tmdb.org/t/p/original/eKxBMmg1y3GTbQGptgsXVemlGIV.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/oLis7v7UGwa10IeN92knsUR8ww9.jpg">http://image.tmdb.org/t/p/original/oLis7v7UGwa10IeN92knsUR8ww9.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/zB3VJPJUaKKoVAh5WrzRhBgwqpX.jpg">http://image.tmdb.org/t/p/original/zB3VJPJUaKKoVAh5WrzRhBgwqpX.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0407269</id>
+  <uniqueid type="imdb" default="true">tt0407269</uniqueid>
+  <genre>Komödie</genre>
+  <genre>Lovestory</genre>
+  <genre>Foreign</genre>
+  <country>United Kingdom</country>
+  <credits>Peter Bloore</credits>
+  <credits>William Johnston</credits>
+  <director>John Hay</director>
+  <year>2005</year>
+  <uniqueid type="tmdb">14933</uniqueid>
+  <status />
+  <code />
+  <aired />
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=-tLjyGaFJYY</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5435</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Jennifer Love Hewitt</name>
+    <role>Alice Holbrook</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/mGQjOn8iBMrAhCLe5Kkflqv8Moz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dougray Scott</name>
+    <role>Archie Gray</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/zeZmtK4EKK9R2r6bp2nTxMs3ByS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jimi Mistry</name>
+    <role>Sam Holbrook</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/7BCr7u7BA3NRK3J97LnCZIjurXh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Branka Katić</name>
+    <role>Katya</role>
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTk4NDQzNzY4NF5BMl5BanBnXkFtZTcwNTY3MDMzNA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kate Miles</name>
+    <role>Felicity</role>
+    <order>4</order>
+    <thumb>http://ia.media-imdb.com/images/M/MV5BMTM4NTMwOTEzNV5BMl5BanBnXkFtZTYwMjY5NDky._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stefan Dennis</name>
+    <role>Dougie</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2012-06-17 17:12:44</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>14.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>3</year_diff>
+  <nfostatus>Check nfo file (year_difference=3 plot_sim=0.8000)</nfostatus>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

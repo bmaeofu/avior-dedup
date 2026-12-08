@@ -1,0 +1,163 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Ein ganz anderes Leben</title>
+  <originaltitle>Une autre vie</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.400000</value>
+      <votes>393</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Die berühmte Pianistin Aurore kollabiert bei einem ihrer Auftritte und möchte fortan der Musik den Rücken zukehren. Die Begegnung mit Jean, einem Installateur für Sicherheitssysteme, stellt beider Leben auf den Kopf als sie planen, eine gemeinsame Zukunft aufzubauen.</plot>
+  <tagline />
+  <runtime>90</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/5AG0CKgQZHcrdagALEZDvfb1O0D.jpg">https://image.tmdb.org/t/p/original/5AG0CKgQZHcrdagALEZDvfb1O0D.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/bCM23Y3E5Oj3wQKUCRsK3i6R6o1.jpg">https://image.tmdb.org/t/p/original/bCM23Y3E5Oj3wQKUCRsK3i6R6o1.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/titY6RXY6JVzsd6BebYYlyTLlg6.jpg">https://image.tmdb.org/t/p/original/titY6RXY6JVzsd6BebYYlyTLlg6.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/eUIpF2zRjN2RDrjdBcflogveOJr.jpg">https://image.tmdb.org/t/p/original/eUIpF2zRjN2RDrjdBcflogveOJr.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt2700582</id>
+  <uniqueid type="imdb" default="true">tt2700582</uniqueid>
+  <uniqueid type="tmdb">247319</uniqueid>
+  <genre>Drama</genre>
+  <country>France</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <director>Emmanuel Mouret</director>
+  <premiered>2014-01-22</premiered>
+  <year>2014</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Moby Dick Films</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5454</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>JoeyStarr</name>
+    <role>Jean</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/dI6M8ibHVq78gC753BTSmdwNPZo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Virginie Ledoyen</name>
+    <role>Dolorès</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/sIx8EAaGqEaveQtUrCzQOqmoY2J.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jasmine Trinca</name>
+    <role>Aurore</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/idxRGFkuTwxKZZNtDBTY84UzAPd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stéphane Freiss</name>
+    <role>Paul</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/8Fc7grw4FGgrijipjaqY2ZlogJb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bernard Verley</name>
+    <role>Le docteur</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/9I9T97CTBbCAQIqskDlhLuaiwIC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ariane Ascaride</name>
+    <role>Claudine</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/fSiJ0k87UrIYymLD7G82OXjSfTk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thibault Vinçon</name>
+    <role />
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/1eSDqKiVLUyVIPsoC2EtAoGuzmC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vittoria Scognamiglio</name>
+    <role />
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/4fMlmEuNsD5QAihduimWvFSm00N.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Clément Rousset</name>
+    <role />
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nicole Laurent</name>
+    <role />
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/AbR7r9ciupUJs5yfoSSScA1PVjx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Martine Bance</name>
+    <role />
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Antoine De La Roche De Bransat</name>
+    <role />
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Monique Letitre</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nicolas Tronc</name>
+    <role />
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/bUMwsHC9rIycYKTcBefK2IGQsLt.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-06-24 02:39:04</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

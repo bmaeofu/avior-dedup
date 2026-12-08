@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:10 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Nach einer langen Gefängnisstrafe muss die 30-jährige Céline ihren Platz in der Gesellschaft finden. Sie entschließt sich, den Job in einem Hotel unter neuer Identität anzutreten, um ihre Vergangenheit zu verbergen. Von nun an bewegt sich Céline unentwegt auf dünnem Eis zwischen wahrer und falscher Identität.
+______
+
+TXT:
+nach einer langen gefängnisstrafe muss die 30-jährige céline ihren platz in der gesellschaft finden. sie entschließt sich, ihren job in einem hotel unter neuer identität anzutreten, um ihre vergangenheit zu verbergen. von nun an bewegt sich céline unentwegt auf dünnem eis zwischen wahrer und falscher identität. als sie idir begegnet, hat sie erst recht einen drahtseilakt zu bestehen: trotz der angst, entlarvt zu werden, entwickelt sie gefühle und versteht schnell, dass sie zur gefangenen ihrer eigenen erfindung geworden ist. aber wie leben, ohne ein risiko einzugehen?|
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.0000
+txt_year: 2016
+nfo_year: 2017
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Frankreich 2016 (La bête curieuse)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

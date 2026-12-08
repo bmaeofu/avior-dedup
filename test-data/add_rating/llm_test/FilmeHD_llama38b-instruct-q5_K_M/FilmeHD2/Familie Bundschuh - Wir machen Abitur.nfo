@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Familie Bundschuh - Wir machen Abitur</title>
+  <originaltitle>Familie Bundschuh - Wir machen Abitur</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>7.500000</value>
+      <votes>2</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>6.900000</value>
+      <votes>56</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Gundula und Gerald Bundschuh bleibt auch nichts erspart. Gerade haben sie sich von der geplatzten Hochzeit ihres ältesten Sohnes Rolfi erholt, da hält am Haus gegenüber ein großer Möbelwagen.  Schwager Hadi und seine hochschwangere Frau Rose klettern heraus und verkünden, dass sie nun die neuen Nachbarn sind.  Gundula hat ganz andere Probleme. Sie ist frischgebackene Elternratsvorsitzende, und ausgerechnet die Klassenlehrerin ihres jüngsten Sohnes Matz ist krank. Und nun soll Gundula als Ersatz für die kranke Lehrerin einspringen. Nur ein paar Tage.  Gundula ahnt nicht, welche Probleme ihr mit den temperamentvollen und bockigen Kindern ins Haus stehen. Hadi und die beiden Großmütter Ilse und Susanne sparen nicht mit mehr oder weniger hilfreichen Ratschlägen. Alle wissen besser als Gundula, was man mit renitenten Migrantenkindern anstellen muss.  Hadi begleitet Rose in den Kreißsaal und fällt bei der Geburt in Ohnmacht: Das Baby ist schwarz! Familie Bundschuh steht kopf.</plot>
+  <tagline />
+  <runtime>89</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/rhng6ZtFkzkqIZAG7aGMzlLAo1y.jpg">http://image.tmdb.org/t/p/original/rhng6ZtFkzkqIZAG7aGMzlLAo1y.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/5K14e0N5zRYKMbbqWObRJHJqjaY.jpg">http://image.tmdb.org/t/p/original/5K14e0N5zRYKMbbqWObRJHJqjaY.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/pw49JETjW9UXVMH60BXHWCdrcNU.jpg">http://image.tmdb.org/t/p/original/pw49JETjW9UXVMH60BXHWCdrcNU.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>654677</id>
+  <uniqueid type="tmdb" default="true">654677</uniqueid>
+  <genre>Familie</genre>
+  <genre>Komödie</genre>
+  <genre>Liebesfilm</genre>
+  <premiered>2019-12-16</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5360</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2019-12-17 02:28:34</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

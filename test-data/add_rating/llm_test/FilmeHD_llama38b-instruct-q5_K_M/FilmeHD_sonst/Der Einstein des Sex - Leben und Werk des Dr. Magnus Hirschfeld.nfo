@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>The Einstein of Sex</title>
+  <originaltitle>Der Einstein des Sex</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.300000</value>
+      <votes>585</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.300000</value>
+      <votes>16</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>The life story of Dr. Magnus Hirschfeld, a German Jew, who as a physician established the field of sexology, and fought militantly against German anti-sodomy laws in the late 19th century. ...</outline>
+  <plot>The life story of Dr. Magnus Hirschfeld, a German Jew, who as a physician established the field of sexology, and fought militantly against German anti-sodomy laws in the late 19th century. The script reveals main characters in Hirschfeld's life including impossible love interest Baron von Teschenberg, and Hirschfeld's aids- young Karl Giese and guardian angel, the transvestite Dorchen, as they establish the First Institute of Sexual Sciences in Berlin in 1920, and follows their struggles to keep it open, up to the rise of the Third Reich in the mid 1930s.</plot>
+  <tagline>Discover the Theory of Sexuality...Relatively Speaking.</tagline>
+  <runtime>96</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/cOBAL0BiWOyNDh7PtvyBRjMzOeV.jpg">http://image.tmdb.org/t/p/original/cOBAL0BiWOyNDh7PtvyBRjMzOeV.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/kaHkiDh2FGQ7ozWQF4pu609AiXJ.jpg">http://image.tmdb.org/t/p/original/kaHkiDh2FGQ7ozWQF4pu609AiXJ.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0161542</id>
+  <uniqueid type="imdb" default="true">tt0161542</uniqueid>
+  <genre>Biography</genre>
+  <genre>Drama</genre>
+  <genre>History</genre>
+  <country>Germany</country>
+  <country>Netherlands</country>
+  <credits>Chris Kraus</credits>
+  <credits>Valentin Passoni</credits>
+  <director>Rosa von Praunheim</director>
+  <premiered>2000-03-16</premiered>
+  <year>2000</year>
+  <uniqueid type="tmdb">47589</uniqueid>
+  <status />
+  <code />
+  <aired />
+  <studio>Argus Film Produktie</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5769</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language />
+        <channels>6</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Ben Becker</name>
+    <role>Adolf Brand</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/iSQifJQyugD1XBTJdMXG17qbR2W.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Otto Sander</name>
+    <role>Prof. Steinach</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjIxNjUxNTQ3M15BMl5BanBnXkFtZTgwODM0MjMyMDE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Monika Hansen</name>
+    <role>Gräfin</role>
+    <order>2</order>
+    <thumb>https://images-na.ssl-images-amazon.com/images/M/MV5BZGVkM2YzNDYtNWRmNi00MWIxLTgzNGQtNjFiZmQ2MmVhNDcwXkEyXkFqcGdeQXVyNTk5NzQ5Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kai Schumann</name>
+    <role>Magnus Hirschfeld</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/rj0XffLC3ubUVywrsLtfV9vp3wQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Friedel von Wangenheim</name>
+    <role>Magnus Hirschfeld</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Wolfgang Völz</name>
+    <role>Polizeipräsident</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/fPqX1DCihe3IT5fjPDI6A8dky9m.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Meret Becker</name>
+    <role>Arbeiterin</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/yPi5MesrPi9z1AQIiCVXNTV9c5U.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gerd Lukas Storzer</name>
+    <role>Baron von Teschenberg</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Olaf Drauschke</name>
+    <role>Karl Giese</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tima die Göttliche</name>
+    <role>Dorchen</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gerry Wolff</name>
+    <role>Onkel von Hirschfeld</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/h2hAJ0RLJ4Xx08EaTsCuUrDwQvj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christa Pasemann</name>
+    <role>Tante Gesche</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2017-11-30 02:39:10</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

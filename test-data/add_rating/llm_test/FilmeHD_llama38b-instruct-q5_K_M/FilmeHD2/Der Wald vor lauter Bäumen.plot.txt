@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:08 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Melanie Pröschle ist zu engagiert für diese Welt. Sie ist irritierend enthusiastisch, unfreiwillig komisch und manchmal unglaublich peinlich. Die junge Lehrerin aus Schwaben, tritt mit viel Idealismus ihre erste Stelle an einer Schule in Karlsruhe an. Sie möchte alles richtig machen. Doch Schulalltag bricht schnell über sie herein, und bis auf ihren sehr bemühten Kollegen Thorsten Rehm findet Melanie kaum Kontakt zu dem vorwiegend älteren Lehrerkollegium. als sie dann Tina, eine Nachbarin, kennen lernt, schein sie den erhofften Anschluss in der neuen Stadt gefunden zu haben.
+______
+
+TXT:
+nach der trennung von ihrem freund zieht die junge, idealistische lehrerin melanie nach karlsruhe, wo sie ganz neu anfangen will. doch in der schule findet sie kaum kontakt zu anderen lehrern und von den schülern wird die unsichere frau, die es immer jedem recht machen will, immer weniger ernst genommen.|die regisseurin maren ade zeichnet das psychogramm einer jungen idealistischen lehrerin, die mit viel enthusiasmus ihre erste stelle an einer realschule antritt und zwischen schulalltag und angestrengter suche nach freunden den boden unter den füßen verliert.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.0000
+txt_year: 2005
+nfo_year: 2004
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2005
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

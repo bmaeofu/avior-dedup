@@ -1,0 +1,23 @@
+Datum: 2026-05-02 21:54:44 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+Ain, a 28-year-old full-time patient care assistant, struggles to find a work-life balance. Work can be overwhelming for her on some days but there are days when working as a caregiver brings joy to her life. After a long day of visitations, she always looks forward to her last patient’s house.
+______
+
+TXT:
+nachdem er zwei jahre mit seiner mutter nico an bord eines engen raumschiffs gelebt hat, träumt jakob davon, endlich nach hause zurückzukehren und seine teenagerjahre nachzuholen. doch als sie sich der erde nähern, erhalten die beiden nachricht vom ausbruch eines tödlichen virus, das besonders jakob in gefahr bringen könnte. mit der ungewissheit seiner rückkehr stellt sich eine noch entscheidendere frage: ist der junge reif genug, um selbst über sein schicksal zu entscheiden?||bei der verleihung der 49. student academy awards in los angeles erhielt almost home den "studenten-oscar" in gold in der kategorie "narrativ".||
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:8.5000
+txt_year: 2022
+nfo_year: 2022
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2022
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

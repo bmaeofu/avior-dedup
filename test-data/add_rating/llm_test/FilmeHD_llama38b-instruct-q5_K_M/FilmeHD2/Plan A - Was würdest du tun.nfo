@@ -1,0 +1,228 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Plan A</title>
+  <originaltitle>Plan A</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.000000</value>
+      <votes>2307</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.100000</value>
+      <votes>101</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Deutschland, 1945: Max hat das Konzentrationslager überlebt, aber seine Frau und seinen Sohn verloren. In seiner Verzweiflung schließt er sich einer jüdischen Brigade an, die Nazi-Verbrecher jagt und tötet. Bald landet er in Nürnberg bei einer Gruppe von Holocaust-Überlebenden um die trauernde Anna und den charismatischen Anführer Abba. Max findet heraus, dass diese die größte Racheaktion der Geschichte planen: Mit einem Giftanschlag soll für jeden ermordeten Juden ein Deutscher sterben. Max muss sich fragen, ob er Teil dieses mörderischen Racheplans werden will …</plot>
+  <tagline>Was würdest Du tun?</tagline>
+  <runtime>99</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/bJxghm8NrGEKSkKtlaUzIL8utz0.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/nPN7ksVj4pCOBEzKkis7tUtBmLQ.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/6Nb9RvPT01ezMDu7qmP9E1PxUEL.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/dfYOmisdbiVTXdcQji35pKywPFI.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/zY8HH6JQfEwtUv7DEKwnc2nrOP4.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://assets.fanart.tv/fanart/plan-a-63d9534093841.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/iHCcn6100h2HMWx83OdQtZXuhSR.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/hPk01ALAAuQoXC8XL2dSqqbsQ4d.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/tEGVKOl9WWPUlWrimA3hsWduaGt.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/9NuYDoBu1Wy7HgKmZKvO99CVBlU.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/tt3JQmYPHzjfPk1p2gauucQFd02.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://assets.fanart.tv/fanart/plan-a-68f45df31d18a.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/aFE4E1j8cEqQB6EkdrhD1pKHHNJ.jpg</thumb>
+  <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/ldR0qKHGIPPHzQVbC6HVsxjYtjz.png</thumb>
+  <thumb spoof="" cache="" aspect="clearlogo" preview="">https://assets.fanart.tv/fanart/plan-a-63d9533196845.png</thumb>
+  <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/7ZsvMGLhouSadwroWJouglpFpdw.png</thumb>
+  <thumb spoof="" cache="" aspect="banner" preview="">https://assets.fanart.tv/fanart/plan-a-68f45de216040.jpg</thumb>
+  <thumb spoof="" cache="" aspect="keyart" preview="">https://assets.fanart.tv/fanart/plan-a-63d9534fa6964.jpg</thumb>
+  <fanart>
+    <thumb colors="" preview="https://assets.fanart.tv/preview/plan-a-63d953623f950.jpg">https://assets.fanart.tv/fanart/plan-a-63d953623f950.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/wHmhUVSUpFynmxcpFrR9zcxdJF9.jpg">https://image.tmdb.org/t/p/original/wHmhUVSUpFynmxcpFrR9zcxdJF9.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/u8I8ecu3GGq4KsewFFjOeIOnUIZ.jpg">https://image.tmdb.org/t/p/original/u8I8ecu3GGq4KsewFFjOeIOnUIZ.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/jZBClosD2be4Cu1plzudXUqE8x8.jpg">https://image.tmdb.org/t/p/original/jZBClosD2be4Cu1plzudXUqE8x8.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/eTghklqxF7SnIvQc2VsYlx0zNXr.jpg">https://image.tmdb.org/t/p/original/eTghklqxF7SnIvQc2VsYlx0zNXr.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/3PDKlmoAYgtoSUo4tdoyMbV60SB.jpg">https://image.tmdb.org/t/p/original/3PDKlmoAYgtoSUo4tdoyMbV60SB.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/flJsC8bCYGpWPnLnc04YXiMKlyn.jpg">https://image.tmdb.org/t/p/original/flJsC8bCYGpWPnLnc04YXiMKlyn.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/73oFUoHntMIrXi84yMC6rI8nhVq.jpg">https://image.tmdb.org/t/p/original/73oFUoHntMIrXi84yMC6rI8nhVq.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/rdxMNqAzBzkY1wKw0vsQkpEboyY.jpg">https://image.tmdb.org/t/p/original/rdxMNqAzBzkY1wKw0vsQkpEboyY.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/5Lxvt4Hyua1sR5Jk2bshLlSbgol.jpg">https://image.tmdb.org/t/p/original/5Lxvt4Hyua1sR5Jk2bshLlSbgol.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>714968</id>
+  <uniqueid type="imdb">tt5448338</uniqueid>
+  <uniqueid type="tmdb" default="true">714968</uniqueid>
+  <genre>Thriller</genre>
+  <genre>Drama</genre>
+  <genre>Historie</genre>
+  <country>Germany</country>
+  <country>Israel</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Yoav Paz</credits>
+  <credits>Doron Paz</credits>
+  <director>Yoav Paz</director>
+  <director>Doron Paz</director>
+  <premiered>2021-08-16</premiered>
+  <year>2021</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Getaway Pictures</studio>
+  <trailer>plugin://plugin.video.youtube/play/?video_id=oLmsuUI8wzY</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5957</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>August Diehl</name>
+    <role>Max</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/yXqPlfTMiESwWrssDuJTTfoFvNS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sylvia Hoeks</name>
+    <role>Ana</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/wKC9LgqgJRCXuzs1kUKaK7Uicv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>מיכאל אלוני</name>
+    <role>Michael</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/gDeDdSNMwNei4b85gcQaHK3PjQF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nikolai Kinski</name>
+    <role>Tzvi</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/hN81FHqEqFjLvU0x4Cy4Zni4n1v.jpg</thumb>
+  </actor>
+  <actor>
+    <name>עוז זהבי</name>
+    <role>Menash</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/3AWk2jIsHohst7sFfIelUVW32iQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Barbara Bauer</name>
+    <role>Clemens Wife</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/wmqLYeCm8TcJo4J60fl7iZFUXe8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>יואל רוזנקיאר</name>
+    <role>Yochai</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/kYuSokjivhboJhJbSzLN34gYNFv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ishai Golan</name>
+    <role>Aba</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/lU6rRzngIOGnqx7sOmtidZlmQzQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Milton Welsh</name>
+    <role>Belkin</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/6t0LvgHgnUtnBHVOZEDt20YRbQf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Brandner</name>
+    <role>Foreman</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/bkQabOS0UuvOvNcOOvEG0C1st0C.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tim Wilde</name>
+    <role>Willi</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/6MRDSbBG3xn6wQYDOGNvNFZfkkh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eckhard Preuß</name>
+    <role>Clemens</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/yhUnl012jcSVW9Ag0NV84S5VQig.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kai Ivo Baulitz</name>
+    <role>Bruno</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/eWeOEUlIXDpR1ZhhjtcqvXOndKS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Petra Berndt</name>
+    <role>Zeugin</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/lJVpNPIlIEJmklR6tEWrHSBexhV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sina Bianca Hentschel</name>
+    <role>Clerk</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/nydpDnRIPynMHCvPqsL2MC8diLv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gerhard Georg Jilka</name>
+    <role>Josef Kraus</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sevda Polat</name>
+    <role>Ruth</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/jignoWzXDLLx4lxetgwEdsAvAMI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Aenne Schwarz</name>
+    <role>Skinny Woman</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/rFvOkcyKmc6qgAKBq919oEOiycK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yotam Ishay</name>
+    <role>Jewish Soldier</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/96tk9NVwj6hmsEr1VcvdnafejVK.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2025-05-07 06:35:32</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <videostatus>shorter:00:03:43</videostatus>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

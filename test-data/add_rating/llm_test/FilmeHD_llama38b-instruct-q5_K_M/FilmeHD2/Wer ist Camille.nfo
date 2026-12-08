@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Wer ist Camille?</title>
+  <originaltitle>Cercando Camille</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.600000</value>
+      <votes>79</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.800000</value>
+      <votes>4</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Weinen oder doch einfach lachen? Nicht zum ersten Mal findet Camille ihren demenzkranken Vater Edoardo knietief im Gartenteich vor. Dort sucht er eine andere Camille. Um dem Mysterium auf den Grund zu gehen, machen sich die Beiden auf den Weg nach Bosnien ... - Berührendes Roadmovie über die Beziehung zwischen Vater und Tochter und dem, was das Vergessen davon übrig lässt. (Text: arte)</plot>
+  <tagline />
+  <runtime>90</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/gdOOn7eFUJ2OU8aZ916TX1UaI1b.jpg">https://image.tmdb.org/t/p/original/gdOOn7eFUJ2OU8aZ916TX1UaI1b.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/fvuVEPe9qfzUu5hXizRTN3GQKLy.jpg">https://image.tmdb.org/t/p/original/fvuVEPe9qfzUu5hXizRTN3GQKLy.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/vEozvofvV0hk17oAcqTlgObDkpv.jpg">https://image.tmdb.org/t/p/original/vEozvofvV0hk17oAcqTlgObDkpv.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt6147602</id>
+  <uniqueid type="imdb" default="true">tt6147602</uniqueid>
+  <uniqueid type="tmdb">484734</uniqueid>
+  <genre>Drama</genre>
+  <genre>Komödie</genre>
+  <country>Switzerland</country>
+  <credits>Bindu De Stoppani</credits>
+  <director>Bindu De Stoppani</director>
+  <premiered>2017-10-30</premiered>
+  <year>2017</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Hugofilm</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=aD1fR5qUH34</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5453</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Luigi Diberti</name>
+    <role>Edoardo</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/lNLDMKKAyGIGCEmHln82jB5Sdd0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anna Ferzetti</name>
+    <role>Camille</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/aT4RnbCLk57lwEb72QCcGFiUMjA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nicola Mastroberardino</name>
+    <role>Leo</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/sTGt44ngZOT8n7cRBKlrMfyl7Sg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ivan Sgarbossa</name>
+    <role>Roger</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Diego Benzoni</name>
+    <role>Policeman</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Elena Aglaja Amadò</name>
+    <role>Thea</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tatiana Winteler</name>
+    <role>Eloise</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Krunoslav Sebrek</name>
+    <role>Andreas</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Bindu De Stoppani</name>
+    <role>Senior home manager</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/9MJ34xQmViw7upd5sPAYsNi86lM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Cristina Zamboni</name>
+    <role>Milica</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anahi Traversi</name>
+    <role>Announcer</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Maria Fitzi</name>
+    <role>Angela</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alessandro Tedeschi</name>
+    <role>Ugo</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/pLIMMEoa10hbvlyfcMUeZS6AoKn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Giacomo Lorenzi</name>
+    <role>waiter</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-02-23 04:34:24</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <videostatus>shorter:00:14:07</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

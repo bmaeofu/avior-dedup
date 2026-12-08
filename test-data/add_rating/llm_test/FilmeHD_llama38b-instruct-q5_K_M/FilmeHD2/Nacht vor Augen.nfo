@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Nacht Vor Augen</title>
+  <originaltitle>Nacht Vor Augen</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.500000</value>
+      <votes>122</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>3.750000</value>
+      <votes>4</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>After a lengthy deployment abroad in Afghanistan, young soldier David Kleinschmidt returns to his home village in the southern Black Forest ahead of schedule. He is warmly welcomed by his girlfriend Kirsten and his mother Inge. His eight-year-old half-brother Benni is full of admiration for him. But David has changed. He is withdrawn and no longer the person he was before his deployment.</plot>
+  <tagline />
+  <runtime>104</runtime>
+  <mpaa />
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/nVFyXgFfWtbJCHPINo9z1nxSCDL.jpg">https://image.tmdb.org/t/p/original/nVFyXgFfWtbJCHPINo9z1nxSCDL.jpg</thumb>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1135943</id>
+  <uniqueid type="imdb" default="true">tt1135943</uniqueid>
+  <uniqueid type="tmdb">7734</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <credits>Johanna Stuttmann</credits>
+  <director>Brigitte Bertele</director>
+  <year>2008</year>
+  <status />
+  <code />
+  <aired />
+  <studio>SWR/Debüt im Dritten</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6299</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Hanno Koffler</name>
+    <role>David</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/7Gj7EObCgCOd9jqOVY89VDojDKj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Petra Schmidt-Schaller</name>
+    <role>Kirsten</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTc0NDcxOTAwOF5BMl5BanBnXkFtZTcwODU1MjA1NA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bruno Cathomas</name>
+    <role>Soldier</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/3IALIdhNkMC9V0vAeWEh6aqdrvl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christina Große</name>
+    <role>Psychologist</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/fG4JnnB6z9S1KGVugJQpClionkm.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2012-07-21 10:01:02</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

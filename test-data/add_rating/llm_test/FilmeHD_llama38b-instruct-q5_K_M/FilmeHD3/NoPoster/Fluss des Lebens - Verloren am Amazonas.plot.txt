@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:31 Requested Deep Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Robert und Katja sind ein glückliches Paar. Doch dann taucht ein Schatten aus Roberts Vergangenheit auf: Auf einem Foto meint er seine erste Frau Iris wiederzuerkennen, die vor fünf Jahren im Amazonas bei einem Hubschrauberabsturz ums Leben kam. Robert fliegt in seine Vergangenheit, an den Ort, an dem er seine große Liebe aufgeben musste: an den Amazonas. Völlig unvorbereitet trifft es ihn wie ein Blitz: Er findet Iris, die unter Amnesie leidet und nun unter dem Namen Yara lebt, doch sie kann sich absolut nicht an ihn oder ihr früheres Leben erinnern.
+______
+
+TXT:
+das berührende tv-melodram „fluss des lebens - verloren am amazonas“ wurde von dem regisseur carlo rola nach einem drehbuch von michel birbæk, andy t. hoetzel und ina siefert als auftakt einer herzkino-reihe inszeniert. im zentrum der emotionalen geschichte steht der bauunternehmer robert wegner, einfühlsam dargestellt von felix klare, der eigentlich glücklich mit seiner neuen partnerin, der krankenhausärztin katja (edita malovcic), zusammenlebt. seine welt gerät jedoch völlig aus den fugen, als er auf einem aktuellen foto einer vermeintlich brasilianischen frau namens yara seine erste ehefrau iris wiederzuerkennen glaubt, die vor fünf jahren bei einem hubschrauberabsturz im dschungel als vermisst und verstorben galt. um gewissheit zu erlangen, reist robert an den amazonas und findet sie tatsächlich lebend vor. iris, facettenreich verkörpert von isabell gerschke, leidet jedoch unter amnesie, erinnert sich an keinerlei details aus ihrer vergangenheit und betreibt ahnungslos unter ihrem neuen namen yara einen amazonasdampfer. unterstützt vom ortskundigen karl (walter kreye) und konfrontiert mit der nachgereisten, verzweifelten katja, muss robert im tiefen dschungel nicht nur gegen die schatten der vergangenheit, sondern auch um das herz einer frau kämpfen, die ihn komplett vergessen hat. hd-produktion
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:31.5000
+txt_year: 2013
+nfo_year: 2013
+year_diff: 0.0
+file_type: log
+recognized_meta_line: Melodram D/2013
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

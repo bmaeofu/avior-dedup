@@ -1,0 +1,283 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>The Professor</title>
+  <originaltitle>The Professor</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.700000</value>
+      <votes>35813</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.868000</value>
+      <votes>1010</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Eines Tages bekommt Richard eine niederschmetternde Diagnose: Plötzlich sieht sich der ausgebrannte College-Professor mit einer unheilbaren Krankheit und dem unweigerlichen Ende seines Daseins konfrontiert. Er beschliesst, sein Leben komplett umzukrempeln und jegliche Konventionen über Bord zu werfen. Die restliche Zeit, die ihm noch bleibt, möchte Richard in vollen Zügen auskosten – so frei und ungestüm wie nur möglich. Dabei lässt er keine Sünde aus – er trinkt, raucht, stürzt sich in sexuelle Eskapaden und legt sich mit jedem an, der ihm in den Weg kommt. Ein Akt der Befreiung, der Richard zurück ins Leben holt. Doch die Zeit läuft ihm unaufhaltsam davon.</plot>
+  <tagline />
+  <runtime>90</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/xLSmGdWmqwrMNMSH7tmaUg4Cr4K.jpg">https://image.tmdb.org/t/p/original/xLSmGdWmqwrMNMSH7tmaUg4Cr4K.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/cypBSinhGuQaZ7VuOmGtcKMp91G.jpg">https://image.tmdb.org/t/p/original/cypBSinhGuQaZ7VuOmGtcKMp91G.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/hdkEJ3lYF89WSDNF6iC69E2MoJr.jpg">https://image.tmdb.org/t/p/original/hdkEJ3lYF89WSDNF6iC69E2MoJr.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/jEX6lFfcKNQknQDhv2jkdUY4zqc.jpg">https://image.tmdb.org/t/p/original/jEX6lFfcKNQknQDhv2jkdUY4zqc.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/h9LCXtoSZ9KhycDqjomNPI8vtZQ.jpg">https://image.tmdb.org/t/p/original/h9LCXtoSZ9KhycDqjomNPI8vtZQ.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/rBb1h5JpWJiSGAJvCt66hDFpYnN.jpg">https://image.tmdb.org/t/p/original/rBb1h5JpWJiSGAJvCt66hDFpYnN.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/A2eQKU3oGKngt8xlhJZdDROP255.jpg">https://image.tmdb.org/t/p/original/A2eQKU3oGKngt8xlhJZdDROP255.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/x0KZx4eUguqU436CJXC66W79Bcz.jpg">https://image.tmdb.org/t/p/original/x0KZx4eUguqU436CJXC66W79Bcz.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/sKqcO04ntyZ3Bm32tks8zZJI789.jpg">https://image.tmdb.org/t/p/original/sKqcO04ntyZ3Bm32tks8zZJI789.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/4CayzTHBQKoSShd4EzayxnhBJBJ.jpg">https://image.tmdb.org/t/p/original/4CayzTHBQKoSShd4EzayxnhBJBJ.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/oT4N8zGOSQjGDTMHQk6rLZVrbxd.jpg">https://image.tmdb.org/t/p/original/oT4N8zGOSQjGDTMHQk6rLZVrbxd.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/5cubnZGJPNra8S4V9twqmFk2fdC.jpg">https://image.tmdb.org/t/p/original/5cubnZGJPNra8S4V9twqmFk2fdC.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/pQESPxfY1zKeG4LXYqoo72lq0q0.jpg">https://image.tmdb.org/t/p/original/pQESPxfY1zKeG4LXYqoo72lq0q0.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/99bzEkwyWQvPi6oaZie5beli7B3.jpg">https://image.tmdb.org/t/p/original/99bzEkwyWQvPi6oaZie5beli7B3.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/kiHblUfP8UopRyfKZONMMs7tfrE.jpg">https://image.tmdb.org/t/p/original/kiHblUfP8UopRyfKZONMMs7tfrE.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/mkBgQ5eiI3ICqpXOoXipvMJ69Rl.jpg">https://image.tmdb.org/t/p/original/mkBgQ5eiI3ICqpXOoXipvMJ69Rl.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/dnFwUWT36xseF7LwT2PLkX7mbi0.jpg">https://image.tmdb.org/t/p/original/dnFwUWT36xseF7LwT2PLkX7mbi0.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/hdzpEBOBCzu8da4fHVvQXVMsy6l.jpg">https://image.tmdb.org/t/p/original/hdzpEBOBCzu8da4fHVvQXVMsy6l.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/2iaFCJvxIkMKKaYYPDE028op8he.jpg">https://image.tmdb.org/t/p/original/2iaFCJvxIkMKKaYYPDE028op8he.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/xHT0nQjLXKGM4xsU5golx4ouvdM.jpg">https://image.tmdb.org/t/p/original/xHT0nQjLXKGM4xsU5golx4ouvdM.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/uHRzNuwUdw5dbZUw5yshpkDpU01.jpg">https://image.tmdb.org/t/p/original/uHRzNuwUdw5dbZUw5yshpkDpU01.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/hrvSO05EX7HQNP4vYH4kvoAxShE.jpg">https://image.tmdb.org/t/p/original/hrvSO05EX7HQNP4vYH4kvoAxShE.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/fUBTdZDe4rkAE7zGgg3H96ZpGHf.jpg">https://image.tmdb.org/t/p/original/fUBTdZDe4rkAE7zGgg3H96ZpGHf.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/arIrVsIzufF5iY7nTSwWnjO6uRq.jpg">https://image.tmdb.org/t/p/original/arIrVsIzufF5iY7nTSwWnjO6uRq.jpg</thumb>
+  </fanart>
+  <mpaa>Rated R</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt6865690</id>
+  <uniqueid type="imdb" default="true">tt6865690</uniqueid>
+  <uniqueid type="tmdb">467956</uniqueid>
+  <genre>Komödie</genre>
+  <genre>Drama</genre>
+  <country>United States of America</country>
+  <credits>Wayne Roberts</credits>
+  <director>Wayne Roberts</director>
+  <premiered>2018-05-17</premiered>
+  <year>2018</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Global Road Entertainment</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=b01T2W-EX1A</trailer>
+  <actor>
+    <name>Johnny Depp</name>
+    <role>Richard Brown</role>
+    <order>0</order>
+    <thumb>http://ia.media-imdb.com/images/M/MV5BMTM0ODU5Nzk2OV5BMl5BanBnXkFtZTcwMzI2ODgyNQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rosemarie DeWitt</name>
+    <role>Veronica Sinclair-Brown</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/lsjURTbXasRXYGtujwAbEj3bdZk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Odessa Young</name>
+    <role>Olivia Brown</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/woaCgEcSzzwayaeVleiac0NCNRK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Danny Huston</name>
+    <role>Peter Matthew</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/iiVgafHitV0IbJYbaSNtHcWHF7P.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zoey Deutch</name>
+    <role>Claire</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/vB38lCLL0asV1G6mnVs98481Eut.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Devon Terrell</name>
+    <role>Danny</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/kXdDkKxcs2HMBT0lScv4Toigv7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ron Livingston</name>
+    <role>Henry Wright</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/pr5CjWnkaf5WKTIYh8wtNufjmyb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Linda Emond</name>
+    <role>Barbara</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/7OFR7pIMerXLHbIMmYS3M063goZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Matreya Scarrwener</name>
+    <role>Rose</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/fBgjT3cMSxszVipy163O1u6Yf5A.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Siobhan Fallon Hogan</name>
+    <role>Donna</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/5OExagnRsUcOYLMPTSrv4x2G95R.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Paloma Kwiatkowski</name>
+    <role>Unnamed Student</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/nvMkEC7kISakRzb71gVYqOiZ408.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kaitlyn Bernard</name>
+    <role>Taylor</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/dllK1fxLKBW7Ijjou08O3K8tNvW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Kopsa</name>
+    <role>Doctor</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/eGoaXyQMd9mfAkhc6PqMhFxef5m.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dion Riley</name>
+    <role>Male Student #1</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/qOEWd7MmWbFKz4xJlmSkl8LfCf9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ken Kramer</name>
+    <role>Professor Emeritus</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/h28DLk7vM9dfMooj0cZkpIV3Gra.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Justine Warrington</name>
+    <role>Waitress</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/6x4UamRMhUXPCL8qvk4iGGFRSqm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christine Willes</name>
+    <role>Widow #1</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/bOSrIT6eir8mzwO7KfA6NaFbKMh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Denalda Williams</name>
+    <role>Widow #2</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/lPOqjy3bA2HNCl3qDUtWVqRDWUo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Keith MacKechnie</name>
+    <role>Ed</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/hJmHkQBYOSAewwZOcJVtyafDne8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dolores Drake</name>
+    <role>Professor Emeritus's Wife</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/4jFIcgSZH3jjQa8B9C0KYrKWUko.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Debbie Podowski</name>
+    <role>Group Leader</role>
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/oqr3619lllpzDmkMl1R85c3qHNG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Javier Lacroix</name>
+    <role>Santiago</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/qlfqE8xacDWHjN9LA8qB7sirXml.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marilyn Norry</name>
+    <role>Henry's Secretary</role>
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/geSDvvFEqdEyJT8djVmwJNo6bjq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Katherine Evans</name>
+    <role>Female Student #1</role>
+    <order>23</order>
+    <thumb>https://image.tmdb.org/t/p/original/74f3uHcVmUL2mwV8gMiOZJeb8QM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Farrah Aviva</name>
+    <role>Lily</role>
+    <order>24</order>
+    <thumb>https://image.tmdb.org/t/p/original/5R8la1L4HPIkSFdy38FcHPVSVaJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maarten Bayliss</name>
+    <role>Male Student #2</role>
+    <order>25</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Clive Holloway</name>
+    <role>Male Student #3</role>
+    <order>26</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Rohan Campbell</name>
+    <role>Male Student #4</role>
+    <order>27</order>
+    <thumb>https://image.tmdb.org/t/p/original/upa8zUnXNSYOLtivLLKwRw8Gi4z.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Carolyn Yonge</name>
+    <role>Female Student #2</role>
+    <order>28</order>
+    <thumb>https://image.tmdb.org/t/p/original/xl9zs45A9tOEJGPJNtIEjDr9aIs.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Megan Peta Hill</name>
+    <role>Girl in Sweatpants</role>
+    <order>29</order>
+    <thumb>https://image.tmdb.org/t/p/original/1ZUxkw817g62QhjMg5SxNLplnM6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Liam Raymond Dib</name>
+    <role>Student #5</role>
+    <order>30</order>
+    <thumb>https://image.tmdb.org/t/p/original/Amv8ZlG6YRASOkd01axUYfNDOsC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robyn Bradley</name>
+    <role>Professor</role>
+    <order>31</order>
+    <thumb>https://image.tmdb.org/t/p/original/zNCNn6lfhNCj7UY5UWajEegUydZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bob Phipps</name>
+    <role>Alcoholic</role>
+    <order>32</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Brenda Matthews</name>
+    <role>Woman</role>
+    <order>33</order>
+    <thumb>https://image.tmdb.org/t/p/original/e42EuEgG0RJIccNB5NHbSQJh9e1.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-09-13 20:13:51</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:03:03</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:59 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Holland, gegen Ende des zweiten Weltkriegs: Als das Versteck der attraktiven jüdischen Sängerin Rachel Stein durch eine Streubombe zerstört wird, versucht sie zuammen mit einer Gruppe anderer Juden auf dem Boot in den bereits befreiten Süden der Niederlande zu gelangen.\r Ihr Schiff wird jedoch von einer deutschen Patrouille abgefangen. Alle Flüchtlinge werden ermordet und ausgeraubt. Nur Rachel überlebt.\r Rachel hat nichts mehr zu verlieren. Sie schließt sich dem niederländischen Widerstand an. Als Ellis de Vries bändelt sie mit dem deutschen Offizier des Sicherheitsdienstes Müntze an. Er ist sehr angetan von ihr und bietet ihr eine Stelle als Schreibkraft an.\r Die Widerstandsgruppe entwickelt durch diese Fügung den Plan, mit Ellis’ Hilfe gefangene Widerstandskämpfer zu befreien.\r Rachel verliebt sich allerdings unerwartet in den Bespitzelten und gerät so in Lebensgefahr, wird sie doch von ihren Mitkämpfern plötzlich des Verrats verdächtigt...
+______
+
+TXT:
+basierend auf einer wahren begebenheit wird die geschichte der jüdischen sängerin rachel stein erzählt, die sich nach der ermordung ihrer eltern holländischen widerstandskämpfern anschließt und als spionin auf die deutschen besatzer angesetzt wird. dabei verliebt sie sich in den ss-offizier müntze und gerät in loyalitätskonflikte. thriller, melodram, abenteuerfilm - geschickt jongliert paul verhoeven hier mit den erzählgenres des kinos, um eine beklemmende episode aus der zeit des 2. weltkriegs zu schildern. nl / d / b, 2006
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.0000
+txt_year: 2006
+nfo_year: 2006
+year_diff: 0.0
+file_type: log
+recognized_meta_line:None
+meta_line_present: False
+meta_line_contains_year: False
+recognized_txt_countries_canonical:germany

@@ -1,0 +1,28 @@
+[General]
+Version=1.1
+
+[Media]
+Created=10.07.2018 15:21:35
+Channel=arte HD (AC3,deu)
+
+[0]
+Id=41250
+Date=10.07.2018
+Time=15:20:00
+Duration=01:35:00
+Title=Brief einer Unbekannten
+Info=Spielfilm Frankreich / Deutschland 2001 (Lettre d'une inconnue)
+Series=
+Description=Wien, in den 1930er Jahren. Der attraktive und berühmte Schriftsteller Albert Rank erhält den Brief einer Unbekannten. Er entdeckt darin, dass sie ihm ihr gesamtes Leben ihre grenzenlose Liebe widmete. In ihrem Brief blickt Rose auf eine Vielzahl von Treffen mit Albert zurück: Seit der Kindheit ist sie sklavisch in ihn verliebt und ihr ganzes Leben lang ist sie nie wieder davon losgekommen. Bei vielen Begegnungen konnte Rank sie nicht erkennen, auch wenn die gemeinsamen Momente wunderbar gewesen waren. Als erwachsene Frau ist die Liebe der Rose zu schmerzvoll, um weiter zu gehen, und sie zieht verhängnisvolle Konsequenzen.|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [deu]|[stereo] [fra]|[AC-3] [mul]|[DVB subtitles] [deu]|[DVB subtitles] [fra]|[DVB subtitles] [deu]|PDC: 10.07. 15:20 (342996)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={E635274F-0D57-4339-8EFA-0B8E20A65594}
+
+[Stats]
+Errors=0
+Size=5,27 GB (5659622688 bytes)
+Avr. Datarate=0,995 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+
+ 

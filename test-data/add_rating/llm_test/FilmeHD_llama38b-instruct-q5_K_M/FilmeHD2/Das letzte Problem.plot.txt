@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:25 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Im eingeschneiten und von der Umwelt abgeschnittenen Ferienhotel Edelweiß wird vom Zimmermädchen Lise Nader die Leiche des Hotelgastes Albert Hefenstein, eines Meeresbiologen, in einem von innen verschlossenen Zimmer gefunden. Er wurde mit einem Messer erstochen. Die Hoteldirektorin Beate Riegler möchte die Sache möglichst unter den Teppich kehren, allerdings weiß in Kürze das gesamte Hotel Bescheid. Unter den Hotelgästen findet sich Jonas Horak, der angibt ein Kommissar von der Kriminalpolizei aus Wien zu sein und mit seinem mitgereisten Assistenten Freitag Ermittlungen aufnimmt. Sie befragen alle Gäste und Angestellten, darunter Hoteldirektorin Riegler und ihren Bruder Franz, der stiller Teilhaber des Hotels ist. Sie geben sich gegenseitig ein Alibi für den Tatzeitpunkt.
+______
+
+TXT:
+ein eingeschneites ferienhotel. eine leiche in einem von innen verschlossenen zimmer. die hoteldirektorin möchte die sache vertuschen, doch in kürzester zeit weiß das ganze hotel bescheid. unter den gästen ist kommissar horak, der mit seinem mitgereisten assistenten freitag umfangreiche ermittlungen aufnimmt. dann geschieht ein zweiter mord. zwar scheint sich kommissar horak der lösung des falls zu nähern, doch es fehlen beweise. auf schneeschuhen kommt die dorfpolizistin landner dazu, die mit dem arroganten städter horak sofort probleme bekommt. zunehmend verzweifelt der kommissar an dem fall, aber auch an seinem eigenen verstand.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 2019
+nfo_year: 2020
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Österreich 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:austria

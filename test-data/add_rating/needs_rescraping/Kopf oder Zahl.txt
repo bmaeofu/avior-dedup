@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=24.02.2025 20:15:08
+Channel=arte HD (deu)
+
+[0]
+Id=47146
+Date=24.02.2025
+Time=20:15:00
+Duration=01:40:00
+Title=Kopf oder Zahl
+Info=Spielfilm Frankreich 1980 (Pile ou face)
+Description=Bordeaux, 1980: Nach einem heftigen Streit mit ihrem Mann stürzt Madame Morlaix aus dem Fenster ihrer Wohnung in den Tod. Alles deutet auf einen tragischen Unfall hin: die kaputte Kippleiter, das zerbrochene Fenster. Doch Inspektor Louis Baroni hat Zweifel. Er glaubt, dass Ehemann Édouard seine Frau getötet hat, und setzt alles daran, ihn zu einem Geständnis zu bewegen. Währenddessen erschüttert ein Drogenskandal die Stadt, in den höchste Kreise verwickelt sind, und bindet Polizeikräfte. Doch Baroni frönt weiter seiner Obsession den rätselhaften Witwer betreffend - und muss entdecken, dass ihn mit diesem einiges verbindet.||[16:9] [SUB] [AD]   [PDC 24.02. 20:15]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={16DFB4B1-E7FE-4B90-AA5C-2871D1622491}
+
+[Stats]
+Errors=0
+Size=8,99 GB (9653921824 bytes)
+Avr. Datarate=1,507 MB/s
+Device=Tvheadend:9983 20d48b009f 7
+

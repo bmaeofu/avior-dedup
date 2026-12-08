@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:27 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Man nannte ihn den Robin Hood der Banken: Enric Duran narrte 2008 die Finanzwelt, indem er sich Kredite in Höhe von einer halben Million Euro erschlich, nie zurückzahlte und damit soziale Projekte unterstützte. Duran tauchte unter und lebt bis heute im Exil, Staatsanwaltschaft und 16 Banken fordern seine Haftstrafe. Regisseurin Anna Giralt Gris gelingt es, den Aktivisten aufzuspüren und seine faszinierende Geschichte zu einem spannenden Dokumentarfilm zu verdichten.
+______
+
+TXT:
+möchten sie wissen, wie man eine halbe million euro von 39 verschiedenen banken stiehlt, um damit soziale zwecke zu finanzieren? "robin bank" ist die geschichte des katalanischen aktivisten enric duran, der zwischen 2005 und 2008 kredite in höhe von einer halben million euro aufnahm, die er allerdings nie zurückzahlte. er benutzte das geld, um soziale projekte zu finanzieren.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:12.0000
+txt_year: 2020
+nfo_year: 2022
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spanien/Frankreich 2020
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france, spain

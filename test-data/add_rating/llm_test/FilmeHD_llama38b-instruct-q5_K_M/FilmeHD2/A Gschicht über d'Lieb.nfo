@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>A Gschicht über d'Lieb</title>
+  <originaltitle>A Gschicht über d'Lieb</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.400000</value>
+      <votes>71</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.000000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Sankt Peter, ein kleines Dorf im Baden-Württemberg in den frühen 1950er Jahren. Gregor und Maria sind Geschwister und die Kinder des Bacherbauern. Ihr Vater geht davon aus, dass Gregor, sein einziger Sohn, einmal den Hof übernimmt. Doch der hat einen anderen Traum: Er will an der künftig am Dorf vorbeiführenden Bundesstraße eine Tankstelle errichten. Dazu braucht er aber die finanzielle Hilfe des Vaters. Schließlich lenkt der Vater ein: Er ist bereit, seinen Sohn zu unterstützen, wenn Maria bald heiratet und so für eine ordentliche Fortführung des Familienhofs sorgt. Doch beide verknüpft ein besonderes Band.</plot>
+  <tagline />
+  <runtime>97</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/bUhalEHzHJah5Stn9MDJlFDEeMx.jpg">https://image.tmdb.org/t/p/original/bUhalEHzHJah5Stn9MDJlFDEeMx.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/x362a6o1HaYemS2hMsVZfcovp2T.jpg">https://image.tmdb.org/t/p/original/x362a6o1HaYemS2hMsVZfcovp2T.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/11W5juvt2mw8T4uqDvvgvCFuKUg.jpg">https://image.tmdb.org/t/p/original/11W5juvt2mw8T4uqDvvgvCFuKUg.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/f73U9rbvnFPLPUyHah7UxE1kIs6.jpg">https://image.tmdb.org/t/p/original/f73U9rbvnFPLPUyHah7UxE1kIs6.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/m36UVQR1SWKm2lYUsACIpVbfsJz.jpg">https://image.tmdb.org/t/p/original/m36UVQR1SWKm2lYUsACIpVbfsJz.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt7308138</id>
+  <uniqueid type="imdb" default="true">tt7308138</uniqueid>
+  <uniqueid type="tmdb">541737</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <credits>Peter Evers</credits>
+  <director>Peter Evers</director>
+  <premiered>2019-08-29</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Südwestrundfunk</studio>
+  <trailer />
+  <actor>
+    <name>Svenja Jung</name>
+    <role>Maria</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/jwfBAtZc6Xliv4hlbliCBCGMiHh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Merlin Rose</name>
+    <role>Gregor</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/puU8cte0fzKBkOhLBToQuFw4b62.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thomas Sarbacher</name>
+    <role>Vater</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/mJnOsVPV5H8K9xdPLIqLWEtIF0K.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eleonore Weisgerber</name>
+    <role>die Badnerin</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/1fXXyEviqavlNaSXzS9KCKanxt6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lucas Englander</name>
+    <role>Werner</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/i6zNNLMHg5bNMzrdT3DE456Ds2q.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Fanny Krausz</name>
+    <role>Anna</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/eFLCJjRNP7eyfaTUjBn5dj2oEws.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Horst Schaschke</name>
+    <role>Dorfarzt</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ludwig Blochberger</name>
+    <role>Thomas</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/evoXspimGyBNFNg0AcdvdnfCYeb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gioele Viola</name>
+    <role>Mario</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/8cU48gEiUta7vOy0GMQhbaCMZdA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Walter Kreye</name>
+    <role />
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/JtzOVZZMiRvsyWoJgNRPaqf0ei.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Karl Knaup</name>
+    <role>Heiminger</role>
+    <order>10</order>
+    <thumb>http://image.tmdb.org/t/p/original/ko2bICWOzg3VULowO1rdY8GMZNo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thomas Mill</name>
+    <role />
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Melissa Dubrin</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Rafael Gareisen</name>
+    <role />
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/8BBApYITilcBvE7XQKPnQdPCh55.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sarah Mahita</name>
+    <role />
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/71Y2twllYNe2byWiA3hWToGHR8u.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-12-22 14:49:17</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.97</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

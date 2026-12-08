@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:58 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Married for years, Sven has recently become distant in his relationship. Thomas knows the reason: his husband is having an affair. After all the recent sacrifices he has made for him, the betrayal is too great for Thomas. He wants to punish Sven as much as he cheats him, and he has a terrible weapon for that: the Brazil nut
+______
+
+TXT:
+seit jahren verheiratet, ist sven in seiner beziehung in letzter zeit distanziert. thomas kennt die ursache: sein mann hat eine affäre. nach all den jüngsten opfern, die er für ihn erbracht hat, ist der verrat zu groß für thomas. er will sven genauso bestrafen, wie er ihn betrügt, und dafür hat er eine schreckliche waffe: die paranuss ...||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.0000
+txt_year: 2023
+nfo_year: 2024
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2023
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:28 Requested Deep Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Frank Sperber arbeitet bei ZOR, einem börsennotierten Unternehmen in seiner Heimatstadt Hildenburg. Gerüchte, dass ein Teil des Werks – der so genannte Kessel – abgestoßen werden soll, gibt es schon lange. Als eine Gruppe vermeintlicher Käufer das Traditionsunternehmen besichtigt, will Frank wissen, was Sache ist. Henning Lohmann stellvertretender Vorsitzender des Gesamtbetriebsrats, rät ihm, sich in den Betriebsrat wählen zu lassen
+______
+
+TXT:
+als das großunternehmen, bei dem frank sperber arbeitet, in schwierigkeiten gerät, engagiert er sich. immer tiefer gerät er in eine ihm fremde welt - in einen dschungel aus lügen und intrigen, in dem es um macht und viel geld geht.
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:14.5000
+txt_year: 2010
+nfo_year: 2010
+year_diff: 0.0
+file_type: log
+recognized_meta_line: Fernsehfilm Deutschland 2010 - Der FilmMittwoch im Ersten
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

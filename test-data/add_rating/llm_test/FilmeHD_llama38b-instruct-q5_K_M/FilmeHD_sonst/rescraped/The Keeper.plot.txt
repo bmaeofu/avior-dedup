@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:40 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Die hübsche Tänzerin Gina überlebt einen Anschlag. Doch ihr Glück hält nicht lange, denn schon am gleichen Abend wird sie ausgerechnet von dem Polizeiveteran Krebs entführt. Ein schier unendlicher Albtraum beginnt. Krebs hält Gina in seinem Keller gefangen, bis ein Kollege aufmerksam wird und ihm auf die Spur kommt.
+______
+
+TXT:
+psychothriller cdn/gb bevor stripperin gina sich nach einem angriff erholen kann, beginnt für sie der nächste albtraum: sie gerät in die gewalt des psychopathischen polizisten krebs, der sie in seinen keller sperrt und zu einer tugendhaften frau erziehen will. krebs kann jedoch die fortschritte ginas und ihre sich entwickelnde beziehung nicht ungestört genießen, denn sein kollege sergeant burns ermittelt beharrlich weiter in ginas fall. ein nervenaufreibender psychothriller mit überzeugenden darstellern. kanada,großbritannien, 2003
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.0000
+txt_year: 2003
+nfo_year: 2004
+year_diff: 1.0
+file_type: log
+recognized_meta_line: Kanada,Großbritannien, 2003
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:kanada,großbritannien

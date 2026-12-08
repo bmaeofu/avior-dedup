@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:58 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Als sein Vater ermordet wird, muss der erst 15-jährige Ludwig XIII. (Christian Fourcade) den Thron Frankreichs besteigen. Der Teenager ist den Problemen des Landes nicht gewachsen, und so droht Frankreich im Chaos zu versinken. Doch der König steht nicht alleine da, denn der furchtlose François de Capestang (Jean Marais) und sein Gefährte Cogolin (Bourvil) stehen ihm zur Seite. Anführer eines Komplotts gegen den König ist Concini (Arnoldo Foà), der Gegner des Herzogs von Angoulême (Raphaël Patorni), Vater von Capestangs Geliebter Gisèle (Elsa Martinelli)...
+______
+
+TXT:
+frankreich, 1616. der erst 15-jährige könig louis soll gestürzt werden. der hochadel will einen regenten aus seinen kreisen, doch premierminister conciniwill will selbst den thron besteigen. unter seinem wahlspruch "mein schwert für den könig" greift "le capitan", ein edelmannn, in die machtkämpfe um den bourbonenthron ein.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.2381
+txt_year: 1960
+nfo_year: 1960
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich/Italien 1960 (Le Capitan/Il capitano del re)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france, italy

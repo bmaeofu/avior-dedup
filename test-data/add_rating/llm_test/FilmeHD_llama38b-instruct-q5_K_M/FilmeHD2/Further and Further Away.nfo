@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Further and Further Away</title>
+  <originaltitle>ឆា្ងយដាច់អាល័យ</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10" default="true">
+      <value>6.200000</value>
+      <votes>4</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der Bau eines Staudamms hat ihr indigenes Dorf überflutet und es fällt ihnen schwer, auf dem Land, das ihnen zugewiesen wurde, Fuß zu fassen. Die Schwester möchte trotzdem bleiben, da die Seelen der verstorbenen Eltern noch nicht zur Ruhe gekommen sind. Den Bruder hingegen zieht es in die große Stadt, in eine verheißungsvollere Zukunft. Jeder trauert auf andere Weise.</plot>
+  <tagline />
+  <runtime>20</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/v05R7M7PfQNwhgNM3mwoF6P8sZ8.jpg">https://image.tmdb.org/t/p/original/v05R7M7PfQNwhgNM3mwoF6P8sZ8.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/syAwKBQhnJSZRSnQif7igE01cLK.jpg">https://image.tmdb.org/t/p/original/syAwKBQhnJSZRSnQif7igE01cLK.jpg</thumb>
+  </fanart>
+  <mpaa>Rated All</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt16492940</id>
+  <uniqueid type="imdb" default="true">tt16492940</uniqueid>
+  <uniqueid type="tmdb">926988</uniqueid>
+  <genre>Drama</genre>
+  <country>Cambodia</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Polen Ly</credits>
+  <director>Polen Ly</director>
+  <premiered>2022-02-10</premiered>
+  <year>2022</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Anti-Archive</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>1206</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Bopha Oul</name>
+    <role>Sister</role>
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Phanny Loem</name>
+    <role>Brother</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sokhen Ol</name>
+    <role>Woman buying chicken</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sarin Thong</name>
+    <role>Man painting boat</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2024-05-14 01:25:31</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <videostatus>shorter:00:04:53</videostatus>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+  <ratings_updated>2026-10-13</ratings_updated>
+</movie>

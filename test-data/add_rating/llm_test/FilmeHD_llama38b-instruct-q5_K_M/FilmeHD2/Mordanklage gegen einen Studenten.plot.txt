@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:58 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Roma.During a clash between demonstrating laborers (whose fight the students have joined) a policeman and a student are both killed. The investigating magistrate - in charge of the case with two commissioners - wants to believe to the version of the police: the student was killed by one of the laborers, while the policeman would have been killed by Massimo Trotti.
+______
+
+TXT:
+italien, anfang der 1970er jahre. während einer studentendemonstration kommt es zu ausschreitungen. sowohl ein student als auch ein polizist verlieren bei den krawallen ihr leben. richter aldo sola wird mit der untersuchung beauftragt. |im fall des toten polizisten scheinen die dinge klar auf der hand zu liegen, zumal es bereits einen hauptverdächtigen gibt. dann aber muss sola erfahren, dass sein eigener sohn in die tat verwickelt ist. der erfahrene und integre jurist gerät in einen moralischen konflikt.||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 1972
+nfo_year: 1972
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Italien 1972 (Imputazione Di Omicidio Per Uno Studente)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:italy

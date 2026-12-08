@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:17 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+In ferner Zukunft herrscht endlich Frieden auf der Erde. Einzig und allein die Einteilung in Soldaten und Zivilisten unterscheidet Menschen. Trotzdem lauert Gefahr: Killer-Insekten aus einer anderen Galaxie haben der Menschheit den Krieg erklärt. Ihr Ziel ist es, alles Leben auf der Erde zu zerstören, und ihre Angreifer scheinen unbesiegbar. Eine Armee junger Soldaten wird auf den feindlichen Planeten geschickt, um in einer letzten großen Schlacht die Menschheit vor ihrer Ausrottung zu bewahren. Unter ihnen befindet sich auch der junge Johnny Rico. Er, der einst zum Militär ging, um seiner Freundin zu imponieren, steht nun zusammen mit seinen Freunden vor einem Kampf, den keiner der Beteiligten jemals vergessen wird, denn die Starship Troopers haben ihren Gegner mehr als unterschätzt...
+______
+
+TXT:
+"starship troopers" handelt von den heldentaten des teenagers johnny rico und seiner freunde während ihres militärdienstes im weltraum. die erforschung und kolonisierung des interstellaren raums durch die menschheit bringt sie in konflikt mit einer außerirdischen spezies, den arachniden, was zu einem krieg führt. "starship troopers" gilt heute als kultklassiker, als einer der größten science-fiction-filme aller zeiten und als eine satire auf faschismus und autoritäre herrschaft.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.0000
+txt_year: 1996
+nfo_year: 1997
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm USA 1996
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america

@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Nacht vor einem Monat</title>
+  <originaltitle>Un mois après la nuit</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.100000</value>
+      <votes>10</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>8.000000</value>
+      <votes>1</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>In den letzten Sommertagen bereitet sich eine Gruppe Jugendlicher auf die polizeiliche Rekonstruktion einer Straftat vor. Besonders Fatim sieht diesem Ereignis mit großer Besorgnis entgegen, denn Helena, die Angeklagte, ist eine gute Freundin von ihr.</plot>
+  <tagline />
+  <runtime>22</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/gkl7GzELx7BwVu7CipUKwXj63yI.jpg">https://image.tmdb.org/t/p/original/gkl7GzELx7BwVu7CipUKwXj63yI.jpg</thumb>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt19099442</id>
+  <uniqueid type="imdb" default="true">tt19099442</uniqueid>
+  <uniqueid type="tmdb">955023</uniqueid>
+  <genre>Drama</genre>
+  <genre>Thriller</genre>
+  <country>France</country>
+  <director>Héloïse Fressoz</director>
+  <premiered>2022-03-27</premiered>
+  <year>2022</year>
+  <status />
+  <code />
+  <aired />
+  <studio>La Fémis</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec />
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>1321</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Fanta Kebe</name>
+    <role>Fatim</role>
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Héloïse Volle</name>
+    <role>Helena</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jamil McCraven</name>
+    <role>Gabriel</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/o2ogl8gG1WF9D7pLYe9SVIJWvtD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anis Mansour</name>
+    <role>Kylian</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Youssouf Wague</name>
+    <role>Sylla</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/fp7mdyJqOR39UUYM6gv6TQa61UJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Léna Magnien</name>
+    <role>Louise</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/4jVRPAsEn7OXEzmYBiYv6KjJk5K.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-20 02:19:32</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

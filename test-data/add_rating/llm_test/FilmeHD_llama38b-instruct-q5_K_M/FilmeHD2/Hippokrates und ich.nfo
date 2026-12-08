@@ -1,0 +1,357 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Hippokrates und ich</title>
+  <originaltitle>Hippocrate</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.800000</value>
+      <votes>2976</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.500000</value>
+      <votes>352</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Nach seinem Studium hat der 23-jährige Benjamin seine erste Stelle als Assistenzarzt in einem öffentlichen Pariser Krankenhaus. Etwas überheblich  als "Gott in Weiß" fühlend, tritt er den Job an. Doch schnell holt ihn der zermürbende Alltag als Assistenzarzt in der Inneren Medizin ein. Zudem muss er feststellen,  dass ein zweiter Assistenzarzt mit Migrationshintergrund, ihm fachlich und auch menschlich, mit dem Umgang mit Patienten, überlegen ist. Trotzdem wird er bevorzugt behandelt, da er der Sohn des Chefs der Abteilung ist. Bald bekommt er Zweifel am System, wo es nur darum geht, persönliche Vorteile zu ziehen und Fehler möglichst zu vertuschen.  Regisseur Thomas Lilti war vor seiner Tätigkeit beim Film selbst Assistenzarzt und lässt seine persönlichen Erfahrungen in den Film einfließen.</plot>
+  <tagline>Diary of a French Doctor</tagline>
+  <runtime>97</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/qOwNCoSG0Kxwj13IboP4lNOJkpD.jpg">https://image.tmdb.org/t/p/original/qOwNCoSG0Kxwj13IboP4lNOJkpD.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/bE2UPmPT1hI1hhpkrVdrfJfEQYy.jpg">https://image.tmdb.org/t/p/original/bE2UPmPT1hI1hhpkrVdrfJfEQYy.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/mzFrOTrXcHBmosdDL04Yv12GnRz.jpg">https://image.tmdb.org/t/p/original/mzFrOTrXcHBmosdDL04Yv12GnRz.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt2891070</id>
+  <uniqueid type="imdb" default="true">tt2891070</uniqueid>
+  <uniqueid type="tmdb">271724</uniqueid>
+  <genre>Drama</genre>
+  <country>France</country>
+  <credits>Thomas Lilti</credits>
+  <director>Thomas Lilti</director>
+  <premiered>2014-09-03</premiered>
+  <year>2014</year>
+  <status />
+  <code />
+  <aired />
+  <studio>31 Juin Films</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=Lc61Di-g-E4</trailer>
+  <actor>
+    <name>Vincent Lacoste</name>
+    <role>Benjamin</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/1hp8PALjdPV57pnmk7VU3N4Pdf7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Reda Kateb</name>
+    <role>Abdel Rezzak</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/mvDuT7covYkAjK2Ix2VHJcvPyE0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jacques Gamblin</name>
+    <role>Le professeur Barois</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/yUf8mLiFtIwfgreb5ozp5qGDt7h.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marianne Denicourt</name>
+    <role>Dr. Denormandy</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/uUUJxTGruet9fvyXiEyYNM9oIs6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Félix Moati</name>
+    <role>Stéphane</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/yUOjywBDEK3L18JPtUFna4tCR7S.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Carole Franck</name>
+    <role>Myriam</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/r3qWzcxODeFI6HNupptXnsUo69c.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Philippe Rebbot</name>
+    <role>Guy</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/fgPk5jEKKDSFFrfYhff4dXcx9PA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Julie Brochen</name>
+    <role>Mme Lemoine</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/m2911DIs9wJ1OIXTfcpaL38z7uS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jeanne Cellard</name>
+    <role>Madame Richard</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/ophNkdmBBkBTqXN69kYNTR4kOu9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thierry Levaret</name>
+    <role>Monsieur Lemoine, dit Tsunami</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/3E3dkhIDrroEvb0OMJcwqASTIDV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rafik Ben Mebarek</name>
+    <role>Aide-soignant brancard</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Josée Laprun</name>
+    <role>Lingère hôpital 1</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Zohra Benali</name>
+    <role>Koka</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/vPM1PvMuzf9PWbn1ZHcjOKoMWLH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Juliette Aoudia</name>
+    <role>Juliette</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Luc Leclerc du Sablon</name>
+    <role>Patient ponction</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Juliette Navis</name>
+    <role>Karine</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/8ZMiPgfo1A29pCryxCo0rt1bHF0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Erwan Laurent</name>
+    <role>Manu</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Paul-Antoine Chenoz</name>
+    <role>Polo</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Fanny Sidney</name>
+    <role>Estelle</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/vZslkUvialyIejC4CoDnY6WvT4Q.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Johann Dionnet</name>
+    <role>Yohann</role>
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/wJHARDUZRpJNWjfGL6dMMEs6j44.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Martine Schambacher</name>
+    <role>Josy</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/7PjrNmdbyscqkZPJQ6dFvzP3som.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Orian Castano</name>
+    <role>Arthur Lemoine</role>
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/ahXGVXGu8fHTuNvcbOI0QMUM13R.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Viviana Del Carmen Verdugo</name>
+    <role>Viviana</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Leticia Gutiérrez</name>
+    <role>Leticia</role>
+    <order>24</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alain Dzukam Simo</name>
+    <role>Banik</role>
+    <order>25</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tiphaine Daviot</name>
+    <role>Jeanne</role>
+    <order>26</order>
+    <thumb>https://image.tmdb.org/t/p/original/4O7QVChMHPwsvzUb46sfw3JkPeb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>José Luis Roig</name>
+    <role>José Luis</role>
+    <order>27</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Beata Nilska</name>
+    <role>Beata</role>
+    <order>28</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alexandra Padilha</name>
+    <role>Padi</role>
+    <order>29</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mohamed Nouar</name>
+    <role>Nadir</role>
+    <order>30</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Hanane Belhouari</name>
+    <role>Hanane</role>
+    <order>31</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jenny Mutela</name>
+    <role>Secrétaire Barois</role>
+    <order>32</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Thierry Gary</name>
+    <role>Fils Madame Richard</role>
+    <order>33</order>
+    <thumb>https://image.tmdb.org/t/p/original/x6LYWnTtFnoph08d2qE6RvAjsPZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Isalinde Giovangigli</name>
+    <role>Fille Madame Richard</role>
+    <order>34</order>
+    <thumb>https://image.tmdb.org/t/p/original/z0zzslpLfuhwem9sN2CQUIk17q1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Cathy Bodet</name>
+    <role>Cathy</role>
+    <order>35</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sylvie Lachat</name>
+    <role>Surveillante-générale</role>
+    <order>36</order>
+    <thumb>https://image.tmdb.org/t/p/original/l5vTXAYtX0HwV7mjK4FdyUoEzhn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Cécile Bouillot</name>
+    <role>Assistante sociale</role>
+    <order>37</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Frédéric Cuif</name>
+    <role>Le patient alcoolique</role>
+    <order>38</order>
+    <thumb>https://image.tmdb.org/t/p/original/nV5A9ZkPqrwzIeNFwWW4WZ66uFI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mustapha Abourachid</name>
+    <role>Le réanimateur</role>
+    <order>39</order>
+    <thumb>https://image.tmdb.org/t/p/original/4yTCcuOvND3ULmg4pIG4cKu6STT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Flavie Barret</name>
+    <role>Flavie</role>
+    <order>40</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Charlotte Speciel</name>
+    <role>Pauline</role>
+    <order>41</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Bertrand Constant</name>
+    <role>Riou</role>
+    <order>42</order>
+    <thumb>https://image.tmdb.org/t/p/original/pYMdO2ojmjmO2Pb3jFDMuepkf9N.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christophe Odent</name>
+    <role>Professeur Truelle</role>
+    <order>43</order>
+    <thumb>https://image.tmdb.org/t/p/original/rpI9yPVFjKueVTw7SGmT2BUdT1D.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Fabrice Delorme</name>
+    <role>Barman</role>
+    <order>44</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Laurence Masliah</name>
+    <role>Mère de Benjamin (voice)</role>
+    <order>45</order>
+    <thumb>http://image.tmdb.org/t/p/original/tosIJ79RZNDe6mjZblDYMnubFVj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marie Bouvier</name>
+    <role>Secrétaire de l'accueil</role>
+    <order>46</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lionel Le Prévost</name>
+    <role>Agent sécurité</role>
+    <order>47</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Christiane Oui-Oui</name>
+    <role>Femme de ménage</role>
+    <order>48</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kadi Diarra</name>
+    <role>Lingère hôpital 2</role>
+    <order>49</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Séphora Haymann</name>
+    <role>Infirmière hôpital 2</role>
+    <order>50</order>
+    <thumb>https://image.tmdb.org/t/p/original/1LN7chNe2cb6oRwmURRzTk3Iiep.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-11-02 01:54:35</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:13:43</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

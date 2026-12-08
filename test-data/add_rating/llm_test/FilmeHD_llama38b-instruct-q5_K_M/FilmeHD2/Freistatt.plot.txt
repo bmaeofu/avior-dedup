@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:40 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Sommer, 1968: Während die Studenten rebellieren und nach Freiheit streben, wird der 14-jährige Wolfgang von seinem Stiefvater in die abgelegene Fürsorgeanstalt Freistatt, ein Heim für Schwererziehbare, abgeschoben. Dort scheint die Zeit stehengeblieben zu sein: Verschlossene Türen, vergitterte Fenster und militärischer Drill sind allgegenwärtig. Doch für Wolfgang ist klar: Seine Sehnsucht nach Freiheit wird er so schnell nicht aufgeben. * Der Film beruht auf wahren Begebenheiten und verleiht den unzähligen Kindern eine Stimme, die in Freistatt und ähnlichen Einrichtungen seelisch und körperlich misshandelt wurden.
+______
+
+TXT:
+sommer 1968. der wind der veränderung ist in den norddeutschen kleinstädten bereits als brise zu spüren. mit selbstverständlicher pubertärer aufmüpfigkeit begegnet der 14-jährige wolfgang seinem alltag, seiner mutter und vor allem seinem stiefvater. als er von diesem in die abgelegene kirchliche fürsorgeanstalt "freistatt" abgeschoben wird, findet er sich in einer welt wieder, der er nur mit noch unbändigerem freiheitsdrang begegnen kann: verschlossene türen, vergitterte fenster, militärischer drill während der als erziehung verbrämten täglichen arbeitseinsätze in den mooren der umgebung.||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.0000
+txt_year: 2014
+nfo_year: 2015
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2014
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

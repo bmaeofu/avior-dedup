@@ -1,0 +1,396 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Avalon</title>
+  <originaltitle>Avalon</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10" default="true">
+      <value>6.700000</value>
+      <votes>89</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Sam Krichinsky kommt 1914 nach Baltimore. Er und seine Brüder bringen es als Handwerker zu einigem Wohlstand. Auf großen Familienfesten feiert der Clan seinen Zusammenhalt, erzählt Sam gerne die Geschichte, wie er am Nationalfeiertag einwanderte und von einem Feuerwerk begrüßt wurde. Bereits die nächste Generation enfernt sich von den Werten, auf die Krichinsky so stolz ist. Die Söhne Izzy und Jules ändern ihre Namen, ziehen in eine andere Gegend, nur der Enkel Michael lauscht noch gebannt Sams Erzählungen. Das neue Warenhaus aber, mit dem Izzy und Jules zu Reichtum kommen wollen, brennt nach einem Kurzschluß bis auf die Grundmauern nieder.</plot>
+  <tagline>Three generations of family. They shared a dream called America in a place called Avalon.</tagline>
+  <runtime>117</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/8NYPsTcuhBtwp1assBQ9ekZwcFN.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/lsyPs8pU6hIJCS5sw0H9Q8Tl1nJ.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/mcexRwLvIV3ralF7jZTlAaSwes4.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/egTnj5urvsn3A0Q3qB1UEFbBDdR.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/3zJrTdFoo8OIDBrMVsUrc37aFnq.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/2QWk8O0zWbUKZdKilWI03S3OdOo.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/z6XKsCqWSiUpWERFSLiWJY9vTAo.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/lFJaFYGLwxyBPcxVbw1PtYq0Cw9.jpg</thumb>
+  <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/dFM6nVjLGz942GteJuFUL00k6MF.png</thumb>
+  <thumb spoof="" cache="" aspect="keyart" preview="">https://image.tmdb.org/t/p/original/qWXIff0EJZapWKmo1vJDTNKxMmS.jpg</thumb>
+  <fanart>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/lwaItfvrlvCZl1rAnRZ1d3JMFVi.jpg">https://image.tmdb.org/t/p/original/lwaItfvrlvCZl1rAnRZ1d3JMFVi.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/mbkvzsl53rdwzkfxdOnQDaOA44X.jpg">https://image.tmdb.org/t/p/original/mbkvzsl53rdwzkfxdOnQDaOA44X.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/8s0pI5ZRM5hYJay1ZOHpTR72fME.jpg">https://image.tmdb.org/t/p/original/8s0pI5ZRM5hYJay1ZOHpTR72fME.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 6</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>2302</id>
+  <uniqueid type="imdb">tt0099073</uniqueid>
+  <uniqueid type="tmdb" default="true">2302</uniqueid>
+  <genre>Drama</genre>
+  <country>United States of America</country>
+  <tag>immigrant</tag>
+  <tag>1940s</tag>
+  <tag>1910s</tag>
+  <tag>semi autobiographical</tag>
+  <tag>rabbi</tag>
+  <tag>nostalgia</tag>
+  <tag>baltimore, usa</tag>
+  <tag>synagogue</tag>
+  <tag>bar mitzvah</tag>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Barry Levinson</credits>
+  <director>Barry Levinson</director>
+  <premiered>1990-10-05</premiered>
+  <year>1990</year>
+  <status />
+  <code />
+  <aired />
+  <studio>TriStar Pictures</studio>
+  <trailer>plugin://plugin.video.youtube/play/?video_id=uVfxqLvBO98</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>7051</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>6</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Armin Mueller-Stahl</name>
+    <role>Sam Krichinsky</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/yDT9hMg3osAbiWl5YZXTYG4SmGj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Aidan Quinn</name>
+    <role>Jules Kaye</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/viUuUmhiGdsfoQh0IpO5N312qNd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Elizabeth Perkins</name>
+    <role>Ann Kaye</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/vTWYllD9V76rgv9XAbtkkjjeunG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joan Plowright</name>
+    <role>Eva Krichinsky</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/un5wsOnz22Rvl82niE0LGAVxggQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Leo Fuchs</name>
+    <role>Hymie Krichinsky</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/mQi4pXQ2S4Y2adonhLI8GEnZSe1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lou Jacobi</name>
+    <role>Gabriel Krichynsky</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/xCm6ntT3faWFIr5IagDdeHtvRlv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eve Gordon</name>
+    <role>Dottie Krik</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/iQVDcTPEGijnAVveBUqcxlOjMYB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kevin Pollak</name>
+    <role>Izzy Kirke</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/jWhKIVtmc3vIoS2l1VsdNwMAMJB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Israel Rubinek</name>
+    <role>Nathan Krichinsky</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Elijah Wood</name>
+    <role>Michael Kaye</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/ayARmqAe9Aab1zg6FjJG0u9MEBo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Grant Gelt</name>
+    <role>Teddy Kirke</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/2QGm3Kt82q8A9RBaiSVauv5coLM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mindy Loren Isenstein</name>
+    <role>Mindy Kirk</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Shifra Lerer</name>
+    <role>Nellie Krichinsky</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mina Bern</name>
+    <role>Alice Krichinsky</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Frania Rubinek</name>
+    <role>Faye Krichinsky</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Neil Kirk</name>
+    <role>Herbie</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ronald Guttman</name>
+    <role>Simka</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/n3F5Azj2fJ5XUVGcarunAyrNCQo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rachel Aviva</name>
+    <role>Elka</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sylvia Weinberg</name>
+    <role>Mrs. Parkes</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ralph Tabakin</name>
+    <role>Principal Dunn</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/e1zRb4ND5XOZ6YmKzOqTHNNsuNv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Steve Aronson</name>
+    <role>Moving Man</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Miles A. Perman</name>
+    <role>Gas Attendant</role>
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Beatrice Yoffe</name>
+    <role>Nursing Home Receptionist</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Brian Sher</name>
+    <role>Country Club Page</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Frank Tamburo</name>
+    <role>Mugger</role>
+    <order>24</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Patrick Flynn</name>
+    <role>Fire Chief</role>
+    <order>25</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Herb Levinson</name>
+    <role>Rabbi at Funeral</role>
+    <order>26</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Paul Quinn</name>
+    <role>K &amp; K Employee</role>
+    <order>27</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kevin Blum</name>
+    <role>Young Jules</role>
+    <order>28</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alvin Myerovich</name>
+    <role>The Father</role>
+    <order>29</order>
+    <thumb>https://image.tmdb.org/t/p/original/6K2ys6yY52QTFsrVasMEDX9iOAh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Moishe Rosenfeld</name>
+    <role>William as a Young Man</role>
+    <order>30</order>
+    <thumb>https://image.tmdb.org/t/p/original/j13xD9EhZasfgmfPla9bC0paVmY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Krauss</name>
+    <role>Sam as a Young Man</role>
+    <order>31</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Michael Edelstein</name>
+    <role>Gabriel as a Young Man</role>
+    <order>32</order>
+    <thumb>https://image.tmdb.org/t/p/original/jCrgCVr7yEm4U5WyJbflzijOCxB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bernardo Hiller</name>
+    <role>Hymie as a Young Man</role>
+    <order>33</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Brian Shait</name>
+    <role>Nathan as a Young Man</role>
+    <order>34</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dawne Hindle</name>
+    <role>Eva as a Young Woman</role>
+    <order>35</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Christine Mosere</name>
+    <role>Nellie as a Young Woman</role>
+    <order>36</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anna Bergman</name>
+    <role>Alice as a Young Woman</role>
+    <order>37</order>
+    <thumb>https://image.tmdb.org/t/p/original/nbfWVE92DyRi2b0iqgKwNQcO8Jc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mary Lechter</name>
+    <role>Faye as a Young Woman</role>
+    <order>38</order>
+    <thumb>https://image.tmdb.org/t/p/original/uytc5jWFThttnrRQ7hm3fzCCy1N.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Barbara Morris</name>
+    <role>Mollie as a Young Woman</role>
+    <order>39</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tom Wood</name>
+    <role>Michael as an Adult</role>
+    <order>40</order>
+    <thumb>https://image.tmdb.org/t/p/original/9JPNZhw7ECln6jErewnvHOWR7dH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christopher James Lekas</name>
+    <role>Michael's Son - Sam</role>
+    <order>41</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ava Eileen Quinn</name>
+    <role>David as a Baby</role>
+    <order>42</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>David Thornhill</name>
+    <role>David at 8 Months</role>
+    <order>43</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jordan Young</name>
+    <role>David at 10 Years</role>
+    <order>44</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tammy Walker</name>
+    <role>Camera Girl</role>
+    <order>45</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>David Long</name>
+    <role>TV Commercial Director</role>
+    <order>46</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Brenda Alford</name>
+    <role>Night Club Singer</role>
+    <order>47</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Thomas Joy</name>
+    <role>Country Club Singer</role>
+    <order>48</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jamie Zemarel</name>
+    <role>Supper Club Singer</role>
+    <order>49</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-20 22:12:06</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <videostatus>shorter:00:17:29</videostatus>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

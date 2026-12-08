@@ -1,0 +1,222 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Infernal Affairs - Die achte Hölle</title>
+  <originaltitle>無間道</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>8.000000</value>
+      <votes>126262</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.820000</value>
+      <votes>1316</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Lau Kin Ming, ein aufstrebender junger Cop, der an vorderster Front bei der Bekämpfung illegaler Banden eingesetzt wird, hat die besten Karten bei seinem Vorgesetzten Wong Chi Shing. Und er ist an den internen Ermittlungen der Dienstaufsicht betreffs Kriminalität in den eigenen Reihen beteiligt. Chen Wing Yan ist ein abgebrühter Ganove, mit Sinn für ausgefallene Tricks. Er genießt mehr Vertrauen bei seinem Boss Hon Sam als jeder andere Killer oder Handlanger und soll jetzt endlich den Polizeispitzel zur Strecke bringen, der die Bande unterwandert hat und jede kriminelle Handlung im Kern sabotiert. Die Realität sieht jedoch ganz anders aus – Lau ist der Gangster und Chen in Wirklichkeit der Undercover-Cop. Als sich die Machtprobe zwischen Gesetz und Triaden dramatisch verhärtet, wird ein direktes Duell unvermeidlich.</plot>
+  <tagline>Cop und Gangster - Sie sind beides</tagline>
+  <runtime>95</runtime>
+  <thumb aspect="set.poster" preview="https://image.tmdb.org/t/p/w500/oxCk6XyrYrLa28Ssx41CmigiRVs.jpg">https://image.tmdb.org/t/p/original/oxCk6XyrYrLa28Ssx41CmigiRVs.jpg</thumb>
+  <thumb aspect="set.poster" preview="https://image.tmdb.org/t/p/w500/dE6QUGhmVYxqKNaWl23dfevArUL.jpg">https://image.tmdb.org/t/p/original/dE6QUGhmVYxqKNaWl23dfevArUL.jpg</thumb>
+  <thumb aspect="set.poster" preview="https://image.tmdb.org/t/p/w500/3D2jatriBWHO5NcMFwG0FYfmdbB.jpg">https://image.tmdb.org/t/p/original/3D2jatriBWHO5NcMFwG0FYfmdbB.jpg</thumb>
+  <thumb aspect="set.poster" preview="https://image.tmdb.org/t/p/w500/vSdC9myYvuEvKrDbv4CZncGFTvL.jpg">https://image.tmdb.org/t/p/original/vSdC9myYvuEvKrDbv4CZncGFTvL.jpg</thumb>
+  <thumb aspect="set.poster" preview="https://image.tmdb.org/t/p/w500/2jZGLgiMrYvs53ExSZwsGAsoQ1H.jpg">https://image.tmdb.org/t/p/original/2jZGLgiMrYvs53ExSZwsGAsoQ1H.jpg</thumb>
+  <thumb aspect="set.poster" preview="https://image.tmdb.org/t/p/w500/cthR0ojfjcTvPfCLThQb5aL0HoP.jpg">https://image.tmdb.org/t/p/original/cthR0ojfjcTvPfCLThQb5aL0HoP.jpg</thumb>
+  <thumb aspect="set.poster" preview="https://image.tmdb.org/t/p/w500/xjDtGBsPtzm5YeJBEjcseBTSu0a.jpg">https://image.tmdb.org/t/p/original/xjDtGBsPtzm5YeJBEjcseBTSu0a.jpg</thumb>
+  <thumb aspect="set.poster" preview="https://image.tmdb.org/t/p/w500/i4SNP058RCKgCCgsYzYuJtle9gp.jpg">https://image.tmdb.org/t/p/original/i4SNP058RCKgCCgsYzYuJtle9gp.jpg</thumb>
+  <thumb aspect="set.fanart" preview="https://image.tmdb.org/t/p/w500/ieW4mJg2C3HYBWSUM8lElbf9s6D.jpg">https://image.tmdb.org/t/p/original/ieW4mJg2C3HYBWSUM8lElbf9s6D.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/lAG4SLgjuBHSXtV2IY2CkXcjuqp.jpg">https://image.tmdb.org/t/p/original/lAG4SLgjuBHSXtV2IY2CkXcjuqp.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/gix9thDBXfjJ8M7rYbihqbQGBcP.jpg">https://image.tmdb.org/t/p/original/gix9thDBXfjJ8M7rYbihqbQGBcP.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/qdlwFWn2YdLzw5KHpMpzRY9BI7r.jpg">https://image.tmdb.org/t/p/original/qdlwFWn2YdLzw5KHpMpzRY9BI7r.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/p4xICXZcA1SiGIrf7HBKG8KlU3r.jpg">https://image.tmdb.org/t/p/original/p4xICXZcA1SiGIrf7HBKG8KlU3r.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/cNhWtKAOgoRTcNncL4clRLcdTaD.jpg">https://image.tmdb.org/t/p/original/cNhWtKAOgoRTcNncL4clRLcdTaD.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/r2FDFM1evJiNS9wpJgd0oDHZXZJ.jpg">https://image.tmdb.org/t/p/original/r2FDFM1evJiNS9wpJgd0oDHZXZJ.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/xjDtGBsPtzm5YeJBEjcseBTSu0a.jpg">https://image.tmdb.org/t/p/original/xjDtGBsPtzm5YeJBEjcseBTSu0a.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/eLzWaR0MxYHsY4zaygDbESyVwUb.jpg">https://image.tmdb.org/t/p/original/eLzWaR0MxYHsY4zaygDbESyVwUb.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/hbx9NDtF9SgZblxAYHVt7je3RiF.jpg">https://image.tmdb.org/t/p/original/hbx9NDtF9SgZblxAYHVt7je3RiF.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/t6T7W1eY3Wx3BdzuXUrpjB5D1Ia.jpg">https://image.tmdb.org/t/p/original/t6T7W1eY3Wx3BdzuXUrpjB5D1Ia.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/3cRh1P510l6qxLn4RfcUQKABZ50.jpg">https://image.tmdb.org/t/p/original/3cRh1P510l6qxLn4RfcUQKABZ50.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/bSfwUwlWsaPVmGkIOKWwDLdyQW4.jpg">https://image.tmdb.org/t/p/original/bSfwUwlWsaPVmGkIOKWwDLdyQW4.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/mjEHsVeLWOpoUTOYXthIWgKdT0K.jpg">https://image.tmdb.org/t/p/original/mjEHsVeLWOpoUTOYXthIWgKdT0K.jpg</thumb>
+  </fanart>
+  <mpaa>Rated R</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0338564</id>
+  <uniqueid type="imdb" default="true">tt0338564</uniqueid>
+  <uniqueid type="tmdb">10775</uniqueid>
+  <genre>Drama</genre>
+  <genre>Action</genre>
+  <genre>Thriller</genre>
+  <genre>Krimi</genre>
+  <genre>Mystery</genre>
+  <country>Hong Kong</country>
+  <set>
+    <name>Infernal Affairs Filmreihe</name>
+    <overview>Dreiteilige Filmreihe Hongkong-chinesischer Gangsterfilme/Thriller, inszeniert von Andrew Lau und Alan Mak und besetzt mit einigen der Top-Darsteller Hongkongs. Im Mittelpunkt steht das gegenseitige Infiltrieren und Ausspionieren von Polizei und Gangster-Triaden mittels eingeschleuster "Maulwürfe". Der erste Teil wurde 2002 veröffentlicht. Der internationale Titel ist eine Anlehnung an Dantes Inferno und die Abteilung für Interne Ermittlungen bei der Polizei (Internal Affairs). Im 2003 erschienenen Prequel wird die Vorgeschichte zum ersten Teil näher gezeigt. Der dritte Teil aus dem Jahr 2003 erzählt die Geschichte des ersten Teils weiter, bietet aber auch einige Rückblenden um noch offene Handlungsstränge zusammenzuführen. Die Film-Trilogie war insbesondere in Asien ein grosser kommerzieller Erfolg. 2006 drehte Matin Scorsese ein Remake des ersten Teils unter dem Titel "Departed - Unter Feinden" mit Leonardo DiCaprio und Matt Damon in den Hauptrollen.</overview>
+  </set>
+  <credits>Alan Mak</credits>
+  <credits>Felix Chong</credits>
+  <director>Andrew Lau</director>
+  <director>Alan Mak</director>
+  <premiered>2002-12-12</premiered>
+  <year>2002</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Media Asia Films</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=9jtx-2j3Mmg</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1232</width>
+        <height>528</height>
+        <durationinseconds>5745</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <language>und</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Andy Lau</name>
+    <role>Lau Kin-Ming</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/3bs0J3KwnAIocT1RxlT9akltcEt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tony Leung Chiu-wai</name>
+    <role>Chan Wing-Yan</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/nQbSQAws5BdakPEB5MtiqWVeaMV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anthony Wong</name>
+    <role>Wong Chi-Shing</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/hHxVKR5MJoqBNg210Kw2vYahw80.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eric Tsang</name>
+    <role>Hon Sam</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/vrPBadugqlMkfNIYzLZbP4sEF1j.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kelly Chen</name>
+    <role>Lee Sum-Yee</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/2m2mTNM8LxLPYyCQrgVZg93PR6j.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sammi Cheng</name>
+    <role>Mary</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/fecOHFVJC0R16aSraJmULaHV6hx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Edison Chen</name>
+    <role>Lau Kin-Ming (young)</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/zbV9UFmygySEGTOsqEamkne8E96.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Shawn Yue</name>
+    <role>Chan Wing-Yan (young)</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/cTIZxT5URUUpdvuJG4Jkf85SQ2e.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Chapman To</name>
+    <role>"Silly" Keung</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/xkgw8jyF4JFX2LANQ8kJKwUmq4A.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dion Lam Dik-On</name>
+    <role>Del Piero</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gordon Lam</name>
+    <role>Inspector B</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/61gQoVwgpd4qzovOaZjzJpdm47K.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Wan Chi-Keung</name>
+    <role>Officer Leung</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Berg Ng</name>
+    <role>Senior Inspector Cheung</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/xGljYvkse4FLPm7pBjsdojia6dv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tony Ho</name>
+    <role>Suspect</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/paQA7NquBfwRdGiCACSdzLPFvLG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Elva Hsiao</name>
+    <role>May</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/kfi5SlqLNnzAmMCvrCowy3VwG2y.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Courtney Wu</name>
+    <role>Stereo Shop Owner</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/vyV6AQJB0DEuzOyljqswm0nkYfc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Victy Wong Yin-Keung</name>
+    <role>CIB Team</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lee Tin-Cheung</name>
+    <role>Double 8</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/nqMqZzPimjPq9e7oBg9VcUXZJWj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>So Wai-Nam</name>
+    <role>Sam's Follower</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Chaucharew Wichai</name>
+    <role />
+    <order>19</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2011-03-03 13:59:59</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

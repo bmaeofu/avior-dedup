@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:01 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Anstatt sich einer profitablen Karriere als Jurist zu widmen, gibt Pierre Durand sich voll und ganz seiner Leidenschaft, dem Springreiten, hin. All seine Hoffnung setzt er dabei in Jappeloup, ein kleines Pferd, das so ungestüm wie dickköpfig ist, aber eine unglaubliche Sprungkraft besitzt. Mit viel Geduld werden Pierre und Jappeloup schließlich zu einer Einheit. Doch bei den Olympischen Spielen in Los Angeles müssen die beiden eine schlimme Niederlage einstecken...
+______
+
+TXT:
+pierre durand gibt seine karriere als rechtsanwalt auf, um sich ganz seiner leidenschaft, dem springreiten, widmen zu können. sein pferd jappeloup gilt als zu klein und unberechenbar, verfügt aber über herausragendes sprungtalent. die anfängliche erfolgsserie der beiden bekommt jedoch immer mehr dämpfer, und auch pierre zweifelt an seinem können als reiter. um jappelous vertrauen zu gewinnen, muss er hart an sich arbeiten.|
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 2013
+nfo_year: 2013
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 2013 (Jappeloup)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

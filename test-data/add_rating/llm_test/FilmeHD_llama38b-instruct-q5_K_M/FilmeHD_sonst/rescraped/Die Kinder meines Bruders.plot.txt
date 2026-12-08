@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:32:33 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Fickle hedonist Eric Steiner lived carefree in Berlin with girl friend Verena, ignoring family, commitment or responsibility. When brother Christoph, a dairy farmer in Sachsen-Anhalt, dies, heir Eric wants to sell the unprofitable estate and send Christoph's rebellious kids Nico and Leonie in foster care or state home. Visiting, Verena pushes him to take responsibility and drops her own bomb shell. Finding that a ruthless milk industry cartel drove debt-crushed Christoph to medicinal suicide, Eric declares war, refusing to sell to the bank or EU subsidy-parasitic neighbor Otto, and bonds gradually with his kid cousins.
+______
+
+TXT:
+der unstete eric führt ein unbeschwertes leben in berlin. er liebt seine freundin verena, aber familie, bindung und verantwortung sind fremdwörter für ihn. als er vom tod seines bruders christoph erfährt, der als milchbauer in sachsen-anhalt lebte, will eric den insolventen hof schnellstmöglich abwickeln und christophs kinder zu pflegeeltern abschieben. bis er in seine alte heimat zurückkehrt: denn dort erkennt er, dass das preisdumping der milchkartelle seinen bruder in den tod trieb, und sagt den großmolkereien den kampf an.||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.5000
+txt_year: 2016
+nfo_year:None
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2016
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

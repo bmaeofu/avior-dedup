@@ -1,0 +1,262 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Ich, Daniel Blake</title>
+  <originaltitle>I, Daniel Blake</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.800000</value>
+      <votes>62527</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.748000</value>
+      <votes>1241</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Daniel Blake ist ein geradliniger und anständiger, zeitlebens Steuern zahlender Durchschnittsengländer – bis seine Gesundheit ihm einen Strich durch die Rechnung macht. Jetzt, im gesetzteren Alter, will ihm die willkürliche Staatsbürokratie den Bezug von Sozialhilfe verweigern. Schnell gerät er in einen Teufelskreis von Zuständigkeiten, Bestimmungen und Antragsformularen. Daniel Blake rechnet nicht damit, dass die geradezu kafkaeske Situation ihn fast in die Knie zwingen wird. Seine Wege kreuzen sich mit Katie und ihren beiden Kindern Daisy und Dylan. Sie raufen sich zu einer Schicksalsgemeinschaft zusammen und erfahren neben den ständigen Seitenhieben der Behörden auch viel Solidarität – von ehemaligen Kollegen, sogar von Daniels schrägem Nachbar. Doch die bürokratischen Klippen des sogenannten Sozialstaates sind tückisch. Da wird Ohnmacht zur Wut – und so leicht geben Daniel und Katie ihre Träume und Hoffnungen nicht auf…</plot>
+  <tagline />
+  <runtime>54</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/sInNXw5JNK7ivRgopXxUPyh3tFB.jpg">https://image.tmdb.org/t/p/original/sInNXw5JNK7ivRgopXxUPyh3tFB.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/nu3WVABXz2W85N6JXTZOT1aWS3b.jpg">https://image.tmdb.org/t/p/original/nu3WVABXz2W85N6JXTZOT1aWS3b.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/b0btl97wFdjke83cvwkg0jdv0eZ.jpg">https://image.tmdb.org/t/p/original/b0btl97wFdjke83cvwkg0jdv0eZ.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/jctHOOTq89IvmVjnW6wuEYLfhd9.jpg">https://image.tmdb.org/t/p/original/jctHOOTq89IvmVjnW6wuEYLfhd9.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ta3gu9tKUv5JPUTkAhJKvIOndCf.jpg">https://image.tmdb.org/t/p/original/ta3gu9tKUv5JPUTkAhJKvIOndCf.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/fBiWfVyFkwdkpRqe4Px7esakOuQ.jpg">https://image.tmdb.org/t/p/original/fBiWfVyFkwdkpRqe4Px7esakOuQ.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2PMVhonOY794iDk5JpEBjdKqM9I.jpg">https://image.tmdb.org/t/p/original/2PMVhonOY794iDk5JpEBjdKqM9I.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/csHDK0ZFIsEfjlxYvU0Scd76In6.jpg">https://image.tmdb.org/t/p/original/csHDK0ZFIsEfjlxYvU0Scd76In6.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/oEcTVotFEqFgjJLcPEtv3K5jxnj.jpg">https://image.tmdb.org/t/p/original/oEcTVotFEqFgjJLcPEtv3K5jxnj.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/2BHjCq5fonp5r16qxGZ9VS3pHtw.jpg">https://image.tmdb.org/t/p/original/2BHjCq5fonp5r16qxGZ9VS3pHtw.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/inKD4NnJpxqqmV5RQlL9cPUi66p.jpg">https://image.tmdb.org/t/p/original/inKD4NnJpxqqmV5RQlL9cPUi66p.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/l3NbEqQ9i5mkyVAxEYZU0mdYXow.jpg">https://image.tmdb.org/t/p/original/l3NbEqQ9i5mkyVAxEYZU0mdYXow.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/A4og5RW3XAGQJCX5R41f2r8UxNy.jpg">https://image.tmdb.org/t/p/original/A4og5RW3XAGQJCX5R41f2r8UxNy.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/zGSeN5aH5QjBHKLDFSUU3pbLoRT.jpg">https://image.tmdb.org/t/p/original/zGSeN5aH5QjBHKLDFSUU3pbLoRT.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/7H9sRGHE9FkNFoBe0oVarQFmcj3.jpg">https://image.tmdb.org/t/p/original/7H9sRGHE9FkNFoBe0oVarQFmcj3.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/aLu4mIXpzN06IKzaNa33UuBK51q.jpg">https://image.tmdb.org/t/p/original/aLu4mIXpzN06IKzaNa33UuBK51q.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/j4BYwHWBblha1cFsX9SHLhBGanC.jpg">https://image.tmdb.org/t/p/original/j4BYwHWBblha1cFsX9SHLhBGanC.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/zzjLc5ofNZxUxCfnHD3VPlhN2S0.jpg">https://image.tmdb.org/t/p/original/zzjLc5ofNZxUxCfnHD3VPlhN2S0.jpg</thumb>
+  </fanart>
+  <mpaa>Rated M/12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt5168192</id>
+  <uniqueid type="imdb" default="true">tt5168192</uniqueid>
+  <uniqueid type="tmdb">374473</uniqueid>
+  <genre>Drama</genre>
+  <country>Belgium</country>
+  <credits>Paul Laverty</credits>
+  <director>Ken Loach</director>
+  <premiered>2016-10-21</premiered>
+  <year>2016</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Why Not Productions</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=ahWgxw9E_h4</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec />
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>3255</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Dave Johns</name>
+    <role>Daniel</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/hPuIVPTxweRrpjbX3O2fWxskOWS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hayley Squires</name>
+    <role>Katie</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/ezkiqInQHZVlOnwOka8gE9wEtDI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dylan McKiernan</name>
+    <role>Dylan</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/trHlQCpD0XhFP9aQ3jAwigoLlx2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Briana Shann</name>
+    <role>Daisy</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/v4ZfbCEkicRSaQNsDOn94kYq5KL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kate Rutter</name>
+    <role>Ann</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/t5f5Fxmhm1QxQ6vdQNf6cmeguL4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sharon Percy</name>
+    <role>Sheila</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/ihYQj9jzL72Q3FrdgGUPO5nFrWu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kema Sikazwe</name>
+    <role>China</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/egZH9zzUMt9ebIgGVtHkM4682Kr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Natalie Ann Jamieson</name>
+    <role>Employment Support Allowance Assessor</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/7uXQOnCGKnswgxF8xejSwhKz2WN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Micky McGregor</name>
+    <role>Ivan</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/v7Gj6tNjqccWSLVPPXadN42DMxk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Colin Coombs</name>
+    <role>Postman</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Harriet Ghost</name>
+    <role>Appeal Receptionist</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/929YgTrYIWYJkeTYHTXiBgZeKpN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stephen Clegg</name>
+    <role>Job Centre Floor Manager</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/jtzl6vNqYVesTaRIXfoVC4cAlND.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Murray</name>
+    <role>Telephone Benefits Advisor</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/xjns7i38YxYPUga6KMCxkxOsBFy.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bryn Jones</name>
+    <role>Police Officer</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/4lE4VvxXbLcOIWkuUBgMxZDitcn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Andy Kidd</name>
+    <role>Job Centre Guard</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/wULEiAf9kC7XPJd3v3cm8WKYPOD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Julie Nicholson</name>
+    <role>Madam</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/wBz4zH8naTncDKOlNJ59D4NrRNS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Viktoria Kay</name>
+    <role>Woman of the House</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/ol8TcZtcB4bTY8X0qYs4HYnX9fj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mick Laffey</name>
+    <role>Welfare Benefits Advisor</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>John Sumner</name>
+    <role>CV Manager</role>
+    <order>18</order>
+    <thumb>http://ia.media-imdb.com/images/M/MV5BNTY0MjE3MTc3OV5BMl5BanBnXkFtZTcwNDI4NDYyMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sammy T. Dobson</name>
+    <role>Specialist Nurse</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/9hfyn6DUtjmr8FiHv9MSfkYmcKZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mickey Hutton</name>
+    <role>Man with Dog</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jane Birch</name>
+    <role>Librarian</role>
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dan Li</name>
+    <role>Stan Li</role>
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/nl42XmZI6cM7MZZbmBmIe4zedgs.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stephen Halliday</name>
+    <role>Furniture Dealer</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Malcolm Shields</name>
+    <role>Mad Scotsman</role>
+    <order>24</order>
+    <thumb>https://image.tmdb.org/t/p/original/fwl2CkAfb25ObMXSr7dQ4rnjtEJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Shaun Prendergast</name>
+    <role>Carpenter</role>
+    <order>25</order>
+    <thumb>https://image.tmdb.org/t/p/original/3IMUCBXLXb7KRvRBWqH9MVVxupo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>James Hepworth</name>
+    <role>Shopper (uncredited)</role>
+    <order>26</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Rob Kirtley</name>
+    <role>Man In Food Bank (uncredited)</role>
+    <order>27</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gavin Webster</name>
+    <role>At the Sawmill</role>
+    <order>28</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-23 06:28:00</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

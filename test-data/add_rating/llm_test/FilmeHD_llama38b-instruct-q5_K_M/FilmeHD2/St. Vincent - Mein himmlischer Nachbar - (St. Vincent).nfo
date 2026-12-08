@@ -1,0 +1,539 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>St. Vincent</title>
+  <originaltitle>St. Vincent</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.300000</value>
+      <votes>101909</votes>
+    </rating>
+    <rating name="metacritic" max="10">
+      <value>6.400000</value>
+      <votes>40</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.100000</value>
+      <votes>1549</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>A young boy whose parents have just divorced finds an unlikely friend and mentor in the misanthropic, bawdy, hedonistic war veteran who lives next door.</outline>
+  <plot>Der 12-jährige Oliver zieht mit seiner alleinerziehenden Mutter Maggie in ein neues Haus nach Brooklyn. Weil Maggie beruflich sehr eingespannt ist und Überstunden machen muss, bittet sie ihren Nachbarn Vincent, in ihrer Abwesenheit ein Auge auf ihren Sohn zu werfen. Der griesgrämige Rentner entpuppt sich als nicht der geeignetste Babysitter, hat ein Faible für Alkohol und Glücksspiel. Vincent macht den Jungen mit Personen wie der schwangeren Stripperin Daka bekannt und schleppt ihn von einer Erwachsenenveranstaltung zur nächsten, ob Nachtclub, Rennbahn oder Bar. Langsam entsteht zwischen Vincent und Oliver eine Art Vater-Sohn-Beziehung. Der junge Mann lernt mehr vom ehrlichen und direkten Alten, als dieser überhaupt beabsichtigt...</plot>
+  <tagline>Alles andere als heilig</tagline>
+  <runtime>94</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/enUhjIOsG9B72HFIBBsDuJvaT0P.jpg">https://image.tmdb.org/t/p/original/enUhjIOsG9B72HFIBBsDuJvaT0P.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/x78Z5mAropO7AbcXnCHAj7zycPX.jpg">https://image.tmdb.org/t/p/original/x78Z5mAropO7AbcXnCHAj7zycPX.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/s84I8nXQvB1dOFuOqcRzGSMn80T.jpg">https://image.tmdb.org/t/p/original/s84I8nXQvB1dOFuOqcRzGSMn80T.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/z5Vl1YKdss9xkWkL5lqJd7p2R08.jpg">https://image.tmdb.org/t/p/original/z5Vl1YKdss9xkWkL5lqJd7p2R08.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1bb7MTHCIPhpKZFysDpxNaNrdMk.jpg">https://image.tmdb.org/t/p/original/1bb7MTHCIPhpKZFysDpxNaNrdMk.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/jAHoqBEI39X1uOuk5hVyt7ejLQJ.jpg">https://image.tmdb.org/t/p/original/jAHoqBEI39X1uOuk5hVyt7ejLQJ.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/48JMQSWB25jtPiywVm9d5AiIGWt.jpg">https://image.tmdb.org/t/p/original/48JMQSWB25jtPiywVm9d5AiIGWt.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/jqYIgOTyReNOyp9W8ukldDMZIfy.jpg">https://image.tmdb.org/t/p/original/jqYIgOTyReNOyp9W8ukldDMZIfy.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/zAYKhdKEd5xjF2V9dy77Few84Ho.jpg">https://image.tmdb.org/t/p/original/zAYKhdKEd5xjF2V9dy77Few84Ho.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/zKz7EhlP1YMhTuzWBFVCuFPAKKS.jpg">https://image.tmdb.org/t/p/original/zKz7EhlP1YMhTuzWBFVCuFPAKKS.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/v2KdHcdP4du67mX28i5VdiiGZU9.jpg">https://image.tmdb.org/t/p/original/v2KdHcdP4du67mX28i5VdiiGZU9.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/9jtqeOlfxuxuDJqIceLtXG0Kur9.jpg">https://image.tmdb.org/t/p/original/9jtqeOlfxuxuDJqIceLtXG0Kur9.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/AIVsBK1BSPzh6FKxnHbKCQQmBo.jpg">https://image.tmdb.org/t/p/original/AIVsBK1BSPzh6FKxnHbKCQQmBo.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/kBTYH0ZcwQbS765nCGDBngcMiwH.jpg">https://image.tmdb.org/t/p/original/kBTYH0ZcwQbS765nCGDBngcMiwH.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/oofrKVgOWpGLqo9NbxKRWfKMfym.jpg">https://image.tmdb.org/t/p/original/oofrKVgOWpGLqo9NbxKRWfKMfym.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/9aMc1qRu4bFV8spem94WzYo9TgM.jpg">https://image.tmdb.org/t/p/original/9aMc1qRu4bFV8spem94WzYo9TgM.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/ltTMapHOSqmgMvVHVxdRkH6EQ9V.jpg">https://image.tmdb.org/t/p/original/ltTMapHOSqmgMvVHVxdRkH6EQ9V.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 6</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt2170593</id>
+  <uniqueid type="imdb" default="true">tt2170593</uniqueid>
+  <genre>Comedy</genre>
+  <genre>Drama</genre>
+  <country>United States</country>
+  <credits>Theodore Melfi</credits>
+  <director>Theodore Melfi</director>
+  <premiered>2014-10-09</premiered>
+  <year>2014</year>
+  <uniqueid type="tmdb">239563</uniqueid>
+  <status />
+  <code />
+  <aired />
+  <studio>Chernin Entertainment</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=9dP5lJnJHXg</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5654</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Bill Murray</name>
+    <role>Vincent</role>
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTQ1OTM0MjEwOF5BMl5BanBnXkFtZTYwNTQwNzI1._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Melissa McCarthy</name>
+    <role>Maggie</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTg5NjA3ODkyMl5BMl5BanBnXkFtZTgwNTU4Mzg5NjE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Naomi Watts</name>
+    <role>Daka</role>
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjIzMjY1NTA4OF5BMl5BanBnXkFtZTcwNjk3MDYwOQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Chris O'Dowd</name>
+    <role>Brother Geraghty</role>
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTQ4MTQwNzk5NF5BMl5BanBnXkFtZTgwOTgzMDEwMTE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Terrence Howard</name>
+    <role>Zucko</role>
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTk3NTY4NzgyOV5BMl5BanBnXkFtZTcwODEzNTkxNg@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jaeden Martell</name>
+    <role>Oliver</role>
+    <order>5</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYmNkZjgwZmYtNzNjOC00ZGUxLTgzMmQtYWU0NDQyNmE4NWM5XkEyXkFqcGdeQXVyMDM2NDM2MQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kimberly Quinn</name>
+    <role>Nurse Ana</role>
+    <order>6</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYmI3N2EyNDktMjlhMi00ZGY0LThhYWYtNWI2ODA2ZDViZmI1XkEyXkFqcGdeQXVyMjQwMDI5NQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lenny Venito</name>
+    <role>Coach Mitchell</role>
+    <order>7</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTc2MDA2MTYzMV5BMl5BanBnXkFtZTgwNTU1MzY5OTE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nate Corddry</name>
+    <role>Terry, the Banker</role>
+    <order>8</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZWQ3MzliZTUtZGZmNi00Yzc1LTk1ZTQtMTMwZDAxNWQ1ZDY2XkEyXkFqcGdeQXVyMjA1NzY4Nzk@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dario Barosso</name>
+    <role>Ocinski</role>
+    <order>9</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNWU0ZjQ5ZGYtMWY5MC00YTgzLWFiYzctNjBmMmY2NzQxYjU1XkEyXkFqcGdeQXVyMjQwMDg0Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Donna Mitchell</name>
+    <role>Sandy</role>
+    <order>10</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMmQ5MWMyY2YtMTlhYi00MjhhLWE4ZjEtY2RlYzA1YzYwMGVkXkEyXkFqcGdeQXVyNDQwMzA3MjA@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ann Dowd</name>
+    <role>Shirley, Sunnyside Administrator</role>
+    <order>11</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjIwMTc0NzA0OV5BMl5BanBnXkFtZTcwMDIwMjk4OA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Scott Adsit</name>
+    <role>David</role>
+    <order>12</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BODM3MDI2OTA0OF5BMl5BanBnXkFtZTcwMDM0MzkzMg@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Reg E. Cathey</name>
+    <role>Gus</role>
+    <order>13</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjA2MjQ2ODQxNF5BMl5BanBnXkFtZTgwMTAzNDg3NjE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Deirdre O'Connell</name>
+    <role>Linda</role>
+    <order>14</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTk0ODQ1NDI0Nl5BMl5BanBnXkFtZTcwMTQxMTQyOA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ray Iannicelli</name>
+    <role>Roger</role>
+    <order>15</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZWU5NTg4ZTItZmJjZS00NWFjLTg1MzUtNDEwODQ5MTM3OTFiXkEyXkFqcGdeQXVyMjQwMDg0Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Greta Lee</name>
+    <role>Teller #23</role>
+    <order>16</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZGM5YzEwOTYtM2RkOC00NDg2LThkM2MtYjBlMjQ5ZDFhNjEwXkEyXkFqcGdeQXVyMTI0NTA5NjI5._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maria Elena Ramirez</name>
+    <role>Amelda</role>
+    <order>17</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMDlmYTJiMDAtNDE1MC00MmFlLTg2NzMtZTljNjc2YzY0MjBhXkEyXkFqcGdeQXVyNzg4NzU2MA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ron McLarty</name>
+    <role>Principal O'Brien</role>
+    <order>18</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMzQ1MzIxMDYxN15BMl5BanBnXkFtZTcwOTU3Mjk1MQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Niles Fitch</name>
+    <role>Brooklyn</role>
+    <order>19</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYzM2MWM0YjMtODBmYi00NDdlLWE4NzYtNTFiZGFjMTA0ZDY2XkEyXkFqcGdeQXVyMjgyNjUwNTk@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Iacono</name>
+    <role>Jeremiah</role>
+    <order>20</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMGJkZWQ5ZDYtMDFlNy00OTUzLWI0MTMtMmExMDJkMDhmMWEwXkEyXkFqcGdeQXVyMjIyMjA1MTE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alexandra Fong</name>
+    <role>Rachele</role>
+    <order>21</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZTJhNGM2ODYtMzFlMS00YjEwLTg3MjctYTk4MGZmNjY4MDZiXkEyXkFqcGdeQXVyMTAwMzUyMzUy._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Melanie Nicholls-King</name>
+    <role>Hospital Supervisor</role>
+    <order>22</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTZhNTM4MTMtNzQwYS00NWNiLTgzZjktNGQ1MDY3MjEzNTBlXkEyXkFqcGdeQXVyMzE2NjcyMA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Portia</name>
+    <role>Ultrasound Tech</role>
+    <order>23</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTUwMTA0NjA5Ml5BMl5BanBnXkFtZTcwMzU1NDI3NA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maria-Christina Oliveras</name>
+    <role>Medical Receptionist</role>
+    <order>24</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNDUyODE1OWQtNjViZS00ZWYwLTg5MTItNmUwNzY2NDg4NTMxXkEyXkFqcGdeQXVyMTY3NzYyODQ@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>James Andrew O'Connor</name>
+    <role>Antwan, Zucko's Partner</role>
+    <order>25</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTUyODg4MjA4MV5BMl5BanBnXkFtZTgwMTA4MzA1NTE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Brian Berrebbi</name>
+    <role>Process Server</role>
+    <order>26</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZTdkM2Q2N2QtMTcwYS00MWMxLTk1ODAtYzg0MThiN2YzYmNhXkEyXkFqcGdeQXVyMTcwOTc2NjY@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Brenda Wehle</name>
+    <role>Judge Reynolds</role>
+    <order>27</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BM2YxMjkxM2EtZWZhZC00YzQ3LWEwZDEtODExYmIwNzg5NWIzXkEyXkFqcGdeQXVyNDQwMzA3MjA@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Frank Wood</name>
+    <role>Maggie's Attorney</role>
+    <order>28</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTM3MzQ5Njg0Nl5BMl5BanBnXkFtZTcwNDYzMjU1MQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Orlagh Cassidy</name>
+    <role>Speech Therapist</role>
+    <order>29</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZGFiMDk2MzgtYjZjOC00YzdiLTg4ZTAtNmE2OWY3YjI4MGNlXkEyXkFqcGdeQXVyMTUxNDUyMTk@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kerry Flanagan</name>
+    <role>CT Scan Nurse</role>
+    <order>30</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMDU1M2ExNDctYTg5ZS00MDY5LWIxZTEtNjMyNjYwOWMyZDMzXkEyXkFqcGdeQXVyNDUyOTk1NzM@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Katharina Damm</name>
+    <role>Starlet, the Dancer</role>
+    <order>31</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYjRiNzQwMDctZTNhNi00ZTRkLWI0NmYtY2RiMTFkYTE4Yzk2XkEyXkFqcGdeQXVyMTAwMzUyMzUy._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jeff Bowser</name>
+    <role>Physical Therapist</role>
+    <order>32</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNjc3Y2ViNjYtMGI2OS00YjM3LTgxNjgtMDdmM2M5YmZiNzcwXkEyXkFqcGdeQXVyMTEwNDk1OTg@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Amber Clayton</name>
+    <role>Amber, the Waitress</role>
+    <order>33</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjEwMDg3NjMwNF5BMl5BanBnXkFtZTgwNDU2NDU1MjE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ron Bush</name>
+    <role>Buy Buy Baby Salesman</role>
+    <order>34</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjRmNzhlNjctNWE3ZS00NWIxLTlhYTEtNmZlMmViMDU2YTYyXkEyXkFqcGdeQXVyMjYyNDU4MTY@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tim Wilson</name>
+    <role>Priest at Assembly</role>
+    <order>35</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BY2RkMWUzYWUtOGUxZi00MDQwLWEwM2MtMmVjZTIyY2Y5NWIxXkEyXkFqcGdeQXVyMTQwNjg0Mzk@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>J. Elaine Marcos</name>
+    <role>Nurse</role>
+    <order>36</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZDk3MjAwNzUtM2JlNC00NDEzLTg5ODUtYTQ1Mjk1NjNjY2YxL2ltYWdlXkEyXkFqcGdeQXVyMjAxNjE0NDM@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Richard Ford</name>
+    <role>Nature Program Narrator</role>
+    <order>37</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTY2NTk0NDgyMV5BMl5BanBnXkFtZTcwMjMwODUwNw@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Brad Calcaterra</name>
+    <role>Homeless Guy</role>
+    <order>38</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYTJhZDA5M2YtM2YxMS00YTEzLWFhNWMtYjA4MTkwZjYyOTQ1XkEyXkFqcGdeQXVyNDUxMjU1MTI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dennis Jay Funny</name>
+    <role>Racetrack Junkie</role>
+    <order>39</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYmU0ZGE0NWEtZTIzNi00Mjk0LWIxNTAtN2Y2MjZhYjVmMzI0XkEyXkFqcGdeQXVyMjk4NjkxOTU@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Melissa Greenspan</name>
+    <role>Discharge Nurse</role>
+    <order>40</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BODA4YWQ5NWYtYjE3Yy00YTA3LTg3YWMtZmRiNGQ3NjAzZjVhXkEyXkFqcGdeQXVyMDY1MzA0OQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Noah Headley</name>
+    <role>Punk Kid</role>
+    <order>41</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYzY5MTFkZWItOTQyYS00NDBiLWE2OTctNWI4ZDU5NDBkZTJhXkEyXkFqcGdeQXVyNTMzMjYxNDQ@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Josh Mowery</name>
+    <role>Audience Member</role>
+    <order>42</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BM2M3MTJmMDktNjYzNC00YTE2LWJlODEtMjA4ZDg5NDkzMzhhXkEyXkFqcGdeQXVyNDU2Mjk2MA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anjili Pal</name>
+    <role>OB Nurse</role>
+    <order>43</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BM2Q2YWQzZjctZWYyNi00MTI4LWFiYzctYzNlZjcwOWM4NDFlXkEyXkFqcGdeQXVyMjQwMDg0Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Josh Elliott Pickel</name>
+    <role>Classmate</role>
+    <order>44</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BY2IzMmExZTYtYzA1Yy00ODdiLWI2NmEtZjRiNDg1MmJkODRkXkEyXkFqcGdeQXVyMzg0MzQxMTU@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Francesca Pinto</name>
+    <role>Student</role>
+    <order>45</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjM0ODY1MTc4M15BMl5BanBnXkFtZTgwODA0MjIyMjE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Patricia Pinto</name>
+    <role>Teacher</role>
+    <order>46</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTk2ODgyNTMxN15BMl5BanBnXkFtZTcwMDYyMjkwMw@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Genoveva Rossi</name>
+    <role>Audience Member</role>
+    <order>47</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNzk5NWY4NTMtN2U4YS00ZGRiLTkwNjQtY2M4ODM2MDAyM2Y0XkEyXkFqcGdeQXVyMjQwMDg0Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jamie Tirelli</name>
+    <role>Jesus</role>
+    <order>48</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNjc4NzAxNDM5MV5BMl5BanBnXkFtZTcwMDYzMTI5NQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Uziman</name>
+    <role>Gambler</role>
+    <order>49</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZTFkMDcyNTMtZTk2NS00NTk3LTlmZTctYTFkZDU5MDYwNjA4XkEyXkFqcGdeQXVyMTczNzY4MTU@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emma Fisher</name>
+    <role>Bridgette</role>
+    <order>70</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sade Demorcy</name>
+    <role>Keesha</role>
+    <order>73</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gabe Hernandez</name>
+    <role>Latin Mover</role>
+    <order>74</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Elliot Santiago</name>
+    <role>Latin Driver</role>
+    <order>75</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Larry Gray</name>
+    <role>Belmont Teller</role>
+    <order>84</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Joann Lamneck</name>
+    <role>Belmont Bartender</role>
+    <order>85</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Fred Evanko</name>
+    <role>David's Attorney</role>
+    <order>90</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>David Filippi</name>
+    <role>Cab Driver</role>
+    <order>94</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tom Durkin</name>
+    <role>Belmont Race Caller</role>
+    <order>95</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Addison Rose Melfi</name>
+    <role>Girl in Class</role>
+    <order>97</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Teddy</name>
+    <role>Felix the Cat</role>
+    <order>98</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jagger</name>
+    <role>Felix the Cat</role>
+    <order>99</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Joseph Basile</name>
+    <role>Winning Ticket Gambler of Horse Race in the Stands</role>
+    <order>100</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Daymien Bravo</name>
+    <role>Strip Club Patron</role>
+    <order>101</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Avery Davis</name>
+    <role>Classmate</role>
+    <order>103</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Julie E. Davis</name>
+    <role>Audience Member</role>
+    <order>104</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Parker Fong</name>
+    <role>Classmate</role>
+    <order>105</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Brett Kaminsky</name>
+    <role>School Kid</role>
+    <order>109</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Madison Mullahey</name>
+    <role>Student</role>
+    <order>111</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nicholas Pinto</name>
+    <role>Student</role>
+    <order>115</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Casey Roberts</name>
+    <role>Classmate</role>
+    <order>117</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alyssa Ruland</name>
+    <role>Student</role>
+    <order>119</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Chloe Elaine Scharf</name>
+    <role>Classmate</role>
+    <order>120</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nicholas Wuehrmann</name>
+    <role>St. Nicholas of Sunnyside - honored firefighter</role>
+    <order>123</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-02-26 21:22:07</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

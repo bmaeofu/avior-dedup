@@ -1,0 +1,469 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Total Recall - Die totale Erinnerung</title>
+  <originaltitle>Total Recall</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.500000</value>
+      <votes>335449</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.278000</value>
+      <votes>4960</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>In ferner Zukunft führt Bauarbeiter Douglas Quaid ein zufriedenes Leben mit seiner attraktiven Ehefrau Lori. Einzig seine immer wiederkehrenden Albträume vom Planeten Mars quälen ihn und so entschließt er sich zu einer virtuellen Reise auf den Roten Planeten. Doch bei der Erinnerungsimplantation geht etwas schief und Quaids Leben ändert sich radikal. Ist er wirklich derjenige, der er zu sein glaubt? Quaid begibt er sich auf die gefährliche Suche nach seiner wahren Identität.</plot>
+  <tagline>Mach dich bereit für die Reise deines Lebens.</tagline>
+  <runtime>105</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/fzXg7ysj9g3U3J5wOgE8KI3gtuH.jpg">https://image.tmdb.org/t/p/original/fzXg7ysj9g3U3J5wOgE8KI3gtuH.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/nkXS1k9Qys8DNZT5r8rzdy0Tc4i.jpg">https://image.tmdb.org/t/p/original/nkXS1k9Qys8DNZT5r8rzdy0Tc4i.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/pd4pJMPUPeMcZQuUzTO5CdAu4Av.jpg">https://image.tmdb.org/t/p/original/pd4pJMPUPeMcZQuUzTO5CdAu4Av.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/dDx5tiSDgX6AMUv0vHNli6ci4mX.jpg">https://image.tmdb.org/t/p/original/dDx5tiSDgX6AMUv0vHNli6ci4mX.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/lWOlsMuV2zsYOWs3aqFjZStb5Ah.jpg">https://image.tmdb.org/t/p/original/lWOlsMuV2zsYOWs3aqFjZStb5Ah.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/okg3F4oGsLut0fHJEaEHOUxMdMF.jpg">https://image.tmdb.org/t/p/original/okg3F4oGsLut0fHJEaEHOUxMdMF.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/uQmAWuopy2yvatCA0lRO6V1WnRN.jpg">https://image.tmdb.org/t/p/original/uQmAWuopy2yvatCA0lRO6V1WnRN.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/wVbeL6fkbTKSmNfalj4VoAUUqJv.jpg">https://image.tmdb.org/t/p/original/wVbeL6fkbTKSmNfalj4VoAUUqJv.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/k62LisG7J56LBQpCYvbO7NQNQyI.jpg">https://image.tmdb.org/t/p/original/k62LisG7J56LBQpCYvbO7NQNQyI.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vUliF128Pc5Mxl1irA9YPTGWUVw.jpg">https://image.tmdb.org/t/p/original/vUliF128Pc5Mxl1irA9YPTGWUVw.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/r0W0R1jZu3apCwZHUGtP0PM3KA4.jpg">https://image.tmdb.org/t/p/original/r0W0R1jZu3apCwZHUGtP0PM3KA4.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/b9zcFwXgQNsBuuJLabnturzyCir.jpg">https://image.tmdb.org/t/p/original/b9zcFwXgQNsBuuJLabnturzyCir.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/gQsA7l2OIrE9Qo0hAHZ8iBxEldG.jpg">https://image.tmdb.org/t/p/original/gQsA7l2OIrE9Qo0hAHZ8iBxEldG.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/gCj2Zalio3IeRr8s8jbpO0Gl5UQ.jpg">https://image.tmdb.org/t/p/original/gCj2Zalio3IeRr8s8jbpO0Gl5UQ.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/jCODvDyLQtj5iel7HnoR6H2SEDx.jpg">https://image.tmdb.org/t/p/original/jCODvDyLQtj5iel7HnoR6H2SEDx.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/sJyIgvUab8Sidh1DejZfbxB1WR3.jpg">https://image.tmdb.org/t/p/original/sJyIgvUab8Sidh1DejZfbxB1WR3.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/imMf7BNK1mCRrPMyXAsHmLTeBZH.jpg">https://image.tmdb.org/t/p/original/imMf7BNK1mCRrPMyXAsHmLTeBZH.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/p7JtuQR2NrJ2Smp8PFAtTyg9pja.jpg">https://image.tmdb.org/t/p/original/p7JtuQR2NrJ2Smp8PFAtTyg9pja.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/l6PfFdpPP9U6hG3UBlrGgXj5q8n.jpg">https://image.tmdb.org/t/p/original/l6PfFdpPP9U6hG3UBlrGgXj5q8n.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/dXsktJM9mTEltxHRJEgLwZaQx94.jpg">https://image.tmdb.org/t/p/original/dXsktJM9mTEltxHRJEgLwZaQx94.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/bGzmZ3BYV4eikECIBlLT3nx8Zoi.jpg">https://image.tmdb.org/t/p/original/bGzmZ3BYV4eikECIBlLT3nx8Zoi.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/dwvhrj5hYac0I9DJQRpFGsRDkoC.jpg">https://image.tmdb.org/t/p/original/dwvhrj5hYac0I9DJQRpFGsRDkoC.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/5gDoFRRYMQnqBmMdUGgTCOO8OOU.jpg">https://image.tmdb.org/t/p/original/5gDoFRRYMQnqBmMdUGgTCOO8OOU.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/uoSd5rdLvasbAr9tn88BkOE0w9f.jpg">https://image.tmdb.org/t/p/original/uoSd5rdLvasbAr9tn88BkOE0w9f.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/qxbFoCeHvJanrsxHDWBvOV7FYKU.jpg">https://image.tmdb.org/t/p/original/qxbFoCeHvJanrsxHDWBvOV7FYKU.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/6sBC42cv4EsqsIIEJQs1yadnSXK.jpg">https://image.tmdb.org/t/p/original/6sBC42cv4EsqsIIEJQs1yadnSXK.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/mYMi343ZXzwgtw3P99krdghvteL.jpg">https://image.tmdb.org/t/p/original/mYMi343ZXzwgtw3P99krdghvteL.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/zrc1bFxjMno2X8gXBLXC4GOpvA9.jpg">https://image.tmdb.org/t/p/original/zrc1bFxjMno2X8gXBLXC4GOpvA9.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/9cPDF5rax1VNvwlN5ER2tuXRONb.jpg">https://image.tmdb.org/t/p/original/9cPDF5rax1VNvwlN5ER2tuXRONb.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/5Pb7K3ndxiKReyefQKPULTFQwNo.jpg">https://image.tmdb.org/t/p/original/5Pb7K3ndxiKReyefQKPULTFQwNo.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/s74gWDhFBHN9K8MP9l9ZAdy8pPU.jpg">https://image.tmdb.org/t/p/original/s74gWDhFBHN9K8MP9l9ZAdy8pPU.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/g5X1SUkmbx2cuwUYnSQkULG2JIG.jpg">https://image.tmdb.org/t/p/original/g5X1SUkmbx2cuwUYnSQkULG2JIG.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7K4XArzHxR8zBuuzLiGXmlaHxai.jpg">https://image.tmdb.org/t/p/original/7K4XArzHxR8zBuuzLiGXmlaHxai.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/4mJKyJAPM8mGVejypePq0DMXULA.jpg">https://image.tmdb.org/t/p/original/4mJKyJAPM8mGVejypePq0DMXULA.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vBeQzLmSMNkBnaUAvKUkHxZbc2z.jpg">https://image.tmdb.org/t/p/original/vBeQzLmSMNkBnaUAvKUkHxZbc2z.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/a0cub1BKQIZEAIjlPjUgn7NTITD.jpg">https://image.tmdb.org/t/p/original/a0cub1BKQIZEAIjlPjUgn7NTITD.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/aMwWAPcrcDiOkPlPUmqL9gvmXN.jpg">https://image.tmdb.org/t/p/original/aMwWAPcrcDiOkPlPUmqL9gvmXN.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/6uACsQZGMA64swdbYuCWbgWxBWX.jpg">https://image.tmdb.org/t/p/original/6uACsQZGMA64swdbYuCWbgWxBWX.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/xfkuHbhrktSMIGyuTWVmOoNZkl1.jpg">https://image.tmdb.org/t/p/original/xfkuHbhrktSMIGyuTWVmOoNZkl1.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/aEFgYeTKPOjXuK2vNflqp7HFf3s.jpg">https://image.tmdb.org/t/p/original/aEFgYeTKPOjXuK2vNflqp7HFf3s.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/9A8pNklhCZHr8zw1NXDJSCXpPZ.jpg">https://image.tmdb.org/t/p/original/9A8pNklhCZHr8zw1NXDJSCXpPZ.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ht5H5yNImgvaHR8YkTmNXZAwp3w.jpg">https://image.tmdb.org/t/p/original/ht5H5yNImgvaHR8YkTmNXZAwp3w.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/p9Z6tDggjGeMDdhkLatJrrDN38i.jpg">https://image.tmdb.org/t/p/original/p9Z6tDggjGeMDdhkLatJrrDN38i.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1dv8KDGYavvobmkysqw4brbhkaj.jpg">https://image.tmdb.org/t/p/original/1dv8KDGYavvobmkysqw4brbhkaj.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vRNvTq0JMSWwpXPRmSRL0cVgSXM.jpg">https://image.tmdb.org/t/p/original/vRNvTq0JMSWwpXPRmSRL0cVgSXM.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/hVbgfpmedasebOF3H0kZkinXafa.jpg">https://image.tmdb.org/t/p/original/hVbgfpmedasebOF3H0kZkinXafa.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/muodjHeZq3BszeLvFmyb45NCgA8.jpg">https://image.tmdb.org/t/p/original/muodjHeZq3BszeLvFmyb45NCgA8.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/cE9Gtz5KEVkien4VDSgXjtwfcs.jpg">https://image.tmdb.org/t/p/original/cE9Gtz5KEVkien4VDSgXjtwfcs.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/rILDEjiSuwpUqkk6t5GYP5qhaDX.jpg">https://image.tmdb.org/t/p/original/rILDEjiSuwpUqkk6t5GYP5qhaDX.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/zgoZeRfCnyugLj6ZcgZgxl5HjMZ.jpg">https://image.tmdb.org/t/p/original/zgoZeRfCnyugLj6ZcgZgxl5HjMZ.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/axFOnFEfsG0Z1pdiUZZhfi8vsR5.jpg">https://image.tmdb.org/t/p/original/axFOnFEfsG0Z1pdiUZZhfi8vsR5.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/mdXDNGogRyCe08ru3PM7XjDx3ZI.jpg">https://image.tmdb.org/t/p/original/mdXDNGogRyCe08ru3PM7XjDx3ZI.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/eM5pcYYFs9oJcJSalhxyOZtgpzG.jpg">https://image.tmdb.org/t/p/original/eM5pcYYFs9oJcJSalhxyOZtgpzG.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/onGSrKJhnbkqgM3xOOIuF6YZb0x.jpg">https://image.tmdb.org/t/p/original/onGSrKJhnbkqgM3xOOIuF6YZb0x.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/e9zfOyNd3YaViIGadiqWg9x8pAq.jpg">https://image.tmdb.org/t/p/original/e9zfOyNd3YaViIGadiqWg9x8pAq.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/fbyEq9pzdpNSh97vSSVhCkO6urW.jpg">https://image.tmdb.org/t/p/original/fbyEq9pzdpNSh97vSSVhCkO6urW.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/ergECcue7gOAV5zvnKm5IIVFmKE.jpg">https://image.tmdb.org/t/p/original/ergECcue7gOAV5zvnKm5IIVFmKE.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/p63wyFgV3KV4Q5vPcEiM5l7GLzF.jpg">https://image.tmdb.org/t/p/original/p63wyFgV3KV4Q5vPcEiM5l7GLzF.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/xDpjuhhA4KR9DhNqLWzdZ9qvzeA.jpg">https://image.tmdb.org/t/p/original/xDpjuhhA4KR9DhNqLWzdZ9qvzeA.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/3yM4EGph80edeyKcubDoJywxoY1.jpg">https://image.tmdb.org/t/p/original/3yM4EGph80edeyKcubDoJywxoY1.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/bdATDCxaJ6Jq5hjufaQkBNHxoyU.jpg">https://image.tmdb.org/t/p/original/bdATDCxaJ6Jq5hjufaQkBNHxoyU.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/73MRl3gpMv66qlHzRG25dkOqwzy.jpg">https://image.tmdb.org/t/p/original/73MRl3gpMv66qlHzRG25dkOqwzy.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/1vKC9SsE46spOcY7JmHG65OLNvf.jpg">https://image.tmdb.org/t/p/original/1vKC9SsE46spOcY7JmHG65OLNvf.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/npygu4CWtx8G0DW7A70XFjyDBK.jpg">https://image.tmdb.org/t/p/original/npygu4CWtx8G0DW7A70XFjyDBK.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/eUMD0TyF38m1aEe5FEZU2jdNckn.jpg">https://image.tmdb.org/t/p/original/eUMD0TyF38m1aEe5FEZU2jdNckn.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/rTqqYtVvl5dHF81R3Tb4VmBo4Xf.jpg">https://image.tmdb.org/t/p/original/rTqqYtVvl5dHF81R3Tb4VmBo4Xf.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/oSKJgZE9Ib3EGEe2O8xEObbb2di.jpg">https://image.tmdb.org/t/p/original/oSKJgZE9Ib3EGEe2O8xEObbb2di.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/nrDcgC3asVMagrWvkUALJXc6MZ6.jpg">https://image.tmdb.org/t/p/original/nrDcgC3asVMagrWvkUALJXc6MZ6.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/9I90RTRs52edFiGk82AoGCljFoE.jpg">https://image.tmdb.org/t/p/original/9I90RTRs52edFiGk82AoGCljFoE.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/sTdx6WHmFk1hxZ6w89jmlWSOdD4.jpg">https://image.tmdb.org/t/p/original/sTdx6WHmFk1hxZ6w89jmlWSOdD4.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/74NPXIU3hXCB3Fg0a3LHRJBf6Lq.jpg">https://image.tmdb.org/t/p/original/74NPXIU3hXCB3Fg0a3LHRJBf6Lq.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/1jNxAwgtXwzu8OcgnEu4RzH2iWO.jpg">https://image.tmdb.org/t/p/original/1jNxAwgtXwzu8OcgnEu4RzH2iWO.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/v37UA97JgjhINCnAuL1PDM13lLz.jpg">https://image.tmdb.org/t/p/original/v37UA97JgjhINCnAuL1PDM13lLz.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/41SWrQJQeoUP59muAviHXxGqibm.jpg">https://image.tmdb.org/t/p/original/41SWrQJQeoUP59muAviHXxGqibm.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/wi3J8HbQorVgTV7UWSxM59LQHoM.jpg">https://image.tmdb.org/t/p/original/wi3J8HbQorVgTV7UWSxM59LQHoM.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/90McA9fq59LhuqRmH6WVAK6JRP.jpg">https://image.tmdb.org/t/p/original/90McA9fq59LhuqRmH6WVAK6JRP.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/ix5f2XreGEyYXYBHqPRtumePQbW.jpg">https://image.tmdb.org/t/p/original/ix5f2XreGEyYXYBHqPRtumePQbW.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/yBfV29AU5mhOmIUUDjrhPW40Ka2.jpg">https://image.tmdb.org/t/p/original/yBfV29AU5mhOmIUUDjrhPW40Ka2.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/gAltLHSZB0AKRjLuWt9U1GPDK02.jpg">https://image.tmdb.org/t/p/original/gAltLHSZB0AKRjLuWt9U1GPDK02.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/7WgMzv5tMZDxCnNxmm3zRRvtU6d.jpg">https://image.tmdb.org/t/p/original/7WgMzv5tMZDxCnNxmm3zRRvtU6d.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/v2iw4FIROcsNKGbPTz0otfQN0rG.jpg">https://image.tmdb.org/t/p/original/v2iw4FIROcsNKGbPTz0otfQN0rG.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/4OzWF8mXU9BP8Y4qGFcLl8d0Dr4.jpg">https://image.tmdb.org/t/p/original/4OzWF8mXU9BP8Y4qGFcLl8d0Dr4.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/sFsmm5oe7j1rcqx6RdYY0tpDCI4.jpg">https://image.tmdb.org/t/p/original/sFsmm5oe7j1rcqx6RdYY0tpDCI4.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/iooOESikdj072tojgN7sPaFSvcv.jpg">https://image.tmdb.org/t/p/original/iooOESikdj072tojgN7sPaFSvcv.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/aIGZFl0Qffrb8muystfpPnjuF77.jpg">https://image.tmdb.org/t/p/original/aIGZFl0Qffrb8muystfpPnjuF77.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/a97vGvEMHdITw1twktNjMn9l91o.jpg">https://image.tmdb.org/t/p/original/a97vGvEMHdITw1twktNjMn9l91o.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/tFHzcAuNQJtZsGi3Ph9HNUWCtsI.jpg">https://image.tmdb.org/t/p/original/tFHzcAuNQJtZsGi3Ph9HNUWCtsI.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/2VnPup56cqXUroWwDDC8hquwXtU.jpg">https://image.tmdb.org/t/p/original/2VnPup56cqXUroWwDDC8hquwXtU.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/i89M0u2SQQgy9OsH3KdNVxnR5m3.jpg">https://image.tmdb.org/t/p/original/i89M0u2SQQgy9OsH3KdNVxnR5m3.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/hEtYGEIJ9qdQ7u23L4YAXGqmuDm.jpg">https://image.tmdb.org/t/p/original/hEtYGEIJ9qdQ7u23L4YAXGqmuDm.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/8ELKVrGIrTjkkULisVAa8qeDsTG.jpg">https://image.tmdb.org/t/p/original/8ELKVrGIrTjkkULisVAa8qeDsTG.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/j2Mvp7RxKbFzvmv75aXL83zTcEW.jpg">https://image.tmdb.org/t/p/original/j2Mvp7RxKbFzvmv75aXL83zTcEW.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/wsF7b7vqewZTPOgXpy0HFEo9iKC.jpg">https://image.tmdb.org/t/p/original/wsF7b7vqewZTPOgXpy0HFEo9iKC.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/orwjxyGe0FdR5OcW0cEQNLKqdW7.jpg">https://image.tmdb.org/t/p/original/orwjxyGe0FdR5OcW0cEQNLKqdW7.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/4n8cNJor1vVZ8ndB7UkkRTUpa6O.jpg">https://image.tmdb.org/t/p/original/4n8cNJor1vVZ8ndB7UkkRTUpa6O.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/yuoAknLadkkLvWWQGTSHerKUSIV.jpg">https://image.tmdb.org/t/p/original/yuoAknLadkkLvWWQGTSHerKUSIV.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/qz3zWYz4Upd5ij5blSkY72nIy2e.jpg">https://image.tmdb.org/t/p/original/qz3zWYz4Upd5ij5blSkY72nIy2e.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/AlX3sl5Or3nDlYUDstjosoMKBz.jpg">https://image.tmdb.org/t/p/original/AlX3sl5Or3nDlYUDstjosoMKBz.jpg</thumb>
+  </fanart>
+  <mpaa>Rated R</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0100802</id>
+  <uniqueid type="imdb" default="true">tt0100802</uniqueid>
+  <uniqueid type="tmdb">861</uniqueid>
+  <genre>Action</genre>
+  <genre>Abenteuer</genre>
+  <genre>Science Fiction</genre>
+  <country>United States of America</country>
+  <credits>Dan O'Bannon</credits>
+  <credits>Ronald Shusett</credits>
+  <credits>Gary Goldman</credits>
+  <director>Paul Verhoeven</director>
+  <premiered>1990-06-01</premiered>
+  <year>1990</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Carolco Pictures</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=3dxO3O5_bqk</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.860470</aspect>
+        <width>1280</width>
+        <height>688</height>
+        <durationinseconds>6348</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>ger</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Arnold Schwarzenegger</name>
+    <role>Douglas Quaid / Hauser</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/zEMhugsgXIpnQqO31GpAJYMUZZ1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rachel Ticotin</name>
+    <role>Melina</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/ihLzHGkgQcpUX26K5AtfG8VuYGB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sharon Stone</name>
+    <role>Lori</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/5lYs0HaAvsXPZJpMcndbSeQdPgT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ronny Cox</name>
+    <role>Vilos Cohaagen</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/cKkVkqft2RacSDhsKxO8nMFgeAd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Ironside</name>
+    <role>Richter</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/mzHmxtKcMJjDqWxKd67mKQJFW1B.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marshall Bell</name>
+    <role>George / Kuato</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/8pZ12nmxnaB1EIxDxcp9znrubNM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mel Johnson Jr.</name>
+    <role>Benny</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/aeEEB0aJCC7CQLwg7hJw9CpJvN5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Champion</name>
+    <role>Helm</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/fR7mBkINGtp6bnY8t0GAIeMQUPk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Roy Brocksmith</name>
+    <role>Dr. Edgemar</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/2GIyB1EMdsgDeIeE20QmqSvxdtT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ray Baker</name>
+    <role>Bob McClane</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/6DIBcIzCCTMxR1RdMbyItg0J6YW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rosemary Dunsmore</name>
+    <role>Dr. Lull</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/uR570A4TxJhfWMuNh9S9JlnwBlx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Knell</name>
+    <role>Ernie</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/iRBgaZcPxCKuozeTIkrW7xEei6J.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alexia Robinson</name>
+    <role>Tiffany</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/7cfCgEzoEuYRZAuhf7RqjuOpFI7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dean Norris</name>
+    <role>Tony</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/yV3DZ52LYRf5F605xRas5BEcJrZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mark Carlton</name>
+    <role>Bartender</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Debbie Lee Carrington</name>
+    <role>Thumbelina</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/zcNAFlhFIVMaaNQjv2qS9pS112s.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lycia Naff</name>
+    <role>Mary</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/ssr49d7UTiyXmtoqLuo1Nht1Abh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robert Costanzo</name>
+    <role>Harry</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/6HZSkvBcorNRTrHCDgBiSFms4OJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael LaGuardia</name>
+    <role>Stevens</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Priscilla Allen</name>
+    <role>Fat Lady</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/hF7v04hwIYMF9Ph51Yrl7mn6bfv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ken Strausbaugh</name>
+    <role>Immigration Officer</role>
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/1ANG8dmtX6doiKjEIYoZUEjnWz0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marc Alaimo</name>
+    <role>Everett</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/lNGt1CyPnrwen39eCKYeX2py0GF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Gregory</name>
+    <role>Rebel Lieutenant</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ken Gildin</name>
+    <role>Hotel Clerk</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mickey Jones</name>
+    <role>Burly Miner</role>
+    <order>24</order>
+    <thumb>https://image.tmdb.org/t/p/original/tdCfPWmgFwQtrZZv7cIBWKKxH8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Parker Whitman</name>
+    <role>Martian Husband</role>
+    <order>25</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ellen Gollas</name>
+    <role>Martian Wife</role>
+    <order>26</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gloria Dorson</name>
+    <role>Woman in Phone Booth</role>
+    <order>27</order>
+    <thumb>https://image.tmdb.org/t/p/original/j1HCZSJevvZy4PD8ZZXlFF3og3I.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Erika Carlsson</name>
+    <role>Miss Lonelyhearts</role>
+    <order>28</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Benny Corral</name>
+    <role>Punk Cabbie</role>
+    <order>29</order>
+    <thumb>https://image.tmdb.org/t/p/original/psNujO0OqJp0sn2ZKhnRn1ZwFkm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bob Tzudiker</name>
+    <role>Doctor</role>
+    <order>30</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Erik Cord</name>
+    <role>Lab Assistant</role>
+    <order>31</order>
+    <thumb>https://image.tmdb.org/t/p/original/iXbECV6UlafgOJC0Q4vmSYPCiJ9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Frank Kopyc</name>
+    <role>Technician</role>
+    <order>32</order>
+    <thumb>https://image.tmdb.org/t/p/original/o0q6yk0oIV5qBp8TNWH72SJlWDS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Chuck Sloan</name>
+    <role>Scientist</role>
+    <order>33</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dave Nicolson</name>
+    <role>Scientist</role>
+    <order>34</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Paula McClure</name>
+    <role>Newscaster</role>
+    <order>35</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Rebecca Ruth</name>
+    <role>Reporter</role>
+    <order>36</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Milt Tarver</name>
+    <role>Commercial Announcer</role>
+    <order>37</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Roger Cudney</name>
+    <role>Agent</role>
+    <order>38</order>
+    <thumb>https://image.tmdb.org/t/p/original/8SQKmOP5mhx8uutESO45DaEWboM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Monica Steuer</name>
+    <role>Mutant Mother</role>
+    <order>39</order>
+    <thumb>https://image.tmdb.org/t/p/original/jgIFQrJhOvbjNr1PSPcCazFk6b0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sasha Rionda</name>
+    <role>Mutant Child</role>
+    <order>40</order>
+    <thumb>https://image.tmdb.org/t/p/original/oof0YPqUUgpLhUFk3HqaE5LMdBj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Linda Howell</name>
+    <role>Tennis Pro</role>
+    <order>41</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Robert Picardo</name>
+    <role>Voice of Johnnycab (voice)</role>
+    <order>42</order>
+    <thumb>https://image.tmdb.org/t/p/original/9TOY0mhWRMlU5Ur8QHMoDecWs2n.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kamala Lopez</name>
+    <role>Additional Voices (voice)</role>
+    <order>43</order>
+    <thumb>https://image.tmdb.org/t/p/original/lK8ewhKGSit11mtnIgvQArXYRPm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Morgan Lofting</name>
+    <role>Additional Voices (voice)</role>
+    <order>44</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Patti Attar</name>
+    <role>Additional Voices (voice)</role>
+    <order>45</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Bob Bergen</name>
+    <role>Additional Voices (voice)</role>
+    <order>46</order>
+    <thumb>https://image.tmdb.org/t/p/original/soDD1xiV3zVQWOJzVdJwfgIqzfe.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joe Unger</name>
+    <role>Additional Voices (voice)</role>
+    <order>47</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Karlyn Michelson</name>
+    <role>Additional Voices (voice)</role>
+    <order>48</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Joel Kramer</name>
+    <role>Harry's Henchman (uncredited)</role>
+    <order>49</order>
+    <thumb>https://image.tmdb.org/t/p/original/76EDeGntW2vdvAG7r1TN5JmHDv8.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2014-01-19 04:39:38</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>base</nfo_score_type>
+  <year_diff>1</year_diff>
+</movie>

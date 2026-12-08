@@ -1,0 +1,173 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Annas Geheimnis</title>
+  <originaltitle>Annas Geheimnis</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.500000</value>
+      <votes>31</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.200000</value>
+      <votes>5</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>Anna is happily married with the appelfarmer Christian. When her out of wedlock daughter Ines appears, her perfect world falls apart. Christian wants a divorce and he decides to sell the ...</outline>
+  <plot>Anna Ingstrup ist glücklich mit Christian verheiratet. Zusammen bewirtschaften sie den familieneigenen Apfelhof im Alten Land. Beide sind dort groß geworden, kennen jeden und fühlen sich hier zu Hause. Bis eines Tages Annas uneheliche Tochter Ines Arnold auftaucht. Niemand weiß, dass es Ines gibt, weder Christian noch der leibliche Vater. Annas Eltern hatten der damals 16-Jährigen zur Adoptionsfreigabe geraten. Als Christian schließlich hinter Annas Geheimnis kommt, bricht für ihn eine Welt zusammen. Johann Quast, einer der reichsten Bauern der Gegend, nutzt die Gunst der Stunde: Christian will seinen Hof verkaufen. Jetzt und sofort. Der Preis ist ihm egal. Als Anna erfährt, dass ihr Hof nun Johann Quast gehört, weiß sie, dass sie nicht länger schweigen darf.</plot>
+  <tagline>Ein Geheimnis kommt ans Licht</tagline>
+  <runtime>86</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/6NL3mv2ySdbWPH3cEikYIF0bWoK.jpg">http://image.tmdb.org/t/p/original/6NL3mv2ySdbWPH3cEikYIF0bWoK.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BNTgxYzFlOTMtYTgzMy00OTY2LWI1M2MtMmI0YTY3NzRkYzExXkEyXkFqcGdeQXVyNjc2NTQzMjU@._V1_.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/p08k0hM61L4GTmNabz9GnBwgdPu.jpg">http://image.tmdb.org/t/p/original/p08k0hM61L4GTmNabz9GnBwgdPu.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1218991</id>
+  <uniqueid type="imdb" default="true">tt1218991</uniqueid>
+  <uniqueid type="tmdb">328454</uniqueid>
+  <genre>TV-Film</genre>
+  <genre>Drama</genre>
+  <genre>Liebesfilm</genre>
+  <genre>Familie</genre>
+  <country>Germany</country>
+  <tag>family drama</tag>
+  <tag>lost child</tag>
+  <tag>marriage problems</tag>
+  <credits>Sophia Krapoth</credits>
+  <director>Jan Ruzicka</director>
+  <premiered>2009-03-08</premiered>
+  <year>2009</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Studio Hamburg Filmproduktion</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5200</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Jutta Speidel</name>
+    <role />
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BODViMTQzNDQtNjE2Zi00OWNiLWE4NjctMTk0NTc0ODQ4MGVlXkEyXkFqcGdeQXVyNTk5NzQ5Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dietrich Hollinderbäumer</name>
+    <role />
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZTQ5N2VkYWMtOTgwMC00Yzk3LTgyMzAtMjNiNWQ2MTQxNjQxXkEyXkFqcGdeQXVyODEyMTAwMDI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Peter Bongartz</name>
+    <role />
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/6EFPZ9DAYdrwRzcH27YycZwxMx4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Susanne Schäfer</name>
+    <role />
+    <order>5</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZDIxOWQ4NWUtYzVjMS00OWQ5LWJlYzMtNzRlYjRmMjAyZGMwXkEyXkFqcGdeQXVyMTAwMzUyMzUy._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anna Hausburg</name>
+    <role />
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/s5I7C2PpFAs5jWZEpwWUoMZrp8E.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bernd Stegemann</name>
+    <role />
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/ibxmCB1wBx0KkfrDqirHfq8b3VJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mona Seefried</name>
+    <role />
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marek Gierszal</name>
+    <role />
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Bo Hansen</name>
+    <role />
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Carlheinz Heitmann</name>
+    <role />
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tobias Retzlaff</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Constanze Pröbster</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Stephan Tölle</name>
+    <role />
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Melissa Hinz</name>
+    <role />
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Carlota Hansen</name>
+    <role />
+    <order>16</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-04-08 21:31:12</dateadded>
+  <videostatus>shorter:00:03:21</videostatus>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

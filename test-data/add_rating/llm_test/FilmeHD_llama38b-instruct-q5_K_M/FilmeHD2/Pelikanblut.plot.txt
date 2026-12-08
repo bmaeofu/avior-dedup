@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:40 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Pferdetrainerin Wiebke (45) adoptiert die fünfjährige Raya aus Bulgarien. Bald merkt sie, dass das Mädchen Schwierigkeiten hat, zwischenmenschliche Regeln zu akzeptieren, und nicht fähig ist, emotionale Bindungen aufzubauen. Mit ihrem eskalierenden Verhalten bringt Raya sich und andere in Gefahr. Darunter leidet besonders die neunjährige Adoptivschwester Nicola. Als ein Neurologe erklärt, dass Raya vermutlich ihr Leben lang krank sein wird, muss Wiebke entscheiden, ob sie bereit ist, das Mädchen bei sich zu behalten. Und damit womöglich Nicolas Wohlbefinden zu riskieren. Um eine Lösung für dieses Dilemma zu finden, beginnt Wiebke eine fragwürdige Behandlung, die die Menschen um sie herum als Grenzüberschreitung empfinden. Ihr Verhalten wird zur Herausforderung, vor allem für Benedict, ihre heimliche Liebesaffäre. Je mehr Wiebke sich isoliert, desto besessener ist sie von dem Gedanken, Raya heilen zu wollen - koste es was es wolle.
+______
+
+TXT:
+wiebke betreibt seit einigen jahren einen pferdehof, auf dem sie zusammen mit ihrer neunjährigen adoptivtochter nicolina lebt. als wiebke nach langem warten die fünfjährige raya adoptieren darf, scheint das familienglück vollkommen. bald zeigt raya jedoch auffallende verhaltensweisen: sie versteckt von ihr selbst getötete tiere in ihrem zimmer, setzt ihr spielzeug in brand und übt massive gewalt aus. schließlich wird bei raya eine schwere dissoziative persönlichkeitsstörung diagnostiziert. wiebke ist überzeugt: nur die selbstaufopferung einer liebenden mutter kann das mädchen retten.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.5000
+txt_year: 2022
+nfo_year: 2020
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2022
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

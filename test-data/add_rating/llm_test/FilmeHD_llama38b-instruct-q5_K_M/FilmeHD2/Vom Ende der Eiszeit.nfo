@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Vom Ende der Eiszeit</title>
+  <originaltitle>Vom Ende der Eiszeit</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.200000</value>
+      <votes>95</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.500000</value>
+      <votes>1</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Police officer Lena Jörning is confronted with the first corpse of her professional career and recognizes her sister, whom she has not heard from for 12 years. The case raises many questions: When did Evelyn return? What roles do Evelyn's husband Claas and Lena's fiancé Bruno play in the death? The criminal investigation team arrives to take over the case. The investigation becomes a dramatic journey into the past for everyone involved, which - until then unrecognizable to Lena - overshadows even the present of the entire village.</plot>
+  <tagline />
+  <runtime>83</runtime>
+  <mpaa />
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/eMXoYNdArwe7tAXf2heK7g55ZNI.jpg">https://image.tmdb.org/t/p/original/eMXoYNdArwe7tAXf2heK7g55ZNI.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/bXupZYUW6yXPKAJdUUUz8n085UJ.jpg">https://image.tmdb.org/t/p/original/bXupZYUW6yXPKAJdUUUz8n085UJ.jpg</thumb>
+  </fanart>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0965563</id>
+  <uniqueid type="imdb" default="true">tt0965563</uniqueid>
+  <uniqueid type="tmdb">196564</uniqueid>
+  <genre>Crime</genre>
+  <country>Germany</country>
+  <credits>Horst Bieber</credits>
+  <credits>Christian Jeltsch</credits>
+  <director>Friedemann Fromm</director>
+  <year>2006</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Alpha Filmtime Medienproduktionen &amp; Company</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>4982</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Veronica Ferres</name>
+    <role>Lena Jörning</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/coHFoFuANZyDaIUBuJoOeSgGEKl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Martin Feifel</name>
+    <role>Claas Simon</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/ya13G7yTdp1hH81xzJu0N9Tp97J.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Detlev Buck</name>
+    <role>Kommissar</role>
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZWU0ZTk5MTctNjAxOC00MTkzLWI3M2YtNjdiNWMyNjliNTA0XkEyXkFqcGdeQXVyMTA2NjY2NzQ0._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Konstanze Breitebner</name>
+    <role>Assistentin</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>August Schmölzer</name>
+    <role>Bruno Massmann</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/90HbYcGlorIFPInjzz5PWobLznX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Janna Striebeck</name>
+    <role>Evelyn Simon</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/2YZiKTOKB8OPXwnWDDsTHizuUNM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tatja Seibt</name>
+    <role>Greta Haag</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/zDmeDfNT7hHcTGmRNpTTQDgRrBv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Peter Faerber</name>
+    <role>Pathologe</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Martin Brambach</name>
+    <role>Verkäufer im Supermarkt</role>
+    <order>8</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZjVlNjFmYmMtN2U2MC00Y2E5LTg4YTgtOGM0OTY2NmRiOGYwXkEyXkFqcGdeQXVyMTA2NjY2NzQ0._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Oliver Breite</name>
+    <role>Apotheker</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Stefanie Mühlhan</name>
+    <role>Ferrari</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Moritz Grabbe</name>
+    <role>Ole</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nastassja Hahn</name>
+    <role>Evelyn als Kind</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2012-07-03 23:11:31</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <videostatus>shorter:00:06:58</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

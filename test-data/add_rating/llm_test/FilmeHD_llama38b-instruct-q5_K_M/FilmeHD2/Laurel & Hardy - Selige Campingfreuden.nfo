@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Dick und Doof - Selige Campingfreuden</title>
+  <originaltitle>Them Thar Hills</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.600000</value>
+      <votes>2483</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.500000</value>
+      <votes>70</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>In dieser Geschichte reisen Stan und Ollie in die Berge damit sich Ollie von seiner Gicht erholen kann. Sie parken ihren Wohnwagen in der Nähe einer Hütte von Schwarzbrennern. Die Schwarzbrenner werfen ihr Gebräu in einen Brunnen, aus dem Stan und Ollie in der Annahme trinken, es handle sich um gesundes Quellwasser.</plot>
+  <tagline />
+  <runtime>19</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/mmcLSa4Mz7eA2VnS4PF0THob0jB.jpg">https://image.tmdb.org/t/p/original/mmcLSa4Mz7eA2VnS4PF0THob0jB.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/cGVT5GsX2IETBvoeCK1LBB7KhlA.jpg">https://image.tmdb.org/t/p/original/cGVT5GsX2IETBvoeCK1LBB7KhlA.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vbBXflFypdw3oY3YSeKuJpEzJIQ.jpg">https://image.tmdb.org/t/p/original/vbBXflFypdw3oY3YSeKuJpEzJIQ.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ahEj9iNpzGBSpSeBPuUm7mwlpab.jpg">https://image.tmdb.org/t/p/original/ahEj9iNpzGBSpSeBPuUm7mwlpab.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/uhIWj3c6z81RkBOXFTj7VIUQmB6.jpg">https://image.tmdb.org/t/p/original/uhIWj3c6z81RkBOXFTj7VIUQmB6.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/oXcGO3MKyH0QsZusW7BPRcbDLzG.jpg">https://image.tmdb.org/t/p/original/oXcGO3MKyH0QsZusW7BPRcbDLzG.jpg</thumb>
+  </fanart>
+  <mpaa>Rated NR</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0025873</id>
+  <uniqueid type="imdb" default="true">tt0025873</uniqueid>
+  <uniqueid type="tmdb">50908</uniqueid>
+  <genre>Komödie</genre>
+  <country>United States of America</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Stan Laurel</credits>
+  <credits>H.M. Walker</credits>
+  <director>Charley Rogers</director>
+  <premiered>1934-07-21</premiered>
+  <year>1934</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Hal Roach Studios</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>1167</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Stan Laurel</name>
+    <role>Stan</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/eT15ERUT5T3CVyf2a9JD1VAzC6q.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Oliver Hardy</name>
+    <role>Ollie</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/qRMGQo5oWwcLpwgXSoArXK5riwe.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mae Busch</name>
+    <role>Mrs. Hall</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/1GZrCqpo91Oq1cfJpJ2zbxDHSun.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Charlie Hall</name>
+    <role>Mr. Hall</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/huLPhEhh8pO9v0gSJb7HVB76GRZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Billy Gilbert</name>
+    <role>The Doctor</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/xEqQLDrbtY2TlANNbXwXPG3ZDyK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bobby Dunn</name>
+    <role>Moonshiner</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/awR4tammCTGhw6oVWnFGGKuAb0V.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Richard Alexander</name>
+    <role>Moonshiner</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/slzm6BNole2pXxjrfnoeZKmFEUY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sam Lufkin</name>
+    <role>Moonshiner</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/6rlIeNS8hDFKjNYN7HX3TS0AxOA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eddie Baker</name>
+    <role>Officer</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/yt5YM7KSkoaQ0L9819uNmyZ7pwV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bobby Burns</name>
+    <role>Officer</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/nNp9JFUKAb9k30YzgKaIX5zjSCq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Baldwin Cooke</name>
+    <role>Officer</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/3Y5eiCLbDpCEhaL0HFpoJFpYsRn.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-01 22:51:03</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.59</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

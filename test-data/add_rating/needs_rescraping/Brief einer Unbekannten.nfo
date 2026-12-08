@@ -1,0 +1,170 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Brief einer Unbekannten</title>
+    <originaltitle>Lettre d'une inconnue</originaltitle>
+    <ratings>
+        <rating name="themoviedb" max="10">
+            <value>4.900000</value>
+            <votes>8</votes>
+        </rating>
+        <rating name="imdb" max="10" default="true">
+            <value>6.500000</value>
+            <votes>130</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>Vienna, in the 1930s. The attractive and famous writer Albert Rank receives the letter from a stranger. He discovers that she devoted her entire life to her boundless love. In her letter, Rose looks back on a variety of meetings with Albert: Since childhood, she is slavishly in love with him and she never got away from her throughout her life. In many encounters Rank could not recognize them, even if the shared moments had been wonderful. As an adult woman, Rose's love is too painful to go on, and she has dire consequences.</plot>
+    <tagline>This is the love every woman lives for…the love every man would die for!</tagline>
+    <runtime>90</runtime>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/zrU42ha2NNeGuxl9JuKvX6cwfsZ.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/gRGRW7DKyK8qBtKJTWguULMGbHG.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/vbe0xfE5HLUr98WxlyoRXKFyGtf.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/jFDqTeBdYjVOU8BezghPcKxL92u.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/54JBMKw2uREbDviTvCerAePkzda.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/2GyEzpC3JAshewrueVSUnH07miM.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/vDLcXybLr28EvS9NrM0kzVYwn2z.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/zvRatYDlxA97T0LWtVSwwcG5sRn.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/d3QJQ9wJy9KnOcMclZouR29wwto.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/2E8I96LSwTNs3RH2DEoWNb4QlMA.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/414NU9q4TJfOeYb4iqKLlPyZ8qy.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/utbGNKhIhtFLdpN2WWFPYNTJpNo.jpg</thumb>
+    <thumb spoof="" cache="" aspect="clearlogo" preview="">https://assets.fanart.tv/fanart/letter-from-an-unknown-woman-5908480095582.png</thumb>
+    <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/kgtrPJEKmSvtVj9Ua908Y2U5O54.png</thumb>
+    <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/A5E5BPDzP4T8zHH8iW7l2fasWeh.png</thumb>
+    <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/te23EQDnHFDjOa13EjHEIy0kUVb.png</thumb>
+    <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/n1NcmwHWs2Di57P191EdKyTq6KW.png</thumb>
+    <thumb spoof="" cache="" aspect="clearart" preview="">https://assets.fanart.tv/fanart/letter-from-an-unknown-woman-6619b087f1fee.png</thumb>
+    <fanart>
+        <thumb colors="" preview="https://assets.fanart.tv/preview/letter-from-an-unknown-woman-6619b0a57d559.jpg">https://assets.fanart.tv/fanart/letter-from-an-unknown-woman-6619b0a57d559.jpg</thumb>
+        <thumb colors="" preview="https://assets.fanart.tv/preview/letter-from-an-unknown-woman-6619b0a73a03d.jpg">https://assets.fanart.tv/fanart/letter-from-an-unknown-woman-6619b0a73a03d.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/7amSQSipxgiQnEejWX6iQonFrZI.jpg">https://image.tmdb.org/t/p/original/7amSQSipxgiQnEejWX6iQonFrZI.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/9SMZ4tF466DyiMOyHYQVdKRZEJm.jpg">https://image.tmdb.org/t/p/original/9SMZ4tF466DyiMOyHYQVdKRZEJm.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/bikeKYkgSW697DaaJaUe2WpaJHM.jpg">https://image.tmdb.org/t/p/original/bikeKYkgSW697DaaJaUe2WpaJHM.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/mtuWpw8EY4Ehp0Gzm91R4gLLe9l.jpg">https://image.tmdb.org/t/p/original/mtuWpw8EY4Ehp0Gzm91R4gLLe9l.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/gGJtJYZDZ2fqOssbmPaROP0Zl5D.jpg">https://image.tmdb.org/t/p/original/gGJtJYZDZ2fqOssbmPaROP0Zl5D.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/9f6ciC8LKDFNE1xfGjmLpIpwRVT.jpg">https://image.tmdb.org/t/p/original/9f6ciC8LKDFNE1xfGjmLpIpwRVT.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/gARAMf1YSBMpb4D3MeiqEA2HCD5.jpg">https://image.tmdb.org/t/p/original/gARAMf1YSBMpb4D3MeiqEA2HCD5.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/kcq6VLf7YyN2pfzIRjCqJ40nXG.jpg">https://image.tmdb.org/t/p/original/kcq6VLf7YyN2pfzIRjCqJ40nXG.jpg</thumb>
+    </fanart>
+    <mpaa />
+    <playcount>0</playcount>
+    <lastplayed />
+    <genre>Drama</genre>
+    <uniqueid type="tmdb" default="true">380438</uniqueid>
+    <uniqueid type="imdb">tt0298411</uniqueid>
+    <genre>Liebesfilm</genre>
+    <country>France</country>
+    <country>Germany</country>
+    <country>Austria</country>
+    <tag>love of one's life</tag>
+    <tag>author</tag>
+    <tag>vienna, austria</tag>
+    <tag>duel</tag>
+    <tag>illegitimate son</tag>
+    <tag>anonymous letter</tag>
+    <tag>ignorance</tag>
+    <videoassettitle>Standard Edition</videoassettitle>
+    <videoassetid>40400</videoassetid>
+    <videoassettype>0</videoassettype>
+    <hasvideoversions>false</hasvideoversions>
+    <hasvideoextras>false</hasvideoextras>
+    <isdefaultvideoversion>true</isdefaultvideoversion>
+    <credits>Jean-Claude Carrière</credits>
+    <director>Jacques Deray</director>
+    <premiered>2002-12-31</premiered>
+    <year>2002</year>
+    <status />
+    <code />
+    <aired />
+    <studio>Universal Pictures</studio>
+    <trailer>plugin://plugin.video.youtube/play/?video_id=lOtmlrHJfRU</trailer>
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>av1</codec>
+                <aspect>1.777780</aspect>
+                <width>1280</width>
+                <height>720</height>
+                <durationinseconds>5426</durationinseconds>
+                <stereomode />
+                <hdrtype />
+            </video>
+            <audio>
+                <codec>opus</codec>
+                <language>mul</language>
+                <channels>6</channels>
+            </audio>
+            <subtitle>
+                <language />
+            </subtitle>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Irène Jacob</name>
+        <role>Rose</role>
+        <order>0</order>
+        <thumb>http://image.tmdb.org/t/p/original/yDpLjFtglSDlq3pvITr7O5AQfvg.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Christopher Thompson</name>
+        <role>Albert Rank</role>
+        <order>1</order>
+        <thumb>http://image.tmdb.org/t/p/original/p9cGZ4pk6BNOvE9ljYAmaRGDz76.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Joachim Bißmeier</name>
+        <role>Johann</role>
+        <order>2</order>
+        <thumb>http://image.tmdb.org/t/p/original/mT3gEfu0nw8OpUgpInoc67OWjKB.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Karlheinz Hackl</name>
+        <role>Graf</role>
+        <order>3</order>
+        <thumb>http://image.tmdb.org/t/p/original/aqqDUEEiCr88VCtixRjJaHMFOmg.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Nina Proll</name>
+        <role>Margarethe</role>
+        <order>4</order>
+        <thumb>http://image.tmdb.org/t/p/original/eQP4vr0Okc7EIK55iF1ACeMA3sD.jpg</thumb>
+    </actor>
+    <actor>
+        <name>David Cameron</name>
+        <role />
+        <order>5</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Kurt Freimuller</name>
+        <role />
+        <order>6</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Patricia Hirschbichler</name>
+        <role />
+        <order>7</order>
+        <thumb>http://image.tmdb.org/t/p/original/a0NxIlyyYUE9yqmPD6etRq1Xj2r.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Roland Jaeger</name>
+        <role />
+        <order>8</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Peter Moucka</name>
+        <role />
+        <order>9</order>
+        <thumb />
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2023-07-15 14:07:46</dateadded>
+    <nfo_updated>2026-04-11</nfo_updated>
+</movie>

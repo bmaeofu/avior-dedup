@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Sprinter - Haltlos in die Nacht</title>
+  <originaltitle>Sprinter - Haltlos in die Nacht</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.000000</value>
+      <votes>44</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>8.000000</value>
+      <votes>1</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Henk, a good family man from Wolfsburg, accidentally gets on an ICE Sprinter in Berlin that is going non-stop to Frankfurt. On the train he meets Eva, a woman who is on a dangerous mission. She doesn't need anyone near her. But Henk sticks to her and lives through a night in Frankfurt at the side of this ambitious, well-rounded woman, which turns both of their lives upside down. They will talk, argue, laugh, eat, drink, dance with each other that night.</plot>
+  <tagline />
+  <runtime>108</runtime>
+  <mpaa />
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1LWpEpnFRgtxUtfGObWeY5oP7hn.jpg">https://image.tmdb.org/t/p/original/1LWpEpnFRgtxUtfGObWeY5oP7hn.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/cfv16o8R8SSzmshVeu6gxSt1xKb.jpg">https://image.tmdb.org/t/p/original/cfv16o8R8SSzmshVeu6gxSt1xKb.jpg</thumb>
+  </fanart>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt2380199</id>
+  <uniqueid type="imdb" default="true">tt2380199</uniqueid>
+  <uniqueid type="tmdb">351914</uniqueid>
+  <country>Germany</country>
+  <credits>Petra Katharina Wagner</credits>
+  <director>Petra Katharina Wagner</director>
+  <year>2012</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Hessischer Rundfunk (HR)</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6528</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Claudia Michelsen</name>
+    <role>Lisa</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/fsXA7ysKZ00Re2d6qZqrIuREf5J.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jens Albinus</name>
+    <role>Henk</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/wJbiOWFsumcIlgaXcYdYpcrBtWx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Aleksandar Jovanovic</name>
+    <role>Kunstsammler</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/qm7jEZsYbbmwpe9nt3sJqRtWOA4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Errol Trotman-Harewood</name>
+    <role>Giorgio</role>
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNDE1YTFlMGMtMzMwNi00OWI0LTljNDAtNjZhYmQ0M2ZmZDAxXkEyXkFqcGdeQXVyMjQwMDg0Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Benjamin Morik</name>
+    <role>Zugbegleiter</role>
+    <order>4</order>
+    <thumb>http://ia.media-imdb.com/images/M/MV5BMjE3MjU5MjUzNV5BMl5BanBnXkFtZTcwNDM0NTQ5Mg@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Johannes Allmayer</name>
+    <role>Dennis</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/qBijiY4Eqh5odIrKMGh2DTkAVpG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bernhard Leute</name>
+    <role>Mann im Zug</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Martin Lindow</name>
+    <role>Kommissar</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/trd01xPzp9GKVy9Yv0nQRTTjM55.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nils Kahnwald</name>
+    <role>Dealer</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Stefan Preiss</name>
+    <role>Chef der SAG</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Agnes Lindstoerm Bolmgren</name>
+    <role>Sara</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dijana Grilc</name>
+    <role>Frau des Kunsthändlers</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Carmen Wedel</name>
+    <role>Rezeptionistin</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2012-07-03 21:59:40</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

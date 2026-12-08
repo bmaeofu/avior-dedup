@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Im Schatten der Angst</title>
+  <originaltitle>Im Schatten der Angst</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>5.800000</value>
+      <votes>14</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>5.700000</value>
+      <votes>411</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Karla Eckhardt (Julia Koschitz) ist forensische Psychiaterin und arbeitet als Gutachterin in Strafprozessen. Sie soll beurteilen, ob der Angeklagte Carsten Spanger (Justus von Dohnányi) schuldfähig ist. Der bekannte Architekt hat eine junge Frau entführt. Karla diagnostiziert bei ihm eine schwerwiegende Persönlichkeitsstörung und hat bald den Verdacht, einen Serienmörder vor sich zu haben. Als sich andeutet, dass noch ein Opfer in einem Versteck leben könnte, muss sie Spangers Vertrauen gewinnen. Doch Spanger zwingt Karla dazu, sich ihren eigenen Dämonen zu stellen.</plot>
+  <tagline />
+  <runtime>89</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/dNM9AT4ChX7yfL5qtwg1F1qa6Mo.jpg">http://image.tmdb.org/t/p/original/dNM9AT4ChX7yfL5qtwg1F1qa6Mo.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/lT7FoogcIV6ve8Upnk6p9ioeyto.jpg">http://image.tmdb.org/t/p/original/lT7FoogcIV6ve8Upnk6p9ioeyto.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>635920</id>
+  <uniqueid type="tmdb" default="true">635920</uniqueid>
+  <uniqueid type="imdb" default="true">tt11932870</uniqueid>
+  <genre>Thriller</genre>
+  <tag>psychiatric hospital</tag>
+  <tag>forensic psychiatrist</tag>
+  <tag>psychiatrist</tag>
+  <tag>criminal justice</tag>
+  <premiered>2019-08-30</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=XnleK7k5ls8</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5352</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-03-17 00:13:25</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

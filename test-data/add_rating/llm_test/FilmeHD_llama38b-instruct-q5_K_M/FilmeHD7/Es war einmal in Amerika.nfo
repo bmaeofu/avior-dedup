@@ -1,0 +1,206 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Once Upon a Time in America</title>
+  <originaltitle>Once Upon a Time in America</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>8.400000</value>
+      <votes>268716</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>8.400000</value>
+      <votes>1943</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>70</top250>
+  <outline>A former Prohibition-era Jewish gangster returns to the Lower East Side of Manhattan over thirty years later, where he once again must confront the ghosts and regrets of his old life.</outline>
+  <plot>Epic tale of a group of Jewish gangsters in New York, from childhood, through their glory years during prohibition, and their meeting again 35 years later.</plot>
+  <tagline>As boys, they made a pact to share their fortunes, their loves, their lives. As men, they shared a dream to rise from poverty to power. Their story is now a "once upon a time" motion picture experience. [Australia Theatrical]</tagline>
+  <runtime>215</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/op7rEoO0sQYnx3hOScgrrXl3tNy.jpg">http://image.tmdb.org/t/p/original/op7rEoO0sQYnx3hOScgrrXl3tNy.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/w42J6wAL6xvWaWJl2Qi6F3ZJflj.jpg">http://image.tmdb.org/t/p/original/w42J6wAL6xvWaWJl2Qi6F3ZJflj.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/wXhYVIKmjNQgqvT8hsczyOGSyDC.jpg">http://image.tmdb.org/t/p/original/wXhYVIKmjNQgqvT8hsczyOGSyDC.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/o0luZFuB0aJs5IeECaieCmj4mvI.jpg">http://image.tmdb.org/t/p/original/o0luZFuB0aJs5IeECaieCmj4mvI.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/wEqeuQphiojeAQoMcrWhpjaiBa5.jpg">http://image.tmdb.org/t/p/original/wEqeuQphiojeAQoMcrWhpjaiBa5.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/ajNRC4ND2OkBeXxsgrVEnCCyfNV.jpg">http://image.tmdb.org/t/p/original/ajNRC4ND2OkBeXxsgrVEnCCyfNV.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/fqP3Q7DWMFqW7mh11hWXbNwN9rz.jpg">http://image.tmdb.org/t/p/original/fqP3Q7DWMFqW7mh11hWXbNwN9rz.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/x733R4ISI0RbKeHhVkXdTMFmTFr.jpg">http://image.tmdb.org/t/p/original/x733R4ISI0RbKeHhVkXdTMFmTFr.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/6TEZ3891x7CLx7vuZlYE1psDLJl.jpg">http://image.tmdb.org/t/p/original/6TEZ3891x7CLx7vuZlYE1psDLJl.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/vw3xVvP0Vm4pvrHQGaed0A1AE6N.jpg">http://image.tmdb.org/t/p/original/vw3xVvP0Vm4pvrHQGaed0A1AE6N.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/v7vLI0ddxl0aOQp7j5XrqobkXsK.jpg">http://image.tmdb.org/t/p/original/v7vLI0ddxl0aOQp7j5XrqobkXsK.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/ybQsyjN3yLiIb0rCOLYYik9l4Wf.jpg">http://image.tmdb.org/t/p/original/ybQsyjN3yLiIb0rCOLYYik9l4Wf.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/8FlpATaRShunapzhsfxRirvqnUJ.jpg">http://image.tmdb.org/t/p/original/8FlpATaRShunapzhsfxRirvqnUJ.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/6LXHcnZpdnvwL38cxof4PhYPQNC.jpg">http://image.tmdb.org/t/p/original/6LXHcnZpdnvwL38cxof4PhYPQNC.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/7eK74wqe7wwBZfnc8tF6iHdpz9f.jpg">http://image.tmdb.org/t/p/original/7eK74wqe7wwBZfnc8tF6iHdpz9f.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/pyFbKTR2u4lnMnnkhhZm2ePMiFt.jpg">http://image.tmdb.org/t/p/original/pyFbKTR2u4lnMnnkhhZm2ePMiFt.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/xAn3rkBh0di6TeVtcKTugxWR7cv.jpg">http://image.tmdb.org/t/p/original/xAn3rkBh0di6TeVtcKTugxWR7cv.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/8A2ZGdLPgUyGNO6Qt5PwJAgGJaM.jpg">http://image.tmdb.org/t/p/original/8A2ZGdLPgUyGNO6Qt5PwJAgGJaM.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/6km9U8nETdN7615dFsNeeo1Dwyi.jpg">http://image.tmdb.org/t/p/original/6km9U8nETdN7615dFsNeeo1Dwyi.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/4g9GR9sejvEQiBYqp6OlKQyLPXV.jpg">http://image.tmdb.org/t/p/original/4g9GR9sejvEQiBYqp6OlKQyLPXV.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/484OYHO4u7sFqT0JecrBpxGXx0I.jpg">http://image.tmdb.org/t/p/original/484OYHO4u7sFqT0JecrBpxGXx0I.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/vnT6HzjLSDrAweHn9xWykb8Ii6T.jpg">http://image.tmdb.org/t/p/original/vnT6HzjLSDrAweHn9xWykb8Ii6T.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/scoiASXaPnPNZMDo2cl382aCeuR.jpg">http://image.tmdb.org/t/p/original/scoiASXaPnPNZMDo2cl382aCeuR.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/epTodvLKdU1CULi6pMDZE3jc1M3.jpg">http://image.tmdb.org/t/p/original/epTodvLKdU1CULi6pMDZE3jc1M3.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/gUdk0FMw38DSUqpnLLHCAWN60he.jpg">http://image.tmdb.org/t/p/original/gUdk0FMw38DSUqpnLLHCAWN60he.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/4BuNsQIiJr7QP3IVFygSL7OwbnB.jpg">http://image.tmdb.org/t/p/original/4BuNsQIiJr7QP3IVFygSL7OwbnB.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/cwprfa3Z3mH0t4nDpOvbMB9Chr.jpg">http://image.tmdb.org/t/p/original/cwprfa3Z3mH0t4nDpOvbMB9Chr.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/7mvyBbQh2A9Id8ceTT1iVG0rH0A.jpg">http://image.tmdb.org/t/p/original/7mvyBbQh2A9Id8ceTT1iVG0rH0A.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/nGuVnChfxHRqC2b1ERAEKWk5YHE.jpg">http://image.tmdb.org/t/p/original/nGuVnChfxHRqC2b1ERAEKWk5YHE.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/rZYMNF5wox0kzqhb0qxmOYOUMlb.jpg">http://image.tmdb.org/t/p/original/rZYMNF5wox0kzqhb0qxmOYOUMlb.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/5oXcS8O9BLPEAs4U0LShwyvW6j1.jpg">http://image.tmdb.org/t/p/original/5oXcS8O9BLPEAs4U0LShwyvW6j1.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/92hpS16FaUDO5FmVjx3z6lBQWXr.jpg">http://image.tmdb.org/t/p/original/92hpS16FaUDO5FmVjx3z6lBQWXr.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/2GepONpdJzn89vhNDIiQ3Dp7yNH.jpg">http://image.tmdb.org/t/p/original/2GepONpdJzn89vhNDIiQ3Dp7yNH.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/rEM7aM781PtY5Y50PmxWvbHsu66.jpg">http://image.tmdb.org/t/p/original/rEM7aM781PtY5Y50PmxWvbHsu66.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/n9TUsZfGs6r6YIAe6pVlYEB5UV4.jpg">http://image.tmdb.org/t/p/original/n9TUsZfGs6r6YIAe6pVlYEB5UV4.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/9tFEPUAoK35sHtfO8gmMmxSxQWk.jpg">http://image.tmdb.org/t/p/original/9tFEPUAoK35sHtfO8gmMmxSxQWk.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/uPYa165sraN2c8gZBM9C47g3JoU.jpg">http://image.tmdb.org/t/p/original/uPYa165sraN2c8gZBM9C47g3JoU.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/thV19Rk7Yb66ecLnck8KMOLN5b7.jpg">http://image.tmdb.org/t/p/original/thV19Rk7Yb66ecLnck8KMOLN5b7.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/vkvpS4mOQDdHpECFUgjPB0fEjKy.jpg">http://image.tmdb.org/t/p/original/vkvpS4mOQDdHpECFUgjPB0fEjKy.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0087843</id>
+  <uniqueid type="imdb" default="true">tt0087843</uniqueid>
+  <genre>Crime</genre>
+  <genre>Drama</genre>
+  <country>USA</country>
+  <country>Italy</country>
+  <credits>Harry Grey</credits>
+  <credits>Leonardo Benvenuti</credits>
+  <director>Sergio Leone</director>
+  <premiered>1984-05-23</premiered>
+  <year>1984</year>
+  <uniqueid type="tmdb">311</uniqueid>
+  <status />
+  <code />
+  <aired />
+  <studio>The Ladd Company</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=mzhX2PD6Srw</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>12933</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Robert De Niro</name>
+    <role>Noodles</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/cT8htcckIuyI1Lqwt1CvD02ynTh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>James Woods</name>
+    <role>Max</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTM3NTEzNjI5NV5BMl5BanBnXkFtZTcwNjQzOTkwNA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Elizabeth McGovern</name>
+    <role>Deborah</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/ihYdCKyr3JPz74tPuvkn1WSNh9b.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Treat Williams</name>
+    <role>Jimmy O'Donnell</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/uKejRJTEVOy6IOsJX2mJH3SwbTl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tuesday Weld</name>
+    <role>Carol</role>
+    <order>4</order>
+    <thumb>http://ia.media-imdb.com/images/M/MV5BMTI4NjI4MzEyM15BMl5BanBnXkFtZTYwNDUwNjI2._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Burt Young</name>
+    <role>Joe</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/sHe7o1ZkJV5r0WDzkm28xnsNtAu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joe Pesci</name>
+    <role>Frankie</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/4zidewFE0x8OBlW0RjEKlkhw4lr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Danny Aiello</name>
+    <role>Police Chief Aiello</role>
+    <order>7</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNTMxMjYzNzk5Nl5BMl5BanBnXkFtZTcwNzU4NDgwMw@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>William Forsythe</name>
+    <role>Cockeye</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/3oaz2y7hIm3r3OyDKvQ1i2D8cLR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Darlanne Fluegel</name>
+    <role>Eve</role>
+    <order>9</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTI0MTI3NjU3OF5BMl5BanBnXkFtZTcwMzY5ODgyMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robert Harper</name>
+    <role>Sharkey</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/u7GC11DgDMDUa8WPM2tHtBQzDdq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Richard Bright</name>
+    <role>Chicken Joe</role>
+    <order>11</order>
+    <thumb>http://image.tmdb.org/t/p/original/k2P17sxGhh7Dafidxn9Ub5YbF7n.jpg</thumb>
+  </actor>
+  <actor>
+    <name>James Hayden</name>
+    <role>Patsy</role>
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Larry Rapp</name>
+    <role>Fat Moe</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dutch Miller</name>
+    <role />
+    <order>24</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2018-12-02 19:11:57</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <videostatus>shorter:00:04:27</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

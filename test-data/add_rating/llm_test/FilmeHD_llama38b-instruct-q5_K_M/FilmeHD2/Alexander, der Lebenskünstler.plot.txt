@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:14 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Alexander, der Lebenskünstler ist eine französische Komödie aus dem Jahre 1968. Der Film erzählt von Alexander, einem sich abrackernden Bauern, der durch den Tod seiner herrischen Frau, die Möglichkeit erhält, dass Leben in vollen Zügen zu genießen. Doch der Dorfgemeinschaft gefällt Alexandres allzu freiher Lebenstil nicht. Sie versucht ihn mit allerlei Mitteln vom Sinn der Arbeit zu überzeugen.
+______
+
+TXT:
+als die arbeitswütige frau des jungen farmers alexander bei einem autounfall ums leben kommt, beschließt dieser, monatelang siesta zu halten. zum ärger vieler dorfbewohner lebt er die kleinen freuden des daseins aus, ohne ein schlechtes gewissen für seine faulheit zu haben.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 1967
+nfo_year: 1968
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 1967
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

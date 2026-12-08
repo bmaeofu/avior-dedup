@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Der Nachtarzt</title>
+  <originaltitle>Médecin de nuit</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.600000</value>
+      <votes>1681</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.630000</value>
+      <votes>131</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Mikael is doctor on night call. It’s a vocation. Between two patient-visits in slum areas, he cares for those whom no one else wants to see: the drug addicts, the homeless… He rubs shoulders with destitution. His life is in shambles. Especially when it comes to his pharmacist cousin who makes him write false prescriptions for Subutex. Overnight, he decides to get out of drug trafficking and rebuild his life. But there will be a heavy price to pay.</plot>
+  <tagline />
+  <runtime>76</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/stD3UNUIfqrLzyjzdop4pE0GArR.jpg">https://image.tmdb.org/t/p/original/stD3UNUIfqrLzyjzdop4pE0GArR.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/l8XhVu2i8D1DrU5G2UzTwyfKq2U.jpg">https://image.tmdb.org/t/p/original/l8XhVu2i8D1DrU5G2UzTwyfKq2U.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/bdsYBucSRRGNJ1GJusmXBvF7tDm.jpg">https://image.tmdb.org/t/p/original/bdsYBucSRRGNJ1GJusmXBvF7tDm.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/ok89LpYshIMUBRAAtKBZHdYAdbp.jpg">https://image.tmdb.org/t/p/original/ok89LpYshIMUBRAAtKBZHdYAdbp.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/4nko0frNIqSd4WiBOCkUnUy2xtB.jpg">https://image.tmdb.org/t/p/original/4nko0frNIqSd4WiBOCkUnUy2xtB.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt11967116</id>
+  <uniqueid type="imdb" default="true">tt11967116</uniqueid>
+  <uniqueid type="tmdb">712124</uniqueid>
+  <genre>Drama</genre>
+  <genre>Thriller</genre>
+  <country>France</country>
+  <credits>Elie Wajeman</credits>
+  <credits>Agnès Feuvre</credits>
+  <director>Elie Wajeman</director>
+  <premiered>2021-06-16</premiered>
+  <year>2021</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Partizan Films</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=glktyjc14H8</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec />
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>4578</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Vincent Macaigne</name>
+    <role>Mickaël Kourtchine</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/wpjqkfNkbK8ljC5Van5X6sznWmU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pio Marmaï</name>
+    <role>Dimitri Kourtchine</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/kLsPUbNFFIRSWvtwpPA6ftbgwxF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sara Giraudeau</name>
+    <role>Sofia</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/tPjI1YgAgWMYRHpPfyqpRrOynbL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sarah Le Picard</name>
+    <role>Sacha Kourtchine</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/6OIETJY9geWiqaS3RPmsRaRfaS1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Florence Janas</name>
+    <role>Anna</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/bVX3qULhckMh8myBMt7BwXjJY20.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lou Lampros</name>
+    <role>Nadège Rocher</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/934IjhOif2xWeGnyV6KT1Vfj19w.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ernst Umhauer</name>
+    <role>Badri</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/i3LPckvjidH2y3n3ECrRWUzIZ34.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sergio Cavero Egusquiza</name>
+    <role>Le patient dans le camion</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/hilfsXwUCfYK3Nx22BFqOOkEY9K.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sylvain Jacques</name>
+    <role>Casquette</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jehanne Pasquet</name>
+    <role>Anouk Kourtchine</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Pauline Vidal</name>
+    <role>Rachel Kourtchine</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Thibault Fraisse</name>
+    <role>Lionel</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Samuel Achache</name>
+    <role>Karim - le dispatcheur (voice)</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/dAtdK0Y9iKoHsn0bvjeJ5OATDnQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sékouba Doucouré</name>
+    <role>Sam</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/gJDtaEPzcfVLVBLq8Lggu1TmgqL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bogdan Zamfir</name>
+    <role>Ossip</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/d7JSDDXcXIOKjdVW7BYYl2Fzbhy.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pierre-Henri Toubas</name>
+    <role>Le copain de Badri</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-05-31 23:16:50</dateadded>
+  <videostatus>shorter:00:03:41</videostatus>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,348 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Flammendes Inferno</title>
+  <originaltitle>The Towering Inferno</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.000000</value>
+      <votes>46078</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.032000</value>
+      <votes>786</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der höchste Wolkenkratzer der Welt soll mit einem rauschenden Fest eröffnet werden. Während die Gäste im 135. Stock feiern, bricht weiter unten Feuer aus. Die Menschen sind von Rauch und Flammen eingeschlossen. Feuerwehrchef O’Hallorhan und der Architekt des Gebäudes, Doug Roberts, starten eine verzweifelte Rettungsaktion.</plot>
+  <tagline>Wer wird der lodernden Hölle entkommen?</tagline>
+  <runtime>158</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/cl7mTHsF3fHJjGH4HQIPHjDuN7p.jpg">https://image.tmdb.org/t/p/original/cl7mTHsF3fHJjGH4HQIPHjDuN7p.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/mFM1GbrRrT3DWUFFo8koSITFnYe.jpg">https://image.tmdb.org/t/p/original/mFM1GbrRrT3DWUFFo8koSITFnYe.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/wJLOS8axhKB1Pz6WuI5PBbLk4SI.jpg">https://image.tmdb.org/t/p/original/wJLOS8axhKB1Pz6WuI5PBbLk4SI.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/f1xSg9VqdiqtkWEMnJs0XfnkDr0.jpg">https://image.tmdb.org/t/p/original/f1xSg9VqdiqtkWEMnJs0XfnkDr0.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/cFckY9YMXxr3slITehgN8I1wP1k.jpg">https://image.tmdb.org/t/p/original/cFckY9YMXxr3slITehgN8I1wP1k.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/uLLgTlpvZBVGj1KdMLG8whiyM5t.jpg">https://image.tmdb.org/t/p/original/uLLgTlpvZBVGj1KdMLG8whiyM5t.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/eyuJrK2IdB01tisl2QKOoGSVXJx.jpg">https://image.tmdb.org/t/p/original/eyuJrK2IdB01tisl2QKOoGSVXJx.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7LM6fEefrlzqRt6k585TOxZrNsP.jpg">https://image.tmdb.org/t/p/original/7LM6fEefrlzqRt6k585TOxZrNsP.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7MAWuKdgJgLSJVt1qXyBUntmuFc.jpg">https://image.tmdb.org/t/p/original/7MAWuKdgJgLSJVt1qXyBUntmuFc.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/A2ksjQMw8LV5XbUD5lLCrXZ2v0.jpg">https://image.tmdb.org/t/p/original/A2ksjQMw8LV5XbUD5lLCrXZ2v0.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/tuy4uoVV8bRqZ3JPBy3bblIF60l.jpg">https://image.tmdb.org/t/p/original/tuy4uoVV8bRqZ3JPBy3bblIF60l.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/jeYZKtomLnqrBF1Uqjhy432afqg.jpg">https://image.tmdb.org/t/p/original/jeYZKtomLnqrBF1Uqjhy432afqg.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/4KwE5kDHseKQdZRSUUzJPKzMuZX.jpg">https://image.tmdb.org/t/p/original/4KwE5kDHseKQdZRSUUzJPKzMuZX.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/vrGHkXSX6EVVQilI5va6y5CSTJR.jpg">https://image.tmdb.org/t/p/original/vrGHkXSX6EVVQilI5va6y5CSTJR.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/uk81u60r6Giu6qIKrlWrYUbrBYO.jpg">https://image.tmdb.org/t/p/original/uk81u60r6Giu6qIKrlWrYUbrBYO.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/n2qnUBMZz7CUcbWFBs7swdB3KnY.jpg">https://image.tmdb.org/t/p/original/n2qnUBMZz7CUcbWFBs7swdB3KnY.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/wVN4yVZo7k5ePSnnFQh7u0iJMXZ.jpg">https://image.tmdb.org/t/p/original/wVN4yVZo7k5ePSnnFQh7u0iJMXZ.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/uEgDkbQpflloLMVycKiONR2MEtK.jpg">https://image.tmdb.org/t/p/original/uEgDkbQpflloLMVycKiONR2MEtK.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/fLPHTlFKIiFGRogKwcD5UVHrgrk.jpg">https://image.tmdb.org/t/p/original/fLPHTlFKIiFGRogKwcD5UVHrgrk.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/Agg0nbvILaN36VlMTSiJRGOPjzV.jpg">https://image.tmdb.org/t/p/original/Agg0nbvILaN36VlMTSiJRGOPjzV.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 14</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0072308</id>
+  <uniqueid type="imdb" default="true">tt0072308</uniqueid>
+  <uniqueid type="tmdb">5919</uniqueid>
+  <genre>Action</genre>
+  <genre>Drama</genre>
+  <genre>Thriller</genre>
+  <country>United States of America</country>
+  <credits>Stirling Silliphant</credits>
+  <credits>Richard Martin Stern</credits>
+  <credits>Thomas N. Scortia</credits>
+  <credits>Frank M. Robinson</credits>
+  <director>John Guillermin</director>
+  <premiered>1974-12-14</premiered>
+  <year>1974</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Warner Bros. Pictures</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=nyTqrtZFWeQ</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec />
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>9487</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Steve McQueen</name>
+    <role>Chief O'Hallorhan</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/mhHk4NRPXEJLL0SySheXZAArp5w.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Paul Newman</name>
+    <role>Doug Roberts</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/my0Blo9IBy1WZ0QKbuxUzS0QwV5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>William Holden</name>
+    <role>Jim Duncan</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/eMdXRtJVvescfdxHAINVf7dcpAV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Faye Dunaway</name>
+    <role>Susan</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/bwHJPkiDOjTslgrl0mri1Ndvx2V.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Fred Astaire</name>
+    <role>Harlee Claiborne</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/6gw9PCrKi19I5QOwjEPaOYW9uLI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Susan Blakely</name>
+    <role>Patty</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/xfl66Wa4LYdcRwoXd9ojn8V55eF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Richard Chamberlain</name>
+    <role>Simmons</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/hdnR3Nd49rFNpPUFF2lQyetBypo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jennifer Jones</name>
+    <role>Lisolette</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/kPWuP9WGAkVnwdmT1KCif4KOMwz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>O.J. Simpson</name>
+    <role>Jernigan</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/atFSL7hthG9D3p8kNvCpHN1ILDk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robert Vaughn</name>
+    <role>Senator Parker</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/dr6dNvKEStZDJRLnByWg6fWAfoj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robert Wagner</name>
+    <role>Bigelow</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/dgIN3MrOfX8Q4pzchO58dhMgrFb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Susan Flannery</name>
+    <role>Lorrie</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/rjymY3MoYbzlfSmOydDPDaZahZH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sheila Allen</name>
+    <role>Paula Ramsay</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/hMtJ1IQZyD3DlxX5Klbov4xMgSu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Norman Burton</name>
+    <role>Giddings</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/c7lnmgfMHoimYSiHUQ15FKCLF8V.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jack Collins</name>
+    <role>Mayor Ramsay</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/cq0ai4W5uMDmPs3yjN61VO2Qjti.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Don Gordon</name>
+    <role>Kappy</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/sZLQxv3LvUiRaf9XoaTuTbn3fjB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Felton Perry</name>
+    <role>Scott</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/vHH6ciuv8Wc03iKqYTmz4TcWcnv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gregory Sierra</name>
+    <role>Carlos</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/xxagRFvLQri3aBRUnjJ1LDaNac.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ernie F. Orsatti</name>
+    <role>Mark Powers</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dabney Coleman</name>
+    <role>Deputy Chief #1</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/wfYLBxqwRUB15FaDGEolL0lgSA5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Elizabeth Rogers</name>
+    <role>Lady in Buoy</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ann Leicester</name>
+    <role>Guest</role>
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Norman Grabowski</name>
+    <role>Flaker</role>
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/zdHg0RcNh9heTTu2ch5c7NBJCcF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ross Elliott</name>
+    <role>Deputy Chief #2</role>
+    <order>23</order>
+    <thumb>https://image.tmdb.org/t/p/original/cWREBPqTimjY96EUcGXUTKsHurA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Olan Soule</name>
+    <role>Johnson</role>
+    <order>24</order>
+    <thumb>https://image.tmdb.org/t/p/original/eRfeczVvHN08blaAJIiWv2Kav1H.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Carlena Gower</name>
+    <role>Angela Allbright</role>
+    <order>25</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mike Lookinland</name>
+    <role>Phillip Allbright</role>
+    <order>26</order>
+    <thumb>https://image.tmdb.org/t/p/original/FzPElVYiLGFOXfSnIZLxDudVrE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Carol McEvoy</name>
+    <role>Mrs. Allbright</role>
+    <order>27</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Scott Newman</name>
+    <role>Young Fireman</role>
+    <order>28</order>
+    <thumb>https://image.tmdb.org/t/p/original/dmVc8sxJMYD3Br70clCXYchCFDZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Paul Comi</name>
+    <role>Tim</role>
+    <order>29</order>
+    <thumb>https://image.tmdb.org/t/p/original/kFeAZaqUDanDwexfD0dXvr47uwH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>George Wallace</name>
+    <role>Chief Officer</role>
+    <order>30</order>
+    <thumb>https://image.tmdb.org/t/p/original/bwY9S1VjUqs8vWiuzcoUALdN0mZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Patrick Culliton</name>
+    <role>Technician</role>
+    <order>31</order>
+    <thumb>https://image.tmdb.org/t/p/original/8QfQ7okZ0ECoTZiotLpcYqqDx6e.jpg</thumb>
+  </actor>
+  <actor>
+    <name>William Bassett</name>
+    <role>Leading Agent</role>
+    <order>32</order>
+    <thumb>https://image.tmdb.org/t/p/original/4vBHfa6qcxjy8o6hhiXraKU1LqH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>John Crawford</name>
+    <role>Callahan</role>
+    <order>33</order>
+    <thumb>https://image.tmdb.org/t/p/original/82pqVVILPiC6GpjenmepSTjnOMB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Erik L. Nelson</name>
+    <role>Wes</role>
+    <order>34</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Art Balinger</name>
+    <role>Announcer</role>
+    <order>35</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Norman Hicks</name>
+    <role>Pilot</role>
+    <order>36</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Thomas Karnahan</name>
+    <role>Co-Pilot</role>
+    <order>37</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Leoda Richards</name>
+    <role>Party Guest (uncredited)</role>
+    <order>38</order>
+    <thumb>https://image.tmdb.org/t/p/original/d1Mc1hJnlay6eOCJ9tBv3i2WiCg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Armstrong</name>
+    <role>Party Guest (uncredited)</role>
+    <order>39</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ruth Foster</name>
+    <role>Party Guest (uncredited)</role>
+    <order>40</order>
+    <thumb>https://image.tmdb.org/t/p/original/ldo7eBCKvMQbk1Rv8MQqThV1cvC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maureen McGovern</name>
+    <role>Singer at Party</role>
+    <order>41</order>
+    <thumb>https://image.tmdb.org/t/p/original/uHjt5bMdBoDy9UHputxlzrYggJ0.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-05-17 10:05:52</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:11:53</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

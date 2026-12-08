@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:26 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+England in den 1920ern. Der Schriftsteller Owen landet wegen seiner Homosexualität in der geschlossenen Psychiatrie. Bei einer Reihe ärztlich verordneter „romantischer Verabredungen“ entsteht eine tiefe Freundschaft mit der Krankenpflegerin Dorothy, der er sich langsam öffnet und seine Geschichte erzählt: Wie er erst glaubte, Frieden und Glück mit seiner großen Liebe Philip gefunden zu haben – und zu spät erkannte, wie tief dessen Selbsthass wirklich saß. Mit einer brutalen, riskanten Operation wollte Philip seine verbotenen Gefühle zügeln – und Owen sollte das Messer führen.
+______
+
+TXT:
+england in den 1920ern. der schriftsteller owen landet wegen seiner homosexualität in der geschlossenen psychiatrie. bei einer reihe ärztlich verordneter "romantischer verabredungen" entsteht eine tiefe freundschaft mit der krankenpflegerin dorothy, der er sich langsam öffnet und seine geschichte erzählt: wie er erst glaubte, frieden und glück mit seiner großen liebe philip gefunden zu haben - und zu spät erkannte, wie tief dessen selbsthass wirklich saß. mit einer brutalen, riskanten operation wollte philip seine verbotenen gefühle zügeln - und owen sollte das messer führen.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.0000
+txt_year: 2024
+nfo_year: 2025
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Südafrika/USA/Frankreich/Großbritannien 2024
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france, south africa, united kingdom, united states of america

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:16 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Die verarmte großbürgerliche Familie Lachaunaye ist in finanziellen Nöten. Doch will kein Familienmitglied das müßige Leben aufgeben, denn Müßiggang ist ihnen eine alte Tradition. Beim Kirchgang meint der älteste Sohn Georges ein göttliches Zeichen zu vernehmen, wie er seiner Familie aus der Not helfen kann: indem er Spenden aus den Opferstöcken entwendet. Schließlich seien diese für Bedürftige wie sie gedacht. Als eine Art "Robin Hood der Kirchen" muss sich Georges auf der Flucht vor den Gesetzeshütern fortan immer kreativere Verstecke ersinnen.
+______
+
+TXT:
+die verarmte großbürgerliche familie lachaunaye ist in finanziellen nöten. doch will kein familienmitglied das müßige leben aufgeben, denn müßiggang ist ihnen eine alte tradition. beim kirchgang meint der älteste sohn georges ein göttliches zeichen zu vernehmen, wie er seiner familie aus der not helfen kann: indem er spenden aus den opferstöcken entwendet. schließlich seien diese für bedürftige wie sie gedacht. als eine art "robin hood der kirchen" muss sich georges auf der flucht vor den gesetzeshütern fortan immer kreativere verstecke ersinnen.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.4706
+txt_year: 1963
+nfo_year: 1963
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 1963
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

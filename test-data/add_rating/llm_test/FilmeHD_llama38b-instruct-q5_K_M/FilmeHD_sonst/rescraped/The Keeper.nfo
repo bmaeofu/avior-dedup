@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>The Keeper</title>
+  <originaltitle>The Keeper</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.700000</value>
+      <votes>1827</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>4.400000</value>
+      <votes>33</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Die hübsche Tänzerin Gina überlebt einen Anschlag. Doch ihr Glück hält nicht lange, denn schon am gleichen Abend wird sie ausgerechnet von dem Polizeiveteran Krebs entführt. Ein schier unendlicher Albtraum beginnt. Krebs hält Gina in seinem Keller gefangen, bis ein Kollege aufmerksam wird und ihm auf die Spur kommt.</plot>
+  <tagline />
+  <runtime>104</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/f9vLPo7YwnT60efZ0Ivz9vD1i0e.jpg">http://image.tmdb.org/t/p/original/f9vLPo7YwnT60efZ0Ivz9vD1i0e.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/tA9m0cYWCygktDTg8qODe63vlJZ.jpg">http://image.tmdb.org/t/p/original/tA9m0cYWCygktDTg8qODe63vlJZ.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/vdiSxo2XBYiEDg5cOB13RCEAuXi.jpg">http://image.tmdb.org/t/p/original/vdiSxo2XBYiEDg5cOB13RCEAuXi.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 18</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <genre>Action</genre>
+  <uniqueid type="tmdb" default="true">40990</uniqueid>
+  <uniqueid type="imdb">tt0364457</uniqueid>
+  <genre>Abenteuer</genre>
+  <genre>Thriller</genre>
+  <country>United Kingdom</country>
+  <country>Canada</country>
+  <credits>Gerald Sanford</credits>
+  <director>Paul Lynch</director>
+  <year>2004</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Steamroller Productions</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=15lhGPixtrk</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6298</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Dennis Hopper</name>
+    <role>Krebs</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/hfrzsJhkX7Vphe3pVYk8lA9BNfg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Asia Argento</name>
+    <role>Gina</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/dYbYNxMnqhNyAJyrPU7e2C9jcRz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Helen Shaver</name>
+    <role>Ruthie</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/4RcaswFfLR8D3bQBHVlxyBR0R0H.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lochlyn Munro</name>
+    <role>Sgt. Burns</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/bOJ03k0oe2R6snRgzV8M4Qtoo4O.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Charles Frederick</name>
+    <role>Joe Cody - Man in Black</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alex Zahara</name>
+    <role>Derick</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/8T6k1sBrWyLI368Mk9iyYuwpqv2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alejandro Abellan</name>
+    <role>Burley Driver</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Fred Keating</name>
+    <role>Mayor Watson</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/j3XjPgQoLY45QDSjYlPB6Vk25Wb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Philip Granger</name>
+    <role>Lt. Stone</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/bkrnrtSiUnumWVpAOy5QDcOePiA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joe McCoy</name>
+    <role>4th Man</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2012-06-30 21:38:37</dateadded>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <premiered>2004-05-14</premiered>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_score>17.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

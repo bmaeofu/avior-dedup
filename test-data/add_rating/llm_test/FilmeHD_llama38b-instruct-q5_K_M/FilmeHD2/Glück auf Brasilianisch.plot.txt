@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:52 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der ehrgeizige Unternehmensberater und alleinerziehende Vater Edgar Strack versucht verzweifelt, familiäre und berufliche Anforderungen unter einen Hut zu bringen. Allein: Es gelingt ihm nicht. Seine drei heranwachsenden Kinder sind frustriert, seine neue Freundin Barbara beschwert sich, in der Firma wird er von einem Konkurrenten hintergangen. In seiner Not engagiert Edgar die temperamentvolle Dolmetscherin Ana, die er gerade eben noch als Kollegin gefeuert hatte, als neues Kindermädchen. Und siehe da: Plötzlich läuft alles wieder wie am Schnürchen. Wenn sich nicht zwischen Edgar und Ana ungeahnte Gefühle einschleichen würden.
+______
+
+TXT:
+der ehrgeizige unternehmensberater und alleinerziehende vater edgar strack versucht verzweifelt, familiäre und berufliche anforderungen unter einen hut zu bringen. allein: es gelingt ihm nicht. seine drei heranwachsenden kinder sind frustriert, seine neue freundin barbara beschwert sich, in der firma wird er von einem konkurrenten hintergangen. in seiner not engagiert edgar die temperamentvolle dolmetscherin ana, die er gerade eben noch als kollegin gefeuert hatte, als neues kindermädchen. und siehe da: plötzlich läuft alles wieder wie am schnürchen. wenn sich nicht zwischen edgar und ana ungeahnte gefühle einschleichen würden.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 2011
+nfo_year: 2011
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2011
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

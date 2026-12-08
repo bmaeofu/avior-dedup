@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:00 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Prinz Bajaja ist einer der tschechoslowakischen Märchenfilme, die das Sagenhafte und Mythische lebendig erscheinen lassen.  Der junge Prinz zieht verkleidet durch die Lande, um das Glück zu suchen. Schon bald entdeckt er, wo es zu finden ist: Bajaja begegnet der schönen Slavena und verliebt sich auf der Stelle. Doch die Prinzessin ist bereits versprochen. An ihrem 18. Geburtstag wird ein dreiköpfiger Drache erscheinen und des Königs Tochter zur Frau fordern. Bajaja entschließt sich, für Slavena zu kämpfen. ...  Der Film setzt Versatzstücke aus unterschiedlichen Märchen, Mythologien und Sagen zu einer abenteuerlichen Geschichte zusammen, die dank spielfreudiger Darsteller und einiger spektakulärer Kampf- und Reiterszenen gute Unterhaltung bietet.
+______
+
+TXT:
+der junge prinz zieht durch die lande, um das glück zu suchen. schon bald entdeckt er, wo es zu finden ist: er begegnet der schönen slavena und verliebt sich auf der stelle. doch die prinzessin ist bereits versprochen. an ihrem 18. geburtstag wird ein dreiköpfiger drache erscheinen und des königs tochter zur frau fordern. bajaja entschließt sich, für slavena zu kämpfen. er hat den drachen besiegt, aber der schwarze ritter, der als brautwerber am hofe des königs erschienen war, versucht durch einen bösen trick, die prinzessin für sich zu gewinnen. am hochzeitstag wird er entlarvt und prinz bajaja erhält die schöne slavena zur frau.||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 1971
+nfo_year: 1971
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Tschechoslowakei 1971 (Princ Bajaja)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:czechoslovakia

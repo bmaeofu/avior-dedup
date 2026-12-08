@@ -1,0 +1,906 @@
+Datum: 2026-06-07 21:54:09
+IGNORED DIRECTORIES CONFIG: c:\avior-go\python\add_rating\ignored_dirs.yaml (2 entries)
+
+Create-missing-nfo summary: created=0, skipped=0, failed=0
+Datum: 2026-06-07 21:54:58
+IGNORED DIRECTORIES CONFIG: c:\avior-go\python\add_rating\ignored_dirs.yaml (2 entries)
+CREATE NFO SEARCH TITLES: Test/full_scrape\Sabrina.mkv - ['Sabrina']
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=None)
+  RESCRAPE WARN: No year found in .txt/.log - searching without year filter (more candidates, lower confidence)
+  Trying: no year
+    Search title 'Sabrina' -> 20 raw result(s), 20 new unique candidate(s)
+    -> Filtered candidates: kept=12 titles=[Sabrina, Sabrina, Sabrina, Sabrina, Sabrina, ...] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=6, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=2
+    -> 12 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/12]: 'Sabrina' (id=11860) via compare_nfo_with_external...
+      [1] 'Sabrina' (1995): title_sim=1.00 nfo_score=12.5 (threshold=10, mode=default)
+         plot-similarity=not-run; explanation=Plot similarity comparison not executed
+      -> Evaluating candidate [2/12]: 'Sabrina' (id=6620) via compare_nfo_with_external...
+      [2] 'Sabrina' (1954): title_sim=1.00 nfo_score=16.5 (threshold=10, mode=default)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.8000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 563
+Time deepcompare: 4.886s
+
+      -> Evaluating candidate [3/12]: 'Sabrina' (id=503902) via compare_nfo_with_external...
+      [3] 'Sabrina' (2018): title_sim=1.00 nfo_score=3.5 (threshold=10, mode=default)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 513
+Time deepcompare: 0.383s
+
+         rejected: nfo_score 3.5 < threshold 10
+      -> Evaluating candidate [4/12]: 'Sabrina' (id=708143) via compare_nfo_with_external...
+      [4] 'Sabrina' (2011): title_sim=1.00 nfo_score=3.5 (threshold=10, mode=default)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 3.5 < threshold 10
+      -> Evaluating candidate [5/12]: 'Sabrina' (id=1360298) via compare_nfo_with_external...
+      [5] 'Sabrina' (2020): title_sim=1.00 nfo_score=4.5 (threshold=10, mode=default)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 4.5 < threshold 10
+      -> Evaluating candidate [6/12]: 'SABRINA' (id=780623) via compare_nfo_with_external...
+      [6] 'SABRINA' (2019): title_sim=1.00 nfo_score=4.5 (threshold=10, mode=default)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 4.5 < threshold 10
+      -> Evaluating candidate [7/12]: 'Sabrina' (id=1531158) via compare_nfo_with_external...
+      [7] 'Sabrina' (?): title_sim=1.00 nfo_score=4.5 (threshold=10, mode=default)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 4.5 < threshold 10
+      -> Evaluating candidate [8/12]: 'Sabrina' (id=1069651) via compare_nfo_with_external...
+      [8] 'Sabrina' (?): title_sim=1.00 nfo_score=4.5 (threshold=10, mode=default)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 4.5 < threshold 10
+      -> Evaluating candidate [9/12]: 'Sabrina' (id=733245) via compare_nfo_with_external...
+      [9] 'Sabrina' (2020): title_sim=1.00 nfo_score=3.5 (threshold=10, mode=default)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 3.5 < threshold 10
+      -> Evaluating candidate [10/12]: 'Sabrina' (id=932532) via compare_nfo_with_external...
+      [10] 'Sabrina' (2022): title_sim=1.00 nfo_score=3.5 (threshold=10, mode=default)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 3.5 < threshold 10
+      -> Evaluating candidate [11/12]: 'Bonjour Sabrina' (id=1003077) via compare_nfo_with_external...
+      [11] 'Bonjour Sabrina' (?): title_sim=0.64 nfo_score=2.0 (threshold=10, mode=default)
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 2.0 < llm_candidate_min_score 3.0
+         rejected: nfo_score 2.0 < threshold 10
+      -> Evaluating candidate [12/12]: 'Gracias Sabrina' (id=1393227) via compare_nfo_with_external...
+      [12] 'Gracias Sabrina' (2024): title_sim=0.64 nfo_score=2.0 (threshold=10, mode=default)
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 2.0 < llm_candidate_min_score 3.0
+         rejected: nfo_score 2.0 < threshold 10
+      -> Selected far-year (nfo_score=16.5): 'Sabrina' (1954)
+CREATE NFO OK: Test/full_scrape\Sabrina.nfo (source=Test/full_scrape\Sabrina.mkv, tmdb_id=6620)
+LLM instance used: mmdg
+
+Create-missing-nfo summary: created=1, skipped=0, failed=0
+Datum: 2026-06-07 21:56:37
+IGNORED DIRECTORIES CONFIG: c:\avior-go\python\add_rating\ignored_dirs.yaml (2 entries)
+CREATE NFO SEARCH TITLES: Test/full_scrape\Sabrina.mkv - ['Sabrina']
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=2015)
+  Trying: year=2015
+    Search title 'Sabrina' -> 2 raw result(s), 2 new unique candidate(s)
+    Search title 'Sabrina' -> 2 raw result(s), 2 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate 364412 llm_plot_sim=0.0
+    -> Filtered candidates: kept=1 titles=[Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=2, skipped_year=0, skipped_abs_year=1, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose' (id=364412) via compare_nfo_with_external...
+      [1] 'Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose' (2015): title_sim=0.22 nfo_score=7.0 (threshold=7, mode=exact-year)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+      -> Near-year candidate kept (score 7.0 < low_score_threshold 12.0): 'Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose' (2015) – continuing to next year
+  Trying: year=2016
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2014
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate 409486 llm_plot_sim=0.0
+    -> Filtered candidates: kept=1 titles=[Sabrina: Secrets of a Teenage Witch - A Witch and the Werewolf] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=1, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina: Secrets of a Teenage Witch - A Witch and the Werewolf' (id=409486) via compare_nfo_with_external...
+      [1] 'Sabrina: Secrets of a Teenage Witch - A Witch and the Werewolf' (2014): title_sim=0.21 nfo_score=1.5 (threshold=10, mode=default)
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 1.5 < llm_candidate_min_score 3.0
+         rejected: nfo_score 1.5 < threshold 10
+  Trying: year=2017
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2013
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2018
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Sabrina] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina' (id=503902) via compare_nfo_with_external...
+      [1] 'Sabrina' (2018): title_sim=1.00 nfo_score=3.5 (threshold=10, mode=default)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 513
+Time deepcompare: 0.661s
+
+         rejected: nfo_score 3.5 < threshold 10
+  Trying: year=2012
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=2, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2019
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[SABRINA] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'SABRINA' (id=780623) via compare_nfo_with_external...
+      [1] 'SABRINA' (2019): title_sim=1.00 nfo_score=4.5 (threshold=10, mode=default)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 4.5 < threshold 10
+  Trying: year=2011
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Sabrina] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina' (id=708143) via compare_nfo_with_external...
+      [1] 'Sabrina' (2011): title_sim=1.00 nfo_score=3.5 (threshold=10, mode=default)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 3.5 < threshold 10
+      -> Near-year fallback: best score 7.0 (below low_score_threshold 12.0): 'Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose' (2015)
+CREATE NFO OK: Test/full_scrape\Sabrina.nfo (source=Test/full_scrape\Sabrina.mkv, tmdb_id=364412)
+LLM instance used: mmdg
+
+Create-missing-nfo summary: created=1, skipped=0, failed=0
+Datum: 2026-06-07 23:38:21
+IGNORED DIRECTORIES CONFIG: c:\avior-go\python\add_rating\ignored_dirs.yaml (2 entries)
+CREATE NFO SEARCH TITLES: .\Sabrina.mkv - ['Sabrina']
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=2015)
+  Trying: year=2015
+    Search title 'Sabrina' -> 2 raw result(s), 2 new unique candidate(s)
+    Search title 'Sabrina' -> 2 raw result(s), 2 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate 364412 llm_plot_sim=0.0
+    -> Filtered candidates: kept=1 titles=[Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=2, skipped_year=0, skipped_abs_year=1, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose' (id=364412) via compare_nfo_with_external...
+      [1] 'Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose' (2015): title_sim=0.22 nfo_score=7.0 (threshold=7, mode=exact-year)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+      -> Near-year candidate kept (score 7.0 < low_score_threshold 12.0): 'Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose' (2015) – continuing to next year
+  Trying: year=2016
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2014
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate 409486 llm_plot_sim=0.0
+    -> Filtered candidates: kept=1 titles=[Sabrina: Secrets of a Teenage Witch - A Witch and the Werewolf] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=1, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina: Secrets of a Teenage Witch - A Witch and the Werewolf' (id=409486) via compare_nfo_with_external...
+      [1] 'Sabrina: Secrets of a Teenage Witch - A Witch and the Werewolf' (2014): title_sim=0.21 nfo_score=1.5 (threshold=10, mode=default)
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 1.5 < llm_candidate_min_score 3.0
+         rejected: nfo_score 1.5 < threshold 10
+  Trying: year=2017
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2013
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2018
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Sabrina] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina' (id=503902) via compare_nfo_with_external...
+      [1] 'Sabrina' (2018): title_sim=1.00 nfo_score=3.5 (threshold=10, mode=default)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 513
+Time deepcompare: 0.596s
+
+         rejected: nfo_score 3.5 < threshold 10
+  Trying: year=2012
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=2, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2019
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[SABRINA] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'SABRINA' (id=780623) via compare_nfo_with_external...
+      [1] 'SABRINA' (2019): title_sim=1.00 nfo_score=4.5 (threshold=10, mode=default)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 4.5 < threshold 10
+  Trying: year=2011
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Sabrina] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina' (id=708143) via compare_nfo_with_external...
+      [1] 'Sabrina' (2011): title_sim=1.00 nfo_score=3.5 (threshold=10, mode=default)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 3.5 < threshold 10
+      -> Near-year fallback: best score 7.0 (below low_score_threshold 12.0): 'Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose' (2015)
+CREATE NFO OK: .\Sabrina.nfo (source=.\Sabrina.mkv, tmdb_id=364412)
+LLM instance used: mmdg
+
+Create-missing-nfo summary: created=1, skipped=0, failed=0
+Datum: 2026-06-07 23:38:53
+IGNORED DIRECTORIES CONFIG: c:\avior-go\python\add_rating\ignored_dirs.yaml (2 entries)
+CREATE NFO SEARCH TITLES: .\Sabrina.mkv - ['Sabrina']
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=2015)
+  Trying: year=2015
+    Search title 'Sabrina' -> 2 raw result(s), 2 new unique candidate(s)
+    Search title 'Sabrina' -> 2 raw result(s), 2 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate 364412 llm_plot_sim=0.0
+    -> Filtered candidates: kept=1 titles=[Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=2, skipped_year=0, skipped_abs_year=1, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose' (id=364412) via compare_nfo_with_external...
+      [1] 'Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose' (2015): title_sim=0.22 nfo_score=7.0 (threshold=7, mode=exact-year)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+      -> Near-year candidate kept (score 7.0 < low_score_threshold 12.0): 'Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose' (2015) – continuing to next year
+  Trying: year=2016
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2014
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate 409486 llm_plot_sim=0.0
+    -> Filtered candidates: kept=1 titles=[Sabrina: Secrets of a Teenage Witch - A Witch and the Werewolf] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=1, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina: Secrets of a Teenage Witch - A Witch and the Werewolf' (id=409486) via compare_nfo_with_external...
+      [1] 'Sabrina: Secrets of a Teenage Witch - A Witch and the Werewolf' (2014): title_sim=0.21 nfo_score=1.5 (threshold=10, mode=default)
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 1.5 < llm_candidate_min_score 3.0
+         rejected: nfo_score 1.5 < threshold 10
+  Trying: year=2017
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2013
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2018
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Sabrina] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina' (id=503902) via compare_nfo_with_external...
+      [1] 'Sabrina' (2018): title_sim=1.00 nfo_score=3.5 (threshold=10, mode=default)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 513
+Time deepcompare: 0.599s
+
+         rejected: nfo_score 3.5 < threshold 10
+  Trying: year=2012
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=2, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2019
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[SABRINA] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'SABRINA' (id=780623) via compare_nfo_with_external...
+      [1] 'SABRINA' (2019): title_sim=1.00 nfo_score=4.5 (threshold=10, mode=default)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 4.5 < threshold 10
+  Trying: year=2011
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Sabrina] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina' (id=708143) via compare_nfo_with_external...
+      [1] 'Sabrina' (2011): title_sim=1.00 nfo_score=3.5 (threshold=10, mode=default)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 3.5 < threshold 10
+      -> Near-year fallback: best score 7.0 (below low_score_threshold 12.0): 'Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose' (2015)
+CREATE NFO OK: .\Sabrina.nfo (source=.\Sabrina.mkv, tmdb_id=364412)
+LLM instance used: mmdg
+
+Create-missing-nfo summary: created=1, skipped=0, failed=0
+Datum: 2026-06-30 16:50:50
+IGNORED DIRECTORIES CONFIG: c:\avior-go\python\add_rating\ignored_dirs.yaml (2 entries)
+CREATE NFO SEARCH TITLES: C:\avior-go\Python\add_rating\Test\full_scrape\Blindgänger.mkv - ['Blindgänger']
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=2024)
+  Trying: year=2024
+    Search title 'Blindgänger' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Blindgänger] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Blindgänger' (id=1080005) via compare_nfo_with_external...
+      [1] 'Blindgänger' (2025): title_sim=1.00 nfo_score=19.0 (threshold=12.0, mode=low-score-threshold)
+         LLM plot similarity attempted
+         plot-similarity=llm score=1.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 454
+Time deepcompare: 47.587s
+
+      -> EARLY EXIT near-year (±2): score 19.0 >= low_score_threshold 12.0 -> 'Blindgänger' (2025)
+LLM instance used: unraid
+      -> Near-year re-eval final_score=19.0 accept_threshold=12.0 plot_sim=1.0 plot_status=llm
+CREATE NFO OK: C:\avior-go\Python\add_rating\Test\full_scrape\Blindgänger.nfo (source=C:\avior-go\Python\add_rating\Test\full_scrape\Blindgänger.mkv, tmdb_id=1080005)
+LLM instance used: unraid
+CREATE NFO SEARCH TITLES: C:\avior-go\Python\add_rating\Test\full_scrape\Sabrina.mkv - ['Sabrina']
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=2015)
+  Trying: year=2015
+    Search title 'Sabrina' -> 2 raw result(s), 2 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate 364412 llm_plot_sim=0.0
+    -> Filtered candidates: kept=1 titles=[Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=2, skipped_year=0, skipped_abs_year=1, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose' (id=364412) via compare_nfo_with_external...
+      [1] 'Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose' (2015): title_sim=0.22 nfo_score=7.0 (threshold=12.0, mode=low-score-threshold)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 7.0 < threshold 12.0
+  Trying: year=2016
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2014
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate 409486 llm_plot_sim=0.0
+    -> Filtered candidates: kept=1 titles=[Sabrina: Secrets of a Teenage Witch - A Witch and the Werewolf] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=1, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina: Secrets of a Teenage Witch - A Witch and the Werewolf' (id=409486) via compare_nfo_with_external...
+      [1] 'Sabrina: Secrets of a Teenage Witch - A Witch and the Werewolf' (2014): title_sim=0.21 nfo_score=1.5 (threshold=12.0, mode=low-score-threshold)
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 1.5 < llm_candidate_min_score 3.0
+         rejected: nfo_score 1.5 < threshold 12.0
+  Trying: year=2017
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2013
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2018
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Sabrina] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina' (id=503902) via compare_nfo_with_external...
+      [1] 'Sabrina' (2018): title_sim=1.00 nfo_score=3.5 (threshold=12.0, mode=low-score-threshold)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 513
+Time deepcompare: 28.011s
+
+         rejected: nfo_score 3.5 < threshold 12.0
+  Trying: year=2012
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=2, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2019
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[SABRINA] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'SABRINA' (id=780623) via compare_nfo_with_external...
+      [1] 'SABRINA' (2019): title_sim=1.00 nfo_score=4.5 (threshold=12.0, mode=low-score-threshold)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 4.5 < threshold 12.0
+  Trying: year=2011
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Sabrina] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina' (id=708143) via compare_nfo_with_external...
+      [1] 'Sabrina' (2011): title_sim=1.00 nfo_score=3.5 (threshold=12.0, mode=low-score-threshold)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 3.5 < threshold 12.0
+RESCRAPE: No suitable match found.
+CREATE NFO FALLBACK: retrying without year filter for title-contained candidates with sufficient plot
+    Search title 'Sabrina' -> 20 raw result(s), 20 new unique candidate(s)
+    [1] 'Sabrina' (1995): fallback-eval title contains 'sabrina', nfo_score=12.5
+         plot-similarity=not-run; explanation=Plot similarity comparison not executed
+    [2] 'Sabrina' (1954): fallback-eval title contains 'sabrina', nfo_score=16.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.8000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 563
+Time deepcompare: 31.068s
+
+    [3] 'Sabrina' (2018): fallback-eval title contains 'sabrina', nfo_score=3.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 513
+Time deepcompare: 26.559s
+
+    [4] 'Sabrina' (2011): skipped in fallback (title contains 'sabrina', but plot too short)
+    [5] 'Simsalabim Sabrina - Freunde für immer' (2002): fallback-eval title contains 'sabrina', nfo_score=1.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 1.0 < llm_candidate_min_score 3.0
+    [6] 'Sabrina verhext Australien' (1999): fallback-eval title contains 'sabrina', nfo_score=3.0
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 519
+Time deepcompare: 27.167s
+
+    [7] 'Sabrina' (2020): fallback-eval title contains 'sabrina', nfo_score=4.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 585
+Time deepcompare: 34.828s
+
+    [8] 'Sabrina und die Zauberhexen' (1996): fallback-eval title contains 'sabrina', nfo_score=1.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 1.0 < llm_candidate_min_score 3.0
+    [9] 'SABRINA' (2019): fallback-eval title contains 'sabrina', nfo_score=4.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 455
+Time deepcompare: 22.546s
+
+    [10] 'Sabrina' (?): fallback-eval title contains 'sabrina', nfo_score=11.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.8000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 432
+Time deepcompare: 20.745s
+
+    [11] 'Sabrina' (?): fallback-eval title contains 'sabrina', nfo_score=11.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.8000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 452
+Time deepcompare: 21.612s
+
+    [12] 'Sabrina' (2020): fallback-eval title contains 'sabrina', nfo_score=3.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.2000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 476
+Time deepcompare: 25.215s
+
+    [13] 'Sabrina' (2022): fallback-eval title contains 'sabrina', nfo_score=11.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=1.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 440
+Time deepcompare: 20.292s
+
+    [14] 'A Nonsense Christmas with Sabrina Carpenter' (2024): fallback-eval title contains 'sabrina', nfo_score=0.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 0.0 < llm_candidate_min_score 3.0
+    [15] 'Sabrina - Verhext in Rom' (1998): fallback-eval title contains 'sabrina', nfo_score=2.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 2.0 < llm_candidate_min_score 3.0
+    [16] 'Goodnight with Sabrina' (1958): skipped in fallback (title contains 'sabrina', but plot too short)
+    [17] 'Bonjour Sabrina' (?): skipped in fallback (title contains 'sabrina', but plot too short)
+    [18] 'Gracias Sabrina' (2024): fallback-eval title contains 'sabrina', nfo_score=2.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 2.0 < llm_candidate_min_score 3.0
+    [19] 'Sabrina Documentary' (2001): fallback-eval title contains 'sabrina', nfo_score=0.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 0.0 < llm_candidate_min_score 3.0
+    [20] 'Sabrina On Stage' (1991): fallback-eval title contains 'sabrina', nfo_score=1.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 1.0 < llm_candidate_min_score 3.0
+    -> Fallback selected best title-contained candidate: 'Sabrina' (1954) with nfo_score=16.5
+CREATE NFO SKIP: C:\avior-go\Python\add_rating\Test\full_scrape\Sabrina.nfo - year difference too large (txt_year=2015, nfo_year=1954, max_abs=4)
+
+Create-missing-nfo summary: created=1, skipped=1, failed=0
+Datum: 2026-06-30 17:02:33
+IGNORED DIRECTORIES CONFIG: c:\avior-go\python\add_rating\ignored_dirs.yaml (2 entries)
+SKIP CREATE NFO: already exists: C:\avior-go\Python\add_rating\Test\full_scrape\Blindgänger.nfo
+CREATE NFO SEARCH TITLES: C:\avior-go\Python\add_rating\Test\full_scrape\Sabrina.mkv - ['Sabrina']
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=2015)
+  Trying: year=2015
+    Search title 'Sabrina' -> 2 raw result(s), 2 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate 364412 llm_plot_sim=0.0
+    -> Filtered candidates: kept=1 titles=[Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=2, skipped_year=0, skipped_abs_year=1, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose' (id=364412) via compare_nfo_with_external...
+      [1] 'Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose' (2015): title_sim=0.22 nfo_score=7.0 (threshold=12.0, mode=low-score-threshold)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 7.0 < threshold 12.0
+  Trying: year=2016
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2014
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate 409486 llm_plot_sim=0.0
+    -> Filtered candidates: kept=1 titles=[Sabrina: Secrets of a Teenage Witch - A Witch and the Werewolf] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=1, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina: Secrets of a Teenage Witch - A Witch and the Werewolf' (id=409486) via compare_nfo_with_external...
+      [1] 'Sabrina: Secrets of a Teenage Witch - A Witch and the Werewolf' (2014): title_sim=0.21 nfo_score=1.5 (threshold=12.0, mode=low-score-threshold)
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 1.5 < llm_candidate_min_score 3.0
+         rejected: nfo_score 1.5 < threshold 12.0
+  Trying: year=2017
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2013
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2018
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Sabrina] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina' (id=503902) via compare_nfo_with_external...
+      [1] 'Sabrina' (2018): title_sim=1.00 nfo_score=3.5 (threshold=12.0, mode=low-score-threshold)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 513
+Time deepcompare: 30.230s
+
+         rejected: nfo_score 3.5 < threshold 12.0
+  Trying: year=2012
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=2, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2019
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[SABRINA] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'SABRINA' (id=780623) via compare_nfo_with_external...
+      [1] 'SABRINA' (2019): title_sim=1.00 nfo_score=4.5 (threshold=12.0, mode=low-score-threshold)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 4.5 < threshold 12.0
+  Trying: year=2011
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Sabrina] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina' (id=708143) via compare_nfo_with_external...
+      [1] 'Sabrina' (2011): title_sim=1.00 nfo_score=3.5 (threshold=12.0, mode=low-score-threshold)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 3.5 < threshold 12.0
+RESCRAPE: No suitable match found.
+CREATE NFO FALLBACK: retrying without year filter for title-contained candidates with sufficient plot
+    Search title 'Sabrina' -> 20 raw result(s), 20 new unique candidate(s)
+    [1] 'Sabrina' (1995): fallback-eval title contains 'sabrina', nfo_score=12.5
+         plot-similarity=not-run; explanation=Plot similarity comparison not executed
+    [2] 'Sabrina' (1954): fallback-eval title contains 'sabrina', nfo_score=16.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.8000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 563
+Time deepcompare: 34.003s
+
+    [3] 'Sabrina' (2018): fallback-eval title contains 'sabrina', nfo_score=3.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 513
+Time deepcompare: 32.577s
+
+    [4] 'Sabrina' (2011): skipped in fallback (title contains 'sabrina', but plot too short)
+    [5] 'Simsalabim Sabrina - Freunde für immer' (2002): fallback-eval title contains 'sabrina', nfo_score=1.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 1.0 < llm_candidate_min_score 3.0
+    [6] 'Sabrina verhext Australien' (1999): fallback-eval title contains 'sabrina', nfo_score=3.0
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 519
+Time deepcompare: 29.630s
+
+    [7] 'Sabrina' (2020): fallback-eval title contains 'sabrina', nfo_score=4.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 585
+Time deepcompare: 50.086s
+
+    [8] 'Sabrina und die Zauberhexen' (1996): fallback-eval title contains 'sabrina', nfo_score=1.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 1.0 < llm_candidate_min_score 3.0
+    [9] 'SABRINA' (2019): fallback-eval title contains 'sabrina', nfo_score=4.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 455
+Time deepcompare: 34.347s
+
+    [10] 'Sabrina' (?): fallback-eval title contains 'sabrina', nfo_score=11.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.8000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 432
+Time deepcompare: 38.025s
+
+    [11] 'Sabrina' (?): fallback-eval title contains 'sabrina', nfo_score=11.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.8000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 452
+Time deepcompare: 43.753s
+
+    [12] 'Sabrina' (2020): fallback-eval title contains 'sabrina', nfo_score=3.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.2000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 476
+Time deepcompare: 42.418s
+
+    [13] 'Sabrina' (2022): fallback-eval title contains 'sabrina', nfo_score=11.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=1.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 440
+Time deepcompare: 44.058s
+
+    [14] 'A Nonsense Christmas with Sabrina Carpenter' (2024): fallback-eval title contains 'sabrina', nfo_score=0.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 0.0 < llm_candidate_min_score 3.0
+    [15] 'Sabrina - Verhext in Rom' (1998): fallback-eval title contains 'sabrina', nfo_score=2.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 2.0 < llm_candidate_min_score 3.0
+    [16] 'Goodnight with Sabrina' (1958): skipped in fallback (title contains 'sabrina', but plot too short)
+    [17] 'Bonjour Sabrina' (?): skipped in fallback (title contains 'sabrina', but plot too short)
+    [18] 'Gracias Sabrina' (2024): fallback-eval title contains 'sabrina', nfo_score=2.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 2.0 < llm_candidate_min_score 3.0
+    [19] 'Sabrina Documentary' (2001): fallback-eval title contains 'sabrina', nfo_score=0.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 0.0 < llm_candidate_min_score 3.0
+    [20] 'Sabrina On Stage' (1991): fallback-eval title contains 'sabrina', nfo_score=1.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 1.0 < llm_candidate_min_score 3.0
+    -> Fallback selected best title-contained candidate: 'Sabrina' (1954) with nfo_score=16.5
+CREATE NFO SKIP: C:\avior-go\Python\add_rating\Test\full_scrape\Sabrina.nfo - year difference too large (txt_year=2015, nfo_year=1954, max_abs=4)
+
+Create-missing-nfo summary: created=0, skipped=2, failed=0
+Datum: 2026-06-30 17:05:27
+IGNORED DIRECTORIES CONFIG: c:\avior-go\python\add_rating\ignored_dirs.yaml (2 entries)
+SKIP CREATE NFO: already exists: C:\avior-go\Python\add_rating\Test\full_scrape\Blindgänger.nfo
+CREATE NFO SEARCH TITLES: C:\avior-go\Python\add_rating\Test\full_scrape\Sabrina.mkv - ['Sabrina']
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=2015)
+  Trying: year=2015
+    Search title 'Sabrina' -> 2 raw result(s), 2 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate 364412 llm_plot_sim=0.0
+    -> Filtered candidates: kept=1 titles=[Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=2, skipped_year=0, skipped_abs_year=1, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose' (id=364412) via compare_nfo_with_external...
+      [1] 'Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose' (2015): title_sim=0.22 nfo_score=7.0 (threshold=12.0, mode=low-score-threshold)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 7.0 < threshold 12.0
+  Trying: year=2016
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2014
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Relaxed fallback applied: evaluating 1 raw TMDb candidate(s) (title_sim retained only for ordering, not for filtering) via LLM plot similarity
+    -> Candidate 409486 llm_plot_sim=0.0
+    -> Filtered candidates: kept=1 titles=[Sabrina: Secrets of a Teenage Witch - A Witch and the Werewolf] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=1, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina: Secrets of a Teenage Witch - A Witch and the Werewolf' (id=409486) via compare_nfo_with_external...
+      [1] 'Sabrina: Secrets of a Teenage Witch - A Witch and the Werewolf' (2014): title_sim=0.21 nfo_score=1.5 (threshold=12.0, mode=low-score-threshold)
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 1.5 < llm_candidate_min_score 3.0
+         rejected: nfo_score 1.5 < threshold 12.0
+  Trying: year=2017
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2013
+    Search title 'Sabrina' -> 0 raw result(s), 0 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2018
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Sabrina] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina' (id=503902) via compare_nfo_with_external...
+      [1] 'Sabrina' (2018): title_sim=1.00 nfo_score=3.5 (threshold=12.0, mode=low-score-threshold)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 513
+Time deepcompare: 38.463s
+
+         rejected: nfo_score 3.5 < threshold 12.0
+  Trying: year=2012
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=0 titles=[] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=2, skipped_already_checked=0, dropped_by_cap=0
+    -> No results found
+  Trying: year=2019
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[SABRINA] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'SABRINA' (id=780623) via compare_nfo_with_external...
+      [1] 'SABRINA' (2019): title_sim=1.00 nfo_score=4.5 (threshold=12.0, mode=low-score-threshold)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 4.5 < threshold 12.0
+  Trying: year=2011
+    Search title 'Sabrina' -> 1 raw result(s), 1 new unique candidate(s)
+    -> Filtered candidates: kept=1 titles=[Sabrina] (title_sim>=0.55, year_drift<=1, abs_year<=4); skipped_title=0, skipped_year=0, skipped_abs_year=0, skipped_already_checked=0, dropped_by_cap=0
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      -> Evaluating candidate [1/1]: 'Sabrina' (id=708143) via compare_nfo_with_external...
+      [1] 'Sabrina' (2011): title_sim=1.00 nfo_score=3.5 (threshold=12.0, mode=low-score-threshold)
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Insufficient content in one or both texts
+         rejected: nfo_score 3.5 < threshold 12.0
+RESCRAPE: No suitable match found.
+CREATE NFO FALLBACK: retrying without year filter for title-contained candidates with sufficient plot
+    Search title 'Sabrina' -> 20 raw result(s), 20 new unique candidate(s)
+    [1] 'Sabrina' (1995): fallback-eval title contains 'sabrina', nfo_score=12.5
+         plot-similarity=not-run; explanation=Plot similarity comparison not executed
+    [2] 'Sabrina' (1954): fallback-eval title contains 'sabrina', nfo_score=16.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.8000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 563
+Time deepcompare: 39.185s
+
+    [3] 'Sabrina' (2018): fallback-eval title contains 'sabrina', nfo_score=3.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 513
+Time deepcompare: 40.479s
+
+    [4] 'Sabrina' (2011): skipped in fallback (title contains 'sabrina', but plot too short)
+    [5] 'Simsalabim Sabrina - Freunde für immer' (2002): fallback-eval title contains 'sabrina', nfo_score=1.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 1.0 < llm_candidate_min_score 3.0
+    [6] 'Sabrina verhext Australien' (1999): fallback-eval title contains 'sabrina', nfo_score=3.0
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 519
+Time deepcompare: 41.383s
+
+    [7] 'Sabrina' (2020): fallback-eval title contains 'sabrina', nfo_score=4.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 585
+Time deepcompare: 48.500s
+
+    [8] 'Sabrina und die Zauberhexen' (1996): fallback-eval title contains 'sabrina', nfo_score=1.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 1.0 < llm_candidate_min_score 3.0
+    [9] 'SABRINA' (2019): fallback-eval title contains 'sabrina', nfo_score=4.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 455
+Time deepcompare: 20.007s
+
+    [10] 'Sabrina' (?): fallback-eval title contains 'sabrina', nfo_score=11.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.8000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 432
+Time deepcompare: 16.271s
+
+    [11] 'Sabrina' (?): fallback-eval title contains 'sabrina', nfo_score=11.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.8000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 452
+Time deepcompare: 17.883s
+
+    [12] 'Sabrina' (2020): fallback-eval title contains 'sabrina', nfo_score=3.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=0.2000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 476
+Time deepcompare: 20.927s
+
+    [13] 'Sabrina' (2022): fallback-eval title contains 'sabrina', nfo_score=11.5
+         LLM plot similarity attempted
+         plot-similarity=llm score=1.0000; explanation=Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 440
+Time deepcompare: 16.949s
+
+    [14] 'A Nonsense Christmas with Sabrina Carpenter' (2024): fallback-eval title contains 'sabrina', nfo_score=0.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 0.0 < llm_candidate_min_score 3.0
+    [15] 'Sabrina - Verhext in Rom' (1998): fallback-eval title contains 'sabrina', nfo_score=2.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 2.0 < llm_candidate_min_score 3.0
+    [16] 'Goodnight with Sabrina' (1958): skipped in fallback (title contains 'sabrina', but plot too short)
+    [17] 'Bonjour Sabrina' (?): skipped in fallback (title contains 'sabrina', but plot too short)
+    [18] 'Gracias Sabrina' (2024): fallback-eval title contains 'sabrina', nfo_score=2.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 2.0 < llm_candidate_min_score 3.0
+    [19] 'Sabrina Documentary' (2001): fallback-eval title contains 'sabrina', nfo_score=0.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 0.0 < llm_candidate_min_score 3.0
+    [20] 'Sabrina On Stage' (1991): fallback-eval title contains 'sabrina', nfo_score=1.0
+         plot-similarity=skipped-low-score; explanation=LLM skipped: nfo_score 1.0 < llm_candidate_min_score 3.0
+    -> Fallback selected best title-contained candidate: 'Sabrina' (1954) with nfo_score=16.5
+CREATE NFO SKIP: C:\avior-go\Python\add_rating\Test\full_scrape\Sabrina.nfo - year difference too large (txt_year=2015, nfo_year=1954, max_abs=4)
+
+Create-missing-nfo summary: created=0, skipped=2, failed=0

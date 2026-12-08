@@ -1,0 +1,170 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Kinder meines Bruders</title>
+  <originaltitle>Die Kinder meines Bruders</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.400000</value>
+      <votes>31</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.300000</value>
+      <votes>3</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>Fickle hedonist Eric Steiner lived carefree in Berlin with girl friend Verena, ignoring family, commitment or responsibility. When brother Christoph, a dairy farmer in Sachsen-Anhalt, dies,...</outline>
+  <plot>Fickle hedonist Eric Steiner lived carefree in Berlin with girl friend Verena, ignoring family, commitment or responsibility. When brother Christoph, a dairy farmer in Sachsen-Anhalt, dies, heir Eric wants to sell the unprofitable estate and send Christoph's rebellious kids Nico and Leonie in foster care or state home. Visiting, Verena pushes him to take responsibility and drops her own bomb shell. Finding that a ruthless milk industry cartel drove debt-crushed Christoph to medicinal suicide, Eric declares war, refusing to sell to the bank or EU subsidy-parasitic neighbor Otto, and bonds gradually with his kid cousins.</plot>
+  <tagline />
+  <runtime>88</runtime>
+  <mpaa />
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/s0oqHkYvO8C9fUhxGODnGwT0zxS.jpg">https://image.tmdb.org/t/p/original/s0oqHkYvO8C9fUhxGODnGwT0zxS.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/pTGrjseQkNtt4cTv4nLjgsC56HK.jpg">https://image.tmdb.org/t/p/original/pTGrjseQkNtt4cTv4nLjgsC56HK.jpg</thumb>
+  </fanart>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt5570814</id>
+  <uniqueid type="imdb" default="true">tt5570814</uniqueid>
+  <uniqueid type="tmdb">379277</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Robert Thayenthal</credits>
+  <credits>Josephine von Thayenthal</credits>
+  <director>Ingo Rasper</director>
+  <status />
+  <code />
+  <aired />
+  <studio>Provobis Gesellschaft für Film und Fernsehen</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5298</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>David Rott</name>
+    <role>Eric Steiner</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/qMTp2S7kxrd6UUW9sULdBFt70m4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Max Hegewald</name>
+    <role>Nico Steiner</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTY2MTg0M2UtZWE4NC00YzBjLWI3MDUtZTlkZDVkOTUzYmNkXkEyXkFqcGdeQXVyMTA1ODU1NzE4._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anna Thalbach</name>
+    <role />
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNzBjNDdiZjItYzI1NS00ZWIxLWE0MTctMTE2ZmU1ZTE5NjhjXkEyXkFqcGdeQXVyOTAyMDgxODQ@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Roman Knizka</name>
+    <role />
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/vwMaBe14YucOXmmk6eA4HrqyR1z.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eva Löbau</name>
+    <role>Sandra Kalmus</role>
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTE5MTMyNTA5OV5BMl5BanBnXkFtZTYwOTAzODEz._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Bredin</name>
+    <role />
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/sVgahseYW18JmE7xV5YIdmUYE4L.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Teresa Harder</name>
+    <role />
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/np8lyBE2o8qslarcwb607QbiHiz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Cosima Schroeder</name>
+    <role>Leonie Steiner</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Carmen-Maja Antoni</name>
+    <role>Helga Güntsche</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/mdiwoq1L7qAh1ulvMVbfUA1UsR7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Axel Werner</name>
+    <role />
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/raxK0x4u95rj2HQqBJm34g0HhuZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Uwe Dag Berlin</name>
+    <role />
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/vEqxNaHJB2TbfcVw7kCorhTONbt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Moritz Berg</name>
+    <role />
+    <order>16</order>
+    <thumb>http://image.tmdb.org/t/p/original/x9MJg80S4MNOWgCn9vMQxrsyrEq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Manfred Möck</name>
+    <role>Bankdirektor Melzer</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Patrick von Blume</name>
+    <role />
+    <order>18</order>
+    <thumb>http://image.tmdb.org/t/p/original/dqQOdkfpSwrZ9Tfz7trCQOvzvBV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sezai Arslan</name>
+    <role />
+    <order>21</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2018-09-16 19:54:01</dateadded>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+</movie>

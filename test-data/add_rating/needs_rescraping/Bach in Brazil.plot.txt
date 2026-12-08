@@ -1,0 +1,18 @@
+Datum: 2026-04-27 16:48:42 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+Der frühere Musiklehrer Marten Brückling erhält die überraschende Nachricht, dass er von einem alten Jugendfreund ein Original-Notenblatt von Johann Sebastian Bachs Sohn geerbt hat. Besagter Freund lebte jedoch schon seit einiger Zeit in Brasilien, weswegen Marten persönlich nach Südamerika reisen muss, um das kostbare Stück entgegenzunehmen. Am Ziel angekommen, erhält er das Notenblatt und ist schon fast wieder auf der Heimreise, als ihm sein gesamtes Hab und Gut – mitsamt Papieren und Notenblatt – geklaut wird. Der Einzige, der ihm helfen kann, ist Candido der Deutsch spricht und in einer Jugendstrafanstalt arbeitet. Im Gegenzug soll Marten allerdings den Insassen der Anstalt Musikunterricht geben. Notgedrungen willigt er ein und merkt schon bald, auf welche Freude und Leidenschaft er bei den Kindern stößt.
+______
+
+TXT:
+tragikomödie, brasilien / deutschland 2016|völlig unerwartet erfährt der ehemalige musiklehrer marten brückling von einer erbschaft, die ihm ein einst nach brasilien ausgewanderter jugendfreund hinterlassen hat.|der kleine haken dabei: marten muss die erbschaft, die original-abschrift eines blattes von johann sebastian bach, angefertigt von dessen jüngstem sohn, johann christian bach, persönlich antreten. er zögert, doch seine ex-kollegin marianne überredet ihn zu der reise.|darsteller:|marten brückling - edgar selge|candido - aldri anunciação|marianne grunert - franziska walser|fernando - pablo vinicius|heitor - dhonata augusto|paulo - gean carlos vieira|regie: ansgar ahlers|buch/autor: ansgar ahlers|kamera: jörg widmer|schnitt: barbara hennings|musik: jan doddema|hd-produktion|
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:35.5000
+txt_year: 2016
+nfo_year: 2016
+year_diff: 0.0

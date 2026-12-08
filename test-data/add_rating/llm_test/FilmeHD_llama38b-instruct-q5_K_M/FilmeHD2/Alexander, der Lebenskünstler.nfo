@@ -1,0 +1,180 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Alexander der Lebenskünstler</title>
+  <originaltitle>Alexandre le bienheureux</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.400000</value>
+      <votes>2066</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.700000</value>
+      <votes>111</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Alexander, der Lebenskünstler ist eine französische Komödie aus dem Jahre 1968. Der Film erzählt von Alexander, einem sich abrackernden Bauern, der durch den Tod seiner herrischen Frau, die Möglichkeit erhält, dass Leben in vollen Zügen zu genießen. Doch der Dorfgemeinschaft gefällt Alexandres allzu freiher Lebenstil nicht. Sie versucht ihn mit allerlei Mitteln vom Sinn der Arbeit zu überzeugen.</plot>
+  <tagline />
+  <runtime>95</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/juxZBJW7uc8kMH5CfWwGM99GLYX.jpg">https://image.tmdb.org/t/p/original/juxZBJW7uc8kMH5CfWwGM99GLYX.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/stUkMpjcDViJheeLGJNBnB8optZ.jpg">https://image.tmdb.org/t/p/original/stUkMpjcDViJheeLGJNBnB8optZ.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/ywNPCS21UkEfLAt7sf2bIqz0tKf.jpg">https://image.tmdb.org/t/p/original/ywNPCS21UkEfLAt7sf2bIqz0tKf.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/uIupVWK2ey5bIDGa1u5KGki8oIH.jpg">https://image.tmdb.org/t/p/original/uIupVWK2ey5bIDGa1u5KGki8oIH.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/8p0chBOMP5E10XF2zz7pwX93Iov.jpg">https://image.tmdb.org/t/p/original/8p0chBOMP5E10XF2zz7pwX93Iov.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 6</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0061343</id>
+  <uniqueid type="imdb" default="true">tt0061343</uniqueid>
+  <uniqueid type="tmdb">18628</uniqueid>
+  <genre>Komödie</genre>
+  <country>France</country>
+  <credits>Yves Robert</credits>
+  <credits>Pierre Lévy-Corti</credits>
+  <director>Yves Robert</director>
+  <premiered>1968-02-09</premiered>
+  <year>1968</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Madeleine Films</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=ztNcD3dVfuw</trailer>
+  <actor>
+    <name>Philippe Noiret</name>
+    <role>Alexandre Gartempe</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/13vb0RuOI0t8I1y04pnz81vLptl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Françoise Brion</name>
+    <role>Eliane Gartempe, aka 'La Grande'</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/vkJAMkCiYUbkyhmvI4y4gXBK7qG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marlène Jobert</name>
+    <role>Agathe Bordot</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/qNdptSUnLuWKV0vw0QMdYk5IwBi.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Paul Le Person</name>
+    <role>Sanguin</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/mUY8JZFTEm13KUsMrJFx7ENOaHw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tsilla Chelton</name>
+    <role>Mrs. Bouillot</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/tCxjArgg6JLXPyzxO0njbHKANwu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Léonce Corne</name>
+    <role>Father Lamendin</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/4sqRj4lbGYRcsaOCKBMlr9LQJyA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pierre Richard</name>
+    <role>Colibert</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/s3P7GFbSU60YDwogCgPH8p9hDfj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean Saudray</name>
+    <role>Pinton</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/bEGmiKGu65aMRdQpHQsCsao2EyB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kaly</name>
+    <role>Alexander's dog</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Pierre Barnley</name>
+    <role>the priest</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marcel Bernier</name>
+    <role>Malicorne</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/doPfKEWweUo2EJoHR6qje5gQhf5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bernard Charlan</name>
+    <role>Mayor</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/cliBlAM3Emm3c5RZnTPBJ7lgsHH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Madeleine Damien</name>
+    <role>Mrs. Boisseau</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/hg1aDAihBn7sfwm564KIIhRRjAQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pierre Maguelon</name>
+    <role>Verglandier</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/3EPhvnmFWbN9yF7AfDnPNpLTzo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marie Marc</name>
+    <role>Old mother of 'La Grande'</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Antoinette Moya</name>
+    <role>Angèle Sanguin</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/bLrWYFgNOA6soIGekvpO1c0V0BT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>François Vibert</name>
+    <role>Alexander's stepfather</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/ycKIUNyvw9mgvhUWwXRJR13eulf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean Carmet</name>
+    <role>'La Fringale'</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/dKtbIjEH9FI8Oa55uI5n8BA5qGK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pierre Bellemare</name>
+    <role>Pierre Bellemare  (uncredited)</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/4erDwVH6IgGHjRTJWgAFLTid5pk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marc Dudicourt</name>
+    <role>Mr Tondeur, TV game candidate (uncredited)</role>
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/jhQYysuKt1gFlLgXnzmPnPXHTuw.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-11-11 16:06:49</dateadded>
+  <videostatus>shorter:00:08:51</videostatus>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

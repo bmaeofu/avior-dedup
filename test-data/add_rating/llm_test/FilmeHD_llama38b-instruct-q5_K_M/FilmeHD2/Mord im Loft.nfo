@@ -1,0 +1,258 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>The Loft</title>
+  <originaltitle>The Loft</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.300000</value>
+      <votes>57342</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.428000</value>
+      <votes>1286</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Die fünf verheirateten Männer Chris, Luke, Vincent, Filip und Marty teilen neben ihrer Freundschaft noch etwas anderes: Gemeinsam haben sie sich ein luxuriöses Loft gemietet, das sie für Schäferstündchen mit ihren jeweiligen Geliebten nutzen, natürlich ohne das Wissen ihrer Ehefrauen. Es gibt nur fünf Schlüssel für das Apartment, verteilt auf die Männer, ansonsten hat niemand eine Ahnung von dem geheimen Treffpunkt. Eines Tages liegt die nackte Leiche einer unbekannten Frau in der Wohnung, offenbar als Ergebnis eines bestialischen Mordes. Jeder der Freunde schwört, dass er nichts damit zu tun hat. Doch nach und nach kommt es unter den Fünf zu gegenseitigen Verdächtigungen, den Mord begangen zu haben. Eine brutale Hetzjagd beginnt…</plot>
+  <tagline>Fünf Männer. Fünf Schlüssel. Ein Mord.</tagline>
+  <runtime>108</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/68ItE3ys3mSBTjTA3vPsxoAXusY.jpg">https://image.tmdb.org/t/p/original/68ItE3ys3mSBTjTA3vPsxoAXusY.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/gGkZp6NGSBi2YXfMx8Gkz9qfMsI.jpg">https://image.tmdb.org/t/p/original/gGkZp6NGSBi2YXfMx8Gkz9qfMsI.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/zj0Hyaj4l0paZ9Ls5Y9K3LctZLI.jpg">https://image.tmdb.org/t/p/original/zj0Hyaj4l0paZ9Ls5Y9K3LctZLI.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/6UrNb7sdolnuqxBJ4I8OxTUvTmQ.jpg">https://image.tmdb.org/t/p/original/6UrNb7sdolnuqxBJ4I8OxTUvTmQ.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/msHg4MRKZBcGwIakhMEaYRSdYag.jpg">https://image.tmdb.org/t/p/original/msHg4MRKZBcGwIakhMEaYRSdYag.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/dgNANcemMtCzp7q8nmOBzlR2xVh.jpg">https://image.tmdb.org/t/p/original/dgNANcemMtCzp7q8nmOBzlR2xVh.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1EdDuiM8SoxkRlyyFBH7hThsg1G.jpg">https://image.tmdb.org/t/p/original/1EdDuiM8SoxkRlyyFBH7hThsg1G.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ssoJ8Myx5LhZgBjTkrL8pwc3NB0.jpg">https://image.tmdb.org/t/p/original/ssoJ8Myx5LhZgBjTkrL8pwc3NB0.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/f3yPG9bpmuSjh7UsI5dpH1jETs6.jpg">https://image.tmdb.org/t/p/original/f3yPG9bpmuSjh7UsI5dpH1jETs6.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vIc1Q5Gr67JjX4DwPWQOyqUrxEm.jpg">https://image.tmdb.org/t/p/original/vIc1Q5Gr67JjX4DwPWQOyqUrxEm.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/khaoF3O6QZjL9kozM0eh8LQmP3C.jpg">https://image.tmdb.org/t/p/original/khaoF3O6QZjL9kozM0eh8LQmP3C.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/s3NbXw85vsH8TnvyGWJxtcaRajD.jpg">https://image.tmdb.org/t/p/original/s3NbXw85vsH8TnvyGWJxtcaRajD.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1Em773L5VpZ5yfY6URhFYVkNopf.jpg">https://image.tmdb.org/t/p/original/1Em773L5VpZ5yfY6URhFYVkNopf.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/lz3GLhFctLBkM4tfmz0fbcfN39r.jpg">https://image.tmdb.org/t/p/original/lz3GLhFctLBkM4tfmz0fbcfN39r.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/5Ru6zVNn2u8a5BlQtPpGiDaV6EH.jpg">https://image.tmdb.org/t/p/original/5Ru6zVNn2u8a5BlQtPpGiDaV6EH.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/av4Lqn8D87qoCWRwUayoHE3g6Ch.jpg">https://image.tmdb.org/t/p/original/av4Lqn8D87qoCWRwUayoHE3g6Ch.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/K8dDF9Pxoqg1UECpR5gHYcXa0Q.jpg">https://image.tmdb.org/t/p/original/K8dDF9Pxoqg1UECpR5gHYcXa0Q.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/wOvIYq4tdCpxfcdfvwRjzajDFYn.jpg">https://image.tmdb.org/t/p/original/wOvIYq4tdCpxfcdfvwRjzajDFYn.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/1VVKplZXTgOzP0MF1PbX9Qzn8CA.jpg">https://image.tmdb.org/t/p/original/1VVKplZXTgOzP0MF1PbX9Qzn8CA.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/iEK0kIPFgdMaqcwoyHcakBmVzgk.jpg">https://image.tmdb.org/t/p/original/iEK0kIPFgdMaqcwoyHcakBmVzgk.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/fxUI9yFtWuYEBaKoGAES0kRF1gN.jpg">https://image.tmdb.org/t/p/original/fxUI9yFtWuYEBaKoGAES0kRF1gN.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/anlcLTmrrGpNUMPEKUJZYsHrcfN.jpg">https://image.tmdb.org/t/p/original/anlcLTmrrGpNUMPEKUJZYsHrcfN.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/3xnka9q0Iej4avreZ02aF5Aikjf.jpg">https://image.tmdb.org/t/p/original/3xnka9q0Iej4avreZ02aF5Aikjf.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1850397</id>
+  <uniqueid type="imdb" default="true">tt1850397</uniqueid>
+  <uniqueid type="tmdb">72784</uniqueid>
+  <genre>Thriller</genre>
+  <country>United States of America</country>
+  <credits>Wesley Strick</credits>
+  <credits>Bart De Pauw</credits>
+  <director>Erik Van Looy</director>
+  <premiered>2014-10-14</premiered>
+  <year>2014</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Dark Castle Entertainment</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=MDObmCd3jXk</trailer>
+  <actor>
+    <name>Karl Urban</name>
+    <role>Vincent Stevens</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/bsAnEFgVm5kn8DbBZKfnlLNll89.jpg</thumb>
+  </actor>
+  <actor>
+    <name>James Marsden</name>
+    <role>Chris Vanowen</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/mk142GG0saiSXALY6V4wWcmPROW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Wentworth Miller</name>
+    <role>Luke Seacord</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/js09M98qo6rEyyIlTbRMI6XiZJH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eric Stonestreet</name>
+    <role>Marty Landry</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/lz0m88IjLZ8OcEHU2jhPvubcr7k.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Matthias Schoenaerts</name>
+    <role>Philip Trauner</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/estZOBtDX860B1nbFRtNXt7SbHn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Isabel Lucas</name>
+    <role>Sarah Deakins</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/dxIZvymamZaeJ46HDJ0ldaJmG2v.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rachael Taylor</name>
+    <role>Anne Morris</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/mE5iwD349fQ4BTvwhofLYgkgIfe.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rhona Mitra</name>
+    <role>Allison Vanowen</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/fcNw2EGkmlO0zlFh72KvubMbsjH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Valerie Cruz</name>
+    <role>Barbara Stevens</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/rZxfXxcjxvxquQWFaWvmIbsY9ng.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kali Rocha</name>
+    <role>Mimi Landry</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/iJvZKHbKppjQm4Hh4m4bqyUjY02.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Elaine Cassidy</name>
+    <role>Ellie Seacord</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/4pJCUt9JhraPZ2HJoPxbyrbKy5N.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Margarita Levieva</name>
+    <role>Vicky Fry</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/7rSf7C5oKuvjgEBfe2GVv064Le.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kristin Lehman</name>
+    <role>Detective Huggins</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/solF0MIx48QCtiLeBistP0fpd66.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robert Wisdom</name>
+    <role>Detective Cohagan</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/5fd8CwnL2YpWyq2G9WooejgnKiX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dora Madison</name>
+    <role>Zoe Trauner</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/9YG1Kqrly5e9IeheNBwUUcC9PHA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Laura Cayouette</name>
+    <role>Mrs. Kotkin</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/i9G6af64mD9vOtcJjuenu2cZ3lX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Astrid Coppens</name>
+    <role>Uninterested Girl (uncredited)</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/mQcF5bDIJjpBTSx8d20H1mhPjwg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Leticia Jimenez</name>
+    <role>Bar Slickster Girl</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/4TwS9vjzv9LnkBgYkcZOumpyevf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>William Scharpf</name>
+    <role>Security Guard</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/67q7M76aTf1541f1jEuJoq07rVt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Trace Cheramie</name>
+    <role>Security Guard</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/unyACYoxMDsxbsLeks12MLMtE76.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rhonda Floyd Aguillard</name>
+    <role />
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lauren Alexandra</name>
+    <role />
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/doxi4askWRA8Spi0eJSPNImTI0j.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Monica Rene'e Anderson</name>
+    <role />
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/8WCfHre85DMWy5IvlbYjlI16q5P.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stephanie Claire</name>
+    <role />
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Allyson Leigh Jordan</name>
+    <role />
+    <order>24</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ric Reitz</name>
+    <role>Joel Kotkin</role>
+    <order>25</order>
+    <thumb>https://image.tmdb.org/t/p/original/PILYr8ZQsCop1Yz5UQ1FOeh2h5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Graham Beckel</name>
+    <role>Hiram Fry</role>
+    <order>26</order>
+    <thumb>https://image.tmdb.org/t/p/original/duFny0c11zVA37XG1bHFTNOCvRG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kathy Deitch</name>
+    <role>Dana</role>
+    <order>27</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Cindi Woods</name>
+    <role>Mrs. Fry</role>
+    <order>28</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Barbara Dzikanowice</name>
+    <role>Prostitute</role>
+    <order>29</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-12-14 22:47:03</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:04:11</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>14.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

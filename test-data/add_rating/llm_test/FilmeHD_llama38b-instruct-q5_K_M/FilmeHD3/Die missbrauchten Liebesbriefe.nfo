@@ -1,0 +1,169 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die mißbrauchten Liebesbriefe</title>
+  <originaltitle>Die mißbrauchten Liebesbriefe</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.100000</value>
+      <votes>87</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>While on a longer business trip, a wannabe poet urges his beautiful but more simple wife to answer his overly swollen love letters. With no idea how to respond she forwards the letters to a new young school teacher to use his answ...</plot>
+  <tagline />
+  <runtime>90</runtime>
+  <mpaa />
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/e9mY5Efye3UiZuK5ipM5lcYzwwi.jpg">https://image.tmdb.org/t/p/original/e9mY5Efye3UiZuK5ipM5lcYzwwi.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/jReOaHhqBrIt7g97KBaGRIba52B.jpg">https://image.tmdb.org/t/p/original/jReOaHhqBrIt7g97KBaGRIba52B.jpg</thumb>
+  </fanart>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0032801</id>
+  <uniqueid type="imdb" default="true">tt0032801</uniqueid>
+  <uniqueid type="tmdb">288646</uniqueid>
+  <country>Switzerland</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Horst Budjuhn</credits>
+  <credits>Kurt Guggenheim</credits>
+  <director>Leopold Lindtberg</director>
+  <year>1942</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.333330</aspect>
+        <width>960</width>
+        <height>720</height>
+        <durationinseconds>5400</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>ger</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Heinrich Gretler</name>
+    <role>Schulpfleger</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/351FX8EyAt6yNxW9lNYlKmirDkm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Elsie Attenhofer</name>
+    <role>Anneli</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Paul Hubschmid</name>
+    <role>Wilhelm</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/UHZ6SXP7YkaHRGnA6UZEMgdTyl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anne-Marie Blanc</name>
+    <role>Gritli Störteler</role>
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYzRkNWJmNGQtZmU5Zi00NDExLTgxZDAtMjZjNTgzMGJlMzI3XkEyXkFqcGdeQXVyNTk5NzQ5Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rudolf Bernhard</name>
+    <role>Apotheker /  
+            Pharmacist</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Friedrich Braun</name>
+    <role>Emil</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mathilde Danegger</name>
+    <role>Kätter Ambach</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/GAAMpc2gCfZatFnlz7l1rHx5e3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emil Gerber</name>
+    <role>Beisitzer /  
+            Assessor</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Therese Giehse</name>
+    <role>Marie</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/1tWcLlN2CCZ3f6FaddfVbnbWf7i.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gustav Gnehm</name>
+    <role />
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jakob Guggi</name>
+    <role />
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Emil Gyr</name>
+    <role>Beisitzer /  
+            Assessor</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Emil Hegetschweiler</name>
+    <role>Pfarrer /  
+            Priest</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/9mPKKVllHivZ2xbF6q0ksCFI3YS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hans Kaes</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Rita Liechti</name>
+    <role>Rösli</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2013-07-21 11:40:32</dateadded>
+  <nfo_score>14.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+</movie>

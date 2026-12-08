@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:26 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Die 14.jährige Becky wächst in sehr schwierigen Verhältnissen auf. Alkohol, Gewalt, Missbrauch. Auf niemand ist Verlass, nicht auf die Mutter und auch die beste Freundin Melanie wird komisch, sobald es um Jungs geht. Wir erleben mit Becky, wie schwierig es ist, sich da zu orientieren. Becky verliebt sich in Bente, der mit seinen Eltern in einem schönen Reihenhaus lebt. Becky kann daraus etwas Kraft ziehen, stößt aber auch auf neue Widerstände
+______
+
+TXT:
+die 14-jährige becky lebt gemeinsam mit ihren drei kleinen geschwistern in desolaten familienverhältnissen. ihre mutter ist arbeitslos und trinkt, verbringt den tag rauchend vor dem fernseher. der vater hat die familie schon lange verlassen.
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 2009
+nfo_year: 2009
+year_diff: 0.0
+file_type: log
+recognized_meta_line: Fernsehfilm Deutschland 2009
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

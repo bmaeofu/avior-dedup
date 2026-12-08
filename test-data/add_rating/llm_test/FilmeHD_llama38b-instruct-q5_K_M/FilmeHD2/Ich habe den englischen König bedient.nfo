@@ -1,0 +1,401 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Ich habe den englischen König bedient</title>
+  <originaltitle>Obsluhoval jsem anglického krále</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.300000</value>
+      <votes>8398</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.783000</value>
+      <votes>113</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Prague, Czechoslovakia, during the inter-war period. Jan Dítě, a young and clever waiter who wants to become a millionaire, comes to the conclusion that to achieve his ambitious goal he must be diligent, listen and observe as much as he can, be always discreet and use what he learns to his own advantage; but the turbulent tides of history will continually stand in his way.</plot>
+  <tagline />
+  <runtime>115</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/9PvWIpwftH667uWem0pPl6ZGBWt.jpg">https://image.tmdb.org/t/p/original/9PvWIpwftH667uWem0pPl6ZGBWt.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/kD6gBF9qDJqbIhz8s3mVxpTHP6r.jpg">https://image.tmdb.org/t/p/original/kD6gBF9qDJqbIhz8s3mVxpTHP6r.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/mwuabUjZMSg8ngHScjcKCmFO0jA.jpg">https://image.tmdb.org/t/p/original/mwuabUjZMSg8ngHScjcKCmFO0jA.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/h95fEJ6ujGzhnK7shyPBMwGkS9K.jpg">https://image.tmdb.org/t/p/original/h95fEJ6ujGzhnK7shyPBMwGkS9K.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/wFMt5XqWFJjCWFJNVJBhlmMyRNA.jpg">https://image.tmdb.org/t/p/original/wFMt5XqWFJjCWFJNVJBhlmMyRNA.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/hpPk0pgKXlRdBGVVV3hqYkXCuWF.jpg">https://image.tmdb.org/t/p/original/hpPk0pgKXlRdBGVVV3hqYkXCuWF.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/4KaXWNnW7dVu9Uv4f0g2EDKPsda.jpg">https://image.tmdb.org/t/p/original/4KaXWNnW7dVu9Uv4f0g2EDKPsda.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/y1Q4V1kkovDD4ZwRn9XZITMkVJl.jpg">https://image.tmdb.org/t/p/original/y1Q4V1kkovDD4ZwRn9XZITMkVJl.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/pkXscB3r4vJXmYM9zPsQ9lssc5z.jpg">https://image.tmdb.org/t/p/original/pkXscB3r4vJXmYM9zPsQ9lssc5z.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/aRKckLzlFXmoTOVPhyRg18xURwl.jpg">https://image.tmdb.org/t/p/original/aRKckLzlFXmoTOVPhyRg18xURwl.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/AreTUSpbK6ABo6zoOdzY9yIeG2e.jpg">https://image.tmdb.org/t/p/original/AreTUSpbK6ABo6zoOdzY9yIeG2e.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/fDZlvkxlemrT1nEZzXn5a6d5nF8.jpg">https://image.tmdb.org/t/p/original/fDZlvkxlemrT1nEZzXn5a6d5nF8.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/jRY8AEG7DGIlu1aEWKqpTzhiKhU.jpg">https://image.tmdb.org/t/p/original/jRY8AEG7DGIlu1aEWKqpTzhiKhU.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/uWQNwS7PC3h8mGHH8nRfaHKzTMW.jpg">https://image.tmdb.org/t/p/original/uWQNwS7PC3h8mGHH8nRfaHKzTMW.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/flg6t5YU9QxOtPzqldBCYWZ6qkq.jpg">https://image.tmdb.org/t/p/original/flg6t5YU9QxOtPzqldBCYWZ6qkq.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/1H9pb0uBfqTi2s2Fk18JxUSEEiX.jpg">https://image.tmdb.org/t/p/original/1H9pb0uBfqTi2s2Fk18JxUSEEiX.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/b4XM7oJur3AZkFXSYapnTCURzfx.jpg">https://image.tmdb.org/t/p/original/b4XM7oJur3AZkFXSYapnTCURzfx.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0284363</id>
+  <uniqueid type="imdb" default="true">tt0284363</uniqueid>
+  <uniqueid type="tmdb">12555</uniqueid>
+  <genre>Komödie</genre>
+  <country>Czech Republic</country>
+  <credits>Jiří Menzel</credits>
+  <credits>Bohumil Hrabal</credits>
+  <director>Jiří Menzel</director>
+  <premiered>2007-01-11</premiered>
+  <year>2007</year>
+  <status />
+  <code />
+  <aired />
+  <studio>AQS</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=DcaT75mNwvo</trailer>
+  <actor>
+    <name>Ivan Barnev</name>
+    <role>Jan Dítě</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/6eVZuGv7FplYlZXhWRX0ZaKFWwi.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Oldrich Kaiser</name>
+    <role>Old Jan Dítě</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/dGbXhIqxC8BVkJlL1V276vc9ZcR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Julia Jentsch</name>
+    <role>Líza</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/mjH3KwAOfxS26Ig4GNS2UpLLCUw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marián Labuda</name>
+    <role>Walden</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/7CDDUGjWxLLnG7TCT6uY0Bycs7U.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Milan Lasica</name>
+    <role>Professor</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/1smVXKh7wtvnOzQvCsI8t4Y3lSt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zuzana Fialová</name>
+    <role>Marcela</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/tSqCVm10CdRS7e1oZDQErlmNihc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Martin Huba</name>
+    <role>Maître Skřivánek</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/6FEluG0J8FtSFrWRrHyKyk81uaj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Josef Abrhám</name>
+    <role>Hotel Manager Brandejs</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/fE4oub7zXrbMMgnojf7Z0vFhg9T.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jiří Lábus</name>
+    <role>Prague Golden City Hotel Manager</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/r1rEBKIMmbAKjGP3KQHrrRzlGvK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rudolf Hrusínský</name>
+    <role>Hotel Manager Tichota</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/ir8tHQeqjscG5WYD1mqXYtR3vJK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pavel Nový</name>
+    <role>General</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/it1n1QcNaiq1qNQyyjTt3lcxE34.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jaromír Dulava</name>
+    <role>Waiter Karel</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/3PNClhWwQVpqqDSBYRyZMf5Gcec.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Petra Hřebíčková</name>
+    <role>Jaruška</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/oM003chNg1RmI0tf1yOulz1nEZk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eva Kalcovská</name>
+    <role>Vanda</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Šárka Petruželová</name>
+    <role>Jůlinka</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tonya Graves</name>
+    <role>Emperor of Abyssinia</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/aWGl7eG0AO0il5Qx54VAc5qqCmQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jan Klusák</name>
+    <role>Millionaire #1</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Petr Brukner</name>
+    <role>Millionaire #2</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/8rz8FX26JxhdYdgRzEXnOzzt6Dh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jiří Žák</name>
+    <role>Millionaire #3</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/tT5Ud6IUe3oS7cNU0xNChh9DiMc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tomáš Sechser</name>
+    <role>Millionaire #4</role>
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jaroslav Tomsa</name>
+    <role>Millionaire #5</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Pavel Vondruška</name>
+    <role>Millionaire #6</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/fvbEa4i6uWu7p7B4RpMCUJKTs47.jpg</thumb>
+  </actor>
+  <actor>
+    <name>István Szabó</name>
+    <role>Millionaire #7</role>
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/xoKtSZvgW3rp6YfFzxQk8bhc7nI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Petr Čtvrtníček</name>
+    <role>Bourgeois #1</role>
+    <order>23</order>
+    <thumb>https://image.tmdb.org/t/p/original/s7i96iGSYWyVQ78g4cHOcsnlQRo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ladislav Županič</name>
+    <role>Bourgeois #2</role>
+    <order>24</order>
+    <thumb>https://image.tmdb.org/t/p/original/5SGajQmWprF1ewN2IrLgrKIr3E.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Petr Herrmann</name>
+    <role>Bourgeois #3</role>
+    <order>25</order>
+    <thumb>https://image.tmdb.org/t/p/original/90oCu0IFKvU6HhTgf2Z7Ao1KwtD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Václav Knop</name>
+    <role>Bourgeois #4</role>
+    <order>26</order>
+    <thumb>https://image.tmdb.org/t/p/original/2sLcug7DVLJxucRFdZvoRE6XmQ6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rudolf Jelínek</name>
+    <role>Bourgeois #5</role>
+    <order>27</order>
+    <thumb>https://image.tmdb.org/t/p/original/hexuYF5QRJZRhL9rpqFF9DMiWQs.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Oldrich Vlach</name>
+    <role>Brukner</role>
+    <order>28</order>
+    <thumb>https://image.tmdb.org/t/p/original/mHsjaVRNmRbwj8uk5sLhLkzwTMY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Frantisek Rehák</name>
+    <role>Bieler</role>
+    <order>29</order>
+    <thumb>https://image.tmdb.org/t/p/original/lVXUn5eRI7odH09LHG24J8dWqjs.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Václav Chalupa</name>
+    <role>Hrdlička</role>
+    <order>30</order>
+    <thumb>https://image.tmdb.org/t/p/original/1lDgt4Pl0Hk00G7ltEVlIk13TDM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jiří Knot</name>
+    <role>Weinfurter</role>
+    <order>31</order>
+    <thumb>https://image.tmdb.org/t/p/original/56y4SbTYfupvA28xj7pyFTaSEA7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vlastimil Brabec</name>
+    <role>Wimmer</role>
+    <order>32</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Viktor Tauš</name>
+    <role>Weigel</role>
+    <order>33</order>
+    <thumb>https://image.tmdb.org/t/p/original/daeRxXimppVqnu552xLOGxl3XXG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Naďa Konvalinková</name>
+    <role>Nurse</role>
+    <order>34</order>
+    <thumb>https://image.tmdb.org/t/p/original/51YCLFH4Lyp6lC2CcC5x9xtKDHU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emília Vásáryová</name>
+    <role>Mrs. Rajská</role>
+    <order>35</order>
+    <thumb>https://image.tmdb.org/t/p/original/zv04vLQM3cESlq5Se2nONycVsXa.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zdeněk Maryška</name>
+    <role>German Customer</role>
+    <order>36</order>
+    <thumb>https://image.tmdb.org/t/p/original/abUBax9dWQJJVvBFByBp6LXChMs.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zdeněk Žák</name>
+    <role>Militiaman #1</role>
+    <order>37</order>
+    <thumb>https://image.tmdb.org/t/p/original/bnP92ojtqmImxAIEMwU8ZgOBDAj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Martin Zahálka</name>
+    <role>Militiaman #2</role>
+    <order>38</order>
+    <thumb>https://image.tmdb.org/t/p/original/pp1lEhPXUhsNKqh5F0OaDvBPRZQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marie Málková</name>
+    <role>Hotel Tichota Girl #1</role>
+    <order>39</order>
+    <thumb>https://image.tmdb.org/t/p/original/57eMcLOmHttXicCXVPsSOqVkOne.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dominika Hrzánová</name>
+    <role>Hotel Tichota Girl #2</role>
+    <order>40</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Svatava Hanzl Milková</name>
+    <role>Hotel Tichota Girl #3</role>
+    <order>41</order>
+    <thumb>https://image.tmdb.org/t/p/original/c0xhwIGYhhcPNlbcVOqxSSmXGfT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lucie Štěpánková</name>
+    <role>Hotel Tichota Girl #4</role>
+    <order>42</order>
+    <thumb>https://image.tmdb.org/t/p/original/57vEmy6wGdLzhZJuIj7RRPEgE3b.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anna Tušková</name>
+    <role>Hotel Tichota Girl #5</role>
+    <order>43</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Paulína Janebová</name>
+    <role>Hotel Tichota Girl #6</role>
+    <order>44</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Zuzana Krystynová</name>
+    <role>Hotel Tichota Girl #7</role>
+    <order>45</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Zdeňka Valenová</name>
+    <role>Hotel Tichota Girl #8</role>
+    <order>46</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Vladimir Kulhavy</name>
+    <role>German Doctor</role>
+    <order>47</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Stephan Nobbe</name>
+    <role>German Mayor</role>
+    <order>48</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kristýna Boková</name>
+    <role>Manager #1</role>
+    <order>49</order>
+    <thumb>https://image.tmdb.org/t/p/original/1EECq3tVQyMZt0odAypDx4t7ud2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jana Vránová</name>
+    <role>Manager #2</role>
+    <order>50</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Thomas Zielinski</name>
+    <role>Sanatorium Doctor</role>
+    <order>51</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nikolaj Penev</name>
+    <role>Busboy Ferda</role>
+    <order>52</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Adolf Hitler</name>
+    <role>Self (archive footage)</role>
+    <order>53</order>
+    <thumb>https://image.tmdb.org/t/p/original/n6f81IUSes1a8jTzUIF7rJ5zZnP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marta Ondráčková</name>
+    <role />
+    <order>54</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-10-17 01:15:57</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

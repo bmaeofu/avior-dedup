@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Liebe am Fjord: Das Meer der Frauen</title>
+  <originaltitle>Liebe am Fjord: Das Meer der Frauen</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.900000</value>
+      <votes>12</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.000000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Die bodenständige Kristin ist es gewohnt, alle Fäden in der Hand zu halten. Das gilt für ihr Geschäft ebenso wie für die rebellischen Anflüge ihrer pubertierenden Tochter Ida. Mit dem Auftauchen ihrer jüngeren Schwester Marit gerät diese wohlgeordnete Welt in Gefahr. Kristin hat Ida niemals erzählt, dass Marit Idas leibliche Mutter ist. Bei der Geburt selbst fast noch ein Kind hatte diese ihre Tochter bei Kristin gelassen - und verschwand daraufhin.</plot>
+  <tagline />
+  <runtime>104</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/r5CMxudvmuIdw9HHvt7oVfNVnWI.jpg">http://image.tmdb.org/t/p/original/r5CMxudvmuIdw9HHvt7oVfNVnWI.jpg</thumb>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1685134</id>
+  <uniqueid type="imdb" default="true">tt1685134</uniqueid>
+  <uniqueid type="tmdb">429244</uniqueid>
+  <country>Germany</country>
+  <director>Jörg Grünler</director>
+  <premiered>2010-04-01</premiered>
+  <year>2010</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6289</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Floriane Daniel</name>
+    <role>Kristin Gustavsson</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjA5OTgzNTAxM15BMl5BanBnXkFtZTgwOTA1MDk1MDE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Muriel Baumeister</name>
+    <role>Marit Gustavsson</role>
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYzhmZWJjYTEtZTNiNS00ZWQwLWI5OGYtY2ViZWU1M2ZmMDI5XkEyXkFqcGdeQXVyMTAwMzUyMzUy._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Felix Vörtler</name>
+    <role>Petter Gustavsson</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/6QIOw1URx0SCRXhKsr1K1VGWQ31.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Henriette Confurius</name>
+    <role>Ida Gustavsson</role>
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BM2FiNmMwMTgtNTI1Ny00NmJiLTllMmItN2ZiYzk2NmQzNGMxXkEyXkFqcGdeQXVyMTAwMzUyMzUy._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Henrik Zimmermann</name>
+    <role>Mads Rönning</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nicki von Tempelhoff</name>
+    <role>Fischeinkäufer</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/fDO2dYlj3JhEjpYn44vQ6iBhx6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tina Eschmann</name>
+    <role>Etta</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2012-06-19 17:56:26</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

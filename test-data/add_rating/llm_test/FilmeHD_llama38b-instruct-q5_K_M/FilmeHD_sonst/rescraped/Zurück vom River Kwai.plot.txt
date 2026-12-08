@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:28 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+A group of war prisoners has spilt blood, sweat and tears to construct a bridge over the river Kwai in Thailand. Just when the bridge is ready, an American bomber arrives and destroys it. Camp commander Tanaka wants to set an example and orders that some of the prisoners must be executed. Just in time major Harada arrives with orders that the healthiest prisoners must be transported to Japan by train and boat. A treacherous journey since the allied forces keep a close eye on railroads and practically own the seas. The prisoners are thinking of plans to escape. Meanwhile the American bomber has been shot down and it's pilot, Leyland Crawford, is being rescued by the indigenous people, the Meo. The Meo have formed a resistance group against the Japanese, led by the British colonel Grayson
+______
+
+TXT:
+februar 1945 - indonesischer kriegsschauplatz: ein transport arbeitsfähiger kriegsgefangener via shanghai nach japan wird vorbereitet. interne konflikte, ausbruchsversuche, sabotage und die riskante schiffspassage fordern auf beiden seiten viele opfer. trotzdem gelingt einem australischen marineoffizier, einem britischen stabsarzt und einem amerikanischen piloten die flucht in einem englischen u-boot.
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:14.0000
+txt_year: 1988
+nfo_year: 1989
+year_diff: 1.0
+file_type: log
+recognized_meta_line: Kriegsdrama GB/1988
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united kingdom

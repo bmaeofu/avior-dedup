@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Confession</title>
+  <originaltitle>Confession of a Child of the Century</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.200000</value>
+      <votes>701</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Octave ist jung, schön und verliebt bis er Zeuge der Untreue seiner Geliebten Elise wird. Er ist am Boden zerstört. Unter dem perfiden Einfluss seines Freundes Desgenais wandelt sich seine anfängliche Verzweiflung in Hochmut. Dekadenz wird sein neuer Lebensstil. Zusammen mit Desgenais stürzt sich Octave in ausschweifende Orgien, nimmt keinerlei Rücksicht auf Gefühle. Trotzallem stillt sein neues Leben voller Wollust und Exzess nicht seine Sehnsucht nach wahrer Liebe.  Als Octave hart getroffen durch den Tod seines Vaters aufs Land flüchtet, lernt er die bezaubernde, junge Witwe Brigitte kennen. Diese Begegnung verändert alles. In Octave keimt eine längst verloren geglaubte Sehnsucht auf. Oder behält der fatalistische Desgenais mit seiner These Recht, dass wahre Liebe nicht existiert? Zerrissen zwischen Leidenschaft und Zweifel, Begierde und Eifersucht gerät Octaves Welt immer mehr ins Wanken.</plot>
+  <tagline>Verzweiflung führt zu Dekadenz, Mut führt zu Liebe</tagline>
+  <runtime>112</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/hyv6VFCT4JevjJwJSHW9EfT6qaF.jpg">https://image.tmdb.org/t/p/original/hyv6VFCT4JevjJwJSHW9EfT6qaF.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/zTgStzsPDMYPhElRs5awwH80U3X.jpg">https://image.tmdb.org/t/p/original/zTgStzsPDMYPhElRs5awwH80U3X.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/qXdrAYGDA7ZsKGolSKu9NS9fjKz.jpg">https://image.tmdb.org/t/p/original/qXdrAYGDA7ZsKGolSKu9NS9fjKz.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/35Brlhe6LDxQcbIOfTaoHmgbdVt.jpg">https://image.tmdb.org/t/p/original/35Brlhe6LDxQcbIOfTaoHmgbdVt.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/DBKqxenm0oIiOUPqBSctsDWJfA.jpg">https://image.tmdb.org/t/p/original/DBKqxenm0oIiOUPqBSctsDWJfA.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/wsPZNgajDQyNvQXrfIt19HWl2r9.jpg">https://image.tmdb.org/t/p/original/wsPZNgajDQyNvQXrfIt19HWl2r9.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1865335</id>
+  <uniqueid type="imdb" default="true">tt1865335</uniqueid>
+  <uniqueid type="tmdb">58559</uniqueid>
+  <genre>Drama</genre>
+  <country>France</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Sylvie Verheyde</credits>
+  <credits>Alfred de Musset</credits>
+  <director>Sylvie Verheyde</director>
+  <premiered>2012-08-29</premiered>
+  <year>2012</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Warp Films</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=4dMmv6oBDmI</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>2.184300</aspect>
+        <width>1280</width>
+        <height>586</height>
+        <durationinseconds>6776</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Charlotte Gainsbourg</name>
+    <role>Brigitte</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/54RgTfNxhiTsaZfmCXWYLeZgMlC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pete Doherty</name>
+    <role>Octave</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/xMHR2jOSteb891HD1UMtJiUBhTJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>August Diehl</name>
+    <role>Desgenais</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/y8rg0tEHhqZr9Z6CExe686ytKF9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lily Cole</name>
+    <role>Elise</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/3FMhejoBwtmfkkoS9vgJAxYa7fy.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Volker Bruch</name>
+    <role>Henri Smith</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/vRlIMyCSISdh2d2pdOMQlLyV0ce.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Guillaume Gallienne</name>
+    <role>Mercanson</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/nponKvpwED1CivIY3f2NlQGLWE9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Karole Rocher</name>
+    <role>Marco</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/uMTpHBGEohwGrbOOBaLvHQvHJJS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rhian Rees</name>
+    <role>Madame Levasseur</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/iZQhvk0eXyfRQs9DPwNL45lekBM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joséphine de la Baume</name>
+    <role>Desgenais's Mistress</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/r4IhMoiYFsLIFU1R5ilzFOlrEdO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Julia Schmelzle</name>
+    <role>Maîtresse</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Effi Rabsilber</name>
+    <role>Cantatrice</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Astile Doherty</name>
+    <role>Child</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-06-20 16:18:38</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

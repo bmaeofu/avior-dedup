@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:42 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+A successful Wall Street trader returns to England with her new husband and five-year-old son, but their new start together turns into a nightmare when they move into a country house which contains a terrible secret.
+______
+
+TXT:
+emma ist eine derart erfolgreiche finanzmaklerin an der wall street, dass manche ihrer kollegen schon glauben, sie verfüge möglicherweise über übersinnliche wahrnehmung. dennoch gibt sie ihren job auf, um mit ihrem französischen gatten henri und dem kleinen sohn ein ausladendes landgut in englands süden zu beziehen, das ihr mann erworben hat. als sie erneut schwanger wird, steht sie nah vor dem vermeintlichen perfekten familienglück - wären da nicht diese düsteren vorahnungen ihr neues zuhause betreffend, die sie heimsuchen.
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:11.5000
+txt_year: 2008
+nfo_year: 2010
+year_diff: 2.0
+file_type: log
+recognized_meta_line: Spielfilm Großbritannien 2008
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united kingdom

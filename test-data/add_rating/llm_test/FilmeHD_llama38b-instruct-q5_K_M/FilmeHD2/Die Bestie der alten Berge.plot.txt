@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:13 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der Teufel meuchelt in Gestalt eines Wolfs. Das jedenfalls glauben die Bewohner eines Bergdorfs, das 1764 - 67 von rätselhaften Morden heimgesucht wird. Der mutige Arzt Pierre Rampal ("Michel Vaillant"-Star Sagamore Stévenin) will die Wahrheit herausfinden… Wie der Fantasykinohit "Pakt der Wölfe" basiert auch diese TV-Version auf der Legende um die Bestie von Gévaudan.
+______
+
+TXT:
+im 18. jahrhundert reißt eine serie von morden in einer abgelegenen bergregion des französischen königreichs unter louis xv. nicht ab. die opfer, allesamt kinder und frauen, weisen unerklärliche verletzungen auf. ist es der teufel in gestalt eines wolfes? obwohl die bewohner der gegend von der existenz eines mystischen wesens überzeugt sind, glaubt der arzt pierre rampal, dass mehr dahinter steckt. der junge mediziner macht sich auf die suche nach der wahrheit.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.0000
+txt_year: 2002
+nfo_year: 2003
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Frankreich 2002 (La bête du Gévaudan)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

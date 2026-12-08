@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:55 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Sotiris is a police interrogator. One day he decides to pardon every poor person to whom life has been cruel. Intending to save an innocent soul, he goes as far as to commit a crime. Dora, a lonely cleaning lady who leads a breathless life trying to make ends meet, is the only witness to the crime. Although Sotiris and Dora like each other, love, honesty and justice are anything but easy to combine.
+______
+
+TXT:
+sotiris ist ein vernehmungsspezialist bei der athener polizei. er folgt bei der arbeit seinem ganz eigenen kodex, er will der gerechtigkeit genüge tun. sotiris urteilt nach seinen persönlichen moralischen maßstäben und damit oftmals gegen das gesetz. er zeigt sehr viel verständnis für die verdächtigen, denn seiner ansicht nach hat das leben selbst die meisten zu diesen taten getrieben. im bemühen einen weiteren unschuldig beschuldigten zu retten, tötet er unabsichtlich einen menschen.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:14.5000
+txt_year: 2011
+nfo_year: 2012
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm  Griechenland, 2011 KINOPREMIEREN IM BAYERISCHEN FERNSEHEN
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:greece

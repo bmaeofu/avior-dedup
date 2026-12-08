@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:44 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Auf der Flucht vor dem türkischen Geheimdienst findet eine junge Frau Unterschlupf bei einer politisch engagierten Frau, die ihr sehr ähnlich sieht. Diese Ähnlichkeit nutzen die beiden, um die Überwacher der Frau auszutricksen. Doch letztlich können sie der permanenten Überwachung und Bespitzelung nicht entkommen. Und sie geraten unter Verdacht, einem Terrornetzwerk anzugehören, welches in Istanbul einen Anschlag plant.
+______
+
+TXT:
+auf der flucht vor dem türkischen geheimdienst findet eine junge frau unterschlupf bei einer politisch engagierten frau, die ihr sehr ähnlich sieht. diese ähnlichkeit nutzen die beiden, um die überwacher der frau auszutricksen. doch letztlich können sie der permanenten überwachung und bespitzelung nicht entkommen.|"momê" zeichnet ein düsteres bild der heutigen türkei mit einer atmosphäre von überwachung und angst und zugleich den versuchen, dieser umfassenden bedrückung etwas entgegenzusetzen.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.0000
+txt_year: 2019
+nfo_year: 2020
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Türkei 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:turkey

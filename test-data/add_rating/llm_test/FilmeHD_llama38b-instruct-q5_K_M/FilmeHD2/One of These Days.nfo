@@ -1,0 +1,417 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>One of These Days</title>
+  <originaltitle>One of These Days</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.100000</value>
+      <votes>527</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.900000</value>
+      <votes>11</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>In einer texanischen Kleinstadt verspricht ein jährlicher Ausdauerwettbewerb (Hands On), bei dem ein Pickup-Truck gewonnen werden soll, den Zuschauern spannende Unterhaltung und den Teilnehmern die Chance ihres Lebens, endet aber in einer echten Tragödie.</plot>
+  <tagline>Your fate in the palm of your hands.</tagline>
+  <runtime>111</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/dUVmg8z1wXB23Om3XzLvPXDNNlq.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/y4eVJlTQJItuhAHM0rqIXKoBxPK.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/6EaSpzuJGW2ywbYWSoTDTVNvsPt.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/6smPwaqnQ1remhGveAkmS3i61ib.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/kDM5RsLQj2mRZtN7Y98MZbag4d9.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/fMJiJ2iFBbOOEji3d0lcfQy2fAC.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/j8z2fD72FTZMSy5Z1m20SX7N1jT.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/x7NRgChQWZZN4FH3XmY9DkJQoFs.jpg</thumb>
+  <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/mFYFAirTEgwnF7R1NgpD5S1Qnl2.png</thumb>
+  <fanart>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/1vu5HZC29QvKhbGIgj1RXP5fAB7.jpg">https://image.tmdb.org/t/p/original/1vu5HZC29QvKhbGIgj1RXP5fAB7.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/3yu9OMukuErlYDIa2FbasUdaDq2.jpg">https://image.tmdb.org/t/p/original/3yu9OMukuErlYDIa2FbasUdaDq2.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>665769</id>
+  <uniqueid type="imdb">tt8415728</uniqueid>
+  <uniqueid type="tmdb" default="true">665769</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <country>United States of America</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Bastian Günther</credits>
+  <director>Bastian Günther</director>
+  <premiered>2021-06-17</premiered>
+  <year>2021</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Flare Film</studio>
+  <trailer>plugin://plugin.video.youtube/play/?video_id=iq6aCUU4XMs</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6715</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Carrie Preston</name>
+    <role>Joan Dempsey</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/cxqAk6PaZJ92mb9taka3XlcVlUU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joe Cole</name>
+    <role>Kyle Parson</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/xpgQURiTuAsyvtbytrv7TRmoj7q.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Callie Hernandez</name>
+    <role>Maria Parson</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/doMXlhTAYCy8gH43yYA6m9ymxhd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Cullen Moss</name>
+    <role>Chris</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/zjVvER4Bg4mz38u2JQfLgypYrSP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jesse C. Boyd</name>
+    <role>Kevin</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/r2ACN33XUcMwAQ8oS5ZWAVwdnqJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Devyn A. Tyler</name>
+    <role>Deandra</role>
+    <order>5</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZTMzNDYyNjQtZTEzZi00ZTQ2LTk2YjgtMmZkNjQ2NTczMmU1XkEyXkFqcGdeQXVyNjMwMjE5OTg@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Cory Scott Allen</name>
+    <role>Peter</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/h5mG1ZkXzPHJ08iNf2SqhRwpTkD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lucy Faust</name>
+    <role>Peggy</role>
+    <order>7</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZTA2ZmFlN2QtYWQ2Zi00NTlkLWE0OWMtZjgyZTMzMWQ3YzcwXkEyXkFqcGdeQXVyMjQ1NzYzNzY@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jared Bankens</name>
+    <role>Randy</role>
+    <order>8</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYzZjZTM3ZTYtNGM4Zi00YTdiLThiM2MtOWViNTIwMGExMWExXkEyXkFqcGdeQXVyNDIxMTg4NTg@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lynne Ashe</name>
+    <role>Ruthie</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/cUfEMdv3aQz2L17rnnSSmRpyhXC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Clyde Jones</name>
+    <role>Brian</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Billy Slaughter</name>
+    <role>Officer Schroeder</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/wyKVHwnFodOmNsTgDTcL1GlJzqa.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sam Malone</name>
+    <role>Ronny</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/wLZcQpd8s2tvYKWc88prXkRs8Tf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lara Grice</name>
+    <role>Leslie</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/kDJ5sBQPoMqhSPpLXa0IaQ8Gc0e.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ritchie Montgomery</name>
+    <role>Clint</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/yjbcg32p42Hschjkeytim5yp6dA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Carl Palmer</name>
+    <role>Walter</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Chris Gann</name>
+    <role>Lenny</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/jX73lEGi5TNjordeEEZRKjqGL9x.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gail Cronauer</name>
+    <role>Martha</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/wTLEWlXbkd17gImST3kApddu973.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Douglas M. Griffin</name>
+    <role>Bubba Boudreaux</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/nCq4E6erWLPxC5woxQJu46mqyr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>April Hartman</name>
+    <role>Sam</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/mO8nbLy1asBMWnWwV1DUg4iiFAv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Donna DuPlantier</name>
+    <role>Kathy</role>
+    <order>20</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNGE4OWU5YjItZmE1Yi00YWI3LWFjY2UtZTE3OGI4YjY4Y2U3XkEyXkFqcGdeQXVyNDg3NTcyNQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Susan McPhail</name>
+    <role>Mary</role>
+    <order>21</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNDMwZjg4ZjEtZTQ4NS00ZDE5LWJlNTctZmQyODMyYmYwZGRhXkEyXkFqcGdeQXVyMjMyMjQwODk@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jacinte Blankenship</name>
+    <role>Tyra</role>
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/6UZdl5MU1kTptbCN6J1qktDeh4p.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alexander Biglane</name>
+    <role>Pock</role>
+    <order>23</order>
+    <thumb>https://image.tmdb.org/t/p/original/yiCodHxrmuTaW8L0VSk1KvloDab.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Amy Le</name>
+    <role>Lynn</role>
+    <order>24</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BOGM0NTczYjItOTk0NC00ZmFkLWIzNmItOGQ0NjQzYWQyZDM4XkEyXkFqcGdeQXVyMjMxOTIxMDc@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Armando Leduc</name>
+    <role>Luis</role>
+    <order>25</order>
+    <thumb>https://image.tmdb.org/t/p/original/ebaRBXmbrMfFXLJzvazE5tVv3ZJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jaren Mitchell</name>
+    <role />
+    <order>26</order>
+    <thumb>https://image.tmdb.org/t/p/original/9fTB5oM1BmsuzH1qT17EHkt0Gq1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Krikorian</name>
+    <role>Interviewer</role>
+    <order>27</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Michael Scott</name>
+    <role>Zach</role>
+    <order>28</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jamie Gliddon</name>
+    <role>Officer Stevenson</role>
+    <order>29</order>
+    <thumb>https://image.tmdb.org/t/p/original/iCCJLekwhtcHRubcq4SAKn3LaFK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Idella Johnson</name>
+    <role>Cop</role>
+    <order>30</order>
+    <thumb>https://image.tmdb.org/t/p/original/zsAFH9v0zzkFAqk3jlXfDcjMHJy.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rachel Whitman Groves</name>
+    <role>Ruthie's Friend</role>
+    <order>31</order>
+    <thumb>https://image.tmdb.org/t/p/original/mH8vKDG2XbNfM0Wjc4DsmebOzMt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gretchen Koerner</name>
+    <role>Pat</role>
+    <order>32</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZjA0MmIzNWQtNmYwYS00YzA4LWIwN2YtOTBmNDg3NzgyMzJkXkEyXkFqcGdeQXVyMTE0MTI4MDE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Randy Austin</name>
+    <role>Officer Thorton</role>
+    <order>33</order>
+    <thumb>https://image.tmdb.org/t/p/original/bgpVRMDlJqZXDvugb6yC63BwCoM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ned Yousef</name>
+    <role>Worker #1</role>
+    <order>34</order>
+    <thumb>https://image.tmdb.org/t/p/original/ivOCwpvfxiZJAjJgMDIKKaM61vD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Harrity</name>
+    <role>Richard</role>
+    <order>35</order>
+    <thumb>https://image.tmdb.org/t/p/original/d7obXQKHKIp2y44P9DUu3Xuv0dL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Frankie Smith</name>
+    <role>Employee</role>
+    <order>36</order>
+    <thumb>https://image.tmdb.org/t/p/original/8dz4qSVjAXdCZPysGwOeFtnldgg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jason Edwards</name>
+    <role>Referee 1</role>
+    <order>37</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anthony Michael Frederick</name>
+    <role>Worker 3</role>
+    <order>38</order>
+    <thumb>https://image.tmdb.org/t/p/original/5FO7sAMgsHcpjz4cwPu1cJ0hNcK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Evan Henderson</name>
+    <role>Derek</role>
+    <order>39</order>
+    <thumb>https://image.tmdb.org/t/p/original/AqnzIpGd1McmzxJtondTxlot1kp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Shawn Sanz</name>
+    <role>Ruben</role>
+    <order>40</order>
+    <thumb>https://image.tmdb.org/t/p/original/a089rp09ExJCXwIbRp7aumRR01o.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ray Gaspard</name>
+    <role>Referee 3</role>
+    <order>41</order>
+    <thumb>https://image.tmdb.org/t/p/original/oEcGEacKhr0xvp7qdzlmqjb7Y85.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gerald Brodin</name>
+    <role>Pastor</role>
+    <order>42</order>
+    <thumb>https://image.tmdb.org/t/p/original/bYO249Jbb8efCD1fVaUvuK972mt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Andreanna L. Jenson</name>
+    <role>Dealership Patron</role>
+    <order>43</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mike Young</name>
+    <role>Lynn's Husband</role>
+    <order>44</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Michelle L. Clarke</name>
+    <role>Dealership Patron</role>
+    <order>45</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dee Lucroy Dempsey</name>
+    <role>Ruthie's Church Lady Friend</role>
+    <order>46</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sherri Swanson</name>
+    <role>Martha</role>
+    <order>47</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Michael Howell</name>
+    <role>crowd member</role>
+    <order>48</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Adam Cope</name>
+    <role>Lance</role>
+    <order>49</order>
+    <thumb>https://image.tmdb.org/t/p/original/rRoSeHjzaAJJqsEUsqjzSZXPzF0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gene Bischoff</name>
+    <role>Dealership Patron</role>
+    <order>50</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lane Alexander</name>
+    <role>Cory</role>
+    <order>51</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>David Welch</name>
+    <role>Eddie</role>
+    <order>52</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Christopher Upchurch</name>
+    <role>Supermarket Patron</role>
+    <order>53</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2024-01-25 00:47:29</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:10:59</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

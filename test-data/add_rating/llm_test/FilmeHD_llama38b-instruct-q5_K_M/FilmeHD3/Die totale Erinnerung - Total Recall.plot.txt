@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:21 Requested Deep Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+In ferner Zukunft führt Bauarbeiter Douglas Quaid ein zufriedenes Leben mit seiner attraktiven Ehefrau Lori. Einzig seine immer wiederkehrenden Albträume vom Planeten Mars quälen ihn und so entschließt er sich zu einer virtuellen Reise auf den Roten Planeten. Doch bei der Erinnerungsimplantation geht etwas schief und Quaids Leben ändert sich radikal. Ist er wirklich derjenige, der er zu sein glaubt? Quaid begibt er sich auf die gefährliche Suche nach seiner wahren Identität.
+______
+
+TXT:
+es ist das jahr 2075. der bauarbeiter doug quaid hat eigentlich alles, was zu einem bescheidenen glück gehört: einen sicheren job, eine schöne wohnung und eine liebevolle ehefrau namens lori. |alles wäre bestens, wenn quaid nicht dauernd von träumen gequält würde, in denen er ein ganz anderes leben führt: ein leben auf dem kolonialisierten planeten mars. bald wird klar: quaid ist in wirklichkeit ein agent - und so gerät der vermeintlich harmlose mann in eine tödliche auseinandersetzung um die macht auf dem mars. |usa, 1989|hd-produktion|altersfreigabe: 16|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison
+Score:15.5000
+txt_year: 1989
+nfo_year: 1990
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: USA, 1989
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america

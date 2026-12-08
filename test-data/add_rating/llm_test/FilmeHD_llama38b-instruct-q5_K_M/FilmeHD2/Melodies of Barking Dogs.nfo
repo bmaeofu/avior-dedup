@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Melodies of Barking Dogs</title>
+  <originaltitle>Melodies of Barking Dogs</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>7.000000</value>
+      <votes>1</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>7.100000</value>
+      <votes>32</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Eine Gruppe Jugendlicher verbringt den Abend im Vereinsheim. Einer von ihnen ist Toni. In der stickigen Luft des holzvertäfelten Raumes wird getrunken, einander belauert und sich gegenseitig bloßgestellt, während im Hintergrund Schlager laufen. Als er im Verlauf des Abends ein älteres Paar beim Tanzen beobachtet, beginnt Toni sich zu fragen, was er eigentlich wirklich will ... (Text: arte)</plot>
+  <tagline />
+  <runtime>4</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/bvCx2PscSJuKMC9t02C4YrbWsCY.jpg">https://image.tmdb.org/t/p/original/bvCx2PscSJuKMC9t02C4YrbWsCY.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1vzTN8duwDuuLcyTk0Y5PoYDScW.jpg">https://image.tmdb.org/t/p/original/1vzTN8duwDuuLcyTk0Y5PoYDScW.jpg</thumb>
+  <fanart />
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt34434460</id>
+  <uniqueid type="imdb" default="true">tt34434460</uniqueid>
+  <uniqueid type="tmdb">1274505</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Nicola Jakobi</credits>
+  <director>Daniel Huss</director>
+  <premiered>2024-05-04</premiered>
+  <year>2024</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Filmakademie Baden-Württemberg</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>249</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Elias Maria Burckhardt</name>
+    <role />
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Valentin Oppermann</name>
+    <role />
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/c3JxlSMYETPI3g2MPjPoKhxAHqH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mikke Rasch</name>
+    <role />
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tristán López</name>
+    <role />
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mieke Schymura</name>
+    <role />
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/zxXw2cZfQu45tWWNYcr0KYtfGtF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zlatin Stoychev</name>
+    <role />
+    <order>5</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2024-04-17 18:22:30</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+  <ratings_updated>2026-10-13</ratings_updated>
+</movie>

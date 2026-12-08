@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=21.02.2016 01:04:19
+Channel=SWR BW HD (AC3,deu)
+
+[0]
+Id=47177
+Date=21.02.2016
+Time=01:05:00
+Duration=01:45:00
+Title=Alt-Heidelberg
+Info=Spielfilm Deutschland 1959
+Series=
+Description=Auf Beschluss seines Onkels wird der junge Karl-Heinrich, Erbprinz von Sachsen-Karlsburg, für ein Jahr zum Studium nach Heidelberg geschickt. Nach einer freudlosen Jugend im düster-vornehmen Schloss Karlsburg beginnt für den Prinzen die unbeschwerteste Zeit seines Lebens. Er verliebt sich rettungslos in Käthi, die reizende Tochter seiner Wirtsleute. Doch es ruft die Pflicht: Der Fürst ist schwer erkrankt, und Karl-Heinrich muss zurück, um seine Aufgaben als Erbprinz und künftiger Landesherr zu übernehmen. Zwei Jahre später kommt er noch einmal zu Besuch - aber die frohen Jugendtage und die Liebe sind unwiederbringlich vergangen.|Produziert in HD|[16:9] [H.264] [HD]|[stereo] [deu]|[Dolby Digital 2.0] [deu]|[stereo] [deu]|[Teletext subtitles] [deu]|[DVB subtitles] [deu]|PDC: 21.02. 01:05 (692293)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={685A5242-2723-41A2-9AEC-C04BFEEC95A6}
+
+[Stats]
+Errors=0
+Size=9,25 GB (9931148504 bytes)
+Avr. Datarate=1,538 MB/s
+Device=TeVii DVB-S/S2 Receiver (3)
+

@@ -1,0 +1,17 @@
+Datum: 2026-04-27 16:40:17 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+1914 - Bertrand, Théophile und Gabriel, drei Kindheitsfreunde, ziehen leichtsinnig zur Front, da sie überzeugt davon sind, dass der Krieg nicht lange dauern wird. Sehr schnell weichen die Träume vom schnellen Ruhm vor der rauen Wirklichkeit. Gabriel und seine Freunde erfahren bald vom Schrecken der Schützengräben, des Bluts und des Todes. Jeder versucht inmitten dieser Barbarei zu überleben und trotz der nackten Angst ein gewisses Maß an Menschlichkeit zu bewahren.
+______
+
+TXT:
+
+#####
+
+End of Plot
+
+similarity_score:0.0000
+explanation:Insufficient content in one or both texts
+Score:0.0000
+txt_year: None
+nfo_year: 2015

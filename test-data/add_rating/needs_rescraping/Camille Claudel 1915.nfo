@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Camille Claudel 2012</title>
+    <originaltitle>Camille Claudel 2012</originaltitle>
+    <ratings>
+        </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>Paris im ausgehenden 19. Jahrhundert: Auguste Rodin, genialer Bildhauer der impressionistischen Skulptur, lernt im Alter von 44 Jahren die talentierte 20-jährige Bildhauerin Camille Claudel, Schwester des Lyrikers Paul Claudel, kennen. Rodin und Camille verbindet bald nicht nur die Liebe zur Bildhauerei. Ihre Beziehung zueinander ist von großer Leidenschaft geprägt, und es entsteht eine enge geistige Verwandtschaft, die sich auch in den künstlerischen Produkten beider äußert. Da Rodin unfähig zu bedingungsloser Liebe ist, trennt sich Camille nach 15 Jahren und geht einen eigenen künstlerischen Weg, der gleichzeitig den Versuch eines selbstständigen Lebens als Frau in einer von Männern geprägten Gesellschaft darstellt. Camille erfährt die Leiden der Einsamkeit und zerbricht.</plot>
+    <tagline />
+    <runtime>89</runtime>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/bZWvwcum4mMjqJsWcIaLOhYE3gq.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://assets.fanart.tv/fanart/camille-claudel-657b474062439.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/aNuFvpgWjhsvkHyzg8p2UUMHq6.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/uSHPU1uNIDIUrw0Fsd3nizkEx7b.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/fzCIE53DtMb2jJzXU3mL4JAPjuj.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/qNzxbG7rc5JhpVI5r306k2GTh91.jpg</thumb>
+    <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/9Ipc55lF6z6Bk90TIbyaf8t8Vue.png</thumb>
+    <fanart>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/aNuFvpgWjhsvkHyzg8p2UUMHq6.jpg">https://image.tmdb.org/t/p/original/aNuFvpgWjhsvkHyzg8p2UUMHq6.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/uSHPU1uNIDIUrw0Fsd3nizkEx7b.jpg">https://image.tmdb.org/t/p/original/uSHPU1uNIDIUrw0Fsd3nizkEx7b.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/fzCIE53DtMb2jJzXU3mL4JAPjuj.jpg">https://image.tmdb.org/t/p/original/fzCIE53DtMb2jJzXU3mL4JAPjuj.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/qNzxbG7rc5JhpVI5r306k2GTh91.jpg">https://image.tmdb.org/t/p/original/qNzxbG7rc5JhpVI5r306k2GTh91.jpg</thumb>
+    </fanart>
+    <mpaa>Rated 12</mpaa>
+    <playcount>0</playcount>
+    <lastplayed />
+    <genre>Drama</genre>
+    <uniqueid type="tmdb" default="true">1450943</uniqueid>
+    <genre>Historie</genre>
+    <genre>Liebesfilm</genre>
+    <country>France</country>
+    <tag>biography</tag>
+    <tag>france</tag>
+    <tag>bias</tag>
+    <tag>sculptor</tag>
+    <tag>auguste rodin</tag>
+    <tag>camille claudel</tag>
+    <videoassettitle>Standard Edition</videoassettitle>
+    <videoassetid>40400</videoassetid>
+    <videoassettype>0</videoassettype>
+    <hasvideoversions>false</hasvideoversions>
+    <hasvideoextras>false</hasvideoextras>
+    <isdefaultvideoversion>true</isdefaultvideoversion>
+    <director>Sacha Wolff</director>
+    <director>Samuel Lahu</director>
+    <premiered>2012-01-01</premiered>
+    <year>2012</year>
+    <status />
+    <code />
+    <aired />
+    <studio>DD Productions</studio>
+    <trailer>plugin://plugin.video.youtube/play/?video_id=QNu2M-1ElAQ</trailer>
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>av1</codec>
+                <aspect>2.184300</aspect>
+                <width>1280</width>
+                <height>586</height>
+                <durationinseconds>5388</durationinseconds>
+                <stereomode />
+                <hdrtype />
+            </video>
+            <audio>
+                <codec>opus</codec>
+                <language />
+                <channels>6</channels>
+            </audio>
+            <subtitle>
+                <language />
+            </subtitle>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Bruno Dumont</name>
+        <role>Self</role>
+        <order>0</order>
+        <thumb>http://image.tmdb.org/t/p/original/gvtqHphhlZog9ODTapxAqBrEaBK.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Juliette Binoche</name>
+        <role>Self</role>
+        <order>1</order>
+        <thumb>http://image.tmdb.org/t/p/original/htdZZIroEyJaeHQAUTqokNfkPgl.jpg</thumb>
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2023-07-13 20:21:09</dateadded>
+    <nfo_updated>2026-04-27</nfo_updated>
+    <ratings_status>no ratings found</ratings_status>
+</movie>

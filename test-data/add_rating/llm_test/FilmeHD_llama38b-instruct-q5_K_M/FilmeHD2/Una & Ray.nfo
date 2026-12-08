@@ -1,0 +1,222 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Una und Ray</title>
+  <originaltitle>Una</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.200000</value>
+      <votes>11300</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.100000</value>
+      <votes>235</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Als eines Tages plötzlich die schöne Una in seinem Büro auftaucht, wird Ray ungewollt mit seiner dunklen Vergangenheit konfrontiert. 15 Jahre zuvor verband ihn mit der damals noch minderjährigen Tochter seines Nachbarn eine verbotene Liebesaffäre, für die Ray schließlich verhaftet und verurteilt wurde. Inzwischen hat sich Ray unter anderem Namen ein neues Leben aufgebaut – für Una hingegen scheint die Zeit stillgestanden zu haben. Es folgt eine erbarmungslose Aufarbeitung längst begrabener Erinnerungen mit fatalen Konsequenzen.</plot>
+  <tagline>Absence makes the hurt grow stronger</tagline>
+  <runtime>94</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/uLAjYQurAJQUlztijp9JUVPIvOE.jpg">https://image.tmdb.org/t/p/original/uLAjYQurAJQUlztijp9JUVPIvOE.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/jpajq3ELDI85yEQk6Wx7VAnwZDm.jpg">https://image.tmdb.org/t/p/original/jpajq3ELDI85yEQk6Wx7VAnwZDm.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/xvEhxYOHf7eKzLWeorlyrg3Dpru.jpg">https://image.tmdb.org/t/p/original/xvEhxYOHf7eKzLWeorlyrg3Dpru.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/pDptJ4eYj4oUmckfVyR7kzg8bzG.jpg">https://image.tmdb.org/t/p/original/pDptJ4eYj4oUmckfVyR7kzg8bzG.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/A5ILvgXfcjvx3TRvQOtLE0OlZ5W.jpg">https://image.tmdb.org/t/p/original/A5ILvgXfcjvx3TRvQOtLE0OlZ5W.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/9nCCgkFMHbaOReLSPk4BO04dviA.jpg">https://image.tmdb.org/t/p/original/9nCCgkFMHbaOReLSPk4BO04dviA.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/6S0VHg2TaQ6D286rhSNp4yz49FP.jpg">https://image.tmdb.org/t/p/original/6S0VHg2TaQ6D286rhSNp4yz49FP.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/nFSfoT2kVLnAxVNpyjzp33eueJp.jpg">https://image.tmdb.org/t/p/original/nFSfoT2kVLnAxVNpyjzp33eueJp.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/dk1huqA3VUUFS2JFc8Wtiyh14gr.jpg">https://image.tmdb.org/t/p/original/dk1huqA3VUUFS2JFc8Wtiyh14gr.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/cRDqaY2K5C2zJp4Ze5QavWer5oR.jpg">https://image.tmdb.org/t/p/original/cRDqaY2K5C2zJp4Ze5QavWer5oR.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/bdzetczRaIU5flrBxharIrfQAR7.jpg">https://image.tmdb.org/t/p/original/bdzetczRaIU5flrBxharIrfQAR7.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/mjJbA6DP9l2GC4LnsplvGhIUDA0.jpg">https://image.tmdb.org/t/p/original/mjJbA6DP9l2GC4LnsplvGhIUDA0.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/1oHR7imq6BXziseHjXKW4vvqzvY.jpg">https://image.tmdb.org/t/p/original/1oHR7imq6BXziseHjXKW4vvqzvY.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/rEnptPvvIyRg8dEmtCJIq89bxJU.jpg">https://image.tmdb.org/t/p/original/rEnptPvvIyRg8dEmtCJIq89bxJU.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/hnGM7h5pCdLFgGqg9KOrdyt5QI3.jpg">https://image.tmdb.org/t/p/original/hnGM7h5pCdLFgGqg9KOrdyt5QI3.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/cmSMQ1Es9rAb5iBR3JGRdqoKnDR.jpg">https://image.tmdb.org/t/p/original/cmSMQ1Es9rAb5iBR3JGRdqoKnDR.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/b7Zakdg8IEE0MyMZPmjKCH0geEv.jpg">https://image.tmdb.org/t/p/original/b7Zakdg8IEE0MyMZPmjKCH0geEv.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/jxou6LP6qesyaoVOgzbnYlEGclb.jpg">https://image.tmdb.org/t/p/original/jxou6LP6qesyaoVOgzbnYlEGclb.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt2315582</id>
+  <uniqueid type="imdb" default="true">tt2315582</uniqueid>
+  <uniqueid type="tmdb">301334</uniqueid>
+  <genre>Drama</genre>
+  <genre>Thriller</genre>
+  <country>Canada</country>
+  <credits>David Harrower</credits>
+  <director>Benedict Andrews</director>
+  <premiered>2017-03-30</premiered>
+  <year>2017</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Jean Doumanian Productions</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=9kaNSSEEjT8</trailer>
+  <actor>
+    <name>Rooney Mara</name>
+    <role>Una Spencer</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/zT6UyHFHEQ9RcKykplWCycKBnoS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ben Mendelsohn</name>
+    <role>Ray Brooks</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/pA9mu9D2IolVA0v2Yo0tJm6uUyI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Riz Ahmed</name>
+    <role>Scott</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/1uP9RaX7BGVx7XGTEmwObBJJzsC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Indira Varma</name>
+    <role>Sonia</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/iNplVZNqPkOXc4gGwTX3kyo3ykO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tara Fitzgerald</name>
+    <role>Andrea</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/iHUWICdusPNhqvZATGCuFfruW5a.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tobias Menzies</name>
+    <role>Mark</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/7Hj0igiFVkX8R5TUNSL3dezkkP0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Poppy Corby-Tuech</name>
+    <role>Poppy</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/6RIIeDFNIq72Cp3U0CCnKLHjkDe.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Isobelle Molloy</name>
+    <role>Holly</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/j3A0Q6yK820mzFSuk5ZeyIrtPsZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Natasha Little</name>
+    <role>Yvonne</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/hdgwb1zwtvcRjNiqIdSx0mnc0iU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ciarán McMenamin</name>
+    <role>John</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/uZpVsgakGSpm9Lg3ICgSRXHPcqR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Shields</name>
+    <role>Joe</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/k7E0Pctzyx1ML8M9nnxVhnKIFtz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sophie Stanton</name>
+    <role>Carol</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/5nU4V49LKNKOQ19FJEmBfmg9pMl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sydney Wade</name>
+    <role>Amy</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/o0GzQ3duqCuuovogCVGHlgGTeMe.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Grainne Keenan</name>
+    <role>Jenny</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/qnYrRoNtwZcgKIPR7eAAo1m7ucm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ruby Stokes</name>
+    <role>Young Una</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/82itS42KR0RisdZNRemnGuKowIe.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emilee Roscamp</name>
+    <role>Emma</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/sPUDlqCBiLUtsmGVc8byQnM8G1w.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dan Ball</name>
+    <role>Nick</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Xanthe Gibson</name>
+    <role>Leah</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/utftynZ0GuOTMb3LbKpxjfZYivR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jessica Jean Harland Stubbs</name>
+    <role>Jade</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/shCBFKhAnMNKvppdh0GFeYj6Sbn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Katie Money</name>
+    <role>Gemma</role>
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alexander Bracq</name>
+    <role>Packing Staff</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Richard Cunningham</name>
+    <role>Prosecutor</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/stgJnWTXWo79HCJf9FtDPwlHiCH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Madeleine Brolly</name>
+    <role>Courtroom Clerk</role>
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/yQ2pwIFi8CBH4X1eK4bUGiaFB5p.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Barney White</name>
+    <role>Policeman 1</role>
+    <order>23</order>
+    <thumb>https://image.tmdb.org/t/p/original/a43kmXK330UTPGRDEBjTglRsr3B.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Brett Allen</name>
+    <role>Policeman 2</role>
+    <order>24</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-09-19 00:46:20</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>14.17</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

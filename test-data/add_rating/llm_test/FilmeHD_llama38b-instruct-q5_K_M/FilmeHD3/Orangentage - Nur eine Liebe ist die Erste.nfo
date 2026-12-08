@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Orangentage</title>
+  <originaltitle>Orangentage</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.800000</value>
+      <votes>73</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>3.700000</value>
+      <votes>3</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der heranwachsende Darek lebt mit seinem Vater und seiner jüngeren Schwester in einem Dorf im tschechisch-deutsch-polnischen Grenzgebiet. Der Tod seiner Mutter bedeutet eine schlagartige Veränderung für ihn: es ist, als ob aus seinem Farbspektrum die hellen Töne verschwunden wären. Er hat mehr Verantwortung, aber auch mehr Freiheiten.</plot>
+  <tagline>Nur eine Liebe ist die Erste</tagline>
+  <runtime>90</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/xHoSZ0fjO34cKBlKsh32DN3LpGh.jpg">https://image.tmdb.org/t/p/original/xHoSZ0fjO34cKBlKsh32DN3LpGh.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/q9B72fruit6hOq6U8SaV49cVFrz.jpg">https://image.tmdb.org/t/p/original/q9B72fruit6hOq6U8SaV49cVFrz.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/a8TSHjp22iuHAMz41bOnqjMrCat.jpg">https://image.tmdb.org/t/p/original/a8TSHjp22iuHAMz41bOnqjMrCat.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/6ukqfeIwjQt9N6OfIGQKwRkkP7w.jpg">https://image.tmdb.org/t/p/original/6ukqfeIwjQt9N6OfIGQKwRkkP7w.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/2xXXcsqwmNdDrIsfMXCB9EZ8VJT.jpg">https://image.tmdb.org/t/p/original/2xXXcsqwmNdDrIsfMXCB9EZ8VJT.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/qcdOYPaGquwDLO0FjdD5yhuplkE.jpg">https://image.tmdb.org/t/p/original/qcdOYPaGquwDLO0FjdD5yhuplkE.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/6iMjMTXYeGoh9k10Bq3WbpOzMMQ.jpg">https://image.tmdb.org/t/p/original/6iMjMTXYeGoh9k10Bq3WbpOzMMQ.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/nvauRFRFMLH63TG4EOt4LK6MiNE.jpg">https://image.tmdb.org/t/p/original/nvauRFRFMLH63TG4EOt4LK6MiNE.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/mGUR3RAxPdT8oXUe9kTQgcrMEPO.jpg">https://image.tmdb.org/t/p/original/mGUR3RAxPdT8oXUe9kTQgcrMEPO.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/zF2SEKWtJThiRyDSGGZAMlx3ABm.jpg">https://image.tmdb.org/t/p/original/zF2SEKWtJThiRyDSGGZAMlx3ABm.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/ZPj1wblG7PwvO5gqsZA86LN9jx.jpg">https://image.tmdb.org/t/p/original/ZPj1wblG7PwvO5gqsZA86LN9jx.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/9WyMozdc7EsuAymAoL7UvwqKfyu.jpg">https://image.tmdb.org/t/p/original/9WyMozdc7EsuAymAoL7UvwqKfyu.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/AsRKQsULTRwjvI9udve12F22lSu.jpg">https://image.tmdb.org/t/p/original/AsRKQsULTRwjvI9udve12F22lSu.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/itFKolLe32mlu1A2TsjDfcemUWZ.jpg">https://image.tmdb.org/t/p/original/itFKolLe32mlu1A2TsjDfcemUWZ.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/wzHAboGKSLCvCT5Qeyvt9oV8cb3.jpg">https://image.tmdb.org/t/p/original/wzHAboGKSLCvCT5Qeyvt9oV8cb3.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/qJeofcQKjbI0m5MZQITGbjquL0Q.jpg">https://image.tmdb.org/t/p/original/qJeofcQKjbI0m5MZQITGbjquL0Q.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/pdH3gNff4HqNk55yCK344QvHQAW.jpg">https://image.tmdb.org/t/p/original/pdH3gNff4HqNk55yCK344QvHQAW.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/2KXabO9sMyeCz0bvjkpoimTBV3.jpg">https://image.tmdb.org/t/p/original/2KXabO9sMyeCz0bvjkpoimTBV3.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/49cCBODypolnGpYt9xJqCjosYOl.jpg">https://image.tmdb.org/t/p/original/49cCBODypolnGpYt9xJqCjosYOl.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/kEg5A0WsGLKUR0rbByITj5IOxGD.jpg">https://image.tmdb.org/t/p/original/kEg5A0WsGLKUR0rbByITj5IOxGD.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/6Ld3SFvlZYFgfHamN4w6fe2AzVn.jpg">https://image.tmdb.org/t/p/original/6Ld3SFvlZYFgfHamN4w6fe2AzVn.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/g2JDU3lYUSakSv7CucCNSz0Xq3c.jpg">https://image.tmdb.org/t/p/original/g2JDU3lYUSakSv7CucCNSz0Xq3c.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 0</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt9258012</id>
+  <uniqueid type="imdb" default="true">tt9258012</uniqueid>
+  <uniqueid type="tmdb">603538</uniqueid>
+  <genre>Drama</genre>
+  <genre>Liebesfilm</genre>
+  <country>Czech Republic</country>
+  <credits>Iva Procházková</credits>
+  <credits>Iva Procházková</credits>
+  <director>Ivan Pokorný</director>
+  <premiered>2019-05-30</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Daniel Severa Production</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=bkSiTaBWcaM</trailer>
+  <actor>
+    <name>Tomáš Dalecký</name>
+    <role>Darek</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/543HQmsL7sDnneZmTACQGxxL7RZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emilie Neumeister</name>
+    <role>Hanna</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/teoSueSS5v2skVxQMFuFVARLPSD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hana Bartoňová</name>
+    <role>Ema</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Stanislav Majer</name>
+    <role>Darek's Father</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/g7F6qxCFDVXuAFq9nyy6AmWCWqx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Steffen Groth</name>
+    <role>Uli</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/aCnDc7h32pjENQiJJULLyc0VJ0d.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ewa Farna</name>
+    <role>Marta</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/hbRr6JkpArEGPLvzZFs9vwxioqy.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Leoš Noha</name>
+    <role>Havlik</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/aaoGCWdwkvoDJNr92rwivU1gMOT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eva Sakálová</name>
+    <role>Darek's Mother</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/i3miLGnGLSp3KzScL5B4nUS8Kf9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anton Petzold</name>
+    <role>Jonas</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/jvCs7y3tUfMRTsHmMjUSIPneIj2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jakub Čech</name>
+    <role>Hugo</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Petra Bučková</name>
+    <role>Mrs. Kočí</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/q5m7IS3Ai9XQT0SmTkq2W56AXXN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tobiáš Pěkný</name>
+    <role>Younger Darek</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Michal Sikora</name>
+    <role>Roman</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Elizaveta Maximová</name>
+    <role>Teacher</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/xupNgaaSAECz17MyuxE7Zw7PU6D.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-08-13 11:57:59</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <videostatus>shorter:00:03:52</videostatus>
+  <nfo_score>17.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

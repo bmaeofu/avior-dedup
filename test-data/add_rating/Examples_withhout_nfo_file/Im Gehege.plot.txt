@@ -1,0 +1,18 @@
+Datum: 2026-04-27 16:48:42 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+deutschland, 2008|die tierärztin tanja führt mit ihrem mann paul ein beschauliches leben in der provinz, bis ein tragischer unfall alles verändert. paul überfährt versehentlich einen mann und begeht fahrerflucht. während tanja versucht, die tat zu decken, verstrickt sich das paar in einem netz aus lügen und gegenseitigem misstrauen, das ihre existenz und moral auf eine harte probe stellt.
+______
+
+TXT:
+deutschland, 2008|die tierärztin tanja führt mit ihrem mann paul ein beschauliches leben in der provinz, bis ein tragischer unfall alles verändert. paul überfährt versehentlich einen mann und begeht fahrerflucht. während tanja versucht, die tat zu decken, verstrickt sich das paar in einem netz aus lügen und gegenseitigem misstrauen, das ihre existenz und moral auf eine harte probe stellt.
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:13.5000
+txt_year: 2008
+nfo_year: 2008
+year_diff: 0.0

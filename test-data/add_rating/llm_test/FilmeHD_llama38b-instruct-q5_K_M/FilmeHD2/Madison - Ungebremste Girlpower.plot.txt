@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:37 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Madison ist 12 und schon eine richtige Radrennfahrerin. Doch die ehrgeizige Sportlerin wird auf den Boden der Tatsachen geholt, als sie von einem sehr wichtigen Trainingscamp ausgeschlossen wird. Als ihr Vater Wind davon bekommt, ist er rasend vor Wut, schließlich ist er selbst ein international bekannter Radprofi und seine Tochter soll ihm einmal in nichts nachstehen. Anders als vorgesehen, steht Madison nun ein sehr langweiliger Sommer mit ihrer Mutter Katharina in den Bergen Tirols bevor. Als sie dann auch noch das Rennrad an den Nagel und auf ein Mountainbike umsatteln soll, scheint für Madison der Sommer endgültig gelaufen. Es dauert aber nicht lange und Madison findet mit Vicky, Jo und Luggi Verbündete, eigentlich sind es sogar die ersten richtigen Freunde, die sie je hatte.
+______
+
+TXT:
+als die ehrgeizige rennradfahrerin madison wegen einer dummheit aus dem trainingscamp fliegt, versteckt sie sich bei ihrer mutter, die in tirol urlaub macht. zum ersten mal kann madison ohne druck alle freiheiten genießen. doch dann kommt ihr vater, gefeierter radprofi, um seine tochter zurückzuholen. madison muss sich entscheiden.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:14.5000
+txt_year: 2019
+nfo_year: 2020
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland/Österreich 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:austria, germany

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:16 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Philippe, ein charmanter, aber eher traditionell eingestellter Orthopäde, beginnt eine Beziehung mit der deutlich jüngeren Carole. Sie ist in ihren Vierzigern, Mutter von zwei Teenagern und hat sich vor Kurzem von ihrem Mann getrennt. Um die Gunst der Kinder zu gewinnen, macht Philippe einen Deal mit dem Stiefsohn in spe: Wenn Julien sein Abitur schafft, darf er das Urlaubsziel bestimmen. Et voilà: Mit dem Abi in der Tasche geht es auf nach Ibiza! Dort erwartet Philippe der erste Schock – Drogendealer an jeder Ecke, dröhnende Beats und überall Party. Doch Philippe lässt sich nicht unterkriegen und versucht alles, um von Caroles Kindern akzeptiert zu werden. Im wahrsten Sinne ein Urlaub mit Folgen.
+______
+
+TXT:
+ausstrahlung auch im französischen originalton ||* philippe, ein charmanter, eher traditionell eingestellter orthopäde, beginnt eine beziehung mit der deutlich jüngeren carole. sie ist in ihren vierzigern, mutter von zwei teenagern und hat sich vor kurzem von ihrem mann getrennt. um die gunst der kinder zu gewinnen, macht philippe einen deal mit dem stiefsohn in spe: wenn julien sein abitur schafft, darf er das urlaubsziel bestimmen.|die spritzige sommerkomödie zeigt, wie eine patchworkfamilie vor der traumhaften kulisse ibizas zueinander findet.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.5000
+txt_year: 2019
+nfo_year: 2019
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 2019 (Ibiza)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

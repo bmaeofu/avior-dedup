@@ -1,0 +1,166 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Auferstehen</title>
+  <originaltitle>La Prière</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.700000</value>
+      <votes>1204</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.400000</value>
+      <votes>87</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der 22-jährige Thomas ist drogensüchtig. Um seine Heroinabhängigkeit zu überwinden, tritt er einer katholischen Gemeinschaft bei, die aus ehemaligen Süchtigen besteht. Das Konzept ist radikal: keine Drogen, keine Zigaretten, kein Alkohol, kein Fernsehen und vor allem kein Kontakt zur Außenwelt. Anfänglich ist Thomas noch voller Zorn, entdeckt aber während dieser Zeit die Liebe und den Glauben.</plot>
+  <tagline />
+  <runtime>102</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/lHR5N9g19MjoiJF1UAtVOgNVMZd.jpg">https://image.tmdb.org/t/p/original/lHR5N9g19MjoiJF1UAtVOgNVMZd.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/2YjUy0HoZ8LqLi8zq0oBUHuSKZ3.jpg">https://image.tmdb.org/t/p/original/2YjUy0HoZ8LqLi8zq0oBUHuSKZ3.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/msrxAOkrkMGM5pyIdnJ4ngORWFa.jpg">https://image.tmdb.org/t/p/original/msrxAOkrkMGM5pyIdnJ4ngORWFa.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/zcCYT10LHkRTjm2XarwF6HlIfdE.jpg">https://image.tmdb.org/t/p/original/zcCYT10LHkRTjm2XarwF6HlIfdE.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 15</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt7839456</id>
+  <uniqueid type="imdb" default="true">tt7839456</uniqueid>
+  <uniqueid type="tmdb">499086</uniqueid>
+  <genre>Drama</genre>
+  <country>France</country>
+  <credits>Cédric Kahn</credits>
+  <credits>Samuel Doux</credits>
+  <credits>Fanny Burdino</credits>
+  <director>Cédric Kahn</director>
+  <premiered>2018-03-21</premiered>
+  <year>2018</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Les films du Worso</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=BEvaqZoOhIc</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6149</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Anthony Bajon</name>
+    <role>Thomas</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/mJKDc85hzgkVmpz9we1ingnTpiR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Damien Chapelle</name>
+    <role>Pierre</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/djuyCmp6QldjoDNoX0SuO8dyYpd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Àlex Brendemühl</name>
+    <role>Marco</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/imQGzQ6HSoBVqfvIB0nLmhVmkNz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Louise Grinberg</name>
+    <role>Sybille</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/6HNmn0tLO3O42i3kBFtkQslrjYG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hanna Schygulla</name>
+    <role>Sister Myriam</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/xi6QwN1CjTHfNOhcnsENMhAatxu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Magne-Håvard Brekke</name>
+    <role>Olivier</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/uFXdkJscWdSvTkiDeJedQIvTmWc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Davide Campagna</name>
+    <role>Luciano</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/ge41uVMdqwNlS82zcX4YWxCnEGP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maïté Maillé</name>
+    <role>Agnès</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/i4hhU0XWOtrKSsXl2pYckxy8GbX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Antoine Amblard</name>
+    <role />
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Colin Bates</name>
+    <role />
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/2DPLA5o6ugweovd0fvdwhr8erZy.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Iñaki Aguirre</name>
+    <role />
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Stefan Crepon</name>
+    <role />
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/pEhRxeFhLR1iVyYBMkHijkLZ3xN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anto Mela</name>
+    <role />
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/vQwaYBV0q9ehqfmTLkr28vNNbEG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Massimo Riggi</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Raphaël Liot</name>
+    <role />
+    <order>14</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-02-23 05:50:35</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

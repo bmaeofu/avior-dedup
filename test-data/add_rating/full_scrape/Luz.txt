@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=07.08.2022 03:21:11
+Channel=arte HD (deu)
+
+[0]
+Id=19103
+Date=07.08.2022
+Time=03:20:00
+Duration=00:30:00
+Title=Luz
+Info=Spielfilm Deutschland 2020
+Description=Die 25-jährige Kolumbianerin Luz erhält eine lukrative Arbeitsstelle als Hausmädchen bei einem Diplomatenehepaar im fernen Deutschland. Endlich wird sie genügend Geld verdienen, um die Ausbildung ihrer beiden Brüder und die medizinische Versorgung ihrer Mutter in Bogotá zu finanzieren.|In Berlin wird Luz von der sehr förmlich wirkenden Hausherrin Maria in Empfang genommen und in die Räumlichkeiten und ihre Arbeit eingewiesen. Dabei erfährt sie, dass es noch eine weitere Haushälterin gibt, Alba. Später führt der Botschafter Arthur ein erstes Gespräch mit seiner neuen Hausangestellten.||[16:9] [OA] [SUB] [12+]   [PDC 07.08. 03:20]
+Charset=255
+Content=112
+MinimumAge=12
+TimerID={237E6733-A95F-434E-8352-84BB3D90E098}
+
+[Stats]
+Errors=0
+Size=2,09 GB (2239454684 bytes)
+Avr. Datarate=1,234 MB/s
+Device=Digital Devices DVB-S2X Tuner 4 (4)
+

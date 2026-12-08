@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Tage die bleiben</title>
+    <originaltitle>Tage die bleiben</originaltitle>
+    <ratings>
+        <rating name="themoviedb" max="10">
+            <value>5.000000</value>
+            <votes>6</votes>
+        </rating>
+        <rating name="imdb" max="10" default="true">
+            <value>6.700000</value>
+            <votes>127</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>Ein Verkehrsunfall hat Andrea Dewenter, die gerade erst als Buchautorin reüssierte, das Leben gekostet. Ihr schockierter Mann Christian sah das Unglück mit an und trauert fassungslos, obwohl beide Affären pflegten und sich schon lange nichts mehr zu sagen hatten. Mit der Heimkehr des erwachsenen Sohnes Lars beginnen für ihn und die pubertierende Tochter Elaine ausgesprochen schwierige Tage, in denen sie die Beerdigung organisieren müssen. Feindseligkeiten, Vorwürfe und Wutausbrüche belasten die entfremdete Restfamilie, die sich kaum ihrer Trauer stellen kann.</plot>
+    <tagline />
+    <runtime>101</runtime>
+    <mpaa />
+    <playcount>0</playcount>
+    <lastplayed />
+    <uniqueid type="tmdb" default="true">193473</uniqueid>
+    <uniqueid type="imdb">tt1609483</uniqueid>
+    <premiered>2012-01-10</premiered>
+    <year>2012</year>
+    <genre>Drama</genre>
+    <genre>Familie</genre>
+    <country>Germany</country>
+    <credits>Lea Schmidbauer</credits>
+    <credits>Pia Strietmann</credits>
+    <director>Pia Strietmann</director>
+    <status />
+    <code />
+    <aired />
+    <studio />
+    <trailer />
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec />
+                <aspect />
+                <width />
+                <height />
+                <durationinseconds />
+            </video>
+            <audio>
+                <codec />
+                <language />
+                <channels />
+            </audio>
+            <subtitle>
+                <language />
+            </subtitle>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Götz Schubert</name>
+        <role>Christian Dewenter</role>
+        <order>0</order>
+        <thumb>http://image.tmdb.org/t/p/original/rHeZ6L1XkBDHSdQS4Ilj8N0KQjg.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Max Riemelt</name>
+        <role>Lars Dewenter</role>
+        <order>1</order>
+        <thumb>http://image.tmdb.org/t/p/original/qFwwLIafzvRfytWnphxYMg2RLvU.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Mathilde Bundschuh</name>
+        <role>Elaine Dewenter</role>
+        <order>2</order>
+        <thumb>http://image.tmdb.org/t/p/original/uR9gn0qIwPl9nvlDUVyRwJvhZfH.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Lena Stolze</name>
+        <role>Andrea Dewenter</role>
+        <order>3</order>
+        <thumb>http://image.tmdb.org/t/p/original/9Ev2geJS50wux6vLvuZDhAlpX1v.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Franziska Weisz</name>
+        <role>Babsi</role>
+        <order>4</order>
+        <thumb>http://image.tmdb.org/t/p/original/ftTgP6Pv5E58ve68gymuDkb1sGT.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Heinrich Schafmeister</name>
+        <role>Bürgermeister</role>
+        <order>5</order>
+        <thumb>http://image.tmdb.org/t/p/original/m80a3kpf4diz2JXFOiEARUO840J.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Max Herbrechter</name>
+        <role>Schwimmlehrer</role>
+        <order>6</order>
+        <thumb>http://image.tmdb.org/t/p/original/2382bAd6P62X1YRBlgXxB9RF2nq.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Rolf Kanies</name>
+        <role>Jürgen</role>
+        <order>7</order>
+        <thumb>http://image.tmdb.org/t/p/original/wX6KscOnIT0zILwQyRBYVUwm4l9.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Michael Kranz</name>
+        <role />
+        <order>8</order>
+        <thumb>http://image.tmdb.org/t/p/original/9WioDLqhY0eUG96ytxXkNuH8nej.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Lucie Hollmann</name>
+        <role />
+        <order>9</order>
+        <thumb>http://image.tmdb.org/t/p/original/1Oc0QGnLRxmcubHimfJod88SyJO.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Karl Alexander Seidel</name>
+        <role />
+        <order>10</order>
+        <thumb>http://image.tmdb.org/t/p/original/xFzdatrJrKui8lqx0fimyqhV5AB.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Andreas Schmidt</name>
+        <role />
+        <order>11</order>
+        <thumb>http://image.tmdb.org/t/p/original/2o5gt8z698s94p0mTccsLy6Djat.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Tessa Mittelstaedt</name>
+        <role />
+        <order>12</order>
+        <thumb>http://image.tmdb.org/t/p/original/u3ZT0b9nJwy79Nqc7fTWZ7HYrDp.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Daniel Friedrich</name>
+        <role />
+        <order>13</order>
+        <thumb>http://image.tmdb.org/t/p/original/oRALtu3S5RdkVOwOXhITg9HlKWs.jpg</thumb>
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded />
+    <nfostatus />
+    <rescrape_status>create missing nfo success (tmdb_id=193473, score=12.00)</rescrape_status>
+    <rescrape_date>2026-04-28</rescrape_date>
+    <nfo_updated>2026-04-28</nfo_updated>
+</movie>

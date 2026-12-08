@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:03 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Daniel Blake ist ein geradliniger und anständiger, zeitlebens Steuern zahlender Durchschnittsengländer – bis seine Gesundheit ihm einen Strich durch die Rechnung macht. Jetzt, im gesetzteren Alter, will ihm die willkürliche Staatsbürokratie den Bezug von Sozialhilfe verweigern. Schnell gerät er in einen Teufelskreis von Zuständigkeiten, Bestimmungen und Antragsformularen. Daniel Blake rechnet nicht damit, dass die geradezu kafkaeske Situation ihn fast in die Knie zwingen wird. Seine Wege kreuzen sich mit Katie und ihren beiden Kindern Daisy und Dylan. Sie raufen sich zu einer Schicksalsgemeinschaft zusammen und erfahren neben den ständigen Seitenhieben der Behörden auch viel Solidarität – von ehemaligen Kollegen, sogar von Daniels schrägem Nachbar. Doch die bürokratischen Klippen des sogenannten Sozialstaates sind tückisch. Da wird Ohnmacht zur Wut – und so leicht geben Daniel und Katie ihre Träume und Hoffnungen nicht auf…
+______
+
+TXT:
+in seinem film "ich, daniel blake" rechnet der britische regisseur ken loach mit dem maroden sozialversicherungssystem in großbritannien ab. er gewann bei den filmfestspielen von cannes 2016 die goldene palme und löste eine welle politischer proteste aus. ken loach erzählt die geschichte des 59-jährigen britischen witwers daniel blake, der nach einem herzinfarkt seinen beruf als zimmermann nicht mehr ausüben kann. sein antrag auf sozialhilfe wird abgelehnt, obwohl seine ärztin ihn für arbeitsunfähig erklärt. daniel beschließt, für seine rechte zu kämpfen ...||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.0000
+txt_year: 2016
+nfo_year: 2016
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Belgien 2016
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:belgium

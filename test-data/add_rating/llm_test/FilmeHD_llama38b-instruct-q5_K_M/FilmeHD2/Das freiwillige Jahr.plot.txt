@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:12 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Urs ist Landarzt und kümmert sich um seinen alkoholkranken Bruder. Für seine Tochter Jette wünscht er sich ein selbstbestimmteres Leben. Er drängt sie dazu, ein Jahr in Südamerika zu verbringen. Jette möchte jedoch eigentlich gerne bei ihrem Freund Mario bleiben. Als sie scheinbar der Reise zustimmt, dann aber verschwindet, wird Urs klar, dass er seiner Tochter seine eigenen unerfüllten Träume nicht aufzwingen darf.
+______
+
+TXT:
+der alleinerziehende arzt urs ist ein engagierter mensch: er kümmert sich um seinen alkoholkranken bruder falk und hilft im nahe gelegenen flüchtlingsheim. seine 19-jährige tochter jette drängt er zu einem freiwilligen sozialen jahr in südamerika. so will er mit allen mitteln verhindern, dass jette wie er in der provinz hängen bleibt. sie soll ein freies, selbstbestimmtes leben führen. doch jette ist zerrissen zwischen ihrer jugendliebe mario und dem wunsch, den erwartungen ihres vaters gerecht zu werden. ||der film begleitet die beiden protagonisten an drei tagen, an denen ihre beziehung eine entscheidende wendung nimmt.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 2020
+nfo_year: 2020
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2020
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

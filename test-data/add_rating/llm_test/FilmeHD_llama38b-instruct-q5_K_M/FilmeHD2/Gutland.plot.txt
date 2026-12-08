@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:34 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Nachdem Jens (Frederick Lau) in Deutschland an einem bewaffneten Überfall beteiligt war, flüchtet er in das kleine luxemburgische Dorf Schandelsmillen und hofft, hier als Saisonarbeiter untertauchen zu können. Zunächst will ihn niemand einstellen, zumal die Erntezeit beinahe vorbei ist. Doch als er in der Dorfkneipe die Bürgermeistertochter Lucy (Vicky Krieps) kennenlernt und die Nacht mit ihr verbringt, hat er am nächsten Morgen ein Jobangebot auf dem Tisch. Langsam lebt sich Jens in Schandelsmillen ein und auch seine Beziehung zu Lucy wird intensiver, doch die teils aufdringlich freundlichen Dorfbewohner hält er stets auf Abstand, immer in Sorge, seine finstere Vergangenheit könnte entdeckt werden. Doch bald stellt er fest, dass auch einige seiner Nachbarn ihre dunklen Geheimnisse haben…
+______
+
+TXT:
+nach einem casinoraub flüchtet der deutsche jens fauser in das luxemburgische dorf schandelsmillen. dort findet er arbeit als erntehelfer und beginnt eine liebesbeziehung mit der alleinerziehenden mutter lucy. geplagt von der angst, erwischt zu werden, beginnt jens, den dunklen geheimnissen des dorfes auf den grund zu gehen. doch seine nachforschungen sind ein spiel mit dem feuer. die wahrheit legt sich um seinen hals wie eine schlinge, die sich langsam immer weiter zuzieht.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 2016
+nfo_year: 2018
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Luxemburg/Deutschland/Belgien 2016
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:belgium, germany, luxembourg

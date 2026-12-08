@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:15 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Burgund 1728. Der alte Comte d'Eon ist entzückt. Endlich wird ihm nach sieben Nichten der lang ersehnte Neffe, Erbe seines großen Vermögens, geboren. Dass das Ganze eine Notlüge ist, soll der Comte nie erfahren. Und so wächst die kleine Geneviève treu und brav als Charles auf; lernt reiten und fechten, derbe Sprüche klopfen und saufen wie ein Stallknecht. Doch allerlei Zufälle fügen es, dass das Mädchen in Hosen als Chevalier des Königs Ludwig XV. mit geheimem Auftrag an den russischen Zarenhof geschickt wird.
+______
+
+TXT:
+frankreich, 1728. um dem alten graf antoine d'eon den ersehnten stammhalter zu geben, wird ihm seine jüngste großnichte als junge präsentiert. die kleine geneviève wächst als "charles" auf. eines tages erhält "charles" von könig louis xv. den auftrag, in geheimer mission an den russischen zarenhof zu reisen - und zwar als frau verkleidet.||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.0000
+txt_year: 1959
+nfo_year: 1959
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Italien/Frankreich 1959 (Storie d'amore proibite))
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france, italy

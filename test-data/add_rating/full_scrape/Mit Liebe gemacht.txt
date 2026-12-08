@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=03.08.2025 05:55:29
+Channel=Das Erste HD (AC3,deu)
+
+[0]
+Id=63443
+Date=03.08.2025
+Time=05:55:00
+Duration=00:15:00
+Title=Mit Liebe gemacht
+Info=Spielfilm Tschechische Republik/Tschechien 2018
+Description=Tadeás ist sein Papa richtig peinlich - anstatt zur Arbeit zu gehen und Geld zu verdienen, ist er zu Hause, kocht und kümmert sich um ihn und seine kleine Schwester. Und sagt zu allem Überfluss auch noch, das würde ihm Spaß machen! Dabei hätte Tadeás viel lieber einen Vater wie alle anderen - der viel Sport macht und einen "normalen" Job hat. Mit kleinen und großen Streichen versucht er, seinem Vater den Spaß an der Hausarbeit zu vermiesen. Ob sein Plan aufgeht?||[16:9] [SUB]   [PDC 03.08. 05:55]
+Charset=255
+Content=112
+MinimumAge=0
+TimerID={4BFE7EDD-4483-49E4-AD69-13DB1B125A84}
+
+[Stats]
+Errors=0
+Size=1,33 GB (1424460208 bytes)
+Avr. Datarate=1,532 MB/s
+Device=Tvheadend:9983 20d48b009f 7
+

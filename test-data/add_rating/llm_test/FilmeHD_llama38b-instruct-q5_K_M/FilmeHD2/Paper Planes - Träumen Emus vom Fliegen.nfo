@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Papierflieger</title>
+  <originaltitle>Paper Planes</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.200000</value>
+      <votes>4471</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.200000</value>
+      <votes>99</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der kleine Dylan lebt in Australien und sein liebstes Hobby sind Papier-Flugzeuge. Diese bastelt und wirft er mit großer Leidenschaft. Sogar Dylans Vater, der den Verlust der Mutter noch nicht verwunden hat, lässt sich von der Begeisterung seines Sohnes immer wieder anstecken. Da Dylan sich bei verschiedenen lokalen Wettbewerben durchsetzten kann, geht sein großer Wunsch in Erfüllung: Er darf zu den internationalen Meisterschaften nach Japan fliegen und sein Wurftalent dort unter Beweiß stellen. In dem fremden Land trifft er auf Kimi, die seine Freude an der Flieger-Konstruktion teilt und gemeinsam entwerfen sie ein Modell, das alle anderen überbieten soll.</plot>
+  <tagline>If at first you don't succeed, fly, fly again!</tagline>
+  <runtime>88</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/wpcAApL7oydxKeU2TR5y2RwNQ78.jpg">https://image.tmdb.org/t/p/original/wpcAApL7oydxKeU2TR5y2RwNQ78.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/1w3wMYTL5RdSVHvYdowKaUdqy9R.jpg">https://image.tmdb.org/t/p/original/1w3wMYTL5RdSVHvYdowKaUdqy9R.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/nnPdlSktQOBnhPQnSibNBjFCZlM.jpg">https://image.tmdb.org/t/p/original/nnPdlSktQOBnhPQnSibNBjFCZlM.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/kREJobeZ8220ItHKy0yahOgPZk7.jpg">https://image.tmdb.org/t/p/original/kREJobeZ8220ItHKy0yahOgPZk7.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/k2j7pU0mZE7SczlLF4LjyOZnrJ1.jpg">https://image.tmdb.org/t/p/original/k2j7pU0mZE7SczlLF4LjyOZnrJ1.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/pq85lyZQXgb03WsfECeUBcrfOjv.jpg">https://image.tmdb.org/t/p/original/pq85lyZQXgb03WsfECeUBcrfOjv.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/yanwksBtH5hmecphjyFu8QCjSO3.jpg">https://image.tmdb.org/t/p/original/yanwksBtH5hmecphjyFu8QCjSO3.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/9BhVeLv1lQQoY9drmMUd9VMJFjQ.jpg">https://image.tmdb.org/t/p/original/9BhVeLv1lQQoY9drmMUd9VMJFjQ.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/rOK6Bd0DNrnfxDmdOmX0acLf6Q1.jpg">https://image.tmdb.org/t/p/original/rOK6Bd0DNrnfxDmdOmX0acLf6Q1.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt3328716</id>
+  <uniqueid type="imdb" default="true">tt3328716</uniqueid>
+  <uniqueid type="tmdb">286875</uniqueid>
+  <genre>Komödie</genre>
+  <genre>Familie</genre>
+  <genre>Drama</genre>
+  <country>Australia</country>
+  <credits>Robert Connolly</credits>
+  <credits>Steve Worland</credits>
+  <director>Robert Connolly</director>
+  <premiered>2014-09-07</premiered>
+  <year>2014</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Arenamedia</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=h00GHmlFjCs</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5338</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Sam Worthington</name>
+    <role>Jack</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/blKKsHlJIL9PmUQZB8f3YmMBW5Y.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ed Oxenbould</name>
+    <role>Dylan</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/kn9qLcNWDc1FLSvcUUDAmzKz7uO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Deborah Mailman</name>
+    <role>Maureen</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/pYVz0DnBF7O84mHsckye4LUaaM2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nicholas Bakopoulos-Cooke</name>
+    <role>Jason</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/iDCsH0j1czf7qh13Zh2aYs1GeXb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ena Imai</name>
+    <role>Kimi</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Terry Norris</name>
+    <role>Grandpa</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/zjgd0jKSkFx4GDXlYMjP1c7PPwv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Peter Rowsthorn</name>
+    <role>Mr. Hickenlooper</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Julian Dennison</name>
+    <role>Kevin</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/jp1phhrj8lT4NWQpztqi0FmM94i.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-08-16 03:50:49</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

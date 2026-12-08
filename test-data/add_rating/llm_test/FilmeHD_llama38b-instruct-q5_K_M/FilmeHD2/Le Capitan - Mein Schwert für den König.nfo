@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Mein Schwert für den König</title>
+  <originaltitle>Le Capitan</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.300000</value>
+      <votes>861</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.700000</value>
+      <votes>54</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Als sein Vater ermordet wird, muss der erst 15-jährige Ludwig XIII. (Christian Fourcade) den Thron Frankreichs besteigen. Der Teenager ist den Problemen des Landes nicht gewachsen, und so droht Frankreich im Chaos zu versinken. Doch der König steht nicht alleine da, denn der furchtlose François de Capestang (Jean Marais) und sein Gefährte Cogolin (Bourvil) stehen ihm zur Seite. Anführer eines Komplotts gegen den König ist Concini (Arnoldo Foà), der Gegner des Herzogs von Angoulême (Raphaël Patorni), Vater von Capestangs Geliebter Gisèle (Elsa Martinelli)...</plot>
+  <tagline />
+  <runtime>111</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/4Ak7QhYhHMLi9QkcEVO2DLdzzAV.jpg">https://image.tmdb.org/t/p/original/4Ak7QhYhHMLi9QkcEVO2DLdzzAV.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/6TJETGaNV8HWbxz1M29AIjaquFc.jpg">https://image.tmdb.org/t/p/original/6TJETGaNV8HWbxz1M29AIjaquFc.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/rRDaJZoxr99Kt9lOlZwWKWrRQTd.jpg">https://image.tmdb.org/t/p/original/rRDaJZoxr99Kt9lOlZwWKWrRQTd.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/2tiRfG5D8hsJoiyQzrlp3N4WI7i.jpg">https://image.tmdb.org/t/p/original/2tiRfG5D8hsJoiyQzrlp3N4WI7i.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/ceUvdzIOM5FnLBUMHtlHH9lrELA.jpg">https://image.tmdb.org/t/p/original/ceUvdzIOM5FnLBUMHtlHH9lrELA.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0053696</id>
+  <uniqueid type="imdb" default="true">tt0053696</uniqueid>
+  <uniqueid type="tmdb">56268</uniqueid>
+  <genre>Action</genre>
+  <genre>Abenteuer</genre>
+  <country>France</country>
+  <credits>André Hunebelle</credits>
+  <credits>Jean Halain</credits>
+  <credits>Pierre Foucaud</credits>
+  <director>André Hunebelle</director>
+  <premiered>1960-10-05</premiered>
+  <year>1960</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Pathé Consortium Cinéma</studio>
+  <trailer />
+  <actor>
+    <name>Jean Marais</name>
+    <role>François de Capestang, dit Le Capitan</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/68SthRQ494vF0GzXTpXflTCY8LP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bourvil</name>
+    <role>Baladin Cogolin</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/h9eYqmgnBhRoccnTFKo0Y05dI8b.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Elsa Martinelli</name>
+    <role>Gisèle d'Angoulême</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/gEj3dtY4Dxlb5GmzQOubdwu0dOk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pierrette Bruno</name>
+    <role>Giuseppa</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/3qjm392HmLFDMMniw3OkK96QByK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lise Delamare</name>
+    <role>Marie de Médicis</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/sueKzDiOPWivZ7QtwhAVBbjFhwK.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-02-05 23:00:01</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.24</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

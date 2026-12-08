@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:40 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Stefan lebt seit zehn Jahren nicht mehr in seiner alten Heimat Bochum, sondern in München, wo er es zu einem mäßig erfolgreichen Theaterschauspieler gebracht hat. Doch weil sein Vater gestorben ist, muss er zurück ins Ruhrgebiet, um sich um die Beerdigung und andere Dinge zu kümmern, etwa das Elternhaus zu verkaufen. Eigentlich soll es nur ein kurzer Aufenthalt sein, Treffen mit dem Makler, kurz bei ein paar Freunden vorbeischauen und zurück in den Zug nach München. Doch gerade an diesem Wochenende ist richtig was los in Bochum und irgendwie sind alle da, mit denen er einst aufgewachsen ist. Als der eigentlich vergebene Stefan dann noch seine große Jugendliebe Charlie wiedertrifft und die beiden feststellen, dass sie immer noch Gefühle füreinander haben, kommt ohnehin alles ganz anders als geplant…
+______
+
+TXT:
+als stefans vater stirbt, muss der theaterschauspieler in seine heimatstadt bochum zurückkehren. doch dass es nicht einfach ist, das elternhaus, ein denkmal seines lebens, loszuwerden, erfährt er beim aufeinandertreffen mit alten freunden, bekannten und seiner jugendliebe charlie.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 2017
+nfo_year: 2017
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2017
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

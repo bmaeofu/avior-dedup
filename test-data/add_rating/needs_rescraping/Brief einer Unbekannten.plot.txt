@@ -1,0 +1,18 @@
+Datum: 2026-04-27 16:48:42 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+Vienna, in the 1930s. The attractive and famous writer Albert Rank receives the letter from a stranger. He discovers that she devoted her entire life to her boundless love. In her letter, Rose looks back on a variety of meetings with Albert: Since childhood, she is slavishly in love with him and she never got away from her throughout her life. In many encounters Rank could not recognize them, even if the shared moments had been wonderful. As an adult woman, Rose's love is too painful to go on, and she has dire consequences.
+______
+
+TXT:
+wien, in den 1930er jahren. der attraktive und berühmte schriftsteller albert rank erhält den brief einer unbekannten. er entdeckt darin, dass sie ihm ihr gesamtes leben ihre grenzenlose liebe widmete. in ihrem brief blickt rose auf eine vielzahl von treffen mit albert zurück: seit der kindheit ist sie sklavisch in ihn verliebt und ihr ganzes leben lang ist sie nie wieder davon losgekommen. bei vielen begegnungen konnte rank sie nicht erkennen, auch wenn die gemeinsamen momente wunderbar gewesen waren. als erwachsene frau ist die liebe der rose zu schmerzvoll, um weiter zu gehen, und sie zieht verhängnisvolle konsequenzen.|
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:18.0000
+txt_year: 2001
+nfo_year: 2002
+year_diff: 1.0

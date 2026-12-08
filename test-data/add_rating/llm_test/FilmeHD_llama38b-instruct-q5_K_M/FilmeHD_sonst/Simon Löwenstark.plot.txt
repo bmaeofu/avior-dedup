@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:21 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+9-year-old Simon, bullied at school by Alex, has a real lion as a companion, a beast that has the strength he himself lacks.
+______
+
+TXT:
+für den neunjährigen simon steht die welt kopf. wieder einmal hat er in der schule stress mit dem schrecklichen alex alias kobra. zu alledem hat sich seine mutter karen, mit der simon bislang alleine lebte, in björn verliebt. das passt simon überhaupt nicht. und ganz besonders nicht, als klar wird, dass gerade der gemeine alex sein neuer halbbruder werden soll, weil karen und björn planen, zusammenzuziehen. simon wird von alex gezwungen, die neue familie mit allen mitteln zu zerstören. genau deshalb braucht simon den mut und die kraft eines löwen ?
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 2002
+nfo_year: 2002
+year_diff: 0.0
+file_type: log
+recognized_meta_line: Spielfilm Schweden 2002
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:sweden

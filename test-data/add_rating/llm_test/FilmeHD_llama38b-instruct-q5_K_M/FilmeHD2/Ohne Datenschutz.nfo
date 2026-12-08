@@ -1,0 +1,168 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Ohne Datenschutz</title>
+  <originaltitle>Le dossier 51</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.400000</value>
+      <votes>854</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.000000</value>
+      <votes>24</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der französische Diplomat Dominique Auphal wird auf einen hohen Posten in einer internationalen Organisation befördert. Der französische Geheimdienst ist ihm ab sofort auf der Fährte, um ihn als potenziellen Spionen zu gewinnen. Doch um ihn manipulieren zu können, muss man alles über ihn herausfinden. Mehrere Wochen lang wird Dominiques Privatleben auseinandergenommen: Seine Wohnung und seine Umgebung werden abgehört und sein Umfeld wird befragt. Er selbst wird von Domique zu "51" umbenannt.</plot>
+  <tagline>51 is him, is us, is you</tagline>
+  <runtime>104</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/qVldUtLfHusFDoL0Pr1YB8TUiPx.jpg">https://image.tmdb.org/t/p/original/qVldUtLfHusFDoL0Pr1YB8TUiPx.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/8eTsgRVVxoxzJU1FkV0BQ7YWSbo.jpg">https://image.tmdb.org/t/p/original/8eTsgRVVxoxzJU1FkV0BQ7YWSbo.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0176666</id>
+  <uniqueid type="imdb" default="true">tt0176666</uniqueid>
+  <uniqueid type="tmdb">49583</uniqueid>
+  <genre>Krimi</genre>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <credits>Michel Deville</credits>
+  <credits>Gilles Perrault</credits>
+  <director>Michel Deville</director>
+  <premiered>1978-08-30</premiered>
+  <year>1978</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Maran Film</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6284</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>François Marthouret</name>
+    <role>Dominique Auphal/51</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/cJSWfaxfFrGeFISkDJ3PVZqdZBe.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Roger Planchon</name>
+    <role>Esculape 1</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/2y1MSLzHxeMfCp0NDKAvHtoWUyk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Patrick Chesnais</name>
+    <role>Hadès</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/g0eY9xGHUCIZBJj0QfxNnZQcH98.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean Martin</name>
+    <role>Vénus</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/6uIhsJ1QoUVHATvFwwIaioWwcI6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Daniel Mesguich</name>
+    <role>Esculape 4</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/jnCW6tn0GFVGdIcyM5HYICwInQ7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anna Prucnal</name>
+    <role>Sarah Robski</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/1deeSW6s0akSORjWVkw3NFKDAXz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>László Szabó</name>
+    <role>Le contact de Sarah Robski</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/5kGcihh33EjWxZWQCCMywvKrbpC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Didier Sauvegrain</name>
+    <role>Pylos</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/nNa7bKmzeYfDsF2zwPcIo1UsvdZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Uta Taeger</name>
+    <role>Esculape 2</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/qr6XOdNUJZagCL17gTq5T36jsLH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jenny Clève</name>
+    <role>Agent 747, femme de ménage de 51</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/kARTsNVnGqINNE6JN6WF1KmV4JI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sacha Pitoëff</name>
+    <role />
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/frRFjzSz54j2DAf6PYh22pbkgbF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Roseanna Sacco</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Isabelle Ganz</name>
+    <role />
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/rrjpG44Q6urgwW8nAN0Rx68tmtI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nathalie Juvet</name>
+    <role />
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/mt3toPolncKCJ6636Nkm97SXZWQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sabine Glaser</name>
+    <role />
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/s1Dq8voas7v1jGimRjicayquyoV.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-11-23 00:32:01</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:05:15</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>13.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

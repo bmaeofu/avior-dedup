@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:12 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Boxer ist der König der Justizvollzugsanstalt. Nichts läuft ohne ihn in "seinem" Gefängnis, und wenn es sein muss, schlägt er auch schon mal einen deutlich jüngeren Mitinsassen k.o. – und das mit über 80 Jahren, wohlgemerkt. Sein fortgeschrittenes Alter fordert jedoch zusehends seinen Tribut, was auch dem Gefängnisarzt nicht entgangen ist. Boxer soll in ein Gefängnis speziell für Senioren verlegt werden – allein die Vorstellung lässt den rüstigen Knast-Veteran erschaudern. Doch dann eröffnet ihm sein Kumpel Henne, dass er auf der Suche nach Boxers großer Liebe Kathrin worden sei, und mehr noch: Er habe erfahren, dass Kathrin eine Tochter habe – und die sehe Boxer verblüffend ähnlich...
+______
+
+TXT:
+boxer ist der könig der justizvollzugsanstalt. nichts läuft ohne ihn in "seinem" gefängnis, und wenn es sein muss, schlägt er auch schon mal einen deutlich jüngeren mitinsassen k.o. - und das mit über 80 jahren, wohlgemerkt. sein fortgeschrittenes alter fordert jedoch zusehends seinen tribut, was auch dem gefängnisarzt nicht entgangen ist. boxer soll in ein gefängnis speziell für senioren verlegt werden - allein die vorstellung lässt den rüstigen knast-veteranen erschaudern.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.0000
+txt_year: 2020
+nfo_year: 2019
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2020
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

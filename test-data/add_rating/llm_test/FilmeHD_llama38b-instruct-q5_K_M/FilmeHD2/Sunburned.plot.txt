@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:57 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Die eigenwillige Claire verbringt die Ferien mit ihrer älteren Schwester Zoe und ihrer Mutter Sophie in einem Hotel am Strand in Andalusien. Sophie ist tagsüber am Pool und zeigt nur minimales Interesse an ihren Töchtern. Anfangs klammert sich Claire an ihre ältere Schwester Zoe. Doch als sich Zoe in Michael, einen Jungen ihres Alters, verliebt ist Claire auf sich allein gestellt. Am Strand lernt sie den jungen senegalesischen Strandverkäufer Amram kennen. Sie möchte ihm helfen, doch macht dadurch unabsichtlich seine verzweifelte Situation noch aussichtsloser.
+______
+
+TXT:
+die 13-jährige claire wird im urlaub in spanien von ihrer mutter und ihrer älteren schwester vernachlässigt. sie treibt sich allein herum und lernt am strand den aus dem senegal geflohenen amram kennen, der sich als strandverkäufer über wasser hält. |claire möchte amram helfen und unterstützt ihn, so gut sie kann. ihre hilfe wirkt sich jedoch nicht positiv auf amram aus, dessen prekäre lage sich immer mehr zuspitzt ...|"sunburned" ist eine coming-of-age-story, in der die heranwachsende claire ihre stimme findet und behauptet.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 2019
+nfo_year: 2019
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland/Niederlande/Polen 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany, netherlands, poland

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:04 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Die 19-jährige Céleste ist drogenabhängig und lebt seit einem Jahr auf der Straße. Bis sie von einem Auto angefahren und nach ihrem Krankenhausaufenthalt in eine Suchtklinik überwiesen wird. Dort begegnet sie der 26-jährigen Sihem. Zwischen den jungen Frauen entsteht eine tiefe, kompromisslose Freundschaft.
+______
+
+TXT:
+die 19-jährige céleste ist drogenabhängig und lebt seit einem jahr auf der straße. bis sie von einem auto angefahren und nach ihrem krankenhausaufenthalt in eine suchtklinik überwiesen wird. dort begegnet sie der 26-jährigen sihem, die endlich von ihrer sucht loskommen und ihr leben auf die reihe bekommen möchte. zwischen den jungen frauen entsteht eine tiefe, kompromisslose freundschaft. und zuerst sieht es tatsächlich so aus, als könnten sie sich gegenseitig vom abgrund fernhalten .|
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.5000
+txt_year: 2016
+nfo_year: 2018
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 2016
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

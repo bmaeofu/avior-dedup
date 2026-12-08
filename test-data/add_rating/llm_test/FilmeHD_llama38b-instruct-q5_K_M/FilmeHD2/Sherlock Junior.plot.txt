@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:15 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Buster Keaton spielt einen jungen Mann, der beruflich Filmvorführer in einem Theater ist. Dabei wünscht er sich aber, ein echter Detektiv zu sein. Im Hause seiner Freundin baut ihm sein Widersacher eine Falle, worauf er irrtümlich als Dieb verdächtigt wird und rausfliegt. An seinem Arbeitsplatz schläft er ein und in seinem Traum wird er zum Detektiv, zu Sherlock Junior.
+______
+
+TXT:
+ein sanftmütiger filmvorführer wäre nichts lieber als privatdetektiv. er will sich mit einem hübschen mädchen verloben, aber ein frauenheld buhlt auch um ihre zuneigung und steht dem selbsternannten sherlock jr. im weg. es kommt zu einer spannenden verfolgungsjagd. ||keatons stummfilmkomödie ist ein philosophisch beredtes meisterwerk.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.5000
+txt_year: 1924
+nfo_year: 1924
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm USA 1924 (Sherlock Jr.)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america

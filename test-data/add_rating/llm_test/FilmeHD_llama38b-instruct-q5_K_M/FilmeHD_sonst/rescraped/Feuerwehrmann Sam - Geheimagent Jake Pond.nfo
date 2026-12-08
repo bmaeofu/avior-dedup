@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Feuerwehrmann Sam - Helden fallen nicht vom Himmel</title>
+  <originaltitle>Fireman Sam: Norman Price and the Mystery in the Sky</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>7.200000</value>
+      <votes>4</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>4.600000</value>
+      <votes>106</votes>
+    </rating>
+  </ratings>
+  <year>2020</year>
+  <runtime>60</runtime>
+  <plot>Als Joe eine neue Superbatterie erfindet, erregt sie die Aufmerksamkeit von Professor Polonium und ihrem vertrauenswürdigen, aber ziemlich dummen Handlanger Dr. Crumpton. Nachdem sie die neue Superbatterie gestohlen haben, inszeniert Dr. Crumpton eine Reihe von Unfällen im ganzen Dorf, damit der Professor einspringen und als Held den Tag retten kann. Norman ist verständlicherweise fasziniert und möchte genau so einen Anzug haben - zumal seine Norman-Man-Hose ein Loch hat....</plot>
+  <country>United Kingdom</country>
+  <actor>
+    <name>Denise Van Outen</name>
+    <role>Professor Polonium</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/mW58OolSCjFqhTBhuimca4NIKio.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Steven Kynman</name>
+    <role>Sam / Elvis / Charlie / Norman (voice)</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/woTrv2jyagh5P9Hz6Y0Gsgtzsyj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>John Hasler</name>
+    <role>Arnold / James (voice)</role>
+    <order>2</order>
+  </actor>
+  <actor>
+    <name>Colin McFarlane</name>
+    <role>Malcolm Williams / Map-Screen 700</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/tCLiWpKooSQJfyC260qNeNYTe9S.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Carling</name>
+    <role>Station Officer Steele / Mike Flood / Tom Thomas / Trevor Evans (voice)</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/buiIn6x5bIG0lMWeaeIRAdwXBV5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kerry Shale</name>
+    <role>Doctor Crumpton (voice)</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/7IrOqC44j27MtUGjn3UwB2FRFWK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sasha Behar</name>
+    <role>Rose Revani (voice)</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/jAexiEsIiLxbV7q6RZthyCzvRmK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alex Lowe</name>
+    <role>Joe Sparkes (voice)</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/y9WSfz5ad7LyQWxcxARMPLnQKtp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tegwen Tucker</name>
+    <role>Penny / Sarah / Bronwyn / Mrs. Chen / Teleprinter / Map-Screen 700 (voice)</role>
+    <order>8</order>
+  </actor>
+  <actor>
+    <name>Harriet Kershaw</name>
+    <role>Ellie / Bella / Scoop Dooley (voice)</role>
+    <order>9</order>
+  </actor>
+  <actor>
+    <name>Su Douglas</name>
+    <role>Dilys / Mandy / Helen (voice)</role>
+    <order>10</order>
+    <thumb>http://image.tmdb.org/t/p/original/mND66v2PU5LhhfvYSMtAeUzXCjk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nigel Whitmey</name>
+    <role>Moose Roberts (voice)</role>
+    <order>11</order>
+    <thumb>http://image.tmdb.org/t/p/original/gWAesPayT4moGtSmWCKBmad9Hl2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gary Andrews</name>
+    <role>Gareth Griffiths (voice)</role>
+    <order>12</order>
+  </actor>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/byRrejPkbtjLzYC9M5BQWcrPUx9.jpg">https://image.tmdb.org/t/p/original/byRrejPkbtjLzYC9M5BQWcrPUx9.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/cp8t6E9BXz36qb0NSkHU3Aza0c4.jpg">https://image.tmdb.org/t/p/original/cp8t6E9BXz36qb0NSkHU3Aza0c4.jpg</thumb>
+  </fanart>
+  <uniqueid type="tmdb" default="true">774858</uniqueid>
+  <uniqueid type="imdb">tt14014496</uniqueid>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_score>15.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

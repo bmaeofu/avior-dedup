@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Stenzels Bescherung</title>
+  <originaltitle>Stenzels Bescherung</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>6.000000</value>
+      <votes>2</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>5.300000</value>
+      <votes>57</votes>
+    </rating>
+  </ratings>
+  <year>2019</year>
+  <runtime>90</runtime>
+  <plot>Volkmar Stenzel ist ein Filialleiter, wie er im Buche steht: korrekt, verantwortungsbewusst und immer für die Kunden da. Typen wie der 57-Jährige werden in der globalen Finanzwelt aber genauso wenig gebraucht wie Zweigstellen auf dem Land. Als ihm der chinesische Konzern, der seine in Frankfurt ansässige Bank gerade geschluckt hat, den jungen Karrieristen Tutz zur Abwicklung seiner Filiale schickt, fühlt sich Stenzel wertlos. Er begehrt gegen die Ungerechtigkeit auf und zeigt endlich Mut.</plot>
+  <country>Germany</country>
+  <actor>
+    <name>Herbert Knaup</name>
+    <role>Volkmar Stenzel</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/1QmgD5ce0cUEZ4Jk3HqdoxvlGrZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Adnan Maral</name>
+    <role>Mahmoud Umut</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/yQFGMVWQvdJzZer46DVJclSYbio.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Johanna Gastdorf</name>
+    <role>Barbara Stenzel</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/bIUOlSi3YDLFY5Xncdhl9tqPQGk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anna Fischer</name>
+    <role>Jana</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/sJPoZUPSWvfxn1y3zJvC9qjxuqw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Baral</name>
+    <role>Nick Schönau</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/6R791IiaICYQFaxPSIGzTg52J07.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vera Kasimir</name>
+    <role>Gitte Starkow</role>
+    <order>5</order>
+  </actor>
+  <actor>
+    <name>Sanne Schnapp</name>
+    <role>Dorothea Schleif</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/wgWuM2C7yCBfY0hJKlfl5tplBIA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tom Böttcher</name>
+    <role>Boris Belmund</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/2T98GI5VxtraB2AJZ7mYfaZj4oP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Constantin von Jascheroff</name>
+    <role>Tutz</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/bg1M8lf8I4jgwe6w6kWpi1j4Zcy.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Regine Hentschel</name>
+    <role>Dagmar Rubin</role>
+    <order>9</order>
+    <thumb>http://image.tmdb.org/t/p/original/znWY34Mpj15GwRbaBzKG8IBt5M8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kristin Graf</name>
+    <role>Claudia Zeller</role>
+    <order>10</order>
+  </actor>
+  <actor>
+    <name>David A. Hamade</name>
+    <role>Vetter Könat</role>
+    <order>11</order>
+    <thumb>http://image.tmdb.org/t/p/original/tBURFzVpFeIVMLKI7VQ6md70YLf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Karin Gregorek</name>
+    <role>Frau Zichmund</role>
+    <order>12</order>
+    <thumb>http://image.tmdb.org/t/p/original/9oQgDnWSjUHhbbSBk5QerbBrQUS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jonas von Lingen</name>
+    <role>Verkäufer</role>
+    <order>13</order>
+  </actor>
+  <actor>
+    <name>India Antony</name>
+    <role>Verkäuferin</role>
+    <order>14</order>
+    <thumb>http://image.tmdb.org/t/p/original/5Qr65k2JL7qPBwuzQwo9YCKYMBe.jpg</thumb>
+  </actor>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/t4t5bfW8drZ5Bk02hn09kYcfnH6.jpg">https://image.tmdb.org/t/p/original/t4t5bfW8drZ5Bk02hn09kYcfnH6.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/7rPBzkG0hbjcWUdDLH4HI3cIcqY.jpg">https://image.tmdb.org/t/p/original/7rPBzkG0hbjcWUdDLH4HI3cIcqY.jpg</thumb>
+  </fanart>
+  <uniqueid type="tmdb" default="true">657316</uniqueid>
+  <uniqueid type="imdb">tt9238848</uniqueid>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_score>13.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

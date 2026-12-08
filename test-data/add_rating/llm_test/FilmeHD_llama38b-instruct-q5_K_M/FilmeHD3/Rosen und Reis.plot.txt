@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:28 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Drei Paare. Zwei Hochzeiten. Zu viele Lügen. Einmal ist Maike  fremdgegangen, aber ihr Mann Sören kommt nicht darüber hinweg. Vielleicht hilft es, wenn er ebenso seitenspringt, schlägt Maike scheinbar großzügig vor. Sören kann sich fixer mit diesem Gedanken anfreunden, als ihr lieb ist, setzt ein Profil in einer Dating-App auf und versucht sich all seiner Verführerqualitäten zu entsinnen - ist schließlich schon eine Weile her. Doch das erste Rendezvous scheitert – dank Maikes ungefragter „Hilfe“. Aber Sören gibt nicht auf …
+______
+
+TXT:
+drei paare. zwei hochzeiten. zu viele lügen. einmal ist maike fremdgegangen, aber ihr mann sören kommt nicht darüber hinweg. vielleicht hilft es, wenn er ebenso seitenspringt, schlägt maike scheinbar großzügig vor. sören kann sich fixer mit diesem gedanken anfreunden, als ihr lieb ist, setzt ein profil in einer dating-app auf und versucht sich all seiner verführerqualitäten zu entsinnen - ist schließlich schon eine weile her. doch das erste rendezvous scheitert - dank maikes ungefragter "hilfe". aber sören gibt nicht auf ...||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 2024
+nfo_year: 2026
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2024
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:32:48 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Ein Jahr ist vergangen, seit Bettina und Martin unfreiwillig in der Moosbacher Bank zusammen Silvester gefeiert haben. Seitdem ist viel passiert. Bettina ist als Bürgermeisterin abgewählt worden und Martin hat in seinem Unternehmen mehr Stress denn je. Ist es zu dem verabredeten Treffen zwischen “Busen-Betty” und “Doofmann” gekommen?
+______
+
+TXT:
+ein jahr ist vergangen, seit bettina und martin unfreiwillig in der moosbacher bank zusammen silvester gefeiert haben. seitdem ist viel passiert. bettina ist als bürgermeisterin abgewählt worden und martin hat in seinem unternehmen mehr stress denn je. ist es zu dem verabredeten treffen zwischen "busen-betty" und "doofmann" gekommen?||am silvesterabend erscheinen beide unerwartet auf der moosbacher silvesterparty in der örtlichen turnhalle und geraten umgehend in einen konflikt mit weiteren partygästen. es kommt zum eklat.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:13.0000
+txt_year:None
+nfo_year: 2023
+file_type: txt
+recognized_meta_line: Die Silvestergeschichte mit - Anke Engelke und Matthias Brandt geht weiter
+meta_line_present: True
+meta_line_contains_year: False
+recognized_txt_countries_canonical:None

@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Aufnahmen einer Wetterkamera</title>
+  <originaltitle>Aufnahmen einer Wetterkamera</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>5.500000</value>
+      <votes>2</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>5.800000</value>
+      <votes>29</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Ein Skigebiet und traumhafte Bergpanoramen. Während die Bildgrenzen der schwenkenden Wetterkamera stetig hin und her wandern, werden im Vordergrund beiläufig zwischenmenschliche Grenzen überschritten. Ein skurriler Film über allzu bekannte Begegnungen und das Tragische im harmlos Erscheinenden.</plot>
+  <tagline />
+  <runtime>18</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/fY59rLZkZ0HeByNVF7noDk2H3Z.jpg">https://image.tmdb.org/t/p/original/fY59rLZkZ0HeByNVF7noDk2H3Z.jpg</thumb>
+  <fanart />
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>1103237</id>
+  <uniqueid type="tmdb" default="true">1103237</uniqueid>
+  <uniqueid type="imdb" default="true">tt32728309</uniqueid>
+  <country>Austria</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <director>Bernhard Wenger</director>
+  <premiered>2023-03-22</premiered>
+  <year>2023</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>1108</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Markus Hamele</name>
+    <role>Father</role>
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Franz Weichenberger</name>
+    <role>Josef</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/t6GH6IrRWMiltdLvu9lxGuYQEWK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lukas Aschenreiter</name>
+    <role>Boy</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Clemens Berndorff</name>
+    <role>Man</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/n2hBOzUX3Gycc5xJKomarivmfcV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Julia Koch</name>
+    <role>Woman</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/g6vgKjH5nhSNW2ptnan3kFmHfXQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Herbert Forthuber</name>
+    <role>Man</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/dxag9Qd2xKoo8iIHRN4cKXzygOU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Benedikt Haager</name>
+    <role>Son</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2024-06-23 01:28:25</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+  <ratings_updated>2026-10-13</ratings_updated>
+</movie>

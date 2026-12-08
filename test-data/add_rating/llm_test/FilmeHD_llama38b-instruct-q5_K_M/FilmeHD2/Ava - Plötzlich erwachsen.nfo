@@ -1,0 +1,182 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Ava - Plötzlich erwachsen</title>
+  <originaltitle>Ava</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.700000</value>
+      <votes>1973</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.100000</value>
+      <votes>96</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>13-year-old Ava learns that she will lose her sight sooner than expected, and she confronts the problem in her own way.</outline>
+  <plot>Die 13-jährige Ava verbringt ihren Urlaub gemeinsam mit ihrer Mutter an der französischen Atlantikküste. Dort erreicht das junge Mädchen die Nachricht, dass sie an Retinopathia pigmentosa erkrankt ist und bald ihr Augenlicht verlieren wird. Avas Mutter ist erschüttert von dieser Nachricht und möchte einen letzten wunderschönen Urlaub mit ihrer Tochter verbringen. Doch die Mutter ist mehr mit ihrem Liebesleben beschäftigt als mit Avas Schicksalsschlag. Am Strand beobachtet Ava einen schwarzen Hund und entschließt sich, ihn mitzunehmen. Doch Juan, der Hundebesitzer, kommt ihr auf die Schliche und holt sich seinen Hund zurück. Ava fühlt sich zu dem älteren Juan hingezogen, er wiederum weist das junge Mädchen zurück. Eines Tages findet Ava den schwarzen Hund blutverschmiert, in ihrem Zimmer. Doch er ist nicht verletzt, es ist das Blut von Juan, den sie in seiner Behausung, einem alten Bunker, findet. Er hat eine Stichwunde und ist nicht mehr ansprechbar.</plot>
+  <tagline />
+  <runtime>98</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/cUI1PFsrQVJR3IZOpkfsOOOUhTO.jpg">https://image.tmdb.org/t/p/original/cUI1PFsrQVJR3IZOpkfsOOOUhTO.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1ZWIboCVm0Nh5yffkK3TZAQ00ed.jpg">https://image.tmdb.org/t/p/original/1ZWIboCVm0Nh5yffkK3TZAQ00ed.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/fe6BPWipa7jK1mdn4hpNIa0CNab.jpg">https://image.tmdb.org/t/p/original/fe6BPWipa7jK1mdn4hpNIa0CNab.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/cvbyZ6qobXhStLOc7xQWQLTydQC.jpg">https://image.tmdb.org/t/p/original/cvbyZ6qobXhStLOc7xQWQLTydQC.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/iu1pT4yJHWLmUPHD8MvViBPb0qv.jpg">https://image.tmdb.org/t/p/original/iu1pT4yJHWLmUPHD8MvViBPb0qv.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ySnWdwZN57OEk3jCc4wJ5WP32AY.jpg">https://image.tmdb.org/t/p/original/ySnWdwZN57OEk3jCc4wJ5WP32AY.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/illYKi1g6tbF6AQrgTAOzrH42yk.jpg">https://image.tmdb.org/t/p/original/illYKi1g6tbF6AQrgTAOzrH42yk.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BM2UyNzlkMjUtM2E1ZS00MTljLWJkMmEtODYzNGM1NmY5ODNiXkEyXkFqcGdeQXVyNjUyMzIyODA@._V1_.jpg</thumb>
+  <fanart>
+    <thumb preview="https://assets.fanart.tv/preview/movies/453354/moviebackground/ava-5a8fd766152fd.jpg">https://assets.fanart.tv/fanart/movies/453354/moviebackground/ava-5a8fd766152fd.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt6194530</id>
+  <uniqueid type="imdb" default="true">tt6194530</uniqueid>
+  <uniqueid type="tmdb">453354</uniqueid>
+  <genre>Drama</genre>
+  <country>France</country>
+  <tag>parent child relationship</tag>
+  <tag>woman director</tag>
+  <tag>beach</tag>
+  <tag>teenage girl</tag>
+  <tag>dog</tag>
+  <tag>summer</tag>
+  <tag>summer vacation</tag>
+  <tag>blindness</tag>
+  <credits>Léa Mysius</credits>
+  <credits>Paul Guilhaume</credits>
+  <director>Léa Mysius</director>
+  <premiered>2017-06-21</premiered>
+  <year>2017</year>
+  <status />
+  <code />
+  <aired />
+  <studio>F Comme Film</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=1H2FjD3Nnjs</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5928</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Laure Calamy</name>
+    <role />
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/oXYsDKk583a79cxBjSbLA2mfzzE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Noée Abita</name>
+    <role>Ava</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Juan Cano</name>
+    <role>Juan</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tamara Cano</name>
+    <role />
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ismaël Capelot</name>
+    <role />
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Daouda Diakhaté</name>
+    <role />
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Baptiste Archimbaud</name>
+    <role>Matthias</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Franck Beckmann</name>
+    <role>L'ophtalmologiste</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Carmen Gimenez</name>
+    <role />
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Valentine Cadic</name>
+    <role />
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mary Lefèvre</name>
+    <role />
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Vincent Grousset</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Paul Meulins</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mila Cheuzzi</name>
+    <role />
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nolan Dos Santos</name>
+    <role />
+    <order>15</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-11-08 12:58:09</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:06:11</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

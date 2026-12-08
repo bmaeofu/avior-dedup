@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Laible und Frisch - Do goht dr Doig</title>
+  <originaltitle>Laible und Frisch - Do goht dr Doig</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.300000</value>
+      <votes>33</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.000000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Endlich ist es dem zugezogenen Discount-Backwaren-Fabrikant Manfred Frisch gelungen: Er den Traditionsbäcker Walter Laible aus dessen Wohnort, dem beschaulichen Schafferdingen in Baden-Württemberg, vertrieben.Doch das Lachen bleibt dem Großindustriellen aus Hamburg bald im Munde stecken. Denn gerade auf dem Höhepunkt des Erfolges funkt ein anderer Kontrahent dazwischen – sein Vater.</plot>
+  <tagline />
+  <runtime>86</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/k7jt2tup7Nm8dujtXRmotjraQ2g.jpg">http://image.tmdb.org/t/p/original/k7jt2tup7Nm8dujtXRmotjraQ2g.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BNGY0ZjdiNWItODNiMS00YzE0LWE1YTktYmExZGNhMGUxZGFjXkEyXkFqcGdeQXVyMzA3Njg4MzY@._V1_.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/bocWNd77bKyYCDg0bdKHskUTvMx.jpg">http://image.tmdb.org/t/p/original/bocWNd77bKyYCDg0bdKHskUTvMx.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 0</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt6928714</id>
+  <uniqueid type="imdb" default="true">tt6928714</uniqueid>
+  <uniqueid type="tmdb">518959</uniqueid>
+  <genre>Komödie</genre>
+  <country>Germany</country>
+  <credits>Sebastian Feld</credits>
+  <director>Michael Rösel</director>
+  <premiered>2017-12-28</premiered>
+  <year>2017</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Schwabenlandfilm</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5182</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Wilfried Hochholdinger</name>
+    <role />
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/fZL8DU2CWz8BQXHvqozNZeU5fdg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dominik Kuhn</name>
+    <role />
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/nbdJudiQQmupwqr7aE3Jr1s3j4J.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sabine Lorenz</name>
+    <role />
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Simon Licht</name>
+    <role />
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/6tdMshVFCLSP2pXuZUKbCehnFeB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Brigitte Zeh</name>
+    <role />
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/4fgou5Tt6LCsfMc4OlcJoRiDXcX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Walter Schultheiß</name>
+    <role />
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Julia Alsheimer</name>
+    <role />
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ulrike Barthruff</name>
+    <role />
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Trudel Wulle</name>
+    <role />
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Yi Chi</name>
+    <role />
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Winfried Wagner</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Matthias Dietrich</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Hansy Vogt</name>
+    <role />
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mirjam Woggon</name>
+    <role />
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Peter Jochen Kemmer</name>
+    <role />
+    <order>16</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-01-05 18:11:30</dateadded>
+  <videostatus>shorter:00:03:38</videostatus>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.90</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

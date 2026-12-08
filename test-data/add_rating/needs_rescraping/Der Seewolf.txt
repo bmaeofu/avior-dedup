@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=05.12.2021 22:17:15
+Channel=zdf_neo HD (AC3,ger)
+
+[0]
+Id=14684
+Date=05.12.2021
+Time=22:15:00
+Duration=02:00:00
+Title=Der Seewolf
+Info=
+Description=BRD 1971|Der schiffbrüchige Schriftsteller Humphrey van Weyden wird von dem Robbenfänger "Ghost" gerettet. Doch einmal an Bord muss er feststellen, dass er das Schiff nicht mehr verlassen kann.||Kapitän Larsen, genannt der Seewolf, herrscht unerbittlich auf der "Ghost", es gelten allein seine Gesetze. Er lässt van Weyden als Schiffsjungen arbeiten und demütigt ihn unablässig. Plötzlich erkennt van Weyden, dass er Larsen schon einmal begegnet ist.|Darsteller:|Wolf Larsen - Raimund Harmstorf|Humphrey van Weyden - Edward Meeks|Maud Brewster - Beatrice Cardon|Thomas Mugridge - Emmerich Schäfer|George Leach - Peter Kock|Wolf Larson als Junge - Dieter Schidor|Regie: Wolfgang Staudte||HD-Produktion||[16:9]   [PDC 05.12. 22:15]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={42C2DE38-604F-43FF-ADDE-AA5568FFA070}
+
+[Stats]
+Errors=0
+Size=11,93 GB (12806683516 bytes)
+Avr. Datarate=1,717 MB/s
+Device=DVBViewer Media Server (VDR-M) 8
+

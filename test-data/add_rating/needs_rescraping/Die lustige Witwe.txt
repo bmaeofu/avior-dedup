@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=21.11.2023 00:35:06
+Channel=arte HD (deu)
+
+[0]
+Id=32864
+Date=21.11.2023
+Time=00:35:00
+Duration=02:05:00
+Title=Die lustige Witwe
+Info=Spielfilm USA 1925
+Description=Erich von Stroheims filmische Adaption nimmt sich die Vorgeschichte der berühmten Operette von Franz Lehár vor. Zwei junge Prinzen haben es auf die amerikanische Revuetänzerin Sally abgesehen, die mit ihrer Musical-Truppe nach Monteblanco gekommen ist. Eine Ehe scheint jedoch ausgeschlossen. Erst als Sally den reichen Baron Sadoja geheiratet und in der Hochzeitsnacht schon wieder verloren hat, ist sie eine standesgemäße Partie. Eine Culture-Clash-Komödie um männliche Obsessionen und eitle Monarchen, angesiedelt in einem fiktiven Operettenstaat im Balkan.||[16:9] [OA] [SUB]   [PDC 21.11. 00:35]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={0484B0F6-425B-4184-A163-4BA51CB2AB15}
+
+[Stats]
+Errors=8
+Size=11,54 GB (12387837188 bytes)
+Avr. Datarate=1,591 MB/s
+Device=Tvheadend:9983 20d48b009f 8
+

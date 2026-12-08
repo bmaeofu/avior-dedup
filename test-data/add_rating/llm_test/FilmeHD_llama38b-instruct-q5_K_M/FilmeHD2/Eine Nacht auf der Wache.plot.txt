@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:38 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Zwischen Leidenschaft, Trauma und dem Versprechen eines Hamburgers erzählt der Film die einfache Geschichte einer Untersuchung, die sich im Laufe einer Nacht in einem kleinen Kommissariat in Mumbai abspielt.
+______
+
+TXT:
+in einer heruntergekommenen polizeistation in mumbai wird mitten in der nacht wegen sexuellen missbrauchs an einem kind ermittelt.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 2023
+nfo_year: 2023
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Indien/USA 2023
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:india, united states of america

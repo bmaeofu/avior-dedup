@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:04 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Frankreich, 1658. Angélique de Sancé, die Tochter eines verarmten Barons, wächst auf dem Schloss ihres Vaters zu einer schönen und selbstbewussten jungen Frau heran. Um den Familienbesitz zu retten, wird Angélique mit dem reichen, viel älteren Grafen Joffrey de Peyrac von Toulouse verheiratet. Angéliques anfängliche Abneigung gegen den Ehemann weicht langsam Gefühlen von tiefer Liebe und Hochachtung. Doch ihr Familienglück währt nicht lange. Angélique war als Kind ungewollt Zeugin eines Komplotts gegen König Ludwig XIV. geworden. Als dieses viele Jahre später von den Verschwörern entdeckt wird, ist Angélique durch ihren einflussreichen Mann vor deren Rache geschützt. Doch auch de Peyrac ist im Visier seiner Neider. Reichtum, Freiheitsliebe und sein aufklärerischer Geist werden ihm schließlich zum Verhängnis. Unter einem Vorwand wird de Peyrac verhaftet, der Hexerei angeklagt und enteignet.
+______
+
+TXT:
+frankreich, im 17. jahrhundert: angélique, rebellische tochter einer verarmten adelsfamilie, ist außer sich - per vertrag soll sie den reichen, älteren grafen joffrey de peyrac heiraten. zähneknirschend fügt sie sich aber diesem "verkauf", ohne zu ahnen, dass joffrey ihre große liebe wird. doch die romantik der ehejahre endet jäh, als beide opfer einer intrige am hof des königs ludwig xiv. werden. joffrey wird der hexerei beschuldigt und verurteilt. und angélique, die alles unternimmt, um den geliebten mann zu retten, gerät selber in höchste gefahr.||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.5000
+txt_year: 2013
+nfo_year: 2013
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 2013 (Angélique)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

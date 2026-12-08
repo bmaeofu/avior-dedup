@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:28 Requested Deep Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Sein Entwurf wird nicht gebaut, die Miete für sein Berliner Apartment kann er nicht mehr bezahlen, nun kehrt Architekt Andreas frustriert und abgebrannt zur Familie zurück
+______
+
+TXT:
+seine kleine badische heimatstadt hat andreas schäfer nach der schulzeit so schnell wie möglich hinter sich gelassen. er ging nach berlin, um architekt zu werden und ehrgeizigeres zu bauen als einfamilienhäuser in der provinz. jetzt, viele jahre später, steht er vor dem beruflichen aus. weil er nicht weiß, wie es weitergehen soll, flieht andi erst mal zurück nach ellingen, wo ihn mutter hilde und der behinderte bruder ecki freudig empfangen. aber mit seinem mittleren bruder micha steckt er sofort in den alten konflikten, zudem war das verhältnis zum vater ohnehin nie gut und wird auch jetzt nicht harmonisch.|produziert in hd|
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:21.5000
+txt_year: 2015
+nfo_year: 2015
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2015
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

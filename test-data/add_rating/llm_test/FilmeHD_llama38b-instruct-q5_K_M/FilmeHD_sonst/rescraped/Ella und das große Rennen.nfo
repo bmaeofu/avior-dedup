@@ -1,0 +1,316 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Ella und das große Rennen</title>
+  <originaltitle>Ella ja kaverit</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.800000</value>
+      <votes>165</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.500000</value>
+      <votes>5</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Nirgendwo passieren so komische und aufregende Sachen wie in Ellas Schule, das liegt an ihren Mitschülern Hanna, Timo, Pekka, Tiina, Mika, Rambo und natürlich an ihrem Lehrer.Was für ein Schreck: Ellas schöne alte Schule soll abgerissen werden. Dort, wo sie jetzt steht, ist eine Formel 1-Rennstrecke geplant und Ellas Klasse soll in eine ungemütliche Riesenschule wechseln.Um das zu verhindern gibt es nur eine Chance: Ella und ihre Freunde müssen ein Rennen gegen den zukünftigen Formel 1-Weltmeister gewinnen.Die Ella-Bücher sind mit insgesamt 250.000 verkauften Bänden die derzeit erfolgreichste Kinderbuchreihe im Deutschen Buchhandel. Seit 2007 sind 8 Geschichte der finnischen Erfolgsserie von Autor Timo Parvela in Deutschland erschienen. Jetzt kommt die erste Verfilmung der sympathischen Abenteuer nach ihrem großen Erfolg in Finnland auch zu uns ins Kino.</plot>
+  <tagline />
+  <runtime>72</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/haUGZuX0LJaZ7UKMw8K0XJDhTJU.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/8IaXtlkmKKN8JrEx7paDeaiwqWn.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/8IaXtlkmKKN8JrEx7paDeaiwqWn.jpg">https://image.tmdb.org/t/p/original/8IaXtlkmKKN8JrEx7paDeaiwqWn.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 0</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>186176</id>
+  <uniqueid type="imdb">tt2112143</uniqueid>
+  <uniqueid type="tmdb" default="true">186176</uniqueid>
+  <genre>Komödie</genre>
+  <genre>Abenteuer</genre>
+  <genre>Familie</genre>
+  <country>Finland</country>
+  <set>
+    <name>Ella and Friends Collection</name>
+    <overview>Collection of Ella and Friends children's movies.</overview>
+  </set>
+  <tag>friendship</tag>
+  <tag>school</tag>
+  <tag>based on children's book</tag>
+  <tag>race car driver</tag>
+  <tag>finland</tag>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Aleksi Hyvärinen</credits>
+  <credits>Timo Parvela</credits>
+  <director>Taneli Mustonen</director>
+  <premiered>2012-12-28</premiered>
+  <year>2012</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Snapper Films</studio>
+  <trailer>plugin://plugin.video.youtube/play/?video_id=AhFgqQ-gHvs</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>4329</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Freja Teijonsalo</name>
+    <role>Ella</role>
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Eero Milonoff</name>
+    <role>Opettaja</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/2U6EPXeURLuX7zQU1gD0euS8DCP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kari Ketonen</name>
+    <role>Isä Yksi</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/8GHdiUXR267tvMwZXJkFDnKQQFi.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Artturi Auvinen</name>
+    <role>Tuukka</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Aura Mikkonen</name>
+    <role>Tiina</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Emilia Paasonen</name>
+    <role>Hanna</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Armi Toivanen</name>
+    <role>Rehtori, Paten äiti</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/bjugbFTZkLSoZJaMwYrMKi58UUg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ville Myllyrinne</name>
+    <role>Uuden koulun rehtori</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/18rKavDOWUuecrn3Lq2GzNA2BVJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pamela Tola</name>
+    <role>Martta, virastotäti</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/a10JePW5wRxkEtlS1WnpcmlwOuJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ville Virtanen</name>
+    <role>Virastosetä</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/8MdixCyOV8YRh9YySQwXPtGPwz5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jyry Kortelainen</name>
+    <role>Pate</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Eetu Julin</name>
+    <role>Pukari</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Aki Laiho</name>
+    <role>Samppa</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Eerika Patrakka</name>
+    <role>Anna "punapipoinen tyttö"</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Oliver Kivi</name>
+    <role>Äf Yksi</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tiina Weckström</name>
+    <role>Poliisi</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lilli Paasikivi</name>
+    <role>Keittäjä</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Patu Heiskanen</name>
+    <role>Puskutraktorin kuljettaja</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Pasi Kuivalainen</name>
+    <role>Puskutraktorin kuljettaja</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Joseph Scarpinito</name>
+    <role>Kokki</role>
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kalle Ylitalo</name>
+    <role>Turvamies</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mikko Rokka</name>
+    <role>Poliisi</role>
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mikko Erä-Esko</name>
+    <role>Poliisi</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Esa Kukkola</name>
+    <role>Musiikinopettaja</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Simo Reilimo</name>
+    <role>Autokauppias</role>
+    <order>24</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jussi Tanhuanpää</name>
+    <role>Keittolan setä</role>
+    <order>25</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marko Hallanaro</name>
+    <role>Mekaanikko</role>
+    <order>26</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marko Kanerva</name>
+    <role>Mekaanikko</role>
+    <order>27</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Joonas Kuokkanen</name>
+    <role>Mekaanikko</role>
+    <order>28</order>
+    <thumb>https://image.tmdb.org/t/p/original/87IVWv2St8CrdAPEh9ntEcyIFEq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Topi Orava</name>
+    <role>Mekaanikko</role>
+    <order>29</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ville Vänskä</name>
+    <role>Mekaanikko</role>
+    <order>30</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Greta Steenvoorden</name>
+    <role>Opettajan vaimo</role>
+    <order>31</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nicolas Fleury</name>
+    <role>Muuttomies</role>
+    <order>32</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jarno Virtanen</name>
+    <role>Muuttomies</role>
+    <order>33</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Liisa Niininen</name>
+    <role>Biologi</role>
+    <order>34</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Hakim Eljendy</name>
+    <role>Poika koululla</role>
+    <order>35</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Leo Idman</name>
+    <role>Kalastaja</role>
+    <order>36</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2024-01-27 14:55:59</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

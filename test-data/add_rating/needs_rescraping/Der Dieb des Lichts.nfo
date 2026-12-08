@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Der Dieb des Lichts</title>
+    <originaltitle>Svet-Ake</originaltitle>
+    <ratings>
+        <rating name="imdb" max="10" default="true">
+            <value>6.500000</value>
+            <votes>456</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>Svet-Ake lebt in einem kleinen kirgisischen Dorf und ist dort sehr beliebt, denn der Elektriker mit Herz lässt auch schon mal den Stromzähler des einen oder anderen Nachbarn rückwärts laufen, um dessen Geldbeutel etwas zu schonen. Bald werden seine illegalen Machenschaften jedoch publik und er verliert seinen Posten. Ungeachtet dessen will Svet-Ake jetzt aber seine Vision eines Windparks verwirklichen, der dem Dorf endlich die verdiente, absolute Elektro-Unabhängigkeit bringen und das Leben dort wieder lebenswert machen soll.</plot>
+    <tagline />
+    <runtime>76</runtime>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/djmlqJwXG9EiuzfPiXd4A2ylb6x.jpg">https://image.tmdb.org/t/p/original/djmlqJwXG9EiuzfPiXd4A2ylb6x.jpg</thumb>
+    <fanart />
+    <mpaa />
+    <playcount>0</playcount>
+    <lastplayed />
+    <id>tt1646979</id>
+    <uniqueid type="imdb" default="true">tt1646979</uniqueid>
+    <uniqueid type="tmdb">58859</uniqueid>
+    <genre>Drama</genre>
+    <country>France</country>
+    <videoassettitle>Standard Edition</videoassettitle>
+    <videoassetid>40400</videoassetid>
+    <videoassettype>0</videoassettype>
+    <hasvideoversions>false</hasvideoversions>
+    <hasvideoextras>false</hasvideoextras>
+    <isdefaultvideoversion>true</isdefaultvideoversion>
+    <credits>Aktan Arym Kubat</credits>
+    <credits>Talip Ibrahimov</credits>
+    <director>Aktan Arym Kubat</director>
+    <premiered>2011-03-02</premiered>
+    <year>2011</year>
+    <status />
+    <code />
+    <aired />
+    <studio>Pallas Film</studio>
+    <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=NYX4kM6Wxiw</trailer>
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>av1</codec>
+                <aspect>1.860470</aspect>
+                <width>1280</width>
+                <height>688</height>
+                <durationinseconds>4573</durationinseconds>
+                <stereomode />
+                <hdrtype />
+            </video>
+            <audio>
+                <codec>opus</codec>
+                <language />
+                <channels>6</channels>
+            </audio>
+            <subtitle>
+                <language />
+            </subtitle>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Aktan Arym Kubat</name>
+        <role>Svet-Ake (as Aktan Arym Kubat)</role>
+        <order>0</order>
+        <thumb>https://image.tmdb.org/t/p/original/3kdMLCRd46NfiikrCwpuLJEbtVP.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Taalaikan Abazova</name>
+        <role>Bermet</role>
+        <order>1</order>
+        <thumb>https://image.tmdb.org/t/p/original/lo7csMACE4mtuds0rDhGS0D1qBK.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Askat Sulaimanov</name>
+        <role>Bekzat</role>
+        <order>2</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Asan Amanov</name>
+        <role>Esen</role>
+        <order>3</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Stanbek Toichubaev</name>
+        <role>Mansur</role>
+        <order>4</order>
+        <thumb />
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2023-07-11 22:21:23</dateadded>
+    <nfostatus />
+    <nfo_updated>2026-04-11</nfo_updated>
+    <plot_sim_score>0.8000</plot_sim_score>
+    <plot_sim_score_date>2026-04-11</plot_sim_score_date>
+</movie>

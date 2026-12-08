@@ -1,0 +1,298 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Teufelshand</title>
+  <originaltitle>Carnival of Sinners</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.400000</value>
+      <votes>1494</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.900000</value>
+      <votes>49</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>Roland Brissot bought for a nickel a talisman that gives him love, fame and wealth. The talisman is a cut left hand, and it works perfectly. But of course there is nothing free in this world, and after one year the devil comes and asks for his due...</outline>
+  <plot>Ein Maler, dem Ruhm und Reichtum versagt blieben, geht auf einen Handel ein: Er kauft eine mumifizierte Handreliquie, die ihm alles bringt, was er bisher entbehren musste – auch die Liebe einer Frau. Doch der Preis ist hoch: Seine Seele gehört nun dem Teufel.</plot>
+  <tagline />
+  <runtime>77</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/3jNy5WmeQDllI6cKqB39secMDE7.jpg">https://image.tmdb.org/t/p/original/3jNy5WmeQDllI6cKqB39secMDE7.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vqlTzprx4gCw4V314tlrGvK712W.jpg">https://image.tmdb.org/t/p/original/vqlTzprx4gCw4V314tlrGvK712W.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/lFh0UCAigJJHhmOFfLP9JKL7ZOp.jpg">https://image.tmdb.org/t/p/original/lFh0UCAigJJHhmOFfLP9JKL7ZOp.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/hVbBaiVr2mc9mCoA4pS2ECH8ZbL.jpg">https://image.tmdb.org/t/p/original/hVbBaiVr2mc9mCoA4pS2ECH8ZbL.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/vIXxYrbtpvYzFv8ga2TJexBC6mi.jpg">https://image.tmdb.org/t/p/original/vIXxYrbtpvYzFv8ga2TJexBC6mi.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/45wnh2KF40buheDAK7kzOMxUsSw.jpg">https://image.tmdb.org/t/p/original/45wnh2KF40buheDAK7kzOMxUsSw.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0035017</id>
+  <uniqueid type="imdb" default="true">tt0035017</uniqueid>
+  <genre>Fantasy</genre>
+  <genre>Horror</genre>
+  <country>France</country>
+  <credits>Jean-Paul Le Chanois</credits>
+  <credits>Jean-Paul Le Chanois</credits>
+  <credits>Gérard de Nerval</credits>
+  <director>Maurice Tourneur</director>
+  <premiered>1943-03-21</premiered>
+  <year>1943</year>
+  <uniqueid type="tmdb">54288</uniqueid>
+  <status />
+  <code />
+  <aired />
+  <studio>Continental Films</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>4648</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Pierre Fresnay</name>
+    <role>Roland Brissot</role>
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTk2MDg1ODY0OV5BMl5BanBnXkFtZTgwNTIzMTg3NTE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Josseline Gaël</name>
+    <role>Irène</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMGZhMDc1MzUtZWE0YS00NzNhLWJiY2QtMGIwNjVjYWE2MDViXkEyXkFqcGdeQXVyNTk5NzQ5Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Noël Roquevert</name>
+    <role>Mélisse</role>
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMDA0YjMxZTktZDE5NS00NDRkLWFlNGEtMWRmNDY3NmM2ZmJmXkEyXkFqcGdeQXVyMTk4MDgwNA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Palau</name>
+    <role>Le petit homme</role>
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZGUxYzkwMzUtMDg3MC00NmFmLWI0YTAtMTRiOWE4MjMyNjViXkEyXkFqcGdeQXVyMDUyOTUyNQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pierre Larquey</name>
+    <role>Ange</role>
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNmRhNWVmZWItMmVmZi00ZDQ2LWJmMDktYTBjNDJmMDBkNmQwXkEyXkFqcGdeQXVyMzI5NDcxNzI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Antoine Balpêtré</name>
+    <role>Denis</role>
+    <order>5</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZDkwNmI5NWMtMDg5Yi00NWFiLWI5NjktOGYzNjM2ZDY1Yzc4XkEyXkFqcGdeQXVyMTI3MDk3MzQ@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Georges Chamarat</name>
+    <role>Duval</role>
+    <order>6</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMzczNWEzNTEtODk0Yi00ZTUwLWJlMWItNTk1N2M4ZjY0M2VmXkEyXkFqcGdeQXVyMzI5NDcxNzI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>René Blancard</name>
+    <role>Le chirurgien</role>
+    <order>7</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNzI3Mzk4NTItZTBiZS00ZmM1LTlmNjUtYzVjNTJhYWQxOGYwXkEyXkFqcGdeQXVyNjUxMjc1OTM@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Georges Douking</name>
+    <role>Le tire-laine</role>
+    <order>8</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjE4MWM0NzktYzZjMS00ZTk2LWE0YTgtNmQ5ZGMxOWRmMGU2XkEyXkFqcGdeQXVyMjUyNDk2ODc@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marcelle Monthil</name>
+    <role>La colonelle</role>
+    <order>9</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMzM1YzhkOWMtMThiYi00NTRmLWI1NzUtZjU0Y2UwYTM5MTgyXkEyXkFqcGdeQXVyMDUyOTUyNQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Louis Salou</name>
+    <role>Le directeur des jeux</role>
+    <order>10</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTM0MDkyMjUzOF5BMl5BanBnXkFtZTcwNjY3NzMyNQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robert Vattier</name>
+    <role>Perrier</role>
+    <order>11</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMDQxOTViNmMtMDFiYy00YWMyLTgwNzgtODhiN2E1ZWRiZDA4XkEyXkFqcGdeQXVyMTQxNzMzNDI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Guillaume de Sax</name>
+    <role>Gibelin</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>André Gabriello</name>
+    <role>Le dîneur</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marcelle Rexiane</name>
+    <role>Madame Denis</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>André Varennes</name>
+    <role>Le colonel</role>
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jean Davy</name>
+    <role>Le mousquetaire</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jean Despeaux</name>
+    <role>Le boxeur</role>
+    <order>24</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>André Bacqué</name>
+    <role>Le moine Maximus Léo</role>
+    <order>25</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jean Coquelin</name>
+    <role>Le notaire</role>
+    <order>27</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jacques Courtin</name>
+    <role>Le gendarme</role>
+    <order>28</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Charlotte Ecard</name>
+    <role>Une pensionnaire</role>
+    <order>30</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gabrielle Fontan</name>
+    <role>La chiromancienne</role>
+    <order>31</order>
+    <thumb>http://image.tmdb.org/t/p/original/3yo06on21RBHYYBLvddLVQRJ04G.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Garzoni</name>
+    <role>Le jongleur</role>
+    <order>32</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Henry Gerrar</name>
+    <role />
+    <order>33</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Albert Malbert</name>
+    <role>Verdure</role>
+    <order>34</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Paul Marcel</name>
+    <role>L'illusioniste</role>
+    <order>35</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Roland Milès</name>
+    <role>Un pensionnaire</role>
+    <order>36</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Clary Monthal</name>
+    <role>La femme de chambre</role>
+    <order>37</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jacques Roussel</name>
+    <role>Le critique</role>
+    <order>39</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Colette Régis</name>
+    <role>Madame Duval</role>
+    <order>40</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Renée Thorel</name>
+    <role>La dame qui a froid</role>
+    <order>42</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Henri Vilbert</name>
+    <role>Le brigadier</role>
+    <order>44</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Roger Vincent</name>
+    <role />
+    <order>45</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Charles Vissières</name>
+    <role />
+    <order>46</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Georges Vitray</name>
+    <role>Le médecin</role>
+    <order>47</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-01-05 21:46:49</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

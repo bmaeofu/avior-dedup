@@ -1,0 +1,11 @@
+# searches.xml — Platzhalter-Doku
+#
+# Diese Datei wird NICHT in Git versioniert. Die echte searches.xml (DVBviewer-
+# Export vom \\dvbms\\Config-Share) wird im Komodo-Stack als Host-Volume
+# gemountet und als /config/searches.xml read-only eingebunden:
+#
+#   /mnt/user/appdata/move_transcoded/searches.xml:/config/searches.xml:ro
+#
+# Der Container startet nur sauber, wenn diese Datei auf dem Host existiert.
+# Kopiere sie vom dvbms-Share an den oben genannten Pfad, bevor der Stack
+# gestartet wird.

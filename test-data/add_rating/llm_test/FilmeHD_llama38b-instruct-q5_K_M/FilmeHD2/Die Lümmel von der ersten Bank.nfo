@@ -1,0 +1,234 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Pepe, der Paukerschreck</title>
+  <originaltitle>Pepe, der Paukerschreck</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.500000</value>
+      <votes>607</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Da die tolldreisten Streiche der 11a vehement zunehmen, muss nach Meinung der Lehrerschaft endlich hart durchgegriffen werden. So bittet Oberstudiendirektor Taft beim Kultusministerium um einen besonders “harten” Spezialisten für die renitente Klasse. Dank Pepes Eingreifen wird jedoch der besonders sanftmütige Dr. Glücklich geschickt.</plot>
+  <tagline />
+  <runtime>81</runtime>
+  <thumb aspect="set.poster" preview="https://image.tmdb.org/t/p/w500/dqhQ6N2ptjmPF1JyNe9WsA3iG7Z.jpg">https://image.tmdb.org/t/p/original/dqhQ6N2ptjmPF1JyNe9WsA3iG7Z.jpg</thumb>
+  <thumb aspect="set.poster" preview="https://image.tmdb.org/t/p/w500/7D0kuAKKyVI5PasuJrPhtQCCASo.jpg">https://image.tmdb.org/t/p/original/7D0kuAKKyVI5PasuJrPhtQCCASo.jpg</thumb>
+  <thumb aspect="set.poster" preview="https://image.tmdb.org/t/p/w500/mFUHJTmiD4rn6FVHsrpbe7dhu6D.jpg">https://image.tmdb.org/t/p/original/mFUHJTmiD4rn6FVHsrpbe7dhu6D.jpg</thumb>
+  <thumb aspect="set.poster" preview="https://image.tmdb.org/t/p/w500/jLlcQtjyxX2UBxqjAftSMVtWIyg.jpg">https://image.tmdb.org/t/p/original/jLlcQtjyxX2UBxqjAftSMVtWIyg.jpg</thumb>
+  <thumb aspect="set.poster" preview="https://image.tmdb.org/t/p/w500/4m6D5EYpapf1WGsv2OsaQYzMP6x.jpg">https://image.tmdb.org/t/p/original/4m6D5EYpapf1WGsv2OsaQYzMP6x.jpg</thumb>
+  <thumb aspect="set.fanart" preview="https://image.tmdb.org/t/p/w500/pWyiWLDtq4HHWlV4bKkUHXgTYxr.jpg">https://image.tmdb.org/t/p/original/pWyiWLDtq4HHWlV4bKkUHXgTYxr.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/mbvrkQySwv5ZOu6ZUyGShof7ZWx.jpg">https://image.tmdb.org/t/p/original/mbvrkQySwv5ZOu6ZUyGShof7ZWx.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/sv3EgGDpjXA0IUIzC4RnCJBn9SE.jpg">https://image.tmdb.org/t/p/original/sv3EgGDpjXA0IUIzC4RnCJBn9SE.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/5c2NmVH5qz2eU6PACGPd91FZ1fx.jpg">https://image.tmdb.org/t/p/original/5c2NmVH5qz2eU6PACGPd91FZ1fx.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0064800</id>
+  <uniqueid type="imdb" default="true">tt0064800</uniqueid>
+  <uniqueid type="tmdb">11094</uniqueid>
+  <genre>Komödie</genre>
+  <country>Germany</country>
+  <set>
+    <name>Die Lümmel von der ersten Bank Filmreihe</name>
+    <overview>Die Lümmel von der ersten Bank ist der Titel einer Reihe von sieben deutschen Filmkomödien zum Thema Schule und Schülerstreiche, die auf Satiren und Figuren des Schriftstellers und Deutschlehrers Herbert Rösler basiert. Sie erzählt die Geschichte einer Schulklasse im Mommsen-Gymnasium in Baden-Baden, die sich gegen die veralteten Lehrmethoden und steifen Lehrer durch Streiche auflehnt. Der erste Film hatte in Anbetracht der Studentenrevolte von 1968 auch ernst gemeinte Anliegen, die späteren Filme sind eher der Kategorie „Gaudi und Klamauk“ zuzuordnen.</overview>
+  </set>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Franz Seitz Junior</credits>
+  <director>Harald Reinl</director>
+  <premiered>1969-06-26</premiered>
+  <year>1969</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Franz Seitz Filmproduktion</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>4898</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Hansi Kraus</name>
+    <role>Pepe Nietnagel</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/jEIoGNRpD10a3oUfTQWuQ87caSv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Uschi Glas</name>
+    <role>Marion Nietnagel</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/pLtYUsfQk1HjIpCYud1Ohylz8tE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hannelore Elsner</name>
+    <role>Geneviève Ponelle</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/sRtzVDaWJWGWf2C7gvCErir4yJK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Theo Lingen</name>
+    <role>Oberstudiendirektor Dr. Gottlieb Taft</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/bQ7uX7aHM88sRpldILmLdjW7NSM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gustav Knuth</name>
+    <role>Kurt Nietnagel</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/1bB83bPDWPQCh39efGpD9KnN4o1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hans Clarin</name>
+    <role>Dr. Glücklich</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/qL6QBPpkxQGFeW3NBdTqA3EvAGj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ruth Stephan</name>
+    <role>Studienrätin Dr. Mathilde Pollhagen</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/1nRwUxNJAGgWQL5SqMp03qL40z0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rudolf Schündler</name>
+    <role>Oberstudienrat Dr. Arthur Knörz</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/pCMgzBPLU4CpAVckCiTkAjEM8ca.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hans Terofal</name>
+    <role>Pedell Georg Bloch</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/lS5VRMupWKBxjGFaaNdN50bI6Ro.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gerhart Lippert</name>
+    <role>Heinz Thomas</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/cczAXEXPJ86e2vSzakQtHktiBpt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Walter Rilla</name>
+    <role>Ministerialdirektor Reichert</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/kHhogLWYwPymk4oY84zF4TzUjrX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Harald Juhnke</name>
+    <role>Oberstudienrat Blaumeier</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/6anvIqLF53VKmFe5t41Mqj4bOC2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Carola Höhn</name>
+    <role>Frau Nietnagel</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/AlRenogTA3QVL4HFUbMDGxXz3jn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pierre Franckh</name>
+    <role>Ewald Kunst</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/i0d2EklJC7F22iSkIJdnWGQb9xb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael von Harbach</name>
+    <role>Munck</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Michaela May</name>
+    <role>Schülerin</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/dFCn6vA0eNQ8b5y3fceS1k4gsnm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jutta Speidel</name>
+    <role>Schülerin</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/7VSgjBUuztaRHhq7hivnnsQE3t9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yvonne ten Hoff</name>
+    <role>Barbara Forster</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Werner Am Rhein</name>
+    <role>Schlözer</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Karl-Heinz Peters</name>
+    <role>Oberbürgermeister</role>
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mogens von Gadow</name>
+    <role>Arbeiter</role>
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/rCoRM7NG8uZq7tSNxJSCOewfuuE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Josef Moosholzer</name>
+    <role>Lehrer</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/azMpt3RM1WOV0XXMGv1DxawWPQ4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hellmuth Haupt</name>
+    <role>Polizist</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Harald Reinl</name>
+    <role>Mann</role>
+    <order>23</order>
+    <thumb>https://image.tmdb.org/t/p/original/7rfR3HsRHhDdnMBUv36ZAKnQdcX.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-06-04 01:25:41</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:03:21</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

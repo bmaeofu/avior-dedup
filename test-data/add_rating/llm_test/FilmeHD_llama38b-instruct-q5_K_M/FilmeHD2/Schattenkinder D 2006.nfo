@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Schattenkinder</title>
+  <originaltitle>Schattenkinder</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>8.000000</value>
+      <votes>1</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>6.400000</value>
+      <votes>44</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>This family drama deals with a case of Munchhausen Syndrome by Proxy, a fabricated illness. Stephanie is an apparently happy single mother of two daughters, Therese and Agnes, although the latter suffers from chronic health problems. When Stephanie's sister Christiane visits them, Agnes collapses during a theater play at their school and later dies in a hospital. Due to Stephanie's odd behavior, Christiane tries to find out the truth about the death of her niece...</plot>
+  <tagline />
+  <runtime>89</runtime>
+  <thumb aspect="poster" preview="https://m.media-amazon.com/images/M/MV5BMTU0ODc2NTAxNF5BMl5BanBnXkFtZTcwMTQ1MTM0OQ@@._V1_SX300.jpg">https://m.media-amazon.com/images/M/MV5BMTU0ODc2NTAxNF5BMl5BanBnXkFtZTcwMTQ1MTM0OQ@@._V1_SX300.jpg</thumb>
+  <fanart />
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>294072</id>
+  <uniqueid type="imdb">tt1063652</uniqueid>
+  <uniqueid type="tmdb" default="true">294072</uniqueid>
+  <genre>Drama</genre>
+  <genre>TV-Film</genre>
+  <country>Germany</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Claudia Prietzel</credits>
+  <credits>Peter Henning</credits>
+  <director>Peter Henning</director>
+  <director>Claudia Prietzel</director>
+  <premiered>2008-01-23</premiered>
+  <year>2008</year>
+  <status />
+  <code />
+  <aired />
+  <studio>WDR</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5342</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Karoline Eichhorn</name>
+    <role>Christiane</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/bReOiTHOCNBdLRyNJRhJPVYXUsC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Amber Bongard</name>
+    <role>Therese</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/3hn4s66CzOUuGHMGTmLb8lo0mEz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Renan Demirkan</name>
+    <role>Dr. Blum</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/tLlBJ5ZOJFD1cTrYtDGXBV9g69O.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anna Grisebach</name>
+    <role>Martins Frau</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/zjD7MY7sc93CbM7SJtI2WH50V1O.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rainer Sellien</name>
+    <role>Martin</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/w0UdFn6OP3gP0c1zixPjwgX6ANw.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2011-01-27 18:20:22</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>12.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

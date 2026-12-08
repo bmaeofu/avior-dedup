@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Sunburned</title>
+  <originaltitle>Sunburned</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.600000</value>
+      <votes>57</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.300000</value>
+      <votes>4</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Die eigenwillige Claire verbringt die Ferien mit ihrer älteren Schwester Zoe und ihrer Mutter Sophie in einem Hotel am Strand in Andalusien. Sophie ist tagsüber am Pool und zeigt nur minimales Interesse an ihren Töchtern. Anfangs klammert sich Claire an ihre ältere Schwester Zoe. Doch als sich Zoe in Michael, einen Jungen ihres Alters, verliebt ist Claire auf sich allein gestellt. Am Strand lernt sie den jungen senegalesischen Strandverkäufer Amram kennen. Sie möchte ihm helfen, doch macht dadurch unabsichtlich seine verzweifelte Situation noch aussichtsloser.</plot>
+  <tagline />
+  <runtime>94</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/4in0C1E7byGOsUOjJIOAOkoLqXg.jpg">https://image.tmdb.org/t/p/original/4in0C1E7byGOsUOjJIOAOkoLqXg.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/gxa9f6RlAyVtuzC9WJtYzHF8BMX.jpg">https://image.tmdb.org/t/p/original/gxa9f6RlAyVtuzC9WJtYzHF8BMX.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/66opT6qv6bUW3zw021hIkBO0KpF.jpg">https://image.tmdb.org/t/p/original/66opT6qv6bUW3zw021hIkBO0KpF.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt10295834</id>
+  <uniqueid type="imdb" default="true">tt10295834</uniqueid>
+  <uniqueid type="tmdb">639562</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <credits>Carolina Hellsgård</credits>
+  <director>Carolina Hellsgård</director>
+  <premiered>2019-10-18</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Medienboard Berlin-Brandenburg</studio>
+  <trailer />
+  <actor>
+    <name>Sabine Timoteo</name>
+    <role>Sophie</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/84rbRaC1elfzmCxWo1KLXIZKdVF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zita Gaier</name>
+    <role>Claire</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gedion Oduor Wekesa</name>
+    <role>Amram</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nicolais Borger</name>
+    <role>Zoe</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Malik Blumenthal</name>
+    <role>Marco</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/kgvqKi9ypY9tIbUs9nHD960Qsi.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Flora Thiemann</name>
+    <role>Chantal</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/wx2C7OBj8ksCmS2ZtIZpTd4oGIC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anima Schwinn</name>
+    <role>Sandra</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mehdi Lamrini</name>
+    <role>Salid</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/357q1yHK1dIE5FLBF1aGm7tHrbk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yassmine Othman</name>
+    <role>Older Spanish Woman</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-10-17 21:48:11</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

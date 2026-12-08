@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:04 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Kurz vor der Hinrichtung wird ein Dieb von einem japanischen Clan gerettet. Er soll als Doppelgänger des toten Fürsten die Armee des kriegerischen Clans führen. Obwohl anfangs noch unsicher, genießt er bald seine neue Rolle - es gelingt ihm, Freund und Feind zu täuschen. Gegen den Willen seiner Auftraggeber bestimmt er nun das Schicksal des Fürstenhauses mit. Mit 25.000 Soldaten zieht der Fakeda-Clan in die letzte Schlacht.
+______
+
+TXT:
+im 16. jahrhundert fällt japans mächtigster fürst im kampf. um den fortbestand des reichs zu sichern, wird ein doppelgänger gezwungen, seinen platz einzunehmen. kagemusha, der dazu auserwählte ungebildete dieb, wächst in der ungewollten machtposition zu verantwortungsvoller größe. als er entlarvt wird, zerfallen heer und reich. akira kurosawas mit der goldenen palme ausgezeichnetes alterswerk schildert in packenden bildkompositionen den niedergang eines brüchigen, moralisch fragwürdigen gesellschaftssystems. radikal in seiner systemkritik und der forderung nach humanität und gewaltfreiheit.|
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 1980
+nfo_year: 1980
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Japan 1980 (Kagemusha)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:japan

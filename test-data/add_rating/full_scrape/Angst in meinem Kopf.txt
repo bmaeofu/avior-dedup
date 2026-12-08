@@ -1,0 +1,28 @@
+[General]
+Version=1.1
+
+[Media]
+Created=11.10.2018 00:23:50
+Channel=Das Erste HD (AC3,deu)
+
+[0]
+Id=42238
+Date=11.10.2018
+Time=00:20:00
+Duration=01:33:00
+Title=FilmMittwoch im Ersten: Angst in meinem Kopf
+Info=Fernsehfilm Deutschland 2018
+Series=
+Description=Sonja Brunner arbeitet als JVA-Beamtin in einem Gefängnis. Seit Jahren verdient sie das Geld für die Familie und sichert so den Lebensunterhalt ihrer Stieftochter Iris und ihres Mannes Jens. Jens ist freischaffend als Autor tätig und hofft, mit seinem neuen Roman endlich bei einem Verlag landen zu können. Nach einem Zwischenfall mit dem Gefangenen Michael Zeuner, der Sonja Brunner bei einem Ausbruchsversuch als Geisel genommen hatte, wechselt sie in eine andere JVA - sie verdrängt das Erlebte und arbeitet weiter. Zunächst läuft auch alles gut, doch der finanzielle Druck zu Hause steigt.|[16:9] [H.264] [HD]|[stereo] [deu]|[Dolby Digital 2.0] [deu]|mit Audiodeskription [deu]|[Teletext subtitles] [deu]|[DVB subtitles] [deu]|PDC: 11.10. 00:20 (380948)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={80A17B10-BD6A-4054-9589-F09C88708D92}
+
+[Stats]
+Errors=0
+Size=3,08 GB (3307053292 bytes)
+Avr. Datarate=0,591 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+
+ 

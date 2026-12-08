@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Romys Salon</title>
+  <originaltitle>Kapsalon Romy</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.200000</value>
+      <votes>336</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.800000</value>
+      <votes>5</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Seit ihre Mutter so viel arbeitet, geht Romy (Vita Heijmen) nach der Schule zu ihrer Oma. Sie hilft ihr dann meist im Frisiersalon. Doch in letzter Zeit ist Oma Stine Rasmussen (Beppie Melissen) anders, sie vergisst vieles, spricht plötzlich Dänisch und erzählt immer wieder von ihrer Kindheit in Dänemark und vom Meer. Romy unterstützt ihre Oma, wo sie kann, damit keiner etwas merkt - bis zu dem Tag, an dem ihre Oma im Nachthemd im Salon steht. Oma Stine kommt in ein Pflegeheim. Ob es ihr dort wirklich gut geht? Bestimmt würde sie sich riesig freuen, wenn Romy noch einmal mit ihr an den Strand ihrer Kindheit fahren würde...</plot>
+  <tagline />
+  <runtime>83</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/jdNCYVN9UIoR3q6qoOYgvPdLbR3.jpg">https://image.tmdb.org/t/p/original/jdNCYVN9UIoR3q6qoOYgvPdLbR3.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ruSsEzIJHrkIryWPmgwK1gVWPKY.jpg">https://image.tmdb.org/t/p/original/ruSsEzIJHrkIryWPmgwK1gVWPKY.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/iLcWcxO6cNnrxNupEZZYDwxLwvj.jpg">https://image.tmdb.org/t/p/original/iLcWcxO6cNnrxNupEZZYDwxLwvj.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/ahw6wX1e0VgxR1GKMdeIORhCTtS.jpg">https://image.tmdb.org/t/p/original/ahw6wX1e0VgxR1GKMdeIORhCTtS.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 0</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt7865162</id>
+  <uniqueid type="imdb" default="true">tt7865162</uniqueid>
+  <uniqueid type="tmdb">622139</uniqueid>
+  <country>Netherlands</country>
+  <credits>Tamara Bos</credits>
+  <director>Mischa Kamp</director>
+  <premiered>2020-01-30</premiered>
+  <year>2020</year>
+  <status />
+  <code />
+  <aired />
+  <studio>BosBros</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>4994</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Beppie Melissen</name>
+    <role>Stine Rasmussen</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/piTNgDXkDv4ERhBDhPOj3PTXrmM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vita Heijmen</name>
+    <role>Romy</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/5Xaas0R3ENyhvNeIET4agHcUSGO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Noortje Herlaar</name>
+    <role>Margot</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/9UupimmSLCQ7uoLCg2wDOcmTjAJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Guido Pollemans</name>
+    <role>Willem</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/6qq5T6UpJEq4MFMw1RXtvcjiUqB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Micha Hulshof</name>
+    <role>Hotelmedewerker</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/tJre0KYZUU7KNEvfq7jbIIntlf8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rick Nicolet</name>
+    <role>Mevrouw Marie</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/r6kvGdNEwJGfxjCoqj7U4Bn0pTD.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-02-15 07:40:45</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

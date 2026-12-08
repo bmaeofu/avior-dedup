@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:38 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Frank Drannemann kocht wahrhaft göttlich, trotzdem steht sein Feinschmeckerlokal "La Vie" vor dem Ruin; denn seit dem Unfalltod seiner Frau vergräbt sich Frank in seinem Kummer und vernachlässigt seine Gäste. In der Not schließt sein Schwiegervater und Geschäftspartner Georg Krimmler über Franks Kopf hinweg einen Vertrag mit Marlene Renners Reisegesellschaft "Gourmet-Tours" ab. Die geschäftstüchtige Reisebegleiterin betreut Touristen, die auf ihren internationalen Städtetouren in guten Restaurants einkehren - zu denen nun auch das "La Vie" gehört. Doch der Sternekoch will keine Gäste am Fließband abfertigen - so geht es mit dem Restaurant weiter bergab. Als Frank sich wider Erwarten in die patente Marlene verliebt, kommt doch noch Leben ins "La Vie".
+______
+
+TXT:
+frank drannemann kocht göttlich, trotzdem steht sein feinschmeckerlokal "la vie" vor dem ruin; denn seit dem unfalltod seiner frau vergräbt sich frank in seinem kummer und vernachlässigt seine gäste. in der not schließt sein schwiegervater und geschäftspartner georg krimmler über franks kopf hinweg einen vertrag mit marlene renners reisegesellschaft "gourmet-tours" ab. die geschäftstüchtige reisebegleiterin betreut touristen, die auf ihren städtetouren in guten restaurants einkehren - zu denen nun auch das "la vie" gehört. frank ist nicht begeistert und als marlene das "la vie" umdekorieren will, reicht es ihm.|
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.3125
+txt_year: 2004
+nfo_year: 2004
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2004
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

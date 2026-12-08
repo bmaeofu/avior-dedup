@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:08 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Paris in den frühen 1970er Jahren. Gilles ist ein junger Student, der sich von der politisch aufgeladenen und kreativen Aufbruchstimmung seiner Zeit mitreißen lässt. Gemeinsam engagieren sich seine Freunde und er für eine neue Gesellschaftsordnung. Dabei lernt er die ebenfalls rebellische Christine kennen, die für die gleiche Sache kämpft wie er, und verliebt sich auf der Stelle in sie. Neben der Liebe entdeckt er auch die Welt der Kunst und sein Interesse für Malerei und Film. Gilles erkennt, dass die Zeit gekommen ist, seinem Leben eine Richtung zu geben – und so sucht er seinen eigenen Weg, hin- und hergerissen zwischen der Liebe zu Christine, seinen Freunden, seinen politischen Überzeugungen und seinen ganz persönlichen Träumen. Gilles muss jetzt die richtigen Entscheidungen treffen.
+______
+
+TXT:
+im paris der frühen 1970er jahre, unter dem einfluss der 68er-bewegung und dem protest gegen den vietnamkrieg, sehnt sich eine gruppe von jungen kunststudenten nach freiheit und selbstverwirklichung ...|olivier assayas inszenierte einen nostalgisch-melancholischen film über die beziehung von idealismus und kunst in einer bewegten zeit.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 2011
+nfo_year: 2012
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 2011
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

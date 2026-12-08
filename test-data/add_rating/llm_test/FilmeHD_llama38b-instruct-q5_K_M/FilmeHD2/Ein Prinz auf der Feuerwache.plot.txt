@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:13 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Wir schreiben das Jahr 2069. Auf dem Sterbebett erinnert sich der ehrwürdige Regent Alfredo, König ohne Krone, an seine ausschweifende Jugend als Feuerwehr-Azubi. Die Begegnung mit seinem Ausbilder Afonso entzündete damals eine leidenschaftliche Liebe – und den gemeinsamen Willen, den Status quo zu verändern.
+______
+
+TXT:
+2069 ist ein erotisches, aber schicksalhaftes jahr für alfredo, portugals könig ohne krone. auf seinem sterbebett weckt ein altes volkslied erinnerungen an bäume, den geruch eines verbrannten pinienwaldes und an den moment, als der wunsch des jungen prinzen, feuerwehrmann zu werden und sein land vor den flammen zu retten, zu einer anderen brennenden sehnsucht wurde: alfonso.||kurzversion des spielfilms "irrlicht" von joão pedro rodrigues, der für die quinzaine des réalisateurs in cannes 2022 ausgewählt wurde.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:13.0000
+txt_year: 2022
+nfo_year: 2022
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich/Portugal 2022
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france, portugal

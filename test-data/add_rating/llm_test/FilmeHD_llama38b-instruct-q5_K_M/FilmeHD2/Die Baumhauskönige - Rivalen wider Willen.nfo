@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Baumhauskönige</title>
+  <originaltitle>Bouwdorp</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.900000</value>
+      <votes>105</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.500000</value>
+      <votes>4</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Kurz vor den Sommerferien: Ziggy und Bas sind beste Freunde. Ein letztes Mal wollen die beiden beim großen Abenteuercamp „Bouwdorp“ teilnehmen. Aus altem Holz, Paletten und Türen sollen hohe Türme gebaut werden und Ziggy und Bas sind die amtierenden Meister. Kein Wunder, dass sie auch dieses Jahr wieder auf den Titel der Baumhauskönige hoffen. Besonders weil sie nach den Ferien auf getrennte Schulen gehen werden, wollen sie in diesem Sommer gemeinsam den höchsten Turm von allen bauen. Aber im Camp läuft alles anders als geplant. Bas fängt an mit den coolen Jungs der Cola-Gang rumzuhängen und Ziggy muss mit seinem kleinen Bruder in die Mannschaft. Der gemeinsame Traum verwandelt sich schnell in eine ungeahnte Rivalität, an der ihre Freundschaft zu zerbrechen droht.</plot>
+  <tagline>Rivalen wider Willen</tagline>
+  <runtime>86</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/z9EnxvyjoUOQhkCRjIGeVfElZxP.jpg">https://image.tmdb.org/t/p/original/z9EnxvyjoUOQhkCRjIGeVfElZxP.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/rytbLJVhgzUr76etnCeQ68ALppN.jpg">https://image.tmdb.org/t/p/original/rytbLJVhgzUr76etnCeQ68ALppN.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/vWzro1B2kZ7bHCQ5UXd2wvH0BXN.jpg">https://image.tmdb.org/t/p/original/vWzro1B2kZ7bHCQ5UXd2wvH0BXN.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 6</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt3492568</id>
+  <uniqueid type="imdb" default="true">tt3492568</uniqueid>
+  <uniqueid type="tmdb">244054</uniqueid>
+  <genre>Abenteuer</genre>
+  <genre>Familie</genre>
+  <country>Netherlands</country>
+  <credits>Tijs van Marle</credits>
+  <director>Margien Rogaar</director>
+  <premiered>2014-01-08</premiered>
+  <year>2014</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Pupkin</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=ytjjGg_xUig</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5181</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Kees Nieuwerf</name>
+    <role>Ziggy</role>
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Julian Ras</name>
+    <role>Bas</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/1Dwyf8Y58HuKLKuxFQLtzixl4sN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maria Kraakman</name>
+    <role>Inez</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/sj2sAUPUXemReqTwtAw9XbQ2dNv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mara van Vlijmen</name>
+    <role>Lotta</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jeroen De Man</name>
+    <role>Stijn</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Roeland Fernhout</name>
+    <role>Maarten</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/ifRueSipFaJ2txu60ySNFIL65cU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Noah de Nooij</name>
+    <role>Leon</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Carola Arons</name>
+    <role>Hesther</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-05-02 01:20:20</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:03:39</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

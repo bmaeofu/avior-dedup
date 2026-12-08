@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:28 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Sam verbringt mit seiner Familie den ersten Urlaubstag auf der niederländischen Insel 'Terschelling' und direkt bricht sich sein älterer Bruder das Bein. Doof für ihn, aber gut für Sam. Warum? Weil es dazu führt, dass Sam der eigensinnigen Tess begegnet, die einen genialen Plan hat, um endlich ihren Vater kennenzulernen, der noch nicht weiß dass er eine Tochter hat. Für ihren Plan hat Tess nur eine Woche Zeit, in der sie dringend Sams Hilfe benötigt. Der ist aber gerade mit sich und ganz anderen Dingen beschäftigt. Doch durch ihr gemeinsam anstehendes Abenteuer entdecken beide, wie viel Familie und Freundschaft wirklich bedeuten...
+______
+
+TXT:
+sam verbringt mit seiner familie den ersten urlaubstag auf der niederländischen insel terschelling und direkt bricht sich sein älterer bruder das bein. doof für ihn, aber gut für sam. warum? weil es dazu führt, dass sam der eigensinnigen tess begegnet, die einen genialen plan hat, um endlich ihren vater kennenzulernen, der noch nicht weiß dass er eine tochter hat. für ihren plan hat tess nur eine woche zeit, in der sie dringend sams hilfe benötigt. der ist aber gerade mit sich und ganz anderen dingen beschäftigt. doch durch ihr gemeinsam anstehendes abenteuer entdecken beide, wie viel familie und freundschaft wirklich bedeuten.||festivalteilnahmen und -auszeichnugen: berlinale 2019 generation ...|hd-produktion||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.5000
+txt_year: 2019
+nfo_year: 2019
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Festivalteilnahmen und -auszeichnugen: Berlinale 2019 Generation ...
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany, netherlands

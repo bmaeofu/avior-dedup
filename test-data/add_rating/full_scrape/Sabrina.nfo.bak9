@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose</title>
+    <originaltitle>Sabrina: Secrets of a Teenage Witch Magic Of The Red Rose</originaltitle>
+    <ratings>
+        <rating name="themoviedb" max="10" default="true">
+            <value>10.000000</value>
+            <votes>3</votes>
+        </rating>
+    </ratings>
+    <userrating />
+    <top250 />
+    <outline />
+    <plot>Sabrina the Teenage Witch has a bad date with a warlock, cares for a baby dragon and rescues a friend from a sprite in this collection of animated tales featuring Ashley Tisdale as the voice of the main character.</plot>
+    <tagline />
+    <runtime>128</runtime>
+    <thumb />
+    <mpaa />
+    <playcount />
+    <lastplayed />
+    <id />
+    <uniqueid type="tmdb" default="true">364412</uniqueid>
+    <uniqueid type="imdb" />
+    <premiered>2015-01-06</premiered>
+    <year>2015</year>
+    <genre>Animation</genre>
+    <status />
+    <code />
+    <aired />
+    <studio>Lionsgate</studio>
+    <trailer />
+    <fileinfo />
+    <actor>
+        <name>Ashley French</name>
+        <role>Sabrina Spellman (voice)</role>
+        <order>0</order>
+        <thumb>http://image.tmdb.org/t/p/original/ot6ib67jxvKVG1JCBl0ROPGtdeP.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Kathleen Barr</name>
+        <role>(voice)</role>
+        <order>1</order>
+        <thumb>http://image.tmdb.org/t/p/original/X2aSMT2oxsk1xzSigV8fIqxTtU.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Ian James Corlett</name>
+        <role>(voice)</role>
+        <order>2</order>
+    </actor>
+    <actor>
+        <name>Matthew Erickson</name>
+        <role>(voice)</role>
+        <order>3</order>
+        <thumb>http://image.tmdb.org/t/p/original/f2Em4u5qstaDF5odIfixdFNfPaG.jpg</thumb>
+    </actor>
+    <resume />
+    <dateadded />
+    <plot_sim_score />
+    <plot_sim_score_date />
+    <nfostatus />
+    <nfo_updated>2026-06-08</nfo_updated>
+    <rescrape_status>create missing nfo success (tmdb_id=364412, score=7.00)</rescrape_status>
+    <rescrape_date>2026-06-08</rescrape_date>
+</movie>

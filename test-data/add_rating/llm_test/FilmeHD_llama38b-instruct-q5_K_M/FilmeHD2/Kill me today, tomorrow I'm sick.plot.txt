@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:47 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Kosovo 1999. Die NATO hat Serbien bombardiert. Die Kosovo-Albaner feiern "ihren Sieg" über die "serbischen Unterdrücker". Ethnischer Hass ist weit verbreitet. Die Internationale Gemeinschaft entsendet Tausende von Abgesandten, um das Land zu demokratisieren. Medienmanagerin Anna (Karin Hanczewski) aus Deutschland ist eine von ihnen. Wenn Anna im Kosovo etwas erreichen will, muss sie selbst zu schmutzigen Tricks greifen. Ausgerechnet der bosnische Gauner Plaka soll ihr dabei helfen. Die beiden erleben eine tragikomische Liebesgeschichte. Sie müssen clever und schnell sein, denn sie haben mächtige Gegner...
+______
+
+TXT:
+kosovo 1999. die nato hat serbien bombardiert. die kosovo-albaner feiern "ihren sieg" über die "serbischen unterdrücker". ethnischer hass ist weit verbreitet. die internationale gemeinschaft entsendet tausende von abgesandten, um das land zu demokratisieren. medienmanagerin anna aus deutschland ist eine von ihnen. wenn anna im kosovo etwas erreichen will, muss sie selbst zu schmutzigen tricks greifen. ausgerechnet der bosnische gauner plaka soll ihr dabei helfen. die beiden erleben eine tragikomische liebesgeschichte. sie müssen clever und schnell sein, denn sie haben mächtige gegner...||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:14.5000
+txt_year: 2018
+nfo_year: 2020
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Kosovo 1999. Die NATO hat Serbien bombardiert. Die Kosovo-Albaner feiern "ihren Sieg" über die "serbischen Unterdrücker". Ethnischer Hass ist weit verbreitet. Die Internationale Gemeinschaft entsendet Tausende von Abgesandten, um das Land zu demokratisieren. Medienmanagerin Anna aus Deutschland ist eine von ihnen. Wenn Anna im Kosovo etwas erreichen will, muss sie selbst zu schmutzigen Tricks greifen. Ausgerechnet der bosnische Gauner Plaka soll ihr dabei helfen. Die beiden erleben eine tragikomische Liebesgeschichte. Sie müssen clever und schnell sein, denn sie haben mächtige Gegner...
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

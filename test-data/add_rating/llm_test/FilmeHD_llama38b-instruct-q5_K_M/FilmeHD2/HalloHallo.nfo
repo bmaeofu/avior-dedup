@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>HalloHallo</title>
+  <originaltitle>Hallåhallå</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.600000</value>
+      <votes>440</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.600000</value>
+      <votes>11</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Disa und ihr Mann haben sich getrennt. Doch während er jetzt mit einer Jüngeren zusammen ist und sich komplett neu erfindet, ist Disa immer noch die alte: eine energische Mutter und Krankenschwester mit einem großen Herz und Hintern, die sich für ihr Umfeld aufopfert. Dann aber kommt auch endlich in ihr Leben Schwung: Mit einem libertären Patchwork-Vater, der Kinder von zig unterschiedlichen Frauen hat und ihr zeigt, dass man auch noch ganz anders leben kann. Und mit einer miesepetrigen Patientin, die sie eine wichtige Lektion lehrt: Man sollte öfter mal nur an sich denken! Hallå hallå ist eine warmherzige und turbulente Komödie mit Mut zum Slapstick und zur Sentimentalität.</plot>
+  <tagline />
+  <runtime>97</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/yDa1a58WuPA8UNfygbo04hOYqbW.jpg">https://image.tmdb.org/t/p/original/yDa1a58WuPA8UNfygbo04hOYqbW.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/Acn5hmPcZXECXYoSMA6AitnJHD9.jpg">https://image.tmdb.org/t/p/original/Acn5hmPcZXECXYoSMA6AitnJHD9.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/awpY7LjfGeiNu6EvmiF8rAf4nt.jpg">https://image.tmdb.org/t/p/original/awpY7LjfGeiNu6EvmiF8rAf4nt.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt3462892</id>
+  <uniqueid type="imdb" default="true">tt3462892</uniqueid>
+  <uniqueid type="tmdb">258126</uniqueid>
+  <genre>Komödie</genre>
+  <country>Norway</country>
+  <credits>Maria Blom</credits>
+  <director>Maria Blom</director>
+  <premiered>2014-02-07</premiered>
+  <year>2014</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Memfis Film</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=kAzg3UYn52s</trailer>
+  <actor>
+    <name>Maria Sid</name>
+    <role>Disa</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/viZJHa97qRIvAH1xwn9DdM8C2JL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Johan Holmberg</name>
+    <role>Wenche</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tina Råborg</name>
+    <role>Wenche</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/aTtc0Qy4CS7RnL9OFzTXrZOiU7R.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Carl Jacobson</name>
+    <role>Laban</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Isabelle von Saenger</name>
+    <role>Camilla</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Miri Klarquist</name>
+    <role>Alva</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Celina Almqvist</name>
+    <role>Elin</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ann Petrén</name>
+    <role>Håkan</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/gs73ZPtFQ7Ei49n7vqUYFgluKiu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hugo Emretsson</name>
+    <role>Ankan</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/zBKEn33ecBI99GgRWoJoDd3KYgx.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-11-01 20:42:58</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

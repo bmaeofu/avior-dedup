@@ -1,0 +1,366 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Kagemusha - Der Schatten des Kriegers</title>
+  <originaltitle>影武者</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>8.000000</value>
+      <votes>33249</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.900000</value>
+      <votes>416</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Kurz vor der Hinrichtung wird ein Dieb von einem japanischen Clan gerettet. Er soll als Doppelgänger des toten Fürsten die Armee des kriegerischen Clans führen. Obwohl anfangs noch unsicher, genießt er bald seine neue Rolle - es gelingt ihm, Freund und Feind zu täuschen. Gegen den Willen seiner Auftraggeber bestimmt er nun das Schicksal des Fürstenhauses mit. Mit 25.000 Soldaten zieht der Fakeda-Clan in die letzte Schlacht.</plot>
+  <tagline />
+  <runtime>152</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/y1Qmc44zofsgXdXmfPUYZ8RjiDE.jpg">https://image.tmdb.org/t/p/original/y1Qmc44zofsgXdXmfPUYZ8RjiDE.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/92Jv6K8prJ3LvNrO9GzB3VCpC1w.jpg">https://image.tmdb.org/t/p/original/92Jv6K8prJ3LvNrO9GzB3VCpC1w.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ag3sgXg27j8NTaIbWoODIFiikfw.jpg">https://image.tmdb.org/t/p/original/ag3sgXg27j8NTaIbWoODIFiikfw.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/5mZ7wUnRRhDsum9g43wFyIy8YEc.jpg">https://image.tmdb.org/t/p/original/5mZ7wUnRRhDsum9g43wFyIy8YEc.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/kdgssfw1gHSFg9dfl8xHWyMaCOi.jpg">https://image.tmdb.org/t/p/original/kdgssfw1gHSFg9dfl8xHWyMaCOi.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1aDcfUenSdA43FKDBx4zSWLf4Z2.jpg">https://image.tmdb.org/t/p/original/1aDcfUenSdA43FKDBx4zSWLf4Z2.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/8c7LmvRylddBBEbVB14YMKXeL3c.jpg">https://image.tmdb.org/t/p/original/8c7LmvRylddBBEbVB14YMKXeL3c.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/aHU23AgJ8ZV11bCQ4vEEsIdiP1G.jpg">https://image.tmdb.org/t/p/original/aHU23AgJ8ZV11bCQ4vEEsIdiP1G.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/p5hJiErZdT2kEsWFIhkeBCW7M3y.jpg">https://image.tmdb.org/t/p/original/p5hJiErZdT2kEsWFIhkeBCW7M3y.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/hRhjfbOlWmCSZenI5nog0JFmpMk.jpg">https://image.tmdb.org/t/p/original/hRhjfbOlWmCSZenI5nog0JFmpMk.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/g3JAT9RlBzEU3Urc5BqI5YifGRJ.jpg">https://image.tmdb.org/t/p/original/g3JAT9RlBzEU3Urc5BqI5YifGRJ.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/oXvsq94DI5BSb3yLxaA2hkypGDg.jpg">https://image.tmdb.org/t/p/original/oXvsq94DI5BSb3yLxaA2hkypGDg.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/5OSF0ftZYXQsnTOajGeHzJMQHdA.jpg">https://image.tmdb.org/t/p/original/5OSF0ftZYXQsnTOajGeHzJMQHdA.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/ujSpuLmYi6zv5X5qDhtGmUtDz0Z.jpg">https://image.tmdb.org/t/p/original/ujSpuLmYi6zv5X5qDhtGmUtDz0Z.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/cpD41ru1sgXAsMqBvmlSv1QjxXV.jpg">https://image.tmdb.org/t/p/original/cpD41ru1sgXAsMqBvmlSv1QjxXV.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/wUfugZSGosrWlQIH7sbtzuphjMW.jpg">https://image.tmdb.org/t/p/original/wUfugZSGosrWlQIH7sbtzuphjMW.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/lkivVsolS6RPCuy8wgHvixGRJcE.jpg">https://image.tmdb.org/t/p/original/lkivVsolS6RPCuy8wgHvixGRJcE.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/foVbqCoar4qR8mtF5AojWfOzCgO.jpg">https://image.tmdb.org/t/p/original/foVbqCoar4qR8mtF5AojWfOzCgO.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/A6uHDR2dT7i56EBZLSk1ooWUgee.jpg">https://image.tmdb.org/t/p/original/A6uHDR2dT7i56EBZLSk1ooWUgee.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/yQ6cX3vLG7vEiRrW38rwfwv7aiw.jpg">https://image.tmdb.org/t/p/original/yQ6cX3vLG7vEiRrW38rwfwv7aiw.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/ovAUxtrvgAxfIYmCjrWtlFqk7A.jpg">https://image.tmdb.org/t/p/original/ovAUxtrvgAxfIYmCjrWtlFqk7A.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/riOWPLe9hVZTHCwS3FcfS58eYwV.jpg">https://image.tmdb.org/t/p/original/riOWPLe9hVZTHCwS3FcfS58eYwV.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/gNkRKkqqlOj06dDcQyHLbI1h107.jpg">https://image.tmdb.org/t/p/original/gNkRKkqqlOj06dDcQyHLbI1h107.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/7qsKE8GsgjreeQ2mTLd5oKZ7Tbf.jpg">https://image.tmdb.org/t/p/original/7qsKE8GsgjreeQ2mTLd5oKZ7Tbf.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/eYwwyGkTptpj7BFFgGoLYg5OYg6.jpg">https://image.tmdb.org/t/p/original/eYwwyGkTptpj7BFFgGoLYg5OYg6.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/nysbaOaDxfaN0Ex97zo6PmU8Czq.jpg">https://image.tmdb.org/t/p/original/nysbaOaDxfaN0Ex97zo6PmU8Czq.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/2ZyNE529NZjGQnexww74uOtyNXY.jpg">https://image.tmdb.org/t/p/original/2ZyNE529NZjGQnexww74uOtyNXY.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0080979</id>
+  <uniqueid type="imdb" default="true">tt0080979</uniqueid>
+  <uniqueid type="tmdb">11953</uniqueid>
+  <genre>Action</genre>
+  <genre>Drama</genre>
+  <genre>Historie</genre>
+  <genre>Kriegsfilm</genre>
+  <country>Japan</country>
+  <credits>Akira Kurosawa</credits>
+  <credits>Masato Ide</credits>
+  <director>Akira Kurosawa</director>
+  <premiered>1980-04-26</premiered>
+  <year>1980</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Toho Co.</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=Fvn3giWYZTg</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>9145</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Tatsuya Nakadai</name>
+    <role>Shingen Takeda / Kagemusha</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/2rx0P5YiINQvla6bsJoAyQKNOIz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tsutomu Yamazaki</name>
+    <role>Nobukado Takeda</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/A4M3eER4ChkV5VebYSpLUEUyrez.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kenichi Hagiwara</name>
+    <role>Katsuyori Takeda</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/2YY2d9n8YlDQhCpdIPObyEQTsj3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jinpachi Nezu</name>
+    <role>Sohachiro Tsuchiya</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/wMGQ7RgZ1vf6siHhnnqbb63Yks0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hideji Ôtaki</name>
+    <role>Masakage Yamagata</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/jwJTUJiFy4ddymcHGccEpzEOqpv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Daisuke Ryû</name>
+    <role>Nobunaga Oda</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/dRPberqnxaxmNKAehZT6xXhEsWY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Masayuki Yui</name>
+    <role>Ieyasu Tokugawa</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kaori Momoi</name>
+    <role>Otsuyanokata</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/909739lEJUtsUetp6nnyaT7Ez8H.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mitsuko Baisho</name>
+    <role>Oyunokata</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/7D3sXU7J9ckEu7eDfHFundcLpdr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hideo Murota</name>
+    <role>Nobufusa Baba</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/q4acUwBD1oC38bIdLxMqObUR1K0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Takayuki Shiho</name>
+    <role>Masatoyo Naito</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kôji Shimizu</name>
+    <role>Katsusuke Atobe</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/668vFgQ8luKtCsmJBcGZEdc5cuQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Noboru Shimizu</name>
+    <role>Masatane Hara</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sen Yamamoto</name>
+    <role>Nobushige Oyamada</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Shuhei Sugimori</name>
+    <role>Masanobu Kosaka</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kota Yui</name>
+    <role>Takemaru</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Yasuhito Yamanaka</name>
+    <role>Ranmaru Mori</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kumeko Otowa</name>
+    <role>Takemaru's Nurse</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tetsuo Yamashita</name>
+    <role>Nagahide Niwa</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kai Atō</name>
+    <role>Zenjiro Amemiya</role>
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Takashi Ebata</name>
+    <role>Monk</role>
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/AtHQsEEAYm8Xu0QBhCtcWzEubmZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yu Shimaka</name>
+    <role>Jingoro Hara</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/u25ATIINFwc2RmrhLFRT1pwFoWV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Toshiaki Tanabe</name>
+    <role>Kugutsushi</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Naruhito Iguchi</name>
+    <role />
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Yoshimitsu Yamaguchi</name>
+    <role>Salt Vendor</role>
+    <order>24</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Eiichi Kanakubo</name>
+    <role>Kenshin Uesugi</role>
+    <order>25</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Akihiko Sugizaki</name>
+    <role>Noda Castle Soldier</role>
+    <order>26</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Yugo Miyazaki</name>
+    <role />
+    <order>27</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Masatsugu Kuriyama</name>
+    <role />
+    <order>28</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Norio Matsui</name>
+    <role>Tadatsugu Sakai</role>
+    <order>29</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jirô Chiba</name>
+    <role />
+    <order>30</order>
+    <thumb>https://image.tmdb.org/t/p/original/yyRbvR3aknSZYr5D1AC3qN0QHWi.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yasushi Doshida</name>
+    <role>Kazumasa Ishikawa</role>
+    <order>31</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Takashi Watanabe</name>
+    <role />
+    <order>32</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Toku Sone</name>
+    <role>Heihachiro Honda</role>
+    <order>33</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Toshiya Ito</name>
+    <role />
+    <order>34</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Francis Selleck</name>
+    <role>Priest</role>
+    <order>35</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Morihiro Yanase</name>
+    <role />
+    <order>36</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alexander Kairis</name>
+    <role />
+    <order>37</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Toshimitsu Kato</name>
+    <role />
+    <order>38</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Paul Okawa</name>
+    <role />
+    <order>39</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Toshihiko Shimizu</name>
+    <role />
+    <order>41</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Senkichi Ômura</name>
+    <role />
+    <order>42</order>
+    <thumb>https://image.tmdb.org/t/p/original/h0FcklobNwIiCC8ozKXsEw6QxoU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Takashi Shimura</name>
+    <role>Taguchi Gyobu</role>
+    <order>43</order>
+    <thumb>https://image.tmdb.org/t/p/original/j88EU7H06bQePjyaZffoNFuG0L6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kamatari Fujiwara</name>
+    <role>Doctor</role>
+    <order>44</order>
+    <thumb>https://image.tmdb.org/t/p/original/rzSK0ruVcnTseBJiMlX39Sxkdt8.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-05-25 03:37:39</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <videostatus>shorter:00:32:32</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

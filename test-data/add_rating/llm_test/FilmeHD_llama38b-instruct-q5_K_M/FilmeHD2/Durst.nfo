@@ -1,0 +1,261 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Durst - Thirst</title>
+  <originaltitle>박쥐</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10" default="true">
+      <value>7.116000</value>
+      <votes>1059</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der katholische Pater Sang-hyeon arbeitet aufopferungsvoll in einem Krankenhaus, wo er den Kranken und den Sterbenden Trost spendet. Doch das ist ihm nicht genug. Um einen noch größeren Beitrag zur Heilung von Kranken leisten zu können, reist er nach Afrika, um sich als Versuchsperson für die Suche nach einem Heilmittel gegen das tödliche Emmanuel-Virus zur Verfügung zu stellen. Er wird mit dem Virus infiziert, doch das verabreichte Gegenmittel versagt. Auch eine schnell eingeleitete Notoperation mit Bluttransfusion kann den Pater nicht mehr retten – er stirbt noch auf dem Operationstisch. Dann geschieht das Wunder: Sang-hyeon kehrt in den Kreis der Lebenden zurück. Doch er ist nicht mehr derselbe, denn das frische Blut in seinen Adern stammt von einem Vampir.</plot>
+  <tagline>Lusting after sinful pleasures.</tagline>
+  <runtime>126</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/mz5kvbSOeWcPOEHK17kcYXD7h2c.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://assets.fanart.tv/fanart/thirst-52236aa233e49.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/sBnFQwOcmL3dAIYfiQ9nLvLSW7B.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/sFgvkGpXLTydvHqBCXw54OB8R0h.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/ri5iQsY1GN2lTO4X5s3bEfschKg.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/f3QM80v0EkpdL3nihBMuyL3wUf0.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/u826XHjPmaOx3DpGu4ZqQYK44z6.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/hauEQT6jmxweenhLorORYCU4gZO.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/pRA9PrMFNL5CVzDlfMaRbLnpXXN.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/7yh0F6BCAPtQf67LNqMP81Ay68W.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://assets.fanart.tv/fanart/thirst-692547605c614.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/HuIcOPpaltydDqpX9h2ocKSYxE.jpg</thumb>
+  <thumb spoof="" cache="" aspect="clearlogo" preview="">https://assets.fanart.tv/fanart/thirst-529eb50148c95.png</thumb>
+  <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/yoNSz3SfAG1iSh8LnYtcXd28Rne.png</thumb>
+  <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/4if2T18ShnKkPVBg0VPW6jJM6nj.png</thumb>
+  <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/eTJgAdFgHCjXBBH09qWTiuqfBBj.png</thumb>
+  <thumb spoof="" cache="" aspect="keyart" preview="">https://image.tmdb.org/t/p/original/lPnmbJXFWNtYy5qmfRQBzdJgUQL.jpg</thumb>
+  <thumb spoof="" cache="" aspect="banner" preview="">https://assets.fanart.tv/fanart/thirst-546b92a916edf.jpg</thumb>
+  <fanart>
+    <thumb colors="" preview="https://assets.fanart.tv/preview/thirst-5059d581b74e6.jpg">https://assets.fanart.tv/fanart/thirst-5059d581b74e6.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/9IMZqBKbALO7d2bwr6ECKP4igoe.jpg">https://image.tmdb.org/t/p/original/9IMZqBKbALO7d2bwr6ECKP4igoe.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/cwCUVXtg4RiPpDsqskUWHb3R4LN.jpg">https://image.tmdb.org/t/p/original/cwCUVXtg4RiPpDsqskUWHb3R4LN.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/oNdO2VSonWIZFZNC7O4bkuFTNOh.jpg">https://image.tmdb.org/t/p/original/oNdO2VSonWIZFZNC7O4bkuFTNOh.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/yhb312DWP9yMYoLIGxdKT4o5VlI.jpg">https://image.tmdb.org/t/p/original/yhb312DWP9yMYoLIGxdKT4o5VlI.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/tCIE1St1iJ6VXdgIu4sYT0lDNBl.jpg">https://image.tmdb.org/t/p/original/tCIE1St1iJ6VXdgIu4sYT0lDNBl.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/15lrVSx6qjusBK0QweiZiBUMHog.jpg">https://image.tmdb.org/t/p/original/15lrVSx6qjusBK0QweiZiBUMHog.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/wqCQqZN67oiLuNwKOB3IBpzcOyj.jpg">https://image.tmdb.org/t/p/original/wqCQqZN67oiLuNwKOB3IBpzcOyj.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/8Dr5XNBf3gQdplO0eFTS8CDuzAq.jpg">https://image.tmdb.org/t/p/original/8Dr5XNBf3gQdplO0eFTS8CDuzAq.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/hytiemZceH5nSSgb3m6P0nugQbD.jpg">https://image.tmdb.org/t/p/original/hytiemZceH5nSSgb3m6P0nugQbD.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>22536</id>
+  <uniqueid type="imdb">tt0762073</uniqueid>
+  <uniqueid type="tmdb" default="true">22536</uniqueid>
+  <genre>Drama</genre>
+  <genre>Horror</genre>
+  <genre>Thriller</genre>
+  <country>South Korea</country>
+  <tag>priest</tag>
+  <tag>vampire</tag>
+  <tag>childhood friends</tag>
+  <tag>self mutilation</tag>
+  <tag>blood transfusion</tag>
+  <tag>confessional</tag>
+  <tag>catholic guilt</tag>
+  <tag>lesion</tag>
+  <tag>jumping off a building</tag>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Park Chan-wook</credits>
+  <credits>정서경</credits>
+  <director>Park Chan-wook</director>
+  <premiered>2009-04-30</premiered>
+  <year>2009</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Moho Film</studio>
+  <trailer>plugin://plugin.video.youtube/play/?video_id=3XnV-bnnRFM</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>2.162160</aspect>
+        <width>1280</width>
+        <height>592</height>
+        <durationinseconds>7608</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Song Kang-ho</name>
+    <role>Priest Sang-hyeon</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/kBM9UTPYXUA2RNk210DXhztLFns.jpg</thumb>
+  </actor>
+  <actor>
+    <name>김옥빈</name>
+    <role>Tae-ju</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/l3fnxyuPbE6YvHjnhyk6ditQONh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>김해숙</name>
+    <role>Lady Ra</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/dt5bmKeG7qbvDwHrxFZFxiGc9fZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>신하균</name>
+    <role>Kang-woo</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/pZ8utGGb0R90HU92JQfGdTN5Cyb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>박인환</name>
+    <role>Priest Noh</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/nQ9gZB2u5SXNnwTU8FLlIVYZBOS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>송영창</name>
+    <role>Seung-dae</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/gcidJKlJtyr7mAlI3ffMRxBj0qG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Oh Dal-su</name>
+    <role>Yeong-doo</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/hd72oGjq0YKYdgZKMnqtV00MV28.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eriq Ebouaney</name>
+    <role>Immanuel</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/7x8P4IL9DnVlsAB5KFmMB9gfzLX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>서동수</name>
+    <role>Hyo-seong</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/uKPRK4oA7rGI6DgiKaKKCXRxMWU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>최희진</name>
+    <role>Nurse Sa</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/22UubY9EHcXVyVFq0MUvuvEyioI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>라미란</name>
+    <role>Nurse Yu</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/45jkWK6vQpQo32FsbGMSDrZig62.jpg</thumb>
+  </actor>
+  <actor>
+    <name>이화룡</name>
+    <role>Doctor Koo</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/eDXKSTuKsncn61uZbGTXoz6bRv7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mercedes Cabral</name>
+    <role>Evelyn</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/5qP4Zrd7iQwbfOPjun5QzvgeEg4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kim Hee-ok</name>
+    <role>Oh Veronica</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>최종률</name>
+    <role>Father</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/tGZwNPlMnDG5oPCkEfyzBNMwUbX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Son Jong-hak</name>
+    <role>Detective</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/zJpV04XtqJdtSWxD3ylvT4FU35s.jpg</thumb>
+  </actor>
+  <actor>
+    <name>한철우</name>
+    <role>Investigator</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/yq47IFTkxfn0qtDNnT7XLq3DB6s.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jo Deok-jae</name>
+    <role>Inspector 1</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/rLesP8SyRBn5mRv7VIe2XizxILu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>조문의</name>
+    <role>Inspector 2</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/fk2fm6WpsUJyE8WdKclxK6guTnN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>황우슬혜</name>
+    <role>Unmarried Whistling Woman</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/z9p0TVhy7izh6Jmvy6lvEhG0nMc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thati Peele</name>
+    <role>Research Nun</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Goo Yong-wan</name>
+    <role>Devotee</role>
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kim Tae-hee</name>
+    <role>Security Guard</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Natallia Bulynia</name>
+    <role>Passenger</role>
+    <order>23</order>
+    <thumb>https://image.tmdb.org/t/p/original/wAnJFsih9PonYXC4Xg02TGeDmY.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-01 10:49:21</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:03:11</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>14.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

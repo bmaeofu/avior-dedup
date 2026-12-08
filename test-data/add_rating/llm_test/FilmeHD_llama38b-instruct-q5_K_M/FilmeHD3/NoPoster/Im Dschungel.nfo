@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Im Dschungel</title>
+  <originaltitle>Im Dschungel</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.800000</value>
+      <votes>47</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>1.000000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Frank Sperber arbeitet bei ZOR, einem börsennotierten Unternehmen in seiner Heimatstadt Hildenburg. Gerüchte, dass ein Teil des Werks – der so genannte Kessel – abgestoßen werden soll, gibt es schon lange. Als eine Gruppe vermeintlicher Käufer das Traditionsunternehmen besichtigt, will Frank wissen, was Sache ist. Henning Lohmann stellvertretender Vorsitzender des Gesamtbetriebsrats, rät ihm, sich in den Betriebsrat wählen zu lassen</plot>
+  <tagline />
+  <runtime>87</runtime>
+  <fanart />
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>288919</id>
+  <uniqueid type="imdb">tt1672748</uniqueid>
+  <uniqueid type="tmdb" default="true">288919</uniqueid>
+  <genre>Thriller</genre>
+  <genre>TV-Film</genre>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <director>Elmar Fischer</director>
+  <premiered>2010-10-06</premiered>
+  <year>2010</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5274</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Ronald Zehrfeld</name>
+    <role>Frank Sperber</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/cl76qf5nskBoD1q7WWajH3LdPV0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ina Weisse</name>
+    <role>Marie Sandberg</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/dGwTzctFYwwGDU43UvvmLPCB1fH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Heino Ferch</name>
+    <role>Henning Lohmann</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/orqYafNbzIezRcRDSE8gdxOUGqk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bernd Stegemann</name>
+    <role>Günter Heinecke</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/ibxmCB1wBx0KkfrDqirHfq8b3VJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christian Goebel</name>
+    <role>Werner Peters</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/8JSUueojdiDfO9n0xqjaMG02HHd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Navid Navid</name>
+    <role>Ahmet</role>
+    <order>5</order>
+    <thumb>https://images-na.ssl-images-amazon.com/images/M/MV5BMTcyMzc0OTgzMV5BMl5BanBnXkFtZTgwMDMzMDU1ODE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bruno F. Apitz</name>
+    <role>Langer</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/wfOEsQqt97e7gYaoWA1p7lCXyys.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-19 19:00:06</dateadded>
+  <nfo_score>14.50</nfo_score>
+  <nfo_score_type>base</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_updated>2026-10-13</nfo_updated>
+</movie>

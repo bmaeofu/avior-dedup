@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:11 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Miriam ist fassungslos, als das Gericht ihrem unberechenbaren Ex-Mann Antoine das Besuchsrecht für den gemeinsamen Sohn Julien zuspricht. Von nun an soll der 11-Jährige jedes zweite Wochenende bei seinem Vater verbringen. Die Besuche bei Antoine werden für Julien zur Tortur. Während Miriam daheim krank vor Sorge wartet, setzt Julien alles daran, seinen um Annäherung bemühten Vater nicht zu provozieren. Aber ist Antoine wirklich ein Pulverfass?
+______
+
+TXT:
+nach der scheidung wegen seiner unbeherrschtheit erwirkt antoine das recht, alle 14 tage das wochenende mit dem sohn zu verbringen. dabei sind die nerven aller zum zerreißen gespannt. |mit seiner bedrohlichen intensität zieht xavier legrands beziehungsthriller den zuschauer in seinen bann. |das spielfilmdebüt des oscarnominierten regisseurs besticht durch die grandiosen leistungen seiner hauptdarsteller.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:13.5000
+txt_year: 2016
+nfo_year: 2018
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 2016
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

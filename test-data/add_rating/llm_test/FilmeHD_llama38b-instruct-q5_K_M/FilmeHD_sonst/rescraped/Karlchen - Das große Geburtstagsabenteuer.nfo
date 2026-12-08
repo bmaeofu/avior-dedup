@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Karlchen - Das große Geburtstagsabenteuer</title>
+  <originaltitle>Karlchen - Das große Geburtstagsabenteuer</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.300000</value>
+      <votes>73</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.714000</value>
+      <votes>7</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Hasenjunge Karlchen kann es gar nicht erwarten: Es ist ein herrlicher Sommertag und der kleine Hase feiert seinen fünften Geburtstag! Doch daraus wird nichts, denn ausgerechnet an Karlchens Ehrentag wird seine kleine Schwester Klara krank. Der geplante Ausflug aufs Land, auf den sich Karlchen schon lange gefreut hat, fällt deswegen kurzerhand ins Wasser. Und weil aus dem Picknick am See nichts wird, schnappt sich Karlchen in seiner Enttäuschung seine Lieblingskuscheltiere und macht sich mit diesem im Schlepptau auf zu seiner Oma Nicke, die auf der anderen Seite der Stadt wohnt. Doch Karlchen biet unterwegs falsch ab! Es folgt ein aufregendes Abenteuer, in dessen Verlauf der kleine Hase eine Menge Mut beweisen muss.</plot>
+  <tagline />
+  <runtime>66</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/3OMeTkVmRH7bqksIdb2f4nm08aH.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://assets.fanart.tv/fanart/best-birthday-ever-654fdf91849b1.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/qYpbIiAiYsFPfBJ3b4R7LOZCJqY.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/y8RImIlEDi9b9ScLgHjGc3lwvry.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/6HhalMzWQJlSnO70fpcQOJpN92s.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/7u0bVSWDMRH2DvGxFA1sdZLnbWE.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/eHrNN2TGeEOx3RqJE7YNQvYYI2W.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/hLVfiGyzm9n2qy0tc1gI6mKWs5M.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/cGD1Imje2nvWZj4nnIvSzxcRB4g.jpg</thumb>
+  <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/hU16lG5u88NnNU8mwKDQvvUALDV.png</thumb>
+  <fanart>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/cGD1Imje2nvWZj4nnIvSzxcRB4g.jpg">https://image.tmdb.org/t/p/original/cGD1Imje2nvWZj4nnIvSzxcRB4g.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 0</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>676629</id>
+  <uniqueid type="imdb">tt15781790</uniqueid>
+  <uniqueid type="tmdb" default="true">676629</uniqueid>
+  <genre>Abenteuer</genre>
+  <genre>Animation</genre>
+  <genre>Familie</genre>
+  <country>Germany</country>
+  <country>Netherlands</country>
+  <country>Sweden</country>
+  <tag>anime</tag>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Aje Andrea Brücken</credits>
+  <director>Michael Ekbladh</director>
+  <premiered>2022-01-26</premiered>
+  <year>2022</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Alexandra Schatz Filmproduktion</studio>
+  <trailer>plugin://plugin.video.youtube/play/?video_id=zeP-lIemuOA</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>3988</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Fanny Roy</name>
+    <role />
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/pIHqnlGep5kkxPRnKN7DolT1RmC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jonathan Bailey</name>
+    <role>Father (voice)</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/kMtZtavkXIXYA0CnhaWqbNo6uFV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jennifer Saunders</name>
+    <role>Mother (voice)</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/pTgxwHcz9L8SNVYvPJS0o0lgHya.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Adrian Edmondson</name>
+    <role>Granny (voice)</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/btwSD67CRm3lgouhLDbVockucra.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2025-10-04 00:09:02</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>12.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,141 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Stage Mother</title>
+  <originaltitle>Stage Mother</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>6.137000</value>
+      <votes>73</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>6.600000</value>
+      <votes>3151</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>Nach dem Tod ihres schwulen Sohnes erbt seine Mutter, eine konservative Kirchenchorleiterin, dessen Drag-Club. Um sich ihrem verstorbenen Sohn anzunähern beschließt sie, den Club mithilfe der ansässigen Dragqueens wieder auf Vordermann zu bringen.</plot>
+  <tagline />
+  <runtime>94</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/pWlJfxePrUrUGXv2bCxqncId3x2.jpg">https://image.tmdb.org/t/p/original/pWlJfxePrUrUGXv2bCxqncId3x2.jpg</thumb>
+  <mpaa />
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/zUZVsHSLXEVejhxnM5OSwKnJbYn.jpg">https://image.tmdb.org/t/p/original/zUZVsHSLXEVejhxnM5OSwKnJbYn.jpg</thumb>
+  </fanart>
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">626020</uniqueid>
+  <uniqueid type="imdb">tt8364138</uniqueid>
+  <premiered>2020-07-24</premiered>
+  <year>2020</year>
+  <genre>Komödie</genre>
+  <genre>Drama</genre>
+  <country>Canada</country>
+  <credits>Brad Hennig</credits>
+  <director>Thom Fitzgerald</director>
+  <status />
+  <code />
+  <aired />
+  <studio>Branded Pictures Entertainment</studio>
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Jacki Weaver</name>
+    <role>Maybelline Metcalf</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/zalCqZnNQMKseFmwQwOlLrl3w2P.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lucy Liu</name>
+    <role>Sienna</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/9nbtjqsx3De7hO2XDtrBQ7M9VCH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Adrian Grenier</name>
+    <role>Nathan</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/ghSzUkiw7OjRq0poNOlCjbXbdU6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mya Taylor</name>
+    <role>Cherry</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/tKkNUKQJJVUcPSsK8E8jLpVRe57.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Allister MacDonald</name>
+    <role>Joan</role>
+    <order>4</order>
+  </actor>
+  <actor>
+    <name>Anthony Skordi</name>
+    <role>August</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/lPnOcQT6wyRIZaOjevEkRWX0uBG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Oscar Moreno</name>
+    <role>Tequila</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/6hwHD62h47EMpXnTg7Mx2hcoQcc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jackie Beat</name>
+    <role>Dusty Muffin</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/707khdIfrUhWKGX2jrlRz2hl9yS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hugh Thompson</name>
+    <role>Jeb</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/gqBxmvQH9ichNJlJguBjiJjiEVS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lenore Zann</name>
+    <role>Bevette</role>
+    <order>9</order>
+    <thumb>http://image.tmdb.org/t/p/original/qOuxxt2zybggVDl1NiQloVIVFNU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eldon Thiele</name>
+    <role>Rickey</role>
+    <order>10</order>
+    <thumb>http://image.tmdb.org/t/p/original/zqO6YhuuwI48Dsk1mDVB63jMd7e.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kris Cochrane</name>
+    <role>Diva</role>
+    <order>11</order>
+  </actor>
+  <actor>
+    <name>Kirstin Howell</name>
+    <role>Erna Lee</role>
+    <order>12</order>
+  </actor>
+  <actor>
+    <name>Mauralea Austin</name>
+    <role>Imogene</role>
+    <order>13</order>
+    <thumb>http://image.tmdb.org/t/p/original/ehEAGw70TAdIwhZRoRhrbyuYB5L.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Calem MacDonald</name>
+    <role>Concierge Brody</role>
+    <order>14</order>
+    <thumb>http://image.tmdb.org/t/p/original/pYWyoUG2ZqLCmDqeJ0yYUP0CGhp.jpg</thumb>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

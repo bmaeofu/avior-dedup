@@ -1,0 +1,222 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Fateless - Roman eines Schicksallosen</title>
+  <originaltitle>Sorstalanság</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.000000</value>
+      <votes>7355</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.899000</value>
+      <votes>89</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Budapest 1944: Die jüdische Bevölkerung hofft auf ein baldiges Ende von Verfolgung und Krieg. Der 14-jährige György Köves muss den schmerzhaften Abschied seines Vaters ins „Arbeitslager“, die eigene Brandmarkung und die seiner Freunde durch den Judenstern erleben. Er kommt in die Konzentrationslager Auschwitz, Buchenwald und Zeitz deportiert. György beobachtet und erlebt Leid, Demütigung, Solidarität, Angst und Gleichgültigkeit und „…dort bei den Schornsteinen gab es in den Pausen zwischen den Qualen etwas, das dem Glück ähnlich war“.</plot>
+  <tagline>You can close your eyes. You can turn away. But you will never forget.</tagline>
+  <runtime>129</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/3jFDQeJITGZ4JdlH2CwqL86xLCe.jpg">https://image.tmdb.org/t/p/original/3jFDQeJITGZ4JdlH2CwqL86xLCe.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/eLR8T7uNFNYYwne7Z1fAjQi8Nzy.jpg">https://image.tmdb.org/t/p/original/eLR8T7uNFNYYwne7Z1fAjQi8Nzy.jpg</thumb>
+  <thumb aspect="clearlogo" preview="https://assets.fanart.tv/preview/fateless-55b539f888454.png">https://assets.fanart.tv/fanart/fateless-55b539f888454.png</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/mgpxgM0Cimklw3tqOfTgZfFJB2c.jpg">https://image.tmdb.org/t/p/original/mgpxgM0Cimklw3tqOfTgZfFJB2c.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0367082</id>
+  <uniqueid type="imdb" default="true">tt0367082</uniqueid>
+  <uniqueid type="tmdb">41508</uniqueid>
+  <genre>Kriegsfilm</genre>
+  <genre>Drama</genre>
+  <country>France</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Kertész Imre</credits>
+  <credits>Kertész Imre</credits>
+  <credits>Kertész Imre</credits>
+  <director>Lajos Koltai</director>
+  <premiered>2005-02-10</premiered>
+  <year>2005</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Hungarian Motion Picture Ltd.</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=832JoXF_h4E</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>7751</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Marcell Nagy</name>
+    <role>György Köves</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/92Eow3b0efajbL64pQGBvWo9ift.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Béla Dóra</name>
+    <role>Smoker</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/lacZ52EyZk9dfCHCIcP3NHIlXtm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bálint Péntek</name>
+    <role>Pretty boy</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Áron Dimény</name>
+    <role>Bandi Citrom</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/uBYNEAZ0CQEBQf9dr6jy233DS0O.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Péter Fancsikai</name>
+    <role>Older Kollmann boy</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/erxnoC5BhMqAFRQAbACDqWrq1sW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zsolt Dér</name>
+    <role>Rozi</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/nNT558BdolEOBq3r6D9kEkKdk3e.jpg</thumb>
+  </actor>
+  <actor>
+    <name>András M. Kecskés</name>
+    <role>Finn</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dani Szabó</name>
+    <role>Moskovich</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/1FjTLRVpOcoVX3FxLZmolmD1ts2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tibor Mertz</name>
+    <role>Fodor</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Péter Vida</name>
+    <role>Lénárt</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/5A5cf4pVIXeM02NgtUsn68TS2U3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Endre Harkányi</name>
+    <role>Old Kollmann</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/53zzbQ2DMytupm8m34GwdvD1p7J.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Márton Brezina</name>
+    <role>Younger Kollmann boy</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Daniel Craig</name>
+    <role>US sergeant</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/iFerDZUmC5Fu26i4qI8xnUVEHc7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>József Gyabronka</name>
+    <role>Balszerencsés</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/5PeTEmBVrph5muysS0E6aogvYKd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Szabolcs Thuróczy</name>
+    <role>SS Soldier</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/aqrN3voyCacLhRyzzOZoYPJKQk1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Máté Haumann</name>
+    <role>SS Soldier</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/zRAKtRxg83R79LGUB6e6161QGJt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ernő Fekete</name>
+    <role>Inspector</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/gaOa3DiUYTOZ7bCITppMkLaYvVq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Piroska Molnár</name>
+    <role>Terka</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/zYVaQl2dwTpeoOgJN49dEL8hIsK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rajhona Ádám</name>
+    <role>Mr. Steiner</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/nKkqe3HpCBOhrypjci7vD9Ng09s.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Károly Nemcsák</name>
+    <role>German officer</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/6ScegwpHrDbdA4YiKXStiilYRgv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ferenc Lengyel</name>
+    <role>Geography teacher</role>
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/pqz720E7BWCnGrNCCwVoiJdF4eH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>József Szarvas</name>
+    <role>Policeman</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/npYfBtIpuvdTDf1Wlht79j9erR6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gábor Máté</name>
+    <role>Miklós</role>
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/6EF2PNZxvNsEvr1qg7q4aYMkVxW.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-05 08:43:26</dateadded>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

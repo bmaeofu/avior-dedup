@@ -1,0 +1,341 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>23</title>
+  <originaltitle>23</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.200000</value>
+      <votes>6944</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.912000</value>
+      <votes>137</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>In einer Zeit zunehmender Verunsicherung sieht der 19-jährige Karl Koch die Welt um sich herum in Unordnung. Karls Begabung, sich in globale Datennetze einzulinken, und sein unerschütterlicher Glaube an die Gerechtigkeit treiben ihn in die Arme des KGB. Abhängig von Pillen und Koks leidet er zunehmend unter Wahnvorstellungen. Die Mächte des Bösen scheinen schon weltweit vernetzt, während Karl und seine Freunde noch an der Langsamkeit ihrer Heimcomputer verzweifeln. Die Grenzen zwischen Tag und Nacht verschwimmen. Karl verliert auf seiner tragischen Odyssee die Kontrolle über sein Leben. Als das Vertrauen zu David, seinem besten Freund, zerbricht, ist Karl auf sich allein gestellt.</plot>
+  <tagline>Nichts ist so wie es scheint.</tagline>
+  <runtime>91</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/8u2JhyrRmpu1qPYmd0hXh7Up8gz.jpg">https://image.tmdb.org/t/p/original/8u2JhyrRmpu1qPYmd0hXh7Up8gz.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7QCfZb0KTN3Iu8jkLoog3NRBNud.jpg">https://image.tmdb.org/t/p/original/7QCfZb0KTN3Iu8jkLoog3NRBNud.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/xyJl0JHLRjdU8ljJuqNSMvbWWAq.jpg">https://image.tmdb.org/t/p/original/xyJl0JHLRjdU8ljJuqNSMvbWWAq.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2qXEAg9oJyAVwh5rkd9wuZiYydU.jpg">https://image.tmdb.org/t/p/original/2qXEAg9oJyAVwh5rkd9wuZiYydU.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/q5NZnWuSAOhgsV6V132iBIVLApb.jpg">https://image.tmdb.org/t/p/original/q5NZnWuSAOhgsV6V132iBIVLApb.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/hYUF6fNirs52Wu01u6seNIRGlyA.jpg">https://image.tmdb.org/t/p/original/hYUF6fNirs52Wu01u6seNIRGlyA.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/kh8I52YxIpRzO3IShcqpJBKaGou.jpg">https://image.tmdb.org/t/p/original/kh8I52YxIpRzO3IShcqpJBKaGou.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/8bOtcWktSlUU7dxOIJIWrYevuab.jpg">https://image.tmdb.org/t/p/original/8bOtcWktSlUU7dxOIJIWrYevuab.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/uAyTJUjJ1ay73aNLOMSzfdVRpU8.jpg">https://image.tmdb.org/t/p/original/uAyTJUjJ1ay73aNLOMSzfdVRpU8.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0126765</id>
+  <uniqueid type="imdb" default="true">tt0126765</uniqueid>
+  <uniqueid type="tmdb">1557</uniqueid>
+  <genre>Drama</genre>
+  <genre>Thriller</genre>
+  <country>Germany</country>
+  <credits>Hans-Christian Schmid</credits>
+  <director>Hans-Christian Schmid</director>
+  <premiered>1998-07-02</premiered>
+  <year>1998</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Claussen+Wöbke Filmproduktion</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=JUDWU4RBtds</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5462</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>August Diehl</name>
+    <role>Karl Koch</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/ihfZxWkxFH1FZG98aM9g9icf1gJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Fabian Busch</name>
+    <role>David</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/aPwhdQSEvHIFwzMYRCcx7WIUZW2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dieter Landuris</name>
+    <role>Pepe</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/5bEiLjBk73T03NqsYJI8ZoSASYM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jan-Gregor Kremp</name>
+    <role>Lupo</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/aZY500jTlw9vmga0e5CY9QDF813.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Burghart Klaußner</name>
+    <role>Weber</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/1cho8ICKaIeHHtYI9cepB1XfzKA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stephan Kampwirth</name>
+    <role>Jochen Maiwald</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/A9B8Qdrej95XaNzEmZBsaR5IxwV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zbigniew Zamachowski</name>
+    <role>Sergej</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/mLntjL4Jp1LEz41NgcrHlsB7OmB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Peter Fitz</name>
+    <role>Brückner</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/uuS2Tbva1PdAeMxFKUjlO1V7eJN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lilly Marie Tschörtner</name>
+    <role>Beate</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/c55QyF6nIgkb2nwWhI9wiVlSv9u.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Arnulf Schumacher</name>
+    <role>Seybert</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Patrick Joswig</name>
+    <role>Alex</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/hJMSqMjOvs1U8XizJfn7k2HcOjf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sven Lehmann</name>
+    <role>Computerverkäufer</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/fDw5M3qHZxGlR3JgLvMEcGOUcVD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Regine Zimmermann</name>
+    <role>Pepes Freundin</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/gt08gkE1HDbkIAvnTEqTgeP6Pyl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Armin Dillenberger</name>
+    <role>Kellner im Zug</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/4XAjLcBrGa3amm0htgtM09KuAoW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Oscar Ortega Sánchez</name>
+    <role>Mr. Minit</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/l0fRcvsQ4Fn9ZZBbv5LvNubxFlz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Brigitte Janner</name>
+    <role>Sekretärin</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/5bdNHJwUqcCoegNrrxCCPl3nBTg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hedi Kriegeskotte</name>
+    <role>Heimleiterin</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/hYNlKZhR9nYdz6e5viywSIKVOHZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alexandra Hartmann</name>
+    <role>Prostituierte</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Claudia Boneberg</name>
+    <role>Prostituierte</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Hanns Zischler</name>
+    <role>Karls Vater</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/5O4Dum1OuKI4RMB24xjACkL22iA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Katrin Klein</name>
+    <role>Sekretärin</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Karin Gregorek</name>
+    <role>Karls Stiefmutter</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/9oQgDnWSjUHhbbSBk5QerbBrQUS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tom Keidel</name>
+    <role>Conan</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jörg Schmitz</name>
+    <role>Kugelfisch</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Christian Wolff</name>
+    <role>Scarabaeus</role>
+    <order>24</order>
+    <thumb>https://image.tmdb.org/t/p/original/5vc7Fgk7gmsoYDiPoq03UZJsR3C.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Johann Claussen</name>
+    <role>Pfarrer</role>
+    <order>25</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jan-Gregor Kampwirth</name>
+    <role>Partygast</role>
+    <order>26</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nina Bühler</name>
+    <role>Alex’ Freundin</role>
+    <order>27</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Katja Klauss</name>
+    <role>Alex’ Freundin</role>
+    <order>28</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Robert Anton Wilson</name>
+    <role>Er selbst</role>
+    <order>29</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tirzah Haase</name>
+    <role>Nachrichten (voice)</role>
+    <order>30</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Beate Himmerlstoss</name>
+    <role>Nachrichten (voice)</role>
+    <order>31</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Josef Tratnik</name>
+    <role>Nachrichten (voice)</role>
+    <order>32</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Peter Veith</name>
+    <role>Nachrichten (voice)</role>
+    <order>33</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jessica Lohmann</name>
+    <role>Nachrichten (voice)</role>
+    <order>34</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anna-Maija Tuuliainen</name>
+    <role>Nachrichten (voice)</role>
+    <order>35</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Igor Davidovski</name>
+    <role>Nachrichten (voice)</role>
+    <order>36</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dietrich Brüggemann</name>
+    <role>Bit</role>
+    <order>37</order>
+    <thumb>https://image.tmdb.org/t/p/original/l6goAXanMSx3NTu9rUTAgRBLcyV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Muammar Gaddafi</name>
+    <role>Self (archive footage)</role>
+    <order>38</order>
+    <thumb>https://image.tmdb.org/t/p/original/qrAKZnLYteDvg8BP5fn2CgjcLR6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hans-Dietrich Genscher</name>
+    <role>Self (archive footage)</role>
+    <order>39</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>George Shultz</name>
+    <role>Self (archive footage)</role>
+    <order>40</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Richard von Weizsäcker</name>
+    <role>Self (archive footage)</role>
+    <order>41</order>
+    <thumb>https://image.tmdb.org/t/p/original/aKciI5eJKKSNHeZ8PcThxZDPnbk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Olof Palme</name>
+    <role />
+    <order>42</order>
+    <thumb>https://image.tmdb.org/t/p/original/doJQKYFo2NXtXfaw2LdSkcl7Mlq.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-11-30 21:23:06</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

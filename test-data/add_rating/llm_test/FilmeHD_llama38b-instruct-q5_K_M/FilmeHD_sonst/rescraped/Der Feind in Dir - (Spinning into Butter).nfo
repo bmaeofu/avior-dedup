@@ -1,0 +1,331 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Der Feind in Dir</title>
+  <originaltitle>Spinning Into Butter</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.500000</value>
+      <votes>1023</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>An einem renommierten College im US-Bundesstaat Vermont kommt es eines Tages zu einem rassistischen Vorfall: Ein afroamerikanischer Student findet bösartige Schmähungen an seiner Zimmertür. Während die Dekanin die Sache am liebsten unter den Teppich kehren würde, sorgt die idealistische Kollegin Sarah Daniels dafür, dass die Tat öffentlich gemacht wird. Die Polizei nimmt die Ermittlungen auf und ein Fernsehreporter beginnt, auf dem Campus zu recherchieren. Derweil entbrennt unter den Studenten eine immer erbittertere Diskussion über latenten Rassismus, Political Correctness und die vermeintliche Bevorzugung von ethnischen Minderheiten.</plot>
+  <tagline />
+  <runtime>76</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/oBaenxpbkLQPfbHeid1a95MyWln.jpg">https://image.tmdb.org/t/p/original/oBaenxpbkLQPfbHeid1a95MyWln.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/8whJqmCUbI5Wr8mwci7cXUCqZZ2.jpg">https://image.tmdb.org/t/p/original/8whJqmCUbI5Wr8mwci7cXUCqZZ2.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0469976</id>
+  <uniqueid type="imdb" default="true">tt0469976</uniqueid>
+  <uniqueid type="tmdb">33512</uniqueid>
+  <genre>Drama</genre>
+  <country>United States of America</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Doug Atchison</credits>
+  <credits>Rebecca Gilman</credits>
+  <director>Mark Brokaw</director>
+  <premiered>2009-03-27</premiered>
+  <year>2009</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Garaj Pictures</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>4609</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>ger</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Sarah Jessica Parker</name>
+    <role>Sarah Daniels</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/tEhHY7Uyn8VktwLhawBRuR0tdaJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Miranda Richardson</name>
+    <role>Dean Catherine Kenney</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/2IEW3fxqHb4AHBl5xU8JuipJbNK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Victor Rasuk</name>
+    <role>Patrick Chibas</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/1vh2Yzp9bhmaxLfpNCrO7DVoURd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jake M. Smith</name>
+    <role>Jason</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/4pwbBC0UFYp2I1h06YCbg9PoBQO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Becky Ann Baker</name>
+    <role>Ruby</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/84fEZMqVMlcl9EaBeCLbrYhHn0x.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Daniel Eric Gold</name>
+    <role>Nathan</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/aRLAcNmCQiMNnqPWRaVTlf7enxi.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Richard Riehle</name>
+    <role>Paul Meyers</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/wgjBsgpzRvardVXZhNGixSw63g2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Paul James</name>
+    <role>Simon Brick</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/7kmJOh3ohF2ADtxjG92UDU3JRqk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Beau Bridges</name>
+    <role>Dean Burton Strauss</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/Aiezvt0Uj2Ka9QVW3GvuRLkNS2V.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Peter Friedman</name>
+    <role>Jay Salter</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/3pyU0yQsRIqSZw1fYapFRXJ3EHp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jessi Campbell</name>
+    <role>Lindsey</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Emma Myles</name>
+    <role>Anika</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/iJrpdZamMCwHLcSViv7YWt1cdGX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Enver Gjokaj</name>
+    <role>Greg Sullivan</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/gL6ddPdRVTwaNGIGGz1EC6UeHqj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>DeWanda Wise</name>
+    <role>Claudia Thompson</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/daQjduDoTzaDTC6SIsGWs55dzcM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jimonn Cole</name>
+    <role>Tyler Hogan</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Genevieve Elam</name>
+    <role>Rita Chambers</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mykelti Williamson</name>
+    <role>Aaron Carmichael</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/dR16zD9AjnHWbeN5OVmJWE0vSax.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Harry Zittel</name>
+    <role>Reid</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/se5wtUy5ZWwhDwhiIez3FSTGXjw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Betsy Beutler</name>
+    <role>Lee</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/sdlLZMlEC1AJUiacoIpsBcHsUWz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>James Rebhorn</name>
+    <role>President Winston Garvey</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/jRdR3q28gTPQU6eWRgiIqzGuMKU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>George Merritt</name>
+    <role>Chaplain Eugene Scott</role>
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/8dxTENGHf2S3edRcriVvbkS1tUE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Linda Powell</name>
+    <role>Ellen Jenkins</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/giYwxYnuw6nfpLAfcbdZMlzZ3sT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Matt Servitto</name>
+    <role>Mike Olsen</role>
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/3wxehP1Dp81D1pXSk8riU2oCLkG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Woody Boley</name>
+    <role>Sam</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Michelle Beck</name>
+    <role>Sasha</role>
+    <order>24</order>
+    <thumb>https://image.tmdb.org/t/p/original/gUzpTU1lCwIsy7gS0tCMgjjGJoW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joel Johnstone</name>
+    <role>Eric Aller</role>
+    <order>25</order>
+    <thumb>https://image.tmdb.org/t/p/original/rTZOxiElCdLrNl42ESe45vXJaDo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Utkarsh Ambudkar</name>
+    <role>Nick</role>
+    <order>26</order>
+    <thumb>https://image.tmdb.org/t/p/original/vUW5bFrkjWikNFzh5B6F11r5C3X.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sophia Chang</name>
+    <role>Masako</role>
+    <order>27</order>
+    <thumb>https://image.tmdb.org/t/p/original/Ah2O8dYNBo0ROC3HKqtFrRknKen.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maggie Moore</name>
+    <role>Bartender</role>
+    <order>28</order>
+    <thumb>https://image.tmdb.org/t/p/original/86ttnP6IE8ilVgSWXfnZikRCgqk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>John Scherer</name>
+    <role>Reporter #2</role>
+    <order>29</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Geoffrey J.D. Payne</name>
+    <role>Student (uncredited)</role>
+    <order>30</order>
+    <thumb>https://image.tmdb.org/t/p/original/xCthpMojMZmFm2vx6tK9c82dee5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jennifer Rapp</name>
+    <role>Lori</role>
+    <order>31</order>
+    <thumb>https://image.tmdb.org/t/p/original/nChKEVpG38HzZ9zDEidk28JfqnZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zach Wegner</name>
+    <role>Deadhead #1</role>
+    <order>32</order>
+    <thumb>https://image.tmdb.org/t/p/original/wMtThPpeC8Q3qWOxnYAF8G2OBE1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Orlagh Cassidy</name>
+    <role>CNN Reporter</role>
+    <order>33</order>
+    <thumb>https://image.tmdb.org/t/p/original/oF0M60D6X9JUwrMIAEzB13oorbL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lem Dunnigan</name>
+    <role>Male Student #1</role>
+    <order>34</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tracee Beazer</name>
+    <role>Female Student #1</role>
+    <order>35</order>
+    <thumb>https://image.tmdb.org/t/p/original/8TGc2XjedpzINdCT7fbLC8nDVDp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bambadjan Bamba</name>
+    <role>Male Student #2</role>
+    <order>36</order>
+    <thumb>https://image.tmdb.org/t/p/original/6Uk5XX0zRDYJeeIkjgtScS5zjFG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Catherine Crier</name>
+    <role>Catherine Crier - Political Commentator</role>
+    <order>37</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Melissa McNerney</name>
+    <role>Student</role>
+    <order>38</order>
+    <thumb>https://image.tmdb.org/t/p/original/sdpDWBiHSLglexS0Tv9gYmT0wWo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jestina O'Dell</name>
+    <role>Student</role>
+    <order>39</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Zach Silverman</name>
+    <role>Student Jogger</role>
+    <order>40</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Derrick Williams</name>
+    <role>Homeless Man</role>
+    <order>41</order>
+    <thumb>https://image.tmdb.org/t/p/original/tQwxegP59PEEMrKVriFzSPouLV4.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-06-22 22:07:11</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>12.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

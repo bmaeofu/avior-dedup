@@ -1,0 +1,189 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Martin liest den Koran</title>
+  <originaltitle>Martin liest den Koran</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.000000</value>
+      <votes>254</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.500000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Ein liebevoller Familienvater, der vor einem Jahr den Islam für sich entdeckt hat, besucht die Sprechstunde eines Professors für Islamwissenschaft, da er klären möchte, ob ein von ihm geplanter Anschlag mit den Geboten des Korans vereinbar ist.</plot>
+  <tagline />
+  <runtime>102</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/anGLlbkl45Qs0JTVW3330Rc3q9r.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/2idfU0tWBlWjOf6FE2clBPq161B.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/fD2GchBwGwBEt4ojIm9FImgTr8E.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/Vbmzrj3uTTWr3Z4FZnrWWaOFoz.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/63A2m8YN4LMXWyoO5vfOu8SQ4Do.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/p25tfe1G7baOTYGBiArJ5AzlolA.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/i18UtnDCeRgoMIeRsDB0s0FfalE.jpg</thumb>
+  <fanart>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/fD2GchBwGwBEt4ojIm9FImgTr8E.jpg">https://image.tmdb.org/t/p/original/fD2GchBwGwBEt4ojIm9FImgTr8E.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/Vbmzrj3uTTWr3Z4FZnrWWaOFoz.jpg">https://image.tmdb.org/t/p/original/Vbmzrj3uTTWr3Z4FZnrWWaOFoz.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/63A2m8YN4LMXWyoO5vfOu8SQ4Do.jpg">https://image.tmdb.org/t/p/original/63A2m8YN4LMXWyoO5vfOu8SQ4Do.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/p25tfe1G7baOTYGBiArJ5AzlolA.jpg">https://image.tmdb.org/t/p/original/p25tfe1G7baOTYGBiArJ5AzlolA.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/i18UtnDCeRgoMIeRsDB0s0FfalE.jpg">https://image.tmdb.org/t/p/original/i18UtnDCeRgoMIeRsDB0s0FfalE.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>1032915</id>
+  <uniqueid type="imdb">tt26687375</uniqueid>
+  <uniqueid type="tmdb" default="true">1032915</uniqueid>
+  <genre>Thriller</genre>
+  <country>Germany</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Michail Lurje</credits>
+  <credits>Jurij Saule</credits>
+  <director>Jurij Saule</director>
+  <premiered>2024-11-07</premiered>
+  <year>2024</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Blobel Film</studio>
+  <trailer>plugin://plugin.video.youtube/play/?video_id=nNMy3hSnTcE</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6122</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Zejhun Demirov</name>
+    <role>Martin</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/zmCncLCPdSngnZ8bHafR6Sgr3pB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ulrich Tukur</name>
+    <role>Professor Dr. Neuweiser</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/8cRioOXiW0FSN0eWysHWdl4leEf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sarah Sandeh</name>
+    <role>Aliyah</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/nAfYZvmKIl4iIUGzui6RMFQ5jGV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alissia Krupsky</name>
+    <role>Jannetta</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tanju Bilir</name>
+    <role>Tanju</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/iccQv5I6y23xwfaymzbnrMLsOXC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Charles Toulouse</name>
+    <role />
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Yvonne Ernicke</name>
+    <role>Elisa Bannert</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Elisabeth Helene Simon</name>
+    <role>Cashier</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Engin Ben Akkaya</name>
+    <role>Ben Putzmann</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/1iQlEusbmpxqa7faBSfW5pNKj73.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Prince Chughtai</name>
+    <role>Fahid</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alexander Wolfshohl</name>
+    <role>Student</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jonas Mehlhorn</name>
+    <role>Student</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lena Kirchner</name>
+    <role>Student</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Bay Richman</name>
+    <role>Student</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Hendrik Andelfinger</name>
+    <role>Student</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Bastian Stiller</name>
+    <role>Student</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2026-01-03 07:41:26</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>14.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

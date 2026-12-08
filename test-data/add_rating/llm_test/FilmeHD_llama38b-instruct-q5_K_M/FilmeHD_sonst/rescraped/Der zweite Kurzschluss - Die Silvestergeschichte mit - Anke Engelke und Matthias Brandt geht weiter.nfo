@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Der zweite Kurzschluss</title>
+  <originaltitle>Der zweite Kurzschluss</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10" default="true">
+      <value>5.200000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>Ein Jahr ist vergangen, seit Bettina und Martin unfreiwillig in der Moosbacher Bank zusammen Silvester gefeiert haben. Seitdem ist viel passiert. Bettina ist als Bürgermeisterin abgewählt worden und Martin hat in seinem Unternehmen mehr Stress denn je. Ist es zu dem verabredeten Treffen zwischen “Busen-Betty” und “Doofmann” gekommen?</plot>
+  <tagline />
+  <runtime>25</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/hcUNIO6JrrigFErpTmXlS909vsY.jpg">https://image.tmdb.org/t/p/original/hcUNIO6JrrigFErpTmXlS909vsY.jpg</thumb>
+  <mpaa />
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/4indKDccIgt52zAJNgpRyTQjADU.jpg">https://image.tmdb.org/t/p/original/4indKDccIgt52zAJNgpRyTQjADU.jpg</thumb>
+  </fanart>
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">1218286</uniqueid>
+  <uniqueid type="imdb">tt30025045</uniqueid>
+  <premiered>2023-12-30</premiered>
+  <year>2023</year>
+  <genre>Drama</genre>
+  <genre>Komödie</genre>
+  <genre>TV-Film</genre>
+  <country>Germany</country>
+  <credits>Claudius Pläging</credits>
+  <director>Michael Binz</director>
+  <status />
+  <code />
+  <aired />
+  <studio>bildundtonfabrik</studio>
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Anke Engelke</name>
+    <role>Bettina Maurer</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/zbihJyz5YOeCjjjEDkgsZqAqhW7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Matthias Brandt</name>
+    <role>Martin Hofmann</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/4hsgiicaXbQvgUkyWmTlaSTqk91.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Julika Jenkins</name>
+    <role>Vera</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/p81Ekx1ocQjuQMERTiZqn6zq95C.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thorsten Merten</name>
+    <role>Oliver</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/4BC0mf9zU8R73O9nDGoaYQqljGX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tina Seydel</name>
+    <role>Paula Kampe</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/oOpoiCXAP17LyEsGMmgR1aJcvux.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Enno Kalisch</name>
+    <role>Jens Nacken</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/jUvLRdfON8ylMXY6Rhl5cA3wZ7J.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Max Bierhals</name>
+    <role>DJ</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/68KqUgCCIQqCkHXxbTNPBftFQeJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Francesco Russo</name>
+    <role>Moosbacher 1</role>
+    <order>7</order>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>13.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

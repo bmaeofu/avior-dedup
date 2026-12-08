@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:32 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+The death of a woman can not just bring a wide range of emotions to her daughter and her childhood-friend, but also represents an inexorable journey into the past through memories. Two different points of view about living the con...
+______
+
+TXT:
+für schauspielerin lena läuft es gerade wirklich nicht rund. zuerst ein verpatzter bühnenauftritt, dann stirbt ihre mutter. lena beschließt, der schauspielerei den rücken zu kehren und zurück an ihren alten heimatort zu reisen. dort kommt sie bei julius dahlmann unter, dem heimlichen verehrer ihrer mutter. auf der suche nach erinnerungen wird lena klar, dass sie kaum etwas über die vergangenheit ihrer mutter weiß. sie entschließt sich, nach polen zu fahren, um antworten auf ihre fragen zu finden, nicht ahnend, dass dahlmann ihr folgt.|produziert in hd|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:13.5000
+txt_year: 2011
+nfo_year: 2014
+year_diff: 3.0
+file_type: txt
+recognized_meta_line: PDC: 06.11. 21:45 (220525)
+meta_line_present: True
+meta_line_contains_year: False
+recognized_txt_countries_canonical:germany

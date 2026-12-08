@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=23.12.2023 12:09:57
+Channel=MDR Sachsen HD (AC3,deu)
+
+[0]
+Id=5314
+Date=23.12.2023
+Time=12:10:00
+Duration=01:10:00
+Title=Dornröschen(1971)
+Info=Spielfilm DDR 1970
+Description=15 Jahre alt wird die Prinzessin, als das Unglück geschieht. Sie sticht sich an einer Spindel und verfällt mit dem gesamten Hofstadt in einen hundertjährigen Schlaf. Nur der Küchenjunge, aus Furcht vor einer Ohrfeige, bleibt verschont. Zusammen mit dem mutigen Prinzen nimmt er den Kampf gegen die böse Fee auf, die nun im Lande herrscht.||[16:9] [SUB] [AD]   [PDC 23.12. 12:10]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={AC469904-C56C-4435-A031-34367AA85A01}
+
+[Stats]
+Errors=0
+Size=5,78 GB (6205808748 bytes)
+Avr. Datarate=1,461 MB/s
+Device=Tvheadend:9983 20d48b009f 7
+

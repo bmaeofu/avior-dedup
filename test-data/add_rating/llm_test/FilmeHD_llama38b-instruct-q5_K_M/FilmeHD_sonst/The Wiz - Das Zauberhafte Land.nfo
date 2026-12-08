@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>The Wiz - Das Zauberhafte Land</title>
+  <originaltitle>The Wiz</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.700000</value>
+      <votes>19149</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.075000</value>
+      <votes>287</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Die junge Afro-Amerikanerin Dorothy gerät auf den Straßen des New Yorker Stadtteils Harlem in einen Schneesturm, der sie in das farbenprächtige Land Oz trägt. Dort stoßen mit einer einfältigen Vogelscheuche, einem Blechmann ohne Herz und einem ängstlichen Löwen Weggefährten zu ihr, mit denen sie schließlich zum mächtigen Zauberer des Landes vordringt. Dieser entpuppt sich allerdings als Scharlatan, kann aber jedem der Ankömmlinge zu einer Selbsterkenntnis verhelfen, die sie glücklich und zufrieden macht. Farbenprächtige Musicaladaption von Erfolgsregisseur Sidney Lumet mit bekannten Musikern.</plot>
+  <tagline>From the book that's an American tradition...from the smash-hit Broadway show...the entertainment of the year!</tagline>
+  <runtime>144</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/x4oKQ2B2uFP35QzQxsTYaLKGu74.jpg">http://image.tmdb.org/t/p/original/x4oKQ2B2uFP35QzQxsTYaLKGu74.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/oYsVCIiU9ESz16bRnjW9IT8DFSB.jpg">http://image.tmdb.org/t/p/original/oYsVCIiU9ESz16bRnjW9IT8DFSB.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/jdlmzPtiF8tAjY1iEvQIlm596Dp.jpg">http://image.tmdb.org/t/p/original/jdlmzPtiF8tAjY1iEvQIlm596Dp.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/5jOYgZPIollsz1w89YR3bUo9yCU.jpg">http://image.tmdb.org/t/p/original/5jOYgZPIollsz1w89YR3bUo9yCU.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/cg4SGizB4drpUdkxtiZv3ZZpO2m.jpg">http://image.tmdb.org/t/p/original/cg4SGizB4drpUdkxtiZv3ZZpO2m.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/s9u4sMPIXl6U39omOt5Qy1jvbEC.jpg">http://image.tmdb.org/t/p/original/s9u4sMPIXl6U39omOt5Qy1jvbEC.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/tsdp98xAczae3D3k7gtrChc0NuG.jpg">http://image.tmdb.org/t/p/original/tsdp98xAczae3D3k7gtrChc0NuG.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/exatnBaOney1iWuapfKdGalDyc1.jpg">http://image.tmdb.org/t/p/original/exatnBaOney1iWuapfKdGalDyc1.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0078504</id>
+  <uniqueid type="imdb" default="true">tt0078504</uniqueid>
+  <genre>Abenteuer</genre>
+  <genre>Fantasy</genre>
+  <genre>Musik</genre>
+  <genre>Science Fiction</genre>
+  <genre>Familie</genre>
+  <country>United States of America</country>
+  <credits>L. Frank Baum</credits>
+  <credits>Joel Schumacher</credits>
+  <director>Sidney Lumet</director>
+  <year>1978</year>
+  <uniqueid type="tmdb">24961</uniqueid>
+  <status />
+  <code />
+  <aired />
+  <studio>Universal Pictures</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=6lAEKXV7O4c</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>8697</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Diana Ross</name>
+    <role>Dorothy</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/7D65jGcFSign5Kc4Qh9b8RiXEpS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Jackson</name>
+    <role>Scarecrow</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/9nDsffd8kZ2O9MlnIiqWRVausM7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nipsey Russell</name>
+    <role>Tinman</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/hKPKPD7opWURQXLa302t3kslarh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ted Ross</name>
+    <role>Lion / Fleetwood Coup de Ville</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/d9zdWKzAwNalU0BLwOM0aM2xlww.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Theresa Merritt</name>
+    <role>Aunt Emma</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/aTxceAux9NNaclxPJGOhMKvEruM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lena Horne</name>
+    <role>Glinda the Good</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/zqxMb5rxMfTS7p4GjVfiHhb5Zpj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Richard Pryor</name>
+    <role>The Wiz (Herman Smith)</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/uwC2IDCwypzvm9tA9Fl3vPMcKAe.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mabel King</name>
+    <role>Evillene</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Thelma Carpenter</name>
+    <role>Miss One</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Stanley Greene</name>
+    <role>Uncle Henry</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2012-07-05 18:40:09</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,171 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Bestie der alten Berge</title>
+  <originaltitle>La Bête du Gévaudan</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.700000</value>
+      <votes>230</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.900000</value>
+      <votes>13</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>In this new adaptation of the myth of "The Beast of Gévaudan", the murders are committed partly by wolves from the East and partly by a man, a cannibalistic, sexual predator. A young doctor...</outline>
+  <plot>Der Teufel meuchelt in Gestalt eines Wolfs. Das jedenfalls glauben die Bewohner eines Bergdorfs, das 1764 - 67 von rätselhaften Morden heimgesucht wird. Der mutige Arzt Pierre Rampal ("Michel Vaillant"-Star Sagamore Stévenin) will die Wahrheit herausfinden… Wie der Fantasykinohit "Pakt der Wölfe" basiert auch diese TV-Version auf der Legende um die Bestie von Gévaudan.</plot>
+  <tagline />
+  <runtime>92</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/iMUxd7a0KbO2pzd00xc8vPbxOoH.jpg">http://image.tmdb.org/t/p/original/iMUxd7a0KbO2pzd00xc8vPbxOoH.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/kZiNq31d6BNDrvX83uYY1LWRqi8.jpg">http://image.tmdb.org/t/p/original/kZiNq31d6BNDrvX83uYY1LWRqi8.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BMTI4NDAxMDM4NV5BMl5BanBnXkFtZTcwMDk2NTAwMQ@@._V1_.jpg</thumb>
+  <mpaa />
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/2LURhopgpT9jZGjp3oY5Hp5AnuA.jpg">https://image.tmdb.org/t/p/original/2LURhopgpT9jZGjp3oY5Hp5AnuA.jpg</thumb>
+  </fanart>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0352224</id>
+  <uniqueid type="imdb" default="true">tt0352224</uniqueid>
+  <uniqueid type="tmdb">80843</uniqueid>
+  <genre>Drama</genre>
+  <genre>Liebesfilm</genre>
+  <genre>Mystery</genre>
+  <country>France</country>
+  <credits>Brigitte Peskine</credits>
+  <credits>Daniel Vigne</credits>
+  <director>Patrick Volson</director>
+  <premiered>2003-01-05</premiered>
+  <year>2003</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Le Sabre</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5548</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Sagamore Stévenin</name>
+    <role />
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNjg3MWZiNzYtMjMyMC00YmU2LWFlYTktYmU3MDViN2JlZTdjXkEyXkFqcGdeQXVyNTMzNTI1MTU@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Guillaume Gallienne</name>
+    <role />
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BODc4NDI1NzY5M15BMl5BanBnXkFtZTgwMTI1NTkyMTE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Louis-Do de Lencquesaing</name>
+    <role />
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/guqKGL4uLouIa4fyCjrq4DmGufe.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zdenek Dusek</name>
+    <role />
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjkxOWY2NmItMDAyNC00OWZhLTliZjMtZWRiM2Y4NGQ3YjdjXkEyXkFqcGdeQXVyMjIxMzMyMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hanus Bor</name>
+    <role />
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZTcxMDIxY2QtODk1Yi00NzU3LTg4MjItYmM2MTBmMzg2MGExXkEyXkFqcGdeQXVyMjIxMzMyMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Léa Bosco</name>
+    <role />
+    <order>6</order>
+    <thumb>http://ia.media-imdb.com/images/M/MV5BMjE0MjYzNzk5OF5BMl5BanBnXkFtZTcwNzk3MTY2NQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean-François Stévenin</name>
+    <role />
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/4NjAxLYSPlIqOkxJruq5njTUmpX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vincent Winterhalter</name>
+    <role />
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Maryline Even</name>
+    <role />
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Maxime Leroux</name>
+    <role />
+    <order>11</order>
+    <thumb>http://image.tmdb.org/t/p/original/oJqqrojjXM2ziwcYkPZO0hne49h.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Isabelle Leprince</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Boris Napes</name>
+    <role />
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sabina Legnerová</name>
+    <role />
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Rostilav Trtík</name>
+    <role />
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Zuzana Hodkova</name>
+    <role />
+    <order>17</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-02-18 21:10:18</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:07:32</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

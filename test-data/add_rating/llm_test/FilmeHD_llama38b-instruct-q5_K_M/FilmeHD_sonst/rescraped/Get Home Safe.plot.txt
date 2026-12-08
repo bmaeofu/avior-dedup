@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:32 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Maya arbeitet für das Heimwegtelefon Night-Guard. In dieser Nacht erlebt sie über die Telefonleitung den Horror einer jungen Frau, die auf ihrem Weg von einem Fremden verfolgt wird.
+______
+
+TXT:
+maya ist ehrenamtliche mitarbeiterin bei einem heimweg-telefon, einem service für alle, die sich auf ihrem heimweg unwohl fühlen und gerne von einer beruhigenden stimme durch die nacht begleitet werden. eines abends bekommt sie einen anruf von lea, die kurz zuvor eine unangenehme begegnung mit einem fremden mann hatte. zuerst will maya mit ihr das übliche gespräch führen, doch bald stellt sich heraus, dass lea von dem fremden verfolgt wird. maya versucht nun alles, um ihr zu helfen. dabei ahnt sie nicht, dass dieser anruf auch ihr leben nachhaltig verändern wird.||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.5000
+txt_year: 2022
+nfo_year: 2022
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2022
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:36 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Rosario Scimoni is twenty years old and lives in Catania at the beginning of this century. He loves two things in life: women and money and he is the secretary of the mayor who is his uncle, and the lover of the mayor's wife, but, unfortunately, he isn't paid for neither of his two jobs. When Rosario falls in love with Paola, partner af a socialist, he becames socialist and let the man of Paola go to jail to have her, but he has no success. When Mussolini and his fascists take the power, Rosario found himself fascist and he marries a women ugly but rich. He becames a gerarca (high fascist authority). When during World War II Sicily is invaded by the allied troops he camouflages himself as communist and at the end of the war he goes to Rome after losing all the money he had. In Rome Rosario changes again his skin and becames a Chistian Democrat after the Christian Democrat's victory in the elections of 1948. Trying to speculate on the land near Rome he ends in prison for five years and...
+______
+
+TXT:
+rosario scimoni, genannt sasà, ist attraktiv, clever und ehrgeizig. um das weibliche geschlecht zu erobern und nebenbei so viel geld wie möglich anzuhäufen, ist ihm jedes mittel recht. so wechselt er im bewegten zeitraum zwischen den 20er und den 50er jahren des letzten jahrhunderts mehrfach die parteibücher, die partnerinnen und die listigen methoden, um sich mit möglichst wenig anstrengung gesellschaftlich ganz nach oben zu katapultieren. bis ihm sein trickreicher opportunismus schließlich selbst zum verhängnis wird.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.0000
+txt_year: 1955
+nfo_year: 1954
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: (L'Arte di Arrangiarsi) Spielfilm Italien 1955
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:italy

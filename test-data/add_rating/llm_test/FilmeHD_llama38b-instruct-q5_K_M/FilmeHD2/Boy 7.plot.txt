@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:55 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Ein junger Mann kommt ohne Gedächtnis in einem U-Bahn-Tunnel zu sich. Weder weiß er, wie er dort gelandet ist, noch kann er sich an seinen eigenen Namen erinnern. Doch noch während er orientierungslos und voller Fragen in der U-Bahn-Station umherirrt, versucht ein Polizist, ihn festzunehmen. Der Junge schafft es jedoch zu entkommen und begibt sich daraufhin zu einem Restaurant, dessen Namen er von einer Visitenkarte in seiner Hosentasche hat. Dort findet er schließlich ein Notizbuch, das ganz offensichtlich von ihm selbst stammt und Warnungen sowie Hinweise auf eine groß angelegte Verschwörung beinhaltet. Wenig später taucht im selben Lokal eine junge Frau auf, die sein Schicksal zu teilen scheint und sich mit ihm zusammentut. In ständiger Gefahr, versuchen die beiden, ihre finstere Vergangenheit zu entschlüsseln und herauszufinden, was mit ihnen geschehen ist
+______
+
+TXT:
+ein junger mann kommt mitten in der nacht auf den gleisen in einem u-bahn-tunnel zu sich. weder erinnert er sich an seinen namen, noch weiß er, wie er dorthin gekommen ist. als er sich plötzlich auf einem fahndungsbild entdeckt, begreift er, dass sein leben in höchster gefahr ist. doch zum nachdenken bleibt nicht viel zeit, denn seine verfolger sind ihm dicht auf den fersen. unverhofft findet er ein tagebuch, verfasst in seiner eigenen handschrift und scheinbar der schlüssel zu allem.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.0000
+txt_year: 2014
+nfo_year: 2015
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2014
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

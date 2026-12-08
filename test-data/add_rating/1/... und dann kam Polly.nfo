@@ -1,0 +1,512 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>...und dann kam Polly</title>
+    <originaltitle>Along Came Polly</originaltitle>
+    <ratings>
+        <rating name="themoviedb" max="10">
+            <value>6.023000</value>
+            <votes>2988</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>Jede siebte Erdnuss in einer Bar weist Spuren von Urin auf. Salsatanzen birgt ein 50-prozentiges Verletzungsrisiko. Und beim Konsum von Alkohol muss mit Trunkenheit gerechnet werden. Das Leben ist extrem gefährlich! Reuben Feffer ist ein professioneller Risikoanalytiker und geht auch privat auf Nummer sicher. Immer und überall! Doch als er seine frisch angetraute Ehefrau in den Armen des gut gebauten Tauchlehrers erwischt, kommt er ins Stolpern und taumelt auf direktem Wege in die Arme einer alten Schulfreundin - Polly. Mit ihrer unkonventioneller Art krempelt sie schon bald Feffers gut durchgeplantes Leben völlig um und bringt ihn dazu, dem Risiko eine Chance zu geben.</plot>
+    <tagline>For the most cautious man on Earth, life is about to get interesting.</tagline>
+    <runtime>81</runtime>
+    <thumb aspect="poster" preview="https://assets.fanart.tv/preview/along-came-polly-56e891204b21a.jpg">https://assets.fanart.tv/fanart/along-came-polly-56e891204b21a.jpg</thumb>
+    <thumb aspect="poster" preview="https://assets.fanart.tv/preview/along-came-polly-522aa5b4511b2.jpg">https://assets.fanart.tv/fanart/along-came-polly-522aa5b4511b2.jpg</thumb>
+    <thumb aspect="poster" preview="https://assets.fanart.tv/preview/along-came-polly-5350ecd5b1a78.jpg">https://assets.fanart.tv/fanart/along-came-polly-5350ecd5b1a78.jpg</thumb>
+    <thumb aspect="poster" preview="https://assets.fanart.tv/preview/along-came-polly-555b8ecd8ab2f.jpg">https://assets.fanart.tv/fanart/along-came-polly-555b8ecd8ab2f.jpg</thumb>
+    <thumb aspect="keyart" preview="https://assets.fanart.tv/preview/along-came-polly-555b8ecd8ab2f.jpg">https://assets.fanart.tv/fanart/along-came-polly-555b8ecd8ab2f.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/xgr1JSQn3eljmZlJmkmfmPkSBI2.jpg">https://image.tmdb.org/t/p/original/xgr1JSQn3eljmZlJmkmfmPkSBI2.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/dmMFilnrD6teOFFZcs0UR8RGET0.jpg">https://image.tmdb.org/t/p/original/dmMFilnrD6teOFFZcs0UR8RGET0.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vxFK3iEjN1A3bPlDxK0rlzUiLhx.jpg">https://image.tmdb.org/t/p/original/vxFK3iEjN1A3bPlDxK0rlzUiLhx.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/cM8Px79kOsX037VRHeViiiDncvk.jpg">https://image.tmdb.org/t/p/original/cM8Px79kOsX037VRHeViiiDncvk.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ieTSn8YTsHoPK8GNf2J9eIkP5wo.jpg">https://image.tmdb.org/t/p/original/ieTSn8YTsHoPK8GNf2J9eIkP5wo.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7Tp16THdpHkMrqgoiDresDz9CWL.jpg">https://image.tmdb.org/t/p/original/7Tp16THdpHkMrqgoiDresDz9CWL.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/l9D1b5Er6SidfTPrploltEN7rWF.jpg">https://image.tmdb.org/t/p/original/l9D1b5Er6SidfTPrploltEN7rWF.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/baVOxroReM64169yQisBPbfXNVD.jpg">https://image.tmdb.org/t/p/original/baVOxroReM64169yQisBPbfXNVD.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/uv7V2iQmShqjE2TddNjMkLgQprA.jpg">https://image.tmdb.org/t/p/original/uv7V2iQmShqjE2TddNjMkLgQprA.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/orFFF6Rqlay4YaczY1BGOt6QPM1.jpg">https://image.tmdb.org/t/p/original/orFFF6Rqlay4YaczY1BGOt6QPM1.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/lCEzCLVD3uEuYHaKlWyqTUT5W67.jpg">https://image.tmdb.org/t/p/original/lCEzCLVD3uEuYHaKlWyqTUT5W67.jpg</thumb>
+    <thumb aspect="clearlogo" preview="https://assets.fanart.tv/preview/along-came-polly-5a19b2483a8b8.png">https://assets.fanart.tv/fanart/along-came-polly-5a19b2483a8b8.png</thumb>
+    <thumb aspect="clearlogo" preview="https://assets.fanart.tv/preview/along-came-polly-51d1e0e90acde.png">https://assets.fanart.tv/fanart/along-came-polly-51d1e0e90acde.png</thumb>
+    <thumb aspect="banner" preview="https://assets.fanart.tv/preview/along-came-polly-53fec88675e3c.jpg">https://assets.fanart.tv/fanart/along-came-polly-53fec88675e3c.jpg</thumb>
+    <thumb aspect="landscape" preview="https://assets.fanart.tv/preview/along-came-polly-53b0e4276556d.jpg">https://assets.fanart.tv/fanart/along-came-polly-53b0e4276556d.jpg</thumb>
+    <thumb aspect="clearart" preview="https://assets.fanart.tv/preview/along-came-polly-5202756d31d89.png">https://assets.fanart.tv/fanart/along-came-polly-5202756d31d89.png</thumb>
+    <thumb aspect="clearart" preview="https://assets.fanart.tv/preview/along-came-polly-57487b114b3c5.png">https://assets.fanart.tv/fanart/along-came-polly-57487b114b3c5.png</thumb>
+    <thumb aspect="clearart" preview="https://assets.fanart.tv/preview/along-came-polly-610466485d104.png">https://assets.fanart.tv/fanart/along-came-polly-610466485d104.png</thumb>
+    <thumb aspect="discart" preview="https://assets.fanart.tv/preview/along-came-polly-531d06093f85c.png">https://assets.fanart.tv/fanart/along-came-polly-531d06093f85c.png</thumb>
+    <thumb aspect="discart" preview="https://assets.fanart.tv/preview/along-came-polly-5a71b601acb4d.png">https://assets.fanart.tv/fanart/along-came-polly-5a71b601acb4d.png</thumb>
+    <thumb aspect="discart" preview="https://assets.fanart.tv/preview/along-came-polly-5e8d8bb5042ae.png">https://assets.fanart.tv/fanart/along-came-polly-5e8d8bb5042ae.png</thumb>
+    <thumb aspect="discart" preview="https://assets.fanart.tv/preview/along-came-polly-5e8d8bb526697.png">https://assets.fanart.tv/fanart/along-came-polly-5e8d8bb526697.png</thumb>
+    <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/2p6EXjIOLVMgeU6RIXd3RN2fq3t.jpg">https://image.tmdb.org/t/p/original/2p6EXjIOLVMgeU6RIXd3RN2fq3t.jpg</thumb>
+    <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/bEeDgSSFZyPgPTfuMy1XQ6yjvnI.jpg">https://image.tmdb.org/t/p/original/bEeDgSSFZyPgPTfuMy1XQ6yjvnI.jpg</thumb>
+    <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/hWEumhUtEloN1jdXvDHlAMBIACu.jpg">https://image.tmdb.org/t/p/original/hWEumhUtEloN1jdXvDHlAMBIACu.jpg</thumb>
+    <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/e9NHe46gAWR551DwoC9rEr7EJY.jpg">https://image.tmdb.org/t/p/original/e9NHe46gAWR551DwoC9rEr7EJY.jpg</thumb>
+    <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/p1NCAflSrLtYpoRcAiDg6npNia0.jpg">https://image.tmdb.org/t/p/original/p1NCAflSrLtYpoRcAiDg6npNia0.jpg</thumb>
+    <fanart>
+        <thumb preview="https://assets.fanart.tv/preview/along-came-polly-4fec1ac76f74e.jpg">https://assets.fanart.tv/fanart/along-came-polly-4fec1ac76f74e.jpg</thumb>
+        <thumb preview="https://assets.fanart.tv/preview/along-came-polly-5e8d8bc32050e.jpg">https://assets.fanart.tv/fanart/along-came-polly-5e8d8bc32050e.jpg</thumb>
+    </fanart>
+    <mpaa>Rated PG-13</mpaa>
+    <playcount>0</playcount>
+    <lastplayed />
+    <id>tt0343135</id>
+    <uniqueid type="imdb" default="true">tt0343135</uniqueid>
+    <uniqueid type="tmdb">5966</uniqueid>
+    <genre>Komödie</genre>
+    <genre>Liebesfilm</genre>
+    <country>United States of America</country>
+    <videoassettitle>Standard Edition</videoassettitle>
+    <videoassetid>40400</videoassetid>
+    <videoassettype>0</videoassettype>
+    <hasvideoversions>false</hasvideoversions>
+    <hasvideoextras>false</hasvideoextras>
+    <isdefaultvideoversion>true</isdefaultvideoversion>
+    <credits>John Hamburg</credits>
+    <director>John Hamburg</director>
+    <premiered>2004-01-16</premiered>
+    <year>2004</year>
+    <status />
+    <code />
+    <aired />
+    <studio>Jersey Films</studio>
+    <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=BTXS-5D_U8k</trailer>
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>hevc</codec>
+                <aspect>1.777780</aspect>
+                <width>1280</width>
+                <height>720</height>
+                <durationinseconds>4893</durationinseconds>
+                <stereomode />
+                <hdrtype />
+            </video>
+            <audio>
+                <codec>ac3</codec>
+                <language>deu</language>
+                <channels>6</channels>
+            </audio>
+            <subtitle>
+                <language />
+            </subtitle>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Ben Stiller</name>
+        <role>Reuben Feffer</role>
+        <order>0</order>
+        <thumb>https://image.tmdb.org/t/p/original/scgpxhI05JpdNXXfmpK6z0rPOWN.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Jennifer Aniston</name>
+        <role>Polly Prince</role>
+        <order>1</order>
+        <thumb>https://image.tmdb.org/t/p/original/vq7KKJE4gsb8WQEUkvMB2zUcsOO.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Philip Seymour Hoffman</name>
+        <role>Sandy Lyle</role>
+        <order>2</order>
+        <thumb>https://image.tmdb.org/t/p/original/50rqDkmvXwjwVhFH7q6ph2Rkw7S.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Debra Messing</name>
+        <role>Lisa Kramer</role>
+        <order>3</order>
+        <thumb>https://image.tmdb.org/t/p/original/7YmWcP0VmO1AIoviqXoREMbjQ2V.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Alec Baldwin</name>
+        <role>Stan Indursky</role>
+        <order>4</order>
+        <thumb>https://image.tmdb.org/t/p/original/hzKy7x574eeUS3wt1R3yvWBRpeR.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Hank Azaria</name>
+        <role>Claude</role>
+        <order>5</order>
+        <thumb>https://image.tmdb.org/t/p/original/yFDw4b0jucuFWNnGcBPfpYUtn16.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Bryan Brown</name>
+        <role>Leland Van Lew</role>
+        <order>6</order>
+        <thumb>https://image.tmdb.org/t/p/original/x0NqVqpJSET0oVdJxbbwwd7hrFA.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Jsu Garcia</name>
+        <role>Javier</role>
+        <order>7</order>
+        <thumb>https://image.tmdb.org/t/p/original/fXbhpqgxV5a2mnZykuwxc6ecGyF.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Michele Lee</name>
+        <role>Vivian Feffer</role>
+        <order>8</order>
+        <thumb>https://image.tmdb.org/t/p/original/a8C8GqgTtQ9M6lgFdmz3tOpFJ0A.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Bob Dishy</name>
+        <role>Irving Feffer</role>
+        <order>9</order>
+        <thumb>https://image.tmdb.org/t/p/original/VmtKTZPYNUePKeVXRTgUo7qUED.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Missi Pyle</name>
+        <role>Roxanne</role>
+        <order>10</order>
+        <thumb>https://image.tmdb.org/t/p/original/lKMPTI0PbPv6kGQiublwHOp73Ff.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Judah Friedlander</name>
+        <role>Dustin</role>
+        <order>11</order>
+        <thumb>https://image.tmdb.org/t/p/original/bwg3rqSxlHAUhpmRreSpECs0YZf.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Kevin Hart</name>
+        <role>Vic</role>
+        <order>12</order>
+        <thumb>https://image.tmdb.org/t/p/original/byiNydUlM6oP8diA7WMvYbNM7a1.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Masi Oka</name>
+        <role>Wonsuk</role>
+        <order>13</order>
+        <thumb>https://image.tmdb.org/t/p/original/hNBA8J45AY2djhPbLXP3sbXgygI.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Kym Whitley</name>
+        <role>Gladys</role>
+        <order>14</order>
+        <thumb>https://image.tmdb.org/t/p/original/kWo5pJe9Ogi3YQAocVoDMP1Sndj.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Amy Hohn</name>
+        <role>Cheryl</role>
+        <order>15</order>
+        <thumb>https://image.tmdb.org/t/p/original/wWYcjiDCbBiVkNlTzKQvQy1w3D4.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Nathan Dean</name>
+        <role>Mitch</role>
+        <order>16</order>
+        <thumb>https://image.tmdb.org/t/p/original/fsN7K4hREE6lRnIE0iJAXcs3D85.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Cheryl Hines</name>
+        <role>Catering Manager</role>
+        <order>17</order>
+        <thumb>https://image.tmdb.org/t/p/original/jUW4xdla64Vtq1o2Ob8Oc7MjT9C.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Caroline Aaron</name>
+        <role>Wedding Coordinator</role>
+        <order>18</order>
+        <thumb>https://image.tmdb.org/t/p/original/7nnic1Dao3XoScrwX7Ac39N2BC1.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Christina Kirk</name>
+        <role>Party Hostess</role>
+        <order>19</order>
+        <thumb>https://image.tmdb.org/t/p/original/x9R5aRD54EX866U6mx3jTEFiCz9.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Todd Stashwick</name>
+        <role>Security Officer</role>
+        <order>20</order>
+        <thumb>https://image.tmdb.org/t/p/original/seKRXV2HMS36ip4SfQq6PLRiLL2.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Robb Skyler</name>
+        <role>Basketball Player</role>
+        <order>21</order>
+        <thumb>https://image.tmdb.org/t/p/original/uP3yrywgEDB2zz0ZSS94vSWszOz.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Edward Conna</name>
+        <role>Basketball Player</role>
+        <order>22</order>
+        <thumb>https://image.tmdb.org/t/p/original/3sh4iidfo26DsXXZJmYSj3TImcu.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Bruce Nozick</name>
+        <role>Executive Chef</role>
+        <order>23</order>
+        <thumb>https://image.tmdb.org/t/p/original/vBJoGttECEWVt28HtupPmrNOst1.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Mark Adair-Rios</name>
+        <role>Cake Decorator</role>
+        <order>24</order>
+        <thumb>https://image.tmdb.org/t/p/original/5RC49TiV8KhHeRUWIBGgR8t933O.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Michael Shamberg</name>
+        <role>Van Lew Executive</role>
+        <order>25</order>
+        <thumb>https://image.tmdb.org/t/p/original/iLb0qo8YW21AR6FiU0eud9M8vHp.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Nick Jameson</name>
+        <role>Van Lew Executive</role>
+        <order>26</order>
+        <thumb>https://image.tmdb.org/t/p/original/rOvaOcNigOLPeZkAFipAwBEJQF6.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Richard Willgrubs</name>
+        <role>AFLAC Executive</role>
+        <order>27</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Ronald Hunter</name>
+        <role>Peanut Vendor</role>
+        <order>28</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>David Baron</name>
+        <role>Rabbi</role>
+        <order>29</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>James DuMont</name>
+        <role>Larry</role>
+        <order>30</order>
+        <thumb>https://image.tmdb.org/t/p/original/8DLNFj3a4SJWdtw5daPBQm0qrOO.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Nicholas Benevento</name>
+        <role>Wedding Photographer</role>
+        <order>31</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Jeff Ross</name>
+        <role>Wedding Band Leader</role>
+        <order>32</order>
+        <thumb>https://image.tmdb.org/t/p/original/zLKMftA4hIRZYwgYKLO4TLhYFsA.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Mitch Silpa</name>
+        <role>JC Superstar Director</role>
+        <order>33</order>
+        <thumb>https://image.tmdb.org/t/p/original/AahVx4bkP1Wze0zLz8IvPwKJRTo.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Robert M. Koch</name>
+        <role>Partygoer</role>
+        <order>34</order>
+        <thumb>https://image.tmdb.org/t/p/original/1uJXvpVe3BMGuJ49pvxy4jmGPBc.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Money Mark</name>
+        <role>Salsa Band Leader</role>
+        <order>35</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Theodore Shapiro</name>
+        <role>Hector</role>
+        <order>36</order>
+        <thumb>https://image.tmdb.org/t/p/original/6tKiHkv6Mlc6yhh8gRN1koovdoI.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Claudia Tenorio Gonzales</name>
+        <role>Salsa Singer</role>
+        <order>37</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Carmit Bachar</name>
+        <role>Salsa Dancer</role>
+        <order>38</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Marco De La Cruz</name>
+        <role>Salsa Dancer</role>
+        <order>39</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Alison Faulk</name>
+        <role>Salsa Dancer</role>
+        <order>40</order>
+        <thumb>https://image.tmdb.org/t/p/original/eOCJ9BJ11s2tEsxPLJRse5oYhiD.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Tomasina Parrott</name>
+        <role>Salsa Dancer</role>
+        <order>41</order>
+        <thumb>https://image.tmdb.org/t/p/original/x7hzyUvF9Wae60bjbsg8kZFSDTf.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Gustavo Vargas</name>
+        <role>Salsa Dancer</role>
+        <order>42</order>
+        <thumb>https://image.tmdb.org/t/p/original/hnoyTgckJjl6bp8JPvVAIBc5fvv.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Allen Walls</name>
+        <role>Salsa Dancer</role>
+        <order>43</order>
+        <thumb>https://image.tmdb.org/t/p/original/7ral90mGIQzoTrVITzJYY2RJE4i.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Rudy Zalez</name>
+        <role>Salsa Dancer</role>
+        <order>44</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Paul Blazeak</name>
+        <role>Salsa Band</role>
+        <order>45</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Richard Barron</name>
+        <role>Salsa Band</role>
+        <order>46</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>George Balmaseda</name>
+        <role>Salsa Band</role>
+        <order>47</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Leslie Drayton</name>
+        <role>Salsa Band</role>
+        <order>48</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Jose Espinosa</name>
+        <role>Salsa Band</role>
+        <order>49</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Walter Miranda</name>
+        <role>Salsa Band</role>
+        <order>50</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Alfredo Ortiz</name>
+        <role>Salsa Band</role>
+        <order>51</order>
+        <thumb>https://image.tmdb.org/t/p/original/metMCaHJPHyBz9MoIcdAHsy0ff0.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Phillip Ranelin</name>
+        <role>Salsa Band</role>
+        <order>52</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Michael Wong</name>
+        <role>Salsa Band</role>
+        <order>53</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Adrienne Ash</name>
+        <role>JC Superstar Singer</role>
+        <order>54</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Christine Barger</name>
+        <role>JC Superstar Singer</role>
+        <order>55</order>
+        <thumb>https://image.tmdb.org/t/p/original/22LbsgF20EcUAQMOLoF4Q0QuM0P.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Toni Blair</name>
+        <role>JC Superstar Singer</role>
+        <order>56</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Eugenia Care</name>
+        <role>JC Superstar Singer</role>
+        <order>57</order>
+        <thumb>https://image.tmdb.org/t/p/original/fONzIWGPfvDqREC1H0sAvbpvPd9.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Mari Endo</name>
+        <role>JC Superstar Singer</role>
+        <order>58</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Mike Fujimoto</name>
+        <role>JC Superstar Singer</role>
+        <order>59</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Gustavo Hernandez</name>
+        <role>JC Superstar Singer</role>
+        <order>60</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Monique Jongs</name>
+        <role>JC Superstar Singer</role>
+        <order>61</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Anjulie Marriott</name>
+        <role>JC Superstar Singer</role>
+        <order>62</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Jeffrey Sherrard</name>
+        <role>JC Superstar Singer</role>
+        <order>63</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Ryan Cross</name>
+        <role>JC Superstar Band</role>
+        <order>64</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Anthony King</name>
+        <role>JC Superstar Band</role>
+        <order>65</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Vernon Neilly</name>
+        <role>JC Superstar Band</role>
+        <order>66</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Stuart Silverstein</name>
+        <role>JC Superstar Band</role>
+        <order>67</order>
+        <thumb />
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2022-09-03 23:06:51</dateadded>
+    <ratings_updated>2026-03-24</ratings_updated>
+</movie>

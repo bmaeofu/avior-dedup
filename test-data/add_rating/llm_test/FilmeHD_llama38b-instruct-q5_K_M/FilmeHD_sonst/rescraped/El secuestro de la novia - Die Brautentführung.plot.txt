@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:44 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Luisa aus Buenos Aires und der Brandenburger Fred halten sich nicht an feste Genderrollen und hinterfragen soziale Rituale. Auf ihrer Hochzeit prallen jedoch Klischees aufeinander: Hochzeitskleid, Wohnort und die Tradition der „Brautentführung“ bedrohen die gleichberechtigte Struktur ihrer Beziehung, besonders für Luisa, die das Ritual unangenehm findet.
+______
+
+TXT:
+fred und luisa haben eine einzigartige beziehung. bei ihrer hochzeit werden die beiden liebenden zunehmend mit ihren sozialen rollen konfrontiert. als ihre familien aus argentinien und deutschland zusammentreffen, kommen interkulturelle vorurteile zum vorschein. die hochzeitstradition der brautentführung, erschüttert die gleichberechtigung des paares.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.5000
+txt_year: 2022
+nfo_year: 2023
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2022
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

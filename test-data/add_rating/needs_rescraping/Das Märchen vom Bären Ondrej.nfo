@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Das Märchen vom Bären Ondrej</title>
+    <originaltitle>Medvěd a strašidla</originaltitle>
+    <ratings>
+        <rating name="imdb" max="10" default="true">
+            <value>6.600000</value>
+            <votes>37</votes>
+        </rating>
+        <rating name="themoviedb" max="10">
+            <value>7.500000</value>
+            <votes>1</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>Verkleidet in ein rotes Mäntelchen schleicht sich Prinzessin Blanka öfters aus dem Palast ihres Vaters, um den ansehnlichen Jäger Ondrej am Seerosenteich zu treffen. Heimlich sind die beiden schon lange ein Liebespaar. Der gute, alte König jedoch möchte, dass seine Tochter nun endlich einen Edelmann heiratet, um seinen Thron einem Jüngeren zu überlassen. Von nunmehr elf angesehenen Freiern favorisiert er den Prinzen Hynek, doch die Prinzessin möchte auch diesen nicht heiraten. Blankas Väterchen beschließt daraufhin, dass sie nun den Zwölften nicht ablehnen werde. Um den richtigen zu erwählen, stellt der König eine Aufgabe: Jener, welcher Prinzessin Blanka im geheimen Gemach findet, sei er auch ein ganz einfacher Mensch, soll sie zur Frau bekommen! Zusammen mit ihrem Kammermädchen Anezka schmiedet die Prinzessin einen Plan, wie der »richtige« Bräutigam sie finde...</plot>
+    <tagline />
+    <runtime>44</runtime>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/77RGzElDofIqEZKlBOKMbd7IfIw.jpg">https://image.tmdb.org/t/p/original/77RGzElDofIqEZKlBOKMbd7IfIw.jpg</thumb>
+    <fanart>
+        <thumb preview="https://image.tmdb.org/t/p/w780/3Sy6VhTrqUtwrcWtZnZSAlLvO92.jpg">https://image.tmdb.org/t/p/original/3Sy6VhTrqUtwrcWtZnZSAlLvO92.jpg</thumb>
+    </fanart>
+    <mpaa>Rated 0</mpaa>
+    <playcount>0</playcount>
+    <lastplayed />
+    <id>tt0053056</id>
+    <uniqueid type="imdb" default="true">tt0053056</uniqueid>
+    <uniqueid type="tmdb">361987</uniqueid>
+    <genre>Familie</genre>
+    <genre>Fantasy</genre>
+    <director>Jaroslav Mach</director>
+    <premiered>1960-11-01</premiered>
+    <year>1960</year>
+    <status />
+    <code />
+    <aired />
+    <trailer />
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>hevc</codec>
+                <aspect>1.777780</aspect>
+                <width>1280</width>
+                <height>720</height>
+                <durationinseconds>2649</durationinseconds>
+                <stereomode />
+            </video>
+            <audio>
+                <codec>ac3</codec>
+                <language>deu</language>
+                <channels>2</channels>
+            </audio>
+            <subtitle>
+                <language />
+            </subtitle>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Jaroslav Marvan</name>
+        <role>König</role>
+        <order>1</order>
+        <thumb>https://image.tmdb.org/t/p/original/xkjJWL2SSkLfKR49IOdQArHYqb7.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Jiří Papež</name>
+        <role>Ondřej</role>
+        <order>3</order>
+        <thumb>https://image.tmdb.org/t/p/original/nQ79Rp1m3lTNTXYBEywVXOpeBel.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Jirina Bohdalová</name>
+        <role>Anezka, Zofe</role>
+        <order>7</order>
+        <thumb>https://image.tmdb.org/t/p/original/5dHhCDqzCuiUXTvRZ1kGDYk7j0J.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Aglaia Morávková</name>
+        <role>princezna Blanka</role>
+        <order>8</order>
+        <thumb>https://image.tmdb.org/t/p/original/7qwNr9CTvBXMkUvQkNlYgG0Xama.jpg</thumb>
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2021-01-03 19:17:24</dateadded>
+    <plot_sim_score>0.5000</plot_sim_score>
+    <plot_sim_score_date>2026-04-11</plot_sim_score_date>
+    <nfo_updated>2026-04-11</nfo_updated>
+    <nfostatus>Check nfo file (score=6.50 &lt; 10.0 plot_sim=0.5000)</nfostatus>
+</movie>

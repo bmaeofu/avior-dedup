@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Na, wie geht’s?</title>
+  <originaltitle>Comment ça va?</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.200000</value>
+      <votes>32</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.000000</value>
+      <votes>3</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Eine Gruppe von Tieren, die auf einer geheimnisvollen Insel leben, versucht, ihre persönlichen Traumata zu überwinden.</plot>
+  <tagline />
+  <runtime>32</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/gU39od2SRv5OGlXZsN47CWa0dbL.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/66giXMwYfSSu9y688pEBxqyZSuc.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/cZEfe0IluGN9RAB50mJn6AW3n3d.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/2jP0lCPraNpW6YVcHYVRhgoWoWh.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/cmUxTWzQMtD0tD6kx6ltxIUXgUt.jpg</thumb>
+  <fanart>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/66giXMwYfSSu9y688pEBxqyZSuc.jpg">https://image.tmdb.org/t/p/original/66giXMwYfSSu9y688pEBxqyZSuc.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/cZEfe0IluGN9RAB50mJn6AW3n3d.jpg">https://image.tmdb.org/t/p/original/cZEfe0IluGN9RAB50mJn6AW3n3d.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/2jP0lCPraNpW6YVcHYVRhgoWoWh.jpg">https://image.tmdb.org/t/p/original/2jP0lCPraNpW6YVcHYVRhgoWoWh.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/cmUxTWzQMtD0tD6kx6ltxIUXgUt.jpg">https://image.tmdb.org/t/p/original/cmUxTWzQMtD0tD6kx6ltxIUXgUt.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>1416911</id>
+  <uniqueid type="imdb">tt35405741</uniqueid>
+  <uniqueid type="tmdb" default="true">1416911</uniqueid>
+  <genre>Animation</genre>
+  <genre>Komödie</genre>
+  <country>France</country>
+  <tag>island</tag>
+  <tag>short film</tag>
+  <tag>black humor</tag>
+  <tag>existentialism</tag>
+  <tag>anthropomorphic animal</tag>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Caroline Poggi</credits>
+  <credits>Jonathan Vinel</credits>
+  <director>Caroline Poggi</director>
+  <director>Jonathan Vinel</director>
+  <premiered>2025-02-15</premiered>
+  <year>2025</year>
+  <status />
+  <code />
+  <aired />
+  <studio>444 Films</studio>
+  <trailer>plugin://plugin.video.youtube/play/?video_id=H8RebxJqyRc</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>1953</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Ariane Ascaride</name>
+    <role>Elephant</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/fSiJ0k87UrIYymLD7G82OXjSfTk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Oulaya Amamra</name>
+    <role>Penguin</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/yp0EgNBBD8hHwjTTjUPe72ZBLoS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Galatéa Bellugi</name>
+    <role>Lion</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/l583mGk85A9tFkTCothEelPuxWU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Grace Seri</name>
+    <role>Cow</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/kSWr5XPA6Xan0nratI2y7GuhnPa.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mouna Soualem</name>
+    <role>Rabbit</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/n1seicHZrBZE6BsEoXgSlPHETZM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Barbara Braccini</name>
+    <role>Monkey</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/4NODmi7OL1TvFZbmFZo8tKMQPG2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Claude-Emmanuelle Gajan-Maull</name>
+    <role>Wolf</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/lyVv0cllzSvEdMjN6bzbxLvcsoc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Océane Court-Mallaroni</name>
+    <role>Pig</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/zmoFVqWiu4y5qQWGNRQxNhYuCQw.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2025-06-18 03:42:52</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.44</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

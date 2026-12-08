@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:32:56 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Hasenjunge Karlchen kann es gar nicht erwarten: Es ist ein herrlicher Sommertag und der kleine Hase feiert seinen fünften Geburtstag! Doch daraus wird nichts, denn ausgerechnet an Karlchens Ehrentag wird seine kleine Schwester Klara krank. Der geplante Ausflug aufs Land, auf den sich Karlchen schon lange gefreut hat, fällt deswegen kurzerhand ins Wasser. Und weil aus dem Picknick am See nichts wird, schnappt sich Karlchen in seiner Enttäuschung seine Lieblingskuscheltiere und macht sich mit diesem im Schlepptau auf zu seiner Oma Nicke, die auf der anderen Seite der Stadt wohnt. Doch Karlchen biet unterwegs falsch ab! Es folgt ein aufregendes Abenteuer, in dessen Verlauf der kleine Hase eine Menge Mut beweisen muss.
+______
+
+TXT:
+kaninchenjunge karlchen ist traurig. ausgerechnet an seinem geburtstag müssen die eltern mit schwester klara zum arzt. um doch noch feiern zu können, macht sich karlchen auf den weg zu oma.||aber ganz genau kennt er den weg durch den wald zu oma nickel nicht. als karlchen nicht bei oma, sondern in einem teich landet, helfen ihm zum glück seine freundin monika und ihr hund bello. ob aus dem abenteuer im wald am ende ein geburtstagsabenteuer wird?||"karlchen - das große geburtstagsabenteuer" ist ein kindgerechter, liebevoll animierter kinospielfilm aus dem jahr 2022, der auf den weltweit erfolgreichen vorschulkinderbüchern von rotraut susanne berner basiert.|darsteller:|karlchen - milosch kopetzki|monika - rosa blankenburg|mama - andrea sawatzki|papa - ulrich matthes|oma nickel - carmen-maja antoni|friedrich - toni wegewitz|regie: michael ekbladh|buch/autor: aje andrea brücken|kamera: wolfram späth|musik: udo schöbel, anette focks|hd-produktion||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:12.5000
+txt_year:None
+nfo_year: 2022
+file_type: txt
+recognized_meta_line:None
+meta_line_present: False
+meta_line_contains_year: False
+recognized_txt_countries_canonical:None

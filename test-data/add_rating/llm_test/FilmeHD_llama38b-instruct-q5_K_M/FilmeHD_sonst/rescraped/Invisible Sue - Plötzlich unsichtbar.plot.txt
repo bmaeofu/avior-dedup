@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:55 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Die clevere Sue liebt Superheldencomics. Als sie ihre Mutter Maria, eine Wissenschaftlerin, in ihrem Labor besucht, passiert ein Unfall. Sue stellt fest, dass sie sich fortan - wie die Helden aus ihren Comics - unsichtbar machen kann. Ein cooler Spaß, finden auch Tüftlerin Kaya, genannt App, und der neue Schulkamerad Tobi. Doch als Maria entführt wird, heißt es für Sue ihre neue Fähigkeit im Ernstfall zu nutzen. Die drei Kinder schließen sich zu den Fantastischen Drei zusammen und versuchen Maria auf eigene Faust zu retten.
+______
+
+TXT:
+die zwölfjährige sue flüchtet sich in der freizeit in ihre superheldencomics, denn mit der mädels-clique um schulkönigin eileen kann sie wenig anfangen. sue ist einzelgängerin wider willen. mutter maria ist eine ehrgeizige wissenschaftlerin, die nur arbeit im kopf hat. vater christoph ist sues engster vertrauter. gemeinsam mit ihm träumt sue davon, als superheldin die welt zu retten. als sue im labor der mutter mit einer geheimnisvollen flüssigkeit in kontakt kommt, kann sie sich plötzlich unsichtbar machen.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.0000
+txt_year: 2019
+nfo_year: 2019
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland/Luxemburg 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany, luxembourg

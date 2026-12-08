@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Vater braucht eine Frau</title>
+  <originaltitle>Vater braucht eine Frau</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.700000</value>
+      <votes>44</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.000000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>His office is headed by the successful lawyer Dr. Frank new with left. Even his four teenage children appreciate her Daddy Cool, because as a single father he keeps the ball flat and does not cause any unnecessary stress. The four smart kids decide that it's really time for Papa to fall in love again. They start for the father an Internet contact action with chaotic resonance. How will Frank survive the gathering of widow-willing widows who, with a rose in their buttonholes, all together wait for the coveted lawyer in the senior café?</plot>
+  <tagline />
+  <runtime>104</runtime>
+  <mpaa />
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/otYbZi4RwzvNumpyjLxutsfPnqO.jpg">https://image.tmdb.org/t/p/original/otYbZi4RwzvNumpyjLxutsfPnqO.jpg</thumb>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0326349</id>
+  <uniqueid type="imdb" default="true">tt0326349</uniqueid>
+  <uniqueid type="tmdb">306712</uniqueid>
+  <genre>Comedy</genre>
+  <country>Germany</country>
+  <credits>Christoph Mattner</credits>
+  <credits>Peter Studhalter</credits>
+  <director>Matthias Tiefenbacher</director>
+  <year>2002</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Mitteldeutsches Filmkontor (MDF)</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6298</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Peter Lohmeyer</name>
+    <role>Dr. Frank Neu</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/1hnbaz9deXeNzCDwPxudTea17rV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Georg Hans</name>
+    <role>Benjamin 'Benny' Neu</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ursula Karven</name>
+    <role>Steffi Bungert</role>
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNWJlZTU0NDQtOGI4Mi00YjhmLTg5NGEtM2RiYTg4YjRmN2I2XkEyXkFqcGdeQXVyMzIwMTQzNTk@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sonsee Neu</name>
+    <role>Verena Plank</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/itl160A1Dy7padctQagdyQv0Ior.jpg</thumb>
+  </actor>
+  <actor>
+    <name>August Zirner</name>
+    <role>Peter</role>
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZjU5MjljOGQtYjY5Mi00ODA0LTlhNjAtNGExYzhhZTcyYmM3XkEyXkFqcGdeQXVyMjM1MDEyNjU@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Imke Barnstedt</name>
+    <role>Frau Kruspe</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Corinna Borchert</name>
+    <role>Sybille</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Carl Confurius</name>
+    <role />
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nadine Fano</name>
+    <role>Saskia Neu</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jean-Theo Jost</name>
+    <role>Alexander Bungert</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ramona Kunze-Libnow</name>
+    <role>Sekretärin Uschi</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/lGIzW0mn3eJUr9Nf6yUoZvT4ISn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maximilian Köster</name>
+    <role>Thomas Neu</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Katja Langnäse</name>
+    <role>Rezeptionistin Hotel</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jonas Laux</name>
+    <role>Saskias Opernbekanntschaft</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Matthias Otte</name>
+    <role>Kellner</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2012-07-23 20:06:34</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

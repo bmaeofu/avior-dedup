@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Willkommen in Lüsgraf</title>
+  <originaltitle>Willkommen in Lüsgraf</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.100000</value>
+      <votes>25</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>4.000000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>The attractive Moni works as a photo reporter at the local newspaper of her small hometown Lüsgraf. One day, when the bricks-and-mortar shakers, makers of electric shavers and the village's biggest employer, face bankruptcy, the male workforce occupies the factory to prevent them from selling to a dubious investor. In the meantime, Moni and her friends have come up with a different plan to save the company: Instead of making old-fashioned razors, the squatters should rather switch to the production of modern massage sticks! Now the ladies have to make their plan only the Lüsgrafer men tasty ...</plot>
+  <tagline />
+  <runtime>16</runtime>
+  <mpaa>Rated</mpaa>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7qcaoLnAn9Wvysx9SBcwQeiMvDy.jpg">https://image.tmdb.org/t/p/original/7qcaoLnAn9Wvysx9SBcwQeiMvDy.jpg</thumb>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0443699</id>
+  <uniqueid type="imdb" default="true">tt0443699</uniqueid>
+  <uniqueid type="tmdb">322898</uniqueid>
+  <genre>Komödie</genre>
+  <country>Germany</country>
+  <director>Lars Montag</director>
+  <year>2006</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.775000</aspect>
+        <width>1278</width>
+        <height>720</height>
+        <durationinseconds>971</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>ger</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Sonja Kirchberger</name>
+    <role>Moni</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/vWb54scM72U4MVeQyTeR9URY96K.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hannes Jaenicke</name>
+    <role>Manfred</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/v8tuXD74U4ZBf2q0PmCK5VZ5m1n.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anna Böttcher</name>
+    <role>Ilona</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/lhheQFGas1BMZs3wvxDwiUdeSHT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Heinrich Schafmeister</name>
+    <role>Rüdiger</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/vEHviw3CMvdf6gci0xYeTb1sFW4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gudrun Okras</name>
+    <role>Ilse</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/gPn3cOsLVm2dsfHAs2Z6RaydGHI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Brigitte Grothum</name>
+    <role>Martha</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/8IdM1YHpylEmaKETESi2487bZZd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ursula Karusseit</name>
+    <role>Gisela</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/AukOs8q6ZiVGRvyvl8i4qh7WnBR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Teresa Harder</name>
+    <role>Romania</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/np8lyBE2o8qslarcwb607QbiHiz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jochen Nickel</name>
+    <role>Karl</role>
+    <order>9</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTg4ODQ3NTY2NF5BMl5BanBnXkFtZTgwMTIxNDkwNDE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2015-08-31 17:34:44</dateadded>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <videostatus>shorter:00:03:42</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

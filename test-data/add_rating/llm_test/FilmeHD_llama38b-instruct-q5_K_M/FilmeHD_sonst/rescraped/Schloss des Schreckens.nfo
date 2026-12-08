@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Schloss des Schreckens</title>
+  <originaltitle>The Turn of the Screw</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.400000</value>
+      <votes>1750</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>4.700000</value>
+      <votes>36</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>England im späten 19. Jahrhundert:  Die Gouvernante Miss Giddens wird in einem entlegenen Landhaus mit der Erziehung der wohlerzogenen Weisenkinder Flora und Miles beauftragt. Voller Eifer widmet sich Miss Giddens der Arbeit, die Kinder sind gehorsam, doch der wohlige Schein trügt. Furchtbares hat sich bereits in dem Landhaus ereignet. Mysteriöse Umstände und geisterhafte Erscheinungen lassen die Gouvernante befürchten, die beiden Kinder seien besessen...</plot>
+  <tagline>Apparitions? Evils? Corruptions?</tagline>
+  <runtime>104</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/fuGcdQBPWunnMySEZCv3esTTL5d.jpg">http://image.tmdb.org/t/p/original/fuGcdQBPWunnMySEZCv3esTTL5d.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/lz11pLJIqmbuIj6m1q01TJHjbE5.jpg">http://image.tmdb.org/t/p/original/lz11pLJIqmbuIj6m1q01TJHjbE5.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/bgJuEW5Mb8SeeNobBkQa6u5kA7D.jpg">http://image.tmdb.org/t/p/original/bgJuEW5Mb8SeeNobBkQa6u5kA7D.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/5VywqsnleIfz0RuEr5P9esugwW9.jpg">http://image.tmdb.org/t/p/original/5VywqsnleIfz0RuEr5P9esugwW9.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/n2LgidOSWmhJrDmF6Uf37sqcKMT.jpg">http://image.tmdb.org/t/p/original/n2LgidOSWmhJrDmF6Uf37sqcKMT.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <genre>Drama</genre>
+  <uniqueid type="tmdb" default="true">63517</uniqueid>
+  <uniqueid type="imdb">tt1577883</uniqueid>
+  <genre>Horror</genre>
+  <genre>Thriller</genre>
+  <country>United Kingdom</country>
+  <credits>Sandy Welch</credits>
+  <director>Tim Fywell</director>
+  <year>2009</year>
+  <status />
+  <code />
+  <aired />
+  <studio>20th Century Fox</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=aOsF0S65RR0</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6298</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Michelle Dockery</name>
+    <role>Ann</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/pgPJGf2wAPgoC6Bp5PBJYQV7IVt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eva Sayer</name>
+    <role>Flora</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/6Cu0q2F6xnDczgggxXvvIqDQIqE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Josef Lindsay</name>
+    <role>Miles</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dan Stevens</name>
+    <role>Dr. Fisher</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/fFsgginZKH527o38ZfdDxuzx7Ew.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mark Umbers</name>
+    <role>Master</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/xYVfy6teZnI5yFTXsfzLkxQCK8w.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Corin Redgrave</name>
+    <role>Professor</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/3n6KZJnMXUWeQ31Y7UkkVIgdW6q.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Wendy Albiston</name>
+    <role>Baines</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/fphjc3pDIHDexG61NTvf89wjbce.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nicola Walker</name>
+    <role>Carla</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/gZNT3kN254dASL2MZ6S2MpP6Nk2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sue Johnston</name>
+    <role>Sarah Grose</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/aXMjpy2SyhkRI27SUgDqd3MppgD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sarah Buckland</name>
+    <role>Diane</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2012-07-03 22:58:57</dateadded>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <premiered>2009-12-30</premiered>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

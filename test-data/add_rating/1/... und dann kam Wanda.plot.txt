@@ -1,0 +1,18 @@
+Datum: 2026-03-24 20:51:02 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+Der bodenständige Berliner Bauunternehmer Karlheinz schimpft lautstark auf polnische Schwarzarbeiter, die ihm angeblich alle Aufträge wegschnappen. Es sieht nicht gut aus für seine kleine Firma, der die Pleite droht. Gezwungenermaßen nimmt er den schlecht bezahlten Job eines zwielichtigen Unternehmers an. Dummerweise ist gerade Ferienzeit, weswegen der alleinerziehende Vater ein Kindermädchen für seine kleine Tochter engagieren muss. Die sympathische Wanda, alles andere als eine typische Hausfrau, wirbelt nicht nur sein Familienleben gehörig durcheinander - zwischen beiden funkt es gewaltig.
+______
+
+TXT:
+Der Berliner Bauunternehmer Karlheinz schimpft lautstark auf polnische Schwarzarbeiter, die ihm angeblich alle Aufträge wegschnappen. Seiner kleinen Firma droht die Pleite. Gezwungenermaßen nimmt er den schlecht bezahlten Job eines zwielichtigen Unternehmers an. Dummerweise ist gerade Ferienzeit und der alleinerziehende Vater muss ein Kindermädchen für seine kleine Tochter engagieren. Die sympathische Wanda, alles andere als eine typische Hausfrau, wirbelt nicht nur sein Familienleben gehörig durcheinander - zwischen beiden funkt es gewaltig. Leider ist Wanda eine Schwarzarbeiterin und steht ganz oben auf der Liste der Zollfahndung.||
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:13.5000
+txt_year: 2014
+nfo_year: 2014
+year_diff: 0.0

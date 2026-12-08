@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Für immer daheim</title>
+  <originaltitle>Für immer daheim</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>7.000000</value>
+      <votes>1</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>3.800000</value>
+      <votes>20</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Maren feels very much at peace in her new home. Her relationship with her father is improving and her son comes to Munich from New York for a research project. But the ex-banker can't really rejoice, because the financial situation is still tense. A creditor holds promissory bills from Bertramshof, which he sells on to a wealthy sausage manufacturer. When it turns out that the new co-owner is closely related to Maren's father Maximilian, the financial difficulties are compounded by unexpected family problems.</plot>
+  <tagline />
+  <runtime>104</runtime>
+  <mpaa>Rated</mpaa>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/gUiFu20ExpGeO9NbB2cNboCCCXp.jpg">https://image.tmdb.org/t/p/original/gUiFu20ExpGeO9NbB2cNboCCCXp.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/rGde0Y1dOjFEHF85PhiXThAohoA.jpg">https://image.tmdb.org/t/p/original/rGde0Y1dOjFEHF85PhiXThAohoA.jpg</thumb>
+  </fanart>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt2097266</id>
+  <uniqueid type="imdb" default="true">tt2097266</uniqueid>
+  <uniqueid type="tmdb">311252</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <director>Thomas Nennstiel</director>
+  <year>2011</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6296</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Uschi Glas</name>
+    <role>Maren Bertram</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/pLtYUsfQk1HjIpCYud1Ohylz8tE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Horst Sachtleben</name>
+    <role>Maximilian Bertram</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/o1Vt3fAu4jMTWKSlseWeaCeczZS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Enzi Fuchs</name>
+    <role>Theres</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/Ae4yI1cV5v3gn0NL1OpLGR3qrb9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Carin C. Tietze</name>
+    <role>Eva Klausner</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/wsLdVwpD1PJjfiHuecbILelcSJl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hansi Kraus</name>
+    <role>Christian Brugger</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/v1iz8BgVu0gsujv4jE6tdB4xDct.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2012-03-27 15:53:19</dateadded>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

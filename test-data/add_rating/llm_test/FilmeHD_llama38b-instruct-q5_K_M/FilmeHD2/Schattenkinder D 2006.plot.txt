@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:09 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+This family drama deals with a case of Munchhausen Syndrome by Proxy, a fabricated illness. Stephanie is an apparently happy single mother of two daughters, Therese and Agnes, although the latter suffers from chronic health problems. When Stephanie's sister Christiane visits them, Agnes collapses during a theater play at their school and later dies in a hospital. Due to Stephanie's odd behavior, Christiane tries to find out the truth about the death of her niece...
+______
+
+TXT:
+während einer schultheateraufführung fällt agnes plötzlich um und stirbt . die ärzte sind ratlos und suchen verzweifelt nach den ursachen des plötzlichen todes. kurz darauf erkrankt auch ihre schwester.
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:12.5000
+txt_year: 2006
+nfo_year: 2008
+year_diff: 2.0
+file_type: log
+recognized_meta_line: Fernsehfilm Deutschland 2006
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

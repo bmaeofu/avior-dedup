@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Once Again - Noch einmal</title>
+  <originaltitle>Once Again</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.000000</value>
+      <votes>804</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.100000</value>
+      <votes>9</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Restaurantbesitzerin Tara liefert täglich Mahlzeiten an den Filmstar Amar. Obwohl sie sich nie persönlich treffen, sondern nur telefonieren, fühlen sie sich zueinander hingezogen. Doch wie sollen sie den Mut für ein Treffen im wahren Leben aufbringen, wo sie so viel trennt? Während Tara ihr Leben weiterhin wie gehabt lebt, beschließt Amar, sich aufzumachen, um Tara endlich persönlich kennenzulernen.</plot>
+  <tagline />
+  <runtime>93</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/rVmtLeXqh66Xo91DckVX9B9t9aD.jpg">https://image.tmdb.org/t/p/original/rVmtLeXqh66Xo91DckVX9B9t9aD.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/f2BuX0d6gH7bCMXWgngMsIvNqYX.jpg">https://image.tmdb.org/t/p/original/f2BuX0d6gH7bCMXWgngMsIvNqYX.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/yh6T7vhtDbsxLSTU4SHI7zUkMcP.jpg">https://image.tmdb.org/t/p/original/yh6T7vhtDbsxLSTU4SHI7zUkMcP.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 0</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt4232066</id>
+  <uniqueid type="imdb" default="true">tt4232066</uniqueid>
+  <uniqueid type="tmdb">546241</uniqueid>
+  <genre>Drama</genre>
+  <genre>Liebesfilm</genre>
+  <country>Austria</country>
+  <credits>Kanwal Sethi</credits>
+  <director>Kanwal Sethi</director>
+  <premiered>2019-04-24</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Ascending Film</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=KBcfQNMR180</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5634</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Neeraj Kabi</name>
+    <role>Amar</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/lBYD1Fwb2GSpBV14KPzhKPCchh6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Shefali Shah</name>
+    <role>Tara Shetty</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/9F8UGARvP7w10Chq5povDPHpfUC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Priyanshu Painyuli</name>
+    <role>Dev</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/eF5vZx2PNytMJgmBz2OJGwpAREH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rasika Dugal</name>
+    <role>Sapna</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/8QCHW3ZM4fXdqekYFvr6sqWceDN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bidita Bag</name>
+    <role>Mira</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/2W8PJe4w3QRlgv6M4vZEMscFEyF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bhagwan Tiwari</name>
+    <role />
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Narendra Jetley</name>
+    <role />
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Suparna Marwah</name>
+    <role />
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/wvu7uXRLKsN1qnjP71xWmtbB8gy.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anuschka Sawhney</name>
+    <role />
+    <order>9</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-06-14 21:36:05</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>14.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:41 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Ein Vater geht mit seinem Sohn in die Wildnis. In der Abgeschiedenheit der Natur will er die Beziehung zu seinem Kind wiederherstellen, die sein egoistisches Verhalten ihn in der Vergangenheit gekostet hat. Zehn Jahre haben die beiden sich nicht gesehen und entsprechend vorsichtig erfolgt die Annäherung. Mit Kameras soll das Ganze festgehalten werden, hat der Vater sich überlegt. Doch der Sohn rebelliert und die Wunden der Vergangenheit werden erneut aufgerissen, als es plötzlich nicht mehr nur um das Heilen einer Familie, sondern auch ums pure Überleben geht.
+______
+
+TXT:
+ein unfall führt vater und sohn nach zehn jahren wieder zusammen. der vater hofft auf einer abenteuerreise, von der er meint, dass es genau das richtige ist, worauf 16-jährige jungs stehen - seinem sohn näher zu kommen. doch der sohn verhält sich sperrig und schweigt die meiste zeit. er hat sich all die jahre vom vater verlassen gefühlt. je länger der trip dauert, umso mehr rebelliert der sohn. und plötzlich finden sich beide nicht nur in einem kampf um eine unverarbeitete vergangenheit, sondern auch ums überleben.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 2018
+nfo_year: 2019
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2018
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

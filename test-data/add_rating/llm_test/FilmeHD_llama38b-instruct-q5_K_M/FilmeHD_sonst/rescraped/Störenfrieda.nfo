@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Störenfrieda</title>
+  <originaltitle>Störenfrieda</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10" default="true">
+      <value>5.200000</value>
+      <votes>4</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Im Ruhrpott führt das Paar Ava und Sascha die Kneipe Störenfrieda. Ein Herzensprojekt, das als Schutzraum für die Community aber auch als Zuhause für das Paar dient. In diese geschlossene Welt tritt plötzlich Avas Vater Gunter, ein ehemaliger Bergarbeiter, der für ein paar Wochen eine Unterkunft braucht.</plot>
+  <tagline />
+  <runtime>20</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/t0yr1l7GzfI8UNB6pT7F7RfZTQL.jpg">https://image.tmdb.org/t/p/original/t0yr1l7GzfI8UNB6pT7F7RfZTQL.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/pwX50PjkvYO3kNwfEEzFN5hd92g.jpg">https://image.tmdb.org/t/p/original/pwX50PjkvYO3kNwfEEzFN5hd92g.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/9SkVNnmrepxQxGn28WMtbcaJYg1.jpg">https://image.tmdb.org/t/p/original/9SkVNnmrepxQxGn28WMtbcaJYg1.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/v6Zc7rq7Y3xPDZFhi5qNFLKovrT.jpg">https://image.tmdb.org/t/p/original/v6Zc7rq7Y3xPDZFhi5qNFLKovrT.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt15999220</id>
+  <uniqueid type="imdb" default="true">tt15999220</uniqueid>
+  <uniqueid type="tmdb">930481</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Lisa Brunke</credits>
+  <director>Alina Yklymova</director>
+  <premiered>2022-01-20</premiered>
+  <year>2022</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Filmakademie Baden-Württemberg</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>1231</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Katharina Abel</name>
+    <role>Ava</role>
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Massiamy Diaby</name>
+    <role>Sascha</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Thomas Krutmann</name>
+    <role>Gunter</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/4sch1eqt1YT4PipWy0GmvvpqUhR.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-11-11 21:16:17</dateadded>
+  <videostatus>shorter:00:04:28</videostatus>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+  <ratings_updated>2026-10-13</ratings_updated>
+</movie>

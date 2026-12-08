@@ -1,0 +1,163 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Das Mädchen mit den goldenen Händen</title>
+  <originaltitle>Das Mädchen mit den goldenen Händen</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.700000</value>
+      <votes>85</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.000000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Ostdeutschland, 1999: Gudrun feiert ihren 60. Geburtstag in einem alten, verfallenen Kinderheim, in dem auch sie selber elternlos aufgewachsen ist. Zur Geburtstagsfeier reist auch Gudruns Tochter Lara aus Berlin an. Sie ist bei dem Stiefvater aufgewachsen, über ihren leiblichen Vater wollte die Mutter nie sprechen. Ausgerechnet während der Feier erfährt Gudrun, dass das ehemalige Kinderheim an finanzkräftige Investoren verkauft werden soll, die es zum Hotel ausbauen wollen. Während Gudrun in den nächsten Tagen alles daran setzt, das Kinderheim als Gemeinde- und Begegnungszentrum für alle Bewohner zu erhalten, macht sich ihre Tochter Lara auf die Suche nach ihrem Vater und einer Erklärung für die unnachgiebige Härte ihrer Mutter.</plot>
+  <tagline />
+  <runtime>106</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/r1hGq3TbcnM14uDcwxjU35bEwjl.jpg">https://image.tmdb.org/t/p/original/r1hGq3TbcnM14uDcwxjU35bEwjl.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/sMYBZBpxUggSDdPb7I7vIi7FZlp.jpg">https://image.tmdb.org/t/p/original/sMYBZBpxUggSDdPb7I7vIi7FZlp.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/90rFwnK4ke9LrqwcShvnbPUjOxn.jpg">https://image.tmdb.org/t/p/original/90rFwnK4ke9LrqwcShvnbPUjOxn.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/m8Q7PNPkTBrM3A1X8soDblnRVwg.jpg">https://image.tmdb.org/t/p/original/m8Q7PNPkTBrM3A1X8soDblnRVwg.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/jRupCW9nvsgXopReCwEMYCCyEvF.jpg">https://image.tmdb.org/t/p/original/jRupCW9nvsgXopReCwEMYCCyEvF.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/m81mm633mK7r5Xcym4hMPceTKKz.jpg">https://image.tmdb.org/t/p/original/m81mm633mK7r5Xcym4hMPceTKKz.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/zmVlwyHNkzWk2KwbNdyUg4IH8K0.jpg">https://image.tmdb.org/t/p/original/zmVlwyHNkzWk2KwbNdyUg4IH8K0.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/jl2pBerjwpOuHCgQNtxAknB2AAR.jpg">https://image.tmdb.org/t/p/original/jl2pBerjwpOuHCgQNtxAknB2AAR.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt15000346</id>
+  <uniqueid type="imdb" default="true">tt15000346</uniqueid>
+  <uniqueid type="tmdb">835357</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <credits>Katharina M. Schubert</credits>
+  <director>Katharina M. Schubert</director>
+  <premiered>2022-02-17</premiered>
+  <year>2022</year>
+  <status />
+  <code />
+  <aired />
+  <studio>if... Productions</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=akGnaWk3zRY</trailer>
+  <actor>
+    <name>Corinna Harfouch</name>
+    <role>Gudrun</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/teqUjjqHzqy0mlrvnQBrwd0xOxz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Birte Schnöink</name>
+    <role>Lara</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/pEfhhShqaP1YZigpxkDpJ7q0TIy.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Peter René Lüdicke</name>
+    <role>Werner</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/yWvZuHkZnj7R7bq1lWRPxTh62pn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jörg Schüttauf</name>
+    <role>Bürgermeister</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/fxQYG2JbWTZv2HRKo7GWl7xaOlH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gabriela Maria Schmeide</name>
+    <role>Jutta</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/aeaViwEpw3XXi3UtigjoYFfereS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ulrike Krumbiegel</name>
+    <role>Victoria</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/3BNQuzi0q4X8YsIVIKeEoQHL3fR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stephan Bissmeier</name>
+    <role>Peter Melzner</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/1IfgkOfFvN21UKZPQljQDrb5RvJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Imogen Kogge</name>
+    <role>Henriette</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/nmgmu5YIl4tActaPjvcjiceEUX9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sarah Franke</name>
+    <role />
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/vlmTDjw7lj8yeXE4b5Sjic6AUfx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Luisa-Céline Gaffron</name>
+    <role />
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/xwMVzh49TFLXRQcn72I6qy0k1rc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christian Koerner</name>
+    <role />
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/x3QzBFvFIFQNrIu6Pti0DdLkOLE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Martin Baden</name>
+    <role />
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/lMYykxuZdK27ZtmAl3s5C4WAly4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christoph Grunert</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Wolf-Dietrich Sprenger</name>
+    <role />
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/oV1fDoNGv2rw0ZOJlTekatz8tFV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Peter Jordan</name>
+    <role />
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/2rcpI7WoBReW0lYBTpqkWFU0unJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Victoria Trauttmansdorff</name>
+    <role />
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/7WGjoA4L0vVb61ucMeeevMLQYFy.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Franziska Ritter</name>
+    <role>Kathi</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/yBYXERqVhWBQNdEYRi152mRoEMv.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-08-27 22:16:14</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>14.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

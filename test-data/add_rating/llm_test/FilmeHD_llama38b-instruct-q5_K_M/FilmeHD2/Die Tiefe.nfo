@@ -1,0 +1,141 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>The Deep</title>
+  <originaltitle>Djúpið</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.600000</value>
+      <votes>6033</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Die Nordsee vor Islands Küste im Winter 1984: Es sollte eine Ausfahrt wie immer werden für einen Fischkutter und es wurde die letzte. Kurz vor den für ihre felsigen Gewässer bekannten Westmännerinseln verhakt sich das Schleppnetz im Untergrund und bringt das Schiff zum Kentern. Ein Teil der Mannschaft ertrinkt direkt. Den anderen steht ein Tod durch Unterkühlung in den eisigen Fluten bevor. Doch wie durch ein Wunder erreicht Crew-Mitglied Gulli das rettende Ufer. Als einziger Überlebender sieht er sich mit einer zweifelhaften Gnade konfrontiert.</plot>
+  <tagline />
+  <runtime>87</runtime>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/the-deep-56c60ca50d712.jpg">https://assets.fanart.tv/fanart/the-deep-56c60ca50d712.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/NL0MdFXxMEoZ4Ca2VurZcEB4rn.jpg">https://image.tmdb.org/t/p/original/NL0MdFXxMEoZ4Ca2VurZcEB4rn.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vPE2cYySuwrRLgmBNIICyt5tXAx.jpg">https://image.tmdb.org/t/p/original/vPE2cYySuwrRLgmBNIICyt5tXAx.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7fJZbHl3P9oaDhLEoJOaaOiX5EF.jpg">https://image.tmdb.org/t/p/original/7fJZbHl3P9oaDhLEoJOaaOiX5EF.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/8Zu1NV3FZ5JQKG90rCFzQKoaVxL.jpg">https://image.tmdb.org/t/p/original/8Zu1NV3FZ5JQKG90rCFzQKoaVxL.jpg</thumb>
+  <thumb aspect="clearlogo" preview="https://assets.fanart.tv/preview/the-deep-529200ee59a4b.png">https://assets.fanart.tv/fanart/the-deep-529200ee59a4b.png</thumb>
+  <thumb aspect="banner" preview="https://assets.fanart.tv/preview/the-deep-548a0d244496d.jpg">https://assets.fanart.tv/fanart/the-deep-548a0d244496d.jpg</thumb>
+  <thumb aspect="landscape" preview="https://assets.fanart.tv/preview/the-deep-548ca172bf075.jpg">https://assets.fanart.tv/fanart/the-deep-548ca172bf075.jpg</thumb>
+  <thumb aspect="clearart" preview="https://assets.fanart.tv/preview/the-deep-5292011f0e110.png">https://assets.fanart.tv/fanart/the-deep-5292011f0e110.png</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/jR5SwS9tnNdU9F6jvO1OsiG54dP.jpg">https://image.tmdb.org/t/p/original/jR5SwS9tnNdU9F6jvO1OsiG54dP.jpg</thumb>
+  </fanart>
+  <mpaa>Rated NR</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1764275</id>
+  <uniqueid type="imdb" default="true">tt1764275</uniqueid>
+  <uniqueid type="tmdb">127913</uniqueid>
+  <genre>Drama</genre>
+  <country>Iceland</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Jón Atli Jónasson</credits>
+  <credits>Baltasar Kormákur</credits>
+  <director>Baltasar Kormákur</director>
+  <premiered>2012-09-07</premiered>
+  <year>2012</year>
+  <status />
+  <code />
+  <aired />
+  <studio>BlueEyes Productions</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=FfDP44g__Q0</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5255</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Ólafur Darri Ólafsson</name>
+    <role>Gulli (Guðlaugs Friðþjófssonar)</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/5ZlxkgsiKh9d4fWzR23sDf8d3HO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joi Johannsson</name>
+    <role>Palli</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/mXkaCKZDlUXvLWxabCgsURnBzvy.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Þorbjörg Helga Þorgilsdóttir</name>
+    <role>Halla</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/9w0XXH3Y8cSzo4IXAfoycvjWpbM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Theódór Júlíusson</name>
+    <role>Gulli's Father</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/djiyzNwLLW2plxhxGxH3lZ0nJMg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>María Sigurðardóttir</name>
+    <role>Gulli's Mother</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/s6OPv16nP7JyJmoziHvx3mf7BuX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Björn Thors</name>
+    <role>Hannes</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/dCB3BqwxvDK0f3nz13jwgbRAysJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stefán Hallur Stefánsson</name>
+    <role />
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/icC6t1DKrFfcWzIEghez9kvavFu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Þröstur Leó Gunnarsson</name>
+    <role />
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/e9HDG5Pv2s0ks6sLKNhEaO2Diqf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Guðjón Pedersen</name>
+    <role />
+    <order>8</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-17 10:25:04</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

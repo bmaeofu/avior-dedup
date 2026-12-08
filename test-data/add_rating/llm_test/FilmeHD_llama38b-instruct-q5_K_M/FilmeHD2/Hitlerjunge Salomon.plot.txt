@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:50 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+A Jewish boy separated from his family in the early days of WWII poses as a German orphan and is taken into the heart of the Nazi world as a 'war hero' and eventually becomes a Hitler Youth.
+______
+
+TXT:
+nach den übergriffen der pogromnacht werden der 14-jährige salomon und sein bruder von den eltern nach lodz geschickt. als deutsche truppen in polen einfallen, verlieren sich die brüder auf der flucht. in russland wird salomon zum sowjetischen patrioten erzogen. nach dem überfall der nazis auf die sowjetunion gibt sich salomon als verschleppter "volksdeutscher" aus. bei der wehrmacht wird der 16-jährige zum fronthelden, der auf eine ns-eliteschule darf. der film über einen jungen, der seine herkunft verleugnen muss, um zu überleben, wurde in deutschland kontrovers, im ausland dagegen mit großer begeisterung aufgenommen.|
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.0000
+txt_year: 1990
+nfo_year: 1990
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland / Frankreich / Polen 1990 - Thema: Erfolg und Eigensinn - Der Filmproduzent Artur Brauner wird 100
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france, germany, poland

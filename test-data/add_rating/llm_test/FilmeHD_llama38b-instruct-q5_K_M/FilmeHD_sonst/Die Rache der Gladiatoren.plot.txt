@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:15 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Im fünften Jahrhundert nach Christus: Das Römische Reich muss sich gegen die vorrückenden, brutalen Horden der Vandalen behaupten. Doch auch in Rom brodelt es, das Zentrum der Macht steht im Zeichen voller Intrigen und Verrat. Calpurnia, die heimtückisch intrigierende Geliebte des Kaisers Valentinian, hat sich hinter dem Rücken des dekadenten Imperators mit den Vandalen verbündet. Sie ist es, die Valentinians geliebte Tochter Priscilla an den Vandalenkönig Geiserich ausliefert, damit dessen Sohn Wilfried durch Heirat die Macht im Römischen Reich an sich reissen kann. Fabius, Sohn eines altgedienten römischen Feldherrn, versucht Calpurnias heimtückische Pläne gemeinsam mit sechs scheinbar unbesiegbaren Gladiatoren zu vereiteln . . .
+______
+
+TXT:
+rom, im fünften jahrhundert nach christus: das römische reich wird von außen von den vorrückenden vandalen bedroht, im inneren wird es von machtkämpfen und verrat erschüttert. calpurnia, die intrigante geliebte des kaisers valentinian, verbündet sich hinter dem rücken des dekadenten imperators mit dem feind und liefert valentinians tochter priscilla an den vandalenkönig geiserich aus. fabius, der sohn eines altgedienten feldherrn, versucht den teuflischen plan mithilfe von sechs gladiatoren zu durchkreuzen.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 1964
+nfo_year: 1964
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Italien 1964 (La vendetta dei gladiatori)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:italy

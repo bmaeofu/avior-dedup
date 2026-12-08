@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:25 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+In einer ansonsten perfekt erscheinenden Wohlstandsgesellschaft werden kriminelle Jugendliche mit Flug-Drohnen gesucht und von diesen per Kopfschuss getötet. Jessica, eine junge Frau, hat ein Dutzend dieser sogenannten „Orphans“ (Waisen), vor dem sicheren Tod gerettet und mit Armeewaffen ausgestattet. Es bleibt unklar, ob es ihre eigene Wohnung ist, in der sie mit den Orphans lebt, oder eine „besetzte“. In einer der ersten Szenen fokussieren ihre Pupillen wie bei einem Cyborg, aber im weiteren Film handelt sie wie ein menschliches Wesen aus Fleisch und Blut, sowie mit einem ausgeprägten Mutterinstinkt. Sie verzichtet bei Fehlverhalten auf Zurechtweisungen, streichelt ihre Schützlinge, wenn diese sich allein fühlen, beschenkt sie und verordnet feste Erholungsschlaf- und Trainingszeiten. Als einer der „Orphans“ von einer Drohne erkannt und erschossen wird, sendet sie zunächst zwei andere als Kundschafter
+______
+
+TXT:
+jessica lebt in einer welt, in der waisenkinder von der gesellschaft ausgegrenzt und verfolgt werden. auf sich allein gestellt, müssen sie um ihr leben kämpfen - sie werden selbst zu kaltblütigen killern. jessica ist eine art mutter für diese jugendlichen, die sie um sich versammelt, aufnimmt und auf diese weise zu retten versucht. sie ist die einzige, die sich um sie kümmert und ihnen halt gibt. gemeinsam bilden sie eine art familie, die nach ihren ganz eigenen, streng militärischen regeln lebt. die gruppe versucht, in einer gewalttätigen welt zu überleben.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:13.5000
+txt_year: 2016
+nfo_year: 2019
+year_diff: 3.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 2016
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

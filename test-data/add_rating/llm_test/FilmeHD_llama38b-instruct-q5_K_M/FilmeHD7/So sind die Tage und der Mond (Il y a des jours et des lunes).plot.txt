@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:32 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+How can moon and time affect human mood and fate? In the manner of a Greek tragedy , this movie shows how the chaos of life ineluctably propels its characters towards violence and alienation.
+______
+
+TXT:
+an vollmondtagen kann alles passieren. gereiztheit liegt in der luft, gefühle spielen verrückt, anspannung und aggression werden spürbar. 13 menschen durchleben in einer vollmondnacht eine ganze palette von gefühlen: eine frau verlässt ihren mann, ein lastwagenfahrer verliert seinen job, ein rentner heiratet seine tochter, ein restaurant wechselt seinen besitzer, ein schwuler priester möchte zum theater. nach und nach treffen alle aufeinander. und dann gibt es eine leiche.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 1989
+nfo_year: 1990
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 1989
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

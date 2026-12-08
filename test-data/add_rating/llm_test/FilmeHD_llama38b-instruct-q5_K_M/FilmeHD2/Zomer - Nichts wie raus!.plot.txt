@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:54 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Die schweigsame Anne ist sechzehn. Sie lebt in einem südholländischen Kaff, wo die Menschen entweder an die heilige Maria oder an die alles bestimmende Kraft des nahen Kraftwerks glauben. Vielleicht ist es Magie, die aufgeladene Atmosphäre oder einfach nur Annes Sehnsucht nach Veränderung, die in diesem heißen Sommer alles anders werden lassen. Es ist der Sommer, in dem Anne anfängt, sich zu schminken, in dem sie zum letzten Mal mit ihren Schulfreunden die Nachmittage am Fluss verbringt, in dem ihr Bruder aus dem Haus in die Garage zieht, und es ist der Sommer, in dem Lena, die schönste Frau der Welt, auf einem Motorrad ins Dorf kommt und bleibt.
+______
+
+TXT:
+die 16-jährige anne begegnet während eines heißen sommers in den niederlanden der hinreißenden lena und verliebt sich in sie.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.0000
+txt_year: 2014
+nfo_year: 2014
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Niederlande 2014
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:netherlands

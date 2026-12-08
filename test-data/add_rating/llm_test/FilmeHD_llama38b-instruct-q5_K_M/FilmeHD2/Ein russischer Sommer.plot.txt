@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:10 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Leo Tolstois Frau Sofia, seit 48 Jahren mit dem weltberühmten Autor verheiratet, ist außer sich. Tolstois engster Vertrauter Chertkov hat ihren geliebten Mann hinter ihrem Rücken dazu überredet, die wertvollen Rechte an seinen Werken nicht ihr und den gemeinsamen Kindern, sondern dem russischen Volk zu vermachen.  Dies führt zu einem Konflikt  zwischen Tolstoi und Sofia der epische Ausmaße annimmt und eine wunderbare, lebenslange Liebe nach Jahren des Glücks zum Scheitern zu bringen scheint.
+______
+
+TXT:
+als der berühmte russische schriftsteller leo tolstoi sein werk dem russischen volk vermachen will, kommt es zwischen ihm und seiner eifersüchtigen frau sofia zum streit. sofia möchte das erbe für die familie sichern. der zwiespalt zwischen loyalität zum volk und bedingungsloser liebe zu seiner gattin endet für tolstoi schließlich am bahnhof von astapowo, der die letzte station seines lebens werden soll.
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 2009
+nfo_year: 2009
+year_diff: 0.0
+file_type: log
+recognized_meta_line: Spielfilm Deutschland / Russland / Großbritannien 2009
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany, russia, united kingdom

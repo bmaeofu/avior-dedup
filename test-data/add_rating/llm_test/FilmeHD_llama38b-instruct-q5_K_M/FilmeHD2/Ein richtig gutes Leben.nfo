@@ -1,0 +1,278 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Ein richtig gutes Leben</title>
+  <originaltitle>Teško je biti fin</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.400000</value>
+      <votes>1334</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.056000</value>
+      <votes>9</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der 40-jährige Taxifahrer Fudo möchte eigentlich nur ein ruhiges Leben mit seiner Frau, der Kosmetikerin Azra und seinem kleinen Sohn führen. Leider ist er dafür zur falschen Zeit am falschen Ort. Der Ort ist Sarajewo, und die Zeit ist die Gegenwart.  Seine Pläne, seine kleinkriminelle Vergangenheit hinter sich zu lassen, scheitern. Da nutzen auch das schöne neue Taxi und der feine Anzug nichts. Denn Fudo hat Schulden bei dem Gangster Sejo. Als Azra mit Trennung droht, wenn er sich nicht von Sejo lossagt, entscheidet sich Fudo zu einem verzweifelten Schritt. Er wird wohl ein letztes Ding drehen müssen.</plot>
+  <tagline />
+  <runtime>90</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/yvdh970QHnS8Irx8qqo7qbTtYIx.jpg">https://image.tmdb.org/t/p/original/yvdh970QHnS8Irx8qqo7qbTtYIx.jpg</thumb>
+  <fanart />
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0910955</id>
+  <uniqueid type="imdb" default="true">tt0910955</uniqueid>
+  <uniqueid type="tmdb">86999</uniqueid>
+  <genre>Komödie</genre>
+  <genre>Drama</genre>
+  <country>Bosnia and Herzegovina</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Srđan Vuletić</credits>
+  <credits>Miroslav Mandić</credits>
+  <director>Srđan Vuletić</director>
+  <premiered>2007-10-17</premiered>
+  <year>2007</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Refresh Production</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5433</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Sasa Petrovic</name>
+    <role>Fudo</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/ylFxNmVhd4yM9TQGWW4wpbTyhY1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Daria Lorenci Flatz</name>
+    <role>Azra</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/kaCCqz4bmhXLC11xzHVlAFE6eqo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emir Hadzihafizbegovic</name>
+    <role>Sejo</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/golaUgIDsFCKozCOP5KDonacgEa.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Damir Savic</name>
+    <role>Baby</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Danijal Savic</name>
+    <role>Baby</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Senad Basic</name>
+    <role>Bato</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/mzMkHoiwczHoVNycECFSZ7FSGMR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jasna Zalica</name>
+    <role>Nurse</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/e8YvhogE48aVUDA82QGJjM3VLtk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nerman Mahmutović</name>
+    <role>Mutavac</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Aleksandar Seksan</name>
+    <role>Mrki</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/fOZfW93Xmt8LecKlcO9I9mOhnNS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Izudin Bajrovic</name>
+    <role>Doctor</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/sjiVDVJPPJGuRowydws7aSbOOrz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sanja Buric</name>
+    <role>Gatara</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ejla Bavcic</name>
+    <role>Florist</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/dHScM24rAcS33AETCwpyuI8yi4F.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zana Marjanovic</name>
+    <role>Pregnant woman</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/rheKHQlFZgphllaVbxAfWp6EoKb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jasna Beri</name>
+    <role>Mother-in-law</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Armis Masic</name>
+    <role>Arap</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/wdXqPCt0wkRy13Hi3sAyFjLHXSA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Josip Pejaković</name>
+    <role>Hasan</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Yuri Takeda</name>
+    <role>Japanese Tourist</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kiyohiko Kikuchi</name>
+    <role>Japanese Tourist</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Hiroshi Kato</name>
+    <role>Japanese Tourist</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Miraj Grbic</name>
+    <role>Receptionist</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/ptCynXMskQ8CETCvg6ZjSwcMyVI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Elma Ahmetović</name>
+    <role>Elvira</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Snežana Vidović</name>
+    <role>Girl</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/roi62eBPDLuJPnRxnkE5fSAyXfl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alen Muratović</name>
+    <role>Paramedic</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Vedran Mlikota</name>
+    <role>Croatian border guard</role>
+    <order>23</order>
+    <thumb>https://image.tmdb.org/t/p/original/82l492AbDJjEjYgSpQ4444R9Scz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Frano Mašković</name>
+    <role>Ivo</role>
+    <order>24</order>
+    <thumb>https://image.tmdb.org/t/p/original/xRQmyo98j8vhlPur8nkfvfOMv97.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ivan Jevtović</name>
+    <role>Sento</role>
+    <order>25</order>
+    <thumb>https://image.tmdb.org/t/p/original/7D5JTmswzzjLoKshB6bmSTDpqYr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jelena Kordić</name>
+    <role />
+    <order>26</order>
+    <thumb>https://image.tmdb.org/t/p/original/fMjJAtzi5T4xYBJOwdYsdpsuCPb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zagorka Borota</name>
+    <role>Old woman</role>
+    <order>27</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Feđa Štukan</name>
+    <role />
+    <order>28</order>
+    <thumb>https://image.tmdb.org/t/p/original/3mkuSEYCiqlgABZYQPTm5HaAup2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Amina Begović</name>
+    <role>Neighbour</role>
+    <order>29</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Adnan Hasković</name>
+    <role />
+    <order>30</order>
+    <thumb>https://image.tmdb.org/t/p/original/q7Bv9cJYQlggPH7bi9piwHuLs3V.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Amer Isanović</name>
+    <role>Big guy with stick</role>
+    <order>31</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Fehim Mujezinovic</name>
+    <role>Taxi driver</role>
+    <order>32</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-07 08:04:41</dateadded>
+  <videostatus>shorter:00:04:27</videostatus>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

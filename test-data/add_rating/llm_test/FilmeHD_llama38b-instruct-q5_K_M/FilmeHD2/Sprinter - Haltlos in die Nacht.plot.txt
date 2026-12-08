@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:56 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Henk, a good family man from Wolfsburg, accidentally gets on an ICE Sprinter in Berlin that is going non-stop to Frankfurt. On the train he meets Eva, a woman who is on a dangerous mission. She doesn't need anyone near her. But Henk sticks to her and lives through a night in Frankfurt at the side of this ambitious, well-rounded woman, which turns both of their lives upside down. They will talk, argue, laugh, eat, drink, dance with each other that night.
+______
+
+TXT:
+henk, braver familienvater aus wolfsburg, steigt versehentlich in berlin in einen ice-sprinter ein, der ohne halt nach frankfurt fährt. im zug lernt er eva kennen, eine frau, die sich gerade auf einer gefährlichen mission befindet. dabei kann sie niemanden in ihrer nähe gebrauchen. aber henk hängt sich an sie und durchlebt an der seite dieser ehrgeizigen, mit allen wassern gewaschenen frau eine nacht in frankfurt, die ihr beider leben auf den kopf stellt. sie werden in dieser nacht miteinander reden, streiten, lachen, essen, trinken, tanzen.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 2012
+nfo_year: 2012
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2012
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

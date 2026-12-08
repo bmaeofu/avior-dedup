@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:06 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+His office is headed by the successful lawyer Dr. Frank new with left. Even his four teenage children appreciate her Daddy Cool, because as a single father he keeps the ball flat and does not cause any unnecessary stress. The four smart kids decide that it's really time for Papa to fall in love again. They start for the father an Internet contact action with chaotic resonance. How will Frank survive the gathering of widow-willing widows who, with a rose in their buttonholes, all together wait for the coveted lawyer in the senior café?
+______
+
+TXT:
+seine kanzlei führt der erfolgreiche anwalt dr. frank neu mit links. auch seine vier halbwüchsigen kinder schätzen ihren daddy cool, weil er als alleinerziehender vater keinen überflüssigen stress bereitet. die vier pfiffigen kinder beschließen, dass es wirklich an der zeit ist, dass papa sich neu verliebt. sie starten für den vater eine internet-kontakt-aktion mit chaos stiftender resonanz, ohne zu ahnen, dass frank seine traumfrau bereits getroffen hat. wie wird frank die versammlung der heiratswilligen witwen überleben, die, mit einer rose im knopfloch, alle gemeinsam im seniorencafé auf den begehrten anwalt warten?||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.0000
+txt_year: 2001
+nfo_year: 2002
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2001
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:14 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+1920: In einem von China in die Sowjetunion fahrenden Expresszug herrscht die übliche Aufteilung in drei Klassen: In der ersten Klasse reisen Diplomaten, Unternehmer und der vom Militär begleitete britische Gesandte. In der zweiten Klasse sind Bürger, Gelehrte und Handelsvertreter. In der dritten Klasse befinden sich die einfachen Arbeiter. Zwei westeuropäische Männer haben es auf ein Mädchen der untersten Klasse abgesehen, das in einer Rauferei schließlich zu Tode kommt. Chinesische Tagelöhner erheben sich gegen korrupte Generäle, Ausbeuter und Waffenschieber. Die Revolution bricht aus.
+______
+
+TXT:
+1920: in einem von china in die sowjetunion fahrenden expresszug herrscht die übliche aufteilung in drei klassen: in der ersten klasse reisen diplomaten, unternehmer und der vom militär begleitete britische gesandte. in der zweiten klasse sind bürger, gelehrte und handelsvertreter. in der dritten klasse befinden sich die einfachen arbeiter. zwei westeuropäische männer haben es auf ein mädchen der untersten klasse abgesehen, das in einer rauferei schließlich zu tode kommt. chinesische tagelöhner erheben sich gegen korrupte generäle, ausbeuter und waffenschieber. die revolution bricht aus.|
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 1929
+nfo_year: 1929
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Stummfilm Russland 1929
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:russia

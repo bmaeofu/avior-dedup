@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:51 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Ein Skigebiet und traumhafte Bergpanoramen. Während die Bildgrenzen der schwenkenden Wetterkamera stetig hin und her wandern, werden im Vordergrund beiläufig zwischenmenschliche Grenzen überschritten. Ein skurriler Film über allzu bekannte Begegnungen und das Tragische im harmlos Erscheinenden.
+______
+
+TXT:
+ein skigebiet und traumhafte bergpanoramen. während die bildgrenzen der schwenkenden wetterkamera stetig hin und her wandern, werden im vordergrund beiläufig zwischenmenschliche grenzen überschritten. ein skurriler film über allzu bekannte begegnungen und das tragische im harmlos erscheinenden.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.0000
+txt_year: 2022
+nfo_year: 2023
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Österreich 2022
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:austria

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:10 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+John Russell, ein Weißer, der von Apachen aufgezogen wurde ist Fahrgast in einer Postkutsche im östlichen Arizona im Jahr 1880. Er ist auf dem Weg nach Hause, um sein Erbe zu fordern. Zu seinen Mitreisenden zählen neben dem Fahrer Henry Mendez, ein skrupelloser Indianervertreter, Alexander Favour, dessen Frau Audra, ein jung verheiratetes Ehepaar, Gasthausbesitzer Jessie Brown und ein kurz angebundener Fremder Cicero Grimes. Russell, der unter dem Namen "Hombre" bekannt ist, schlägt vier bewaffnete Banditen in die Flucht, die Favour 12000 Dollar rauben wollen, die dieser bei seiner Arbeit für die Regierung unterschlagen hat. Das Geld wird gerettet. Dann führt "Hombre" die Fahrgäste zu einem stillgelegten Bergwerk, um die unvermeidbare Belagerung abzuwarten, wenn die Banditen am nächsten Tag zurückkehren.
+______
+
+TXT:
+john russell hat fast sein ganzes leben im apachen-reservat verbracht, wohin er als kind entführt wurde und später freiwillig blieb. als "hombre", wie er von allen genannt wird, außerhalb ein haus erbt, verkauft er dieses, um sein leben im reservat fortsetzen zu können. doch banditen überfallen die postkutsche und stehlen das geld, das ein mitreisender im reservat ergaunert hat. "hombre" holt sich das geld zurück, um es den rechtmäßigen besitzern wiederzugeben. doch die banditen jagen john und die kleine gruppe, die in der postkutsche saß, durch widriges gelände.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 1967
+nfo_year: 1967
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm USA 1967 (Hombre)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america

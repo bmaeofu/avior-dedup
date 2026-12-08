@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Angélique - Eine große Liebe in Gefahr</title>
+  <originaltitle>Angélique</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.100000</value>
+      <votes>1739</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.500000</value>
+      <votes>103</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Frankreich, 1658. Angélique de Sancé, die Tochter eines verarmten Barons, wächst auf dem Schloss ihres Vaters zu einer schönen und selbstbewussten jungen Frau heran. Um den Familienbesitz zu retten, wird Angélique mit dem reichen, viel älteren Grafen Joffrey de Peyrac von Toulouse verheiratet. Angéliques anfängliche Abneigung gegen den Ehemann weicht langsam Gefühlen von tiefer Liebe und Hochachtung. Doch ihr Familienglück währt nicht lange. Angélique war als Kind ungewollt Zeugin eines Komplotts gegen König Ludwig XIV. geworden. Als dieses viele Jahre später von den Verschwörern entdeckt wird, ist Angélique durch ihren einflussreichen Mann vor deren Rache geschützt. Doch auch de Peyrac ist im Visier seiner Neider. Reichtum, Freiheitsliebe und sein aufklärerischer Geist werden ihm schließlich zum Verhängnis. Unter einem Vorwand wird de Peyrac verhaftet, der Hexerei angeklagt und enteignet.</plot>
+  <tagline />
+  <runtime>113</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/lQVS3jgt2LtrrfrtAo5m5toksAR.jpg">https://image.tmdb.org/t/p/original/lQVS3jgt2LtrrfrtAo5m5toksAR.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/fUW29CcPaZ3JWxN5QuTJvO8IYAe.jpg">https://image.tmdb.org/t/p/original/fUW29CcPaZ3JWxN5QuTJvO8IYAe.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/nQdWIOqjBO8gMdZiYof3huJIozI.jpg">https://image.tmdb.org/t/p/original/nQdWIOqjBO8gMdZiYof3huJIozI.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/sXouktwquxVR5ZilUHsTXQn10zQ.jpg">https://image.tmdb.org/t/p/original/sXouktwquxVR5ZilUHsTXQn10zQ.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt2776074</id>
+  <uniqueid type="imdb" default="true">tt2776074</uniqueid>
+  <uniqueid type="tmdb">222230</uniqueid>
+  <genre>Abenteuer</genre>
+  <genre>Liebesfilm</genre>
+  <country>France</country>
+  <credits>Philippe Blasband</credits>
+  <credits>Ariel Zeitoun</credits>
+  <credits>Nadia Golon</credits>
+  <credits>Anne Golon</credits>
+  <credits>Serge Golon</credits>
+  <director>Ariel Zeitoun</director>
+  <premiered>2013-12-18</premiered>
+  <year>2013</year>
+  <status />
+  <code />
+  <aired />
+  <studio>EuropaCorp</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=LmIAOpIiGQI</trailer>
+  <actor>
+    <name>Nora Arnezeder</name>
+    <role>Angélique</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/6I1x7HVeUtHKXNSLikIOhBWqViG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gérard Lanvin</name>
+    <role>Le comte Joffrey de Peyrac</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/3FSr4VW7JF3mBcVwPnJmOeR09NB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tomer Sisley</name>
+    <role>Le marquis de Plessis-Bellière</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/2Tqiq9ajbiA0OGbpQDorROU2SO7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Simon Abkarian</name>
+    <role>L'avocat François Desgrez</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/rj3v2W9knHS0lzuyAsuLLEr7EsU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Florence Coste</name>
+    <role>Margot</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/m3dAZV1UbeJZarElcxdOZgLMb7x.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Kross</name>
+    <role>Louis XIV</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/jRFxrLwiroTbGedG9uyXZghgxlX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mathieu Kassovitz</name>
+    <role>Nicolas / Calembredaine</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/3FRBEdKKlxhvPWPt0jzgmSjeHwn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jiří Pomeje</name>
+    <role>Cul-de-Bois</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/v4MRyqWvGAvW3XEZiPZIO0gyJnx.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-04-21 03:49:21</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

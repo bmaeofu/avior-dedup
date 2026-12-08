@@ -1,0 +1,158 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Kopfplatzen</title>
+  <originaltitle>Kopfplatzen</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.900000</value>
+      <votes>235</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.700000</value>
+      <votes>3</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>Markus, a good-looking, likable and respected architect, is a paedophile. Bodies of little boys excite him. He suffers tremendously because of this inclination. He tortures himself for it ...</outline>
+  <plot>Markus ist 29, Single und als Architekt beruflich angekommen. Niemand in seiner Familie und seinem Arbeitsumfeld weiß, dass er pädosexuell ist. Körper von kleinen Jungs erregen ihn. Er hasst sich dafür und kämpft jeden Tag gegen sein Verlangen an. Als die alleinerziehende Mutter Jessica mit ihrem achtjährigen Sohn Arthur in die Nachbarswohnung einzieht, verliebt sie sich in den hilfsbereiten Markus. Der kleine Arthur mag es, wenn Markus auf ihn aufpasst, und sieht in ihm eine Vaterfigur. Doch Markus ahnt, dass er sein Verlangen auf Dauer nicht unter Kontrolle haben wird. Er kämpft darum, den lauter werdenden Rufen in seinem Kopf zu widerstehen.</plot>
+  <tagline />
+  <runtime>90</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vxam6lEpqpOYWWBjDmdPIFpmFgs.jpg">https://image.tmdb.org/t/p/original/vxam6lEpqpOYWWBjDmdPIFpmFgs.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7rpJeyKRSMxjD9iduOzn9G5WDaQ.jpg">https://image.tmdb.org/t/p/original/7rpJeyKRSMxjD9iduOzn9G5WDaQ.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BNjgwMWE1NjgtZDFmZi00ZDI4LTlhZWEtNWE5NzE5NDU0YTNiXkEyXkFqcGdeQXVyOTMzNDc0NDQ@._V1_.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/ou2SiBo7WEqPoEGf75B3Fdv1As9.jpg">https://image.tmdb.org/t/p/original/ou2SiBo7WEqPoEGf75B3Fdv1As9.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt8603122</id>
+  <uniqueid type="imdb" default="true">tt8603122</uniqueid>
+  <uniqueid type="tmdb">636702</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <credits>Savas Ceviz</credits>
+  <director>Savas Ceviz</director>
+  <premiered>2020-08-20</premiered>
+  <year>2020</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Kurhaus Production</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=9GO0iQuOaTU</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5438</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Max Riemelt</name>
+    <role>Markus</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/y3w5MgRPOD9M1gsBcbmylNAOi4F.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Isabell Gerschke</name>
+    <role />
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNDdmMjJhZDctYjk3MS00NzAxLWE2MmEtMjczMzI2OWNhNmYwXkEyXkFqcGdeQXVyMTAwMzUyMzUy._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Luise Heyer</name>
+    <role />
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/ffPzIu201oXjT1R0RCW4loZaxQA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joel Basman</name>
+    <role />
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/iPXHVtgnRJsu9on8ZGD83PFPxIE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Andreas Helgi Schmid</name>
+    <role />
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTZlMmFhOTctZjBkYS00YmEwLWFmNmQtOGI0ZWFkOWYwZDAxXkEyXkFqcGdeQXVyNTM3MDMyMDQ@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Odine Johne</name>
+    <role />
+    <order>5</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTc0NTY4NmEtZDlkNi00NWY4LWIwZTItMDVkMzkyMDcwZmM2L2ltYWdlL2ltYWdlXkEyXkFqcGdeQXVyNDE4MDU5OTE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Oskar Netzel</name>
+    <role>Arthur</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ercan Durmaz</name>
+    <role />
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Michael Schenk</name>
+    <role />
+    <order>11</order>
+    <thumb>http://image.tmdb.org/t/p/original/1JoFMFrEYnigmrMLjybIQWoVRGj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Aris Diamanti</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mehmet Yilmaz</name>
+    <role />
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ben Bickele</name>
+    <role />
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jörg Zick</name>
+    <role />
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gabriele Krestan</name>
+    <role />
+    <order>19</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-12-03 22:14:50</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:03 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+In den letzten Sommertagen bereitet sich eine Gruppe Jugendlicher auf die polizeiliche Rekonstruktion einer Straftat vor. Besonders Fatim sieht diesem Ereignis mit großer Besorgnis entgegen, denn Helena, die Angeklagte, ist eine gute Freundin von ihr.
+______
+
+TXT:
+in den letzten sommertagen bereitet sich eine gruppe jugendlicher auf die polizeiliche rekonstruktion einer straftat vor. besonders fatim sieht diesem ereignis mit großer besorgnis entgegen, denn helena, die angeklagte, ist eine gute freundin von ihr.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 2021
+nfo_year: 2022
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 2021
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

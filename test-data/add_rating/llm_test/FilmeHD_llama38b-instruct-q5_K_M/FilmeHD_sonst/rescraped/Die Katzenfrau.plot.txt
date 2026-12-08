@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:34 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der Münchner Lehrer Leo Andresen ist unglücklich. Auf einer Dienstreise lernt er die mysteriöse Schönheit Elsa kennen. Sein bisheriges Leben beginnt ihm zu entgleiten.  Spannend erotischer Thriller mit Ulrich Reinthaller und Erika Marozsán.
+______
+
+TXT:
+eine frau, die ihn begehrt, eine reizende tochter, ein neues haus und die aussicht auf beförderung: eigentlich müsste der münchner lehrer leo andresen glücklich sein. aber er fühlt sich auf unerklärliche weise bedrückt. als er auf einer dienstreise nach italien die mysteriöse schönheit elsa kennenlernt, entgleitet ihm stück für stück sein bürgerliches leben.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:14.0000
+txt_year: 2001
+nfo_year: 2002
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2001
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

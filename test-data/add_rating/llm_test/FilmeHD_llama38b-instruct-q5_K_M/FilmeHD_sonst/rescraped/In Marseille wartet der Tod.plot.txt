@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:31 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Nach einigen Jahren in Haft kehrt Pitou in seine Heimatstadt Marseille zurück. Es hat sich einiges verändert... und das leider nicht zum Guten: Seine Ex-Geliebte Marguerite hat aus Frust seinen Bruder geheiratet, sein bester Freund Gilles ist jetzt ein skrupelloser Mafiaboss. Schnell holen Pitou die Schatten der Vergangenheit ein und es scheint, als hätten sich alle gegen ihn verschworen. Eine regelrechte Hetzjagd beginnt. Als sein Bruder getötet wird gibt es für Pitou nur noch ein Ziel: Rache.
+______
+
+TXT:
+nach sieben jahren im gefängnis kehrt pitou nach marseille zurück. doch dort hat sich alles verändert: sein bruder ist inzwischen mit seiner ex-verlobten verheiratet, und sein bester freund führt die lokale mafia an. |als der heimkehrer in einen mordfall verwickelt wird, lehnt er die hilfe des organisierten verbrechens ab. |f / i, 1999|altersfreigabe: 18|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.0000
+txt_year: 1999
+nfo_year: 1999
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: F / I, 1999
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france, italy

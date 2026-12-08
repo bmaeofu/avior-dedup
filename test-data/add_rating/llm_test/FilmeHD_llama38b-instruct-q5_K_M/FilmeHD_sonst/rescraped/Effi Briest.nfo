@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Effi Briest</title>
+  <originaltitle>Effi Briest</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.300000</value>
+      <votes>65</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>4.600000</value>
+      <votes>5</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Die 17-jährige Effi Briest, die sich mit ihren Freundinnen im Garten vergnügt, wird von ihrer Mutter ins Haus geholt, denn der Baron Geert von Innstetten ist eingetroffen. Noch im Hausflur offenbart die Mutter ihrer Tochter, dass der Baron soeben um die Hand von Effi angehalten hat. Auf die Frage einer Freundin, ob er der Richtige sei antwortet Effi, dass jeder der Richtige ist, wenn er von Adel ist, eine Stellung hat und gut aussieht. Schnell wird Hochzeit gefeiert und Effi zieht anschließend nach Kessin in Vorpommern zu Geert, der dort als Landrat beschäftigt ist. Doch unmittelbar nach ihrer Ankunft und der Vorstellung des Personals bekommt sie einen Schrecken, als sie das Haus betritt. Von der Decke der Eingangshalle hängen je ein ausgestopftes Krokodil und ein Haifisch herab. Andere exotische Figuren stehen herum.</plot>
+  <tagline />
+  <runtime>106</runtime>
+  <thumb preview="https://image.tmdb.org/t/p/w500/nLM9907iB1S3PHjENGNis7vaqgW.jpg" aspect="poster">https://image.tmdb.org/t/p/original/nLM9907iB1S3PHjENGNis7vaqgW.jpg</thumb>
+  <fanart>
+    <thumb preview="http://cf2.imgobject.com/t/p/w780/yBZRMcRfbbRZU9PPhhHHug5rHxC.jpg">http://cf2.imgobject.com/t/p/original/yBZRMcRfbbRZU9PPhhHHug5rHxC.jpg</thumb>
+    <thumb preview="http://cf2.imgobject.com/t/p/w780/wqsKL5CzL8139hOAhTwJu9Q4XX5.jpg">http://cf2.imgobject.com/t/p/original/wqsKL5CzL8139hOAhTwJu9Q4XX5.jpg</thumb>
+    <thumb preview="http://cf2.imgobject.com/t/p/w780/x4jgeT2LT2nvLgXoP6MqLZBA6em.jpg">http://cf2.imgobject.com/t/p/original/x4jgeT2LT2nvLgXoP6MqLZBA6em.jpg</thumb>
+    <thumb preview="http://cf2.imgobject.com/t/p/w780/3XcQppIOTdItaXCepLetJVe2lON.jpg">http://cf2.imgobject.com/t/p/original/3XcQppIOTdItaXCepLetJVe2lON.jpg</thumb>
+    <thumb preview="http://cf2.imgobject.com/t/p/w780/lO127Mirk5nyusxLQcMhXn6mPIo.jpg">http://cf2.imgobject.com/t/p/original/lO127Mirk5nyusxLQcMhXn6mPIo.jpg</thumb>
+    <thumb preview="http://cf2.imgobject.com/t/p/w780/n9gRcidFWjMhOKeooT7yORIq9PP.jpg">http://cf2.imgobject.com/t/p/original/n9gRcidFWjMhOKeooT7yORIq9PP.jpg</thumb>
+    <thumb preview="http://cf2.imgobject.com/t/p/w780/np1yG0oEZRjdbHJBtQQQInfllbl.jpg">http://cf2.imgobject.com/t/p/original/np1yG0oEZRjdbHJBtQQQInfllbl.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <genre>Drama</genre>
+  <uniqueid type="tmdb" default="true">290053</uniqueid>
+  <uniqueid type="imdb">tt0062924</uniqueid>
+  <genre>Romanze</genre>
+  <credits>Wolfgang Luderer</credits>
+  <director>Wolfgang Luderer</director>
+  <year>1970</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <premiered>1970-03-07</premiered>
+  <country>East Germany</country>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6414</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Angelica Domröse</name>
+    <role>Effi</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/s1Sqjg7R8JkMLWUL9UUvoN2CNs5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Horst Schulze</name>
+    <role>Innstetten</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/bQiNSzdyU1ysOp8pCZPzSHmIHpC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gerhard Bienert</name>
+    <role>Vater Briest</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/iCFmDeSyZBMaVMZxCxC2cY8riRK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dietrich Körner</name>
+    <role />
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/iRT5ymVrsXeCRY6en5hjFNwPO2n.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Inge Keller</name>
+    <role />
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/20QtMpHYR7WiXGvpOB3mT1E3HpE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Walter Lendrich</name>
+    <role />
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/u09tvzmlT3P8m7JSMkl7YGY2KTf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marianne Wünscher</name>
+    <role />
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/feYd4Rv0VfjTn7PMPTxdWFrd3Rz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lissy Tempelhof</name>
+    <role />
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/qoY7IWOWo6S0QwKa8k6XvGczrkm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Adolf Peter Hoffmann</name>
+    <role />
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Krista Siegrid Lau</name>
+    <role />
+    <order>9</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2012-06-23 20:21:49</dateadded>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

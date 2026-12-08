@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:59 Requested Deep Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Fei arbeitet illegal als Stricher, um seine Familie zu ernähren, doch als er merkt, dass sie bereit sind, sein Geld, aber nicht seine Lebensweise anzunehmen, kommt es zu einem großen Zusammenbruch ihrer Beziehungen. Durch seine Beziehung zu dem eigensinnigen Long scheint Fei zu neuem Leben zu finden, doch dann trifft er auf Xiaolai, seine Jugendliebe, die ihn mit der Schuld seiner verdrängten Vergangenheit konfrontiert.
+______
+
+TXT:
+fei, ein junger mann vom land, arbeitet als prostituierter in der chinesischen großstadt changsha, um seine familie zu unterstützen. er verliebt sich in seinen kollegen xiaolai; doch als fei von einem freier attackiert wird, geht xiaolai dazwischen und wird schwer verletzt. voller schuldgefühle flieht fei nach peking und baut sich dort ein neues leben auf. fünf jahre später reist er in sein heimatdorf, in dem er von allen abgelehnt wird - nur long, ein junger bewunderer, möchte ihm in die stadt folgen ...||
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:14.5000
+txt_year: 2018
+nfo_year: 2021
+year_diff: 3.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich/Österreich/Belgien 2018
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:austria, belgium, france

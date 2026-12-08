@@ -1,0 +1,173 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Wie man Dornröschen wachküsst</title>
+  <originaltitle>Jak se budí princezny</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.100000</value>
+      <votes>482</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.900000</value>
+      <votes>16</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>The king Dalimil and the queen Eliska waited to see a longed-for offspring - a daughter Ruzenka. But Eliska's envious and bad sister Melánie curses her. When Ruzenka becomes 17 years old ...</outline>
+  <plot>An ihrem 17. Geburtstag erfüllt sich die böse Vorhersage: Königstochter Rosa sticht sich und sinkt in einen tiefen Schlaf - und mit ihr das ganze Königsschloss. Nur ein Prinz kann jetzt noch helfen ...  Ein behutsam inszenierter, romantisch-frecher Märchenfilm mit traumhafter Atmosphäre, die Jung und Alt verzaubert.</plot>
+  <tagline />
+  <runtime>82</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/bMvvasxSav7lGAf6Ksd9Lzz2Q8o.jpg">https://image.tmdb.org/t/p/original/bMvvasxSav7lGAf6Ksd9Lzz2Q8o.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/8DCsluD4krtn8TaCM14uUUQxzHK.jpg">https://image.tmdb.org/t/p/original/8DCsluD4krtn8TaCM14uUUQxzHK.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/hTfPfUnribOzo8PGF8jA4RpRZ62.jpg">https://image.tmdb.org/t/p/original/hTfPfUnribOzo8PGF8jA4RpRZ62.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BY2I5NDM0YjUtMDEzNS00YzVkLWExY2ItOTAzMDA4Yzk4YWRmXkEyXkFqcGdeQXVyNjUxNDEwOTk@._V1_.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/1r61N0VBcQwXn8MLTGSE4ebk8IW.jpg">https://image.tmdb.org/t/p/original/1r61N0VBcQwXn8MLTGSE4ebk8IW.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/8q9cGDrHn4Ycz1WKPUwS6HuiDcq.jpg">https://image.tmdb.org/t/p/original/8q9cGDrHn4Ycz1WKPUwS6HuiDcq.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/d6wrSDcMhr24CIX99vxB1jmlOgO.jpg">https://image.tmdb.org/t/p/original/d6wrSDcMhr24CIX99vxB1jmlOgO.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/nk5983uMdEyQuaTpojUiCymizhC.jpg">https://image.tmdb.org/t/p/original/nk5983uMdEyQuaTpojUiCymizhC.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/xgrgosvRS1DDZDy8iuQtEtWK6og.jpg">https://image.tmdb.org/t/p/original/xgrgosvRS1DDZDy8iuQtEtWK6og.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/4C26GhGY1ZZWSexiHL319Dt9ECs.jpg">https://image.tmdb.org/t/p/original/4C26GhGY1ZZWSexiHL319Dt9ECs.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0076223</id>
+  <uniqueid type="imdb" default="true">tt0076223</uniqueid>
+  <uniqueid type="tmdb">50774</uniqueid>
+  <genre>Fantasy</genre>
+  <genre>Familie</genre>
+  <country>Czechoslovakia</country>
+  <country>East Germany</country>
+  <tag>fairy tale</tag>
+  <credits>Bohumila Zelenková</credits>
+  <director>Václav Vorlícek</director>
+  <premiered>1978-03-01</premiered>
+  <year>1978</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Deutsche Film (DEFA)</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>4965</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Jirí Sovák</name>
+    <role>král Dalimil</role>
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTdmMTc3NTQtMGZkZC00NjEzLWI2ZDUtNmZhNzFhMzI5ZGFlXkEyXkFqcGdeQXVyMjIxMzMyMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vladimír Menšík</name>
+    <role>Matej</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNTAzNDkyNjQ0MV5BMl5BanBnXkFtZTcwOTYxNjc5Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Milena Dvorská</name>
+    <role>královna Eliska</role>
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZWUxODkxNzgtMTI0Ni00OTlmLTgxNDYtN2JkMTgwMWNmZTM0XkEyXkFqcGdeQXVyNjUxNDEwOTk@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Frantisek Filipovský</name>
+    <role>Baron</role>
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZTliYjY1ZjItY2ZiNS00N2M2LTk2YzAtYWVmMDVmOTQ5NzZkXkEyXkFqcGdeQXVyMjIxMzMyMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marie Horáková</name>
+    <role>Ruzenka</role>
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZTMwYWM1NTctNGJiYy00MmFlLTkyNWMtOWJmMzI5OTk2NDM4XkEyXkFqcGdeQXVyNjUxNDEwOTk@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jan Kraus</name>
+    <role>Princ Jirí</role>
+    <order>5</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYzg3OTE2OTYtOTNiMi00ZDUyLTkzZTItOTUxMzRlOTdlNGVmXkEyXkFqcGdeQXVyMjIxMzMyMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Oldrich Velen</name>
+    <role>Král Vendelín</role>
+    <order>6</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BY2JkZTdmNmEtOTE3MC00ZTg1LWI2OGMtNzE1ZDI2Y2M4ZDljXkEyXkFqcGdeQXVyMjIxMzMyMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jan Hrušínský</name>
+    <role>Princ Jaroslav</role>
+    <order>7</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjZkNjdlNzgtM2FmYi00OWE1LWJiMzYtMGZhNDE5ZDE1OGIxXkEyXkFqcGdeQXVyNjUxNDEwOTk@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stella Zázvorková</name>
+    <role>královna Anezka</role>
+    <order>8</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYjFlZWVjYTEtNjYyMS00ZTEzLTg4NWYtMDdjMzhlZTk4MDQzXkEyXkFqcGdeQXVyMjIxMzMyMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Libuse Svormová</name>
+    <role />
+    <order>9</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMDIxMDZmOTEtYjhjMC00MTlmLWFlZjgtZjc1ZjcwZjAzYWYyXkEyXkFqcGdeQXVyMjIxMzMyMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Václav Postránecký</name>
+    <role>Jakub</role>
+    <order>10</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BOTdlMjY2ZDgtY2QwNS00ZmY2LWE4ZjYtNGM4ZmVkYzZlYzBhXkEyXkFqcGdeQXVyMjIxMzMyMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vlastimil Hasek</name>
+    <role />
+    <order>11</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNTEyMmNhOGQtYjlmNS00NmNjLWFjNWUtZWNmYWY4NmYxY2VkXkEyXkFqcGdeQXVyMjIxMzMyMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Evelyna Steimarová</name>
+    <role />
+    <order>12</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNGUyNmJmYWYtOTZlYy00ZGM3LWE2NjAtZjQyNTk2NTk1MDAwXkEyXkFqcGdeQXVyMjIxMzMyMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Miloš Vavruška</name>
+    <role />
+    <order>13</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BN2QwYTgxMGItOTM3Mi00ZmQ2LTg5MTMtZWU0OTg1ZjU5ZmYxXkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marie Brozová</name>
+    <role />
+    <order>25</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-11-30 00:07:53</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.39</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,170 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Ibiza - Ein Urlaub mit Folgen!</title>
+  <originaltitle>Ibiza</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.000000</value>
+      <votes>2006</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.208000</value>
+      <votes>342</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Philippe, ein charmanter, aber eher traditionell eingestellter Orthopäde, beginnt eine Beziehung mit der deutlich jüngeren Carole. Sie ist in ihren Vierzigern, Mutter von zwei Teenagern und hat sich vor Kurzem von ihrem Mann getrennt. Um die Gunst der Kinder zu gewinnen, macht Philippe einen Deal mit dem Stiefsohn in spe: Wenn Julien sein Abitur schafft, darf er das Urlaubsziel bestimmen. Et voilà: Mit dem Abi in der Tasche geht es auf nach Ibiza! Dort erwartet Philippe der erste Schock – Drogendealer an jeder Ecke, dröhnende Beats und überall Party. Doch Philippe lässt sich nicht unterkriegen und versucht alles, um von Caroles Kindern akzeptiert zu werden. Im wahrsten Sinne ein Urlaub mit Folgen.</plot>
+  <tagline />
+  <runtime>79</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/hQTg5hW70CIluivq9se9yRk41St.jpg">https://image.tmdb.org/t/p/original/hQTg5hW70CIluivq9se9yRk41St.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/kcj0peZd9EcuwLChKLwqSX2pqFE.jpg">https://image.tmdb.org/t/p/original/kcj0peZd9EcuwLChKLwqSX2pqFE.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/fxtNAOUlKCW9OB9BxOcaIlXyAPk.jpg">https://image.tmdb.org/t/p/original/fxtNAOUlKCW9OB9BxOcaIlXyAPk.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 6</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt7942936</id>
+  <uniqueid type="imdb" default="true">tt7942936</uniqueid>
+  <uniqueid type="tmdb">531735</uniqueid>
+  <genre>Komödie</genre>
+  <country>Belgium</country>
+  <credits>Arnaud Lemort</credits>
+  <credits>Mathieu Oullion</credits>
+  <director>Arnaud Lemort</director>
+  <premiered>2019-07-03</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Gaumont</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=dgbjol2OSPY</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>4763</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Christian Clavier</name>
+    <role>Philippe</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/9WsvKjheeizXCcZrFjZCrCoItqO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mathilde Seigner</name>
+    <role>Carole</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/AiuFNfBOyWWuOygzgu6bNgXyoXU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Leopold Buchsbaum</name>
+    <role>Julien</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/t9bBYliRIRsj4RJM3MExa23CxhK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>JoeyStarr</name>
+    <role>Frankie</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/dI6M8ibHVq78gC753BTSmdwNPZo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Olivier Marchal</name>
+    <role>Pascalou</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/r4NRcHShGE9G0OvI8tSlh5DZMTU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Frédérique Bel</name>
+    <role>Fleur</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/vbIDJ3azN8cvgxLA3PmC1XB3YyC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Louis-Do de Lencquesaing</name>
+    <role>Michel</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/guqKGL4uLouIa4fyCjrq4DmGufe.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alexis Corso</name>
+    <role>Jordan</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/q1aAVf6P8KVPhiwDI5r3dwt6wjI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Xavier Robic</name>
+    <role>Roméo</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/sXhSZ7Gyiq6sq3R85eRPMkoiJOh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Philippe Laudenbach</name>
+    <role>Philip's father</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/mvnByhHjk5XtoQ9QVCroiI6mV5B.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anne-Sophie Soldaini</name>
+    <role>Justine</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/3DKAnMo5UwSCSlW24QKN61YxJST.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Monique Martial</name>
+    <role>Mère de Philippe</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Cathy Guetta</name>
+    <role>Cathy</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/51yj6704gBoicoVKeHIknFExdlK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lola Aubrière</name>
+    <role>Tara</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marie de Dinechin</name>
+    <role>Maelle</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Pili Groyne</name>
+    <role>Manon</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/hfZAmrx2zPGwTrc0w6iqMFcpTY.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-07-20 16:17:51</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

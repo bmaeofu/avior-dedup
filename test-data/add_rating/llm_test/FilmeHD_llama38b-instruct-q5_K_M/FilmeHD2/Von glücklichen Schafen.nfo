@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Von glücklichen Schafen</title>
+  <originaltitle>Von glücklichen Schafen</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.100000</value>
+      <votes>134</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.000000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der 16-jährige Can lebt zusammen mit seiner kleinen Schwester und seiner alleinerziehenden Mutter Elmas in einer kleinen Wohnung in der Großstadt. Während seine Mutter die Lebenslust in Person ist, und trotz bescheidener Umstände immer froh und optimistisch scheint, ist Can eher introvertiert und lebt in seiner Musik. An seinem Geburtstag findet er durch einen Zufall heraus, dass seine Mutter als Prostituierte arbeitet. Sofort verlässt er mit seiner Schwester die Wohnung und bricht jeden Kontakt mit Elmas ab. Die junge Mutter ist verzweifelt.</plot>
+  <tagline />
+  <runtime>90</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/tp3CJvlEExRU2wgNDV5IBq2zpvU.jpg">http://image.tmdb.org/t/p/original/tp3CJvlEExRU2wgNDV5IBq2zpvU.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BMTUwMDY2ODQ0N15BMl5BanBnXkFtZTgwMTgyNzI5MzE@._V1_.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/uaDkLMYo0ivZrtNtBnmpkwBwl2p.jpg">http://image.tmdb.org/t/p/original/uaDkLMYo0ivZrtNtBnmpkwBwl2p.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt3696218</id>
+  <uniqueid type="imdb" default="true">tt3696218</uniqueid>
+  <uniqueid type="tmdb">380436</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <credits>Kadir Sözen</credits>
+  <credits>Kadir Sözen</credits>
+  <director>Kadir Sözen</director>
+  <premiered>2015-06-12</premiered>
+  <year>2015</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Filmfabrik</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=JH8b3EGRyz4</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5419</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Narges Rashidi</name>
+    <role />
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNDRiNTYzNTEtNTRjMy00OTk1LWJmNDYtODM3YmQ0Njk5ZjM0XkEyXkFqcGdeQXVyMjg0NDk5OTM@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Benno Fürmann</name>
+    <role />
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/9fpaebMks57Qos5BnO6NyuYYUZz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anna Thalbach</name>
+    <role />
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNzBjNDdiZjItYzI1NS00ZWIxLWE0MTctMTE2ZmU1ZTE5NjhjXkEyXkFqcGdeQXVyOTAyMDgxODQ@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jascha Baum</name>
+    <role />
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/2PRjtNuzD9LvKGVyq7OVLzEbEak.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vedat Erincin</name>
+    <role />
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/mSfMOseGjFA7uSdysq841xwl2No.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marlene Metternich</name>
+    <role />
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>David Hürten</name>
+    <role />
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/pril4G8WMUZp555990YxJCcWeVv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pauline Fuchs</name>
+    <role />
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Hans Martin Stier</name>
+    <role />
+    <order>10</order>
+    <thumb>http://image.tmdb.org/t/p/original/dt5DPEmk9VF23BSWxE3ZZmpcsGf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Erhan Emre</name>
+    <role />
+    <order>11</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2019-10-11 06:03:46</dateadded>
+  <videostatus>shorter:00:04:41</videostatus>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

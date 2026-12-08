@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:54 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der 40-jährige Taxifahrer Fudo möchte eigentlich nur ein ruhiges Leben mit seiner Frau, der Kosmetikerin Azra und seinem kleinen Sohn führen. Leider ist er dafür zur falschen Zeit am falschen Ort. Der Ort ist Sarajewo, und die Zeit ist die Gegenwart.  Seine Pläne, seine kleinkriminelle Vergangenheit hinter sich zu lassen, scheitern. Da nutzen auch das schöne neue Taxi und der feine Anzug nichts. Denn Fudo hat Schulden bei dem Gangster Sejo. Als Azra mit Trennung droht, wenn er sich nicht von Sejo lossagt, entscheidet sich Fudo zu einem verzweifelten Schritt. Er wird wohl ein letztes Ding drehen müssen.
+______
+
+TXT:
+tragikomödie um einen taxifahrer, der ein ehrliches und anständiges, aber auch ein gutes leben in seiner heimatstadt sarajevo leben will. doch das ist dort heutzutage gar nicht so einfach, ja, manchmal sogar sehr gefährlich ...
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 2007
+nfo_year: 2007
+year_diff: 0.0
+file_type: log
+recognized_meta_line: It's Hard To Be Nice
+meta_line_present: True
+meta_line_contains_year: False
+recognized_txt_countries_canonical:bosnia, italy

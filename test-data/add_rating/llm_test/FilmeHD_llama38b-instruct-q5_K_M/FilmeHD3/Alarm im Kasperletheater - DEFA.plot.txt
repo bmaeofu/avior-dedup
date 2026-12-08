@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:23 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Bei den Vorbereitungen zur Geburtstagsfeier der Oma soll das Kasperle frische Pfannkuchen einkaufen. Doch das kleine Teufelchen stiehlt ihm die Pfannkuchen. Gemeinsam mit der Kräuterhexe Adelheid, dem Schutzmann Schill, dem König, dem Räuber Fridolin und dem Krokodil will das Kasperle sich die Pfannkuchen zurückholen. Doch das Teufelchen hat alle Pfannkuchen allein verzehrt. Daher plagen ihn nun starke Bauchschmerzen, wodurch er die doch noch stattfindende Feier nicht genießen kann.
+______
+
+TXT:
+es ist wieder soweit. oma hat geburtstag und wie jedes jahr soll es leckere pfannkuchen zum kakao geben. alle puppen freuen sich. doch über nacht hat jemand die pfannkuchen gestohlen! der verdacht fällt auf das teufelchen - und eine aufregende jagd nach den pfannkuchen beginnt.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.8585
+txt_year: 1960
+nfo_year: 1960
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: DEFA-Zeichentrickfilm, DDR 1960
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:east germany

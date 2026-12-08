@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=29.01.2024 23:10:50
+Channel=MDR Sachsen HD (AC3,deu)
+
+[0]
+Id=7157
+Date=29.01.2024
+Time=23:10:00
+Duration=02:20:00
+Title=2 Minuten - 24/7
+Info=Fernsehfilm Deutschland 2024
+Description=15 Monate sind vergangen seit Samira, Neele und Co. ihren Schwangerschaftstest in der Hand hielten. In einer anthologischen Puzzlekonstruktion, in der sich die Wege des Ensembles immer wieder kreuzen, befassen sich die sechs Folgen der Dramedy mit Mutterschaft und Fehlgeburt, Nicht-Elternschaft, Lebensplanung und Lebenskrisen.||[16:9] [SUB] [AD] [12+]   [PDC 29.01. 23:10]
+Charset=255
+Content=16
+MinimumAge=12
+TimerID={DC638066-1F00-4546-9239-2E4203876013}
+
+[Stats]
+Errors=0
+Size=10,98 GB (11785987148 bytes)
+Avr. Datarate=1,344 MB/s
+Device=Tvheadend:9983 20d48b009f 4
+

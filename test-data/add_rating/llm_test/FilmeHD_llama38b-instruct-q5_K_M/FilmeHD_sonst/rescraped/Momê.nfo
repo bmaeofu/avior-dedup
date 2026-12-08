@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Momê</title>
+  <originaltitle>Momê</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.500000</value>
+      <votes>79</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>0.000000</value>
+      <votes>0</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Auf der Flucht vor dem türkischen Geheimdienst findet eine junge Frau Unterschlupf bei einer politisch engagierten Frau, die ihr sehr ähnlich sieht. Diese Ähnlichkeit nutzen die beiden, um die Überwacher der Frau auszutricksen. Doch letztlich können sie der permanenten Überwachung und Bespitzelung nicht entkommen. Und sie geraten unter Verdacht, einem Terrornetzwerk anzugehören, welches in Istanbul einen Anschlag plant.</plot>
+  <tagline />
+  <runtime>98</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/lp5LCvM7S93OULsGBs9qKUoQiPR.jpg</thumb>
+  <fanart />
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>743913</id>
+  <uniqueid type="imdb">tt11943698</uniqueid>
+  <uniqueid type="tmdb" default="true">743913</uniqueid>
+  <genre>Drama</genre>
+  <genre>Thriller</genre>
+  <tag>racism</tag>
+  <tag>politics</tag>
+  <tag>kurdish</tag>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Rodi Güven Yalçınkaya</credits>
+  <director>Rodi Güven Yalçınkaya</director>
+  <premiered>2020-09-26</premiered>
+  <year>2020</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Sîwor Film</studio>
+  <trailer>plugin://plugin.video.youtube/play/?video_id=JXLYYe7uEN0</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5896</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Heja Türk</name>
+    <role>Arjin</role>
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Yavuz Akkuzu</name>
+    <role />
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/rTEt7HZqAg5m6RHV9RtQDgUUiP5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rewşan Çeliker</name>
+    <role />
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Aram Dildar</name>
+    <role />
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/AfaFaZjTkPKGfYoHKIZ4ubFyVMy.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2024-10-25 02:12:09</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

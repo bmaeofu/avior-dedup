@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Touched</title>
+  <originaltitle>Touched</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>6.500000</value>
+      <votes>2</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>6.200000</value>
+      <votes>129</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>Der Film erzählt von Maria, 23, die einen Job in einem Pflegeheim beginnt. Dort trifft sie auf den querschnittsgelähmten Alex (35), mit dem sie eine verbotene Liebesbeziehung eingeht. Angetrieben von ihrer sexuellen Entdeckungslust und einer tiefen inneren Verbindung intensiviert sich die Beziehung. Doch schließlich treiben Alex' Forderungen und Erniedrigungen Maria an ihre Grenzen.</plot>
+  <tagline />
+  <runtime>134</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2ombKzUpsZUrJDTh29cFShE6unQ.jpg">https://image.tmdb.org/t/p/original/2ombKzUpsZUrJDTh29cFShE6unQ.jpg</thumb>
+  <mpaa />
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/3AwvKGEq7yHzZbfEET4bFkBxiW5.jpg">https://image.tmdb.org/t/p/original/3AwvKGEq7yHzZbfEET4bFkBxiW5.jpg</thumb>
+  </fanart>
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">1047341</uniqueid>
+  <uniqueid type="imdb">tt28297174</uniqueid>
+  <premiered>2024-05-02</premiered>
+  <year>2024</year>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <credits>Claudia Rorarius</credits>
+  <director>Claudia Rorarius</director>
+  <status />
+  <code />
+  <aired />
+  <studio>2Pilots Filmproduction</studio>
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Ísold Halldórudóttir</name>
+    <role>Maria</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/ryyK5XOFAhAHUtVJn9MMCwhUVzx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stavros Zafeiris</name>
+    <role>Mike</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/9pXc6D2m1A69stPv8Bu5XV9eMnm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hannah Schutsch</name>
+    <role>Petra</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/h6RXn20snyoCnsTkCkEM2VQraV5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maj-Britt Klenke</name>
+    <role>Nadine</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/shbMrDu9NVR89pItpdzr6qrEL9I.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jürgen Rißmann</name>
+    <role>Clown</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/yvPTXv2kqVN7fQHjAAnJEtH3bwi.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tim Valerian Alberti</name>
+    <role>Heimbewohner</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/67kYsYIZoVUwqnsIKGDLk2I20Qf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marie Tragousti</name>
+    <role>Monika</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/8rr8YqhhqXA8buLRf1ljsRLesHc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Camille Dombrowsky</name>
+    <role />
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/eiGckHvCUvqFDxDgCcZxtKTcPNj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Elisabeth Gobbers</name>
+    <role>Heimbewohnerin</role>
+    <order>8</order>
+  </actor>
+  <actor>
+    <name>Angeliki Papoulia</name>
+    <role />
+    <order>9</order>
+    <thumb>http://image.tmdb.org/t/p/original/59vmhblokh20zXL19Velo0ri1jA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yousef Sweid</name>
+    <role />
+    <order>10</order>
+    <thumb>http://image.tmdb.org/t/p/original/hwga8dCkWiE4qZRXKHtxkO2wprN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Δήμητρα Βλαγκοπούλου</name>
+    <role />
+    <order>11</order>
+    <thumb>http://image.tmdb.org/t/p/original/bk2cy1ckvlojT3X3ju7fzZ3CgB4.jpg</thumb>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>13.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

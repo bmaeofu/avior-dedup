@@ -1,0 +1,141 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Dorothys Dämonen</title>
+  <originaltitle>Les démons de Dorothy</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.800000</value>
+      <votes>426</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.000000</value>
+      <votes>10</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der jungen Regisseurin Dorothy will es einfach nicht mehr gelingen, eine Finanzierung ihrer queeren Trash-Filme zusammenzubekommen, die als zu subversiv angesehen werden. Da ruft zu allem Überfluss auch noch ihre Produzentin an und erklärt ihr, dass Schluss sein muss mit dem ganzen queeren Kram: Dorothy soll endlich Drehbücher für Mainstream-Filme schreiben. Eine schreckliche Vorstellung!</plot>
+  <tagline />
+  <runtime>27</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/5mEJv7UbufbD5nJJBXlfRaqgFhJ.jpg">https://image.tmdb.org/t/p/original/5mEJv7UbufbD5nJJBXlfRaqgFhJ.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/6grMVXhFREffZQ03k8EalYOLe3g.jpg">https://image.tmdb.org/t/p/original/6grMVXhFREffZQ03k8EalYOLe3g.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/ukns5cEyGVPyF54FbKxx7yHxans.jpg">https://image.tmdb.org/t/p/original/ukns5cEyGVPyF54FbKxx7yHxans.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt14972414</id>
+  <uniqueid type="imdb" default="true">tt14972414</uniqueid>
+  <uniqueid type="tmdb">846818</uniqueid>
+  <genre>Komödie</genre>
+  <genre>Horror</genre>
+  <country>France</country>
+  <credits>Alexis Langlois</credits>
+  <credits>Carlotta Coco</credits>
+  <director>Alexis Langlois</director>
+  <premiered>2022-01-14</premiered>
+  <year>2022</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Mélodrama</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=2B68K1uI6Po</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>1675</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Justine Langlois</name>
+    <role>Dorothy</role>
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lio</name>
+    <role>Motherator</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/uryhG58e60FuwCifYovolyo7nkq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nana Benamer</name>
+    <role>Petula</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dustin Muchuvitz</name>
+    <role>Xena Lodan</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/crfzftAjs9RbCUlQOQzL3CGFsiD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Raya Martigny</name>
+    <role>Bikeuse</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sonia Deville</name>
+    <role>Bikeuse</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Romy Alizée</name>
+    <role>Romy the Vampire Slayer</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Carlotta Coco</name>
+    <role>Spike</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Rose Walls</name>
+    <role>Drusilla</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Camille Fievez</name>
+    <role>Willow</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/a5o1JVe4E1h2nWJcb4nbl5bGHlQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Imis Kill</name>
+    <role>Chanteuse Clip</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-03-26 14:18:30</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

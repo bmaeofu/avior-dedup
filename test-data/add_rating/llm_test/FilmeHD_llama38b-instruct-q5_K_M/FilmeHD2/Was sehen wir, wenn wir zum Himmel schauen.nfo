@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Was sehen wir, wenn wir zum Himmel schauen?</title>
+  <originaltitle>რას ვხედავთ, როდესაც ცას ვუყურებთ?</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.900000</value>
+      <votes>1894</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.070000</value>
+      <votes>43</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Es ist Liebe auf den ersten Blick, als sich Lisa und Giorgi in der georgischen Stadt Kutaissi für einen kurzen Moment begegnen. Die Liebe erwischt sie so plötzlich, dass sie sogar vergessen, sich gegenseitig ihre Namen zu verraten. Bevor sie beide wieder ihrer Wege gehen, vereinbaren sie, sich am nächsten Tag zu treffen. Doch die beiden ahnen nicht, dass sie einem Fluch zum Opfer fallen. Gelingt es ihnen, sich wiederzusehen? Und falls es ihnen gelingt, werden sie sich wiedererkennen? Das Leben in der Stadt geht währenddessen weiter, die Straßenhunde streunen herum, die Fußballweltmeisterschaft beginnt und eine Filmcrew, die sich der Aufgabe verschrieben hat, die wahre Liebe zu finden, könnte Lisas und Giorgis Rettung sein.</plot>
+  <tagline />
+  <runtime>150</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/jIozMHbENEZlVNXepHsgWv75kc0.jpg">https://image.tmdb.org/t/p/original/jIozMHbENEZlVNXepHsgWv75kc0.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/dQlQWIejF1NKbRDYzFDqGAb6wN5.jpg">https://image.tmdb.org/t/p/original/dQlQWIejF1NKbRDYzFDqGAb6wN5.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/w4n2Furdryy0tAsJZWNiB8CsYvI.jpg">https://image.tmdb.org/t/p/original/w4n2Furdryy0tAsJZWNiB8CsYvI.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7EzJg26adeNYBKQ6WucXHKv1d46.jpg">https://image.tmdb.org/t/p/original/7EzJg26adeNYBKQ6WucXHKv1d46.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/dDyuNQMkugnNoLWxcGcwTj1izd.jpg">https://image.tmdb.org/t/p/original/dDyuNQMkugnNoLWxcGcwTj1izd.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vk7DMWJunoVVcIx9OfSQOjbTB9k.jpg">https://image.tmdb.org/t/p/original/vk7DMWJunoVVcIx9OfSQOjbTB9k.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/k22IrAPw7DhhMpCCVyzDv3seIIS.jpg">https://image.tmdb.org/t/p/original/k22IrAPw7DhhMpCCVyzDv3seIIS.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/4P865nGaLFlvrzEzzMhPAPUaWDE.jpg">https://image.tmdb.org/t/p/original/4P865nGaLFlvrzEzzMhPAPUaWDE.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/kMi1vcArFXYLeGQn0SKa6JLNCgh.jpg">https://image.tmdb.org/t/p/original/kMi1vcArFXYLeGQn0SKa6JLNCgh.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/uaf4krtAnMwVuEcWp6snGyQBBBV.jpg">https://image.tmdb.org/t/p/original/uaf4krtAnMwVuEcWp6snGyQBBBV.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/kHQpMQUkEZNCDExaeyXPzBHqxIO.jpg">https://image.tmdb.org/t/p/original/kHQpMQUkEZNCDExaeyXPzBHqxIO.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/rs107bwT9pfJo1hqCGmaJbRRY9V.jpg">https://image.tmdb.org/t/p/original/rs107bwT9pfJo1hqCGmaJbRRY9V.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/bVKf4wB9fB8LV81WNKPuDbUJiEc.jpg">https://image.tmdb.org/t/p/original/bVKf4wB9fB8LV81WNKPuDbUJiEc.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/6ypy4AkZoB6Z8abBSX0GOUY4Zbj.jpg">https://image.tmdb.org/t/p/original/6ypy4AkZoB6Z8abBSX0GOUY4Zbj.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/1KnYs79LWiuDw6lCvroUwiGxPaL.jpg">https://image.tmdb.org/t/p/original/1KnYs79LWiuDw6lCvroUwiGxPaL.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/4Ai8fkbUwCpUWKF1tE6VIusMTel.jpg">https://image.tmdb.org/t/p/original/4Ai8fkbUwCpUWKF1tE6VIusMTel.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/mp4QDXgUbAzF4rdXDSJEKW77ZN1.jpg">https://image.tmdb.org/t/p/original/mp4QDXgUbAzF4rdXDSJEKW77ZN1.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/n42GFJlPa3hqCFAYURCgbAYikBT.jpg">https://image.tmdb.org/t/p/original/n42GFJlPa3hqCFAYURCgbAYikBT.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 0</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt14035154</id>
+  <uniqueid type="imdb" default="true">tt14035154</uniqueid>
+  <uniqueid type="tmdb">795815</uniqueid>
+  <genre>Drama</genre>
+  <genre>Liebesfilm</genre>
+  <genre>Fantasy</genre>
+  <country>Germany</country>
+  <credits>Alexandre Koberidze</credits>
+  <director>Alexandre Koberidze</director>
+  <premiered>2021-11-12</premiered>
+  <year>2021</year>
+  <status />
+  <code />
+  <aired />
+  <studio>New Matter Films</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=hCzT46CR02A</trailer>
+  <actor>
+    <name>Oliko Barbakadze</name>
+    <role>Lisa</role>
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Giorgi Ambroladze</name>
+    <role>Giorgi</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ani Karseladze</name>
+    <role>Lisa</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/1iEeKy3VUbPyu5FyCW2mY0v8T4F.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Giorgi Bochorishvili</name>
+    <role>Giorgi</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/1HuO9xNFTl8khd8KCZapqjTPlyw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sofio Chanishvili</name>
+    <role>Maia</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Vakhtang Panchulidze</name>
+    <role>Café Besitzer</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/3AABPTRdHfq8ARgejUxpyBVHthx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Irina Chelidze</name>
+    <role>Nino</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sofio Sharashidze</name>
+    <role>Ana</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>David Koberidze</name>
+    <role>Irakli</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-10-27 02:08:12</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>14.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

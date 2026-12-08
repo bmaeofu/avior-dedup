@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:46 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Chela und Chiquita, beide jenseits der sechzig, leben als Paar in einem bürgerlichen Viertel von Asunción. Weil sich Chelas Erbe – von dem sie bislang lebten - dem Ende zuneigt, hat Chiquita Geld geborgt und muss nun als säumige Schuldnerin ins Gefängnis. - Marcelo Martinessis Film feierte 2018 auf der Berlinale Premiere, wo er vier Preise gewinnen konnte.
+______
+
+TXT:
+chela und chiquita, beide jenseits der 60, leben als paar in einem bürgerlichen viertel von asunción. weil sich chelas erbe - von dem sie bislang lebten - dem ende zuneigt, hat chiquita geld geborgt und muss nun als säumige schuldnerin ins gefängnis. allein und auf sich gestellt blüht chela auf. um ein wenig geld zu verdienen, fährt sie mit ihrem geerbten 70er-jahre-mercedes die alten damen der nachbarschaft zu ihren nachmittäglichen karten- und klatschrunden. dabei lernt chela auch die lebenslustige, deutlich jüngere angy kennen, in die sie sich schüchtern verliebt.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:14.5000
+txt_year: 2016
+nfo_year: 2018
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Paraguay/Deutschland 2016 (Las Herederas)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany, paraguay

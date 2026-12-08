@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Mensch Kotschie</title>
+  <originaltitle>Mensch Kotschie</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.200000</value>
+      <votes>64</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Jürgen Kotschie steht kurz vor seinem 50. Geburtstag. Dank einer Familie einem großen Haus und einen guten Job als Bauingenieur sollte Jürgen eigentlich keine Sorgen mehr haben</plot>
+  <tagline />
+  <runtime>89</runtime>
+  <mpaa />
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/eCE4ZPvHTNhmsOMlJenTE7sMXzl.jpg">https://image.tmdb.org/t/p/original/eCE4ZPvHTNhmsOMlJenTE7sMXzl.jpg</thumb>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1309384</id>
+  <uniqueid type="imdb" default="true">tt1309384</uniqueid>
+  <uniqueid type="tmdb">289224</uniqueid>
+  <genre>Comedy</genre>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Norbert Baumgarten</credits>
+  <director>Norbert Baumgarten</director>
+  <year>2009</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Bayerischer Rundfunk (BR)</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.755560</aspect>
+        <width>1264</width>
+        <height>720</height>
+        <durationinseconds>5345</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>ger</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Claudia Michelsen</name>
+    <role>Karin Kotschie</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/fsXA7ysKZ00Re2d6qZqrIuREf5J.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Matthias Matschke</name>
+    <role>Chef</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNmQ4N2M1NTYtMWQzYS00ODQzLTkzMGItNTkzMDUwODU1OGVkXkEyXkFqcGdeQXVyODEyMTAwMDI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stefan Kurt</name>
+    <role>Jürgen Kotschie</role>
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BODQzMjRiNWEtYzEwOC00NTM5LTgxZTAtYzM4NzJjOTdiZjI5XkEyXkFqcGdeQXVyMjU1MzE2NzE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ulrike Krumbiegel</name>
+    <role>Carmen Schöne</role>
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BOTgxZmFkYjUtMmY5MS00OThjLTg3Y2ItMWU3MzZjN2IxNGI0XkEyXkFqcGdeQXVyMTA2NjY2NzQ0._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Axel Werner</name>
+    <role>Kotschies Vater</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/raxK0x4u95rj2HQqBJm34g0HhuZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Max Mauff</name>
+    <role>Mario Kotschie</role>
+    <order>5</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMDUyNjFkZGMtNzUyYS00ZTdlLThkNmQtMDQ0NzU5Y2ExODBmXkEyXkFqcGdeQXVyNjM3NTkzNDc@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Margarita Breitkreiz</name>
+    <role>Tramperin</role>
+    <order>6</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZWNmYTUxZmMtNzMwNi00NmZmLWFmNmEtYzU0ZTQxZGJlZGVjXkEyXkFqcGdeQXVyNDkzNTM2ODg@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nele Trebs</name>
+    <role>Jenny Schöne</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/wXCpW2lPJxcl8MBWq2MDykpKqin.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Henning Peker</name>
+    <role>Markwart</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/vAtZTarZEr2q4mkDdaNBsYpsZTA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jana Radau</name>
+    <role>Sekretärin Schneider</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Robert Gwisdek</name>
+    <role>Tramper</role>
+    <order>10</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYWU3NjhkNDQtYTU4ZS00MWE2LWIzYTctMWRhZTlkZGE0MTQxXkEyXkFqcGdeQXVyMTA2NjY2NzQ0._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Caroline Dibbern</name>
+    <role>Krankenschwester</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Torsten Ranft</name>
+    <role>Chefarzt</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/y7sJbVwcHLfod0G1jm4pttfhigt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Steffen Mensching</name>
+    <role>Manfred Schöne</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Verena Blankenburg</name>
+    <role>Frau mit Gießkanne</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2014-04-23 05:02:14</dateadded>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+</movie>

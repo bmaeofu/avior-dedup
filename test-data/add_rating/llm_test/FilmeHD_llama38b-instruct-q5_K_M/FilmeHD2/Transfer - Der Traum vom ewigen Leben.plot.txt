@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:07 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Deutschland in der nahen Zukunft. Der Gentechnikfirma "Menzana" gelingt mit dem Persönlichkeitstransfer der entscheidende Schritt, hin zur ewigen Jugend. Für den hochbetagten Hermann und seine schwerkranke Frau Anna wird der uralte Traum vom ewigen Leben wahr. Bei "Menzana" kaufen sie für eine Million Euro die jungen, attraktiven Körper von Apolain und Sarah. Durch den Transfer erhalten Hermann und Anna am Tage die Kontrolle über die beiden Schwarzafrikaner. Nur nachts können Apolain und Sarah für vier Stunden wieder sie selbst sein...
+______
+
+TXT:
+hermann und anna sind gemeinsam alt geworden und lieben sich noch immer sehr. sie sind reich, können sich alles leisten, doch anna ist todkrank. hermann kann sich ein leben ohne anna nicht vorstellen. er wendet sich an die firma menzana, die ein revolutionäres verfahren entwickelt hat: den "persönlichkeitstransfer" aus alten oder kranken körpern in junge, gesunde ersatzkörper. |menzana bietet den beiden mit apolain aus mali und sarah aus äthiopien zwei "optimal passende körperspender" an. |deutschland, 2010|hd-produktion|altersfreigabe: 12|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 2010
+nfo_year: 2010
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Deutschland, 2010
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

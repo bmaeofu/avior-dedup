@@ -1,0 +1,183 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Er kanns nicht lassen</title>
+  <originaltitle>Er kanns nicht lassen</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.600000</value>
+      <votes>481</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.100000</value>
+      <votes>9</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>Father Brown brings back a stolen painting. Later he examines the mysterious death of a castle owner.</outline>
+  <plot>Nur zu gerne mischt Pater Brown sich bei der Lösung kniffliger Kriminalfälle in die Arbeit der Polizei ein, meist mit durchschlagendem Erfolg. Deswegen wird der Geistliche strafversetzt, auf eine verschlafene Insel namens Abbott's Rock. Zunächst geschieht dort gar nichts, aber irgendwie scheint Pater Brown das Verbrechen anzuziehen: Schon bald treibt eine Diebesbande ihr Unwesen auf der Insel. So macht Brown wieder Schlagzeilen, und wird erneut strafversetzt. Diesmal verschlägt es ihn in eine beschauliche irische Millionärsgemeinde.</plot>
+  <tagline />
+  <runtime>90</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/y3lfL0nhPesHFps8qGIA4MhcXor.jpg">http://image.tmdb.org/t/p/original/y3lfL0nhPesHFps8qGIA4MhcXor.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/3Q1dFk0S4vtpjmTKIqXRBE04pH3.jpg">http://image.tmdb.org/t/p/original/3Q1dFk0S4vtpjmTKIqXRBE04pH3.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/eQypyKbLINP02UgzVRUBYQZl7fi.jpg">http://image.tmdb.org/t/p/original/eQypyKbLINP02UgzVRUBYQZl7fi.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/lEn0sCeBaIfIp0Oy0S3h4bYPEsn.jpg">http://image.tmdb.org/t/p/original/lEn0sCeBaIfIp0Oy0S3h4bYPEsn.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/kC0DjQnuaP1ItMFfEThY6xNgV8b.jpg">http://image.tmdb.org/t/p/original/kC0DjQnuaP1ItMFfEThY6xNgV8b.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/eEO47MAPI8YexL1zpUu1vkRlSBm.jpg">http://image.tmdb.org/t/p/original/eEO47MAPI8YexL1zpUu1vkRlSBm.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BMmI4YzExNDItOTE1YS00ZWU1LWJhZTEtM2ViZmFhYmE5ZmM1XkEyXkFqcGdeQXVyNzc5MjA3OA@@._V1_.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/iH4iqoXL8CfrH9MxIcUJ4OuH8Mn.jpg">http://image.tmdb.org/t/p/original/iH4iqoXL8CfrH9MxIcUJ4OuH8Mn.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0055960</id>
+  <uniqueid type="imdb" default="true">tt0055960</uniqueid>
+  <uniqueid type="tmdb">11872</uniqueid>
+  <genre>Komödie</genre>
+  <genre>Krimi</genre>
+  <country>West Germany</country>
+  <tag>police</tag>
+  <tag>sequel</tag>
+  <tag>island</tag>
+  <tag>black and white</tag>
+  <tag>pastor</tag>
+  <tag>todesfall</tag>
+  <tag>thief</tag>
+  <tag>church</tag>
+  <tag>exploding car</tag>
+  <tag>stolen painting</tag>
+  <credits>G.K. Chesterton</credits>
+  <credits>Egon Eis</credits>
+  <director>Axel von Ambesser</director>
+  <premiered>1962-10-19</premiered>
+  <year>1962</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Bavaria-Filmkunst</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5445</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Heinz Rühmann</name>
+    <role />
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/z40v3xiLAwIKMBUYYh41aXuWmAR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Grit Boettcher</name>
+    <role />
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BOWQ4NDk1NjItMDM5Yy00OGVmLWEwNmEtNWNjN2JhYmI0YTZkXkEyXkFqcGdeQXVyNTk5NzQ5Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ruth-Maria Kubitschek</name>
+    <role />
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTc1NDg3ODU2N15BMl5BanBnXkFtZTcwMDY1ODMwNw@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Siegfried Wischnewski</name>
+    <role />
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/cwjsCAWIfcW52am6axQONc0Qi2u.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lina Carstens</name>
+    <role />
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/pC0aw0nW1eIlUaQqWo8hdSPSrwX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Horst Tappert</name>
+    <role />
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/jeh7dBcCq6brb1vxTg1vSnNVSDH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Peter Parten</name>
+    <role />
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Peter Ehrlich</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Rainer Penkert</name>
+    <role />
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/1bmyvfkFfJy9ShbQkETjnzSjyBx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emmerich Schrenk</name>
+    <role />
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Otto Schmöle</name>
+    <role />
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>E.O. Fuhrmann</name>
+    <role />
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Uli Steigberg</name>
+    <role />
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Hans-Dieter Jendreyko</name>
+    <role />
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Paul Glawion</name>
+    <role />
+    <order>20</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-01-04 22:41:36</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.65</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

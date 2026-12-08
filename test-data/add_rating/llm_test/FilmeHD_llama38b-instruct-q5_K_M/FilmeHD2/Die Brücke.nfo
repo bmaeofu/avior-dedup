@@ -1,0 +1,248 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Brücke</title>
+  <originaltitle>Die Brücke</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>8.000000</value>
+      <votes>8230</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.400000</value>
+      <votes>137</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Acht noch minderjährige Jugendliche erhalten in den letzten Kriegstagen 1945 den völlig sinnlosen Befehl, eine Brücke bei einer Kleinstadt im Bayerischen Wald vor den anrückenden Amerikanern zu verteidigen. Mit patriotischem Enthusiasmus und Begeisterung glauben sie, ihren Auftrag erfüllen zu müssen. Erst nachdem einer nach dem anderen bei der Verteidigung der Brücke sein Leben lassen muss, wird die Sinnlosigkeit des Befehls offenkundig.</plot>
+  <tagline />
+  <runtime>97</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2QH1gG4IKuiF1ijxSN96lz3wtB8.jpg">https://image.tmdb.org/t/p/original/2QH1gG4IKuiF1ijxSN96lz3wtB8.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/qhojChQeTonlIpF14ZbksyL9QGt.jpg">https://image.tmdb.org/t/p/original/qhojChQeTonlIpF14ZbksyL9QGt.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1NhnfOtoYm0AlxSCvcIldv8hQPR.jpg">https://image.tmdb.org/t/p/original/1NhnfOtoYm0AlxSCvcIldv8hQPR.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/nDVeN4rWPlSaQ5gP4ywZ5bLyLGl.jpg">https://image.tmdb.org/t/p/original/nDVeN4rWPlSaQ5gP4ywZ5bLyLGl.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/jCg5NqSdUFB1S6iJu3jyXwHOE8d.jpg">https://image.tmdb.org/t/p/original/jCg5NqSdUFB1S6iJu3jyXwHOE8d.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/sWGorMxV0YXUqRmto8CX9EzGaA0.jpg">https://image.tmdb.org/t/p/original/sWGorMxV0YXUqRmto8CX9EzGaA0.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2MmLDGVhtcfriFOUV1eLCDmICDW.jpg">https://image.tmdb.org/t/p/original/2MmLDGVhtcfriFOUV1eLCDmICDW.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/csM1Y3TZMH3RoF6s8g6LqSFBWUB.jpg">https://image.tmdb.org/t/p/original/csM1Y3TZMH3RoF6s8g6LqSFBWUB.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/lcWezs3dPkI35SzhVM6KgNRpCXV.jpg">https://image.tmdb.org/t/p/original/lcWezs3dPkI35SzhVM6KgNRpCXV.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/xJTXK627rCZVqwvQE58Oj6ARGJv.jpg">https://image.tmdb.org/t/p/original/xJTXK627rCZVqwvQE58Oj6ARGJv.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/6ihJu95NU0aDtNFjbgGtLJJjvP7.jpg">https://image.tmdb.org/t/p/original/6ihJu95NU0aDtNFjbgGtLJJjvP7.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/t40q7P6g0TlXliHlTi19llzSc9F.jpg">https://image.tmdb.org/t/p/original/t40q7P6g0TlXliHlTi19llzSc9F.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/lrdK2LIXXJKg9uaeMjPMYuCaeJ0.jpg">https://image.tmdb.org/t/p/original/lrdK2LIXXJKg9uaeMjPMYuCaeJ0.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/rI8egWTYzWtnN73CKCwxjS2sPUE.jpg">https://image.tmdb.org/t/p/original/rI8egWTYzWtnN73CKCwxjS2sPUE.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/pSRUL8jEZ44PqKp75TevHQJIlR4.jpg">https://image.tmdb.org/t/p/original/pSRUL8jEZ44PqKp75TevHQJIlR4.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/9hNNsyPOKa5Wv3SCDRnGTp9piKL.jpg">https://image.tmdb.org/t/p/original/9hNNsyPOKa5Wv3SCDRnGTp9piKL.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/sb8YdjtNVOc5Uel6EP7zIbQ6ffF.jpg">https://image.tmdb.org/t/p/original/sb8YdjtNVOc5Uel6EP7zIbQ6ffF.jpg</thumb>
+  </fanart>
+  <mpaa>Rated e 14</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0052654</id>
+  <uniqueid type="imdb" default="true">tt0052654</uniqueid>
+  <uniqueid type="tmdb">1566</uniqueid>
+  <genre>Drama</genre>
+  <genre>Historie</genre>
+  <genre>Kriegsfilm</genre>
+  <country>Germany</country>
+  <credits>Bernhard Wicki</credits>
+  <credits>Michael Mansfeld</credits>
+  <credits>Karl-Wilhelm Vivier</credits>
+  <credits>Gregor Dorfmeister</credits>
+  <director>Bernhard Wicki</director>
+  <premiered>1959-10-21</premiered>
+  <year>1959</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Fono Film</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=vr4zCPShyyQ</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec />
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5843</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Folker Bohnet</name>
+    <role>Hans Scholten</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/g17QKVLxltHVeCughiZqnHb4Kru.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Fritz Wepper</name>
+    <role>Albert Mutz</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/f1Q0ChnMOkS4OjduH6jCw5DCQ3m.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Hinz</name>
+    <role>Walter Forst</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/1zmhyJ37UDylWFDbk3SfO95sjhX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Frank Glaubrecht</name>
+    <role>Jurgen Borchert</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Karl Michael Balzer</name>
+    <role>Karl Horber</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Volker Lechtenbrink</name>
+    <role>Klaus Hager</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/klrj6excZNB2g0ITlHQQsW16vkt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Günther Hoffmann</name>
+    <role>Sigi Bernhard</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/35iy8zO4CvtT25SGmPbEwzwsUS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Cordula Trantow</name>
+    <role>Franziska</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/adOJjdiwqpOV44hnisvzgBpZHdT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Wolfgang Stumpf</name>
+    <role>Stern</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/1JPTlTdo0EKdTgwFNLGCOyS6EJT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Günter Pfitzmann</name>
+    <role>Heilmann</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/mHRdIuDk4js0sJMysyD9p81Wv2P.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Heinz Spitzner</name>
+    <role>Fröhlich</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/msl3lizhfRyAzZFlpA7CrkPnAFU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Siegfried Schürenberg</name>
+    <role>Lieutenant Colonel</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/ywx6wQw1x7m40Id3SlFvsUXgtDd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ruth Hausmeister</name>
+    <role>Frau Mutz</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/fIbOxJvJzfeNgADjQUw1KVrIR0l.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eva Vaitl</name>
+    <role>Frau Borchert</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Edith Schultze-Westrum</name>
+    <role>Mutter Bernhard</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/yIeVLvvVu0tJEz7quI6eO7fpP8s.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hans Elwenspoek</name>
+    <role>Frost</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Trude Breitschopf</name>
+    <role>Frau Frost</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Klaus Hellmold</name>
+    <role>Horber</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Inge Benz</name>
+    <role>Sigrun</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Til Kiwe</name>
+    <role>Ritter</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/adtmaACe5b0GXevTLYmhGzOsScM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Edeltraut Elsner</name>
+    <role>Barbara</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Vicco von Bülow</name>
+    <role>Stabsweldfebel</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/qSGvczLnZcFtzXJiMyN4Sul86dq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Georg Lehn</name>
+    <role>Stabsweldfebel</role>
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/xGx8tGJD2JF3UlZ8jKKZA7nGfEe.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Johannes Buzalski</name>
+    <role>Wounded Soldier</role>
+    <order>23</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNDQ5YWM0YWItYzU1Ny00NGVlLTk1YzAtZWMwZDViNjU3MWQ5XkEyXkFqcGdeQXVyMjIxMzMyMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Heini Göbel</name>
+    <role>Feldwebel Verpflegung</role>
+    <order>24</order>
+    <thumb>https://image.tmdb.org/t/p/original/9N2YYQ23HGXacvG3kKdGylSsGNe.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alexander Hunzinger</name>
+    <role>Gefreiter</role>
+    <order>25</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-05-11 16:17:56</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

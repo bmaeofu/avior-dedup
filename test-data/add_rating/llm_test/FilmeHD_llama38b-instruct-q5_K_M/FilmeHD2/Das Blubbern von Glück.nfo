@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Das Blubbern von Glück</title>
+  <originaltitle>H Is for Happiness</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.700000</value>
+      <votes>364</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Für Candice Phee beginnt eine abenteuerliche Mission, als sich das Mädchen im Rahmen eines Schulprojekts zum Ziel setzt, ihre von Trauer und Streit zerrüttete Familie zu versöhnen. Unerschütterlich enthusiastisch setzt sie sich für das Glück ihrer Mitmenschen ein. In ihrem neuen Mitschüler Douglas Benson findet sie einen unerwarteten Komplizen und glühenden Verehrer.</plot>
+  <tagline>Happiness is inside all of us. You just have to find it.</tagline>
+  <runtime>93</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/nljkpJUYPApSpQbQ7NxfYREK8Wa.jpg">https://image.tmdb.org/t/p/original/nljkpJUYPApSpQbQ7NxfYREK8Wa.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/nDHOfYhfkPfJaT2sUCyaT6K9brC.jpg">https://image.tmdb.org/t/p/original/nDHOfYhfkPfJaT2sUCyaT6K9brC.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/qcTIOHtpuTjI3SQxkcf4JA8xJuN.jpg">https://image.tmdb.org/t/p/original/qcTIOHtpuTjI3SQxkcf4JA8xJuN.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/p0JOVdkQceWcS7xT8ZdKMSxZXNt.jpg">https://image.tmdb.org/t/p/original/p0JOVdkQceWcS7xT8ZdKMSxZXNt.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/qjYv4NRkN49NCcJ3BSUnJ5P5NCj.jpg">https://image.tmdb.org/t/p/original/qjYv4NRkN49NCcJ3BSUnJ5P5NCj.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/9yx9SYwfaelQ1lSdDkHzbEZtwP1.jpg">https://image.tmdb.org/t/p/original/9yx9SYwfaelQ1lSdDkHzbEZtwP1.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/82RrkTYSVkOtoZXgj6tnrmvcgGr.jpg">https://image.tmdb.org/t/p/original/82RrkTYSVkOtoZXgj6tnrmvcgGr.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/9CKiWfjNWp6SOpyPyqx4FkbimeL.jpg">https://image.tmdb.org/t/p/original/9CKiWfjNWp6SOpyPyqx4FkbimeL.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt6943854</id>
+  <uniqueid type="imdb" default="true">tt6943854</uniqueid>
+  <uniqueid type="tmdb">541481</uniqueid>
+  <genre>Drama</genre>
+  <genre>Familie</genre>
+  <country>Australia</country>
+  <credits>Lisa Hoppe</credits>
+  <credits>Barry Jonsberg</credits>
+  <director>John Sheedy</director>
+  <premiered>2021-06-24</premiered>
+  <year>2021</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Cyan Films</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=xjmqCHCdIac</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5608</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Daisy Axon</name>
+    <role>Candice Phee</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/zC9N3DTPrwIW7sTbxeNgseMFQdH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Wesley Patten</name>
+    <role>Douglas Benson</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/cbxg1tuOAod1B73xbVJYbZTT53R.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Richard Roxburgh</name>
+    <role>Jim Phee</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/de1XpxnOuW4v4fFWFEjmBqmHaRf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emma Booth</name>
+    <role>Claire Phee</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/5cOybqINQG9epM2dNciojIyeCBQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Miriam Margolyes</name>
+    <role>Miss Bamford</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/93k0aFwiuDT5sIS3oTX1jKgUYXE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joel Jackson</name>
+    <role>Rich Uncle Brian</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/lRgRrdkuLFE3pGpsQMmMyQCYJqJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Deborah Mailman</name>
+    <role>Penelope Benson</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/pYVz0DnBF7O84mHsckye4LUaaM2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Cath Moore</name>
+    <role>Miss Cowie</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ali Jayne Tognini</name>
+    <role>Jen Marshall</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Catherine Moore</name>
+    <role>Miss Cowie</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/ldPVrvsQfTlHeK3LKjMebJX31Gb.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-05-25 01:12:17</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

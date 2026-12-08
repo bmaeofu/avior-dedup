@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:15 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Frido und Emil sind beste Freunde. Sie teilen ein Problem: Ihre Eltern haben hohe schulische Erwartungen an sie. Frido und Emil sind aber nicht in der Lage, diese Leistungen zu erbringen. Aus diesem Grund kommt es ihnen ganz gelegen, dass ihre Spiegelbilder bei einem Besuch im Spiegelkabinett auf dem Jahrmarkt plötzlich zum Leben erwachen. Zunächst sind die zwei voller Begeisterung, denn ihre Doppelgänger übernehmen alle Aufgaben, auf die die beiden keine Lust haben.
+______
+
+TXT:
+emil und frido sind beste freunde. als in einem spiegelkabinett auf dem jahrmarkt die spiegelbilder der beiden zum leben erweckt werden, glauben die zehnjährigen jungs, das große los gezogen zu haben: die doppelgänger können nämlich alles, was frido und emil selbst nicht so gut können, ihre ambitionierten eltern aber von ihnen erwarten. doch als ihre abbilder plötzlich beginnen, eigene ziele zu verfolgen, müssen die beiden freunde einen weg finden, die unheimlichen geister, die sie riefen, wieder los zu werden. das aber gestaltet sich schwieriger als gedacht.||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.5000
+txt_year: 2019
+nfo_year: 2019
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

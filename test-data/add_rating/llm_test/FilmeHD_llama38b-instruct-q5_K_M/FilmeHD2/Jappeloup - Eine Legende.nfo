@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Jappeloup - Eine Legende</title>
+  <originaltitle>Jappeloup</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.700000</value>
+      <votes>1412</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.100000</value>
+      <votes>255</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>A horse with amazing courage and a big heart.</outline>
+  <plot>Anstatt sich einer profitablen Karriere als Jurist zu widmen, gibt Pierre Durand sich voll und ganz seiner Leidenschaft, dem Springreiten, hin. All seine Hoffnung setzt er dabei in Jappeloup, ein kleines Pferd, das so ungestüm wie dickköpfig ist, aber eine unglaubliche Sprungkraft besitzt. Mit viel Geduld werden Pierre und Jappeloup schließlich zu einer Einheit. Doch bei den Olympischen Spielen in Los Angeles müssen die beiden eine schlimme Niederlage einstecken...</plot>
+  <tagline>Nach einer wahren Geschichte</tagline>
+  <runtime>109</runtime>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/172106/movieposter/jappeloup-56ee87e1df4ae.jpg">https://assets.fanart.tv/fanart/movies/172106/movieposter/jappeloup-56ee87e1df4ae.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/172106/movieposter/jappeloup-56ee87ab72746.jpg">https://assets.fanart.tv/fanart/movies/172106/movieposter/jappeloup-56ee87ab72746.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/4hODk9vHAqH8PWV0l0aTM5DI3fm.jpg">http://image.tmdb.org/t/p/original/4hODk9vHAqH8PWV0l0aTM5DI3fm.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/9ajzTnqNpFFVsisTBvO58p7taaY.jpg">http://image.tmdb.org/t/p/original/9ajzTnqNpFFVsisTBvO58p7taaY.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/gUDW33zn3faZapPVDZIph8tvq0w.jpg">http://image.tmdb.org/t/p/original/gUDW33zn3faZapPVDZIph8tvq0w.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/ppCQQlQgT90AmTYW8TLPfSddHME.jpg">http://image.tmdb.org/t/p/original/ppCQQlQgT90AmTYW8TLPfSddHME.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BNTE5NTUyMTQ4NV5BMl5BanBnXkFtZTcwNDE3NzQxOQ@@._V1_.jpg</thumb>
+  <fanart>
+    <thumb preview="https://assets.fanart.tv/preview/movies/172106/moviebackground/jappeloup-584439c44d275.jpg">https://assets.fanart.tv/fanart/movies/172106/moviebackground/jappeloup-584439c44d275.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 6</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt2018079</id>
+  <uniqueid type="imdb" default="true">tt2018079</uniqueid>
+  <uniqueid type="tmdb">172106</uniqueid>
+  <genre>Drama</genre>
+  <country>France</country>
+  <country>Canada</country>
+  <tag>sport</tag>
+  <credits>Guillaume Canet</credits>
+  <credits>Karine Devilder</credits>
+  <director>Christian Duguay</director>
+  <premiered>2013-03-13</premiered>
+  <year>2013</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Acajou Films</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=Xnnmaw6eDcc</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6565</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Guillaume Canet</name>
+    <role />
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/dJZzZGCMhj2WvZEOJmi0e5UMl3s.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marina Hands</name>
+    <role />
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/gpBLj4sUtBj8au0XN7LQIZSbY3E.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Daniel Auteuil</name>
+    <role />
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/8DJSAhjcP49kcJID4tGPyY7iyXP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lou de Laâge</name>
+    <role />
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNDQxMDM1OTUyNV5BMl5BanBnXkFtZTgwNjYxNTM3NjE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tchéky Karyo</name>
+    <role />
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYzJhYWM1ZWQtMDQ0ZC00MjVkLWIyZjUtMmRjNGExMzk0OTM5XkEyXkFqcGdeQXVyOTc4OTkzNDA@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marie Bunel</name>
+    <role />
+    <order>5</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZGY1NTA0NzItYTU2Zi00ZWNkLWFjMjYtMmZiN2U0YTMwNDhhXkEyXkFqcGdeQXVyMzcyNDg4NA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Fred Epaud</name>
+    <role />
+    <order>6</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BN2IxZDg5NGUtM2RlZC00NjhlLTk2NjUtZWY4YTBlYTAyMDZkXkEyXkFqcGdeQXVyMTExMTc3NzU5._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Donald Sutherland</name>
+    <role />
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/xIklgqM1VagBgXnY1Ffum060yC6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Antoine Cholet</name>
+    <role />
+    <order>8</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMDdmZjNkNjctM2Q0OS00YjhkLTllODctOTlmY2QzYjc2MjU2XkEyXkFqcGdeQXVyMzQzNTI1NA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jacques Higelin</name>
+    <role />
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Joël Dupuch</name>
+    <role />
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Arnaud Henriet</name>
+    <role />
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/wBcCaNPEY0O6Ixb3oOEeRGfJLHC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Edmond Jonquères d'Oriola</name>
+    <role />
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Benoît Petitjean</name>
+    <role />
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sébastien Cazorla</name>
+    <role />
+    <order>23</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-02-29 23:52:17</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <videostatus>shorter:00:15:34</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

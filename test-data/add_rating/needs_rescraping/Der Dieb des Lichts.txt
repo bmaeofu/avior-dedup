@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=26.06.2013 23:53:40
+Channel=arte HD (AC3,deu)
+
+[0]
+Id=64458
+Date=26.06.2013
+Time=23:50:00
+Duration=01:20:00
+Title=Der Dieb des Lichts
+Info=Spielfilm Frankreich / Deutschland / Belgien 2010
+Series=
+Description=Assan, der von seinen Mitmenschen bezeichnenderweise Svet-Ake, Herr Licht, genannt wird, ist der Elektriker eines kleinen Dorfes in der kirgisischen Steppe. Der Familienvater hat es sich zur Aufgabe gemacht, den kleinen Leuten zu helfen, für die sich der lokale Energiekonzern wenig interessiert. Als dieser eines Tages auf Svet-Akes ambitioniertes Windenergieprojekt aufmerksam wird, glaubt der einfache Mann vom Lande es endlich geschafft zu haben. Doch Gutherzigkeit wird in einem Land, das in Vetternwirtschaft und Korruption unterzugehen droht, nicht automatisch belohnt.|Produziert in HD|[16:9] [H.264] [HD]|[Dolby Digital 5.1] [mul]|[stereo] [fra]|[stereo] [deu]|[DVB subtitles] [deu]|[DVB subtitles] [fra]|PDC: 26.06. 23:50 (865778)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={29B0BEB6-0174-4D4D-B79B-3021DA188545}
+
+[Stats]
+Errors=0
+Size=6,23 GB (6686915788 bytes)
+Avr. Datarate=1,394 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 2 (2)
+

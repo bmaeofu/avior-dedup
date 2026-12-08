@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:27 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der 16-jährige Can lebt zusammen mit seiner kleinen Schwester und seiner alleinerziehenden Mutter Elmas in einer kleinen Wohnung in der Großstadt. Während seine Mutter die Lebenslust in Person ist, und trotz bescheidener Umstände immer froh und optimistisch scheint, ist Can eher introvertiert und lebt in seiner Musik. An seinem Geburtstag findet er durch einen Zufall heraus, dass seine Mutter als Prostituierte arbeitet. Sofort verlässt er mit seiner Schwester die Wohnung und bricht jeden Kontakt mit Elmas ab. Die junge Mutter ist verzweifelt.
+______
+
+TXT:
+kinofestival im ersten: der 16-jährige can lebt zusammen mit seiner kleinen schwester und seiner alleinerziehenden mutter elmas in einer kleinen wohnung in der großstadt. während seine mutter die lebenslust in person ist, und trotz bescheidener umstände immer froh und optimistisch scheint, ist can eher introvertiert und lebt in seiner musik. an seinem geburtstag findet er durch einen zufall heraus, dass seine mutter als prostituierte arbeitet. sofort verlässt er mit seiner schwester die wohnung und bricht jeden kontakt mit elmas ab. die junge mutter ist verzweifelt.|
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.0000
+txt_year: 2014
+nfo_year: 2015
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2014
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

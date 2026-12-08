@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Berlin Alexanderplatz</title>
+  <originaltitle>Berlin Alexanderplatz</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.900000</value>
+      <votes>3754</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.000000</value>
+      <votes>68</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Nachdem sich Drogendealer Reinhold (Albrecht Schuch) und eines seiner Mädchen aneinander aufgegeilt haben, fällt die Tür zu, und es wird lautstark gebumst. Sein Handlanger Francis (Welket Bungué) muss sich das nicht nur im Nebenzimmer anhören, sondern später auch das Mädchen trösten, weil es wie Dreck behandelt wurde. Francis versteht zu diesem Zeitpunkt noch nicht, dass sein vermeintlicher Freund mit allen so vorgeht – auch mit ihm: Erst schmeichelt Reinhold den Leuten ein wenig, dann nutzt er sie aus, und schließlich wirft er sie weg...</plot>
+  <tagline />
+  <runtime>183</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2ESUxIvbYSO5A0SeZJzMGJpCEyQ.jpg">https://image.tmdb.org/t/p/original/2ESUxIvbYSO5A0SeZJzMGJpCEyQ.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ctdoGtl5gumxLY9MRy0IXjjVO70.jpg">https://image.tmdb.org/t/p/original/ctdoGtl5gumxLY9MRy0IXjjVO70.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/5i3ZUjsjDWrcqPGRoKrHsAltBvD.jpg">https://image.tmdb.org/t/p/original/5i3ZUjsjDWrcqPGRoKrHsAltBvD.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/peywBlxeNdKMnPnQjP4kEsOhqPI.jpg">https://image.tmdb.org/t/p/original/peywBlxeNdKMnPnQjP4kEsOhqPI.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/udAYQOYqOvGv6rx1P0M17VVrSVI.jpg">https://image.tmdb.org/t/p/original/udAYQOYqOvGv6rx1P0M17VVrSVI.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/6EWrPiEy8aZfNNc8pS0Y6NYct5z.jpg">https://image.tmdb.org/t/p/original/6EWrPiEy8aZfNNc8pS0Y6NYct5z.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/fu3D4U36gmcpE6406sM5NJaz18O.jpg">https://image.tmdb.org/t/p/original/fu3D4U36gmcpE6406sM5NJaz18O.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/f5l7iYL1JEVmX2IX4ZnaI7UFb9W.jpg">https://image.tmdb.org/t/p/original/f5l7iYL1JEVmX2IX4ZnaI7UFb9W.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/j975rvip2QWicB5jwP1xdkk5PCW.jpg">https://image.tmdb.org/t/p/original/j975rvip2QWicB5jwP1xdkk5PCW.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/dx7K6g2fMtUNjChZlEnc9Tx8zWo.jpg">https://image.tmdb.org/t/p/original/dx7K6g2fMtUNjChZlEnc9Tx8zWo.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/ppswzwcJUnWNC385aliGVsZM6Ce.jpg">https://image.tmdb.org/t/p/original/ppswzwcJUnWNC385aliGVsZM6Ce.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/tfxEKFYVqfgqehCKckeuj6SHtww.jpg">https://image.tmdb.org/t/p/original/tfxEKFYVqfgqehCKckeuj6SHtww.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt6470924</id>
+  <uniqueid type="imdb" default="true">tt6470924</uniqueid>
+  <uniqueid type="tmdb">575659</uniqueid>
+  <genre>Drama</genre>
+  <country>France</country>
+  <credits>Martin Behnke</credits>
+  <credits>Burhan Qurbani</credits>
+  <credits>Alfred Döblin</credits>
+  <director>Burhan Qurbani</director>
+  <premiered>2020-06-25</premiered>
+  <year>2020</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Lemming Film</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=DAzK1LM8cNQ</trailer>
+  <actor>
+    <name>Welket Bungué</name>
+    <role>Francis</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/2y7UFpMDRJvuPCbKT72BUUHtQgM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jella Haase</name>
+    <role>Mieze</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/zy4kbFhx9xKH8KyBwsuXolcxfge.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Albrecht Schuch</name>
+    <role>Reinhold</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/bYqsnHVbaLTnffo4Dj5UiyPBm4U.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joachim Król</name>
+    <role>Pums</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/jF4Mmer6sL54SLj29XKJHR1mrKM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Annabelle Mandeng</name>
+    <role>Eva</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/bTUz7JgF8yO6aMnvQkIUqWjts67.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nils Verkooijen</name>
+    <role>Berta</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/tB8Hgtp2pwPhNNO0q8f294lS5Gi.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Richard Fouofié Djimeli</name>
+    <role>Ottu</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Faris Saleh</name>
+    <role>Masud</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Martin Wuttke</name>
+    <role />
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/dwfIFtkMSgbvDEzRf0l6JuoD9YI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lena Schmidtke</name>
+    <role>Elli</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/fyPxUpge7SdylSZuTgNkxLfnaSi.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mira Elisa Goeres</name>
+    <role>Katie</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/sxpQv1DMt1uL1999LsgQzhIAsMN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Benny O.-Arthur</name>
+    <role>Dealer</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lukhanyo Bele</name>
+    <role>Ayub</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/lYbF4vkJaJdf22oTdHO1vpPCxtT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thelma Buabeng</name>
+    <role>Amira</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/rUzUb7bNQevVIa70ywoB6Pwc44T.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Davies</name>
+    <role>Bantu</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-08-10 22:34:32</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

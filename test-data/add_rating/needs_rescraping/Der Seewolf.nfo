@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Die Höllenfahrt</title>
+    <originaltitle>Il lupo dei mari</originaltitle>
+    <ratings>
+        <rating name="themoviedb" max="10">
+            <value>2.300000</value>
+            <votes>4</votes>
+        </rating>
+        <rating name="imdb" max="10" default="true">
+            <value>5.200000</value>
+            <votes>184</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>Ein Gentleman ist gezwungen, auf einem Segelschiff  beherrscht von einem tyrannischen Kapitän zu arbeiten.</plot>
+    <tagline>Jack London's great novel of terror afloat.</tagline>
+    <runtime>118</runtime>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/n772xvSwmEFJsTO2vHVNjlXSoWI.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/e72b7xp9Mtd0K0LQAiC3hzh9XZ1.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/hgpzaiHupKqvozTcXuqF5Ew5QVF.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/2J2bVP6s4hm2cKZdt6sWU846UKo.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/rmHMVhHBvnr9tt2IyvmSwzxsTxu.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/jhOuog96vNXBsSDWX4XLDT8ZoBa.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/oszQ6fedKzY5Uian3JFl1lDldTl.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/3Q1oHWgFZvG72aKmvW1IcUZa0EI.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/c2x6P6be0NGVG8gptJEshCinCsV.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/t0lHnTOEik2xfAFowYbtxXab7r7.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/fwcipqgPHeRNyLWA2Urc3Q4lj9f.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/nWThjgHjgnpZCHXKQEAhsoLAMJt.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/pLGZGcdpS6pltZ37AIMZ6Bsh8cG.jpg</thumb>
+    <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/iJ7THJrmV5Vc1lCyDnXpI6s10S5.png</thumb>
+    <thumb spoof="" cache="" aspect="keyart" preview="">https://image.tmdb.org/t/p/original/dfYxjh5I8NXLXO33a9d3DMEqRZ7.jpg</thumb>
+    <fanart>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/dD1zeP5cn46ba06AMxFu8DIboml.jpg">https://image.tmdb.org/t/p/original/dD1zeP5cn46ba06AMxFu8DIboml.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/mGLNjdxJsfGO1svPKvJKvgsNDFE.jpg">https://image.tmdb.org/t/p/original/mGLNjdxJsfGO1svPKvJKvgsNDFE.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/rvZXG4rNyyvzpDtriNt5WRiWoRJ.jpg">https://image.tmdb.org/t/p/original/rvZXG4rNyyvzpDtriNt5WRiWoRJ.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/5qXIisrmtGXkhhzFwE5rmbnwWcS.jpg">https://image.tmdb.org/t/p/original/5qXIisrmtGXkhhzFwE5rmbnwWcS.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/t4jqTJHwcBOfu2oErxUzxTpDZP9.jpg">https://image.tmdb.org/t/p/original/t4jqTJHwcBOfu2oErxUzxTpDZP9.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/v9xeZdRKgkI1QrrG2slntKD2ObU.jpg">https://image.tmdb.org/t/p/original/v9xeZdRKgkI1QrrG2slntKD2ObU.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/dzQHvEgyHcky9gXan8sNoGwJVeD.jpg">https://image.tmdb.org/t/p/original/dzQHvEgyHcky9gXan8sNoGwJVeD.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/t7CReUf3PDHBffdEjSjXhbIkUqO.jpg">https://image.tmdb.org/t/p/original/t7CReUf3PDHBffdEjSjXhbIkUqO.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/hOL3jaqDq9W5ZkLFgcOvKOZKPIm.jpg">https://image.tmdb.org/t/p/original/hOL3jaqDq9W5ZkLFgcOvKOZKPIm.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/qdDZr9coA2KmZzClZ17Tnk972X2.jpg">https://image.tmdb.org/t/p/original/qdDZr9coA2KmZzClZ17Tnk972X2.jpg</thumb>
+    </fanart>
+    <mpaa />
+    <playcount>0</playcount>
+    <lastplayed />
+    <genre>Abenteuer</genre>
+    <uniqueid type="tmdb" default="true">131314</uniqueid>
+    <uniqueid type="imdb">tt0073323</uniqueid>
+    <genre>Drama</genre>
+    <country>Italy</country>
+    <tag>boat</tag>
+    <tag>sadist</tag>
+    <tag>shipwrecked</tag>
+    <tag>fugitive</tag>
+    <tag>north atlantic</tag>
+    <tag>mutiny</tag>
+    <tag>sea captain</tag>
+    <tag>morality tale</tag>
+    <tag>wolf larsen</tag>
+    <tag>seal hunting</tag>
+    <tag>moral relativism</tag>
+    <tag>philosophy of morality</tag>
+    <videoassettitle>Standard Edition</videoassettitle>
+    <videoassetid>40400</videoassetid>
+    <videoassettype>0</videoassettype>
+    <hasvideoversions>false</hasvideoversions>
+    <hasvideoextras>false</hasvideoextras>
+    <isdefaultvideoversion>true</isdefaultvideoversion>
+    <director>Giuseppe Vari</director>
+    <premiered>1975-08-04</premiered>
+    <year>1975</year>
+    <status />
+    <code />
+    <aired />
+    <studio>Warner Bros. Pictures</studio>
+    <trailer>plugin://plugin.video.youtube/play/?video_id=eKw5jqrQlSM</trailer>
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>av1</codec>
+                <aspect>1.777780</aspect>
+                <width>1280</width>
+                <height>720</height>
+                <durationinseconds>7113</durationinseconds>
+                <stereomode />
+                <hdrtype />
+            </video>
+            <audio>
+                <codec>opus</codec>
+                <language>deu</language>
+                <channels>2</channels>
+            </audio>
+            <subtitle>
+                <language />
+            </subtitle>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Chuck Connors</name>
+        <role>Wolf-Larsen</role>
+        <order>0</order>
+        <thumb>http://image.tmdb.org/t/p/original/6RfyJxavZhtMR3zLiUwg9M30GmG.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Giuseppe Pambieri</name>
+        <role>Humphrey Van Weyden</role>
+        <order>1</order>
+        <thumb>http://image.tmdb.org/t/p/original/nCnTkRe4PjsVbHYdHVPaSZpmFv6.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Barbara Bach</name>
+        <role>Maud Brewster</role>
+        <order>2</order>
+        <thumb>http://image.tmdb.org/t/p/original/vatmATSQfdi1JFu6g2VImlS7GQb.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Rik Battaglia</name>
+        <role>Johnson</role>
+        <order>3</order>
+        <thumb>http://image.tmdb.org/t/p/original/brWak7RZkaukSHam1C6BuwOAG2z.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Pino Ferrara</name>
+        <role>Concime</role>
+        <order>4</order>
+        <thumb>http://image.tmdb.org/t/p/original/7BwvSecwmnm8jcerNgtXf9rCAmD.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Luciano Pigozzi</name>
+        <role>Cookie</role>
+        <order>5</order>
+        <thumb>http://image.tmdb.org/t/p/original/5PTtLdknAOIPHinNC1C34oh0sFx.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Lars Bloch</name>
+        <role>Eriksen</role>
+        <order>6</order>
+        <thumb>http://image.tmdb.org/t/p/original/kgQQaXuiz4MDXGTMmRyiWddTnYB.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Maurice Poli</name>
+        <role>Lewis</role>
+        <order>7</order>
+        <thumb>http://image.tmdb.org/t/p/original/zJ3Jezv8fbCXhUPbeY4PZ7El3rv.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Nello Pazzafini</name>
+        <role>Hoofty Hoofty</role>
+        <order>8</order>
+        <thumb>http://image.tmdb.org/t/p/original/347gRUcQ55tELUB6KKDaHtANjBG.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Renato Baldini</name>
+        <role>Brutus</role>
+        <order>9</order>
+        <thumb>http://image.tmdb.org/t/p/original/uCLD6wstnzJwO1jny07HA6ymlnW.jpg</thumb>
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2023-06-28 19:46:57</dateadded>
+    <nfo_updated>2026-04-27</nfo_updated>
+    <plot_sim_score>1.0000</plot_sim_score>
+    <plot_sim_score_date>2026-04-11</plot_sim_score_date>
+    <nfostatus>Check nfo file (year_difference=4 plot_sim=1.0000)</nfostatus>
+</movie>

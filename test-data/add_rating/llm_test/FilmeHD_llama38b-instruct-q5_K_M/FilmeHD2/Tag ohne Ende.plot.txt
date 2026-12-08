@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:23 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Leutnant Benson führt eine kleine Patrouille in Korea. Benson ist menschlich, intelligent, mutig, ein wirklich guter Offizier. Dann taucht ein Jeep auf, mit dem brutalen, grinsenden Sergeant Montana als Fahrer; neben ihm sitzt ein schweigsamer, völlig weggetretener Oberst, den der Sergeant anzubeten scheint: Er steckt ihm die Zigaretten an, kümmert sich um sein Äußeres, verwöhnt ihn, passt auf ihn auf. Der Oberst verharrt den ganzen Film hindurch in seiner Lethargie, und so dreht sich der Film um die beiden anderen Charaktere, die beiden Soldatentypen, den intelligenten, gesetzten, logischen Leutnant und den instinktiveren, aber auch überlegeneren, weil mit der Gegend besser vertrauten Sergeant, der losballert, wenn sich nur ein Grashalm bewegt. Gefangene machen, davon will er nichts hören. Der Film endet nüchtern: Drei Überlebende, ringsherum Leichen und ein paar nutzlose Tapferkeitsorden.
+______
+
+TXT:
+gegen ende des koreakrieges (1953) wird ein zug amerikanischer infanteriesoldaten von seinem hauptquartier abgeschnitten. der versuch, sich zur nächsten einheit durch kommunistisch besetztes gebiet durchzuschlagen, endet in einem todesmarsch.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 1956
+nfo_year: 1957
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm USA 1956 (Men in War)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america

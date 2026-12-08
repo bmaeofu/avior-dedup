@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Glück auf Brasilianisch</title>
+  <originaltitle>Glück auf Brasilianisch</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>5.800000</value>
+      <votes>5</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>6.000000</value>
+      <votes>50</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der ehrgeizige Unternehmensberater und alleinerziehende Vater Edgar Strack versucht verzweifelt, familiäre und berufliche Anforderungen unter einen Hut zu bringen. Allein: Es gelingt ihm nicht. Seine drei heranwachsenden Kinder sind frustriert, seine neue Freundin Barbara beschwert sich, in der Firma wird er von einem Konkurrenten hintergangen. In seiner Not engagiert Edgar die temperamentvolle Dolmetscherin Ana, die er gerade eben noch als Kollegin gefeuert hatte, als neues Kindermädchen. Und siehe da: Plötzlich läuft alles wieder wie am Schnürchen. Wenn sich nicht zwischen Edgar und Ana ungeahnte Gefühle einschleichen würden.</plot>
+  <tagline />
+  <runtime>104</runtime>
+  <mpaa>Rated</mpaa>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/9vh0BM7XPeY10pzTh8Chzo4t4T.jpg">https://image.tmdb.org/t/p/original/9vh0BM7XPeY10pzTh8Chzo4t4T.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/1g3diaCaBDHt5q049nMfM2TQWrB.jpg">https://image.tmdb.org/t/p/original/1g3diaCaBDHt5q049nMfM2TQWrB.jpg</thumb>
+  </fanart>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt2103185</id>
+  <uniqueid type="unknown" default="true">tt2103185</uniqueid>
+  <uniqueid type="imdb" default="true">tt2103185</uniqueid>
+  <uniqueid type="tmdb">355427</uniqueid>
+  <genre>Komödie</genre>
+  <country>Germany</country>
+  <credits>Thomas Hernadi</credits>
+  <director>Dietmar Klein</director>
+  <year>2011</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Mitteldeutscher Rundfunk (MDR)</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6298</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Markus Knüfken</name>
+    <role />
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/xV7WUZEEt55oZ6EqMLQHsvSZLOq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Carolina Vera</name>
+    <role />
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/wx5bckwuYqZIUQmFUAN0D8prAsp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Simone Hanselmann</name>
+    <role />
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/sO9eOpfsUbdkOr4ufUnHv1UJJ9s.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sven Martinek</name>
+    <role />
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTUyNjM5MTc3N15BMl5BanBnXkFtZTYwMDE0MzAz._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Andrea Eckert</name>
+    <role />
+    <order>5</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2012-07-03 20:24:52</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

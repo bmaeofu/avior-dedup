@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:19 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Ein Blick reicht: Als Georgie zum ersten Mal Lu gegenübersteht, setzt ihr Herzschlag aus. Der junge Fremde strahlt etwas Geheimnisvolles, Rebellisches aus, dem sie sich nicht entziehen kann. Anfangs wehrt sich Lu noch gegen das prickelnde Knistern, dann ist es auch um ihn geschehen - obwohl er weiß, dass ihre Affäre Konsequenzen haben wird. Denn nicht nur ist Georgie die Frau des herrischen Jim Buckridge, dem reichsten Fischer an der Westküste, es sind auch seine Gewässer, in denen Lu schwarz fischt. Um die unvermeidbare Eskalation zu verhindern, flieht Lu eines Tages auf eine entlegene Insel.
+______
+
+TXT:
+als georgie lu gegenübersteht, setzt ihr herzschlag aus. anfangs wehrt sich lu noch gegen das prickelnde knistern, dann ist es auch um ihn geschehen, obwohl er weiß, dass ihre affäre konsequenzen haben wird. denn georgie lebt mit dem reichsten fischer an der australischen westküste zusammen, und lu fischt heimlich in dessen gewässern.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 2019
+nfo_year: 2020
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Albanien/USA 2019 (Dirt Music)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:albanien, united states of america

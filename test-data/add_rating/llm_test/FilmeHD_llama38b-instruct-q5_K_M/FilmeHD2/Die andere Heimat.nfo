@@ -1,0 +1,681 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die andere Heimat - Chronik einer Sehnsucht</title>
+  <originaltitle>Die andere Heimat - Chronik einer Sehnsucht</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10" default="true">
+      <value>7.800000</value>
+      <votes>54</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Als in der Mitte des 19. Jahrhunderts Hungersnöte, Armut und Willkürherrschaft die Menschen niederdrücken, wandern hunderttausende Deutsche ins ferne Südamerika aus. Auch Jakob aus dem Hunsrückdorf Schabbach erkennt, dass nur Träume ihn retten können. Er liest jedes Buch, dessen er habhaft werden kann, entwirft Pläne für Abenteuer in den Wäldern Brasiliens und beschreibt seinen Aufbruch aus dem Hunsrück in einem erstaunlichen Tagebuch, das nicht nur seine Geschichte und seine Gedanken wiedergibt, sondern das Lebensbild einer ganzen Zeit.</plot>
+  <tagline />
+  <runtime>221</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/5qGK64ZlGylE6IcVM7KWrZnvms9.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/tbxZtYdVy6N452R54pjTkIzXUc9.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/cc4Oiyd749AZMlwhcD3tXc3vMC7.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/2IVOUbG8pyLT1MSVM8JxyiDWwxL.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/7u3TVOsBCpmLUESOYPaUMVZw4Ja.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/eJXPb33NrlC2qBOH5VYBLAhFDLg.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/qJuDMxBrrETstYpIfkBIyTZk9Z7.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/aIgtT1WQaLnFmhEZGtfotYv9YY0.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/jxuhSQ7glNSAn5zYXV0fVNyQlji.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/1Y3pnuqQXEyYtLq9FP8tROOQBDa.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/jQMQG1cG2zEw74Lomi3gyqvQMm9.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/fo2VdwGDl7KL2lQytIUhMfxhPlM.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/pSXGS5q0XQpm8rRqPDnvu16tq7g.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/aKR68bw9mGoiZMIaujQlOVzKg2X.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/clSdL03izVvlYFzCBfXIVMv0NZb.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/rmWuOQ4HRHqepDXNP5vq46QFxp1.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/ijb9ZM8AZC2dAtBLcjeNwSPg92B.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/q7qAjSb08IfdE6va2UcD3R8yH9J.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/hOvol4GZkvP0gwJHURTNds5WIRf.jpg</thumb>
+  <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/pTTrf0XBDUBuRXGb55ICPHpM4p.png</thumb>
+  <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/qC8u8yXfmDPQewh1XSxFp7vcF6e.png</thumb>
+  <fanart>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/1Y3pnuqQXEyYtLq9FP8tROOQBDa.jpg">https://image.tmdb.org/t/p/original/1Y3pnuqQXEyYtLq9FP8tROOQBDa.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/jQMQG1cG2zEw74Lomi3gyqvQMm9.jpg">https://image.tmdb.org/t/p/original/jQMQG1cG2zEw74Lomi3gyqvQMm9.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/fo2VdwGDl7KL2lQytIUhMfxhPlM.jpg">https://image.tmdb.org/t/p/original/fo2VdwGDl7KL2lQytIUhMfxhPlM.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/pSXGS5q0XQpm8rRqPDnvu16tq7g.jpg">https://image.tmdb.org/t/p/original/pSXGS5q0XQpm8rRqPDnvu16tq7g.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/aKR68bw9mGoiZMIaujQlOVzKg2X.jpg">https://image.tmdb.org/t/p/original/aKR68bw9mGoiZMIaujQlOVzKg2X.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/clSdL03izVvlYFzCBfXIVMv0NZb.jpg">https://image.tmdb.org/t/p/original/clSdL03izVvlYFzCBfXIVMv0NZb.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/rmWuOQ4HRHqepDXNP5vq46QFxp1.jpg">https://image.tmdb.org/t/p/original/rmWuOQ4HRHqepDXNP5vq46QFxp1.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/ijb9ZM8AZC2dAtBLcjeNwSPg92B.jpg">https://image.tmdb.org/t/p/original/ijb9ZM8AZC2dAtBLcjeNwSPg92B.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/q7qAjSb08IfdE6va2UcD3R8yH9J.jpg">https://image.tmdb.org/t/p/original/q7qAjSb08IfdE6va2UcD3R8yH9J.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/hOvol4GZkvP0gwJHURTNds5WIRf.jpg">https://image.tmdb.org/t/p/original/hOvol4GZkvP0gwJHURTNds5WIRf.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 6</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>215740</id>
+  <uniqueid type="imdb">tt1998204</uniqueid>
+  <uniqueid type="tmdb" default="true">215740</uniqueid>
+  <genre>Drama</genre>
+  <genre>Historie</genre>
+  <country>Germany</country>
+  <country>France</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Gert Heidenreich</credits>
+  <credits>Edgar Reitz</credits>
+  <director>Edgar Reitz</director>
+  <premiered>2013-10-03</premiered>
+  <year>2013</year>
+  <status />
+  <code />
+  <aired />
+  <studio>ERF</studio>
+  <studio>Edgar Reitz Filmproduktion</studio>
+  <trailer>plugin://plugin.video.youtube/play/?video_id=qHwnxDoHLn8</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>2.199310</aspect>
+        <width>1280</width>
+        <height>582</height>
+        <durationinseconds>13313</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Jan Dieter Schneider</name>
+    <role>Jakob Simon</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/yKQTvOjumMzV2Ytw3qHmb5Wo82S.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Antonia Bill</name>
+    <role>Jettchen Niem</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/8XvLqvPJxtI0gRplakSFLMxJWVP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maximilian Scheidt</name>
+    <role>Gustav Simon</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/2PYXUpyDZ3PLxFAsQo2Z8572KGw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marita Breuer</name>
+    <role>Margarethe Simon</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/dv6jHPrXhbJU20kgvIarAsT86Lm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rüdiger Kriese</name>
+    <role>Johann Simon</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/u51aMcR2IX95MNk5M868nKLPYz1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Philine Lembeck</name>
+    <role>Florinchen Morsch</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/rWkSgwXRAEg8QZRzbaEBhxtHM01.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mélanie Fouché</name>
+    <role>Lena Zeitz</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/r10OUtThgDZkzV5GHyg47L8SNKm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eva Zeidler</name>
+    <role>Hedwig Simon</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/4bf35SdVByZRuLy1NUUvFSw2KXx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Reinhard Paulus</name>
+    <role>Unkel</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Barbara Philipp</name>
+    <role>Frau Niem</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/oWU8aLNm9i4i0uAitcMblLnYvXE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christoph Luser</name>
+    <role>Franz Olm</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/qkKfzVbdcgzNBNUB1U5RpCXEtIk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rainer Kühn</name>
+    <role>Dr. Zwirner</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Andreas Külzer</name>
+    <role>Pfarrer Wiegand</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Julia Prochnow</name>
+    <role>Hebamme Sophie</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Martin Haberscheidt</name>
+    <role>Fürchtegott Niem</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kathy Becker</name>
+    <role>Wirtin</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dettmer Fischbeck</name>
+    <role>Nachbar Nauert</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Klaus Meininger</name>
+    <role>Lehrer</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jan Peter Nowak</name>
+    <role>Morsch-Bruder</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Johannes Grosse</name>
+    <role>Morsch-Bruder</role>
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Konstantin Buchholz</name>
+    <role>Junger Baron</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Martin Schleimer</name>
+    <role>Walter Zeitz</role>
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Zoé Wolf</name>
+    <role>Margotchen</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Werner Klockner</name>
+    <role>Gastwirt</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jeroen Perceval</name>
+    <role>Auswanderungswerber</role>
+    <order>24</order>
+    <thumb>https://image.tmdb.org/t/p/original/5qDLRP3DLFsEBZ6ZOUUSE1zsESX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jürgen Thelen</name>
+    <role>Auswanderungswerber</role>
+    <order>25</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Annette Grings-Doffing</name>
+    <role>Nachbarin</role>
+    <order>26</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Astrid Roth</name>
+    <role>Nachbarin</role>
+    <order>27</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Benjamin Krämer</name>
+    <role>Schellenmann</role>
+    <order>28</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Werner Herzog</name>
+    <role>Alexander von Humboldt</role>
+    <order>29</order>
+    <thumb>https://image.tmdb.org/t/p/original/qKlz1oM482Xf0jTPfLiR6qXlLYK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Arnold Haackmann</name>
+    <role />
+    <order>30</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Claudia Michel</name>
+    <role />
+    <order>31</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Helma Hammen</name>
+    <role />
+    <order>32</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ernst Hammen</name>
+    <role />
+    <order>33</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kurt Hammen</name>
+    <role />
+    <order>34</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Bernd Hammen</name>
+    <role />
+    <order>35</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Hotte Schneider</name>
+    <role />
+    <order>36</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Leo Müller</name>
+    <role />
+    <order>37</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nikolai Eberth</name>
+    <role />
+    <order>38</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Toni Ott</name>
+    <role />
+    <order>39</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ben Taye</name>
+    <role />
+    <order>40</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Michael Kessler</name>
+    <role />
+    <order>41</order>
+    <thumb>https://image.tmdb.org/t/p/original/sh4ANkKoIHgmHtkKQbJvF8y0Fjq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Albert Müller</name>
+    <role />
+    <order>42</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Thomas Assmann</name>
+    <role />
+    <order>43</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Simon Kaiser</name>
+    <role />
+    <order>44</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Guido Kaufmann</name>
+    <role />
+    <order>45</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Siegfried v. Gemünden</name>
+    <role />
+    <order>46</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gerd Dahlheimer</name>
+    <role />
+    <order>47</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anni Koop</name>
+    <role />
+    <order>48</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Achim Schönfeld</name>
+    <role />
+    <order>49</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gerhard Müller</name>
+    <role />
+    <order>50</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Michaela Schmitt</name>
+    <role />
+    <order>51</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mario Wagner</name>
+    <role />
+    <order>52</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dieter Neef</name>
+    <role />
+    <order>53</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Horst Gewehr-Neuls</name>
+    <role />
+    <order>54</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Edgar Zerfass</name>
+    <role />
+    <order>55</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Christian Pullig</name>
+    <role />
+    <order>56</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Felix Fischbeck</name>
+    <role />
+    <order>57</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Michaela Janser</name>
+    <role />
+    <order>58</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tanja Schmitt</name>
+    <role />
+    <order>59</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Saskia Lampmann</name>
+    <role />
+    <order>60</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Atschy der Zauberer</name>
+    <role />
+    <order>61</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Arno Georg</name>
+    <role />
+    <order>62</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kurt Hoffmann</name>
+    <role />
+    <order>63</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Michael Berres</name>
+    <role />
+    <order>64</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Markus Boor</name>
+    <role />
+    <order>65</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dominik Reichert</name>
+    <role />
+    <order>66</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Maik Roth</name>
+    <role />
+    <order>67</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>David Schneck</name>
+    <role />
+    <order>68</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jonas Schneck</name>
+    <role />
+    <order>69</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dominik Schneck</name>
+    <role />
+    <order>70</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Iris Kossmann</name>
+    <role />
+    <order>71</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Günter Wies</name>
+    <role />
+    <order>72</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alexander Reiff</name>
+    <role />
+    <order>73</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Heinz Weckmüller</name>
+    <role />
+    <order>74</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Salome Kammer</name>
+    <role />
+    <order>75</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mara Pougin</name>
+    <role />
+    <order>76</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anna Lena Peltz</name>
+    <role />
+    <order>77</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Michelle Roth</name>
+    <role />
+    <order>78</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Luca Schmitt</name>
+    <role />
+    <order>79</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Paul Schmitt</name>
+    <role />
+    <order>80</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alina Schmitt</name>
+    <role />
+    <order>81</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jasmin Schmitt</name>
+    <role />
+    <order>82</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anatol Schuster</name>
+    <role />
+    <order>83</order>
+    <thumb>https://image.tmdb.org/t/p/original/4u7Tf9epvwQmver0hJuhQmGjm2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marcel Michel</name>
+    <role />
+    <order>84</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sean Samu Korth</name>
+    <role />
+    <order>85</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nikki Hentschel</name>
+    <role />
+    <order>86</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alke Winterhalter</name>
+    <role />
+    <order>87</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Emma Batz</name>
+    <role />
+    <order>88</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Clara Batz</name>
+    <role />
+    <order>89</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jonas Grings-Doffing</name>
+    <role />
+    <order>90</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Matthis Grings-Doffing</name>
+    <role />
+    <order>91</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Benjamin Grings-Doffing</name>
+    <role />
+    <order>92</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Simon Grings-Doffing</name>
+    <role />
+    <order>93</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sarah Bast</name>
+    <role />
+    <order>94</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-18 19:31:04</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

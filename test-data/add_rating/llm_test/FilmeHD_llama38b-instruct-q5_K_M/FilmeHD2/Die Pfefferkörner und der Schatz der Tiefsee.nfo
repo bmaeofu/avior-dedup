@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Pfefferkörner und der Schatz der Tiefsee</title>
+  <originaltitle>Die Pfefferkörner und der Schatz der Tiefsee</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.000000</value>
+      <votes>84</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.300000</value>
+      <votes>8</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Kaum hat Jaswinder, die Mutter von Alices Freund Tarun einen Weg zur Plastikvermeidung entdeckt, wird diese überfallen und die Unterlagen darüber, die darüber hinaus noch streng geheim sind, entwendet. Kurz darauf verschwindet auch sie spurlos. Alice macht sich als verbliebenes Pfefferkorn auf die Suche nach Hinweisen und stößt dabei auf Giftmüllunternehmen, die um jeden Preis eine Veröffentlichung der Unterlagen verhindern wollen. Werden sie Alice zu Jaswinder führen...?</plot>
+  <tagline />
+  <runtime>94</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/tOCwgKEa0n4XlnH7Y69tgOLAevF.jpg">https://image.tmdb.org/t/p/original/tOCwgKEa0n4XlnH7Y69tgOLAevF.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/uNn3uyqwvNpfolB9HKl8A7j9Voz.jpg">https://image.tmdb.org/t/p/original/uNn3uyqwvNpfolB9HKl8A7j9Voz.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/o6TifB6vXXCnXnmFXqzIEjq4ALx.jpg">https://image.tmdb.org/t/p/original/o6TifB6vXXCnXnmFXqzIEjq4ALx.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/zOcMNncSWBVmMIlpOssd2bKK4g9.jpg">https://image.tmdb.org/t/p/original/zOcMNncSWBVmMIlpOssd2bKK4g9.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 6</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt11300452</id>
+  <uniqueid type="imdb" default="true">tt11300452</uniqueid>
+  <uniqueid type="tmdb">698420</uniqueid>
+  <genre>Abenteuer</genre>
+  <genre>Familie</genre>
+  <country>Germany</country>
+  <set>
+    <name>Die Pfefferkörner Collection</name>
+  </set>
+  <credits>Dirk Ahner</credits>
+  <director>Christian Theede</director>
+  <premiered>2021-09-30</premiered>
+  <year>2021</year>
+  <status />
+  <code />
+  <aired />
+  <studio>NDR</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=WNf-9cgkji4</trailer>
+  <actor>
+    <name>Caspar Fischer Ortman</name>
+    <role>Tarun</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/cgEF6eW2PTfpMJ6cX6dEItUOas0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Leander Pütz</name>
+    <role>Johnny</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/mbWYVEIrTNCBX5r6brsaumAgCYg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emilia Flint</name>
+    <role>Alice</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/7lrV2vxzm0sOrGUa5Vg6ak99pXf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Charlotte Martz</name>
+    <role>Clarissa</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/l9XwF8HG5KOAPXxkEb1kFYZx2KB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Linda Madita</name>
+    <role>Hanna</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/xNtpqtKHpW520Ur46I5NZyXsat6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Meriam Abbas</name>
+    <role>Jaswinder</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/9MnOInv4SpPU2y7lz4BhK8h4B4Y.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Badasar Colbiyik</name>
+    <role>Captain</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Max Riemelt</name>
+    <role>Oliver</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/y3w5MgRPOD9M1gsBcbmylNAOi4F.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sonja Gerhardt</name>
+    <role>Patrizia</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/mfhX34ChdMdV2FSff4mHaKOSs6y.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Heino Ferch</name>
+    <role>Robert Fleckmann</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/orqYafNbzIezRcRDSE8gdxOUGqk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anna Böttcher</name>
+    <role>Gertrud Silber</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/63SoWC9M4ypoJC2XKX5u1cixWQ9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Inga Busch</name>
+    <role />
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/zZIQkzz39WcuuXOmfoBJwdt5qg0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Bredin</name>
+    <role>Wagner</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/xtlq8um74buz4apunl5jQbtYo2o.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jens Münchow</name>
+    <role>Borklund</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/c3ENXRcyzGCIHCWXwHyFqF4rTCA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mo Bahla</name>
+    <role>Scientist</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jonas Berg</name>
+    <role>James</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-09-19 19:36:25</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>14.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

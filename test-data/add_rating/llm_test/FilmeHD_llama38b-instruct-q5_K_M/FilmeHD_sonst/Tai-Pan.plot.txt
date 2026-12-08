@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:21 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+The film begins following the British victory of the first Opium War and the seizure of Hong Kong. Although the island is largely uninhabited and the terrain unfriendly, it has a large port that both the British government and various trading companies believe will be useful for the import of merchandise to be traded on mainland China, a highly lucrative market.
+______
+
+TXT:
+der geschäftsmann dirk struan gründet in hongkong eine neue handelsniederlassung. mit seiner firma wird er bald zum einflussreichsten europäer im fernen osten. jedoch gerät er immer wieder mit skrupellosen geschäftsleuten aneinander.
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.8846
+txt_year: 1986
+nfo_year: 1986
+year_diff: 0.0
+file_type: log
+recognized_meta_line: Spielfilm USA 1986
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america

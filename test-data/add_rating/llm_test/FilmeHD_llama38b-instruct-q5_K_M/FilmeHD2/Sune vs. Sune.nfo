@@ -1,0 +1,166 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Sune vs. Sune</title>
+  <originaltitle>Sune vs Sune</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.600000</value>
+      <votes>696</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.300000</value>
+      <votes>11</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>"Sune, lass uns das Hovercraft nehmen." - "Du weißt, dass das nicht wirklich fliegt?" - "Ja klar. Ich bin ein Kind, ich bin nicht irre." Mit gezogenen Schwertern und mächtigen Laser-Kanonen zieht Sune mit seinem jüngeren Bruder und seiner besten Freundin Sophie in epische Fantasieschlachten. Doch am Ende der Sommerferien erwarten den Zehnjährigen neue Realitäten. Ein neuer Mitschüler fordert ihn heraus - sein Name ist ebenfalls Sune. Mit Erschrecken muss der erste Sune feststellen, dass der Neue äußerst gut bei seinen Klassenkamerad*innen ankommt. Aus Angst, Sophie an ihn zu verlieren, versucht Sune, sich neu zu erfinden, und bringt damit sein ganzes Umfeld durcheinander. Voller Humor und fantasievoller Einfälle erzählt der Regisseur Jon Holmberg von der Angst, nicht zu genügen, und von den schrägen, doch menschlichen Verhaltensweisen, die sich daraus ergeben.</plot>
+  <tagline />
+  <runtime>85</runtime>
+  <thumb aspect="set.fanart" preview="https://image.tmdb.org/t/p/w500/wBeZ1GCQdjgjcp1tiwGGn2XL41c.jpg">https://image.tmdb.org/t/p/original/wBeZ1GCQdjgjcp1tiwGGn2XL41c.jpg</thumb>
+  <thumb aspect="set.fanart" preview="https://image.tmdb.org/t/p/w500/m3AHM5tws0AO4OBf2cbIlRFUxwq.jpg">https://image.tmdb.org/t/p/original/m3AHM5tws0AO4OBf2cbIlRFUxwq.jpg</thumb>
+  <thumb aspect="set.fanart" preview="https://image.tmdb.org/t/p/w500/wWqYNN0nb9s6BADDyin73eRWy3s.jpg">https://image.tmdb.org/t/p/original/wWqYNN0nb9s6BADDyin73eRWy3s.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/hMr2Ez09WQ2qwY0vfsAlbZNTlX0.jpg">https://image.tmdb.org/t/p/original/hMr2Ez09WQ2qwY0vfsAlbZNTlX0.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/7YQN1ZZWMETdmKWVzjP6OJerQie.jpg">https://image.tmdb.org/t/p/original/7YQN1ZZWMETdmKWVzjP6OJerQie.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 6</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt7474512</id>
+  <uniqueid type="imdb" default="true">tt7474512</uniqueid>
+  <uniqueid type="tmdb">560694</uniqueid>
+  <genre>Familie</genre>
+  <genre>Komödie</genre>
+  <genre>Fantasy</genre>
+  <country>Sweden</country>
+  <set>
+    <name>Sune (samling)</name>
+  </set>
+  <credits>Jon Holmberg</credits>
+  <credits>Daniella Mendel-Enk</credits>
+  <credits>Sara Young</credits>
+  <director>Jon Holmberg</director>
+  <premiered>2018-11-30</premiered>
+  <year>2018</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Nordisk Film</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5138</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Elis Gerdt</name>
+    <role>Sune</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/bH8HLhfB9m3WAzGUCjwuJ836Rxa.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Baxter Renman</name>
+    <role>Håkan</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tea Stjärne</name>
+    <role>Anna</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/kC9guHivHY0KwWhxuQDcI3WFrva.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Fredrik Hallgren</name>
+    <role>Rudolf</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/yJj04SlKHygM4oAc31ULTOnOik.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sissela Benn</name>
+    <role>Karin</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/6u7v0IJNAl0VuAyhkyhNLXDG6yp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lily Wahlsteen</name>
+    <role>Sofie</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>John Österlund</name>
+    <role>The New Sune</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marie Robertson</name>
+    <role>Gabbi</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/6b6eHB2aTLikc36tsGXSuxrDUI7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Shima Niavarani</name>
+    <role>Mia</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/3AWiWlk2UqOguRQPar8fdgI11YG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gunilla Nyroos</name>
+    <role>Kerstin</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/zPK6AjXrHHaHjocSaeL9ppn94MC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joakim Sikberg</name>
+    <role>The Conscience</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>William Spetz</name>
+    <role>Dan</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/v1VdXJkS8wbzgpPycTw3PVfx4w7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pamela Cortes Bruna</name>
+    <role>A Mom</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/kephk8USiiUrCVRGEDhsADKLzIO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anders Eriksson</name>
+    <role>Car Salesman</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/jVJlAgZrB4IKzOiDfgTcBkJD31K.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-09-09 01:08:08</dateadded>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.61</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

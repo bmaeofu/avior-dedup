@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Das verbotene Zimmer</title>
+  <originaltitle>Forbidden Secrets</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.900000</value>
+      <votes>570</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>1.000000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Als Kind muss die kleine Alexandra den Mord an ihrer Tante Judith mit ansehen und hält in ihrer Erinnerung ihre geistesgestörte Mutter für die Täterin. Traumatisiert durch dieses Erlebnis wird sie jahrelang von dem Psychiater und Freund der Familie, Dr. Sam Bradburn, betreut. Nach der Scheidung von ihrem Mann Dan zieht Alexandra als erwachsene Frau ins Haus ihrer Kindheit, ein luxuriöses Stadthaus in der New Yorker Eastside. Sofort beginnen sie die Bilder der Vergangenheit von Neuem zu bedrängen, sie lässt sich wieder von Sam behandeln und bittet ihre Freundin Gina zu ihr zu ziehen. Zudem lernt sie den sympathischen Mike kennen, der sich als der Arzt ihrer Mutter entpuppt und Alexandra zu einem Treffen mit ihr in der geschlossenen Anstalt verhilft. Sie will unbedingt herausfinden, was damals wirklich passiert ist, doch ihre Mutter reagiert panisch und nimmt sich nach ihrem Besuch das Leben ...</plot>
+  <tagline />
+  <runtime>84</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/9CjIxzViY9Q1bwf5YMbrcg5Z1lo.jpg">http://image.tmdb.org/t/p/original/9CjIxzViY9Q1bwf5YMbrcg5Z1lo.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/9CjIxzViY9Q1bwf5YMbrcg5Z1lo.jpg">http://image.tmdb.org/t/p/original/9CjIxzViY9Q1bwf5YMbrcg5Z1lo.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/p4zaGXZz0PFjNKquFFY31HP1U7I.jpg">http://image.tmdb.org/t/p/original/p4zaGXZz0PFjNKquFFY31HP1U7I.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0455447</id>
+  <uniqueid type="imdb" default="true">tt0455447</uniqueid>
+  <genre>Thriller</genre>
+  <country>Canada</country>
+  <credits>Karen Craig</credits>
+  <director>Richard Roy</director>
+  <year>2005</year>
+  <uniqueid type="tmdb">86366</uniqueid>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5090</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Kristy Swanson</name>
+    <role>Alexandra Kent Lambeth</role>
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNzk5NTE4YWUtYzA4NS00N2E2LThhMDAtYjBjODFiM2M1Y2M1XkEyXkFqcGdeQXVyMTkzMDczNzA@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Keeley</name>
+    <role>Mike Stanheight</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Christopher Bondy</name>
+    <role>Sam Bradburn</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Charles Powell</name>
+    <role>Dan Lambeth</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marianne Farley</name>
+    <role>Gina Matthews</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/b1S4Oe2a6CycMGpx0qgaZkr8yQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jude Beny</name>
+    <role>Evelyn Kent</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2012-06-21 08:44:56</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

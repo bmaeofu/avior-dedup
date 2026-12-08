@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:12 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+In einer Zeit zunehmender Verunsicherung sieht der 19-jährige Karl Koch die Welt um sich herum in Unordnung. Karls Begabung, sich in globale Datennetze einzulinken, und sein unerschütterlicher Glaube an die Gerechtigkeit treiben ihn in die Arme des KGB. Abhängig von Pillen und Koks leidet er zunehmend unter Wahnvorstellungen. Die Mächte des Bösen scheinen schon weltweit vernetzt, während Karl und seine Freunde noch an der Langsamkeit ihrer Heimcomputer verzweifeln. Die Grenzen zwischen Tag und Nacht verschwimmen. Karl verliert auf seiner tragischen Odyssee die Kontrolle über sein Leben. Als das Vertrauen zu David, seinem besten Freund, zerbricht, ist Karl auf sich allein gestellt.
+______
+
+TXT:
+in den 1980er jahren wurde eine gruppe junger westdeutscher computerhacker wegen spionagetätigkeiten für den sowjetischen geheimdienst kgb verhaftet. anlässlich des 'tags der internationalen computersicherheit' am 30.11.22 zeigt one die verfilmung dieser geschehnisse und über das leben des mitbegründers dieser hackerbande aus hannover, karl koch.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 1998
+nfo_year: 1998
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 1998
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

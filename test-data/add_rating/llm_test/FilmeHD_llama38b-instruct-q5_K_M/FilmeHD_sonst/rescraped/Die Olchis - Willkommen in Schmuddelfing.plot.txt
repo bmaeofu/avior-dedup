@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:57 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Die Familie Olchi muss sich ein neues Zuhause suchen, aber sie fühlen sich nirgendwo wirklich willkommen. Sie stinken und sind für die meisten Menschen einfach ein bisschen zu olchig. Als Feuerstuhl, der Familiendrache, auf der Müllhalde der Kleinstadt Smuddelfing abstürzt, fühlen sich die Olchis sofort zu Hause. Und hier wollen sie auch bleiben.
+______
+
+TXT:
+deutschland 2020|auf der suche nach einer neuen bleibe landen die olchis auf der müllkippe von schmuddelfing. das ist für sie das perfekte zuhause, aber für die bewohner des ortes ein ärgernis.||darum will ein bauunternehmer dort ein wellnesscenter errichten. max, der sohn des bürgermeisters, und seine freundin lotta finden heraus, dass das projekt ein großer betrug ist. als die zukunft der olchis gefährdet ist, wehren sie sich zusammen mit den kindern.|darsteller:|trickfigur: - mit der stimme von:|max - leo amic|lotta - fanny stollhans|olchi mama - annemarie carpendale|olchi papa - wayne carpendale|olchi oma - monika müller-heusch|regie: toby genkel, jens møller|buch/autor: john chambers, toby genkel|schnitt: paulo jorge rodrigues marques, sascha wolff-täger, annette kiener|musik: andreas radzuweit|hd-produktion||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.0000
+txt_year: 2020
+nfo_year: 2021
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Deutschland 2020
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

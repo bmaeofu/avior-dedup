@@ -1,0 +1,241 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Gutland</title>
+  <originaltitle>Gutland</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.100000</value>
+      <votes>1120</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.500000</value>
+      <votes>20</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Nachdem Jens (Frederick Lau) in Deutschland an einem bewaffneten Überfall beteiligt war, flüchtet er in das kleine luxemburgische Dorf Schandelsmillen und hofft, hier als Saisonarbeiter untertauchen zu können. Zunächst will ihn niemand einstellen, zumal die Erntezeit beinahe vorbei ist. Doch als er in der Dorfkneipe die Bürgermeistertochter Lucy (Vicky Krieps) kennenlernt und die Nacht mit ihr verbringt, hat er am nächsten Morgen ein Jobangebot auf dem Tisch. Langsam lebt sich Jens in Schandelsmillen ein und auch seine Beziehung zu Lucy wird intensiver, doch die teils aufdringlich freundlichen Dorfbewohner hält er stets auf Abstand, immer in Sorge, seine finstere Vergangenheit könnte entdeckt werden. Doch bald stellt er fest, dass auch einige seiner Nachbarn ihre dunklen Geheimnisse haben…</plot>
+  <tagline>A surreal village noir</tagline>
+  <runtime>103</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/wPHfpE42CYVlBjZbq84zoATyAjp.jpg">https://image.tmdb.org/t/p/original/wPHfpE42CYVlBjZbq84zoATyAjp.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2jYfYrarEQwBPK2x0h7uhhnLMLI.jpg">https://image.tmdb.org/t/p/original/2jYfYrarEQwBPK2x0h7uhhnLMLI.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/xYXYO7TU84M0YpcxcfINNAJTxej.jpg">https://image.tmdb.org/t/p/original/xYXYO7TU84M0YpcxcfINNAJTxej.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/8h1NcQpjnb6DVUZANXiSnTUHdHd.jpg">https://image.tmdb.org/t/p/original/8h1NcQpjnb6DVUZANXiSnTUHdHd.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/oCJ3emyxl7ynpZnIfI5Tc58Rnkr.jpg">https://image.tmdb.org/t/p/original/oCJ3emyxl7ynpZnIfI5Tc58Rnkr.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/4O9mZdhtQ6DvP3ifU1LpaYkqlBz.jpg">https://image.tmdb.org/t/p/original/4O9mZdhtQ6DvP3ifU1LpaYkqlBz.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt5455410</id>
+  <uniqueid type="imdb" default="true">tt5455410</uniqueid>
+  <uniqueid type="tmdb">434362</uniqueid>
+  <genre>Drama</genre>
+  <genre>Mystery</genre>
+  <genre>Thriller</genre>
+  <country>Belgium</country>
+  <credits>Govinda Van Maele</credits>
+  <director>Govinda Van Maele</director>
+  <premiered>2018-05-13</premiered>
+  <year>2018</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Centre du Cinéma et de l'Audiovisuel de la Fédération Wallonie-Bruxelles</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6182</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Frederick Lau</name>
+    <role>Jens Fauser</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/4ukrX8OPPsD06YMFoTL00uZrwa4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vicky Krieps</name>
+    <role>Lucy Loschetter</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/AdcQCdKeZTJ3TYNOzUEEnjTRdmA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gerdy Zint</name>
+    <role>Nikkel</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/jf7EXQhOWlAgxoEsWVO7Y2cgTyp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pit Bukowski</name>
+    <role>Marcel</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/h4nHsMTehfJvtdZENWy7g9dr7k3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marco Lorenzini</name>
+    <role>Jos Gierens</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Leo Folschette</name>
+    <role>Arno Kleyer</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Christiane Hoffmann</name>
+    <role>Irène Schlosser</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Martine Kohn</name>
+    <role>Fernande Loschetter</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Irina Blanaru</name>
+    <role>Irina Kleyer</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sandy Schott</name>
+    <role>Sandy</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Theo Lieser</name>
+    <role>Boris Loschetter</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Guy Schwickerath</name>
+    <role>Bernard Bruck</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Yvette Müller</name>
+    <role>Sylvie Clement</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sandro Pantanali</name>
+    <role>Sammy Kleyer</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Roger Origer</name>
+    <role>Henri Loschetter</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marcel Heintz</name>
+    <role>Marko Mangen</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jean Koch</name>
+    <role>Jean</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Pierette Heintz</name>
+    <role>Manon Gierens</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Arsène Streveler</name>
+    <role>Heng Clement</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nathalie Maas</name>
+    <role>Aline Wagner</role>
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Franco Ariete</name>
+    <role>Charel Schlosser</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gérard Blaschette</name>
+    <role>Hendrik Kleyer</role>
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marie-Louise Schaack</name>
+    <role>Josiane Wagner</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Davy Mertens</name>
+    <role>Helder Gonçalves</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nico Schlesser</name>
+    <role>Sven Hastert</role>
+    <order>24</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ismael Backes</name>
+    <role>Claude Wagner</role>
+    <order>25</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Paul Hoffmann</name>
+    <role>Frank Hastert</role>
+    <order>26</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-06-01 03:16:20</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:04:15</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

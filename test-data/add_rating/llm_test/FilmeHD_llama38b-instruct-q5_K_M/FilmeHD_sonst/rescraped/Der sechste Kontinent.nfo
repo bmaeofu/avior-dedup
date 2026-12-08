@@ -1,0 +1,141 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Der 6. Kontinent</title>
+  <originaltitle>At the Earth's Core</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>5.108000</value>
+      <votes>167</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>5.100000</value>
+      <votes>5861</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Beim Testlauf ihres Erdbohrers geraten die Wissenschaftler Dr. Perry und David Innes tief ins Erdinnere, wo sie auf eine unterirdischen Kontinent mit seltsamen Riesenpflanzen und prähistorischen Tieren stoßen. Zusammen mit anderen Menschen werden sie von menschenähnlichen Wesen gefangen und versklavt. Sie dienen den Mehas, großen Flugechsen, die die Menschen durch ihre hypnotischen Fähigkeiten kontrollieren. Unzufrieden mit der Situation zetteln die beiden Forscher einen Aufstand an...</plot>
+  <tagline>4,000 miles to the center of the Earth to a world within a world</tagline>
+  <runtime>86</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/nfPal3BpMOfhO9I2RG6srhX1DAT.jpg">http://image.tmdb.org/t/p/original/nfPal3BpMOfhO9I2RG6srhX1DAT.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/zcV9fldxQ8zjJqVU2b0hQ4Gnz0L.jpg">http://image.tmdb.org/t/p/original/zcV9fldxQ8zjJqVU2b0hQ4Gnz0L.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/rzIU5uPzTHB5miev9hrypjuTVgI.jpg">http://image.tmdb.org/t/p/original/rzIU5uPzTHB5miev9hrypjuTVgI.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/8fNU92anX75vG6gZ4tbWDK6yYox.jpg">http://image.tmdb.org/t/p/original/8fNU92anX75vG6gZ4tbWDK6yYox.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/mI1bKYFYoilTw2G1Zfj94KyiM7W.jpg">http://image.tmdb.org/t/p/original/mI1bKYFYoilTw2G1Zfj94KyiM7W.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <genre>Abenteuer</genre>
+  <uniqueid type="tmdb" default="true">26398</uniqueid>
+  <uniqueid type="imdb">tt0074157</uniqueid>
+  <genre>Fantasy</genre>
+  <genre>Science Fiction</genre>
+  <country>United Kingdom</country>
+  <country>United States of America</country>
+  <set>
+    <name>Caprona Collection</name>
+  </set>
+  <director>Kevin Connor</director>
+  <year>1976</year>
+  <status />
+  <code />
+  <aired />
+  <studio>American International Pictures (AIP)</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=4l7yuN5jrS8</trailer>
+  <premiered>1976-07-01</premiered>
+  <credits>Milton Subotsky</credits>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.567570</aspect>
+        <width>928</width>
+        <height>592</height>
+        <durationinseconds>5189</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>ger</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Doug McClure</name>
+    <role>David Innes</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/ptIQMQhw5h5Rra0gefzF8OfS2JF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Peter Cushing</name>
+    <role>Dr. Abner Perry</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/if5g03wn6uvHx7F6FxXHLebKc0q.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Caroline Munro</name>
+    <role>Princess Dia</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/k49eLZtSy9EE9rHn80tWHvgbucJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Cy Grant</name>
+    <role>Ra</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/8u9YmvAsTyYtuuTAJa6tFL4wUPV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Godfrey James</name>
+    <role>Ghak</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/a3ALsGOz9hYVVQkDJWRqogZBpmM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sean Lynch</name>
+    <role>Hoojah</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/iHbQyOWQcBZ6jU6Tk1JchqgEvD0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Keith Barron</name>
+    <role>Dowsett</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/5Ux1oJWCn0mm06Thwp3ay8KCvoh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Helen Gill</name>
+    <role>Maisie</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/pfgHVT2sEWPChIXQbYFQhkcEv91.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anthony Verner</name>
+    <role>Gadsby</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/cueIHzVloE8jfOmV3aRSiYUQnuH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robert Gillespie</name>
+    <role>Photographer</role>
+    <order>9</order>
+    <thumb>http://image.tmdb.org/t/p/original/uXRcoRtSi1k9MqRHYwDE2V5ATva.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2014-03-15 04:52:17</dateadded>
+  <videostatus>shorter:00:03:30</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_score>17.67</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

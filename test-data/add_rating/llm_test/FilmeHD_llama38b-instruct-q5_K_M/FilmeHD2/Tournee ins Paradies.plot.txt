@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:45 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der arbeitslose Lagerverwalter Erik tingelt mit der Gitarre durch Möbelhäuser, um Kunden in Kauflaune zu bringen. Einfache Aufgabe, wäre da nicht sein krimineller Bruder. Als dieser wieder im Knast sitzt, überredet der Freigänger Goldi doch ein Benefiz-Konzert für seinen Bruder im Knast zu veranstalten. Die Tournee ins Paradies beginnt.
+______
+
+TXT:
+nachdem seine firma pleitegegangen ist, tingelt hobby-musiker erik im auftrag einer möbelfirma durch einrichtungshäuser, um für deren produkte zu werben. eine leicht zu bewältigende aufgabe, wäre da nicht der kriminelle bruder, der sich einige möbel unter den nagel reißt und prompt erneut im knast landet. ||um rasch das notwendige geld für die kaution zusammenzubekommen, überredet der halbseidene freigänger goldi erik, eine benefiz-tour für den bruder zu veranstalten. die "tournee ins paradies" kann beginnen.||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.0000
+txt_year: 1999
+nfo_year: 1999
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 1999
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:32:47 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Als Joe eine neue Superbatterie erfindet, erregt sie die Aufmerksamkeit von Professor Polonium und ihrem vertrauenswürdigen, aber ziemlich dummen Handlanger Dr. Crumpton. Nachdem sie die neue Superbatterie gestohlen haben, inszeniert Dr. Crumpton eine Reihe von Unfällen im ganzen Dorf, damit der Professor einspringen und als Held den Tag retten kann. Norman ist verständlicherweise fasziniert und möchte genau so einen Anzug haben - zumal seine Norman-Man-Hose ein Loch hat....
+______
+
+TXT:
+geheimagent jake pond||norman dreht wieder einen spielfilm: die abenteuer des internationalen superspions jake pond. den stellt natürlich niemand anders dar als norman price! die stunts allerdings lässt er von james erledigen - seinem stunt-double. und weil das für ihn selbst so ungefährlich ist, hat sich norman dieses mal ein paar besonders spektakuläre und damit aber auch besonders gefährliche stunts einfallen lassen.|darsteller:|feuerwehrmann sam - clemens gerhard|hauptfeuerwehrmann steele - achim schülke|elvis - oliver böttcher|penny - simona pahl|norman - florian leroy|mandy - merete brettschneider|regie: gary andrews|buch/autor: tim bain|musik: david pickvance|hd-produktion||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.0000
+txt_year:None
+nfo_year: 2020
+file_type: txt
+recognized_meta_line: Geheimagent Jake Pond
+meta_line_present: True
+meta_line_contains_year: False
+recognized_txt_countries_canonical:None

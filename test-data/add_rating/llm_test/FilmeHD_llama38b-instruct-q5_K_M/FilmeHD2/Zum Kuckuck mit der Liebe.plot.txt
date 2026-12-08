@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:17 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+In 1967, fate on a North German dike miraculously brings together the Black Forest cuckoo clock maker Gottlieb Dobischauf with his chosen one Leonore. The two marry, start a family and open the first cuckoo clock factory in the North, which achieves considerable success with the company motto "punctuality, precision, perfection".
+______
+
+TXT:
+im jahre 1967 führt das schicksal an einem norddeutschen deich den schwarzwälder kuckucksuhrenbauer gottlieb dobisch auf wundersame weise mit seiner auserwählten leonore zusammen. die beiden heiraten, gründen eine familie und eröffnen die erste kuckucksuhrenfabrik des nordens, die durch das firmenmotto "pünktlichkeit, präzision, perfektion" zu beachtlichem erfolg gelangt.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.5000
+txt_year: 2012
+nfo_year: 2012
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2012
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

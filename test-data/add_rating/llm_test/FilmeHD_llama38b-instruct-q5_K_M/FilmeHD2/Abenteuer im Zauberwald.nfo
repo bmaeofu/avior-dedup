@@ -1,0 +1,293 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Abenteuer im Zauberwald</title>
+  <originaltitle>Морозко</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.500000</value>
+      <votes>4866</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.300000</value>
+      <votes>78</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>A fairy-tale about a conceited young man and a young woman with a tyrannical step-mother, who must overcome magical trials in order to be together.</outline>
+  <plot>Die wunderschöne, selbstlose Nastja wird zu Hause von ihrer bösen Stiefmutter nur schlecht behandelt. Als sie eines Tages auf den hübschen Ivan trifft, wird dieser jedoch wegen seines Egoismusses von einem Waldmännchen verhext. Nachdem er jedoch durch das Vollbringen einer guten Tat wieder entzaubert wird, macht er sich auf die Suche nach seiner geliebten Nastja, die mittlerweile von ihrer Stiefmutter im Walde ausgesetzt wurde. Verzweifelt um Hilfe rufend nimmt Ivan die Hilfe der bösen Hexe Baba Yaga in Anspruch, was sich jedoch als hinterlistiger Fehler erweist...</plot>
+  <tagline />
+  <runtime>76</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/8jHGPXFXL4COCIbZnbdJCkYMwLs.jpg">https://image.tmdb.org/t/p/original/8jHGPXFXL4COCIbZnbdJCkYMwLs.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/3QjPa0CYOpZIb9c9vvGmMxpuhag.jpg">https://image.tmdb.org/t/p/original/3QjPa0CYOpZIb9c9vvGmMxpuhag.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ak5GmNqjincrY2C317cprryDmmX.jpg">https://image.tmdb.org/t/p/original/ak5GmNqjincrY2C317cprryDmmX.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/uZgoc7whYgP6Mk1tgNo1f3U93M.jpg">https://image.tmdb.org/t/p/original/uZgoc7whYgP6Mk1tgNo1f3U93M.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2ECJUQEtUrraYJxjBlU3enElBP7.jpg">https://image.tmdb.org/t/p/original/2ECJUQEtUrraYJxjBlU3enElBP7.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/qbQadON1LAtoX26RzHBMFW5wMnG.jpg">https://image.tmdb.org/t/p/original/qbQadON1LAtoX26RzHBMFW5wMnG.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/9sNWD79OTtD4rQkaIb4Q2Xiq6K1.jpg">https://image.tmdb.org/t/p/original/9sNWD79OTtD4rQkaIb4Q2Xiq6K1.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/eXBhyWOQDPpz5ouJrFnx54uhFKM.jpg">https://image.tmdb.org/t/p/original/eXBhyWOQDPpz5ouJrFnx54uhFKM.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/cifj9KhJRUZpvNpqwhD2KtryJw0.jpg">https://image.tmdb.org/t/p/original/cifj9KhJRUZpvNpqwhD2KtryJw0.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/r5faPYlSBRLFnDNyBoxquCgA8o5.jpg">https://image.tmdb.org/t/p/original/r5faPYlSBRLFnDNyBoxquCgA8o5.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0058374</id>
+  <uniqueid type="imdb" default="true">tt0058374</uniqueid>
+  <uniqueid type="tmdb">20932</uniqueid>
+  <country>Soviet Union</country>
+  <credits>Nikolay Erdman</credits>
+  <credits>Mikhail Volpin</credits>
+  <director>Aleksandr Rou</director>
+  <premiered>1965-03-24</premiered>
+  <year>1965</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Gorky Film Studios</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=vQnU5nSReNA</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>4601</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Aleksandr Khvylya</name>
+    <role>Morozko</role>
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BOTQ1ODZkZDQtODYyNC00OThjLWEwZTgtOTQ2NDhkMmE3NDNmXkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Natalya Sedykh</name>
+    <role>Nastenka</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYmUzN2MyYmItZmFmOC00M2U2LTg2YWEtNTFhMGQwZGRiY2JlL2ltYWdlL2ltYWdlXkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eduard Izotov</name>
+    <role>Ivan</role>
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNzFiZWU0YTYtMzgyYS00MjhkLTgxYTgtNDk0YTI2YThjOWM1XkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Inna Churikova</name>
+    <role>Marfusha</role>
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZDZjZjI3NzktNjg2MS00NmE0LThiNzMtMTMxNDEzMDg4YjVhXkEyXkFqcGdeQXVyNjMwOTA1MDM@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pavel Pavlenko</name>
+    <role>Starik</role>
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMWUxMDczODYtNjNlNy00OTNhLWEzYjgtNWZlM2ZiYjFkZGI2XkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vera Altayskaya</name>
+    <role>Starukha-machekha</role>
+    <order>5</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYjE1NTNkOTMtNzEwMy00NmU5LWJlMTctNDJmN2YwNmU0YWNmXkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Georgiy Millyar</name>
+    <role>Baba-Yaga</role>
+    <order>6</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYWU0NzllOGQtZmE0My00NzliLWE4ZTMtNGZlNWFiMzQ5YzIwXkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mikhail Yanshin</name>
+    <role>Starichok-Borovichok</role>
+    <order>7</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BY2EwODFlMjMtNjVjMC00YTU1LTg4ODgtODQ5MWNjMjE2ODBjXkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anatoliy Kubatskiy</name>
+    <role>Ataman razboynikov</role>
+    <order>8</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMmZmMGFiMmYtMTZhYi00NmE1LWJlNmEtMzkyMmIwNjEzMjgwL2ltYWdlXkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Valentin Bryleev</name>
+    <role>Zhenikh</role>
+    <order>9</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYWNlZmRiMDktOGE0OS00NDI4LTllODItZDM5OTU2ZTM5MGM3XkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tatyana Pelttser</name>
+    <role>maty Zhenikha</role>
+    <order>10</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BM2ZiNmQzZTYtM2VjOS00MmNmLWE0YTgtODNmMjQyZDllNTMzXkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tatyana Barysheva</name>
+    <role>Svakha</role>
+    <order>11</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMWFiNWI3ODItYTU4MS00NDkzLWE3NzUtNjZhMmFhNzdiYmE5XkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Varvara Popova</name>
+    <role>Starushka</role>
+    <order>12</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZTgwNjBjMTItNGRiMS00ZTk1LTkxYmEtZjM3OTZmOThhNTJiXkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zinaida Vorkul</name>
+    <role>maty Ivana</role>
+    <order>13</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNWY3N2EyZDktZjBiYi00NTEwLWI5OTgtMDRlOWJkNDFlZDk3XkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anastasiya Zueva</name>
+    <role>Skazitelnitsa</role>
+    <order>14</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMWJjMTM4YmUtOGYwNS00MDk2LTgyYjktZWFiYjlhNjhiZmVkXkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yuri Chekulayev</name>
+    <role>Razboynik</role>
+    <order>15</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYzZlYzg5M2UtZmZiNy00MzExLWJiZmUtM2MxMjcxOGI2NjE2L2ltYWdlL2ltYWdlXkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Klavdiya Kozlyonkova</name>
+    <role>Derevenskaya devushka</role>
+    <order>16</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BOTE3Zjg5MDUtNTk5MS00MjkwLWExODgtMzIxN2ViNjA5OGI5XkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vera Petrova</name>
+    <role>Derevenskaya devushka</role>
+    <order>17</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMmRlYjc2MWYtNzlmMS00MDFlLWI1ODMtOTdhODI0NDY5MDA2XkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lev Potyomkin</name>
+    <role>Razboynik</role>
+    <order>18</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjYwMTQ2ZmQtZTA2ZS00ZDQ1LWIzNWMtMjUyNDE3YWYwMDMwXkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Konstantin Starostin</name>
+    <role>Razboynik</role>
+    <order>19</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNWUzNjQyNjctY2NlNy00MTc4LWFmNzctNzM3Yzc0MWM4ZWM2XkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Olga Yukina</name>
+    <role>Devochka v lesu</role>
+    <order>20</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNTNhYmI4NjAtM2MwYy00MmI1LTg2YjgtYmJlMmJhZTI2NTVjXkEyXkFqcGdeQXVyNTc0NjY1ODk@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tatyana Yukina</name>
+    <role>Devochka v lesu</role>
+    <order>21</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYTU4YzYwOWMtMTI1Mi00YjJhLTkxN2ItYTg0ZTFlOTBkN2Q4XkEyXkFqcGdeQXVyNTc0NjY1ODk@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Natalya Zorina</name>
+    <role>Derevenskaya devushka</role>
+    <order>22</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjViZDg3MzUtNjEzYi00YWM1LWJhODctODQ3Y2I3NjUwOTFhL2ltYWdlL2ltYWdlXkEyXkFqcGdeQXVyNjg3MTIwODI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Galina Borisova</name>
+    <role>Starichok-Borovichok</role>
+    <order>30</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>D. Bakhtin</name>
+    <role>Razboynik</role>
+    <order>39</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>A. Chumina</name>
+    <role />
+    <order>41</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>T. Kharchenko</name>
+    <role />
+    <order>42</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Margarita Korabelnikova</name>
+    <role>Derevenskaya devushka</role>
+    <order>43</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Pyotr Mukhin</name>
+    <role>Razboynik</role>
+    <order>45</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>O. Peshkov</name>
+    <role />
+    <order>46</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mikhail Shcherbakov</name>
+    <role>Razboynik</role>
+    <order>49</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Andrei Stapran</name>
+    <role>Slepoy-khromoy</role>
+    <order>50</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Aleksandr Timontayev</name>
+    <role>Razboynik</role>
+    <order>52</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>V. Zhukovsky</name>
+    <role>Razboynik</role>
+    <order>55</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dorothy Brown Green</name>
+    <role>Narrator</role>
+    <order>57</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-12-12 11:58:12</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

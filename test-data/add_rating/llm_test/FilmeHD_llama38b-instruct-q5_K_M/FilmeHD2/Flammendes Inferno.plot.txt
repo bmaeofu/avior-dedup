@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:44 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der höchste Wolkenkratzer der Welt soll mit einem rauschenden Fest eröffnet werden. Während die Gäste im 135. Stock feiern, bricht weiter unten Feuer aus. Die Menschen sind von Rauch und Flammen eingeschlossen. Feuerwehrchef O’Hallorhan und der Architekt des Gebäudes, Doug Roberts, starten eine verzweifelte Rettungsaktion.
+______
+
+TXT:
+der architekt doug roberts kehrt nach san francisco zurück, um an der einweihung eines von ihm entworfenen wolkenkratzers teilzunehmen. doch während der feier breitet sich im gebäude ein unaufhaltsames feuer aus und schließt die gäste ein.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 1974
+nfo_year: 1974
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm USA 1974 (The Towering Inferno)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:16 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+In den Jahren nach dem Zweiten Weltkrieg strandet die Litauerin Karin in einem italienischen Flüchtlingslager. Dort begegnet sie dem Soldaten Antonio. Um dem Lager zu entfliehen, zögert sie nicht lange: Sie heiratet Antonio und folgt ihm auf seine Heimatinsel Stromboli, wo er vor dem Krieg als Fischer sein Tagewerk verrichtete. Karin ist entsetzt über die Armut und die in jeder Beziehung einfachen Verhältnisse, die sie dort vorfindet. Als am schlimmsten empfindet sie jedoch die Bedrohung, die als Damoklesschwert über der Insel hängt – der aktive Vulkan, der über den Siedlungen thront. Die Bewohner der Insel empfangen Karin überwiegend mit Argwohn. Und auch Antonio stellt sich tumb und gewalttätig heraus. Die inzwischen schwangere Karin beschließt, dass sie ihr Kind nicht in dieser Umgebung zur Welt bringen will. Doch gerade, als sie einen Entschluss fasst, bricht der Vulkan aus und die Insel versinkt im Chaos…
+______
+
+TXT:
+das harte leben auf der düsteren vulkaninsel stromboli wird für die frisch verheiratete karen zur unerträglich werdenden belastungsprobe. nach einem ausbruch des vulkans flüchtet sie, um ihr altes leben für immer zurückzulassen.||mit dem neorealistischen filmklassiker begann die künstler- und lebensgemeinschaft von ingrid bergman und roberto rossellini.||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.0000
+txt_year: 1949
+nfo_year: 1950
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Italien/USA 1949
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:italy, united states of america

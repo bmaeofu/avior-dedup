@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:56 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+An ihrem 17. Geburtstag erfüllt sich die böse Vorhersage: Königstochter Rosa sticht sich und sinkt in einen tiefen Schlaf - und mit ihr das ganze Königsschloss. Nur ein Prinz kann jetzt noch helfen ...  Ein behutsam inszenierter, romantisch-frecher Märchenfilm mit traumhafter Atmosphäre, die Jung und Alt verzaubert.
+______
+
+TXT:
+als dem herrscherpaar des rosenkönigreichs eine tochter geboren wird, ist die freude groß. aber melanie, schwester der königin und eigentliche thronerbin, prophezeit: an ihrem 17. geburtstag wird sich rosa, so wurde das neugeborene kind genannt, an einem spitzen gegenstand stechen, und das schloss wird in einen tiefen schlaf sinken. und so geschieht es auch. erst als prinz jaroslav dornröschen wachküsst, kehrt wieder leben in das schloss ein.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.3902
+txt_year: 1977
+nfo_year: 1978
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Tschechoslowakei 1977 (Jak se budi pricezny)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:czechoslovakia

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:31 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+In ihrer beruflichen Laufbahn hat sich Claire Holloway als erfolgreiche Kinderbuchautorin einen Namen gemacht. In ihrem Privatleben hingegen wird sie von Visionen voller Düsternis und Gewalt verfolgt, für die sie keine Erklärung findet. Von ihrem Arzt zu einer Auszeit überredet, mietet sie sich in dem einsamen 'Rose Marsh Farmhouse' ein. Doch die Hoffnung auf ein Ende ihrer Qualen erweist sich als Trugschluss, denn in der Abgeschiedenheit der Farm holen sie die traumatischen Erlebnisse ihrer Kindheit wieder ein und die gefürchteten Visionen werden zu grausamer Realität. Der Spezialist für Paranormales, Hunt, wagt sich an die gefährliche Aufgabe, Claires Vergangenheit zu enträtseln und die Wahrheit ans Licht zu bringen.
+______
+
+TXT:
+die kinderbuchautorin claire, überarbeitet und von seltsamen visionen geplagt, sucht erholung auf einer insel, wo sie ein altes farmhaus bezieht. doch das haus scheint verflucht, und claire kommt in kontakt mit dem geist eines kleinen mädchens, das offenbar ermordet wurde und sich nun an seinen peinigern rächen will. der intelligent erzählte mystery-thriller bietet spannende unterhaltung und besticht durch seine starke weibliche identifikationsfigur.
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:12.0000
+txt_year: 2003
+nfo_year: 2006
+year_diff: 3.0
+file_type: log
+recognized_meta_line: Horrorthriller CDN/2003
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:canada

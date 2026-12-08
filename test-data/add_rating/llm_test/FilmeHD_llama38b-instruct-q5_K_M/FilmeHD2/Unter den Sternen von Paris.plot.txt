@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:03 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Seit vielen Jahren schon lebt die obdachlose Christine völlig isoliert von Freunden und Familie unter einer Pariser Brücke. In einer schicksalshaften kalten Nacht, wie es sie sonst eigentlich nur im Märchen gibt, platzt ein achtjähriger Junge mitten in ihr Lager. Der kleine Suli aus Eritrea ist hoffnungslos verloren, er spricht kein Wort französisch und wurde von seiner Mutter getrennt. Zusammen brechen die Beiden auf um Sulis Mutter zu suchen. Während Catherine und Suli durch die Straßen von Paris irren, kommen die beiden sich näher und entwickeln eine große Wertschätzung füreinander. Dabei entdeckt Christine eine tiefe Menschlichkeit und Hilfsbereitschaft wieder, die sie lange verloren glaubte.
+______
+
+TXT:
+christines leben war in letzter zeit nicht einfach. völlig isoliert lebt sie unter einer pariser brücke. in einer kalten winternacht findet sie einen achtjährigen jungen schluchzend vor ihrem unterschlupf. der kleine suli aus eritrea ist hoffnungslos verloren, er spricht kein wort französisch und wurde von seiner mutter getrennt. zusammen machen sie sich auf die suche nach ihr. während catherine und suli durch die straßen von paris irren, kommen sich die beiden näher und entwickeln eine große zuneigung füreinander. dabei entdeckt christine eine tiefe menschlichkeit und hilfsbereitschaft wieder, die sie lange verloren glaubte.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.5000
+txt_year: 2019
+nfo_year: 2021
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 2019 (Sous les étoiles de Paris)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

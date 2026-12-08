@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:32:40 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+So ein Pech aber auch... Bella hat ihrem Ex mit einem Baseball die letzten Jahre seines Lebens weggeschossen inklusive seines folgenschweren Seitensprungs. Und der erinnert sich plötzlich nur noch an die guten Jahre mit Bella.
+______
+
+TXT:
+oh bella! als ihr ex-mann martin bei der geburtstagsfeier des gemeinsamen patensohns tom mit seiner neuen liebe catrin reichelt erscheint, passiert es bei einem spontanen kräftemessen, dass bella ihm aus versehen einen baseball an den kopf schlägt. martin wird bewusstlos ins krankenhaus eingeliefert. diagnose: amnesie. die letzten jahre seines lebens sind wie aus seinem gedächtnis gestrichen. dass er sich auch an catrin nicht mehr erinnern kann, findet diese alles andere als lustig. ...|
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:13.5000
+txt_year:None
+nfo_year: 2014
+file_type: txt
+recognized_meta_line: Widerstand zwecklos
+meta_line_present: True
+meta_line_contains_year: False
+recognized_txt_countries_canonical:None

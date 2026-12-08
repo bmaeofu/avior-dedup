@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Der Tiger oder Was Frauen lieben!</title>
+  <originaltitle>Der Tiger oder Was Frauen lieben!</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.100000</value>
+      <votes>25</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Franz, Cheflektor eines großen Verlags, selbst kein Kind von Traurigkeit, erfährt kurz vor dem Tod seiner Frau Simone, dass sie ihn betrogen hat. Fassungslos über diese Untreue macht er sich verbissen auf die Suche nach dem Nebenbuhler. Auf Simones Beerdigung kreuzt ein Zuhälter mit zwei Bodyguards auf und legt einen Kranz mit der Widmung `In Liebe - Dein Tiger' nieder. Diesen Rivalen will Franz näher kennenlernen und verfolgt ihn sogar auf dessen stattliches Anwesen in Andalusien.</plot>
+  <tagline />
+  <runtime>89</runtime>
+  <mpaa />
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/nunK0jxDNP7nmDQoocPfIGqEGOG.jpg">https://image.tmdb.org/t/p/original/nunK0jxDNP7nmDQoocPfIGqEGOG.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/t9NXOvqjHOUJAETMbffxVytQB0a.jpg">https://image.tmdb.org/t/p/original/t9NXOvqjHOUJAETMbffxVytQB0a.jpg</thumb>
+  </fanart>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1223933</id>
+  <uniqueid type="imdb" default="true">tt1223933</uniqueid>
+  <uniqueid type="tmdb">515638</uniqueid>
+  <genre>Comedy</genre>
+  <country>Germany</country>
+  <credits>Niki Stein</credits>
+  <director>Niki Stein</director>
+  <status />
+  <code />
+  <aired />
+  <studio>Hessischer Rundfunk (HR)</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5340</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>ger</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Herbert Knaup</name>
+    <role>Dr. Franz Reinhard</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/iJoUgtL9bcy2NkBi0LDXVGZSIVt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ben Becker</name>
+    <role>'Der Tiger' Michael Maier</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/iSQifJQyugD1XBTJdMXG17qbR2W.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Susanne Lothar</name>
+    <role>Hannah Schneider</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/7Lbdxz43iVMlKrNTnc7AE6gfULs.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stefanie Stappenbeck</name>
+    <role>Evi</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/2gKA0pPafbsBvhtAjmoWJSBUDvF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jan-Gregor Kremp</name>
+    <role>Konrad</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/aZY500jTlw9vmga0e5CY9QDF813.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Wanja Mues</name>
+    <role>Mark</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/10ptcRKO2diZH1lqVUdWfCIEFG6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Johanna Gastdorf</name>
+    <role>Chefärztin</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/bIUOlSi3YDLFY5Xncdhl9tqPQGk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Özgür Karadeniz</name>
+    <role>Vater im Krankenhaus</role>
+    <order>7</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNzc0MDNjNzgtNmIyNi00YTRhLTg3NWEtYjQ5MWFhYTU2ZjFmXkEyXkFqcGdeQXVyNjU1MDIwNjE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Katharina Müller-Elmau</name>
+    <role>Simone Reinhard</role>
+    <order>14</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMGE3ZjYyYWUtMGI1MC00NzMwLTg4NTktNTEyODgwODFhYTI4XkEyXkFqcGdeQXVyNDE4MDU5OTE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Peter Fitz</name>
+    <role>Dr. Goerden</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/uuS2Tbva1PdAeMxFKUjlO1V7eJN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Karoline Teska</name>
+    <role>Teresa Reinhard</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/c0Xn2kFnwPlQ85guoFpRGjhUcn2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joseph Konrad Bundschuh</name>
+    <role>Max Reinhard</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Julian Araez</name>
+    <role>Killer</role>
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Barbara Philipp</name>
+    <role>Ute</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/qvccs30xi22D1lrCyqvVVwWqFF0.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2017-07-09 02:53:44</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

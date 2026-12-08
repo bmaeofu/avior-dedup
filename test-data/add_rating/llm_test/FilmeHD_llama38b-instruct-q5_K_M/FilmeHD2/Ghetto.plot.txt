@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:47 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Während des Zweiten Weltkrieges im Jahre 1941 ist Vilna in Litauen von den Deutschen besetzt und die jüdische Bevölkerung gezwungen, unter der Willkür des ebenso jungen wie fanatischen Nazioffiziers Kittel in der Enge und Bedrohlichkeit des größten Ghettos der Region zu leben. Kittel ist einerseits ein Mensch von explosiver Grausamkeit und andererseits ein großer Liebhaber von Kunst und Musik, und nicht selten trägt er zweierlei Koffer mit sich herum, von denen der eine ein Gewehr enthält und der andere ein Saxophon. In der Ghetto-Welt herrscht er mit spielerischem Zynismus über das Schicksal der ihm ausgelieferten Juden, von denen bereits etliche getötet wurden, und seine unberechenbare Mordlust macht das Überleben der Menschen bei Zeiten von einer perversen Laune des Zufalls abhängig.
+______
+
+TXT:
+eine fatale und unmögliche anziehung zwischen dem nazioffizier kittel - schauspieler und jazzliebhaber - und der ehemaligen jüdischen starsängerin haya führt zur wiederbelegung des theaters mitten im wilnaer ghetto. gens, der chef der jüdischen ghetto-polizei, benutzt dieses theater, um so viele menschenleben wie möglich zu retten, gerät dabei aber in unlösbare moralische verstrickungen.
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 2004
+nfo_year: 2006
+year_diff: 2.0
+file_type: log
+recognized_meta_line: Fernsehfilm Litauen / Deutschland 2004
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany, lithuania

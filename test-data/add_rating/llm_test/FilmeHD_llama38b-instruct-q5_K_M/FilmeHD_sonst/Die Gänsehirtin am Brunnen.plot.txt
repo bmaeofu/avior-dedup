@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:14 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der arme Hans zieht in die Welt, um Macht und Reichtum zu gewinnen. Eine Fee erfüllt seine maßlosen Erwartungen. Doch jedes Mal erleidet er empfindliche Rückschläge. Nur einen Wunsch hat Hans noch offen. Er möchte die Prinzessin finden, deren trauriger Lebensweg ihm im Traum begegnet ist. Lange braucht er, um zu erkennen, dass die Prinzessin Marie niemand anderes ist als die bei der Fee lebende Gänsemagd.
+______
+
+TXT:
+hans zieht in die welt, um macht und reichtum zu gewinnen. eine fee erfüllt seine maßlosen erwartungen, doch jedesmal erleidet er empfindliche rückschläge. nur einen wunsch hat hans noch offen. er möchte die prinzessin finden, deren trauriger lebensweg ihm im traum begegnet. doch die prinzessin ist niemand anderes als die bei der fee lebende gänsemagd.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 1979
+nfo_year: 1979
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm DDR 1979
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:east germany

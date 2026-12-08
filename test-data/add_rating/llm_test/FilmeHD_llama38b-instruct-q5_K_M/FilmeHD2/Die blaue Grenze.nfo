@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die blaue Grenze</title>
+  <originaltitle>A Fronteira Azul</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10" default="true">
+      <value>6.000000</value>
+      <votes>1</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Vor der Küste einer kleinen andalusischen Hafenstadt ist ein Schiff mit illegalen Einwanderern gesunken. Während die Zivilgarde wie jeden Tag die Schiffbrüchigen sortiert, nutzen die Touristen das schöne Wetter, um zu segeln und auf den Jahrmarkt zu gehen.</plot>
+  <tagline />
+  <runtime>35</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/a0smrXngYh7bkzqPkFjnGx8LlRY.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/xXEerY6KPWj9Yv9Gwa1ZREkrwUJ.jpg</thumb>
+  <thumb spoof="" cache="" aspect="keyart" preview="">https://image.tmdb.org/t/p/original/a0smrXngYh7bkzqPkFjnGx8LlRY.jpg</thumb>
+  <thumb spoof="" cache="" aspect="keyart" preview="">https://image.tmdb.org/t/p/original/xXEerY6KPWj9Yv9Gwa1ZREkrwUJ.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/7kq8V19jyqKj4jmuOPH0hnFlMA2.jpg">https://image.tmdb.org/t/p/original/7kq8V19jyqKj4jmuOPH0hnFlMA2.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>1431150</id>
+  <uniqueid type="tmdb" default="true">1431150</uniqueid>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Dinis M. Costa</credits>
+  <director>Dinis M. Costa</director>
+  <premiered>2025-02-01</premiered>
+  <year>2025</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>2101</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Laura Barba</name>
+    <role />
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/nQRUBbjNKbHCGAopPNI0iFOptl1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zé Bernardino</name>
+    <role />
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/zaFEdPEdveY7btisw5Tdep6pKFj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Afonso Laginha</name>
+    <role />
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/t14Id61yZ1I0eiwJZv4l9YGf3zR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Guilherme Cardoso Lopes</name>
+    <role />
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Miguel Cortes Costa</name>
+    <role />
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lucília Raimundo</name>
+    <role />
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/bxN3fSEQfKSuBIk5iUc5LWABAo1.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2025-10-05 01:33:48</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

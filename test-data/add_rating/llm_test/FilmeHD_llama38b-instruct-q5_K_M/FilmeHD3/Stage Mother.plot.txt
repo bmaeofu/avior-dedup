@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:24 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Nach dem Tod ihres schwulen Sohnes erbt seine Mutter, eine konservative Kirchenchorleiterin, dessen Drag-Club. Um sich ihrem verstorbenen Sohn anzunähern beschließt sie, den Club mithilfe der ansässigen Dragqueens wieder auf Vordermann zu bringen.
+______
+
+TXT:
+ausstrahlung auch im englischen originalton||als maybelline vom tod ihres sohnes erfährt, verlässt sie erstmals ihr streng religiöses leben im ländlichen texas. in san francisco trifft sie auf seine schillernde welt, die sie bislang abgelehnt hat - und auf die menschen, die ihrem sohn am nächsten standen. unerwartet erbt sie seinen drag-nachtclub, der kurz vor dem aus steht. |zwischen glitzer, großen gefühlen und existenziellen sorgen beginnt maybelline, sich auf das unbekannte einzulassen - und wächst dabei über sich hinaus.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 2020
+nfo_year: 2020
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm USA/Kanada 2020 (Stage Mother)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:canada, united states of america

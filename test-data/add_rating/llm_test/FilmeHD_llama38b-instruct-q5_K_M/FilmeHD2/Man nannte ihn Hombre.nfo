@@ -1,0 +1,163 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Man nannte ihn Hombre</title>
+  <originaltitle>Hombre</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.400000</value>
+      <votes>11283</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.100000</value>
+      <votes>125</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>John Russell, ein Weißer, der von Apachen aufgezogen wurde ist Fahrgast in einer Postkutsche im östlichen Arizona im Jahr 1880. Er ist auf dem Weg nach Hause, um sein Erbe zu fordern. Zu seinen Mitreisenden zählen neben dem Fahrer Henry Mendez, ein skrupelloser Indianervertreter, Alexander Favour, dessen Frau Audra, ein jung verheiratetes Ehepaar, Gasthausbesitzer Jessie Brown und ein kurz angebundener Fremder Cicero Grimes. Russell, der unter dem Namen "Hombre" bekannt ist, schlägt vier bewaffnete Banditen in die Flucht, die Favour 12000 Dollar rauben wollen, die dieser bei seiner Arbeit für die Regierung unterschlagen hat. Das Geld wird gerettet. Dann führt "Hombre" die Fahrgäste zu einem stillgelegten Bergwerk, um die unvermeidbare Belagerung abzuwarten, wenn die Banditen am nächsten Tag zurückkehren.</plot>
+  <tagline>Hombre means man... Paul Newman is Hombre!</tagline>
+  <runtime>95</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/3Sh10WszUnGmS19VpMpp1IUDvBQ.jpg">https://image.tmdb.org/t/p/original/3Sh10WszUnGmS19VpMpp1IUDvBQ.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/s6uIOe2CLYqMw0OwBryTLUMPp2D.jpg">https://image.tmdb.org/t/p/original/s6uIOe2CLYqMw0OwBryTLUMPp2D.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/puqgDLxdIZSnodDJ6Q0KxofOebo.jpg">https://image.tmdb.org/t/p/original/puqgDLxdIZSnodDJ6Q0KxofOebo.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/wSMDgzHfFX65n5iLyxnegDXZHbc.jpg">https://image.tmdb.org/t/p/original/wSMDgzHfFX65n5iLyxnegDXZHbc.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vXMKw7Q8NNxTkfP93hOJOGXM8g9.jpg">https://image.tmdb.org/t/p/original/vXMKw7Q8NNxTkfP93hOJOGXM8g9.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/yeoYcmcFbSEYD94W7IZwOICXLyv.jpg">https://image.tmdb.org/t/p/original/yeoYcmcFbSEYD94W7IZwOICXLyv.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/cVqKysRAOVIQp33mD4rDJnnx3SC.jpg">https://image.tmdb.org/t/p/original/cVqKysRAOVIQp33mD4rDJnnx3SC.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/x8rVGI2w7DiDv1o74mfW4wO03O9.jpg">https://image.tmdb.org/t/p/original/x8rVGI2w7DiDv1o74mfW4wO03O9.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/6GGIZPbEcAAVDlLdHwRP6auDOFs.jpg">https://image.tmdb.org/t/p/original/6GGIZPbEcAAVDlLdHwRP6auDOFs.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/ip0FP0uMnCdyn1vWAHJaNyjdSsR.jpg">https://image.tmdb.org/t/p/original/ip0FP0uMnCdyn1vWAHJaNyjdSsR.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0061770</id>
+  <uniqueid type="imdb" default="true">tt0061770</uniqueid>
+  <uniqueid type="tmdb">27945</uniqueid>
+  <genre>Western</genre>
+  <country>United States of America</country>
+  <credits>Irving Ravetch</credits>
+  <credits>Harriet Frank Jr.</credits>
+  <credits>Elmore Leonard</credits>
+  <director>Martin Ritt</director>
+  <premiered>1967-03-21</premiered>
+  <year>1967</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Hombre Productions</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=24ZKMRSutuM</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5700</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Paul Newman</name>
+    <role>John Russell</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/my0Blo9IBy1WZ0QKbuxUzS0QwV5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Fredric March</name>
+    <role>Dr. Alex Favor</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/3QzMI2O7NP2j45XBCoBl7o1KogN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Richard Boone</name>
+    <role>Cicero Grimes</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/3jr6nbojJHrDvc0xQFrGOBwXt0M.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Diane Cilento</name>
+    <role>Jessie</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/l1tWBdmuETjhMbrvdA4sngrkrUb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Cameron Mitchell</name>
+    <role>Frank Braden</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/niLc67b00QIa0oDWp47mXcv319e.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Barbara Rush</name>
+    <role>Audra Favor</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/oDvbC24gjOVnsGdDFJKWDboFPuV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Peter Lazer</name>
+    <role>Billy Lee Blake</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Margaret Blye</name>
+    <role>Doris Blake</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/3InDL2XV7xcnfw9MIbxMXj2mAXx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Martin Balsam</name>
+    <role>Henry Mendez</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/2j4LJJfTPQtvnjp8LfSGOvWFATO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Skip Ward</name>
+    <role>Steve Early</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/r99MZki6rOZ2cVHZiZpbknJylXL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Frank Silvera</name>
+    <role>Mexican Bandit</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/zdZrLaqChrDscljRGCOnN372uom.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Canary</name>
+    <role>Lamar Dean</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Val Avery</name>
+    <role>Delgado</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/jqstekVs471L1eFJ9Omz2n2BqEf.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-02-27 00:42:23</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

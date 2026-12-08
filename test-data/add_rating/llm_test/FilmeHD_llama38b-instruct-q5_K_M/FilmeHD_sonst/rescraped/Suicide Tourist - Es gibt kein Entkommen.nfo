@@ -1,0 +1,189 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Suicide Tourist</title>
+  <originaltitle>Selvmordsturisten</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.000000</value>
+      <votes>1710</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.200000</value>
+      <votes>62</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der schwer erkrankte Max, der an einem unheilbaren Gehirntumor leidet, beschließt sich das Leben zu nehmen. Sein Plan sich zu erhängen scheitert jedoch im letzten Moment an seiner Willenskraft. Kurze Zeit später erhält er einen überraschenden Anruf seiner früheren Kundin Alice, die er als Versicherungsmakler betreut hat. Sie möchte den Tod ihres Mannes Arthur aufdecken, um endlich seine Lebensversicherung in Anspruch nehmen zu können. Bei seiner Recherche stößt Max auf einen Imagefilm des Hotels Aurora, mit dem Arthur anscheinend Kontakt hatte. Ein Hotel, das geplante und betreute Suizide anbietet. Einmal dort eingecheckt, gibt es kein Zurück mehr. Max nimmt schließlich aus eigenem Interesse Kontakt auf – unter der Vorgabe die Spuren Arthurs zu verfolgen. Im abgelegenen Hotel angekommen begibt sich Max auf eine existentielle Reise auf der Suche nach Wahrheit und die Unausweichlichkeit des Todes …</plot>
+  <tagline>Es gibt kein Entkommen</tagline>
+  <runtime>82</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/geZNXYcLdgoHAzfXKlfuxkz2yqL.jpg">https://image.tmdb.org/t/p/original/geZNXYcLdgoHAzfXKlfuxkz2yqL.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/g8eXWirzPtjRG5n8JHcuqSN30ch.jpg">https://image.tmdb.org/t/p/original/g8eXWirzPtjRG5n8JHcuqSN30ch.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/lV7dVjvTFmllIkYsysH4LbQ4bRn.jpg">https://image.tmdb.org/t/p/original/lV7dVjvTFmllIkYsysH4LbQ4bRn.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7rLOo6p2dwJY8DPunO3LgHhGuSC.jpg">https://image.tmdb.org/t/p/original/7rLOo6p2dwJY8DPunO3LgHhGuSC.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/6P9yQMEeWEwKHApx3Nc1l9mOe0u.jpg">https://image.tmdb.org/t/p/original/6P9yQMEeWEwKHApx3Nc1l9mOe0u.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/bsvkqLcUiptwvjNISlMRYrVtE9K.jpg">https://image.tmdb.org/t/p/original/bsvkqLcUiptwvjNISlMRYrVtE9K.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/t5VrJ8wX0kttYFTndCBaGc8fyU4.jpg">https://image.tmdb.org/t/p/original/t5VrJ8wX0kttYFTndCBaGc8fyU4.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/nYcTI9tIS538DSuj24LeDrRgBWq.jpg">https://image.tmdb.org/t/p/original/nYcTI9tIS538DSuj24LeDrRgBWq.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/rAWJMTFKteJSn0LOMquSho67Idj.jpg">https://image.tmdb.org/t/p/original/rAWJMTFKteJSn0LOMquSho67Idj.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/bOmRbLrxRo4tJJWVHoK4mbiceZw.jpg">https://image.tmdb.org/t/p/original/bOmRbLrxRo4tJJWVHoK4mbiceZw.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/8X8ayTjW0I2fcCDWXt1DYbLS1an.jpg">https://image.tmdb.org/t/p/original/8X8ayTjW0I2fcCDWXt1DYbLS1an.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/su58li8HsY7cVczPwoEH85Ci5oh.jpg">https://image.tmdb.org/t/p/original/su58li8HsY7cVczPwoEH85Ci5oh.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/3xXqQhGOr0S1FvxSOMD4kcFUth7.jpg">https://image.tmdb.org/t/p/original/3xXqQhGOr0S1FvxSOMD4kcFUth7.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/ymWtcJkeWym3CkAwxkUGTqgAzBX.jpg">https://image.tmdb.org/t/p/original/ymWtcJkeWym3CkAwxkUGTqgAzBX.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/dmOJGwdNvEKcZMUiZI6Uhe1l6cV.jpg">https://image.tmdb.org/t/p/original/dmOJGwdNvEKcZMUiZI6Uhe1l6cV.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/rASLpwFMqQZMTFMGGpHPEUFMyjJ.jpg">https://image.tmdb.org/t/p/original/rASLpwFMqQZMTFMGGpHPEUFMyjJ.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/wXkQgegzflwsvtMR0pc56bZAQQP.jpg">https://image.tmdb.org/t/p/original/wXkQgegzflwsvtMR0pc56bZAQQP.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt8765580</id>
+  <uniqueid type="imdb" default="true">tt8765580</uniqueid>
+  <uniqueid type="tmdb">538715</uniqueid>
+  <genre>Drama</genre>
+  <country>Denmark</country>
+  <credits>Rasmus Birch</credits>
+  <director>Jonas Alexander Arnby</director>
+  <premiered>2019-11-21</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Film i Väst</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=eUMGpgoPfZQ</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>4948</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Nikolaj Coster-Waldau</name>
+    <role>Max Isaksen</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/fTQYqQUAVc87oejd7gislxVjM0G.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tuva Novotny</name>
+    <role>Lærke</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/2rnxPAJ4q66sECbmQR2V15NwXOL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sonja Richter</name>
+    <role>Alice Dinesen</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/d3LKOGT2OISLPa6faKPD8tQwhol.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kate Ashfield</name>
+    <role>Fake Mother</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/vqYDC94BXLsSPcLifZ3ax0gFS4z.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robert Aramayo</name>
+    <role>Ari</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/5CNx6hV7buItL1Icsc2AorP9AqE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jan Bijvoet</name>
+    <role>Frank</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/AikC5XnHsjNza1BuxVclTQKMIzd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Slimane Dazi</name>
+    <role>Francois</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/tHh9XviWroQWkKOa2jRPh5EkHTW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Johanna Wokalek</name>
+    <role>Linda</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/b0uEVTTHgQnR43x3BeNfOGJ0iKw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vibeke Hastrup</name>
+    <role>Doctor</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/wiDwjVEBeFBBeZSTJ6wjo3huzwv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kaya Wilkins</name>
+    <role>Mia</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/pjd8dZ6g64QVtbQoZltzB6e78Vf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anders Mossling</name>
+    <role>Arthur Dinesen</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/klyCBn1eDp3tdrAR5NYSQzBeZVn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Peder Thomas Pedersen</name>
+    <role>Male DIY employee</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/1wMAUh4FsAf5fe3TGo69SS3kvUw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lorraine Hilton</name>
+    <role>Jenny</role>
+    <order>12</order>
+    <thumb>http://image.tmdb.org/t/p/original/vmhjIwI50lYow3QXyKjx2xWEvj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Solbjørg Højfeldt</name>
+    <role>Karen</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/3J7jsaKcII804hXxOXyJWXfXUs8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christine Albeck Børge</name>
+    <role>Lærke unreal</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Per Egil Aske</name>
+    <role>Lawyer</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/s8l1zi31ZUq0JyFQL98O9VeYy9u.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mette Lysdahl</name>
+    <role />
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/y5k0Qn0lwTn1bHxkAWPdyOfnOQ4.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-10-11 04:44:24</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>14.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

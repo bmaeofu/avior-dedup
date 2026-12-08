@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Antboy 3 - Superhelden hoch 3</title>
+  <originaltitle>Antboy 3</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>6.900000</value>
+      <votes>59</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>5.000000</value>
+      <votes>653</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>Pelle, der langsam erwachsen wird, genießt einen ruhigen Sommer in Middellund und soll bald sogar mit einer großen Statue geehrt werden. Doch das Superhelden-Dasein langweilt ihn mittlerweile und er beschließt, Antboy hinter sich zu lassen und nach den Ferien zusammen mit seiner Freundin Ida auf ein Internat in einer anderen Stadt zu gehen. Das passt seinem besten Freund Wilhelm gar nicht. Als Wilhelm sich vollkommen zurückzieht, ein neuer, verdächtig wirkender Superheld auftaucht und zu allem Übel auch noch der Floh aus dem Gefängnis entlassen wird, ist klar, dass das mit dem ruhigen Sommer nichts wird und sich Antboy - vielleicht zum letzten Mal - dem Bösen stellen muss ...</plot>
+  <tagline>Superhelden hoch 3</tagline>
+  <runtime>85</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/5DwpofFoidKwmsks3KOyBGimWiB.jpg">https://image.tmdb.org/t/p/original/5DwpofFoidKwmsks3KOyBGimWiB.jpg</thumb>
+  <mpaa />
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/vEulFW7Zeqei3frwOT8xuupZQBs.jpg">https://image.tmdb.org/t/p/original/vEulFW7Zeqei3frwOT8xuupZQBs.jpg</thumb>
+  </fanart>
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">378932</uniqueid>
+  <uniqueid type="imdb">tt4963830</uniqueid>
+  <premiered>2016-02-11</premiered>
+  <year>2016</year>
+  <genre>Action</genre>
+  <genre>Abenteuer</genre>
+  <genre>Familie</genre>
+  <credits>Anders Ølholm</credits>
+  <director>Ask Hasselbalch</director>
+  <status />
+  <code />
+  <aired />
+  <studio>Nimbus Film</studio>
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Oscar Dietz</name>
+    <role>Pelle Nøhrmann / Antboy</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/j6VDpeCNxZqwwzNXN4mYTwrlJjM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Samuel Ting Graf</name>
+    <role>Wilhelm</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/v2IUr6DVkRAnXsGxDCoNroCavye.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Amalie Kruse Jensen</name>
+    <role>Ida</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/fD1DwetIFTkNcgAFNERfyIxF6zx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nicolas Bro</name>
+    <role>Gæmelkrå / Loppen</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/sWmsxndhY7vsHBQWdO3UITrQ0Mr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Paprika Steen</name>
+    <role>Alicia Dufort</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/c0OSsG2akVhYMOrCd3EYNGY4AuN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Astrid Juncher-Benzon</name>
+    <role>Maria/Red Fury</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/xiFRAvgum4o0FcNR8iJoGy4MI8J.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Cecilie Alstrup Tarp</name>
+    <role>Amanda</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/krFc9rHrhENaaOvPHxduMv3cdCF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lærke Winther</name>
+    <role />
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/xarF0E0UUxgEhUnjXP0ylquzfIl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Frank Thiel</name>
+    <role>Far</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/fTForfkHyLKcDdbttEZcydGzJU1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Adam Ild Rohweder</name>
+    <role>Niller</role>
+    <order>9</order>
+    <thumb>http://image.tmdb.org/t/p/original/z29dHdtgBxdj6K5U41Mvvotlcfu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Morten Rose</name>
+    <role>John Tøbbesen</role>
+    <order>10</order>
+    <thumb>http://image.tmdb.org/t/p/original/yZmEuiZpDuFnNLv8EB4rGQMC73N.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bent Mejding</name>
+    <role>Charles Dufort</role>
+    <order>11</order>
+    <thumb>http://image.tmdb.org/t/p/original/1Yma3XfZD6zojy6CGurj3a5LdHE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kim Kold</name>
+    <role>Commander Combat</role>
+    <order>12</order>
+    <thumb>http://image.tmdb.org/t/p/original/oxNtZjwxItzOPZN41Le289wb7et.jpg</thumb>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>12.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

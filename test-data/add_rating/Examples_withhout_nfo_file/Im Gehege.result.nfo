@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Im Gehege</title>
+    <originaltitle>Im Gehege</originaltitle>
+    <ratings>
+        <rating name="themoviedb" max="10">
+            <value>7.000000</value>
+            <votes>1</votes>
+        </rating>
+        <rating name="imdb" max="10" default="true">
+            <value>5.200000</value>
+            <votes>39</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>Teacher Jon Ewermann, in his early 50s, has found the love of his life: Julie, a 20 years younger woman</plot>
+    <tagline />
+    <runtime>89</runtime>
+    <mpaa>Rated</mpaa>
+    <playcount>0</playcount>
+    <lastplayed />
+    <id>tt1263751</id>
+    <uniqueid type="imdb" default="true">tt1263751</uniqueid>
+    <uniqueid type="tmdb">291229</uniqueid>
+    <genre>Thriller</genre>
+    <country>Germany</country>
+    <director>Kai Wessel</director>
+    <year>2008</year>
+    <status />
+    <code />
+    <aired />
+    <studio>Typhoon Film</studio>
+    <trailer />
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>h264</codec>
+                <aspect>1.755560</aspect>
+                <width>1264</width>
+                <height>720</height>
+                <durationinseconds>5397</durationinseconds>
+                <stereomode />
+            </video>
+            <audio>
+                <codec>ac3</codec>
+                <language>ger</language>
+                <channels>2</channels>
+            </audio>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Robert Atzorn</name>
+        <role>Jon Ewermann</role>
+        <order>1</order>
+        <thumb>http://image.tmdb.org/t/p/original/tlCCEhETGf0daNsk7mzWuarazWL.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Axel Milberg</name>
+        <role>Robert Bohn</role>
+        <order>2</order>
+        <thumb>https://m.media-amazon.com/images/M/MV5BMTgzODE5MzQ0OV5BMl5BanBnXkFtZTYwNDcxNDk2._V1_SX1024_SY1024_.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Eleonore Weisgerber</name>
+        <role>Charlotte Ewermann</role>
+        <order>3</order>
+        <thumb>http://image.tmdb.org/t/p/original/1fXXyEviqavlNaSXzS9KCKanxt6.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Manon Straché</name>
+        <role>Verena Glissmann</role>
+        <order>4</order>
+        <thumb>https://image.tmdb.org/t/p/original/vucbHHUtL5IGL23l2HdQXUizU5Z.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Wilfried Dziallas</name>
+        <role>Manni Glissmann</role>
+        <order>5</order>
+        <thumb>https://image.tmdb.org/t/p/original/9AIVVExcXmwDadx9AUXAyENoQgk.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Katharina Blaschke</name>
+        <role>Eva Geschonnek</role>
+        <order>6</order>
+        <thumb />
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2014-02-05 06:21:18</dateadded>
+    <nfostatus>Check nfo file (score=3.50 Threshold 12.0 plot_sim=0.0000; plot is empty or too short)</nfostatus>
+    <nfo_updated>2026-04-27</nfo_updated>
+    <plot_sim_score>0.0000</plot_sim_score>
+    <plot_sim_score_date>2026-04-27</plot_sim_score_date>
+</movie>

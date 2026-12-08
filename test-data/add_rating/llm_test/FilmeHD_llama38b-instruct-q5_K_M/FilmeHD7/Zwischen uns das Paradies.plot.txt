@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:34 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Loving young couple Luna and Amar try their best to overcome unexpected obstacles that threaten their relationship. After Amar's dramatic change in a fundamentalist community, Luna tears herself apart searching if love is truly enough to keep the couple together on the path to a lifetime of happiness...
+______
+
+TXT:
+luna und amar sind ein glückliches paar in sarajevo, luna ist flugbegleiterin und amar fluglotse. amar trifft bahrija, einen kriegskameraden wieder, der ein strenggläubiger anhänger des islam - ein wahabit. luna gefällt der kontakt gar nicht und sie ist von dessen verschleierten frau abgeschreckt. |die liebe und nähe zwischen luna und amar ist stark und sinnlich erfahrbar und die differenzierte darstellung des konflikts zwischen strenggläubigem und weltlicherem islam beeindruckt. |d / bih, 2010|hd-produktion|altersfreigabe: 6|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 2010
+nfo_year: 2010
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: D / BIH, 2010
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:bih, germany

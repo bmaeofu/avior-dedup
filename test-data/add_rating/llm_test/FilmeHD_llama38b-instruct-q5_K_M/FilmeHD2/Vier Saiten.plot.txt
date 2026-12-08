@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:22 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der ehemalige Star-Cellist Karl Michaeli ist ein Grantscherben, wie er im Buche steht. Esther Polgar, die verwitwete Eigentümerin des Wiener Zinshauses, in dem er seit vielen Jahren lebt, kann ein Lied davon singen. Die Flüchtlinge, die Esther beherbergt, sind Karl ein besonderer Dorn im Auge. Bis Hamid, ein 16-jähriger Syrer, bei ihm einbricht. Der vermeintliche Kriminelle erweist sich als musikalisch hoch talentiert. Karl wittert die Chance, das nachzuholen, was er bei seinem eigenen Sohn versäumt hat.
+______
+
+TXT:
+fernsehfilm, österreich 2020|der ehemalige cello-star karl michaeli ist ein miesepeter. esther polgar, die freigeistige eigentümerin des wiener zinshauses, in dem er lebt, kann ein lied davon singen.||die flüchtlinge, die esther beherbergt, sind karl ein dorn im auge. bis hamid, ein 16-jähriger syrer, bei ihm einbricht. der vermeintliche kriminelle erweist sich als musikalisch hoch talentiert. karl könnte das nachzuholen, was er bei seinem sohn versäumt hat.|darsteller:|karl michaeli - otto schenk|hamid mussa - omid memar|esther polgar - marianne mendt|raimund - friedrich von thun|prof. hermann gruber - erwin steinhauer|regie: michael kreihsl|buch/autor: stefan vögel, michael kreihsl, thomas baum||hd-produktion|
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.0000
+txt_year: 2019
+nfo_year: 2020
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm, Österreich 2020
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:austria

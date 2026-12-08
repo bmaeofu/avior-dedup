@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:14 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Das Ränkespiel um Liebe, Macht und Geld an einem italienischen Fürstenhof der Renaissancezeit. Der Herrscher wurde heimtückisch umgebracht und zwei verräterische Brüder würden nun sein Fürstentum gar zu gern in ihren Besitz bringen. Um zu retten, was noch zu retten ist, geht Corrado, der Sohn des ermordeten Fürsten, zum Schein auf die Pläne der habgierigen Brüder ein ...
+______
+
+TXT:
+graf elia wird heimtückisch umgebracht. sein einziger sohn, corrado, schwört rache, selbst wenn er sich dazu mit dem teufel verbünden müsste. der kommt in gestalt zweier hinterhältiger brüder, die ihren onkel, graf alvise, beerben und dessen schöne tochter heiraten wollen. natürlich ein jeder für sich.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 1959
+nfo_year: 1959
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Italien 1959 (L'arciere nero)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:italy

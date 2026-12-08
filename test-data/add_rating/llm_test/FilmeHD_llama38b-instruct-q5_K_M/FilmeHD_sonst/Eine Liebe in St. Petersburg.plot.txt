@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:19 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+The young Berlin anesthesiologist Nora is facing exciting times: her partner Eric makes her a marriage proposal and she has the opportunity to give her first important speech at an international congress in St. Petersburg. Nora goes to Russia, where she gets a frosty reception. The Russian pediatrician Andrej, who has been assigned to her as a personal companion, is not very enthusiastic about this task. So he puts Nora in a taxi soon. But then Nora is attacked and Andrej plagues his guilty conscience. Soon, the people are coming closer to the fight.
+______
+
+TXT:
+die junge berliner anästhesistin nora sanders ist mächtig aufgeregt. ihr verlobter eric hat ihr gerade einen heiratsantrag gemacht, außerdem soll sie ihren ersten vortrag auf einer fachtagung in st. petersburg halten. trotz sommerlicher temperaturen bereitet die russische metropole ihr einen frostigen empfang. schuld daran ist der kinderarzt andrej michailov, vom organisationskomitee des kongresses als ihr persönlicher begleiter eingeteilt. andrej hat als chirurg einer unterversorgten kinderklinik alle hände voll zu tun und ist nicht begeistert, für eine gut situierte ärztin aus dem westen den chauffeur spielen zu müssen.||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.6163
+txt_year: 2009
+nfo_year: 2009
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2009
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:05 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der französische Diplomat Dominique Auphal wird auf einen hohen Posten in einer internationalen Organisation befördert. Der französische Geheimdienst ist ihm ab sofort auf der Fährte, um ihn als potenziellen Spionen zu gewinnen. Doch um ihn manipulieren zu können, muss man alles über ihn herausfinden. Mehrere Wochen lang wird Dominiques Privatleben auseinandergenommen: Seine Wohnung und seine Umgebung werden abgehört und sein Umfeld wird befragt. Er selbst wird von Domique zu "51" umbenannt.
+______
+
+TXT:
+der französische diplomat dominique auphal wird auf einen strategischen posten in einer internationalen organisation befördert. für den französischen geheimdienst anlass, nachforschungen über den mann anzustellen. von nun trägt dominique auphal den codenamen 51. von seiner erste große liebe, einer politischen aktivistin, über seine vereinsamte mutter, die eine tragische familiengeschichte offenbart, bis hin zu seinen ehemaligen kommilitonen münden die recherchen in ein komplexes puzzle. bis zum schuss bleibt die frage offen: kann man einen mann kontrollieren, indem man seine intimsten angelegenheiten manipuliert?||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:13.5000
+txt_year: 1980
+nfo_year: 1978
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich/Deutschland 1980 (Le dossier 51)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france, germany

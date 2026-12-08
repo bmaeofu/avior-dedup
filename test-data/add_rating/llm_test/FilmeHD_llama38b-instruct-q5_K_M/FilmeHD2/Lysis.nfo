@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Lysis</title>
+  <originaltitle>Lysis</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.700000</value>
+      <votes>51</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>4.500000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Ein Vater geht mit seinem Sohn in die Wildnis. In der Abgeschiedenheit der Natur will er die Beziehung zu seinem Kind wiederherstellen, die sein egoistisches Verhalten ihn in der Vergangenheit gekostet hat. Zehn Jahre haben die beiden sich nicht gesehen und entsprechend vorsichtig erfolgt die Annäherung. Mit Kameras soll das Ganze festgehalten werden, hat der Vater sich überlegt. Doch der Sohn rebelliert und die Wunden der Vergangenheit werden erneut aufgerissen, als es plötzlich nicht mehr nur um das Heilen einer Familie, sondern auch ums pure Überleben geht.</plot>
+  <tagline />
+  <runtime>98</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/3Su3CvtK6khAIraWbNi49hy6EIE.jpg">https://image.tmdb.org/t/p/original/3Su3CvtK6khAIraWbNi49hy6EIE.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/A1S37MmVUzD0WqGLkAh3WhffJxJ.jpg">https://image.tmdb.org/t/p/original/A1S37MmVUzD0WqGLkAh3WhffJxJ.jpg</thumb>
+  <mpaa>Rated 0</mpaa>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/sQb23BD5CFparSOQPXCwFVOMzYQ.jpg">https://image.tmdb.org/t/p/original/sQb23BD5CFparSOQPXCwFVOMzYQ.jpg</thumb>
+  </fanart>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt10005184</id>
+  <uniqueid type="imdb" default="true">tt10005184</uniqueid>
+  <uniqueid type="tmdb">560841</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <credits>Rick Ostermann</credits>
+  <director>Rick Ostermann</director>
+  <premiered>2019-10-24</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <studio>ARD</studio>
+  <trailer />
+  <actor>
+    <name>Oliver Masucci</name>
+    <role />
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/u3ndWBPECxyKf6CRAZqjlJ92hQw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Louis Hofmann</name>
+    <role />
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/m3Mo38afbKmy9EOsfmUagvTFM9q.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-01-05 16:18:33</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

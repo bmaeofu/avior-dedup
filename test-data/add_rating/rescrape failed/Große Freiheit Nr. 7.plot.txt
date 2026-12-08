@@ -1,0 +1,16 @@
+Datum: 2026-04-26 23:48:28 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+Der große, blonde Hannes ist jetzt Stimmungs-Sänger auf St. Pauli. Gerne denkt er an die schöne Zeit auf See zurück. Doch auch im "Hippodrom", wo es rauh aber herzlich zugeht und Liebe und Alkohol großgeschrieben werden, fühlt sich der Mann mit dem goldenen Herzen und der unverwechselbaren Stimme wohl. Aber die Begegnung mit Gisa, der Braut seines toten Bruders, droht den starken Mann aus der Bahn zu werfen.
+______
+
+TXT:
+
+#####
+
+End of Plot
+
+similarity_score:0.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-04-09
+Score:3.0000
+nfo_year: 1944

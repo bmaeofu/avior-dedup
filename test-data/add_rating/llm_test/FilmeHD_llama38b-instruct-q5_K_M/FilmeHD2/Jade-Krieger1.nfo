@@ -1,0 +1,236 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Jade Warrior</title>
+  <originaltitle>Jadesoturi</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.800000</value>
+      <votes>4140</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Ein finnischer Schmied wird durch die Berührung eines archäologischen Artefakts auf eine Zeitreise in das Jahr 200 vor Christus geschickt. Im alten China muss er als Krieger einen Dämon töten und um seine Geliebte kämpfen. Es stellt sich heraus, dass das Schicksal des Schmiedes auf mysteriöse Weise mit einer alten Legende verbunden ist.</plot>
+  <tagline>Forge me the Sampo and you will get your loved one back.</tagline>
+  <runtime>97</runtime>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/jade-warrior-58a46496657fe.jpg">https://assets.fanart.tv/fanart/jade-warrior-58a46496657fe.jpg</thumb>
+  <thumb aspect="keyart" preview="https://assets.fanart.tv/preview/jade-warrior-58a46496657fe.jpg">https://assets.fanart.tv/fanart/jade-warrior-58a46496657fe.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/uYdcCSnJ9Mb9rruJWp4os2zF1sc.jpg">https://image.tmdb.org/t/p/original/uYdcCSnJ9Mb9rruJWp4os2zF1sc.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ep5V6EkoygLRc8lpe4WgPzYIcbm.jpg">https://image.tmdb.org/t/p/original/ep5V6EkoygLRc8lpe4WgPzYIcbm.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/uuTKt6mcqtMEDeP4i7vCNcMI3jK.jpg">https://image.tmdb.org/t/p/original/uuTKt6mcqtMEDeP4i7vCNcMI3jK.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0416871</id>
+  <uniqueid type="imdb" default="true">tt0416871</uniqueid>
+  <uniqueid type="tmdb">59500</uniqueid>
+  <genre>Fantasy</genre>
+  <genre>Action</genre>
+  <country>China</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Antti-Jussi Annila</credits>
+  <credits>Petri Jokiranta</credits>
+  <director>Antti-Jussi Annila</director>
+  <premiered>2006-10-13</premiered>
+  <year>2006</year>
+  <status />
+  <code />
+  <aired />
+  <studio>ZDF</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=x6dsOJe9EfE</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5833</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Tommi Eronen</name>
+    <role>Kai / Sintai</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/usteCWwVMuXXrZm8370cCLUWqiS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Markku Peltola</name>
+    <role>Berg</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/vFIwOfpQT3QwiCW6qSRH9jDcpV0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zhang Jingchu</name>
+    <role>Pin Yu</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/nQdau9zu3e91AZZv471hKBnjIHo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Krista Kosonen</name>
+    <role>Ronja</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/7iW2mxbxBgV5sX2y0fSY78lewW4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dang Haoyu</name>
+    <role>Cho</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/cFwx9z1RtaH9s8wCDCTqzAEA7cV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Cheng Taishen</name>
+    <role>Demoni</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/7lH9HMtPtGH0BbR7THOjVZWnlLn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Elle Kull</name>
+    <role>Weckström</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/7KOlWCWUJssv0DSNoO61qrRPmuV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Liansheng Tong</name>
+    <role>Village Elder</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Qiupu Tao</name>
+    <role>Merchant</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tong Xiaomei</name>
+    <role>Maid</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/9S6J72DkhCaUxrWodxN2QAR0O6T.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pirkko Hämäläinen</name>
+    <role>Weckström (voice)</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/u1LJxMmvudGXQJ5Z1MGeTUyZLBP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rein Kotkas</name>
+    <role>Mechanic (uncredited)</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/10fsT0nKubQj7CcoOyuU0fo0bxk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robert Annus</name>
+    <role>Hitchhiker (uncredited)</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/jvmUiClEW2cinJqnlMTem7C2T9L.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gaiar Zarip</name>
+    <role>Shopman (uncredited)</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Aarne Veljend</name>
+    <role>Shopman (uncredited)</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tim Daniel Putting</name>
+    <role>Little Boy (uncredited)</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Katrin Putting</name>
+    <role>Mother (uncredited)</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Toomas Krall</name>
+    <role>Father (uncredited)</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Arthur Xing</name>
+    <role>Soldier Monk (uncredited)</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kuan Du</name>
+    <role>Soldier Monk (uncredited)</role>
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Xin Zhang</name>
+    <role>Soldier Monk (uncredited)</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Yu Zhou</name>
+    <role>Soldier Monk (uncredited)</role>
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lu Jingming</name>
+    <role>Soldier Monk (uncredited)</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Theo Wang</name>
+    <role>Soldier Monk (uncredited)</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Karl Õiger</name>
+    <role>Soldier Monk (uncredited)</role>
+    <order>24</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Antti-Jussi Annila</name>
+    <role>Soldier Monk (uncredited)</role>
+    <order>25</order>
+    <thumb>https://image.tmdb.org/t/p/original/rikcZLFaUQtNC8LMQ7m3cvquNH9.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2010-12-29 10:08:06</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

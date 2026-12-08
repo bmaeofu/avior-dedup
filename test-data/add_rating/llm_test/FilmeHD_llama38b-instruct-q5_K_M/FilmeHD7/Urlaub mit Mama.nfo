@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Urlaub mit Mama</title>
+  <originaltitle>Urlaub mit Mama</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.900000</value>
+      <votes>35</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.000000</value>
+      <votes>1</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Andrea actually wanted to spend a nice weekend in Italy with her brother Martin and her mother Helga. But when Martin abandons her shortly before departure, she sets off to Verona alone with her mother, to whom they had given the trip as a present for her 75th birthday. The meticulously planned short vacation soon turns out very differently than planned and the mother-daughter relationship is put to the test. When the return flight is canceled due to a volcanic eruption, Helga steals a rental car without further ado. She actually wants to help her daughter, who has to return to Hamburg as quickly as possible due to a work emergency, but Andrea has her problems with her mother's irresponsible behavior...</plot>
+  <tagline />
+  <runtime>86</runtime>
+  <mpaa />
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/naMIGq8ZgrY3IstQNTmtqUt5V2k.jpg">https://image.tmdb.org/t/p/original/naMIGq8ZgrY3IstQNTmtqUt5V2k.jpg</thumb>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt7781364</id>
+  <uniqueid type="imdb" default="true">tt7781364</uniqueid>
+  <uniqueid type="tmdb">548978</uniqueid>
+  <genre>Comedy</genre>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <credits>Nina Bohlmann</credits>
+  <director>Florian Froschmayer</director>
+  <status />
+  <code />
+  <aired />
+  <studio>Albolina Film</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5186</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Charles Rettinghaus</name>
+    <role />
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZmQ5YWZhOGItNzFjOC00ZjNmLWJjMGItYjQzYjFlM2Y3MGU1XkEyXkFqcGdeQXVyNDE4MDU5OTE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Roberto Guerra</name>
+    <role />
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYTAyYTk3YTYtMTAyYi00NTI0LTgwZGItNGFjM2UyODgxMDEyXkEyXkFqcGdeQXVyNTc3NTc4NTc@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marzia Tedeschi</name>
+    <role />
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNjVmMDFmYmItZDhlYS00OTM2LWE5YmQtMDU4MWU2YmE1Y2NiXkEyXkFqcGdeQXVyMTM2Nzk2NDY@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Henry Arnold</name>
+    <role />
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMzkzYzYzZTktZWQ0YS00YzdiLThjOGMtZmI0YzEzZmZhYWZhL2ltYWdlXkEyXkFqcGdeQXVyMTI5Njg5MjY@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anja Kling</name>
+    <role>Andrea</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/RGhJFP6AbtgmXCbykmRykIQXaw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christine Schorn</name>
+    <role>Helga</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/A49dnk5DKnLzlTADAkEAIJQYac0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thomas Limpinsel</name>
+    <role>Martin</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/dUKu1rCOYLXLqVuQyE6kM2GSVxr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maximilian Ehrenreich</name>
+    <role />
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/9rELJG3CRZLeWi2UzwyArSkVjEr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robert Lohr</name>
+    <role />
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/ldVsWV98WWjOWnxOlIaqWNKl2eh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vitus Wieser</name>
+    <role />
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Heike Feist</name>
+    <role />
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Michael Kind</name>
+    <role />
+    <order>13</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZmE4MGRjNDctMDdmZC00YTNjLWIzYzQtNmZmZDEzNjJmYjc4XkEyXkFqcGdeQXVyMTA2NjY2NzQ0._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stefan Puntigam</name>
+    <role />
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Susanna Capurso</name>
+    <role />
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sandro Di Stefano</name>
+    <role />
+    <order>18</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2018-09-16 19:36:08</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>13.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

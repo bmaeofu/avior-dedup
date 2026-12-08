@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Pelikanblut</title>
+  <originaltitle>Pelikanblut</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.100000</value>
+      <votes>835</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.300000</value>
+      <votes>20</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Pferdetrainerin Wiebke (45) adoptiert die fünfjährige Raya aus Bulgarien. Bald merkt sie, dass das Mädchen Schwierigkeiten hat, zwischenmenschliche Regeln zu akzeptieren, und nicht fähig ist, emotionale Bindungen aufzubauen. Mit ihrem eskalierenden Verhalten bringt Raya sich und andere in Gefahr. Darunter leidet besonders die neunjährige Adoptivschwester Nicola. Als ein Neurologe erklärt, dass Raya vermutlich ihr Leben lang krank sein wird, muss Wiebke entscheiden, ob sie bereit ist, das Mädchen bei sich zu behalten. Und damit womöglich Nicolas Wohlbefinden zu riskieren. Um eine Lösung für dieses Dilemma zu finden, beginnt Wiebke eine fragwürdige Behandlung, die die Menschen um sie herum als Grenzüberschreitung empfinden. Ihr Verhalten wird zur Herausforderung, vor allem für Benedict, ihre heimliche Liebesaffäre. Je mehr Wiebke sich isoliert, desto besessener ist sie von dem Gedanken, Raya heilen zu wollen - koste es was es wolle.</plot>
+  <tagline>Aus Liebe zu meiner Tochter</tagline>
+  <runtime>127</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/fj7Ppn4ZD8OQbeTBPzMYqL0eb2m.jpg">https://image.tmdb.org/t/p/original/fj7Ppn4ZD8OQbeTBPzMYqL0eb2m.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/zp7I1wdqGteITp94tLI9FSxiWN2.jpg">https://image.tmdb.org/t/p/original/zp7I1wdqGteITp94tLI9FSxiWN2.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/i6LqhbcskEVqwJdt4R17wQPjJpU.jpg">https://image.tmdb.org/t/p/original/i6LqhbcskEVqwJdt4R17wQPjJpU.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/tzPM5k6FfpevcwguTjn7NNxAdhZ.jpg">https://image.tmdb.org/t/p/original/tzPM5k6FfpevcwguTjn7NNxAdhZ.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/4GdrFneY8egjKdOcTEWMoHLBFKh.jpg">https://image.tmdb.org/t/p/original/4GdrFneY8egjKdOcTEWMoHLBFKh.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/dXI7Q0vUloh7UccnzfItxHibTFj.jpg">https://image.tmdb.org/t/p/original/dXI7Q0vUloh7UccnzfItxHibTFj.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/fmDCeNllNmiVhOX8kNnQgpDQo1G.jpg">https://image.tmdb.org/t/p/original/fmDCeNllNmiVhOX8kNnQgpDQo1G.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/8McbqmJMDPdQC5kYoMvxYc7PXem.jpg">https://image.tmdb.org/t/p/original/8McbqmJMDPdQC5kYoMvxYc7PXem.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/pGD5D3XXjX51mM7EA22i8256Ocm.jpg">https://image.tmdb.org/t/p/original/pGD5D3XXjX51mM7EA22i8256Ocm.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/iQfWcaWsmYql2bT6SGzqOwUHL2X.jpg">https://image.tmdb.org/t/p/original/iQfWcaWsmYql2bT6SGzqOwUHL2X.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/x1O0klYvOpJ5Q4HwK2V4S2Zeyoa.jpg">https://image.tmdb.org/t/p/original/x1O0klYvOpJ5Q4HwK2V4S2Zeyoa.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/fnpQl6jwuE5n3iMfEJf3H32XmMr.jpg">https://image.tmdb.org/t/p/original/fnpQl6jwuE5n3iMfEJf3H32XmMr.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt8074340</id>
+  <uniqueid type="imdb" default="true">tt8074340</uniqueid>
+  <uniqueid type="tmdb">495332</uniqueid>
+  <genre>Drama</genre>
+  <country>Bulgaria</country>
+  <credits>Katrin Gebbe</credits>
+  <director>Katrin Gebbe</director>
+  <premiered>2020-09-24</premiered>
+  <year>2020</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Junafilm</studio>
+  <trailer />
+  <actor>
+    <name>Nina Hoss</name>
+    <role>Wiebke</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/n0iOzWeNemXRTt4fgs7Tt2swtr1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yana Marinova</name>
+    <role>Sigrid</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/yxnz7nJNELIHr4Xp4De9H2KbUTJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sebastian Rudolph</name>
+    <role>Dr. Zaruba</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/kUITYcAdzFbqmkdG47f8GsQgTxz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Murathan Muslu</name>
+    <role>Benedict</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/k0oHhVt3scoV7lRycxsS8YCnu8M.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sophie Pfennigstorf</name>
+    <role>Alma</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/7MqRfG0BhHeY6rsHgYt1Uni3Egr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dimitar Banenkin</name>
+    <role>Hagen</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Adelia-Constance Giovanni Ocleppo</name>
+    <role>Nicolina</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Katerina Lipovska</name>
+    <role>Raya</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Justine Hirschfeld</name>
+    <role>Tanka</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/dd2WMxqQo1FUOQC1ogeHMYXJ9O7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Daniela Holtz</name>
+    <role>Bibi</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/2ct0R72YRbwBs3lng9Sr9ugAc5S.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Samia Chancrin</name>
+    <role>Henriette</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/1nfJs9YeGd5BhHI6Ya2BuYFKTJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christoph Jacobi</name>
+    <role>Alexander</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/f5BCXweo7l4FvOv5P4vjuireuWh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Katinka Auberger</name>
+    <role>Pauls Mutter</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ryan Rafferr</name>
+    <role>Kid</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-09-29 08:51:53</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

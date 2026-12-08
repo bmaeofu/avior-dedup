@@ -1,0 +1,28 @@
+[General]
+Version=1.1
+
+[Media]
+Created=23.04.2025 14:00:04
+Channel=ONE HD (AC3,deu)
+
+[0]
+Id=45568
+Date=23.04.2025
+Time=14:00:00
+Duration=01:30:00
+Title=Die Landärztin - Der Vaterschaftstest (1)
+Info=Spielfilm Deutschland/Österreich 2007
+Series=Die Landärztin - Der Vaterschaftstest
+Episode=1
+Description=Mit ihrer Verlobung haben die Landärztin Dr. Johanna Lohmann und der Tierarzt Laurenz Hofer ihre Liebesbeziehung endlich offiziell gemacht - sehr zur Freude von Johannas Tante Marie, die seither nur noch darauf wartet, dass die beiden Turteltauben endlich einen Heiratstermin bekannt geben. Dann aber kommt es zu einem Zwischenfall, der ihre Beziehung zu Laurenz auf eine harte Probe stellt: Als die kleine Tochter von Laurenz' Sprechstundenhilfe Verena nach einem Sturz ins Krankenhaus kommt, wirft eine routinemäßige Blutprobe die Frage auf, ob Verenas Mann Gerhard tatsächlich der leibliche Vater des Kindes ist.||[16:9] [SUB] [6+]   [PDC 23.04. 14:00]
+Charset=255
+Content=16
+MinimumAge=6
+TimerID={75E5A676-9B35-4766-AC89-AEDEA3A8CCCF}
+
+[Stats]
+Errors=0
+Size=2,98 GB (3195750524 bytes)
+Avr. Datarate=0,578 MB/s
+Device=Tvheadend:9983 20d48b009f 3
+

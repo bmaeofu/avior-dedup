@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Angst in meinem Kopf</title>
+    <originaltitle>Angst in meinem Kopf</originaltitle>
+    <ratings>
+        <rating name="imdb" max="10" default="true">
+            <value>5.500000</value>
+            <votes>40</votes>
+        </rating>
+        <rating name="themoviedb" max="10">
+            <value>5.800000</value>
+            <votes>4</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>Sonja Brunner arbeitet als JVA-Beamtin in einem Gefängnis. Seit Jahren verdient sie das Geld für die Familie und sichert so Lebensunterhalt ihrer Stieftochter Iris und ihres Mannes Jens. Jens ist freischaffend als Autor tätig und hofft, mit seinem neuen Roman endlich bei einem Verlag landen zu können. Nach einem Zwischenfall mit dem Gefangenen Michael Zeuner, der Sonja Brunner bei einem Ausbruchsversuch als Geisel genommen hatte, wechselt sie in eine andere JVA - sie verdrängt das Erlebte und arbeitet weiter. Zunächst läuft auch alles gut, doch der finanzielle Druck zu Hause steigt.</plot>
+    <tagline />
+    <runtime>88</runtime>
+    <mpaa />
+    <playcount>0</playcount>
+    <lastplayed />
+    <genre>Drama</genre>
+    <uniqueid type="tmdb" default="true">553081</uniqueid>
+    <uniqueid type="imdb" default="">tt8724252</uniqueid>
+    <genre>Thriller</genre>
+    <country>Germany</country>
+    <director>Thomas Stiller</director>
+    <status />
+    <code />
+    <aired />
+    <studio>Filmpool Fiction</studio>
+    <trailer />
+    <year>2018</year>
+    <premiered>2018-10-08</premiered>
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>hevc</codec>
+                <aspect>1.777780</aspect>
+                <width>1280</width>
+                <height>720</height>
+                <durationinseconds>5338</durationinseconds>
+                <stereomode />
+            </video>
+            <audio>
+                <codec>ac3</codec>
+                <language>deu</language>
+                <channels>2</channels>
+            </audio>
+            <subtitle>
+                <language />
+            </subtitle>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Claudia Michelsen</name>
+        <role>Sonja Brunner</role>
+        <order>0</order>
+        <thumb>http://image.tmdb.org/t/p/original/fsXA7ysKZ00Re2d6qZqrIuREf5J.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Ralph Herforth</name>
+        <role>Michael Zeuner</role>
+        <order>1</order>
+        <thumb>http://image.tmdb.org/t/p/original/pA6wnar5b3jaFz7PHOs2As9z05z.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Matthias Koeberlin</name>
+        <role>Jens Brunner</role>
+        <order>2</order>
+        <thumb>http://image.tmdb.org/t/p/original/c8NeOISGKyT3cmk16qOZWPvbZ8R.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Charly Hübner</name>
+        <role>Robert Sturm</role>
+        <order>3</order>
+        <thumb>http://image.tmdb.org/t/p/original/lZ3hUptXjwQGGYazbop1FrHvAEg.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Torsten Michaelis</name>
+        <role>Walter Thiel</role>
+        <order>4</order>
+        <thumb>http://image.tmdb.org/t/p/original/8Uz81RJAkAi0Yc5VAm8ifj3UFYv.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Marco Hofschneider</name>
+        <role>Joachim Feininger</role>
+        <order>5</order>
+        <thumb>http://image.tmdb.org/t/p/original/8lsRPmvqkM1Qy5gf6713EYvC7GO.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Adrian Topol</name>
+        <role>Frank Albrecht</role>
+        <order>6</order>
+        <thumb>http://image.tmdb.org/t/p/original/b1drpNMaHU5DuX2qs4yEgfO1DDm.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Johannes Krisch</name>
+        <role>Frank Meindl</role>
+        <order>7</order>
+        <thumb>http://image.tmdb.org/t/p/original/aFkyjPD8n1xGDFYUafeqMciWQyC.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Roman Schomburg</name>
+        <role>Mani</role>
+        <order>8</order>
+        <thumb>http://image.tmdb.org/t/p/original/jsQ0EtEt7tjiunBNumfzGgYPS69.jpg</thumb>
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2018-10-14 13:26:43</dateadded>
+    <videostatus>shorter:00:04:01</videostatus>
+    <plot_sim_score>1.0000</plot_sim_score>
+    <plot_sim_score_date>2026-06-06</plot_sim_score_date>
+    <nfo_updated>2026-06-06</nfo_updated>
+    <rescrape_status>rescrape success[low_score] (old_tmdb=553081, new_tmdb=553081, old_imdb=tt8724252, new_imdb=tt8724252, old_score=5.50)</rescrape_status>
+    <rescrape_date>2026-06-06</rescrape_date>
+</movie>

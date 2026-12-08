@@ -1,0 +1,17 @@
+Datum: 2026-04-27 16:40:17 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+Martin Raikes fliegt für seine New Yorker Bank nach Südfrankreich, um dort einer ungewöhnlich hohen Überweisung durch eine kleine Filialbank auf den Grund zu gehen. Ein Routinejob - bis er bei seiner Recherche auf den gescheiterten und kriminellen Schauspieler Jake Mellows stößt. Von da an überschlagen sich die Ereignisse und Raikes wird des Mordes bezichtigt. Ganz auf sich gestellt muss er seine Unschuld beweisen. Ein Wettlauf gegen die Zeit beginnt - wem kann er noch vertrauen.
+______
+
+TXT:
+
+#####
+
+End of Plot
+
+similarity_score:0.0000
+explanation:Insufficient content in one or both texts
+Score:2.5000
+txt_year: None
+nfo_year: 2003

@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Brautentführung</title>
+  <originaltitle>Die Brautentführung</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10" default="true">
+      <value>5.500000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Luisa aus Buenos Aires und der Brandenburger Fred halten sich nicht an feste Genderrollen und hinterfragen soziale Rituale. Auf ihrer Hochzeit prallen jedoch Klischees aufeinander: Hochzeitskleid, Wohnort und die Tradition der „Brautentführung“ bedrohen die gleichberechtigte Struktur ihrer Beziehung, besonders für Luisa, die das Ritual unangenehm findet.</plot>
+  <tagline />
+  <runtime>29</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/iTfYFcLrcDTl1Op63HT3340XRUv.jpg">https://image.tmdb.org/t/p/original/iTfYFcLrcDTl1Op63HT3340XRUv.jpg</thumb>
+  <fanart />
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt24484788</id>
+  <uniqueid type="imdb" default="true">tt24484788</uniqueid>
+  <uniqueid type="tmdb">1063387</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Sophia Mocorrea</credits>
+  <director>Sophia Mocorrea</director>
+  <premiered>2023-01-21</premiered>
+  <year>2023</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Filmuniversität Babelsberg KONRAD WOLF</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>1752</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>David Bruning</name>
+    <role>Fred</role>
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Rai Todoroff</name>
+    <role>Luisa</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Michaela Winterstein</name>
+    <role>Hilde</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/vipdpGD5cn4W1yPlq5Oh8t5W1cI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tatiana Saphir</name>
+    <role>Tati</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Leon Dima Villanueva</name>
+    <role>Madi</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Aroha Almagro Davies</name>
+    <role>Aroha</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Patricia Pilgrim</name>
+    <role>Beatriz</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Daniel Wendler</name>
+    <role>Jorge</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Andreas Rogsch</name>
+    <role>Michael</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jeannette Urzendowsky</name>
+    <role>Polizistin</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Niels Bormann</name>
+    <role>Polizist</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/jJGfDbDBBsTjQsW62ZyIoBdjgXn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anne Kulbatzki</name>
+    <role>Annika</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2024-11-09 03:17:56</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+  <ratings_updated>2026-10-13</ratings_updated>
+</movie>

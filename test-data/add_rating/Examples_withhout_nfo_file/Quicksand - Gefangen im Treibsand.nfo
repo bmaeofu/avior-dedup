@@ -1,0 +1,158 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Quicksand - Gefangen im Treibsand</title>
+    <originaltitle>Quicksand</originaltitle>
+    <ratings>
+        <rating name="themoviedb" max="10">
+            <value>4.700000</value>
+            <votes>42</votes>
+        </rating>
+        <rating name="imdb" max="10" default="true">
+            <value>5.200000</value>
+            <votes>2836</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>Martin Raikes fliegt für seine New Yorker Bank nach Südfrankreich, um dort einer ungewöhnlich hohen Überweisung durch eine kleine Filialbank auf den Grund zu gehen. Ein Routinejob - bis er bei seiner Recherche auf den gescheiterten und kriminellen Schauspieler Jake Mellows stößt. Von da an überschlagen sich die Ereignisse und Raikes wird des Mordes bezichtigt. Ganz auf sich gestellt muss er seine Unschuld beweisen. Ein Wettlauf gegen die Zeit beginnt - wem kann er noch vertrauen.</plot>
+    <tagline />
+    <runtime>90</runtime>
+    <mpaa />
+    <playcount>0</playcount>
+    <lastplayed />
+    <uniqueid type="tmdb" default="true">47517</uniqueid>
+    <uniqueid type="imdb">tt0271136</uniqueid>
+    <genre>Action</genre>
+    <genre>Krimi</genre>
+    <genre>Drama</genre>
+    <genre>Thriller</genre>
+    <country>France</country>
+    <country>United Kingdom</country>
+    <country>Germany</country>
+    <credits>Timothy Prager</credits>
+    <credits>Timothy Prager</credits>
+    <director>John Mackenzie</director>
+    <status />
+    <code />
+    <aired />
+    <studio>Overseas FilmGroup</studio>
+    <trailer />
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec />
+                <aspect />
+                <width />
+                <height />
+                <durationinseconds />
+            </video>
+            <audio>
+                <codec />
+                <language />
+                <channels />
+            </audio>
+            <subtitle>
+                <language />
+            </subtitle>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Michael Keaton</name>
+        <role>Martin Raikes</role>
+        <order>0</order>
+        <thumb>http://image.tmdb.org/t/p/original/tYSja1KByFnZ4Hkp3stPqkKHnNL.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Michael Caine</name>
+        <role>Jake Mellows</role>
+        <order>1</order>
+        <thumb>http://image.tmdb.org/t/p/original/bVZRMlpjTAO2pJK6v90buFgVbSW.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Judith Godrèche</name>
+        <role>Lela Forin</role>
+        <order>2</order>
+        <thumb>http://image.tmdb.org/t/p/original/wtoYVeYdi0Uv00eFbtEvUZCdEge.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Rade Šerbedžija</name>
+        <role>Oleg Butraskaya</role>
+        <order>3</order>
+        <thumb>http://image.tmdb.org/t/p/original/1mJC5oD3pLH1vAS3wJ4sGNxYeqJ.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Matthew Marsh</name>
+        <role>Michel Cote</role>
+        <order>4</order>
+        <thumb>http://image.tmdb.org/t/p/original/9NfvGnHBZI4CwyPIOgv8qPMIaAv.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Xander Berkeley</name>
+        <role>Joey Patterson</role>
+        <order>5</order>
+        <thumb>http://image.tmdb.org/t/p/original/oBoKGfngGGZmSVGFslphYjc23WO.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Kathleen Wilhoite</name>
+        <role>Beth Ann</role>
+        <order>6</order>
+        <thumb>http://image.tmdb.org/t/p/original/uAkw5E8PJMALLW8yUmDqEOcQCuZ.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Rachel Ferjani</name>
+        <role>Rachel</role>
+        <order>7</order>
+    </actor>
+    <actor>
+        <name>Elina Löwensohn</name>
+        <role>Vannessa</role>
+        <order>8</order>
+        <thumb>http://image.tmdb.org/t/p/original/pRFLUsONKzg0hnl2CLnNBE4AJZ1.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Clare Thomas</name>
+        <role>Emma</role>
+        <order>9</order>
+        <thumb>http://image.tmdb.org/t/p/original/c7FyOD3cjJwwKlnBxnXswruSmrt.jpg</thumb>
+    </actor>
+    <actor>
+        <name>William Beck</name>
+        <role />
+        <order>10</order>
+        <thumb>http://image.tmdb.org/t/p/original/v1zl9EQ9kQ7hboy29oLYRf1ckGE.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Simon Smith</name>
+        <role />
+        <order>11</order>
+    </actor>
+    <actor>
+        <name>Colin Stinton</name>
+        <role>Harbinson</role>
+        <order>12</order>
+        <thumb>http://image.tmdb.org/t/p/original/py45eR9pshr0xDUMRN4B8FsqrsH.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Hermione Norris</name>
+        <role>Sarah</role>
+        <order>13</order>
+        <thumb>http://image.tmdb.org/t/p/original/jM67afr5YJn93RMDlexthlZwTKA.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Asif Basra</name>
+        <role>Airman</role>
+        <order>14</order>
+        <thumb>http://image.tmdb.org/t/p/original/dHxkTrfEnreC77vRS0SVtaebDQI.jpg</thumb>
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded />
+    <rescrape_status>create missing nfo success (tmdb_id=47517, score=40.50)</rescrape_status>
+    <rescrape_date>2026-04-24</rescrape_date>
+    <nfo_updated>2026-04-24</nfo_updated>
+    <premiered>2003-01-08</premiered>
+    <year>2003</year>
+</movie>

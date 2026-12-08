@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Kein einfacher Mord</title>
+  <originaltitle>Kein einfacher Mord</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.000000</value>
+      <votes>35</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Ein Mann ist tot - erschlagen von der Frau, die er vergewaltigen wollte. Die Ehe von Nina und Paul ist am Ende. Sie warten nur noch auf eine Gelegenheit, es ihrem Sohn Tim beizubringen. Bei einer zufälligen Begegnung lässt sich Nina auf einen Flirt mit Viktor, dem Hockeytrainer ihres Sohnes ein, und geht alleine mit zu ihm nach Hause. Eine Entscheidung mit schwerwiegenden Folgen. Nina wird beinahe von ihm vergewaltigt, wehrt sich und tötet Viktor dabei. Paul ist den beiden gefolgt und wird Zeuge des Unglücks, was eine Notwehrsituation unglaubwürdig macht. Aufgewühlt fahren die beiden nach Hause, ohne die Polizei zu verständigen.</plot>
+  <tagline />
+  <runtime>88</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/jgUTCLukOLw8qYPWIeEPLJU8Y0P.jpg">https://image.tmdb.org/t/p/original/jgUTCLukOLw8qYPWIeEPLJU8Y0P.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/IMPeGqVXoDNYrFD4MamYKHFnR.jpg">https://image.tmdb.org/t/p/original/IMPeGqVXoDNYrFD4MamYKHFnR.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt10971636</id>
+  <uniqueid type="imdb" default="true">tt10971636</uniqueid>
+  <uniqueid type="tmdb">874923</uniqueid>
+  <genre>Krimi</genre>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <credits>Stefan Rogall</credits>
+  <director>Sebastian Ko</director>
+  <premiered>2022-09-29</premiered>
+  <year>2022</year>
+  <status />
+  <code />
+  <aired />
+  <studio>ARD</studio>
+  <trailer />
+  <actor>
+    <name>Felix Klare</name>
+    <role>Ehemann</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/c0XOCg3VT4o8pJSnhDFCxwwQ7LA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Laura Tonke</name>
+    <role>Ehefrau</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/3tunqYBaoMEpeWQUu25qjGgse3v.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Barbara Philipp</name>
+    <role>Kommissarin Mertesheimer</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/qvccs30xi22D1lrCyqvVVwWqFF0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bernd-Christian Althoff</name>
+    <role>Kripobeamter Koschinski</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sebastian Becker</name>
+    <role>Viktor</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Vanida Karun</name>
+    <role>Helen</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Till Demtrøder</name>
+    <role>Florian</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/6ivmVJqs7scHSsN0qOqtsPkxDt4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Imke Büchel</name>
+    <role>Frau Hansen</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sara Fazilat</name>
+    <role>Frau Kwell</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/ter1JFvrk5KC8TFU6GzHWCm1iA4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rainer Furch</name>
+    <role>Hannes Körner</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/pfvjxy504uW33unr4bPVrmwW4ZK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Verena Wolfien</name>
+    <role>Alexandra</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Melanie Adler</name>
+    <role>Frau Walter</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/zfKUyN4jysAUWeFF9vqmyw5wqx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Charlotte Bohning</name>
+    <role>Sylvia Nowak</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-01-12 19:16:31</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

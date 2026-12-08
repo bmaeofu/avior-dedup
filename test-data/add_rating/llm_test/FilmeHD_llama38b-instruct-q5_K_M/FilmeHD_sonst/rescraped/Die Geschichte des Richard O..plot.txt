@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:32:28 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Richard, unbefriedigt in seiner Beziehung mit Emma, steckt in einer Krise. Eine kaum zu beherrschende Unruhe drängt den Fotografen dazu, dem Wesen und den Widersprüchen von Liebe, Erotik und animalischem Sex nachzuspüren. Dabei bleibt es nicht nur bei distanzierten Videoaufnahmen, in denen er Frauen nackt über ihre geheimen sexuellen Begierden erzählen lässt. Schutzlos stürzt sich Richard auch mit vollem Körpereinsatz in seine "Studien". Dazu lässt er sich mit unterschiedlichsten Frauen ein, die er in Paris trifft und deren Fantasien er Realität werden lässt.
+______
+
+TXT:
+richard, unbefriedigt in seiner beziehung mit emma, steckt in einer krise. eine kaum zu beherrschende unruhe drängt den fotografen dazu, dem wesen und den widersprüchen von liebe, erotik und animalischem sex nachzuspüren. dabei bleibt es nicht nur bei distanzierten videoaufnahmen, in denen er frauen nackt über ihre geheimen sexuellen begierden erzählen lässt. schutzlos stürzt sich richard auch mit vollem körpereinsatz in seine "studien". dazu lässt er sich mit unterschiedlichsten frauen ein, die er in paris trifft und deren fantasien er realität werden lässt. ...|altersfreigabe: 18|
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:14.5000
+txt_year:None
+nfo_year: 2007
+file_type: txt
+recognized_meta_line:None
+meta_line_present: False
+meta_line_contains_year: False
+recognized_txt_countries_canonical:None

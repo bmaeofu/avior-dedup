@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Alt aber Polt</title>
+  <originaltitle>Alt aber Polt</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.700000</value>
+      <votes>10</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>Simon Polt has aged and is enjoying his retirement. A celebration in a village ends with a dead young woman. Polt soon discovers that this death concerns many people. He can't look past it. He wants clarification. As always.</outline>
+  <plot>Simon Polt has aged and is enjoying his retirement. It got quiet in his world. Polt likes the Weinviertel's people as well as its villages. And of course he has not lost his sense of justice. A celebration in a village ends with a dead young woman. The police excludes the thought of a third party being involved. Polt soon discovers that this death concerns many people. He can't look past it. He wants clarification. As always.</plot>
+  <tagline />
+  <runtime>89</runtime>
+  <mpaa />
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/sM9Si1TNhAJtB9AqSoFIUuOb6Bk.jpg">https://image.tmdb.org/t/p/original/sM9Si1TNhAJtB9AqSoFIUuOb6Bk.jpg</thumb>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt7963942</id>
+  <uniqueid type="imdb" default="true">tt7963942</uniqueid>
+  <uniqueid type="tmdb">502680</uniqueid>
+  <genre>Crime</genre>
+  <country>Austria</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Alfred Komarek</credits>
+  <credits>Julian Pölsler</credits>
+  <director>Julian Pölsler</director>
+  <status />
+  <code />
+  <aired />
+  <studio>Epo-Film Produktionsgesellschaft</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5382</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language />
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Erwin Steinhauer</name>
+    <role>Simon Polt</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/lEDs1d0uTu01uLdOpcw1EmmT2YS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Iris Berben</name>
+    <role>Mira Martell</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTgyNzIzNDU0NV5BMl5BanBnXkFtZTcwNzY1ODMwNw@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hans-Michael Rehberg</name>
+    <role>Friedrich Kurzbacher</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/10VtnxsW6h8hsKYmPc2qimiBQiz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Mendl</name>
+    <role>Otto Kurzbacher</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/3RrIh45zEvRtyq9kG6qyh52a2I8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Florian Teichtmeister</name>
+    <role>Ernst Zlabinger</role>
+    <order>4</order>
+    <thumb>https://images-na.ssl-images-amazon.com/images/M/MV5BY2EzMmYzNDYtM2NlZi00Njc5LTkyMDAtNGEwYTk1Y2IyYTQxXkEyXkFqcGdeQXVyNDE5MTU2MDE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sandra Cervik</name>
+    <role>Frau Eichinger</role>
+    <order>5</order>
+    <thumb>https://images-na.ssl-images-amazon.com/images/M/MV5BNTBjMjg5MjEtNzM4NC00Mjk3LWI1ODEtZWRkN2RlZWM2ZTlkXkEyXkFqcGdeQXVyNzM5OTY5Mzc@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sepp Thalmaier</name>
+    <role />
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Michael Bukowsky</name>
+    <role />
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Michou Friesz</name>
+    <role>Grete Hahn</role>
+    <order>13</order>
+    <thumb>http://image.tmdb.org/t/p/original/yiNaCtZOwrf9eZCXeK11gbBqRfU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Herbert Föttinger</name>
+    <role>Hannes Eichinger</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Rainer Wöss</name>
+    <role>Walter Grabherr</role>
+    <order>16</order>
+    <thumb>http://image.tmdb.org/t/p/original/vXOn3sty3QxSQdbRV173sC3BVFC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thomas Otrok</name>
+    <role>Benni</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Florian Feik</name>
+    <role>Gonzo</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Johanna Egger</name>
+    <role>Laura Eichinger</role>
+    <order>19</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2018-02-14 07:14:51</dateadded>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+</movie>

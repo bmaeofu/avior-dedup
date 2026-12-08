@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Mein Ende. Dein Anfang.</title>
+  <originaltitle>Mein Ende. Dein Anfang.</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>5.900000</value>
+      <votes>39</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>6.300000</value>
+      <votes>698</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>Als sich Nora und Aron an einem verregneten Tag in der U-Bahn begegnen, ist es Liebe auf den ersten Blick. Aron glaubt an eine ihnen vorherbestimmte Begegnung. Als das junge Paar mitten in einen Banküberfall hinein gerät, wird Aron von einem der Täter erschossen. Er stirbt in Noras Armen. Sie versucht ihren Schmerz zu betäuben und verbringt die Nacht mit einem Fremden namens Natan. Sie hat das seltsame Gefühl, ihn bereits zu kennen, und ahnt nicht, was sie wirklich verbindet.</plot>
+  <tagline />
+  <runtime>107</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/9F5YRwCHzl47bNZsJxAHvFlYNFq.jpg">https://image.tmdb.org/t/p/original/9F5YRwCHzl47bNZsJxAHvFlYNFq.jpg</thumb>
+  <mpaa />
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/vyaeQl1ioWbzWyGQGOtFqYRu1ab.jpg">https://image.tmdb.org/t/p/original/vyaeQl1ioWbzWyGQGOtFqYRu1ab.jpg</thumb>
+  </fanart>
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">608611</uniqueid>
+  <uniqueid type="imdb">tt6586090</uniqueid>
+  <premiered>2019-11-28</premiered>
+  <year>2019</year>
+  <genre>Drama</genre>
+  <genre>Liebesfilm</genre>
+  <country>Germany</country>
+  <credits>Mariko Minoguchi</credits>
+  <director>Mariko Minoguchi</director>
+  <status />
+  <code />
+  <aired />
+  <studio>Telepool</studio>
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Saskia Rosendahl</name>
+    <role>Nora</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/cuUFQveV590Qnfr4CgVq9Tp0ecV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Edin Hasanović</name>
+    <role>Natan</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/MW0VhzAHi3oMtnzNuESbpx02Wa.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Julius Feldmeier</name>
+    <role>Aron</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/pZcM4EMzsng5JqGkoGM6TGHUyJC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emanuela von Frankenberg</name>
+    <role>Aron's Mother</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/n2tXG23mAA6PK9I8Kr9Lqpv1uRR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hanns Zischler</name>
+    <role>Aron's Father</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/7A0smz1O5McRVmddt2oprvMNlxj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Leonard Kunz</name>
+    <role>Maxi</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/htq6xkZ03jkwLFdgbXMbranPRvI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Martha Bauer</name>
+    <role>Ava</role>
+    <order>6</order>
+  </actor>
+  <actor>
+    <name>Michelle Barthel</name>
+    <role>Luisa</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/qtegUI90GUQaxqcA4tFHM160ICW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Andrea Sihler</name>
+    <role>Psychologist</role>
+    <order>8</order>
+  </actor>
+  <actor>
+    <name>Claudia Helene Hinterecker</name>
+    <role>Aron's Sister</role>
+    <order>9</order>
+    <thumb>http://image.tmdb.org/t/p/original/bGd6GSECeFvclj9ezrL5LKcS4Vn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Baalcke</name>
+    <role>Police Detective Koppermann</role>
+    <order>10</order>
+    <thumb>http://image.tmdb.org/t/p/original/9cbmjXA4LwecYpnrADiixSCzJbZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tom Kreß</name>
+    <role>Dr. Hecker</role>
+    <order>11</order>
+  </actor>
+  <actor>
+    <name>Jeanette Hain</name>
+    <role>Nora's Mother</role>
+    <order>12</order>
+    <thumb>http://image.tmdb.org/t/p/original/hfE2fjdms4XW1LZphRQ1JwFoha7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lilly Forgách</name>
+    <role>Bartender</role>
+    <order>13</order>
+  </actor>
+  <actor>
+    <name>Nathalie J. Cerny</name>
+    <role>Natan's Flirt</role>
+    <order>14</order>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score>0.9000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

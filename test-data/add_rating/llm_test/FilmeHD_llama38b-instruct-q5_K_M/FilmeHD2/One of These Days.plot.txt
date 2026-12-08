@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:56 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+In einer texanischen Kleinstadt verspricht ein jährlicher Ausdauerwettbewerb (Hands On), bei dem ein Pickup-Truck gewonnen werden soll, den Zuschauern spannende Unterhaltung und den Teilnehmern die Chance ihres Lebens, endet aber in einer echten Tragödie.
+______
+
+TXT:
+ein texanischer autohändler mit einer skurrilen ader für marketing-stunts veranstaltet einen wettbewerb. gewinner ist die person, die am längsten ohne unterbrechung, wach und stehend ihre hand an einen nagelneuen pick-up chevrolet avalanche halten kann. dabei wird das durchhaltevermögen der teilnehmenden über tage hinweg unter schmerzen bis an die körperlichen und psychischen grenzen getrieben. ||basierend auf wahren begebenheiten, wirft der film einen verstörenden blick auf den schrägen ritus einer klassengesellschaft, der jahr für jahr eine ganze stadt in seinen bann zieht.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.0000
+txt_year: 2020
+nfo_year: 2021
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland/USA 2020
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany, united states of america

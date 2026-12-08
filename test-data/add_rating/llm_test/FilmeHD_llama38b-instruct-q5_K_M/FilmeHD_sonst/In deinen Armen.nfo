@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>In deinen Armen</title>
+  <originaltitle>Dirt Music</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.300000</value>
+      <votes>984</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.409000</value>
+      <votes>44</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Ein Blick reicht: Als Georgie zum ersten Mal Lu gegenübersteht, setzt ihr Herzschlag aus. Der junge Fremde strahlt etwas Geheimnisvolles, Rebellisches aus, dem sie sich nicht entziehen kann. Anfangs wehrt sich Lu noch gegen das prickelnde Knistern, dann ist es auch um ihn geschehen - obwohl er weiß, dass ihre Affäre Konsequenzen haben wird. Denn nicht nur ist Georgie die Frau des herrischen Jim Buckridge, dem reichsten Fischer an der Westküste, es sind auch seine Gewässer, in denen Lu schwarz fischt. Um die unvermeidbare Eskalation zu verhindern, flieht Lu eines Tages auf eine entlegene Insel.</plot>
+  <tagline>Lose yourself... Find yourself... In love.</tagline>
+  <runtime>105</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/jYwMOQPqkpXTeGaPx6M7i9VaQiv.jpg">https://image.tmdb.org/t/p/original/jYwMOQPqkpXTeGaPx6M7i9VaQiv.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/9FbR35fAEr6vMiQLyxeCSgHkgvW.jpg">https://image.tmdb.org/t/p/original/9FbR35fAEr6vMiQLyxeCSgHkgvW.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/r9Bspq7eN4UexrVNL3MewbiHsyM.jpg">https://image.tmdb.org/t/p/original/r9Bspq7eN4UexrVNL3MewbiHsyM.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/qcIsFDQCk0vbXENeSXA9v2eP14t.jpg">https://image.tmdb.org/t/p/original/qcIsFDQCk0vbXENeSXA9v2eP14t.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/cRSCT6lLLm4Ta5djIUg9LavcJdK.jpg">https://image.tmdb.org/t/p/original/cRSCT6lLLm4Ta5djIUg9LavcJdK.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/2UvYdoXUneO3CzdFh21EjyBOy2C.jpg">https://image.tmdb.org/t/p/original/2UvYdoXUneO3CzdFh21EjyBOy2C.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/v6ZKREYbiRITI6kyusyzm009o6D.jpg">https://image.tmdb.org/t/p/original/v6ZKREYbiRITI6kyusyzm009o6D.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/hvEumIIPaTkbYaj7XUulsOmwHia.jpg">https://image.tmdb.org/t/p/original/hvEumIIPaTkbYaj7XUulsOmwHia.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/bjpBhZMmLUDYIzxoMGSp7OalPGc.jpg">https://image.tmdb.org/t/p/original/bjpBhZMmLUDYIzxoMGSp7OalPGc.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/vdjKYoXEOBeIDJkYyWsxeWf3Hhi.jpg">https://image.tmdb.org/t/p/original/vdjKYoXEOBeIDJkYyWsxeWf3Hhi.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/5moC9VzErwpih7vFkvGejPLjTWJ.jpg">https://image.tmdb.org/t/p/original/5moC9VzErwpih7vFkvGejPLjTWJ.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 14</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0810836</id>
+  <uniqueid type="imdb" default="true">tt0810836</uniqueid>
+  <uniqueid type="tmdb">540414</uniqueid>
+  <genre>Drama</genre>
+  <genre>Liebesfilm</genre>
+  <country>Australia</country>
+  <credits>Jack Thorne</credits>
+  <credits>Tim Winton</credits>
+  <director>Gregor Jordan</director>
+  <premiered>2020-10-08</premiered>
+  <year>2020</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Wildgaze Films</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=C0FLZZOjZRU</trailer>
+  <actor>
+    <name>Kelly Macdonald</name>
+    <role>Georgie</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/k0yVocTnTMWlNdaeOO7YRViCdhO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Garrett Hedlund</name>
+    <role>Luther</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/v5gztlEVgGJEQVp1Mf7URJJBuop.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Wenham</name>
+    <role>Jim</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/F7CWSqUE75HtrcdqIQ7UMZ9aTX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Aaron Pedersen</name>
+    <role>Beaver</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/3SoOwjIPULquiuo0yBWAwVamJFj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ava Caryofyllis</name>
+    <role>Bird</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/nZBnwdPshKxeqqjzUFVkMuITin7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dan Wyllie</name>
+    <role>Rusty</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/87jbUjYxj1hoTAIZOLz0VpXs81A.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Chris Haywood</name>
+    <role>Warwick</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/4YoZ8aRnDObtxZ9VFvRhunkG1Ha.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Julia Stone</name>
+    <role>Sal</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/jCVC6YOLheN3mO95QzcsnXM4YBp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Syd Brisbane</name>
+    <role>Chugger</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/35eZC56vwpkkmQoQ8YqI3ZfcXAF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jessica Niven</name>
+    <role>Lois</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>George Mason</name>
+    <role>Darkie</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/fLUXBgeSwXFG5GRveROIniYXIpk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jacob Clayton</name>
+    <role />
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Luke Elliot</name>
+    <role />
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/lWtC5FiQBLuI1z1U01KdtjZOt5y.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kate Elder</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kelly Belinda Hammond</name>
+    <role />
+    <order>14</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-08-22 01:16:10</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

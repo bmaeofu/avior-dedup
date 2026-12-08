@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:52 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Als unerwartet ein Wesen mit langen Haaren im Paradies erscheint, ist Adam zutiefst überrascht. Eva, so nennt sich das Wesen, begleitet ihn auf Schritt und Tritt überall hin, stellt unzählige Fragen und entdeckt zudem ihre künstlerische Ader. Adam hingegen erscheint Eva etwas naiv, doch auf seltsame Weise fühlt sie sich zu diesem tollpatschigen Kerl hingezogen. Gemeinsam lernen sie nach und nach, sich aufeinander einzulassen und eine Art Zusammenleben zu gestalten. Die beiden entdecken, dass sie unterschiedliche Stärken haben und sich gegenseitig ergänzen können.
+______
+
+TXT:
+im garten eden trifft der zurückgezogen lebende adam auf eva, ein neugieriges "neues wesen", das allem namen geben will und ihn unablässig beobachtet. während beide in tagebucheinträgen ihre missverständnisse und annäherungen festhalten, spiegeln in berlin spielende szenen heutige beziehungsmodelle.|franz müller inszeniert ein skurriles drama zu mark twains originaltext.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:14.5000
+txt_year: 2023
+nfo_year: 2025
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2023
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

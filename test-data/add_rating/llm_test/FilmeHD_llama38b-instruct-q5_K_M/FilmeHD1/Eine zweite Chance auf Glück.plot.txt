@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:59 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Marion has fallen out of love with her husband. She decides to stop lying to herself, live him, and live to the full rather than remain stuck in the reassuring routine of family life. Dominique (Frédéric Pierrot) is in an identical situation with his wife but he cannot take the next step. His meeting with Mation is a make-or-break moment - Fate throws them together face-to-face with the guilt they feel: for daring "a new life".
+______
+
+TXT:
+es ist nur ein kurzes, zufälliges gespräch zwischen zwei fremden in einem club, und doch hat es immense auswirkungen. denn nachdem marion das erste mal laut ausspricht, dass sie sich von ihrem mann lucas trennen wird, findet sie kurz darauf auch wirklich den mut, zu gehen. dominique dagegen gesteht sich erst durch marions unverblümte ehrlichkeit ein, dass er, obwohl er seine frau sophie immer noch liebt, in ihrer dreißigjährigen ehe nicht mehr glücklich ist. spätestens als sich marion dann auch noch bei ihm restaurant als küchenhilfe bewirbt, kann dominique nicht mehr an eine nur zufällige begegnung glauben.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 2018
+nfo_year: 2019
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 2018 (Une vie après)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

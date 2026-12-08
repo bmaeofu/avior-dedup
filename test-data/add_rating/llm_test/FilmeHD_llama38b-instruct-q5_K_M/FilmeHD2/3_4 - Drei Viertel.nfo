@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>3/4</title>
+  <originaltitle>3/4</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.300000</value>
+      <votes>359</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.000000</value>
+      <votes>7</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>Young pianist Mila prepares for an audition abroad. Her brother Niki distracts her with his unwanted talent for the absurd. Their astrophysicist father Todor seems incapable of dealing with his children's anxieties.</outline>
+  <plot>Mila, eine junge Pianistin, versucht sich auf ein Probevorspiel im Ausland vorzubereiten. Doch ihr jüngerer Bruder Niki hört nicht auf, sie mit seinen nervtötend absurden Aktionen abzulenken. Milas und Nikis Vater Todor, Astrophysiker, scheint unfähig zu sein, mit den Sorgen seiner Kinder angemessen umzugehen.\r „3/4 - Drei Viertel“ ist ein Familienporträt, festgehalten während des letzten gemeinsamen Sommers.</plot>
+  <tagline />
+  <runtime>80</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/ffwwssJOJRRJQ0db0RMCRuq016Y.jpg">http://image.tmdb.org/t/p/original/ffwwssJOJRRJQ0db0RMCRuq016Y.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BNTU3ZTVjOGEtOTU5Ni00NzE5LThiZTAtM2NjZmRkMTRmNDMxXkEyXkFqcGdeQXVyMzU5ODg1ODI@._V1_.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/z5yHSBIiUf8TKor6ehnsFLBxuzw.jpg">http://image.tmdb.org/t/p/original/z5yHSBIiUf8TKor6ehnsFLBxuzw.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt7133384</id>
+  <uniqueid type="imdb" default="true">tt7133384</uniqueid>
+  <uniqueid type="tmdb">467266</uniqueid>
+  <genre>Drama</genre>
+  <country>Bulgaria</country>
+  <credits>Betina Ip</credits>
+  <credits>Ilian Metev</credits>
+  <director>Ilian Metev</director>
+  <premiered>2017-03-27</premiered>
+  <year>2017</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Sutor Kolonko</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=hxFtj2mOECU</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>4820</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Mila Mihova</name>
+    <role>Mila</role>
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nikolay Mashalov</name>
+    <role>Niki</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Todor Veltchev</name>
+    <role />
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Simona Genkova</name>
+    <role />
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kaloyan Georgiev</name>
+    <role />
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alexander Kurtenkov</name>
+    <role />
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Bono Lungov</name>
+    <role />
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Petar Matev</name>
+    <role />
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Teodor Velinov</name>
+    <role />
+    <order>8</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-06-14 17:55:16</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <videostatus>shorter:00:04:37</videostatus>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

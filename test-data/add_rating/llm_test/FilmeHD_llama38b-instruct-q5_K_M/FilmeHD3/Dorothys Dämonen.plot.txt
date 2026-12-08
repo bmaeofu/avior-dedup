@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:22 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der jungen Regisseurin Dorothy will es einfach nicht mehr gelingen, eine Finanzierung ihrer queeren Trash-Filme zusammenzubekommen, die als zu subversiv angesehen werden. Da ruft zu allem Überfluss auch noch ihre Produzentin an und erklärt ihr, dass Schluss sein muss mit dem ganzen queeren Kram: Dorothy soll endlich Drehbücher für Mainstream-Filme schreiben. Eine schreckliche Vorstellung!
+______
+
+TXT:
+der jungen regisseurin dorothy will es einfach nicht mehr gelingen, eine finanzierung ihrer queeren trash-filme zusammenzubekommen, die als zu subversiv angesehen werden. da ruft zu allem überfluss auch noch ihre produzentin an und erklärt ihr, dass schluss sein muss mit dem ganzen queeren kram: dorothy soll endlich drehbücher für mainstream-filme schreiben. eine schreckliche vorstellung!||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.0000
+txt_year: 2021
+nfo_year: 2022
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Frankreich 2021 Um 02:00 Uhr Beginn der Sommerzeit
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

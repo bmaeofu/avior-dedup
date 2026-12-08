@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:43 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Die 17-jährige Effi Briest, die sich mit ihren Freundinnen im Garten vergnügt, wird von ihrer Mutter ins Haus geholt, denn der Baron Geert von Innstetten ist eingetroffen. Noch im Hausflur offenbart die Mutter ihrer Tochter, dass der Baron soeben um die Hand von Effi angehalten hat. Auf die Frage einer Freundin, ob er der Richtige sei antwortet Effi, dass jeder der Richtige ist, wenn er von Adel ist, eine Stellung hat und gut aussieht. Schnell wird Hochzeit gefeiert und Effi zieht anschließend nach Kessin in Vorpommern zu Geert, der dort als Landrat beschäftigt ist. Doch unmittelbar nach ihrer Ankunft und der Vorstellung des Personals bekommt sie einen Schrecken, als sie das Haus betritt. Von der Decke der Eingangshalle hängen je ein ausgestopftes Krokodil und ein Haifisch herab. Andere exotische Figuren stehen herum.
+______
+
+TXT:
+herr von briest und seine frau fühlen sich geehrt, als der preußische baron von instetten diese um die hand ihrer tochter effi bittet. mit ihren 17 jahren ist effi fast noch ein kind, temperamentvoll und lebensfroh und völlig unvorbereitet auf das leben. nach der hochzeit bringt der baron seine junge frau nach kessin. er ist sehr stolz auf die hübsche effi. sie dagegen fürchtet sich in dem unheimlich alten haus, das sie bewohnen.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 1970
+nfo_year: 1970
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Fernsehfilm DDR 1970
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:east germany

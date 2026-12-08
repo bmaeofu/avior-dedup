@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:09 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Rita putzt immer noch bei Almuth und hin und wieder trinken die beiden Damen zusammen einen Tee – eigentlich sind sie doch ziemlich gute Freundinnen geworden. Als Ritas Mann Werner plötzlich verstirbt, muss Almuth ihr helfen. Das fällt ihr nicht leicht und außerdem schlägt sie sich mit eigenen Problemen herum. Klaus erwartet von Almuth endlich eine Entscheidung bezüglich ihrer Beziehung und dann zieht auch noch ihre Tochter Kathrin mit Kind und Kegel bei ihr ein, nachdem sie sich von ihrem Mann getrennt hat. Als sich Rita dann noch in Almuths Leben einmischt, zoffen sich die Frauen so richtig. Die Putzfrau hat für die Wegwerfmentalität der Frau Doktor nämlich nur wenig Verständnis. Letztlich kündigt Rita Almuth die außerordentliche Freundschaft. Ob die beiden gegensätzlichen Frauen wieder zueinander finden können?
+______
+
+TXT:
+während sich die pensionierte zahnärztin almuth mit ihrer distanziertheit selbst im weg steht, hat die impulsive putzfrau rita einen schweren schicksalsschlag zu verdauen und gerät in existenzielle nöte. wird es den beiden frauen gelingen, ihre gegensätzlichen welten zu überwinden und ihre außergewöhnliche freundschaft zu retten?||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:14.0000
+txt_year: 2016
+nfo_year: 2016
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2016
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

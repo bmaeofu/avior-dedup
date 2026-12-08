@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=19.10.2024 00:00:38
+Channel=MDR Sachsen HD (AC3,deu)
+
+[0]
+Id=43152
+Date=19.10.2024
+Time=00:00:00
+Duration=01:30:00
+Title=Das Kleid
+Info=Spielfilm DDR 1991
+Description=Über schier unüberwindliche Mauern müssen zwei arme Schlucker steigen, um in das Land zu kommen, wo Milch und Honig fließen sollen. Hier herrscht ein eitler Herrscher, von dummen Hofschranzen umgeben. Aus Hunger und um nicht aus der Stadt getrieben zu werden, versprechen die beiden, dem Kaiser ein besonders schönes Kleid zu weben.||[16:9] [SUB]   [PDC 19.10. 00:00]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={5FDD385B-C701-4D68-8679-8DF906239C27}
+
+[Stats]
+Errors=0
+Size=8,47 GB (9094860960 bytes)
+Avr. Datarate=1,648 MB/s
+Device=Tvheadend:9983 20d48b009f 6
+

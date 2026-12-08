@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=05.09.2024 20:15:36
+Channel=ZDF HD (AC3,deu)
+
+[0]
+Id=12700
+Date=05.09.2024
+Time=20:15:00
+Duration=01:30:00
+Title=Alles gelogen
+Info=Familienkomödie
+Description=Familienkomödie, Deutschland 2024|Lügen gehören für Hajo Siewers zum Alltag. Seit Jahren gibt es für ihn keine Bredouille, aus der er sich nicht mit einer mehr oder weniger charmanten Unwahrheit herausgewunden hätte.||Eine Taktik, die jetzt offenbar auch Hajos pubertierender Sohn Marvin in der Schule und gegenüber der Polizei übernimmt, als er in den Verdacht gerät, Schulcomputer gestohlen zu haben. Sehr zum Ärger von Hajos Frau Vera.|Darsteller:|Hajo Siewers - Bastian Pastewka|Vera Siewers - Katrin Wichmann|Marvin Siewers - Arthur Gropp|Birgit Köhlmeier - Lina Beckmann|Kommissar Friedländer - Tim Seyfi|Alexander Ludwig - Holger Stockhaus|Regie: Erik Haffner|Buch/Autor: Ralf Husmann|Kamera: Tom Holzhauser|Schnitt: Kai Schröter|Musik: Andreas Lenz|HD-Produktion||[16:9] [SUB] [AD]   [PDC 05.09. 20:15]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={31210B5E-0ECC-48D9-9F71-C9F75D38ECA3}
+
+[Stats]
+Errors=0
+Size=8,97 GB (9635092684 bytes)
+Avr. Datarate=1,729 MB/s
+Device=Tvheadend:9983 20d48b009f 5
+

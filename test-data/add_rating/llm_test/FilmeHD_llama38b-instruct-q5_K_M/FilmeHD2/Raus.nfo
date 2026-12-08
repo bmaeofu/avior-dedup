@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Raus</title>
+  <originaltitle>Raus</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.700000</value>
+      <votes>167</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.900000</value>
+      <votes>6</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Glockes Plan war ganz einfach. Den SUV des Zuhälters Hermann anzünden, zum Internetstar zu werden und Lena zu beeindrucken. Stattdessen fällt er während seiner großen Rede in ein Dixie-Klo und wird zum Internetfail. Spontan folgt er dem Internetaufruf, den in den Bergen lebenden Aussteiger Friedrich zu suchen und zusammen macht er sich mit Judith, Steffi, Elias und Paule auf den Weg. Der Plan funktioniert. Ohne Internet und Smartphones ist der Ausflug für jeden ein Neuanfang. Das Abenteuer bringt die fünf Jugendlichen näher. Doch genauso wie Glocke seinen Internetfail nicht erzählt, haben alle Geheimnisse, die die fünf während der Wanderung durch den Harz an ihre Grenzen bringen.</plot>
+  <tagline />
+  <runtime>101</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/uqZpFfESpcEVZAvIQwMZya18uxN.jpg">https://image.tmdb.org/t/p/original/uqZpFfESpcEVZAvIQwMZya18uxN.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/aK4AROHvviC2fndlRafZESjKLVt.jpg">https://image.tmdb.org/t/p/original/aK4AROHvviC2fndlRafZESjKLVt.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/lM4v1Ll1OjKyiDNgK61yFNSnLzT.jpg">https://image.tmdb.org/t/p/original/lM4v1Ll1OjKyiDNgK61yFNSnLzT.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt5976166</id>
+  <uniqueid type="imdb" default="true">tt5976166</uniqueid>
+  <uniqueid type="tmdb">423669</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <director>Philipp Hirsch</director>
+  <premiered>2019-01-17</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Ostlicht Filmproduktion</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=M9p6cLWVrJg</trailer>
+  <actor>
+    <name>Enno Trebs</name>
+    <role>Paule</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/eqMYiGPl2te8OnMNOdxyQKa3zMS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Matti Schmidt-Schaller</name>
+    <role>Glocke</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/hu860Dc7zW9Kw4eyxWl0QkYkSYj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Matilda Merkel</name>
+    <role>Steffi</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Milena Tscharntke</name>
+    <role>Judith</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/9rI8w2mIuGAmKHp3MslBK8VBSwq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tom Gronau</name>
+    <role>Elias</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/6nJeUtjvXiUqqyrK9HxT5AXe0E3.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-08-28 07:56:10</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>13.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

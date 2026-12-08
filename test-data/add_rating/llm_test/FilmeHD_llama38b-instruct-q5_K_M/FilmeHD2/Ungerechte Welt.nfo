@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Adikos kosmos</title>
+  <originaltitle>Adikos kosmos</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.300000</value>
+      <votes>417</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>Sotiris is a police interrogator. One day he decides to pardon every poor person to whom life has been cruel. Intending to save an innocent soul, he goes as far as to commit a crime. Dora, ...</outline>
+  <plot>Sotiris is a police interrogator. One day he decides to pardon every poor person to whom life has been cruel. Intending to save an innocent soul, he goes as far as to commit a crime. Dora, a lonely cleaning lady who leads a breathless life trying to make ends meet, is the only witness to the crime. Although Sotiris and Dora like each other, love, honesty and justice are anything but easy to combine.</plot>
+  <tagline />
+  <runtime>107</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/kiB4i6ptEwDyx1bfLIr1fGgmzzi.jpg">http://image.tmdb.org/t/p/original/kiB4i6ptEwDyx1bfLIr1fGgmzzi.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/2QK099ejVifumKv599V7KEkgkMp.jpg">http://image.tmdb.org/t/p/original/2QK099ejVifumKv599V7KEkgkMp.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1699758</id>
+  <uniqueid type="imdb" default="true">tt1699758</uniqueid>
+  <genre>Comedy</genre>
+  <genre>Crime</genre>
+  <genre>Drama</genre>
+  <country>Greece</country>
+  <country>Germany</country>
+  <credits>Dora Masklavanou</credits>
+  <credits>Filippos Tsitos</credits>
+  <director>Filippos Tsitos</director>
+  <premiered>2012-02-02</premiered>
+  <year>2012</year>
+  <uniqueid type="tmdb">102870</uniqueid>
+  <status />
+  <code />
+  <aired />
+  <studio>Greek Film Center</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>2.222220</aspect>
+        <width>1280</width>
+        <height>576</height>
+        <durationinseconds>6425</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>ger</language>
+        <channels>6</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Makis Papadimitriou</name>
+    <role>Dimitriou</role>
+    <order>0</order>
+    <thumb>https://images-na.ssl-images-amazon.com/images/M/MV5BMjUxZjBhZDEtZDM1MC00ZWY0LWFhNGEtN2M2NDUwODVjYjg4L2ltYWdlXkEyXkFqcGdeQXVyMjc1MjYxMTg@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Antonis Kafetzopoulos</name>
+    <role>Sotiris</role>
+    <order>1</order>
+    <thumb>https://images-na.ssl-images-amazon.com/images/M/MV5BNTY4ODRmN2EtM2M4Ny00NWFkLWJhNzItZDUwYzBhNmUwN2JhXkEyXkFqcGdeQXVyNDE5MTU2MDE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christos Stergioglou</name>
+    <role>Minas</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/6qsXPyQ85tVejBrnK6WCeK3o2Xz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Minas Hatzisavvas</name>
+    <role />
+    <order>3</order>
+    <thumb>https://images-na.ssl-images-amazon.com/images/M/MV5BZmNiNmI5OGMtM2YzZi00MGM2LTllZTItNjVkNjA2ODAwNTIxXkEyXkFqcGdeQXVyNzg5OTk2OA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Theodora Tzimou</name>
+    <role>Dora</role>
+    <order>4</order>
+    <thumb>https://images-na.ssl-images-amazon.com/images/M/MV5BMTcxNTcyNDc3N15BMl5BanBnXkFtZTgwMDg4NTcwMzE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yorgos Souxes</name>
+    <role>Inspector</role>
+    <order>5</order>
+    <thumb>https://images-na.ssl-images-amazon.com/images/M/MV5BN2EyZTEwMWMtNDkwZi00NjBiLTlhYTAtYTQ5ZTliYjJiMWVkXkEyXkFqcGdeQXVyNzg5OTk2OA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Achilleas Kyriakidis</name>
+    <role>Frantzis</role>
+    <order>6</order>
+    <thumb>https://images-na.ssl-images-amazon.com/images/M/MV5BN2ExZWQ1NDMtYzlhOC00YmFjLWJlYzUtMTVmZmE0ZWIwODBjXkEyXkFqcGdeQXVyNzg5OTk2OA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stavros Markonis</name>
+    <role>Rock Singer</role>
+    <order>7</order>
+    <thumb>https://images-na.ssl-images-amazon.com/images/M/MV5BM2FhM2Y4MjUtMGEwZS00NjUyLTk2NTktN2QwZDMwMTMxMmI0XkEyXkFqcGdeQXVyMzk3NTQ1MzE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Myrna Tsapa</name>
+    <role>Georgia</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kostas Falelakis</name>
+    <role>Van driver</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Margarita Manda</name>
+    <role>Georgia</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Laya Yourgou</name>
+    <role>40 year old woman</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sofia Seirli</name>
+    <role>Lena</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anastasis Kozdine</name>
+    <role />
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Patis Koutsaftis</name>
+    <role>Ligas</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2014-10-30 03:16:51</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>14.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

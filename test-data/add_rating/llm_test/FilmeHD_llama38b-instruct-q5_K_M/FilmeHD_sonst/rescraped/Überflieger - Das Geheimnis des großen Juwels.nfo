@@ -1,0 +1,190 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Überflieger 2 - Das Geheimnis des großen Juwels</title>
+  <originaltitle>Richard the Stork and the Mystery of the Great Jewel</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.100000</value>
+      <votes>352</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.900000</value>
+      <votes>14</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der kleine Spatz Richard wurde von Störchen aufgezogen. Weil eine Gruppe von Spatzen von einem gierigen Pfau tyrannisiert wird, macht sich der kleine Vogel auf die Suche nach einem geheimnisvollen Edelstein.</plot>
+  <tagline />
+  <runtime>76</runtime>
+  <thumb aspect="set.poster" preview="https://image.tmdb.org/t/p/w500/v3dsTd3B30w3SCqN3ZjiMCdiRJF.jpg">https://image.tmdb.org/t/p/original/v3dsTd3B30w3SCqN3ZjiMCdiRJF.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/richard-the-stork-and-the-mystery-of-the-great-jewel-6676c27e8a195.jpg">https://assets.fanart.tv/fanart/richard-the-stork-and-the-mystery-of-the-great-jewel-6676c27e8a195.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/richard-the-stork-and-the-mystery-of-the-great-jewel-6676c2a71bc98.jpg">https://assets.fanart.tv/fanart/richard-the-stork-and-the-mystery-of-the-great-jewel-6676c2a71bc98.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/richard-the-stork-and-the-mystery-of-the-great-jewel-6676c2900c5d0.jpg">https://assets.fanart.tv/fanart/richard-the-stork-and-the-mystery-of-the-great-jewel-6676c2900c5d0.jpg</thumb>
+  <thumb aspect="keyart" preview="https://assets.fanart.tv/preview/richard-the-stork-and-the-mystery-of-the-great-jewel-6676c2900c5d0.jpg">https://assets.fanart.tv/fanart/richard-the-stork-and-the-mystery-of-the-great-jewel-6676c2900c5d0.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/oSugh3isU6o2sTQo0dZyYEUnUNh.jpg">https://image.tmdb.org/t/p/original/oSugh3isU6o2sTQo0dZyYEUnUNh.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/oaWFUwAI9KMFN6w02wiI8crPrga.jpg">https://image.tmdb.org/t/p/original/oaWFUwAI9KMFN6w02wiI8crPrga.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/cvrw5XGxdHauYUxMfsKcdHT3T2u.jpg">https://image.tmdb.org/t/p/original/cvrw5XGxdHauYUxMfsKcdHT3T2u.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/i2ITl0QHxZ4S0u12NK7Ddtm463k.jpg">https://image.tmdb.org/t/p/original/i2ITl0QHxZ4S0u12NK7Ddtm463k.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/bmpq0s3b8051iH1Qx0QVMWyHeai.jpg">https://image.tmdb.org/t/p/original/bmpq0s3b8051iH1Qx0QVMWyHeai.jpg</thumb>
+  <thumb aspect="clearlogo" preview="https://assets.fanart.tv/preview/richard-the-stork-and-the-mystery-of-the-great-jewel-6676c25a22572.png">https://assets.fanart.tv/fanart/richard-the-stork-and-the-mystery-of-the-great-jewel-6676c25a22572.png</thumb>
+  <thumb aspect="clearlogo" preview="https://assets.fanart.tv/preview/richard-the-stork-and-the-mystery-of-the-great-jewel-6676c264e9143.png">https://assets.fanart.tv/fanart/richard-the-stork-and-the-mystery-of-the-great-jewel-6676c264e9143.png</thumb>
+  <thumb aspect="landscape" preview="https://assets.fanart.tv/preview/richard-the-stork-and-the-mystery-of-the-great-jewel-6676c2c0cbf07.jpg">https://assets.fanart.tv/fanart/richard-the-stork-and-the-mystery-of-the-great-jewel-6676c2c0cbf07.jpg</thumb>
+  <thumb aspect="landscape" preview="https://assets.fanart.tv/preview/richard-the-stork-and-the-mystery-of-the-great-jewel-6676c2d2ae1a6.jpg">https://assets.fanart.tv/fanart/richard-the-stork-and-the-mystery-of-the-great-jewel-6676c2d2ae1a6.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/jKei3EtFSY3lEfKSESTCZrtVFwu.jpg">https://image.tmdb.org/t/p/original/jKei3EtFSY3lEfKSESTCZrtVFwu.jpg</thumb>
+  <fanart>
+    <thumb preview="https://assets.fanart.tv/preview/richard-the-stork-and-the-mystery-of-the-great-jewel-6676c2b4c0a0a.jpg">https://assets.fanart.tv/fanart/richard-the-stork-and-the-mystery-of-the-great-jewel-6676c2b4c0a0a.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 6+</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt14514964</id>
+  <uniqueid type="imdb" default="true">tt14514964</uniqueid>
+  <uniqueid type="tmdb">1061855</uniqueid>
+  <genre>Animation</genre>
+  <genre>Abenteuer</genre>
+  <genre>Komödie</genre>
+  <genre>Familie</genre>
+  <country>Belgium</country>
+  <set>
+    <name>Überflieger Filmreihe</name>
+    <overview>1223408</overview>
+  </set>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Reza Memari</credits>
+  <credits>Philip LaZebnik</credits>
+  <director>Mette Tange</director>
+  <director>Benjamin Quabeck</director>
+  <premiered>2023-03-23</premiered>
+  <year>2023</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Knudsen Pictures</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=9VB-Q265HMw</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>4599</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Jonathan Failla</name>
+    <role>Claudius</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/b44nr66G1BwPTszm4IVRCVKn5jo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jeffrey Hylton</name>
+    <role>Max</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dulcie Smart</name>
+    <role>Zora</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/7ALwnkTE4ufV40jYQwG3nd1IoY0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Erik Hansen</name>
+    <role>Weepy Walter</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/pfMjJOqEE1R1b6cmMrZbwEDIkkd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mala Ghedia</name>
+    <role>Aurora</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tim Heller</name>
+    <role>Zamano</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Simona Berman</name>
+    <role>Olga (voix)</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Erik Hansen</name>
+    <role>Weepy Walter (voix)</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/pfMjJOqEE1R1b6cmMrZbwEDIkkd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kyra Jackson</name>
+    <role>Samia (voix)</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/pcctbHYBSwrGVHpmG1xVptl2vB4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Amalia Hohl</name>
+    <role>Basak</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Viktor Pavel</name>
+    <role>Bubo</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Blake Farha</name>
+    <role>Kiki</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Monica Solem</name>
+    <role>Biba</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jay Myers</name>
+    <role>Richard</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2026-04-06 07:13:11</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>3</year_diff>
+  <nfostatus>Check nfo file (year_difference=3 plot_sim=0.8000)</nfostatus>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

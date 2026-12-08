@@ -1,0 +1,286 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Shorta - Das Gesetz der Straße</title>
+  <originaltitle>Shorta</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.500000</value>
+      <votes>4432</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.100000</value>
+      <votes>61</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Als der 19-jährige Talib in Polizeigewahrsam seinen tödlichen Verletzungen erliegt, brechen in einem dänischen Vorstadt-Ghetto Proteste aus. In dieser heiklen Situation werden zwei ungleiche Cops auf Streife geschickt. Als sie einen jungen Unruhestifter festnehmen, kommt es zur Eskalation. Zusammen mit ihrem Gefangenen fliehen sie durch das urbane Labyrinth, das sich immer mehr in einen Bürgerkriegsschauplatz verwandelt.</plot>
+  <tagline />
+  <runtime>108</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/4424GRqRqlWWv3I5wnAHT5d3xep.jpg">https://image.tmdb.org/t/p/original/4424GRqRqlWWv3I5wnAHT5d3xep.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/eu0eUUcKx4CEBCGe6uto22pan1P.jpg">https://image.tmdb.org/t/p/original/eu0eUUcKx4CEBCGe6uto22pan1P.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/9At4gHXspTVG89nUZBJNM5zGmHm.jpg">https://image.tmdb.org/t/p/original/9At4gHXspTVG89nUZBJNM5zGmHm.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2tZcZvEy2nV1hfw9JiMJTrVjKeN.jpg">https://image.tmdb.org/t/p/original/2tZcZvEy2nV1hfw9JiMJTrVjKeN.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/4RqgMVRQCS7vPupnf9z70jB6RQn.jpg">https://image.tmdb.org/t/p/original/4RqgMVRQCS7vPupnf9z70jB6RQn.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/rR8N2E0MpEi6iXhr9AZwaP8n6r7.jpg">https://image.tmdb.org/t/p/original/rR8N2E0MpEi6iXhr9AZwaP8n6r7.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/qUWWbUXULlNh6HDVF2qsYaBoqug.jpg">https://image.tmdb.org/t/p/original/qUWWbUXULlNh6HDVF2qsYaBoqug.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/qx2SU1C5ABYkrU3AZDdxZDi1qkb.jpg">https://image.tmdb.org/t/p/original/qx2SU1C5ABYkrU3AZDdxZDi1qkb.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/9OUBGsZhuNq2aqym01czBa374zA.jpg">https://image.tmdb.org/t/p/original/9OUBGsZhuNq2aqym01czBa374zA.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/64qQIODlHt4mN4iS8w2XPMrJQQT.jpg">https://image.tmdb.org/t/p/original/64qQIODlHt4mN4iS8w2XPMrJQQT.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/rVttzFfjuFABzVoafvUxwuGtgV8.jpg">https://image.tmdb.org/t/p/original/rVttzFfjuFABzVoafvUxwuGtgV8.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/2joghG8k9ZbUP70V2itvuyLOWD7.jpg">https://image.tmdb.org/t/p/original/2joghG8k9ZbUP70V2itvuyLOWD7.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/dv6ORp1yPndeWIorl9Iwnx61ned.jpg">https://image.tmdb.org/t/p/original/dv6ORp1yPndeWIorl9Iwnx61ned.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt11081050</id>
+  <uniqueid type="imdb" default="true">tt11081050</uniqueid>
+  <uniqueid type="tmdb">711017</uniqueid>
+  <genre>Action</genre>
+  <genre>Krimi</genre>
+  <genre>Thriller</genre>
+  <country>Denmark</country>
+  <credits>Anders Ølholm</credits>
+  <credits>Frederik Louis Hviid</credits>
+  <director>Anders Ølholm</director>
+  <director>Frederik Louis Hviid</director>
+  <premiered>2020-10-08</premiered>
+  <year>2020</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Toolbox Film</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=NuFAL3tJlZM</trailer>
+  <actor>
+    <name>Jacob Ulrik Lohmann</name>
+    <role>Mike Andersen</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/iOtISPGzgM7vTKfR3ZQIyYb7uWQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Simon Sears</name>
+    <role>Jens Høyer</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/zRxzezDmI1x835yjREmt8Lvuek0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tarek Zayat</name>
+    <role>Amos Al-Shami</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Issa Khattab</name>
+    <role>Iza</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Abdelmalik Dhaflaoui</name>
+    <role>Danjiel</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Özlem Sağlanmak</name>
+    <role>Abia</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lara Aksoy</name>
+    <role>Amira</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Arian Kashef</name>
+    <role>Osman</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Josephine Park</name>
+    <role>Rønning</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/hU8ykQl7AqMy47BhZo0r5BKFymN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dulfi Al-Jabouri</name>
+    <role>Sami</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/7Kz0Gtu7UObmKuWSQ9Zwyj1tzcJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Brostrup</name>
+    <role>Captain Hedegaard</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/eG410607pn8fzkaNmryzBBLw4WU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dan Boie Kratfeldt</name>
+    <role>Tattooed man</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/scEIj4rAGErcwBSrXuZZ28Ekyw6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Imad Abul-Foul</name>
+    <role>Store owner</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anne Plauborg</name>
+    <role>News reporter</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Morten Brovn Jørgensen</name>
+    <role>News cameraman</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ibrahim Asmaa Ahmad</name>
+    <role>Blond man</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ali Abdul Amir Najei</name>
+    <role />
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Wagma Khattak</name>
+    <role />
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jonas Lubbad</name>
+    <role />
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jousef Sobhie</name>
+    <role />
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anna Tulestedt</name>
+    <role />
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mads Rømer</name>
+    <role />
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/kXrGMyanC5yJlqSu4krWQxzXqGt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jack Depaiva Pedersen</name>
+    <role />
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ali Haider</name>
+    <role />
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Hanin Georgis</name>
+    <role />
+    <order>24</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jesper Kronsell</name>
+    <role />
+    <order>25</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Rose Broholm</name>
+    <role />
+    <order>26</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ibrahim Khalil Al-Hussein</name>
+    <role />
+    <order>27</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Elias Osman</name>
+    <role />
+    <order>28</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mickey Nørregaard</name>
+    <role />
+    <order>29</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sebastian Kipling</name>
+    <role />
+    <order>30</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mogens Rubinstein</name>
+    <role />
+    <order>31</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Frederik Dirks Gottlieb</name>
+    <role />
+    <order>32</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Malin Brolin-Tani</name>
+    <role />
+    <order>33</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anne Kirstine Vrou Bjerg</name>
+    <role />
+    <order>34</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jakob Madsen</name>
+    <role />
+    <order>35</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-08-14 22:20:14</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Der Todesritt der glorreichen Sieben</title>
+  <originaltitle>The Magnificent Seven Ride!</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.600000</value>
+      <votes>3812</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.505000</value>
+      <votes>95</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der Revolverheld Chris Gunn (Lee Van Cleef) ist Marshal in einer kleinen texanischen Stadt. Die Freilassung des Häftlings Donovan bereut er schon bald: Nach einem Bankraub schießt der Ganove den Marshal an und entführt dessen Frau. Gunn nimmt die Verfolgung auf und trifft Frauen, die unter der Führung von Laurie (S. Powers) den Tod ihrer Männer rächen wollen...</plot>
+  <tagline>A Brand New Seven -- Doing Their Number! They put their lives on the line and let it ride!</tagline>
+  <runtime>119</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/no8IU3FnuLejp46SJd0QDHLpkUY.jpg">http://image.tmdb.org/t/p/original/no8IU3FnuLejp46SJd0QDHLpkUY.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/iIA6nA9c0fwS0eCwXrNWeC3FlgN.jpg">http://image.tmdb.org/t/p/original/iIA6nA9c0fwS0eCwXrNWeC3FlgN.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/cc9z6GwlqOTK4noqKTe4yjARYci.jpg">http://image.tmdb.org/t/p/original/cc9z6GwlqOTK4noqKTe4yjARYci.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/gF90MAHL6wTMkH95CdnLt9Y3ank.jpg">http://image.tmdb.org/t/p/original/gF90MAHL6wTMkH95CdnLt9Y3ank.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/9iQm04y66780YANenr1JtVrxOat.jpg">http://image.tmdb.org/t/p/original/9iQm04y66780YANenr1JtVrxOat.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0068897</id>
+  <uniqueid type="imdb" default="true">tt0068897</uniqueid>
+  <genre>Action</genre>
+  <genre>Western</genre>
+  <country>United States of America</country>
+  <set>
+    <name>The Magnificent Seven Collection</name>
+  </set>
+  <credits>Arthur Rowe</credits>
+  <director>George McCowan</director>
+  <year>1972</year>
+  <uniqueid type="tmdb">43417</uniqueid>
+  <status />
+  <code />
+  <aired />
+  <studio>The Mirisch Production Company</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=x4I4_PI86L4</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>7198</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <language>und</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Lee Van Cleef</name>
+    <role>Marshal Chris Adams</role>
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTY0ODU1NjY5N15BMl5BanBnXkFtZTcwNTI0NzEyMw@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stefanie Powers</name>
+    <role>Mrs. Laurie Gunn</role>
+    <order>1</order>
+    <thumb>https://ia.media-imdb.com/images/M/MV5BMjE0NTMyODE3Nl5BMl5BanBnXkFtZTYwMzY5NTQ2._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Callan</name>
+    <role>Noah Forbes</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/dFoGc7I1u7Hnd8qI3WGA4VKeroG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mariette Hartley</name>
+    <role>Arilla Adams</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/XYce78iWmgYZMoODTCPQVRcyUt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Luke Askew</name>
+    <role>Mark Skinner</role>
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMzE2NTczMTAwOF5BMl5BanBnXkFtZTcwNDU4MjYwOA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pedro Armendáriz, Jr.</name>
+    <role>Pepe Carral</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/lD2cQnulU6CL2yM9xlXdFselrOr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ralph Waite</name>
+    <role>Jim Mackay</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/hIyrm5EiPczllR5w5EuTvLsBZRw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>William Lucking</name>
+    <role>Walt Drummond</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/pWDDkUPU83M11T95MrYYwWvB2BY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>James Sikking</name>
+    <role>Captain Andy Hayes</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/iNUO38duu0gW91PIOQk3ffxaqXz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ed Lauter</name>
+    <role>Scott Elliot</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/5q1CNG6M4cKIrFjFmy7typjEPqt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Allyn Ann McLerie</name>
+    <role>Mrs. Donavan</role>
+    <order>10</order>
+    <thumb>http://image.tmdb.org/t/p/original/597iQsufJKSqEYA5vlKInCugjJB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gary Busey</name>
+    <role>Hank Allan</role>
+    <order>11</order>
+    <thumb>http://image.tmdb.org/t/p/original/n66ycv61ZoqusHthcQde1g3JY6T.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Melissa Murphy</name>
+    <role>Madge Buchanan</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2012-07-03 21:58:18</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

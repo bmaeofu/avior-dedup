@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:32:59 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Sira, a former refugee, works as a translator for OFPRA (the French Office for the Protection of Stateless Persons and Migrants). She unscrupulously fleeces her clients, selling them fictions she creates to convince the authorities. But a series of encounters will work away at her cynicism.
+______
+
+TXT:
+"wenn man dir glauben soll, musst du sterben oder verreisen." die wahrheit in diesem arabischen sprichwort erlebt der irakische literaturprofessor abdul am eigenen leib. nach der ermordung seiner familie durch is-kämpfer kommt er selbst auf der flucht fast um. in paris angekommen, beantragt abdul asyl, doch sein antrag wird aus mangel an glaubhaftigkeit abgelehnt. als flüchtling war auch die inzwischen 35-jährige sira als kind aus afrika nach frankreich gekommen. nun arbeitet sie für die behörde ofpra, das amt für migration, als übersetzerin.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:13.5000
+txt_year: 2017
+nfo_year:None
+file_type: txt
+recognized_meta_line: Fernsehfilm Frankreich 2017 (Le temps des égarés)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

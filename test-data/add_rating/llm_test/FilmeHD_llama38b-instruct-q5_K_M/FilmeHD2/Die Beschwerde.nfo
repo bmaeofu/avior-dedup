@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Beschwerde</title>
+  <originaltitle>Sammen er du mere</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.000000</value>
+      <votes>55</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>4.000000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Mona nimmt gerade an einem Teambuilding-Wochenende mit ihren Kollegen teil, als die Personalabteilung sie über eine anonyme Beschwerde bezüglich „unangemessenen Verhaltens am Arbeitsplatz“ in Kenntnis setzt ...</plot>
+  <tagline />
+  <runtime>44</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/pRj5Cu4Ln7Y51sB69swAQH7hf9b.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/pfA4WaMO8ycemPKKLiIvIyRniK0.jpg</thumb>
+  <fanart>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/pfA4WaMO8ycemPKKLiIvIyRniK0.jpg">https://image.tmdb.org/t/p/original/pfA4WaMO8ycemPKKLiIvIyRniK0.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>1136532</id>
+  <uniqueid type="imdb">tt27940938</uniqueid>
+  <uniqueid type="tmdb" default="true">1136532</uniqueid>
+  <genre>Komödie</genre>
+  <country>Denmark</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Oscar Dyekjær Giese</credits>
+  <credits>William Sehested Høeg</credits>
+  <director>William Sehested Høeg</director>
+  <premiered>2023-06-22</premiered>
+  <year>2023</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Den Danske Filmskole</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>2687</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Emma Sehested Høeg</name>
+    <role />
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/kuxXo48TFD00kpMpVKSMGNMWv7G.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dulfi Al-Jabouri</name>
+    <role />
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/9oerlJGbp5jI4UbI3I6PI9HEork.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Natalie Madueño</name>
+    <role />
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/6ArqX4adQjetz2Np5Z7oqw6yu7F.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mikael Birkkjær</name>
+    <role />
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/mAKWxBOuLkNtRZj8UtnLUK2O3RV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anne Louise Hassing</name>
+    <role />
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/cACgzQ4hKYPKHCUONrhTgeGT4el.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Simon Sears</name>
+    <role />
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/vXWzY7h1LyX77yppwkm2CAohsbT.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2024-06-16 01:49:35</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <videostatus>shorter:00:05:13</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

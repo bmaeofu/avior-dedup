@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:32 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+West Germany, Christmas Eve, 1971. 7-year-old Kimîa captures her family’s celebration through the lens of her Super 8 camera. But the mood changes when her mother, Hanna, discovers her husband’s plans.
+______
+
+TXT:
+weihnachten 1971: die siebenjährige kimîa bekommt eine super-8-kamera geschenkt. durch die neue kamera beobachtet sie ihre mutter hanna, die von ihrem ehemann mit dem überraschenden plan konfrontiert wird, bald in seine heimat, den iran, zu ziehen. großmutter hilde will den umzug ihrer tochter und enkelin mit allen mitteln verhindern. hanna kämpft zwischen den fronten um ihre rolle als junge mutter.|"mamanam" erzählt durch die augen eines kindes vom kampf einer jungen frau um emanzipation - gefilmt wie ein home movie auf authentischem super-8-material.||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.0000
+txt_year: 2019
+nfo_year: 2020
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

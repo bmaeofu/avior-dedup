@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:13 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Nach seinem Studium hat der 23-jährige Benjamin seine erste Stelle als Assistenzarzt in einem öffentlichen Pariser Krankenhaus. Etwas überheblich  als "Gott in Weiß" fühlend, tritt er den Job an. Doch schnell holt ihn der zermürbende Alltag als Assistenzarzt in der Inneren Medizin ein. Zudem muss er feststellen,  dass ein zweiter Assistenzarzt mit Migrationshintergrund, ihm fachlich und auch menschlich, mit dem Umgang mit Patienten, überlegen ist. Trotzdem wird er bevorzugt behandelt, da er der Sohn des Chefs der Abteilung ist. Bald bekommt er Zweifel am System, wo es nur darum geht, persönliche Vorteile zu ziehen und Fehler möglichst zu vertuschen.  Regisseur Thomas Lilti war vor seiner Tätigkeit beim Film selbst Assistenzarzt und lässt seine persönlichen Erfahrungen in den Film einfließen.
+______
+
+TXT:
+der 23-jährige benjamin beginnt als assistenzarzt in einem pariser krankenhaus zu arbeiten. doch die ausbildung in der internistischen abteilung, die von seinem vater geleitet wird, verläuft nicht wie erhofft. benjamin wird erbarmungslos mit dem stressigen krankenhausalltag konfrontiert. |die große verantwortung, das leiden der patienten und die auseinandersetzungen mit den kollegen machen ihm zu schaffen. als ein schwerwiegender fehler benjamins von seinen vorgesetzten vertuscht wird, wird ihm klar, dass er teil eines systems ist, das unter extremem rentabilitätsdruck steht.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 2014
+nfo_year: 2014
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 2014 (Hippocrate)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Nebraska</title>
+  <originaltitle>Nebraska</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>7.451000</value>
+      <votes>1924</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>7.700000</value>
+      <votes>126898</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>Woody Grant leidet an Demenz. Da er glaubt, dass er bei einem Gewinnspiel eine Million Dollar gewonnen hat, will er nun von seinem Haus in Billings nach Lincoln reisen, um das Geld abzuholen. Nach langem hin und her erklärt sich sein entfremdeter Sohn David dazu bereit, ihn zu fahren. Doch durch einen Unfall sind die beiden dazu gezwungen, einen Zwischenstopp in Hawthorne, einem Städtchen in Nebraska, einzulegen: Woodys Geburtsstadt.</plot>
+  <tagline>Im Leben geht es nicht um Gewinnen oder Verlieren. Es geht darum, wie man am Ende ans Ziel kommt.</tagline>
+  <runtime>115</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/o1t2Mw18EEBnl8v4Nby3PFjxnM1.jpg">https://image.tmdb.org/t/p/original/o1t2Mw18EEBnl8v4Nby3PFjxnM1.jpg</thumb>
+  <mpaa />
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/yePsFcldyZ6VnxaBr8ZbVEaOt4W.jpg">https://image.tmdb.org/t/p/original/yePsFcldyZ6VnxaBr8ZbVEaOt4W.jpg</thumb>
+  </fanart>
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">129670</uniqueid>
+  <uniqueid type="imdb">tt1821549</uniqueid>
+  <premiered>2013-09-21</premiered>
+  <year>2013</year>
+  <genre>Drama</genre>
+  <genre>Abenteuer</genre>
+  <country>United States of America</country>
+  <credits>Bob Nelson</credits>
+  <director>Alexander Payne</director>
+  <status />
+  <code />
+  <aired />
+  <studio>Echo Lake Entertainment</studio>
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Bruce Dern</name>
+    <role>Woody Grant</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/5RKGcElQiFZh4Mu9gInyUhr9Uu7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Will Forte</name>
+    <role>David Grant</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/4VEzbkL3HwHTUZAPA5PyypFG2U.jpg</thumb>
+  </actor>
+  <actor>
+    <name>June Squibb</name>
+    <role>Kate Grant</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/a7vkoLhc8JGkdvDbHvpgKKHUPHH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bob Odenkirk</name>
+    <role>Ross Grant</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/rF0Lb6SBhGSTvjRffmlKRSeI3jE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stacy Keach</name>
+    <role>Ed Pegram</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/gtYepb7Vu9bXcdZ62PXm56KalNl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mary Louise Wilson</name>
+    <role>Aunt Martha</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/sCWT5ygDqoegJzcZTwt063Dyrsk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rance Howard</name>
+    <role>Uncle Ray</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/rYejoZAvgvy0jyRu9fMH9PBKOWM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tim Driscoll</name>
+    <role>Bart</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/vtJIZHv9sXB3UF76Bq05hN84Zt1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Devin Ratray</name>
+    <role>Cole</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/Wh3Sy8wTnYusO0kCsXGC7DoEZN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Angela McEwan</name>
+    <role>Peg Nagy</role>
+    <order>9</order>
+    <thumb>http://image.tmdb.org/t/p/original/aUH0nkfG3yK1QnUP6CDAkia3BUa.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Glendora Stitt</name>
+    <role>Aunt Betty</role>
+    <order>10</order>
+  </actor>
+  <actor>
+    <name>Elizabeth Moore</name>
+    <role>Aunt Flo</role>
+    <order>11</order>
+  </actor>
+  <actor>
+    <name>Kevin Kunkel</name>
+    <role>Cousin Randy</role>
+    <order>12</order>
+  </actor>
+  <actor>
+    <name>Dennis McCoig</name>
+    <role>Uncle Verne</role>
+    <order>13</order>
+  </actor>
+  <actor>
+    <name>Ronald Vosta</name>
+    <role>Uncle Albert</role>
+    <order>14</order>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

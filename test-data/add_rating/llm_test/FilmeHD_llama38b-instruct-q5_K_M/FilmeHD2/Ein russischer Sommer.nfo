@@ -1,0 +1,173 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Ein russischer Sommer</title>
+  <originaltitle>The Last Station</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.900000</value>
+      <votes>19435</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.366000</value>
+      <votes>238</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Leo Tolstois Frau Sofia, seit 48 Jahren mit dem weltberühmten Autor verheiratet, ist außer sich. Tolstois engster Vertrauter Chertkov hat ihren geliebten Mann hinter ihrem Rücken dazu überredet, die wertvollen Rechte an seinen Werken nicht ihr und den gemeinsamen Kindern, sondern dem russischen Volk zu vermachen.  Dies führt zu einem Konflikt  zwischen Tolstoi und Sofia der epische Ausmaße annimmt und eine wunderbare, lebenslange Liebe nach Jahren des Glücks zum Scheitern zu bringen scheint.</plot>
+  <tagline>Intoxicating. Infuriating. Impossible. Love.</tagline>
+  <runtime>100</runtime>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/the-last-station-5b68495590da0.jpg">https://assets.fanart.tv/fanart/the-last-station-5b68495590da0.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/the-last-station-5b68495598c24.jpg">https://assets.fanart.tv/fanart/the-last-station-5b68495598c24.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/the-last-station-5b684955a7298.jpg">https://assets.fanart.tv/fanart/the-last-station-5b684955a7298.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/the-last-station-5a6c967b2b318.jpg">https://assets.fanart.tv/fanart/the-last-station-5a6c967b2b318.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/6OPUbJcjPwJKPzmTJ9Q5mjX9rWA.jpg">https://image.tmdb.org/t/p/original/6OPUbJcjPwJKPzmTJ9Q5mjX9rWA.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/nf9cYwKcvxTbSsCz4o6eRJ8P0IH.jpg">https://image.tmdb.org/t/p/original/nf9cYwKcvxTbSsCz4o6eRJ8P0IH.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2ZyBnDMqCK2WEjlA8oq8PsLz3Sc.jpg">https://image.tmdb.org/t/p/original/2ZyBnDMqCK2WEjlA8oq8PsLz3Sc.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/55cRqlB9X6qw9akovbdu8vrsDir.jpg">https://image.tmdb.org/t/p/original/55cRqlB9X6qw9akovbdu8vrsDir.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1BZqIGhteoPIpeN2csM8sY2i6gu.jpg">https://image.tmdb.org/t/p/original/1BZqIGhteoPIpeN2csM8sY2i6gu.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1nsrDzwckZWyhp7nlvJmB7iPvRb.jpg">https://image.tmdb.org/t/p/original/1nsrDzwckZWyhp7nlvJmB7iPvRb.jpg</thumb>
+  <thumb aspect="clearlogo" preview="https://assets.fanart.tv/preview/the-last-station-5b68741d99e8f.png">https://assets.fanart.tv/fanart/the-last-station-5b68741d99e8f.png</thumb>
+  <thumb aspect="clearlogo" preview="https://assets.fanart.tv/preview/the-last-station-5b6bd9a45f1a5.png">https://assets.fanart.tv/fanart/the-last-station-5b6bd9a45f1a5.png</thumb>
+  <thumb aspect="banner" preview="https://assets.fanart.tv/preview/the-last-station-5b699498baf6c.jpg">https://assets.fanart.tv/fanart/the-last-station-5b699498baf6c.jpg</thumb>
+  <thumb aspect="banner" preview="https://assets.fanart.tv/preview/the-last-station-5b699498c3294.jpg">https://assets.fanart.tv/fanart/the-last-station-5b699498c3294.jpg</thumb>
+  <thumb aspect="landscape" preview="https://assets.fanart.tv/preview/the-last-station-5b6994abd0c98.jpg">https://assets.fanart.tv/fanart/the-last-station-5b6994abd0c98.jpg</thumb>
+  <thumb aspect="landscape" preview="https://assets.fanart.tv/preview/the-last-station-5b6994abd8812.jpg">https://assets.fanart.tv/fanart/the-last-station-5b6994abd8812.jpg</thumb>
+  <thumb aspect="landscape" preview="https://assets.fanart.tv/preview/the-last-station-5b6996cb06ca4.jpg">https://assets.fanart.tv/fanart/the-last-station-5b6996cb06ca4.jpg</thumb>
+  <thumb aspect="clearart" preview="https://assets.fanart.tv/preview/the-last-station-5d7795d2d2e30.png">https://assets.fanart.tv/fanart/the-last-station-5d7795d2d2e30.png</thumb>
+  <thumb aspect="discart" preview="https://assets.fanart.tv/preview/the-last-station-5bbbd7ffd2306.png">https://assets.fanart.tv/fanart/the-last-station-5bbbd7ffd2306.png</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/8UobX03O6j5EqXowPIZ4ZPkv9Q9.jpg">https://image.tmdb.org/t/p/original/8UobX03O6j5EqXowPIZ4ZPkv9Q9.jpg</thumb>
+  <fanart>
+    <thumb preview="https://assets.fanart.tv/preview/the-last-station-5b684f585a78e.jpg">https://assets.fanart.tv/fanart/the-last-station-5b684f585a78e.jpg</thumb>
+  </fanart>
+  <mpaa>Rated R</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0824758</id>
+  <uniqueid type="imdb" default="true">tt0824758</uniqueid>
+  <uniqueid type="tmdb">36811</uniqueid>
+  <genre>Drama</genre>
+  <genre>Liebesfilm</genre>
+  <country>Germany</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Michael Hoffman</credits>
+  <credits>Jay Parini</credits>
+  <director>Michael Hoffman</director>
+  <premiered>2009-09-04</premiered>
+  <year>2009</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Zephyr Films</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=W9SVyURGqvQ</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6039</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Helen Mirren</name>
+    <role>Sofya Tolstoya</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/1reKRrsdsHXJaRVHVyOEg4oPTcZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christopher Plummer</name>
+    <role>Leo Tolstoy</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/u0YBwss0ebEUp8sjRtQKnK2wZdR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Paul Giamatti</name>
+    <role>Vladimir Chertkov</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/wbrVVJRr5TwhDZuvijBgOorzcAb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>James McAvoy</name>
+    <role>Valentin Bulgakov</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/u4REKbm3zhFI2J5tVyqRovGRYUJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>John Sessions</name>
+    <role>Dushan</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/8bN5H7T9XtOMijCwGndaMVCQ2sI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Patrick Kennedy</name>
+    <role>Sergeyenko</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/r4WOF90yx2tuWb2DDLRHSkCYBxc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kerry Condon</name>
+    <role>Masha</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/8RO25vJxQSoNdhsVbiAHOsiGfvl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anne-Marie Duff</name>
+    <role>Sasha Tolstoy</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/fR3z8QgUDPb6Br5fUmm0ASPTWWx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tomas Spencer</name>
+    <role>Andrey Tolstoy</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/16iYGI12p54gE7fwk2GmzC8mCzu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Masterson</name>
+    <role>Reporter</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/2J6ucXdI40T97vtQM67JyIgWeK3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christian Gaul</name>
+    <role>Ivan</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Wolfgang Häntsch</name>
+    <role>Priest</role>
+    <order>11</order>
+    <thumb>http://image.tmdb.org/t/p/original/q6WN5jWW0sPlpXM5apLZonUZfmS.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-01 06:02:44</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <videostatus>shorter:00:14:20</videostatus>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:32:46 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Pelle, der langsam erwachsen wird, genießt einen ruhigen Sommer in Middellund und soll bald sogar mit einer großen Statue geehrt werden. Doch das Superhelden-Dasein langweilt ihn mittlerweile und er beschließt, Antboy hinter sich zu lassen und nach den Ferien zusammen mit seiner Freundin Ida auf ein Internat in einer anderen Stadt zu gehen. Das passt seinem besten Freund Wilhelm gar nicht. Als Wilhelm sich vollkommen zurückzieht, ein neuer, verdächtig wirkender Superheld auftaucht und zu allem Übel auch noch der Floh aus dem Gefängnis entlassen wird, ist klar, dass das mit dem ruhigen Sommer nichts wird und sich Antboy - vielleicht zum letzten Mal - dem Bösen stellen muss ...
+______
+
+TXT:
+sein letzter fall: pelle, der superheld »antboy«, geht nach dem sommer auf die weiterführende schule und ist dann definitiv zu alt, um noch antboy, der junge mit den ameisenkräften, zu sein. bevor er sich zurückziehen kann, taucht ein mysteriöser noch coolerer superheld auf - diesmal auf einem skateboard -, der ihm die schau stiehlt. so ist das mit superhelden, es geht immer noch schneller, stärker, größer oder noch fantastischer. manche haben echte superkräfte wie antboy oder spider-man, andere beziehen ihre macht aus ihrer intelligenz und der perfektionierung der technik, wie batman oder antboys neuer namenloser antipode. die zugrunde liegenden bücher von kenneth bøgh andersen sind romane, keine comics. aber in allen drei filmen zitiert der regisseur ask hasselbalch mit comicverweisen gekonnt das genre der superhelden. ...|hd-produktion||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:12.0000
+txt_year:None
+nfo_year: 2016
+file_type: txt
+recognized_meta_line: Superhelden hoch drei
+meta_line_present: True
+meta_line_contains_year: False
+recognized_txt_countries_canonical:None

@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Unheimlich perfekte Freunde</title>
+  <originaltitle>Unheimlich perfekte Freunde</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.200000</value>
+      <votes>260</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>4.600000</value>
+      <votes>16</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Frido und Emil sind beste Freunde. Sie teilen ein Problem: Ihre Eltern haben hohe schulische Erwartungen an sie. Frido und Emil sind aber nicht in der Lage, diese Leistungen zu erbringen. Aus diesem Grund kommt es ihnen ganz gelegen, dass ihre Spiegelbilder bei einem Besuch im Spiegelkabinett auf dem Jahrmarkt plötzlich zum Leben erwachen. Zunächst sind die zwei voller Begeisterung, denn ihre Doppelgänger übernehmen alle Aufgaben, auf die die beiden keine Lust haben.</plot>
+  <tagline />
+  <runtime>92</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/41Rh4Es6Mv448ugczwMFjTon43d.jpg">https://image.tmdb.org/t/p/original/41Rh4Es6Mv448ugczwMFjTon43d.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/gZOaRJ6TsCUzQGfilUjDGuyC9zg.jpg">https://image.tmdb.org/t/p/original/gZOaRJ6TsCUzQGfilUjDGuyC9zg.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/zUD44TWCJRO0ZMAUA7g4RaJ9OE0.jpg">https://image.tmdb.org/t/p/original/zUD44TWCJRO0ZMAUA7g4RaJ9OE0.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/p3KHr7B1KOLbGpNBcMbwUCXglRG.jpg">https://image.tmdb.org/t/p/original/p3KHr7B1KOLbGpNBcMbwUCXglRG.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/A47GF9ynVO7MSofF2evEwpA1awU.jpg">https://image.tmdb.org/t/p/original/A47GF9ynVO7MSofF2evEwpA1awU.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/gOcVPUvkPifZzJ3fB8KighD6TRc.jpg">https://image.tmdb.org/t/p/original/gOcVPUvkPifZzJ3fB8KighD6TRc.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/vmik26uRc9sT9a9jBq1HE3HOgjr.jpg">https://image.tmdb.org/t/p/original/vmik26uRc9sT9a9jBq1HE3HOgjr.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/rZza44r1PztcUff3DbkMYupk6dD.jpg">https://image.tmdb.org/t/p/original/rZza44r1PztcUff3DbkMYupk6dD.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/kVO5b3PZ8FQVzKZbZCVBe41pUUd.jpg">https://image.tmdb.org/t/p/original/kVO5b3PZ8FQVzKZbZCVBe41pUUd.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 6</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt7753176</id>
+  <uniqueid type="imdb" default="true">tt7753176</uniqueid>
+  <uniqueid type="tmdb">570168</uniqueid>
+  <genre>Familie</genre>
+  <genre>Komödie</genre>
+  <country>Germany</country>
+  <credits>Nora Lämmermann</credits>
+  <credits>Simone Höft</credits>
+  <director>Marcus H. Rosenmüller</director>
+  <premiered>2019-04-04</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <studio>WDR</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=7-JHN-1LQGE</trailer>
+  <actor>
+    <name>Luis Vorbach</name>
+    <role>Emil</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/dbKTCYEHgmeIFCCh5hG0x9KUztz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jona Gaensslen</name>
+    <role>Frido</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Margarita Broich</name>
+    <role>Frau Klawitter</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/6O1RCsEu7olUgWjvO9tSEsTX7EZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marie Leuenberger</name>
+    <role>Gesa</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/z2AaNUK7TyOsa6Se2LJO57IJKzB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maja Beckmann</name>
+    <role>Emils Mutter</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/xuXzfDbRLiSxQBK7sYoODRDFk4o.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Arnd Schimkat</name>
+    <role>Emils Vater</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/ypdgy32sw3u8Ukg7cUYPbW9cbnP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Katharina M. Schubert</name>
+    <role />
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/p7Sv8YmFoUUMjGN5pUurV24kCU5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Serkan Kaya</name>
+    <role>Michael</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Butz Ulrich Buse</name>
+    <role>Spiegelkabinettbesitzer</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/bLIrSOzpSERMqNruxbJXdISmOQq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Colin Badura</name>
+    <role>Sebi</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/maR6l9OgyuLwpeiB4mGbepNDKAl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Cleo Dietmayr</name>
+    <role>Dunja</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sanna Morgenroth</name>
+    <role>Juli</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Xari Wimbauer</name>
+    <role>Otto</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/iVj8BWrq332jCqIQ3xJORgeadb9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pepe Trebs</name>
+    <role>Jaro</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/8qCWAwP0lbmsFXIWgZKcJ6jtzGL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Justus Kaßmann</name>
+    <role>Bocki</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Max von Thun</name>
+    <role>Sebis Vater</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/61IykLt04an351EnIeb0uVGGZTS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christian Schneller</name>
+    <role>Direktor</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/a1AAugkNEaHVLngDT9zHNFtdXWq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ulla Geiger</name>
+    <role>Frau Pietsch</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/jn2zUlhqF9rBkwwymYVaWISGCTm.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-09-03 15:07:04</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,333 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Zombie 2 - Das letzte Kapitel</title>
+  <originaltitle>Day of the Dead</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.100000</value>
+      <votes>67935</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.000000</value>
+      <votes>904</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>In der Nähe der kalifornischen Küste kreist ein Hubschrauber, der nach eventuellen überlebenden Ausschau hält. Nach trostloser Suche fliegt man zu der geheimen, unterirdischen Millitärbasis zurück. Dort lebt eine kleine Anzahl von Menschen, die sich aus Wissenschaftlern und Millitär zusammensetzt und Experimente an Zombies durchführen. Man will versuchen die lebenden Toten zu kontrollieren. Als die Versuche mit den Zombies immer noch keine Früchte tragen und der Chef herausfindet, dass einer seiner toten Männer von Oberarzt Frankenstein an einen Zombie verfüttert wurde, dreht er durch. Jetzt kämpfen die Wissenschaftlerin und ihre beiden verbliebenen Freunde gegen das Millitär und die Zombies…</outline>
+  <plot>In der Nähe der kalifornischen Küste kreist ein Hubschrauber, der nach eventuellen überlebenden Ausschau hält. Nach trostloser Suche fliegt man zu der geheimen, unterirdischen Millitärbasis zurück. Dort lebt eine kleine Anzahl von Menschen, die sich aus Wissenschaftlern und Millitär zusammensetzt und Experimente an Zombies durchführen. Man will versuchen die lebenden Toten zu kontrollieren. Als die Versuche mit den Zombies immer noch keine Früchte tragen und der Chef herausfindet, dass einer seiner toten Männer von Oberarzt Frankenstein an einen Zombie verfüttert wurde, dreht er durch. Jetzt kämpfen die Wissenschaftlerin und ihre beiden verbliebenen Freunde gegen das Millitär und die Zombies…</plot>
+  <tagline />
+  <runtime>95</runtime>
+  <thumb aspect="poster">https://image.tmdb.org/t/p/original/jj0kxhH02baF3TMSW5pfWXvaZpQ.jpg</thumb>
+  <fanart>
+    <thumb>https://image.tmdb.org/t/p/original/bTvc9hzculIuScIZwWz4faa4dOu.jpg</thumb>
+  </fanart>
+  <mpaa>DE:FSK 18 / DE:FSK-18 / DE:FSK18 / DE:18 / DE:ab 18</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0088993</id>
+  <uniqueid type="imdb" default="true">tt0088993</uniqueid>
+  <uniqueid type="tmdb">8408</uniqueid>
+  <uniqueid type="tmdbSet">261590</uniqueid>
+  <genre>Horror</genre>
+  <genre>Thriller</genre>
+  <country>Vereinigte Staaten</country>
+  <set>
+    <name>Living Dead Filmreihe</name>
+    <overview>Filmreihe US-amerikanischer Zombie-Horror-Filme von George A. Romero aus den Jahren 1968 bis 2010. Basis der mittlerweile sechs Filme ist eine durch ein unbekanntes Phänomen hervorgerufene Zombie-Invasion der USA. Die nachfolgenden Sequels verfolgen dabei nicht eine durchgehende Geschichte mit wiederkehrenden Personen, sondern betrachten jeweils eine neue Gruppe von Überlebenden im Kampf gegen die Untoten. Dabei wird erkennbar, dass im Laufe der Zeit die Zombies einen Evolutions-Prozess durchlaufen. Durch zunehmende Intelligenz, Organisation und Kommunikation werden die Menschen vor immer neue Herausforderungen gestellt. Neben den hier mit aufgeführten "offiziellen" Remakes existieren noch eine Vielzahl von nicht authorisierten Remakes und Sequels sowie Parodien und Hommagen.</overview>
+  </set>
+  <tag>remake</tag>
+  <tag>insanity</tag>
+  <tag>zombie</tag>
+  <tag>florida</tag>
+  <tag>disembodied head</tag>
+  <tag>living dead</tag>
+  <tag>zombie apocalypse</tag>
+  <tag>florida everglades</tag>
+  <credits>George A. Romero</credits>
+  <director>George A. Romero</director>
+  <premiered>1987-08-20</premiered>
+  <year>1987</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Laurel Entertainment</studio>
+  <studio>United Film Distribution Company (UFDC)</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=oATJVC5R0FA</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.780000</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5718</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Lori Cardille</name>
+    <role>Sarah</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/h632/n0xnxURr1aUUVDxXJ4YHHLh4SiY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anthony Dileo Jr.</name>
+    <role>Pvt. Miguel Salazar</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/h632/7OncpJedyfGZTzSmVoeXC2Trpqv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Terry Alexander</name>
+    <role>John</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/h632/hbSrIHq9KsxhxsIZtpNsNrH0syZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joseph Pilato</name>
+    <role>Captain Rhodes</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/h632/msCVPwTXO9jWOhY6IGb6FP8oH6b.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jarlath Conroy</name>
+    <role>William McDermott</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/h632/h1dpCoYDlAEKzovLavTvoVI4jFV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Richard Liberty</name>
+    <role>Dr. Logan</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/h632/iQyN4yIhI4KoCIeAvb4LRTZyjw7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sherman Howard</name>
+    <role>Bub</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/h632/oaFzlV0kddSSSelh4VSIJaKt7Gf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gary Klar</name>
+    <role>Steel</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/h632/evmHi96cDCtPSIcQBrDU7OnksTb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ralph Marrero</name>
+    <role>Rickles</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/h632/gVMT3MoJlNXhRPxatDTXCRFHxHn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>John Amplas</name>
+    <role>Fisher</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/h632/ikLsiyNsmWiqRxXH58Xcf42LIkg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Phillip G. Kellams</name>
+    <role>Miller</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Taso N. Stavrakis</name>
+    <role>Torrez</role>
+    <order>11</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BOWJjZjIzYWMtYmRlYi00ZmYwLThmNzEtNzI2NDQ1NGQ1Mzg4XkEyXkFqcGdeQXVyNDA4NjI5OTI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gregory Nicotero</name>
+    <role>Johnson</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/h632/dvi65TIvULyskySmQMaVjiuEQby.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Don Brockett</name>
+    <role>Featured Zombie</role>
+    <order>13</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTQ2NTA1MzU2N15BMl5BanBnXkFtZTgwNTQzMzU2MjE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>William Cameron</name>
+    <role>Featured Zombie</role>
+    <order>14</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTIzYjhlODItNGNhZC00ZWMzLWE1NjQtMDFkMDc4ZWZkMmIwXkEyXkFqcGdeQXVyMTYyMjM3OTE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Deborah Carter</name>
+    <role>Featured Zombie</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Winnie Flynn</name>
+    <role>Featured Zombie</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Debra Gordon</name>
+    <role>Featured Zombie</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/h632/Er5OFklkDnS19Na0nydMII3CjJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jeff Hogan</name>
+    <role>Featured Zombie</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Barbara Holmes</name>
+    <role>Featured Zombie</role>
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>David Kindlon</name>
+    <role>Featured Zombie</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Bruce Kirkpatrick</name>
+    <role>Featured Zombie</role>
+    <order>21</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZTlhODBjODEtNzJmMC00ZmJhLWIwNGEtOTM1ODAyYjVlNTUzXkEyXkFqcGdeQXVyMjQwMDg0Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>'Wild Bill' Laczko</name>
+    <role>Featured Zombie</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Susan Martinelli</name>
+    <role>Featured Zombie</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kim Maxwell</name>
+    <role>Featured Zombie</role>
+    <order>24</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Barbara Russell</name>
+    <role>Featured Zombie</role>
+    <order>25</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTJlNjA3ZjAtM2IxOC00NGZmLThhMGItNTA2MWQ1NzI3MWRhXkEyXkFqcGdeQXVyMzI5NDcxNzI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gene A. Saraceni</name>
+    <role>Featured Zombie</role>
+    <order>26</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>John D. Schwartz</name>
+    <role>Featured Zombie</role>
+    <order>27</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mark Tierno</name>
+    <role>Featured Zombie</role>
+    <order>28</order>
+    <thumb>https://image.tmdb.org/t/p/h632/tCupPNmJVkiWzuE1XUXUAFEmA8s.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mike Trcic</name>
+    <role>Featured Zombie</role>
+    <order>29</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>John Vulich</name>
+    <role>Featured Zombie</role>
+    <order>30</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZjc2MGJhZDEtNDg0MC00YmYxLTlkOGQtYjczYWUwZjczOGVmXkEyXkFqcGdeQXVyMjQwOTE1MzE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joe Abeln</name>
+    <role>Mustachioed Zombie biting Rickles' fingers off (uncredited)</role>
+    <order>31</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Terry Adams</name>
+    <role>2nd Dirty Pink Collared Shirted Zombie chasing Steel (uncredited)</role>
+    <order>32</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Al Anderson</name>
+    <role>Mine Zombie Chasing Steel (uncredited)</role>
+    <order>33</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tom Ardolino</name>
+    <role>Mine Zombie Chasing Steel (uncredited)</role>
+    <order>34</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Vini Bancalari</name>
+    <role>Zombie Feasting on Fisher's Dead Body (uncredited)</role>
+    <order>35</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Howard Berger</name>
+    <role>Spinaround Cave Zombie Shot by John (uncredited)</role>
+    <order>36</order>
+    <thumb>https://image.tmdb.org/t/p/h632/fz0Z8ia0Iaq4SS6NfVAcFIAeU2F.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Everett Burrell</name>
+    <role>Surgeon Zombie in Cave (uncredited)</role>
+    <order>37</order>
+    <thumb>https://image.tmdb.org/t/p/h632/45ASV2LWZD6u3pXb7qeOiRk8yT8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gary A. Jones</name>
+    <role>Zombie with Yellow Apron (uncredited)</role>
+    <order>38</order>
+    <thumb>https://image.tmdb.org/t/p/h632/uObErInyLGB318tYXdwirotz8Ts.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Geoff Burkman</name>
+    <role>Pink Collared Zombie / Umpire Masked Zombie (Uncredited)</role>
+    <order>39</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>George A. Romero</name>
+    <role>Zombie with Scarf (uncredited)</role>
+    <order>40</order>
+    <thumb>https://image.tmdb.org/t/p/h632/w2zVF92x149qK79ZxwUowcSp2c6.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-04-01 18:38:12</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>13.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

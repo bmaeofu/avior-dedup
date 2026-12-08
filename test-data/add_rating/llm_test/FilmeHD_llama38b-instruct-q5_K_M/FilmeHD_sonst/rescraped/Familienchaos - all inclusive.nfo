@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Familienchaos - All Inclusive</title>
+  <originaltitle>Sune i Grekland - all inclusive</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.300000</value>
+      <votes>2046</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>4.900000</value>
+      <votes>36</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der Vater des zwölfjährigen Sönke bekommt von seinem Chef einen All-inclusive-Urlaub in Griechenland in Aussicht gestellt. Als sich die Angelegenheit zerschlägt, will er seine Familie nicht enttäuschen und bucht die Pauschalreise schweren Herzens auf eigene Kosten. In Griechenland versucht er deshalb, die All-inclusive-Möglichkeiten voll auszuschöpfen. Sönke hingegen, der sich zuhause vorsichtshalber von seiner Freundin Sophie getrennt hatte, muss feststellen, dass er offenbar doch nicht so anziehend auf das weibliche Geschlecht wirkt wie gedacht.</plot>
+  <tagline />
+  <runtime>85</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/r2dmbkJYX12l8HVAAtGhqElRjZ0.jpg">https://image.tmdb.org/t/p/original/r2dmbkJYX12l8HVAAtGhqElRjZ0.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/5bmbMBoVJByokQpglOZGBHyNDh9.jpg">https://image.tmdb.org/t/p/original/5bmbMBoVJByokQpglOZGBHyNDh9.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/tiFLFl5X5KtdouwzqGi7DPgjEhb.jpg">https://image.tmdb.org/t/p/original/tiFLFl5X5KtdouwzqGi7DPgjEhb.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/vNYOcy8EXJndjDhFJobxHwTzuJb.jpg">https://image.tmdb.org/t/p/original/vNYOcy8EXJndjDhFJobxHwTzuJb.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/21b1QOzg4HoqjjoP7uUm4JBLPcc.jpg">https://image.tmdb.org/t/p/original/21b1QOzg4HoqjjoP7uUm4JBLPcc.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/gdgxdt8AHc8BQyFh9q8QpJLjSmv.jpg">https://image.tmdb.org/t/p/original/gdgxdt8AHc8BQyFh9q8QpJLjSmv.jpg</thumb>
+  </fanart>
+  <mpaa>Rated Btl</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt2192888</id>
+  <uniqueid type="imdb" default="true">tt2192888</uniqueid>
+  <uniqueid type="tmdb">133459</uniqueid>
+  <genre>Komödie</genre>
+  <genre>Familie</genre>
+  <country>Greece</country>
+  <set>
+    <name>Sunes samtliga Resor</name>
+  </set>
+  <credits>Hannes Holm</credits>
+  <credits>Anders Jacobsson</credits>
+  <credits>Sören Olsson</credits>
+  <credits>Anders Jacobsson</credits>
+  <credits>Sören Olsson</credits>
+  <director>Hannes Holm</director>
+  <premiered>2012-12-25</premiered>
+  <year>2012</year>
+  <status />
+  <code />
+  <aired />
+  <studio>SVT</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=wa-Y_Vd894o</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec />
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5146</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>William Ringström</name>
+    <role>Sune</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/nGQv6Om42lKR4OKiZDlotiELlaz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Morgan Alling</name>
+    <role>pappa Rudolf</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/oMTIabbhzmaHYtg51bPJnbAIdr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anja Lundqvist</name>
+    <role>mamma Karin</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/cb5mwfuCg6P91wOHoNcqFEhSHUO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hanna Elffors Elfström</name>
+    <role>Anna</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Julius Jimenez Hugoson</name>
+    <role>Håkan Bråkan</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/qPe1LNszMjZPOrZOj3ih26Unji2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Manos Gavras</name>
+    <role>Hotellchefen</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/vTdVOPYnKg5TYzh22q8dbihheRu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Erik Johansson</name>
+    <role>Pontus</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/ztbOB6sNAgd1veRLoGS1WaTW5Ei.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Julia Dufvenius</name>
+    <role>Sabina</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/hVY9PBy0dJUmFzhDeJiUyjvkAFs.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Madeleine Barwén Trollvik</name>
+    <role>Idol-Lisa</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/4vXjVu4AA5693JxikM0168t9Ccr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Feline Andersson</name>
+    <role>Hedda</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kajsa Halldén</name>
+    <role>Sofie</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-29 09:44:54</dateadded>
+  <videostatus>shorter:00:04:13</videostatus>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>12.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

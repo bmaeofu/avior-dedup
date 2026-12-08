@@ -1,0 +1,173 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Ein Zimmer für Papa</title>
+  <originaltitle>Ein Zimmer für Papa</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.000000</value>
+      <votes>22</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.750000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der Frankfurter Vertriebsprofi Jonas findet beruflich bei allen Problemlagen die beste Lösung. Im Privatleben gibt es jedoch etwas, was sich noch deutlich optimieren lässt: das Vatersein! Als seine Tochter Laila, die bei ihrer Mutter Shari in Hamburg aufwächst, von ihm ultimativ mehr Zeit und Nähe einfordert, muss er sein Leben zum Leidwesen seiner Freundin Kim neu justieren. Eine ungewöhnliche Erwachsenen-WG entdeckt Jonas als feste Anlaufstelle in Hamburg: „Ein Bett für Papa e. V.“ bietet getrennten Elternteilen einen familiären Wohlfühlort, damit auch Pendler ihre Kinder zu sich holen können. Durch die Begegnung mit der Betreiberin Elke und den anderen Vätern lernt Jonas viel über sich und seine Versäumnisse. Während Laila ihren Papa auch nach Fehlern in Schutz nimmt, tut sich Shari schwer ihrem bislang wenig präsenten One-Night-Stand Vertrauen zu schenken. Um einen echten Neuanfang zu machen, müssen sich auch die Erwachsenen wichtigen Themen stellen, die sie seit langem verdrängen.</plot>
+  <tagline />
+  <runtime>85</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/1Jk6E5lQtNSlaXhXOnTYztw7dmU.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/fyS2H53KXDIllbjLMx6yKWog1Ce.jpg</thumb>
+  <fanart>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/fyS2H53KXDIllbjLMx6yKWog1Ce.jpg">https://image.tmdb.org/t/p/original/fyS2H53KXDIllbjLMx6yKWog1Ce.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>1319477</id>
+  <uniqueid type="imdb">tt32014213</uniqueid>
+  <uniqueid type="tmdb" default="true">1319477</uniqueid>
+  <genre>TV-Film</genre>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <tag>woman director</tag>
+  <tag>father daughter relationship</tag>
+  <tag>fatherhood</tag>
+  <tag>shared apartment</tag>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Martin Douven</credits>
+  <director>Katja Benrath</director>
+  <premiered>2024-10-09</premiered>
+  <year>2024</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Pyjama Pictures</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5117</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>8</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>David Rott</name>
+    <role>Jonas Berger</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/qMTp2S7kxrd6UUW9sULdBFt70m4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sabrina Amali</name>
+    <role>Shari Rahmani</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/y1PxD549EAFpfIae3D7f0Ig5wo5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Indira Corrales-Ehlers</name>
+    <role>Laila Rahmani</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Petra Kleinert</name>
+    <role>Elke Brinkmann</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/tPqGIETrV3FzUzeuRvWgZoR5SO8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Adina Vetter</name>
+    <role>Kim Birkner</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/yXT5iQcBIvyZwWz6VlgJKzqYtRW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Axel Benrath</name>
+    <role>Chris</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jörn Knebel</name>
+    <role>Herbert Rossbroich</role>
+    <order>6</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYjVkOWYxMjQtMDc3OC00NTk2LWJiMzUtYzQ0NGQ5ZjEyZjEzXkEyXkFqcGdeQXVyNTM3MDMyMDQ@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marta Laubinger</name>
+    <role>Vicky Schönfelder</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/jGjZasiGbvKPXe2BXaJEfZalFvR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kailas Mahadevan</name>
+    <role>Basti</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/4N2diWsVeuzvochWy4L8otHTJ4I.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yann Mbiene</name>
+    <role>Amadou</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ralf Novak</name>
+    <role>Ernst Kossmann</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Wilhelm Röling</name>
+    <role>Sven Rossbroich</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lisa Schwindling</name>
+    <role>Emmylou</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Birgit Welink</name>
+    <role>Heidi</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/nB7qCe4niUVredT2dfTCvgfo3od.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2024-10-12 03:10:54</dateadded>
+  <videostatus>shorter:00:07:43</videostatus>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

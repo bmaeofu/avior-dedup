@@ -1,0 +1,18 @@
+Datum: 2026-04-27 16:48:44 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+George Banks fällt aus allen Wolken, als ihm sein 22-jähriges Töchterchen Annie offenbart, sie hätte den Mann fürs Leben gefunden und wolle heiraten. Die sechs Monate bis zur Hochzeit erlebt der schockierte George wie in Trance: An seinem künftigen Schwiegersohn Bryan kann er einfach nichts Gutes finden. Tatsächlich kann George sich nicht damit abfinden, daß Annie den Schutz ihrer Familie verlassen wird. Erst Georges Frau Nina kann den aufgebrachten Ehemann beruhigen. Da steht der nächste Schock ins Haus: Die Hochzeit wird teurer, als George es sich in seinen kühnsten Träumen ausgemalt hätte. Schließlich ist es sogar George, der einen ersten Krach der beiden Liebenden schlichtet.
+______
+
+TXT:
+annie, zarte 22 jahre alt, eröffnet ihrem schockierten vater george, dass sie heiraten möchte. als wäre der wunsch, das elterliche nest zu verlassen, nicht schon schlimm genug, entspricht der auserwählte zu allem übel so gar nicht georges vorstellungen von seinem zukünftigen schwiegersohn. |seine frau nina kann ihn ein wenig besänftigen, da wartet schon die nächste böse überraschung: die kosten für die hochzeit drohen vollkommen aus dem ruder zu laufen. |vereinigte staaten von amerika, 1991|altersfreigabe: 6|
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:14.3235
+txt_year: 1991
+nfo_year: 1991
+year_diff: 0.0

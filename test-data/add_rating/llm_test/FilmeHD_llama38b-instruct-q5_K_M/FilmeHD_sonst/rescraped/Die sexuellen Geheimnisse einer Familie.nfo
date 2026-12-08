@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Frankreich Privat - Die sexuellen Geheimnisse einer Familie</title>
+  <originaltitle>Chroniques sexuelles d'une famille d'aujourd'hui</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.200000</value>
+      <votes>5217</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Nachdem der 18-jährige Romain im Biologie-Unterricht beim Masturbieren erwischt wird, findet Mutter Claire, es sei an der Zeit, zu Hause offen über Sex zu reden. Zu besprechen gibt es auch einiges, besucht der Großvater seit dem Tod seiner Frau doch regelmäßig eine liebevolle Prostituierte. Romains Schwester Marie hat viel Spaß mit ihrem Freund und Bruder Pierre  holt sich zu seiner Freundin gern auch mal einen Freund ins Bett, während Claire und ihr Gatte ihr Sexleben durch Rollenspielchen aufpeppen. Und schließlich erlebt auch Romain endlich sein lange ersehntes "erstes Mal".</plot>
+  <tagline />
+  <runtime>76</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/pebwFXu7izkXf8b8soWVXoRyJoR.jpg">https://image.tmdb.org/t/p/original/pebwFXu7izkXf8b8soWVXoRyJoR.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/qNc91oPy8ffEXOqLVwpegITC7Yd.jpg">https://image.tmdb.org/t/p/original/qNc91oPy8ffEXOqLVwpegITC7Yd.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/s1IC2W8v0KVrytMiklMT6pKJGEd.jpg">https://image.tmdb.org/t/p/original/s1IC2W8v0KVrytMiklMT6pKJGEd.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/gvtGBiE4r2xCVp0qR0mbM85Doxp.jpg">https://image.tmdb.org/t/p/original/gvtGBiE4r2xCVp0qR0mbM85Doxp.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1753584</id>
+  <uniqueid type="imdb" default="true">tt1753584</uniqueid>
+  <uniqueid type="tmdb">112160</uniqueid>
+  <genre>Komödie</genre>
+  <genre>Drama</genre>
+  <genre>Liebesfilm</genre>
+  <country>France</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Pascal Arnold</credits>
+  <credits>Lucy Allwood</credits>
+  <director>Jean-Marc Barr</director>
+  <director>Pascal Arnold</director>
+  <premiered>2012-05-09</premiered>
+  <year>2012</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Toloda</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=uZq9OfchXEE</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.860470</aspect>
+        <width>1280</width>
+        <height>688</height>
+        <durationinseconds>4564</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>ger</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Mathias Melloul</name>
+    <role>Romain</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/hq736a6jIhIMsrUOPMhxfDhqknc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Valérie Maës</name>
+    <role>Claire</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/f4MpPBV8Yl7r3WARU1C8QoOFt2E.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stephan Hersoen</name>
+    <role>Hervé</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/xpgfahFhxg7Q20ZfKF3qOcCD4IE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pierre Perrier</name>
+    <role>Maxime</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/7sD7JcO1Hqo8JYwOEc2fi23SBgh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yan Brian</name>
+    <role>Michel</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/z5Fefxv69ydVK2fIYznseIGO2nR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Adeline Rebeillard</name>
+    <role>Coralie</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/o4814xmK1Gw3BVha54QcTBWgNim.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Leïla Denio</name>
+    <role>Marie</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/y3kuB2LvAp7qF8Snw6jHahVqmwH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Grégory Annoni</name>
+    <role>Cédric</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/rRHB3e4xLC0BLjokpN77gUEvaF8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nathan Duval</name>
+    <role>Pierre</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/fUsm6jbCe9MnR2NnRWLviKnOKa7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Laetitia Favart</name>
+    <role>Nathalie</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/5x2TyWTFnh7cM1V4IIri1sRU8GN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Benjamin Houoti</name>
+    <role>Homme Triolisme 1</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Maïlys Amrous</name>
+    <role>Femme Triolisme 1</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Philippe Duquesne</name>
+    <role>Le directeur du lycée</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/xbfJaGOn5k5tAJY5jUFnXjpopPy.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Astrid Vermeulin</name>
+    <role>La secrétaire</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Faustine Dubois</name>
+    <role>Sophie</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-06-22 23:48:39</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:03:55</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>12.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

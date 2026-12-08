@@ -1,0 +1,260 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Christiane F. - Wir Kinder vom Bahnhof Zoo</title>
+  <originaltitle>Christiane F. - Wir Kinder vom Bahnhof Zoo</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.500000</value>
+      <votes>32933</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.334000</value>
+      <votes>1441</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Vom Hasch kam sie zum Heroin. Die Sucht zwang sie auf den Strich zu gehen. Sie erlebte den Himmel und sie erlebte die Hölle. Christiane F.. Mit 14 Jahren hatte sie schon alles durchgemacht, was in der Szene los war. Mit 15 Jahren war sie am Ende. Rauschgift, die Droge, die vermeintlich "Freiheit" verschafft, bietet letztendlich doch nur Siechtum und Tod. Christiane F. schaffte den Ausstieg aus der Szene. Viele andere aber bleiben zurück und setzen sich eines Tages den letzten, den "goldenen Schuß". Sie sind noch Kinder und haben doch schon ihre ganze Zukunft verspielt.</plot>
+  <tagline>Die erschütternde Lebensbeichte der Christiane F.</tagline>
+  <runtime>125</runtime>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/christiane-f-59cd9b4c0fb8e.jpg">https://assets.fanart.tv/fanart/christiane-f-59cd9b4c0fb8e.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/christiane-f-59cd9b56564d0.jpg">https://assets.fanart.tv/fanart/christiane-f-59cd9b56564d0.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/christiane-f-59cd9b6a9e7d3.jpg">https://assets.fanart.tv/fanart/christiane-f-59cd9b6a9e7d3.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/christiane-f-59cd9b75ed6fd.jpg">https://assets.fanart.tv/fanart/christiane-f-59cd9b75ed6fd.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/christiane-f-69112aae660cb.jpg">https://assets.fanart.tv/fanart/christiane-f-69112aae660cb.jpg</thumb>
+  <thumb aspect="keyart" preview="https://assets.fanart.tv/preview/christiane-f-69112aae660cb.jpg">https://assets.fanart.tv/fanart/christiane-f-69112aae660cb.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/497I3rEvkmLx0ZTLFKlvEZxNzag.jpg">https://image.tmdb.org/t/p/original/497I3rEvkmLx0ZTLFKlvEZxNzag.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/zchS4tuUgpv0eMZekl2ELYG2mSK.jpg">https://image.tmdb.org/t/p/original/zchS4tuUgpv0eMZekl2ELYG2mSK.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/qhfjprazXoqTUwfqKNtjWWTQ4DS.jpg">https://image.tmdb.org/t/p/original/qhfjprazXoqTUwfqKNtjWWTQ4DS.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/hINyElxeLI73U1r0QxDw91EIiHw.jpg">https://image.tmdb.org/t/p/original/hINyElxeLI73U1r0QxDw91EIiHw.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/kYgSTk1Cx0n5DtPy9QZrX1pEkTh.jpg">https://image.tmdb.org/t/p/original/kYgSTk1Cx0n5DtPy9QZrX1pEkTh.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1PrfBbhrprzlMj8JHdvBYILLseL.jpg">https://image.tmdb.org/t/p/original/1PrfBbhrprzlMj8JHdvBYILLseL.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7E64dQ9r6LdbSPoj6fS319lPmtF.jpg">https://image.tmdb.org/t/p/original/7E64dQ9r6LdbSPoj6fS319lPmtF.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1F8vikDofXhN23aypqeZymzF5wC.jpg">https://image.tmdb.org/t/p/original/1F8vikDofXhN23aypqeZymzF5wC.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/nuCF27osLwhNLrrQA7KEAxFBzHD.jpg">https://image.tmdb.org/t/p/original/nuCF27osLwhNLrrQA7KEAxFBzHD.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/qJc6drbvYYciukzgYzgroPmMfm5.jpg">https://image.tmdb.org/t/p/original/qJc6drbvYYciukzgYzgroPmMfm5.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vw5lSkx21W5VBWZstzSY3MsmYvg.jpg">https://image.tmdb.org/t/p/original/vw5lSkx21W5VBWZstzSY3MsmYvg.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/nnsyfNNAiYISvEMsbDWOTrejzGa.jpg">https://image.tmdb.org/t/p/original/nnsyfNNAiYISvEMsbDWOTrejzGa.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/dHNonSmzgxMzEWp0FrzQIVvcBD6.jpg">https://image.tmdb.org/t/p/original/dHNonSmzgxMzEWp0FrzQIVvcBD6.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2uNlG5V0l3X4UjEtRnPUWOGCGK9.jpg">https://image.tmdb.org/t/p/original/2uNlG5V0l3X4UjEtRnPUWOGCGK9.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/pxjCfoKO48JJN7L3QieYGOwWDig.jpg">https://image.tmdb.org/t/p/original/pxjCfoKO48JJN7L3QieYGOwWDig.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/gDnWMZ8d39KwmweE4OK5P7ph4OL.jpg">https://image.tmdb.org/t/p/original/gDnWMZ8d39KwmweE4OK5P7ph4OL.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/38VG5TxQCLWNNF3zOt0zUzuVBZc.jpg">https://image.tmdb.org/t/p/original/38VG5TxQCLWNNF3zOt0zUzuVBZc.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/eNTyGofqznEsOJ8ZTD80Dz7QIMI.jpg">https://image.tmdb.org/t/p/original/eNTyGofqznEsOJ8ZTD80Dz7QIMI.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/opAWpv0BMtRIWwyt9wxGpWpHcLA.jpg">https://image.tmdb.org/t/p/original/opAWpv0BMtRIWwyt9wxGpWpHcLA.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/4oCWzxZEIY3p4sbfVMSwnzerI5s.jpg">https://image.tmdb.org/t/p/original/4oCWzxZEIY3p4sbfVMSwnzerI5s.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2378e1eAVZqLdA0EN8jn9HCft4p.jpg">https://image.tmdb.org/t/p/original/2378e1eAVZqLdA0EN8jn9HCft4p.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/6sp80nQwIN2PU7KOSNqlR7dOqOr.jpg">https://image.tmdb.org/t/p/original/6sp80nQwIN2PU7KOSNqlR7dOqOr.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/6IyoXXmplpSFigFAfIx53jWCehC.jpg">https://image.tmdb.org/t/p/original/6IyoXXmplpSFigFAfIx53jWCehC.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/5deOxu2lNXiOoJTaiCHRM1qpI8c.jpg">https://image.tmdb.org/t/p/original/5deOxu2lNXiOoJTaiCHRM1qpI8c.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/kFfgK3pVLDsVLXDlnBHSXmAsl8Q.jpg">https://image.tmdb.org/t/p/original/kFfgK3pVLDsVLXDlnBHSXmAsl8Q.jpg</thumb>
+  <thumb aspect="clearlogo" preview="https://assets.fanart.tv/preview/christiane-f-625eb2b426a4c.png">https://assets.fanart.tv/fanart/christiane-f-625eb2b426a4c.png</thumb>
+  <thumb aspect="clearlogo" preview="https://assets.fanart.tv/preview/christiane-f-625f71df3b1bb.png">https://assets.fanart.tv/fanart/christiane-f-625f71df3b1bb.png</thumb>
+  <thumb aspect="landscape" preview="https://assets.fanart.tv/preview/christiane-f-626c7212d2555.jpg">https://assets.fanart.tv/fanart/christiane-f-626c7212d2555.jpg</thumb>
+  <thumb aspect="discart" preview="https://assets.fanart.tv/preview/christiane-f-55f55a5c38bf2.png">https://assets.fanart.tv/fanart/christiane-f-55f55a5c38bf2.png</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/vhu2Nscn4HTi5gwYBRXU3OJqVCo.jpg">https://image.tmdb.org/t/p/original/vhu2Nscn4HTi5gwYBRXU3OJqVCo.jpg</thumb>
+  </fanart>
+  <mpaa>Rated R</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0082176</id>
+  <uniqueid type="imdb" default="true">tt0082176</uniqueid>
+  <uniqueid type="tmdb">9589</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Herman Weigel</credits>
+  <director>Uli Edel</director>
+  <premiered>1981-04-02</premiered>
+  <year>1981</year>
+  <status />
+  <code />
+  <aired />
+  <studio>CLV-Filmproduktions</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=PQmWI5UIPHs</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>7525</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Natja Brunckhorst</name>
+    <role>Christiane</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/7f5wsiet8SHpXuIyGckF8Afzh04.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thomas Haustein</name>
+    <role>Detlev</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/dI78dekAuVSqD1WpWBuGt8lOMJh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jens Kuphal</name>
+    <role>Axel</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/2gq3WkgfFoXcC9vKKRLdLX18DVY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rainer Woelk</name>
+    <role>Leiche (as Rainer Wölk)</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/gfAjrGfEq3ktATsXsRXJi5Y3p1Y.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Bowie</name>
+    <role>David Bowie</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/qrqQJivS0zLzxZKfgNZnDtjbqpI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eberhard Auriga</name>
+    <role>Alter Fixer</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Peggy Bussieck</name>
+    <role>Puppi</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lothar Chamski</name>
+    <role>Rolf</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Uwe Diderich</name>
+    <role>Klaus</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jan Georg Effler</name>
+    <role>Bernd</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ellen Esser</name>
+    <role>Kessis Mutter</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Andreas Fuhrmann</name>
+    <role>Atze</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lutz Hemmerling</name>
+    <role>Bienenstich</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Daniela Jaeger</name>
+    <role>Kessi</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Bernhard Janson</name>
+    <role>Milan</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Christiane Lechle</name>
+    <role>Christianes Mutter</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kerstin Malessa</name>
+    <role>Tina</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Christiane Reichelt</name>
+    <role>Babsi</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/tVUDasEjeK58ZtkrxLp4JRioZP4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kerstin Richter</name>
+    <role>Stella</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Cathrine Schabeck</name>
+    <role>Linda</role>
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Stanislaus Solotar</name>
+    <role>Stottermaxe</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Carlos Alomar</name>
+    <role>Carlos Alomar (uncredited)</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/5ZEzzJCKhYj02GKxnsmc16xchFX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Wolfgang Bathke</name>
+    <role>Freier im Auto (uncredited)</role>
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/xGAZDXIF1sNfJ6BzJxA7xvbIfJw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Renate Küster</name>
+    <role>Mutter der Freundin (voice) (uncredited)</role>
+    <order>23</order>
+    <thumb>https://image.tmdb.org/t/p/original/bfjxzyaVhjZgXWju2NAneWor1YM.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2026-04-01 00:23:09</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Der Unschuldige</title>
+  <originaltitle>Der Unschuldige</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.900000</value>
+      <votes>210</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.000000</value>
+      <votes>5</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Ruth ist Tierärztin und ist aktives Mitglied einer Freikirche. Als ihr Ex-Freund nach zwanzig Jahren bei ihr auftaucht, wird ihr Leben zunehmend instabil.</plot>
+  <tagline />
+  <runtime>105</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/fFDBTZgh43Hh5nbr5d5EmiXaswK.jpg">https://image.tmdb.org/t/p/original/fFDBTZgh43Hh5nbr5d5EmiXaswK.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/kaGygsCOlLsmQsDujdE6MI6osNG.jpg">https://image.tmdb.org/t/p/original/kaGygsCOlLsmQsDujdE6MI6osNG.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt6596418</id>
+  <uniqueid type="imdb" default="true">tt6596418</uniqueid>
+  <uniqueid type="tmdb">515050</uniqueid>
+  <genre>Drama</genre>
+  <country>Switzerland</country>
+  <credits>Simon Jaquemet</credits>
+  <director>Simon Jaquemet</director>
+  <premiered>2019-10-03</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Augenschein Filmproduktion</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=GOz4BZQHLto</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6314</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Judith Hofmann</name>
+    <role>Ruth</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/gN2GZL4HKXolVhBJBDA7fzK0nz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christian Kaiser</name>
+    <role>Hanspeter</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/da44j9XXP28kPzEYhcGgi6T1df0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thomas Schüpbach</name>
+    <role>Andreas</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anna Tenta</name>
+    <role>Meike</role>
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMDBhMGJjMDUtZTVkMS00ZDk2LWI3NWEtNjQ4N2FjZGFiMzYxXkEyXkFqcGdeQXVyMjQwMDg0Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Urs-Peter Wolters</name>
+    <role>Paul</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-12-11 22:15:44</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:04:46</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

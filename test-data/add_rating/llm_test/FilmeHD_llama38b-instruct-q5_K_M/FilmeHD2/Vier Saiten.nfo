@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Vier Saiten</title>
+  <originaltitle>Vier Saiten</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>8.500000</value>
+      <votes>2</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>7.000000</value>
+      <votes>38</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der ehemalige Star-Cellist Karl Michaeli ist ein Grantscherben, wie er im Buche steht. Esther Polgar, die verwitwete Eigentümerin des Wiener Zinshauses, in dem er seit vielen Jahren lebt, kann ein Lied davon singen. Die Flüchtlinge, die Esther beherbergt, sind Karl ein besonderer Dorn im Auge. Bis Hamid, ein 16-jähriger Syrer, bei ihm einbricht. Der vermeintliche Kriminelle erweist sich als musikalisch hoch talentiert. Karl wittert die Chance, das nachzuholen, was er bei seinem eigenen Sohn versäumt hat.</plot>
+  <tagline />
+  <runtime>89</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/fipQ2kM8BCFJIlREojRrjy42vgV.jpg">https://image.tmdb.org/t/p/original/fipQ2kM8BCFJIlREojRrjy42vgV.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/l9u0fHup5oRNLD1Wfs7iyTgJDJh.jpg">https://image.tmdb.org/t/p/original/l9u0fHup5oRNLD1Wfs7iyTgJDJh.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/cPEua4YgkXKgKCOf25P05NM5N5C.jpg">https://image.tmdb.org/t/p/original/cPEua4YgkXKgKCOf25P05NM5N5C.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>686446</id>
+  <uniqueid type="tmdb" default="true">686446</uniqueid>
+  <uniqueid type="imdb" default="true">tt10347232</uniqueid>
+  <genre>Komödie</genre>
+  <premiered>2020-03-25</premiered>
+  <year>2020</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5383</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>6</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-11-25 22:05:11</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

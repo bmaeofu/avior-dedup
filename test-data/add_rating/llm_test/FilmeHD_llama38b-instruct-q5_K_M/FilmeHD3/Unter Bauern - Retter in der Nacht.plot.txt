@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:26 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Based on the memories of Marga Spiegel. In her narrative, published in 1965, she describes how courageous farmers in southern Munsterland hid her, her husband Siegfried and their little daughter Karin from 1943 until 1945, thus saving them from deportation to the extermination camps in the East.. Without reservation, the farmers offer the refugees their protection. That this turns them into heroes would never occur to them. They are used to weathering even dangerous situations somehow, guided only by their instinct and century-old code of ethics. They risk their own lives, and, if necessary, even that of their families. There is never a discussion about friendship, reliability, humanity.
+______
+
+TXT:
+westfalen, 1943: auf der flucht vor der deportation müssen sich der verarmte jüdische pferdebauer menne spiegel mit seiner frau marga und der gemeinsamen tochter karin verstecken. um seine familie zu retten, bringt ein alter kriegskamerad marga und karin auf seinem hof unter. aus der not heraus trennt sich die familie. eine lange zeit des wartens in ständiger angst beginnt.|produziert in hd|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.0000
+txt_year: 2009
+nfo_year: 2009
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Retter in der Nacht - Fernsehfilm Deutschland 2009
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

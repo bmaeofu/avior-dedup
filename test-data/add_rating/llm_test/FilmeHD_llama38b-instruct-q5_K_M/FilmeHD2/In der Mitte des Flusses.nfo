@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>In der Mitte des Flusses</title>
+  <originaltitle>In the Middle of the River</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.700000</value>
+      <votes>119</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.000000</value>
+      <votes>10</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Gabriel, Mitte zwanzig und Irak-Veteran, kehrt ins ländliche New Mexico zu seiner Familie zurück. Der angebliche Selbstmord seiner Zwillingsschwester Naomi hat ihn vollends aus der Bahn geworfen...</plot>
+  <tagline />
+  <runtime>113</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/veqZBcQTafJYKvEhHpjp0xNwz2Z.jpg">https://image.tmdb.org/t/p/original/veqZBcQTafJYKvEhHpjp0xNwz2Z.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/dB1xhkiclAqiPCHdFS5djvAAgn.jpg">https://image.tmdb.org/t/p/original/dB1xhkiclAqiPCHdFS5djvAAgn.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/zErEWTC7DsMzlSF47kOUuUyviZH.jpg">https://image.tmdb.org/t/p/original/zErEWTC7DsMzlSF47kOUuUyviZH.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt6096542</id>
+  <uniqueid type="imdb" default="true">tt6096542</uniqueid>
+  <uniqueid type="tmdb">530049</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <credits>Damián John Harper</credits>
+  <director>Damián John Harper</director>
+  <premiered>2018-08-16</premiered>
+  <year>2018</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Weydemann Bros.</studio>
+  <trailer />
+  <actor>
+    <name>Eric Hunter</name>
+    <role />
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Max Thayer</name>
+    <role />
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/bVlnFLnSE3OqXVFeQqgeJzYjV7D.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nikki Lowe</name>
+    <role>Dana</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/3aP44Td9uv1pJTYirHeeKotQGJn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Matt Metzler</name>
+    <role />
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ava Del Cielo</name>
+    <role />
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/ulnZZCSylPX1F7NLJnc7R3Kmr6u.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Johnny Visotcky</name>
+    <role />
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/yNxKX0cgnYoBIf9xJRw29Nz81OT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ryan Begay</name>
+    <role />
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/oIzcJxPs0gcW5Ne6beuwaXKTZrJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Andre L. Burch</name>
+    <role />
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/mOzMjU8Yp0gkOjddiUmkleqRRfm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Justin Lovato</name>
+    <role />
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Rosie Foster</name>
+    <role />
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Francis Redhouse</name>
+    <role />
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gyana Lua</name>
+    <role />
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Karen Dixon</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Isaiah Maestas</name>
+    <role />
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Morgan Hill</name>
+    <role />
+    <order>15</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-05-16 03:03:12</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <videostatus>shorter:00:05:33</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>14.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

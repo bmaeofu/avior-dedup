@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:06 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Weinen oder doch einfach lachen? Nicht zum ersten Mal findet Camille ihren demenzkranken Vater Edoardo knietief im Gartenteich vor. Dort sucht er eine andere Camille. Um dem Mysterium auf den Grund zu gehen, machen sich die Beiden auf den Weg nach Bosnien ... - Berührendes Roadmovie über die Beziehung zwischen Vater und Tochter und dem, was das Vergessen davon übrig lässt. (Text: arte)
+______
+
+TXT:
+weinen oder doch einfach lachen? es ist nicht das erste mal für camille, sich in der situation wiederzufinden, dass ihr demenzkranker vater edoardo knietief im gartenteich steht und verzweifelt eine camille sucht. aber wer ist diese camille? denn scheinbar meint edoardo nicht seine tochter. um dem mysterium auf den grund zu gehen, macht sich camille mit ihrem vater auf den weg nach bosnien, wo edoardo in den 1990er jahren seinen letzten großen einsatz als kriegsjournalist hatte.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.5000
+txt_year: 2017
+nfo_year: 2017
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Schweiz/Frankreich/Deutschland 2017
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france, germany, switzerland

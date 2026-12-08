@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Rammstein: Paris</title>
+  <originaltitle>Rammstein: Paris</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>8.200000</value>
+      <votes>1922</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.800000</value>
+      <votes>42</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Ein Konzert der Band Rammstein auf Film zu bringen, ist eine außerordentlich schwierige Aufgabe. Den gewaltigen Sound, die Menge an visuellen Eindrücken, die Details und großen Gesten so einzufangen, dass auch Kino- oder Fernsehzuschauer die Rammstein-Experience nachempfinden können: Wer das schaffen will, muss einerseits die unmittelbare Nähe zum Bühnengeschehen vermitteln, andererseits den Blick aus der Totalen, drittens die Aufregung des Dabeiseins – und die Musik muss brachial gut klingen.\r Der Konzertfilm setzt hier einen neuen Maßstab. Während der „Made in Germany“-Tour drehte der schwedische Regisseur Jonas Akerlund im März 2012 bei zwei umjubelten Rammstein-Konzerten, die vor jeweils 17.000 Zuschauern im Palais Omnisports in Paris stattfanden. Der Film, der daraus entstanden ist, ist mit 22 Songs nicht nur das bislang spektakulärste Bilddokument über die derzeit erfolgreichste deutsche Rock-Band – er ist ein Meisterwerk des Musikkinos.</plot>
+  <tagline />
+  <runtime>128</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/hVYUjl7f5ihmfZfWksf691xRq6s.jpg">https://image.tmdb.org/t/p/original/hVYUjl7f5ihmfZfWksf691xRq6s.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/t0mhsFBZzs9H428yODrfkwMW0ID.jpg">https://image.tmdb.org/t/p/original/t0mhsFBZzs9H428yODrfkwMW0ID.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/qMTfpv53uUjrUenz9RWf5JPIopX.jpg">https://image.tmdb.org/t/p/original/qMTfpv53uUjrUenz9RWf5JPIopX.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ahNkjxJmEkfyEBL7XJ4bVFQN9yA.jpg">https://image.tmdb.org/t/p/original/ahNkjxJmEkfyEBL7XJ4bVFQN9yA.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/iH16XiMY0s617frXKvabHo9wgjD.jpg">https://image.tmdb.org/t/p/original/iH16XiMY0s617frXKvabHo9wgjD.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/3oxSbpWVaDfwzozZP2hAGrTo8WO.jpg">https://image.tmdb.org/t/p/original/3oxSbpWVaDfwzozZP2hAGrTo8WO.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/3ai7yYEeVLLS7mjy49CV0SB4v5w.jpg">https://image.tmdb.org/t/p/original/3ai7yYEeVLLS7mjy49CV0SB4v5w.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/xX3AhQEbhbQRy2XNT674eWtbtdW.jpg">https://image.tmdb.org/t/p/original/xX3AhQEbhbQRy2XNT674eWtbtdW.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/qVIZrSyJc3u1dn2pmG8PJrwstPN.jpg">https://image.tmdb.org/t/p/original/qVIZrSyJc3u1dn2pmG8PJrwstPN.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/naTrAVujqqnCvfDbMdQ1gWPEBzK.jpg">https://image.tmdb.org/t/p/original/naTrAVujqqnCvfDbMdQ1gWPEBzK.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/vJfmG5eT6HxMmRULgWsg7fQEf0Y.jpg">https://image.tmdb.org/t/p/original/vJfmG5eT6HxMmRULgWsg7fQEf0Y.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/qb7C7jKELSEjHuY0ppQRvNCmTM2.jpg">https://image.tmdb.org/t/p/original/qb7C7jKELSEjHuY0ppQRvNCmTM2.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/fbEXw74rp78RsoDJtdth807x5YN.jpg">https://image.tmdb.org/t/p/original/fbEXw74rp78RsoDJtdth807x5YN.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/4QtWXYkNa1lF7Q6WbgI8c6Uf4Ar.jpg">https://image.tmdb.org/t/p/original/4QtWXYkNa1lF7Q6WbgI8c6Uf4Ar.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/umDLYf8cb84b28Y252Dy0ybkULi.jpg">https://image.tmdb.org/t/p/original/umDLYf8cb84b28Y252Dy0ybkULi.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/gFgZ77jEk2Tk5sjHRCeCWeDwPbg.jpg">https://image.tmdb.org/t/p/original/gFgZ77jEk2Tk5sjHRCeCWeDwPbg.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt5722116</id>
+  <uniqueid type="imdb" default="true">tt5722116</uniqueid>
+  <uniqueid type="tmdb">436791</uniqueid>
+  <genre>Musik</genre>
+  <country>Germany</country>
+  <director>Jonas Åkerlund</director>
+  <premiered>2017-03-23</premiered>
+  <year>2017</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Universal Music</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=34ci0v2BDLo</trailer>
+  <actor>
+    <name>Till Lindemann</name>
+    <role>Himself</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/mhbcRcw5KRFxUbKFglHDHuo4XNI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Richard Kruspe</name>
+    <role>Himself</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/gvFc5geScokaG0kZAiM65jPpvin.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Paul Landers</name>
+    <role>Himself</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/hSgkxg65eAVEWauIjbImY6CKwqL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Oliver Riedel</name>
+    <role>Himself</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/8vLuztIqxATiJLdTeD2WXmjN4tU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christoph Schneider</name>
+    <role>Himself</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/9MQQaHddJR7df99fJFzxbQXBWO8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christian Lorenz</name>
+    <role>Himself</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/eVFwuhuOg2bejR5RLEqZb8aM9WR.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-09-30 23:58:51</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

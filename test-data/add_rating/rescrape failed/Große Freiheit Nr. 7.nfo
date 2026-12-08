@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Große Freiheit Nr. 7</title>
+    <originaltitle>Große Freiheit Nr. 7</originaltitle>
+    <ratings>
+        <rating name="imdb" max="10" default="true">
+            <value>7.200000</value>
+            <votes>1044</votes>
+        </rating>
+        <rating name="themoviedb" max="10">
+            <value>7.200000</value>
+            <votes>28</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>Der große, blonde Hannes ist jetzt Stimmungs-Sänger auf St. Pauli. Gerne denkt er an die schöne Zeit auf See zurück. Doch auch im "Hippodrom", wo es rauh aber herzlich zugeht und Liebe und Alkohol großgeschrieben werden, fühlt sich der Mann mit dem goldenen Herzen und der unverwechselbaren Stimme wohl. Aber die Begegnung mit Gisa, der Braut seines toten Bruders, droht den starken Mann aus der Bahn zu werfen.</plot>
+    <tagline />
+    <runtime>107</runtime>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/6lLr0FYrfNlgLaH3I7L7nW4bWVs.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/3th65oWBuRi0zAZ8lQJ3gAu5SJU.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/ujnMzuszO7AcJiUG031gjJi6ZMj.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/8kuo4Jr9CPi2gfs0xLM2nZoe8sA.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/d42JWdK7zYSN4D3aEBa0iOLxU8G.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/2SWnjcNNM7XTjYdP9IgBmOn28S3.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/7xJYogtUtNTzXN1DSfglOCnS1vj.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/z6bxTYbYPuOVFbWVgOKmV1VUqJI.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/8NpKxQE8jy3SoIYxmBoXcL9FRC7.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/s8xdrMBqtKJOZ9ehc32lC6ANjDL.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/nNemKvF80KyGcuxAmrtQAXMETaK.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/wKyovG1xZZXLrAuvrLL3ESR9d2i.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/azKU41vvOVwpdPVfpwkCfk1B21f.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/rbGNXkbm1TJCxNn6iiUW3mLo9T5.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/bhi2QOhbSz9nzZ5s6ugaVddcpoE.jpg</thumb>
+    <thumb spoof="" cache="" aspect="clearlogo" preview="">https://assets.fanart.tv/fanart/movies/10574/hdmovielogo/great-freedom-no-7-5cd305646cc4b.png</thumb>
+    <fanart>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/s8xdrMBqtKJOZ9ehc32lC6ANjDL.jpg">https://image.tmdb.org/t/p/original/s8xdrMBqtKJOZ9ehc32lC6ANjDL.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/nNemKvF80KyGcuxAmrtQAXMETaK.jpg">https://image.tmdb.org/t/p/original/nNemKvF80KyGcuxAmrtQAXMETaK.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/wKyovG1xZZXLrAuvrLL3ESR9d2i.jpg">https://image.tmdb.org/t/p/original/wKyovG1xZZXLrAuvrLL3ESR9d2i.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/azKU41vvOVwpdPVfpwkCfk1B21f.jpg">https://image.tmdb.org/t/p/original/azKU41vvOVwpdPVfpwkCfk1B21f.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/rbGNXkbm1TJCxNn6iiUW3mLo9T5.jpg">https://image.tmdb.org/t/p/original/rbGNXkbm1TJCxNn6iiUW3mLo9T5.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/bhi2QOhbSz9nzZ5s6ugaVddcpoE.jpg">https://image.tmdb.org/t/p/original/bhi2QOhbSz9nzZ5s6ugaVddcpoE.jpg</thumb>
+    </fanart>
+    <mpaa>Rated 6</mpaa>
+    <playcount>0</playcount>
+    <lastplayed />
+    <id>10574</id>
+    <uniqueid type="imdb">tt0036882</uniqueid>
+    <uniqueid type="tmdb" default="true">10574</uniqueid>
+    <genre>Drama</genre>
+    <genre>Liebesfilm</genre>
+    <country>Germany</country>
+    <tag>musical</tag>
+    <tag>sibling relationship</tag>
+    <tag>loss of loved one</tag>
+    <tag>dying and death</tag>
+    <tag>ex-girlfriend</tag>
+    <videoassettitle>Standard Edition</videoassettitle>
+    <videoassetid>40400</videoassetid>
+    <videoassettype>0</videoassettype>
+    <hasvideoversions>false</hasvideoversions>
+    <hasvideoextras>false</hasvideoextras>
+    <isdefaultvideoversion>true</isdefaultvideoversion>
+    <credits>Richard Nicolas</credits>
+    <credits>Helmut Käutner</credits>
+    <director>Helmut Käutner</director>
+    <premiered>1944-12-15</premiered>
+    <year>1944</year>
+    <status />
+    <code />
+    <aired />
+    <studio>Terra-Filmkunst</studio>
+    <trailer>plugin://plugin.video.youtube/play/?video_id=fsdJzvs0ngs</trailer>
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>av1</codec>
+                <aspect>1.777780</aspect>
+                <width>1280</width>
+                <height>720</height>
+                <durationinseconds>6435</durationinseconds>
+                <stereomode />
+                <hdrtype />
+            </video>
+            <audio>
+                <codec>opus</codec>
+                <language>deu</language>
+                <channels>2</channels>
+            </audio>
+            <subtitle>
+                <language />
+            </subtitle>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Hans Albers</name>
+        <role>Hannes Kröger</role>
+        <order>0</order>
+        <thumb>https://image.tmdb.org/t/p/original/x5tpwYlqEBBrn9qicIYbWee0HR2.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Ilse Werner</name>
+        <role>Gisa Häuptlein</role>
+        <order>1</order>
+        <thumb>https://image.tmdb.org/t/p/original/cfPYUKmgX1qAAXFxFmH2hkJlCoO.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Hans Söhnker</name>
+        <role>Willem</role>
+        <order>2</order>
+        <thumb>https://image.tmdb.org/t/p/original/k5f3c5WZpPRYINxPR3gFOkBUW3d.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Hilde Hildebrand</name>
+        <role>Anita</role>
+        <order>3</order>
+        <thumb>https://image.tmdb.org/t/p/original/n7rQBfOx6co1cZAVtwDSaUVpToB.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Gustav Knuth</name>
+        <role>Fiete</role>
+        <order>4</order>
+        <thumb>https://image.tmdb.org/t/p/original/kH8X0KGlUrBUQjtU2qdRziLxLKs.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Günther Lüders</name>
+        <role>Jens</role>
+        <order>5</order>
+        <thumb>https://image.tmdb.org/t/p/original/7WfpwptMYJcHhY9ulo7c9JPHKJO.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Ilse Fürstenberg</name>
+        <role>Gisa's mother</role>
+        <order>6</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Helmut Käutner</name>
+        <role>Karl</role>
+        <order>7</order>
+        <thumb>https://image.tmdb.org/t/p/original/suXCvTrNQh0o7l46eiMwHZ5wUlN.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Ethel Reschke</name>
+        <role />
+        <order>8</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Maria Besendahl</name>
+        <role />
+        <order>9</order>
+        <thumb>https://image.tmdb.org/t/p/original/h24EuferJiBfiR7Q4qzkO0UFzPA.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Rudolf Koch-Riehl</name>
+        <role />
+        <order>10</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Erna Sellmer</name>
+        <role>Frau Kaasbohm</role>
+        <order>11</order>
+        <thumb>https://image.tmdb.org/t/p/original/2ostUH9Fy0kTmF6ehYqioyRN2fA.jpg</thumb>
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2023-11-07 10:59:38</dateadded>
+    <plot_sim_score>0.0000</plot_sim_score>
+    <plot_sim_score_date>2026-04-09</plot_sim_score_date>
+    <nfo_updated>2026-04-26</nfo_updated>
+    <nfostatus>Check nfo file (score=3.00 Threshold 10.0 plot_sim=0.0000; plot is empty or too short)</nfostatus>
+    <rescrape_status>rescrape failed (no TMDB results, score=3)</rescrape_status>
+    <rescrape_date>2026-04-26</rescrape_date>
+</movie>

@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Der Glücksritter vom Roten Meer</title>
+  <originaltitle>Les Lettres de la mer rouge</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.700000</value>
+      <votes>9</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline>1911 bricht der Franzose Henri de Monfreid aus seinem bürgerlichen Leben aus und stürzt sich in Ostafrika in ein abenteuerliches Dasein voller Gefahren.</outline>
+  <plot>Frankreich im Jahr 1911: Nachdem er knapp dem Tode entronnen ist, hält Henri de Monfreid nichts mehr in Europa. Trotz seiner tiefen Verbundenheit zu der deutschen Künstlerin Armgart Freudenfeld zieht es ihn in die Ferne. Er reist nach Dschibuti und Äthiopien, um ein neues Leben zu beginnen. Fernab der Konventionen verdingt er sich als Kaffeekaufmann, Spion, Waffenschmuggler und Haschischhändler. Inmitten von Korruption und den Gefahren des Roten Meeres wird er von den Kolonialherren geächtet. Durch den ständigen Briefwechsel mit Armgart bleibt jedoch ein unsichtbares Band bestehen, das schließlich auf die Probe gestellt wird, als Henri in Gefangenschaft gerät.</plot>
+  <tagline />
+  <runtime>95</runtime>
+  <thumb />
+  <fanart>
+    <thumb />
+  </fanart>
+  <playcount />
+  <lastplayed />
+  <id>tt0443755</id>
+  <uniqueid type="imdb">tt0443755</uniqueid>
+  <genre>Abenteuer</genre>
+  <country>Frankreich</country>
+  <credits>Gilles Taurand</credits>
+  <director>Emmanuel Caussé, Éric Martin</director>
+  <premiered>2006-02-04</premiered>
+  <year>2005</year>
+  <status />
+  <code />
+  <aired>2006-02-04</aired>
+  <studio>Pierre Javaux Productions</studio>
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Arnaud Giovaninetti</name>
+    <role>Henri de Monfreid</role>
+    <order>0</order>
+  </actor>
+  <actor>
+    <name>Élodie Navarre</name>
+    <role>Armgart</role>
+    <order>1</order>
+  </actor>
+  <actor>
+    <name>Didier Pain</name>
+    <role>Georges Daniel</role>
+    <order>2</order>
+  </actor>
+  <actor>
+    <name>Kalassahun Bekele</name>
+    <role>Aly</role>
+    <order>3</order>
+  </actor>
+  <actor>
+    <name>Oscar Copp</name>
+    <role>Lucien</role>
+    <order>4</order>
+  </actor>
+  <actor>
+    <name>Mata Gabin</name>
+    <role>Fathouma</role>
+    <order>5</order>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score />
+  <plot_sim_score_date />
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>27.50</nfo_score>
+  <nfo_score_type>base</nfo_score_type>
+  <year_diff>0</year_diff>
+</movie>

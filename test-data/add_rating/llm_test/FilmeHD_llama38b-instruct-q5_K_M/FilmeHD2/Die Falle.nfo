@@ -1,0 +1,256 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Klopka - Die Falle</title>
+  <originaltitle>Klopka</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10" default="true">
+      <value>7.400000</value>
+      <votes>78</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Drama des serbischen Regisseurs Srdan Golubovic über eine Familie, die sich, um ihrem kranken Sohn zu helfen, auf dunkle Machenschaften einlässt. Der Film lief auf der Berlinale 2007 in der Sektion Internationales Junges Forum.</plot>
+  <tagline />
+  <runtime>102</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/j1dLkT7MIwgzuGasL4ohFKERfMm.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/3LA2VqI2V1YKx3eDOWQLUIHz3zq.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/eTq2y9wPgIDCduoKMLDc1howibI.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/37pBgdYyqojDXWgwJQeZFzaZjj4.jpg</thumb>
+  <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/mlT47GborFk8Me6DtwfXWv37mvR.png</thumb>
+  <fanart>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/37pBgdYyqojDXWgwJQeZFzaZjj4.jpg">https://image.tmdb.org/t/p/original/37pBgdYyqojDXWgwJQeZFzaZjj4.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>4352</id>
+  <uniqueid type="imdb">tt0478813</uniqueid>
+  <uniqueid type="tmdb" default="true">4352</uniqueid>
+  <genre>Krimi</genre>
+  <genre>Drama</genre>
+  <genre>Thriller</genre>
+  <country>Serbia</country>
+  <country>Germany</country>
+  <country>Hungary</country>
+  <tag>teacher</tag>
+  <tag>friendship</tag>
+  <tag>married couple</tag>
+  <tag>loss of loved one</tag>
+  <tag>operation</tag>
+  <tag>son</tag>
+  <tag>foreigner</tag>
+  <tag>heart disease</tag>
+  <tag>price</tag>
+  <tag>civil engineer</tag>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Melina Pota Koljević</credits>
+  <credits>Srđan Koljević</credits>
+  <director>Srdan Golubović</director>
+  <premiered>2007-09-13</premiered>
+  <year>2007</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Mediopolis Film- und Fernsehproduktion</studio>
+  <trailer>plugin://plugin.video.youtube/play/?video_id=bRtZynBJCcg</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6123</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Nebojša Glogovac</name>
+    <role>Mladen</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/dNJ7hcjRPaqvZ12COudPZRzydW9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nataša Ninković</name>
+    <role>Marija</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/n197rvmXjJwdoYvhx1waxQfoJDk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anica Dobra</name>
+    <role>Jelena</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/tvIy8LlvR4DyKuMb0x0F98RTMHv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vuk Kostić</name>
+    <role>Petrov brat</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/950Us9E7sdYJdzMT1w607PLDRII.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vojin Ćetković</name>
+    <role>Vlada</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/7jQtFdWhZkDRHPAuqncBmMvFSJO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Boris Isaković</name>
+    <role>Moma</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/y3xRs7FS8hwUdVCvuKCJZcABVIz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bogdan Diklic</name>
+    <role>Dr. Lukić</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/rgyl6SbqxsAHZ0C2ggYJo9Sonwm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Predrag Lakovic</name>
+    <role>Kosta Antić</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/dG11bWuzNG1VFMQnEi4Cjz3XrI6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dejan Cukic</name>
+    <role>Petar Ivković</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/yuRYpOqbugWynWRPVGGxnuQQ8SX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marko Đurović</name>
+    <role>Nemanja</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Miki Manojlović</name>
+    <role>Kosta Antić</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/hj4MF8aQAGMeFHjeIzbckAko2v9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Milorad Mandić</name>
+    <role>Stariji inspektor</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/x9pLMso7BQAgRMyoDcDqVcAcmG2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mladen Nelevic</name>
+    <role>Marko</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nebojša Ilić</name>
+    <role>Službenik u banci</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/o7f53IgNyIXrfJDV5MIUBWV6kXh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ana Marković</name>
+    <role>Službenica u posti</role>
+    <order>14</order>
+    <thumb>http://image.tmdb.org/t/p/original/6l4WO4YNwzgTtm3APa3BNdRDsN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marija Bergam</name>
+    <role>Alisa</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/3oBLDqOcsRACJjE4VI1yjjBaRcS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ida Mikulić</name>
+    <role />
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marko Ilić</name>
+    <role />
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Igor Borojević</name>
+    <role />
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Olga Odanović</name>
+    <role />
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/xCP5CFb4emarlpV4iqsy9Lqk7PY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ivana Šćepanović</name>
+    <role />
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/tNBqq2AzChWm1ej63wDeAoQomn2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bojan Lazarov</name>
+    <role />
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Melita Bihali</name>
+    <role />
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/yn4HMAtYBXliLPkpOD85J5YVhVE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maja Ranđić</name>
+    <role />
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Stefan Stojadinović</name>
+    <role />
+    <order>24</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Igor Mijatović</name>
+    <role />
+    <order>25</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Snežana Paranosić</name>
+    <role />
+    <order>26</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-09 20:02:00</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.08</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

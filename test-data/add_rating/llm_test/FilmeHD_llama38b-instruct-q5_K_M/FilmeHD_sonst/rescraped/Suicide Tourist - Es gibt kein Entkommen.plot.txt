@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:55 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der schwer erkrankte Max, der an einem unheilbaren Gehirntumor leidet, beschließt sich das Leben zu nehmen. Sein Plan sich zu erhängen scheitert jedoch im letzten Moment an seiner Willenskraft. Kurze Zeit später erhält er einen überraschenden Anruf seiner früheren Kundin Alice, die er als Versicherungsmakler betreut hat. Sie möchte den Tod ihres Mannes Arthur aufdecken, um endlich seine Lebensversicherung in Anspruch nehmen zu können. Bei seiner Recherche stößt Max auf einen Imagefilm des Hotels Aurora, mit dem Arthur anscheinend Kontakt hatte. Ein Hotel, das geplante und betreute Suizide anbietet. Einmal dort eingecheckt, gibt es kein Zurück mehr. Max nimmt schließlich aus eigenem Interesse Kontakt auf – unter der Vorgabe die Spuren Arthurs zu verfolgen. Im abgelegenen Hotel angekommen begibt sich Max auf eine existentielle Reise auf der Suche nach Wahrheit und die Unausweichlichkeit des Todes …
+______
+
+TXT:
+max, knapp über 40 jahre alt und versicherungsvertreter, steckt in einer lebenskrise. als ihn die suche nach einem verschwundenen kunden in ein geheimnisvolles, abgelegenes hotel im hohen norden verschlägt, wird die reise bald zu einem kampf um leben und tod, zwischen wirklichkeit und traum. spannende genrefilm-variation des erfolgsteams um den dänen jonas alexander arnby.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:14.0000
+txt_year: 2019
+nfo_year: 2019
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Dänemark/Norwegen/Deutschland 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:denmark, germany, norway

@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:32:43 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Ritter Rost ist das Unglaubliche gelungen: Unerwartet hat er das große Ritterturnier gewonnen, ausgerechnet im Duell gegen Prinz Protz, den eigentlich unschlagbaren Favoriten. Der erweist sich als schlechter Verlierer und beschuldigt Ritter Rost des Diebstahls und Betrugs. König Bleifuß entzieht Rost daraufhin seine Ritterlizenz und lässt seine Eiserne Burg schließen. Es kommt noch schlimmer: Sogar Burgfräulein Bö, sonst verlässliche Retterin in der Not, wendet sich von ihm ab. Nur auf die Freundschaft von Drache Koks und Pferd Feuerstuhl kann sich Ritter Rost verlassen: Gemeinsam wollen sie die Ehre des Ritters wieder herstellen und das Herz der holden Bö zurückerobern. Dabei erleben sie das größte Abenteuer ihres Lebens.
+______
+
+TXT:
+zu beginn ist ritter rost überraschenderweise das unglaubliche gelungen: völlig unerwartet hat er das große ritterturnier gewonnen, und das ausgerechnet im duell gegen prinz protz, den eigentlich unschlagbaren turnier-favoriten. der erweist sich aber als extrem schlechter verlierer und beschuldigt ritter rost des diebstahls und betrugs. könig bleifuß entzieht rost daraufhin seine ritterlizenz und lässt auch noch röstis eiserne burg schließen.||und es kommt noch schlimmer: sogar burgfräulein bö, sonst verlässliche retterin in der not, wendet sich von ihm ab. von nun an kann sich ritter rost nur noch auf die freundschaft von koks und seinem pferd feuerstuhl verlassen. und gemeinsam schaffen ...|hd-produktion||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year:None
+nfo_year: 2013
+file_type: txt
+recognized_meta_line: Eisenhart und voll verbeult
+meta_line_present: True
+meta_line_contains_year: False
+recognized_txt_countries_canonical:None

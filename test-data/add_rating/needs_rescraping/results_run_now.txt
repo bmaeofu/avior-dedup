@@ -1,0 +1,188 @@
+Datum: 2026-04-11 20:50:05
+SCORE:	.\Test\needs_rescraping\Alt-Heidelberg.nfo	nfo_score=16.50	plot_similarity=N/A
+RATINGS:	.\Test\needs_rescraping\Alt-Heidelberg.nfo	themoviedb	value=7.0	votes=1
+RATINGS:	.\Test\needs_rescraping\Alt-Heidelberg.nfo	imdb	value=6.7	votes=71 (default)
+SCORE:	.\Test\needs_rescraping\Angst.nfo	nfo_score=18.50	plot_similarity=N/A
+RATINGS:	.\Test\needs_rescraping\Angst.nfo	themoviedb	value=5.3	votes=21
+RATINGS:	.\Test\needs_rescraping\Angst.nfo	imdb	value=5.5	votes=263 (default)
+SCORE:	.\Test\needs_rescraping\Bach in Brazil.nfo	nfo_score=35.50	plot_similarity=N/A
+RATINGS:	.\Test\needs_rescraping\Bach in Brazil.nfo	themoviedb	value=8.0	votes=4
+RATINGS:	.\Test\needs_rescraping\Bach in Brazil.nfo	imdb	value=6.1	votes=116 (default)
+SCORE:	.\Test\needs_rescraping\Brief einer Unbekannten.nfo	nfo_score=18.00	plot_similarity=N/A
+RATINGS:	.\Test\needs_rescraping\Brief einer Unbekannten.nfo	themoviedb	value=4.9	votes=8
+RATINGS:	.\Test\needs_rescraping\Brief einer Unbekannten.nfo	imdb	value=6.5	votes=130 (default)
+SCORE:	.\Test\needs_rescraping\Camille Claudel 1915.nfo	nfo_score=12.28	plot_similarity=N/A
+NO RATING FOUND: .\Test\needs_rescraping\Camille Claudel 1915.nfo
+SCORE:	.\Test\needs_rescraping\Der Dieb des Lichts.nfo	nfo_score=12.00	plot_similarity=N/A
+RATINGS:	.\Test\needs_rescraping\Der Dieb des Lichts.nfo	imdb	value=6.5	votes=456 (default)
+SCORE:	.\Test\needs_rescraping\Der Gehenkte.nfo	nfo_score=13.00	plot_similarity=N/A
+RATINGS:	.\Test\needs_rescraping\Der Gehenkte.nfo	themoviedb	value=4.5	votes=1
+RATINGS:	.\Test\needs_rescraping\Der Gehenkte.nfo	imdb	value=6.0	votes=53 (default)
+".\Test\needs_rescraping\Der Seewolf" score low: 8.0000 starting plot similarity comparison...
+RESCRAPE START: .\Test\needs_rescraping\Der Seewolf.nfo - reason=year_diff
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=1971)
+  Trying: year=1971
+    -> No results found
+  Trying: year=1972
+    -> 2 candidate(s) found, evaluating via compare_nfo_with_external...
+      [1] 'Die Höllenfahrt der Poseidon' (1972): nfo_score=5.5 (threshold=10)
+      [2] 'Höllenfahrt nach Santa Fé' (1939): nfo_score=0.0 (threshold=10)
+  Trying: year=1970
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      [1] 'Höllenfahrt nach Santa Fé' (1939): nfo_score=0.0 (threshold=10)
+  Trying: year=1973
+    -> 2 candidate(s) found, evaluating via compare_nfo_with_external...
+      [1] 'Die Höllenfahrt der Poseidon' (1972): nfo_score=5.5 (threshold=10)
+      [2] 'Höllenfahrt nach Santa Fé' (1939): nfo_score=0.0 (threshold=10)
+  Trying: year=1969
+    -> No results found
+  Trying: year=1974
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      [1] 'Die Höllenfahrt der Poseidon' (1972): nfo_score=5.5 (threshold=10)
+  Trying: year=1968
+    -> No results found
+  Trying: year=1975
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      [1] 'Die Höllenfahrt' (1975): nfo_score=14.0 (threshold=10)
+      -> Selected (best nfo_score=14.0): 'Die Höllenfahrt' (1975)
+NFO CHANGE SUMMARY: .\Test\needs_rescraping\Der Seewolf.nfo - 1 change(s)
+NFO CHANGE: .\Test\needs_rescraping\Der Seewolf.nfo - nfostatus: old=<none> | new=rescraped[year_diff] (was: Die Höllenfahrt/1975, now: Die Höllenfahrt/IT 1975, old_score=16)
+RESCRAPE NO-CHANGE: .\Test\needs_rescraping\Der Seewolf.nfo - workflow ok, but no NFO change (film_changed=False)
+SCORE:	.\Test\needs_rescraping\Der Seewolf.nfo	nfo_score=16.00	plot_similarity=1.0000
+RATINGS:	.\Test\needs_rescraping\Der Seewolf.nfo	themoviedb	value=2.3	votes=4
+RATINGS:	.\Test\needs_rescraping\Der Seewolf.nfo	imdb	value=5.2	votes=184 (default)
+SCORE:	.\Test\needs_rescraping\Der Vater der Braut.nfo	nfo_score=14.32	plot_similarity=N/A
+RATINGS:	.\Test\needs_rescraping\Der Vater der Braut.nfo	imdb	value=6.6	votes=92106 (default)
+RATINGS:	.\Test\needs_rescraping\Der Vater der Braut.nfo	themoviedb	value=6.473	votes=1477
+SCORE:	.\Test\needs_rescraping\Helix.nfo	nfo_score=18.00	plot_similarity=N/A
+OK:	.\Test\needs_rescraping\Helix.nfo	themoviedb=5.833	votes=6 (default)
+RATINGS:	.\Test\needs_rescraping\Helix.nfo	themoviedb	value=5.833	votes=6 (default)
+".\Test\needs_rescraping\Möbius" score low: 5.5000 starting plot similarity comparison...
+RESCRAPE START: .\Test\needs_rescraping\Möbius.nfo - reason=low_score,year_diff
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=1996)
+  Trying: year=1996
+    -> No results found
+  Trying: year=1997
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      [1] 'Mobius' (1997): nfo_score=9.8 (threshold=10)
+  Trying: year=1995
+    -> No results found
+  Trying: year=1998
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      [1] 'Trance - Das Böse stirbt nie' (1998): nfo_score=2.0 (threshold=10)
+  Trying: year=1994
+    -> No results found
+  Trying: year=1999
+    -> 2 candidate(s) found, evaluating via compare_nfo_with_external...
+      [1] 'Mobius Strip' (1999): nfo_score=0.0 (threshold=10)
+      [2] 'Trance - Das Böse stirbt nie' (1998): nfo_score=2.0 (threshold=10)
+  Trying: year=1993
+    -> 2 candidate(s) found, evaluating via compare_nfo_with_external...
+      [1] 'Möbius' (1993): nfo_score=5.5 (threshold=10)
+      [2] 'サイレントメビウス外伝　幕末闇婦始末記' (1993): nfo_score=0.0 (threshold=10)
+  Trying: year=2000
+    -> No results found
+  Trying: year=1992
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      [1] 'Silent Möbius - The Motion Picture 2' (1992): nfo_score=0.0 (threshold=10)
+RESCRAPE: No suitable match found.
+RESCRAPE FAIL: .\Test\needs_rescraping\Möbius.nfo - no matching TMDB results found for: ['Möbius', 'Die Möbius-Affäre'] year=1996
+SCORE:	.\Test\needs_rescraping\Möbius.nfo	nfo_score=5.50	plot_similarity=0.0000
+RATINGS:	.\Test\needs_rescraping\Möbius.nfo	imdb	value=6.2	votes=6053 (default)
+
+Processed 11 .nfo files
+Datum: 2026-04-11 20:59:33
+SCORE:	.\Test\needs_rescraping\Alt-Heidelberg.nfo	nfo_score=16.50	plot_similarity=N/A
+RATINGS:	.\Test\needs_rescraping\Alt-Heidelberg.nfo	themoviedb	value=7.0	votes=1
+RATINGS:	.\Test\needs_rescraping\Alt-Heidelberg.nfo	imdb	value=6.7	votes=71 (default)
+SCORE:	.\Test\needs_rescraping\Angst.nfo	nfo_score=18.50	plot_similarity=N/A
+RATINGS:	.\Test\needs_rescraping\Angst.nfo	themoviedb	value=5.3	votes=21
+RATINGS:	.\Test\needs_rescraping\Angst.nfo	imdb	value=5.5	votes=263 (default)
+SCORE:	.\Test\needs_rescraping\Bach in Brazil.nfo	nfo_score=35.50	plot_similarity=N/A
+RATINGS:	.\Test\needs_rescraping\Bach in Brazil.nfo	themoviedb	value=8.0	votes=4
+RATINGS:	.\Test\needs_rescraping\Bach in Brazil.nfo	imdb	value=6.1	votes=116 (default)
+SCORE:	.\Test\needs_rescraping\Brief einer Unbekannten.nfo	nfo_score=18.00	plot_similarity=N/A
+RATINGS:	.\Test\needs_rescraping\Brief einer Unbekannten.nfo	themoviedb	value=4.9	votes=8
+RATINGS:	.\Test\needs_rescraping\Brief einer Unbekannten.nfo	imdb	value=6.5	votes=130 (default)
+SCORE:	.\Test\needs_rescraping\Camille Claudel 1915.nfo	nfo_score=12.28	plot_similarity=N/A
+NO RATING FOUND: .\Test\needs_rescraping\Camille Claudel 1915.nfo
+SCORE:	.\Test\needs_rescraping\Der Dieb des Lichts.nfo	nfo_score=12.00	plot_similarity=N/A
+RATINGS:	.\Test\needs_rescraping\Der Dieb des Lichts.nfo	imdb	value=6.5	votes=456 (default)
+SCORE:	.\Test\needs_rescraping\Der Gehenkte.nfo	nfo_score=13.00	plot_similarity=N/A
+RATINGS:	.\Test\needs_rescraping\Der Gehenkte.nfo	themoviedb	value=4.5	votes=1
+RATINGS:	.\Test\needs_rescraping\Der Gehenkte.nfo	imdb	value=6.0	votes=53 (default)
+".\Test\needs_rescraping\Der Seewolf" score low: 8.0000 starting plot similarity comparison...
+RESCRAPE START: .\Test\needs_rescraping\Der Seewolf.nfo - reason=year_diff
+RESCRAPE SEARCH TITLES: .\Test\needs_rescraping\Der Seewolf.nfo - ['Der Seewolf', 'Die Höllenfahrt', 'Il lupo dei mari']
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=1971)
+  Trying: year=1971
+    -> No results found
+  Trying: year=1972
+    -> 2 candidate(s) found, evaluating via compare_nfo_with_external...
+      [1] 'Die Höllenfahrt der Poseidon' (1972): nfo_score=5.5 (threshold=10)
+      [2] 'Höllenfahrt nach Santa Fé' (1939): nfo_score=0.0 (threshold=10)
+  Trying: year=1970
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      [1] 'Höllenfahrt nach Santa Fé' (1939): nfo_score=0.0 (threshold=10)
+  Trying: year=1973
+    -> 2 candidate(s) found, evaluating via compare_nfo_with_external...
+      [1] 'Die Höllenfahrt der Poseidon' (1972): nfo_score=5.5 (threshold=10)
+      [2] 'Höllenfahrt nach Santa Fé' (1939): nfo_score=0.0 (threshold=10)
+  Trying: year=1969
+    -> No results found
+  Trying: year=1974
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      [1] 'Die Höllenfahrt der Poseidon' (1972): nfo_score=5.5 (threshold=10)
+  Trying: year=1968
+    -> No results found
+  Trying: year=1975
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      [1] 'Die Höllenfahrt' (1975): nfo_score=14.0 (threshold=10)
+      -> Selected (best nfo_score=14.0): 'Die Höllenfahrt' (1975)
+NFO CHANGE SUMMARY: .\Test\needs_rescraping\Der Seewolf.nfo - 1 change(s)
+NFO CHANGE: .\Test\needs_rescraping\Der Seewolf.nfo - nfostatus: old=<none> | new=rescraped[year_diff] (was: Die Höllenfahrt/1975, now: Die Höllenfahrt/IT 1975, old_score=16)
+RESCRAPE NO-CHANGE: .\Test\needs_rescraping\Der Seewolf.nfo - workflow ok, but no NFO change (film_changed=False)
+SCORE:	.\Test\needs_rescraping\Der Seewolf.nfo	nfo_score=16.00	plot_similarity=1.0000
+RATINGS:	.\Test\needs_rescraping\Der Seewolf.nfo	themoviedb	value=2.3	votes=4
+RATINGS:	.\Test\needs_rescraping\Der Seewolf.nfo	imdb	value=5.2	votes=184 (default)
+SCORE:	.\Test\needs_rescraping\Der Vater der Braut.nfo	nfo_score=14.32	plot_similarity=N/A
+RATINGS:	.\Test\needs_rescraping\Der Vater der Braut.nfo	imdb	value=6.6	votes=92106 (default)
+RATINGS:	.\Test\needs_rescraping\Der Vater der Braut.nfo	themoviedb	value=6.473	votes=1477
+SCORE:	.\Test\needs_rescraping\Helix.nfo	nfo_score=18.00	plot_similarity=N/A
+OK:	.\Test\needs_rescraping\Helix.nfo	themoviedb=5.833	votes=6 (default)
+RATINGS:	.\Test\needs_rescraping\Helix.nfo	themoviedb	value=5.833	votes=6 (default)
+".\Test\needs_rescraping\Möbius" score low: 5.5000 starting plot similarity comparison...
+RESCRAPE START: .\Test\needs_rescraping\Möbius.nfo - reason=low_score,year_diff
+RESCRAPE SEARCH TITLES: .\Test\needs_rescraping\Möbius.nfo - ['Möbius', 'Die Möbius-Affäre']
+RESCRAPE SEARCH: Year fallback search (max_offset=4, txt_year=1996)
+  Trying: year=1996
+    -> No results found
+  Trying: year=1997
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      [1] 'Mobius' (1997): nfo_score=9.8 (threshold=10)
+  Trying: year=1995
+    -> No results found
+  Trying: year=1998
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      [1] 'Trance - Das Böse stirbt nie' (1998): nfo_score=2.0 (threshold=10)
+  Trying: year=1994
+    -> No results found
+  Trying: year=1999
+    -> 2 candidate(s) found, evaluating via compare_nfo_with_external...
+      [1] 'Mobius Strip' (1999): nfo_score=0.0 (threshold=10)
+      [2] 'Trance - Das Böse stirbt nie' (1998): nfo_score=2.0 (threshold=10)
+  Trying: year=1993
+    -> 2 candidate(s) found, evaluating via compare_nfo_with_external...
+      [1] 'Möbius' (1993): nfo_score=5.5 (threshold=10)
+      [2] 'サイレントメビウス外伝　幕末闇婦始末記' (1993): nfo_score=0.0 (threshold=10)
+  Trying: year=2000
+    -> No results found
+  Trying: year=1992
+    -> 1 candidate(s) found, evaluating via compare_nfo_with_external...
+      [1] 'Silent Möbius - The Motion Picture 2' (1992): nfo_score=0.0 (threshold=10)
+RESCRAPE: No suitable match found.
+RESCRAPE FAIL: .\Test\needs_rescraping\Möbius.nfo - no matching TMDB results found for: ['Möbius', 'Die Möbius-Affäre'] year=1996
+SCORE:	.\Test\needs_rescraping\Möbius.nfo	nfo_score=5.50	plot_similarity=0.0000
+RATINGS:	.\Test\needs_rescraping\Möbius.nfo	imdb	value=6.2	votes=6053 (default)
+
+Processed 11 .nfo files

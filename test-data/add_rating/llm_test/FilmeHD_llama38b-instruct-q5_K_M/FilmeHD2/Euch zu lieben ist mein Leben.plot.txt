@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:52 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Mario lebt in Forbach mit seinen zwei Töchtern Frida und Niki. Die Mutter Armelle hat die Familie für eine unbestimmte Zeit verlassen, um wieder zu sich selbst zu finden. Doch schnell wird klar: Die Familie steckt in der Krise. Frida entdeckt ihre Liebe zu Frauen, Mario ist überfordert und Armelle hat jemand Neues kennengelernt.
+______
+
+TXT:
+mario lebt in forbach mit seinen zwei töchtern frida und niki. die mutter armelle hat die familie für eine unbestimmte zeit verlassen, um wieder zu sich selbst zu finden. doch schnell wird klar: die familie steckt in der krise. frida entdeckt ihre liebe zu frauen, mario ist überfordert und armelle hat jemand neues kennengelernt.|ein bewegender film über familie, liebe und vaterschaft in all ihrer komplexität und schönheit.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 2017
+nfo_year: 2019
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 2017 (C'est ça l'amour)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

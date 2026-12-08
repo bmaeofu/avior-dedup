@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:32:57 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Gerda und Kay sind seit ihrer Kindheit die besten Freunde und lieben sich heimlich. Doch eines Wintertages wird Kay von der Schneekönigin in ihren Eispalast entführt. Obwohl alle glauben, dass Kay tot sei, ist Gerda davon überzeug, dass er lebt. Sie macht sich auf die Suche nach ihrem Freund. Auf ihrer Reise landet sie in dem blühenden Reich der Flora, in einem sommerlichen Palast, zu den Räubern und in das verschneite Reich der Schneekönigin. Überall werden ihr Hinternisse und Verlockungen in den Weg gelegt, doch Gerda kehrt nicht um, sonder sucht weiter nach Kay.
+______
+
+TXT:
+gerda und kay sind zwei nachbarskinder, die sich sehr lieb haben. an einem wintertag entführt die schneekönigin kay in ihren eispalast. alle glauben, kay sei tot, doch gerda macht sich auf, um ihren freund zu suchen. ihre reise führt gerda in das blühende reich der flora, in ein sommerliches schloss, zu räubern und in die verschneite welt des hohen nordens. überall begegnen der kleinen gerda gefahren oder auch verlockungen, aber sie kehrt nicht um, denn sie ahnt, dass kay verloren ist, wenn sie aufgibt.||info: hans christian andersens berühmtes märchen wurde im winterlichen finnland und im sommerlichen deutschland gedreht. entstanden ist eine reise durch die jahreszeiten in prächtigen bildern voller visueller kontraste. ...|hd-produktion||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year:None
+nfo_year: 2014
+file_type: txt
+recognized_meta_line:None
+meta_line_present: False
+meta_line_contains_year: False
+recognized_txt_countries_canonical:None

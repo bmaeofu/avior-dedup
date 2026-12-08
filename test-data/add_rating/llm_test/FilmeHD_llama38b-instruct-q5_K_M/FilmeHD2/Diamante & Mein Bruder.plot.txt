@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:39 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Die unglaubliche Geschichte des Fußballers Rudi Varda. Varda galt Mitte der 1970er Jahre als Ausnahmetalent, kam jedoch nie über den Status eines Zweitligaspielers hinaus und verschwand 1982 nach zahlreichen Eskapaden  von der Bildfläche. Nun hat Vardas Bruder Ferdi, Platzwart in Rübenach bei Koblenz, Hinweise erhalten, dass Rudi am anderen Ende der Welt, in Brasilien, unter dem Spitznamen „Diamante“ die Fans begeisterte und dort bis heute als „Magico“, als Ballzauberer, verehrt wird. Eine fußballerische Sensation und eine persönliche Wende. Jahrzehnte nachdem sich die Brüder entzweit hatten, ist Ferdi nun gewillt, Rudis Odyssee vom Rübenacher Ascheplatz ins Maracana-Stadion von Rio nachzuvollziehen – und seinen Bruder wiederzufinden …
+______
+
+TXT:
+im zentrum dieser unglaublichen, erfundenen geschichte stehen zwei brüder, deren weg sie vom ascheplatz des provinzvereins rheingold rübenach bis auf den heiligen rasen des maracanã-stadions in rio de janeiro führt. rudi varda galt in den 70er jahren in der brd als eines der größten fußball-talente. aufgrund seiner disziplinlosigkeit schaffte er es jedoch nie in die erste liga, sondern wechselte ins ausland. dort verschwand er, bis gerüchte auftauchten, bei einem brasilianischen superstar handele es sich um ihn.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:14.5000
+txt_year: 2022
+nfo_year: 2023
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Österreich/Deutschland 2022
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:austria, germany

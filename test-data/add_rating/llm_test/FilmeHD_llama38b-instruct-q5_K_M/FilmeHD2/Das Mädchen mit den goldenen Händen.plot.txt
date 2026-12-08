@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:57 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Ostdeutschland, 1999: Gudrun feiert ihren 60. Geburtstag in einem alten, verfallenen Kinderheim, in dem auch sie selber elternlos aufgewachsen ist. Zur Geburtstagsfeier reist auch Gudruns Tochter Lara aus Berlin an. Sie ist bei dem Stiefvater aufgewachsen, über ihren leiblichen Vater wollte die Mutter nie sprechen. Ausgerechnet während der Feier erfährt Gudrun, dass das ehemalige Kinderheim an finanzkräftige Investoren verkauft werden soll, die es zum Hotel ausbauen wollen. Während Gudrun in den nächsten Tagen alles daran setzt, das Kinderheim als Gemeinde- und Begegnungszentrum für alle Bewohner zu erhalten, macht sich ihre Tochter Lara auf die Suche nach ihrem Vater und einer Erklärung für die unnachgiebige Härte ihrer Mutter.
+______
+
+TXT:
+gudrun feiert ihren 60. geburtstag in dem ehemaligen waisenhaus, in dem sie zu ddr-zeiten aufgewachsen ist. zum fest kommt auch ihre tochter lara, die schon früh nach berlin gegangen ist. die beiden frauen haben ein eher schlechtes verhältnis. als gudrun während der feier erfährt, dass das haus an einen investor verkauft werden soll, will sie dies mit allen mitteln verhindern. während gudrun störrisch ihre mission ausführt, macht sich lara auf die suche nach ihrem leiblichen vater, den sie nie kennengelernt hat.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:14.5000
+txt_year: 2020
+nfo_year: 2022
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2020
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

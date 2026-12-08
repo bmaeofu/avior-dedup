@@ -1,0 +1,173 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Voyou - Der Gauner</title>
+  <originaltitle>Le voyou</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.000000</value>
+      <votes>703</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.300000</value>
+      <votes>12</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>Story about an incurable thief, his success and his failures.</outline>
+  <plot>A thief known as Simon the Swiss faces up and downs in his criminal profession.</plot>
+  <tagline />
+  <runtime>115</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/iW2aalqtmtut5obOGAQhdwEdNYy.jpg">http://image.tmdb.org/t/p/original/iW2aalqtmtut5obOGAQhdwEdNYy.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BMGJhMTljODQtMDRhMC00NzIwLWExYmQtZmMwZjY2OTMwMGUzXkEyXkFqcGdeQXVyMjUyNDk2ODc@._V1_.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/d13NUlhonYeeXuKk9qrkVYwFOPU.jpg">http://image.tmdb.org/t/p/original/d13NUlhonYeeXuKk9qrkVYwFOPU.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/1cDTMb2B95u4kAqcUXJDoaxe7yp.jpg">http://image.tmdb.org/t/p/original/1cDTMb2B95u4kAqcUXJDoaxe7yp.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/qgouhlY0LR3YuasDSXl2tQbu0zH.jpg">http://image.tmdb.org/t/p/original/qgouhlY0LR3YuasDSXl2tQbu0zH.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0066536</id>
+  <uniqueid type="imdb" default="true">tt0066536</uniqueid>
+  <uniqueid type="tmdb">120100</uniqueid>
+  <genre>Action</genre>
+  <genre>Thriller</genre>
+  <genre>Krimi</genre>
+  <country>France</country>
+  <country>Italy</country>
+  <tag>child kidnapping</tag>
+  <credits>Claude Lelouch</credits>
+  <credits>Claude Lelouch</credits>
+  <director>Claude Lelouch</director>
+  <premiered>1970-11-20</premiered>
+  <year>1970</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Les Films 13</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6912</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Jean-Louis Trintignant</name>
+    <role>Simon Duroc dit 'le Suisse'</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/bFsWyNzYCoAFWLmq8A3K9fCfeZG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yves Robert</name>
+    <role />
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/lv3f0e23sHuZ3B1KFb98nRe3WYR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Judith Magre</name>
+    <role>Mme Gallois</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/toZpluBDoFKdVxvUXlYAbRQR6kz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Aldo Maccione</name>
+    <role>Aldo Ferrari</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/yTBm26JEEFMeOAhyiIdwuJIhJdw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Paul Le Person</name>
+    <role />
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/mUY8JZFTEm13KUsMrJFx7ENOaHw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Amidou</name>
+    <role>Bill</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/7BoS21iVv9R3WiPJWxwiUUqkqvz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gabriella Giorgelli</name>
+    <role />
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/eboNfmzb7D1S9Lv8srbPhkC7AUO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Luciano Pigozzi</name>
+    <role />
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/jTBE2JgrUpAnD3Cu7RLlIqKlsiK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mimmo Palmara</name>
+    <role />
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/ar4tCn3nPWkhUOL66bH2uIYpcIG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pierre Zimmer</name>
+    <role />
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/wG9zCh3voQjSRM4DPNllaQHllmp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Danièle Delorme</name>
+    <role>Janine</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/lbPWTBxIbGbWf4BD6bpzr91IJk1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Charles Gérard</name>
+    <role>Charlot</role>
+    <order>12</order>
+    <thumb>http://image.tmdb.org/t/p/original/jXmLpLuS3EYkQVBEYFiX455ZMbI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christine Lelouch</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gérard Sire</name>
+    <role>Le maire</role>
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jacques Doniol-Valcroze</name>
+    <role />
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/bXygwQNN7OuqHBKOtRdzmHPMZPv.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2019-12-10 19:04:31</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

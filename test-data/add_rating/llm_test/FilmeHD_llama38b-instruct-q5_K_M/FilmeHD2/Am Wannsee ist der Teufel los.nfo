@@ -1,0 +1,117 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Am Wannsee ist der Teufel los</title>
+  <originaltitle>Am Wannsee ist der Teufel los</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.000000</value>
+      <votes>30</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>10.000000</value>
+      <votes>1</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der Film des Autorenteams Bergmann, Harlan und Schwarz ist eine Klamotte, eine Slapstick-Komödie, die sich nicht eigentlich an die Realität gebunden fühlt: Popper, Teds, Rocker und Punks wollen jeweils auf ihre Art einen schönen Sommertag am Wannsee verbringen, richten dabei aber unter den "normalen" Badegästen ein erhebliches Chaos an.</plot>
+  <tagline />
+  <runtime>42</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/1ksntjShnOc9HAthNTbfR2PoEc6.jpg</thumb>
+  <fanart />
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>368498</id>
+  <uniqueid type="imdb">tt0467437</uniqueid>
+  <uniqueid type="tmdb" default="true">368498</uniqueid>
+  <genre>Komödie</genre>
+  <country>Germany</country>
+  <tag>berlin, germany</tag>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Jürgen Fuhrmann</credits>
+  <director>Caspar Harlan</director>
+  <premiered>1981-01-01</premiered>
+  <year>1981</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Sender Freies Berlin</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>2556</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Thomas Ahrens</name>
+    <role />
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Delia Behpour</name>
+    <role />
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Miriam Behpour</name>
+    <role />
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gert Burkard</name>
+    <role />
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/nzFifxbJd3v5vrOqjQ9mnH0GXVO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Henning Gissel</name>
+    <role />
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ute Koska</name>
+    <role />
+    <order>5</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2024-03-09 21:09:25</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

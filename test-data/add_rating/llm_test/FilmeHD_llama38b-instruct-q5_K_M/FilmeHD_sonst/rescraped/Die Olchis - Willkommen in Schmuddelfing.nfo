@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Olchis - Willkommen in Schmuddelfing</title>
+  <originaltitle>The Ogglies</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.100000</value>
+      <votes>351</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.800000</value>
+      <votes>76</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Die Familie Olchi muss sich ein neues Zuhause suchen, aber sie fühlen sich nirgendwo wirklich willkommen. Sie stinken und sind für die meisten Menschen einfach ein bisschen zu olchig. Als Feuerstuhl, der Familiendrache, auf der Müllhalde der Kleinstadt Smuddelfing abstürzt, fühlen sich die Olchis sofort zu Hause. Und hier wollen sie auch bleiben.</plot>
+  <tagline />
+  <runtime>85</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/leitgbUQZtJEdD85sBc36tny5In.jpg">https://image.tmdb.org/t/p/original/leitgbUQZtJEdD85sBc36tny5In.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/dRx3fWJtZvcAwKK9xdq8wc77DCk.jpg">https://image.tmdb.org/t/p/original/dRx3fWJtZvcAwKK9xdq8wc77DCk.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/8nFrfFyQzWeGu6eD8XcQs23VyII.jpg">https://image.tmdb.org/t/p/original/8nFrfFyQzWeGu6eD8XcQs23VyII.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/5jrGmKfizMcD2UYpZXayJDdM9Rn.jpg">https://image.tmdb.org/t/p/original/5jrGmKfizMcD2UYpZXayJDdM9Rn.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/w7PJ7fBEYOuaAMKfYa4zmw45v3N.jpg">https://image.tmdb.org/t/p/original/w7PJ7fBEYOuaAMKfYa4zmw45v3N.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/qrSP7VCB17yv2ad9Ld17c07SQJk.jpg">https://image.tmdb.org/t/p/original/qrSP7VCB17yv2ad9Ld17c07SQJk.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ovORf6r6qdwxLhi35f7kRtY0806.jpg">https://image.tmdb.org/t/p/original/ovORf6r6qdwxLhi35f7kRtY0806.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vHuqk8Rzao5CfX78Cq6l11DCh1M.jpg">https://image.tmdb.org/t/p/original/vHuqk8Rzao5CfX78Cq6l11DCh1M.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/aiJx4Lb3B8HZ5GfOptr0ZDjnreb.jpg">https://image.tmdb.org/t/p/original/aiJx4Lb3B8HZ5GfOptr0ZDjnreb.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/dj9IpO29HxIUYb4Elrg4rLzuoG6.jpg">https://image.tmdb.org/t/p/original/dj9IpO29HxIUYb4Elrg4rLzuoG6.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/2nU5H8XIgtMkJrxsryP6nJuAHQ.jpg">https://image.tmdb.org/t/p/original/2nU5H8XIgtMkJrxsryP6nJuAHQ.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/woNMJHU6Ff3wmFdLKgATvyjC1RW.jpg">https://image.tmdb.org/t/p/original/woNMJHU6Ff3wmFdLKgATvyjC1RW.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/qET6UngWFtJTJzMCcbiClRVXHU1.jpg">https://image.tmdb.org/t/p/original/qET6UngWFtJTJzMCcbiClRVXHU1.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/t5QJjevs1SOctPDpwbtsVywKoGm.jpg">https://image.tmdb.org/t/p/original/t5QJjevs1SOctPDpwbtsVywKoGm.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/6X3JWvQXijyiq1Zdb11thrJE4jW.jpg">https://image.tmdb.org/t/p/original/6X3JWvQXijyiq1Zdb11thrJE4jW.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/2Cy5UUeWY1JnRtY6RCdo5OITYTG.jpg">https://image.tmdb.org/t/p/original/2Cy5UUeWY1JnRtY6RCdo5OITYTG.jpg</thumb>
+  </fanart>
+  <mpaa>Rated M/6</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt11992904</id>
+  <uniqueid type="imdb" default="true">tt11992904</uniqueid>
+  <uniqueid type="tmdb">805051</uniqueid>
+  <genre>Animation</genre>
+  <genre>Abenteuer</genre>
+  <genre>Familie</genre>
+  <genre>Fantasy</genre>
+  <country>Belgium</country>
+  <credits>Toby Genkel</credits>
+  <credits>John Chambers</credits>
+  <director>Toby Genkel</director>
+  <director>Jens Møller</director>
+  <premiered>2021-05-06</premiered>
+  <year>2021</year>
+  <status />
+  <code />
+  <aired />
+  <studio>WunderWerk</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=lk3f2-F1EVs</trailer>
+  <actor>
+    <name>Sema'j Alexander Cunningham</name>
+    <role>Messy (voice)</role>
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kya Stein</name>
+    <role>Mothy (voice)</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lily Held</name>
+    <role>Lotta (voice)</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tony Clark</name>
+    <role>Oggly Dad / Firebottom / Francesco / Workman #3 (voice)</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Susan Tackenberg</name>
+    <role>Oggly Mum / Navigation Voice (voice)</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Geraldine Blecker</name>
+    <role>Oggly Grandma (voice)</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Andrea Dewell</name>
+    <role>Oggly Baby / Mrs Miller / Reporter / Mother in Park (voice)</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Phil Lewis</name>
+    <role>Foamworthy / Mayor / Mr Spoke / Newsreader / Workman #5 (voice)</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tracey Grey</name>
+    <role>Lady Mayoress / Mrs De Oderant (voice)</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marlene Temple</name>
+    <role>Girl in Park (voice)</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Carl Collins</name>
+    <role>Taxi Driver / Workman #1 / Workman #2 (voice)</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-04-09 04:42:38</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

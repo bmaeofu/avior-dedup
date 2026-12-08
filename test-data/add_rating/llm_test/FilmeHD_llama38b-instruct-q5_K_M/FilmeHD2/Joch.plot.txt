@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:49 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Im Laufe ihres Lebens beschreiten eine Frau und ein Mann, die gezwungen sind, ihre Heimat zu verlassen, einen Weg, der die kapitalistische und liberale Wirtschaftsentwicklung Lateinamerikas und ihre Folgen für die Menschen in Frage stellt.
+______
+
+TXT:
+eine frau und ein mann müssen ihr dorf verlassen und ziehen in einen vorort von bogotá, wo sie in einer fabrik tuningteile für lastwagen herstellen. anhand ihrer lebensgeschichte thematisiert der film zentrale fragen der liberalkapitalistischen wirtschaftsentwicklung lateinamerikas und deren folgen für umwelt und gesellschaft.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.0000
+txt_year: 2021
+nfo_year: 2022
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich/Kolumbien 2021
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:colombien, france

@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Angst</title>
+    <originaltitle>La Peur</originaltitle>
+    <ratings>
+        <rating name="themoviedb" max="10">
+            <value>5.300000</value>
+            <votes>21</votes>
+        </rating>
+        <rating name="imdb" max="10" default="true">
+            <value>5.500000</value>
+            <votes>263</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>1914 - Bertrand, Théophile und Gabriel, drei Kindheitsfreunde, ziehen leichtsinnig zur Front, da sie überzeugt davon sind, dass der Krieg nicht lange dauern wird. Sehr schnell weichen die Träume vom schnellen Ruhm vor der rauen Wirklichkeit. Gabriel und seine Freunde erfahren bald vom Schrecken der Schützengräben, des Bluts und des Todes. Jeder versucht inmitten dieser Barbarei zu überleben und trotz der nackten Angst ein gewisses Maß an Menschlichkeit zu bewahren.</plot>
+    <tagline>Based on a true story.</tagline>
+    <runtime>87</runtime>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/l8wTd2hkf8CIGJ7BrhFPB5VZSOb.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/zZh5WSo9P4SuB2S8D37b3ewWDjk.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/wx5FqEK3DjMAll8bxjknvNbkRfv.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/caNTrVVd73TCc5pgpiQTkzI72hq.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/21EMJlWNXN3oNNOe4kmne441mwS.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/e4WXzK7pHlCPpsdSFWzp3tnjGg9.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/9Lrlzf2gRK9BpX0PvHrzRMHKIJR.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/vtoawakwFMLbDn2IC4Eb3WE77Pl.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/5mz0L1FNM1kNUCQrHVWjeJcs9fz.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/nSYdWrPPwvcs5t5hG67XqDbwncG.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://assets.fanart.tv/fanart/angst-63559d779f0e0.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/46kPXsazEkDyRKpOWk0V8GgCkPS.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/lgoKGIrPMC5Da8HUF3g7JkOOIap.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/lryqTndsGQMIhx9Kw7RIUMaGUUk.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/TFFEjUQff6RHFqs1a3FSvK8hiO.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/koX2Hf3vuOuidcJnB4GbCwUrpRZ.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/dfyLCxGn9G8PAWVhuIZiOYt2HBn.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/iqdQ8jp7dWnlBWm0SYjXzh5lLwI.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/1jy4sM6SyBMGxsKnJKZ2XMPbo2q.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/1vzR9RuMq0S34SniSKx0n4tmcU0.jpg</thumb>
+    <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/mCHzTOTImOyFpAzM9rc6IsqqA3y.png</thumb>
+    <thumb spoof="" cache="" aspect="clearlogo" preview="">https://assets.fanart.tv/fanart/angst-602432e467f40.png</thumb>
+    <thumb spoof="" cache="" aspect="clearlogo" preview="">https://assets.fanart.tv/fanart/angst-5300822a2e709.png</thumb>
+    <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/bvzcl23csppbsm3Dh2ZfqxYBzjS.png</thumb>
+    <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/yzZ7GUWJrjVnOmvWdwWYyK284v4.png</thumb>
+    <thumb spoof="" cache="" aspect="keyart" preview="">https://image.tmdb.org/t/p/original/wq7eSTbepxvHRJfmMWXbRmUDSRB.jpg</thumb>
+    <thumb spoof="" cache="" aspect="discart" preview="">https://assets.fanart.tv/fanart/angst-53008166a57ca.png</thumb>
+    <fanart>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/46kPXsazEkDyRKpOWk0V8GgCkPS.jpg">https://image.tmdb.org/t/p/original/46kPXsazEkDyRKpOWk0V8GgCkPS.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/lgoKGIrPMC5Da8HUF3g7JkOOIap.jpg">https://image.tmdb.org/t/p/original/lgoKGIrPMC5Da8HUF3g7JkOOIap.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/lryqTndsGQMIhx9Kw7RIUMaGUUk.jpg">https://image.tmdb.org/t/p/original/lryqTndsGQMIhx9Kw7RIUMaGUUk.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/TFFEjUQff6RHFqs1a3FSvK8hiO.jpg">https://image.tmdb.org/t/p/original/TFFEjUQff6RHFqs1a3FSvK8hiO.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/koX2Hf3vuOuidcJnB4GbCwUrpRZ.jpg">https://image.tmdb.org/t/p/original/koX2Hf3vuOuidcJnB4GbCwUrpRZ.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/dfyLCxGn9G8PAWVhuIZiOYt2HBn.jpg">https://image.tmdb.org/t/p/original/dfyLCxGn9G8PAWVhuIZiOYt2HBn.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/iqdQ8jp7dWnlBWm0SYjXzh5lLwI.jpg">https://image.tmdb.org/t/p/original/iqdQ8jp7dWnlBWm0SYjXzh5lLwI.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/1jy4sM6SyBMGxsKnJKZ2XMPbo2q.jpg">https://image.tmdb.org/t/p/original/1jy4sM6SyBMGxsKnJKZ2XMPbo2q.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/1vzR9RuMq0S34SniSKx0n4tmcU0.jpg">https://image.tmdb.org/t/p/original/1vzR9RuMq0S34SniSKx0n4tmcU0.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/x1Qt7MUPiG0dMHFnxrbHUMtQ0O2.jpg">https://image.tmdb.org/t/p/original/x1Qt7MUPiG0dMHFnxrbHUMtQ0O2.jpg</thumb>
+    </fanart>
+    <mpaa>Rated 18</mpaa>
+    <playcount>0</playcount>
+    <lastplayed />
+    <genre>Thriller</genre>
+    <uniqueid type="tmdb" default="true">351189</uniqueid>
+    <uniqueid type="imdb">tt4741354</uniqueid>
+    <genre>Krimi</genre>
+    <genre>Horror</genre>
+    <country>Canada</country>
+    <country>France</country>
+    <tag>prison</tag>
+    <tag>knife</tag>
+    <tag>psychopath</tag>
+    <tag>serial killer</tag>
+    <tag>stalker</tag>
+    <tag>mental illness</tag>
+    <tag>narration</tag>
+    <tag>schizophrenia</tag>
+    <tag>mental breakdown</tag>
+    <tag>character study</tag>
+    <tag>sociopath</tag>
+    <tag>bodily disabled person</tag>
+    <tag>german-german border</tag>
+    <tag>maniac</tag>
+    <tag>home invasion</tag>
+    <tag>madman</tag>
+    <tag>emotionally disturbed</tag>
+    <videoassettitle>Standard Edition</videoassettitle>
+    <videoassetid>40400</videoassetid>
+    <videoassettype>0</videoassettype>
+    <hasvideoversions>false</hasvideoversions>
+    <hasvideoextras>false</hasvideoextras>
+    <isdefaultvideoversion>true</isdefaultvideoversion>
+    <credits>Damien Odoul</credits>
+    <credits>Loïc Gaillard</credits>
+    <credits>Aude Py</credits>
+    <director>Damien Odoul</director>
+    <premiered>2015-08-12</premiered>
+    <year>2015</year>
+    <status />
+    <code />
+    <aired />
+    <studio>Gerald Kargl</studio>
+    <trailer>plugin://plugin.video.youtube/play/?video_id=KRniN0W0nSU</trailer>
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>av1</codec>
+                <aspect>1.777780</aspect>
+                <width>1280</width>
+                <height>720</height>
+                <durationinseconds>5260</durationinseconds>
+                <stereomode />
+                <hdrtype />
+            </video>
+            <audio>
+                <codec>opus</codec>
+                <language>mul</language>
+                <channels>6</channels>
+            </audio>
+            <subtitle>
+                <language />
+            </subtitle>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Nino Rocher</name>
+        <role>Gabriel</role>
+        <order>0</order>
+        <thumb>http://image.tmdb.org/t/p/original/upgdnHiz7xptlPJNqlet19dNipa.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Pierre Martial Gaillard</name>
+        <role>Nègre</role>
+        <order>1</order>
+        <thumb>http://image.tmdb.org/t/p/original/phe9kEm0TKfUahuQHQYqFFXFmJy.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Théo Chazal</name>
+        <role>Théophile</role>
+        <order>2</order>
+        <thumb>http://image.tmdb.org/t/p/original/u6LtABVutYfjkWNvIDZkP9Yl121.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Eliott Margueron</name>
+        <role>Bertrand</role>
+        <order>3</order>
+        <thumb>http://image.tmdb.org/t/p/original/bXXHdRf9NBXHlA0OBlROZgolaMp.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Frédéric Buffaras</name>
+        <role>Lespinasse</role>
+        <order>4</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Jonathan Jimeno Romera</name>
+        <role>La Gaufre</role>
+        <order>5</order>
+        <thumb>http://image.tmdb.org/t/p/original/ptSugbTKq241X9NrNr7jsxMnG2g.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Charles Josse</name>
+        <role>Fouchet</role>
+        <order>6</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Anioula Maidel</name>
+        <role>Marguerite</role>
+        <order>7</order>
+        <thumb />
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2023-07-13 18:02:33</dateadded>
+    <nfo_updated>2026-04-11</nfo_updated>
+</movie>

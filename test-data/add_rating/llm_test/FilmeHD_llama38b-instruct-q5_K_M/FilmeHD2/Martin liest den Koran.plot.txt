@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:48 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Ein liebevoller Familienvater, der vor einem Jahr den Islam für sich entdeckt hat, besucht die Sprechstunde eines Professors für Islamwissenschaft, da er klären möchte, ob ein von ihm geplanter Anschlag mit den Geboten des Korans vereinbar ist.
+______
+
+TXT:
+ein sympathischer familienvater mit iranischen wurzeln und ein professor für islamwissenschaft. der eine bittet den anderen zu einem gespräch über glauben und unglauben, gut und böse und über die frage, ob die gebote des korans mit gewalt vereinbar sind. was scheinbar harmlos beginnt, entwickelt sich zu einem mentalen kräftemessen, als dem professor klar wird, dass sein besucher einen anschlag plant - und die bombe bereits scharf macht.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:14.5000
+txt_year: 2022
+nfo_year: 2024
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2022
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

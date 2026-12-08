@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Unschuldig</title>
+  <originaltitle>Unschuldig</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>7.500000</value>
+      <votes>14</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>7.100000</value>
+      <votes>200</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der Familienvater Alex Schwarz wird nach sieben Jahren Haft durch Revision einer Zeugenaussage für den vermeintlichen Mord an seiner Frau Dana aus dem Gefängnis entlassen. Mit Unterstützung seines Bruders Daniel will Alex nun seine Unschuld beweisen und seine beiden Kinder Lasse und Lena zurückhaben, die inzwischen in der Obhut von Marion leben, der kinderlosen Schwester seiner verstorbenen Frau. Der damalige Ermittler Jan Menhart ist alles andere als begeistert, dass der Fall von der Polizei wieder aufgerollt wird. Ausgerechnet seine Kollegin Katrin , mit der Menhart heimlich eine Beziehung hat, soll nun den wahren Mörder finden. Darüber hinaus gerät Alex’ früherer Freund Sven der eine Affäre mit Alex’ Frau Dana hatte, ebenso ins Visier der Polizei wie Marion und Uwe.</plot>
+  <tagline />
+  <runtime>174</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/d9ZhQbWppc7gdawEkGTqKn2nGct.jpg">http://image.tmdb.org/t/p/original/d9ZhQbWppc7gdawEkGTqKn2nGct.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/pjGEfLDCiRqVWbqyM8LmxY58q1D.jpg">http://image.tmdb.org/t/p/original/pjGEfLDCiRqVWbqyM8LmxY58q1D.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/jnQ01dxX7DcUdJM8JcwMln6ZSoG.jpg">http://image.tmdb.org/t/p/original/jnQ01dxX7DcUdJM8JcwMln6ZSoG.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/6aBKdUeSpSrfmxgqn7g6Wj0mgw4.jpg">http://image.tmdb.org/t/p/original/6aBKdUeSpSrfmxgqn7g6Wj0mgw4.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>654025</id>
+  <uniqueid type="tmdb" default="true">654025</uniqueid>
+  <uniqueid type="imdb" default="true">tt8192058</uniqueid>
+  <genre>Drama</genre>
+  <genre>Thriller</genre>
+  <premiered>2019-12-07</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>10440</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2019-12-10 16:20:40</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

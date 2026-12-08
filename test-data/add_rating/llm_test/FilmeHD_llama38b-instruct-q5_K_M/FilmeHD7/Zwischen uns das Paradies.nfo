@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Na putu</title>
+  <originaltitle>Na putu</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.900000</value>
+      <votes>2098</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.500000</value>
+      <votes>24</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>A look at a Bosnian/Herzegovinan relationship.</outline>
+  <plot>Loving young couple Luna and Amar try their best to overcome unexpected obstacles that threaten their relationship. After Amar's dramatic change in a fundamentalist community, Luna tears herself apart searching if love is truly enough to keep the couple together on the path to a lifetime of happiness...</plot>
+  <tagline />
+  <runtime>96</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/icUbUfoLXzEJaxLLom9xrKkym28.jpg">https://image.tmdb.org/t/p/original/icUbUfoLXzEJaxLLom9xrKkym28.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/usWY7HLI6SGT23RaUpsYorLNyIU.jpg">https://image.tmdb.org/t/p/original/usWY7HLI6SGT23RaUpsYorLNyIU.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1156531</id>
+  <uniqueid type="imdb" default="true">tt1156531</uniqueid>
+  <uniqueid type="tmdb">50817</uniqueid>
+  <genre>Drama</genre>
+  <country>Bosnia and Herzegovina</country>
+  <country>Austria</country>
+  <country>Germany</country>
+  <country>Croatia</country>
+  <credits>Jasmila Zbanic</credits>
+  <director>Jasmila Zbanic</director>
+  <year>2010</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Deblokada</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>2.352940</aspect>
+        <width>1280</width>
+        <height>544</height>
+        <durationinseconds>5767</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>ger</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Zrinka Cvitesic</name>
+    <role>Luna</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/zRxNwS1dU3xhmU67d5TSbG9fFeF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ermin Bravo</name>
+    <role>Bahrija</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/3D5dcKPf7mG28h295TiNBqXT1Fv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mirjana Karanovic</name>
+    <role>Nadja</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/srev6gJelsMQYDQKtKqQ23vMnOe.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sebastian Cavazza</name>
+    <role>Dejo</role>
+    <order>3</order>
+    <thumb>http://ia.media-imdb.com/images/M/MV5BMTgyNDc5NDU2NF5BMl5BanBnXkFtZTcwNjQ3MjUxNg@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Leon Lucev</name>
+    <role>Amar</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/szgSFL5uJOZkyMLQhtaOLmnRjkQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marija Kohn</name>
+    <role>Großmutter</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nina Violic</name>
+    <role>Sejla</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jasna Beri</name>
+    <role>Ärztin</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Izudin Bajrovic</name>
+    <role>Jusuf</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jasna Zalica</name>
+    <role>Wächterin</role>
+    <order>9</order>
+    <thumb>http://image.tmdb.org/t/p/original/49ZS5vmDuyTDghlXLnlIIscQ9Lk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Luna Mijovic</name>
+    <role>Dija</role>
+    <order>10</order>
+    <thumb>http://image.tmdb.org/t/p/original/sJeVbNu39nFHrwFmaowevChUeth.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vanessa Glodjo</name>
+    <role>Hajrija</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alban Ukaj</name>
+    <role>Mirza</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Faik Mesic</name>
+    <role>Grandfather</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mirvad Kuric</name>
+    <role>Salko</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2013-07-16 04:04:41</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

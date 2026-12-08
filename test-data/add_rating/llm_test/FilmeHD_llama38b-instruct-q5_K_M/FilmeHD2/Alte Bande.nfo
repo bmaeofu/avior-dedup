@@ -1,0 +1,165 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Alte Bande</title>
+  <originaltitle>Alte Bande</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.500000</value>
+      <votes>13</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Boxer ist der König der Justizvollzugsanstalt. Nichts läuft ohne ihn in "seinem" Gefängnis, und wenn es sein muss, schlägt er auch schon mal einen deutlich jüngeren Mitinsassen k.o. – und das mit über 80 Jahren, wohlgemerkt. Sein fortgeschrittenes Alter fordert jedoch zusehends seinen Tribut, was auch dem Gefängnisarzt nicht entgangen ist. Boxer soll in ein Gefängnis speziell für Senioren verlegt werden – allein die Vorstellung lässt den rüstigen Knast-Veteran erschaudern. Doch dann eröffnet ihm sein Kumpel Henne, dass er auf der Suche nach Boxers großer Liebe Kathrin worden sei, und mehr noch: Er habe erfahren, dass Kathrin eine Tochter habe – und die sehe Boxer verblüffend ähnlich...</plot>
+  <tagline />
+  <runtime>85</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/kA8O97hS0vpMOnajCAhnQFKgcb5.jpg">http://image.tmdb.org/t/p/original/kA8O97hS0vpMOnajCAhnQFKgcb5.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BMzAwNjAyOWUtMWVkZC00MzIxLWFkOWUtNTBmNjFmYjY3ZGE0XkEyXkFqcGdeQXVyMjY5MjE4NDY@._V1_.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/xMOelJmcKAcJK6YLphy4HdM8fJH.jpg">http://image.tmdb.org/t/p/original/xMOelJmcKAcJK6YLphy4HdM8fJH.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 6</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt10943226</id>
+  <uniqueid type="imdb" default="true">tt10943226</uniqueid>
+  <uniqueid type="tmdb">573747</uniqueid>
+  <genre>Komödie</genre>
+  <genre>TV-Film</genre>
+  <country>Germany</country>
+  <credits>Constantin Lieb</credits>
+  <credits>Simon X. Rost</credits>
+  <director>Kaspar Heidelbach</director>
+  <director>Dirk Kummer</director>
+  <premiered>2019-10-13</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Elsani &amp; Neary Media GmbH</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5124</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Mario Adorf</name>
+    <role />
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/dCusK8NWuHzrI3Abf8nDNfe3DfA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tilo Prückner</name>
+    <role />
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMDBhMjE4NDAtMTJhMC00NmRjLTlhYmItOWJlOWNkNTNjM2YzXkEyXkFqcGdeQXVyNTk5NzQ5Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Patrick Simons</name>
+    <role />
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZDRjMzZlZmQtNzgwMi00MThlLWI2ZWItMDY1MzA1NmExYWQ1XkEyXkFqcGdeQXVyMzc0MTg4Nzc@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hermann Beyer</name>
+    <role />
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/9tDZp6iRk7ctzhwQMDzlyCfn7Gd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean-Luc Bubert</name>
+    <role />
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/aTGmjPAe9jsyynydllCr3nqVejL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sam Gerst</name>
+    <role />
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Stefko Hanushevsky</name>
+    <role />
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gina Hemmers</name>
+    <role />
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Peter Herff</name>
+    <role />
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jens Kipper</name>
+    <role />
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dominik Klingberg</name>
+    <role />
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Christopher Köberlein</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Stefan Lampadius</name>
+    <role />
+    <order>13</order>
+    <thumb>http://image.tmdb.org/t/p/original/emSTdklw80NF0jxZY2MWRbw3Ppi.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ela Paul</name>
+    <role />
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nino Porzio</name>
+    <role />
+    <order>15</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-01-10 21:22:16</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

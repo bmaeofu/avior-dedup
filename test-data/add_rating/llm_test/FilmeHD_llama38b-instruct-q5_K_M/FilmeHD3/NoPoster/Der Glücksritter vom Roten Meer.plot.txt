@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:31 Requested Deep Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Frankreich im Jahr 1911: Nachdem er knapp dem Tode entronnen ist, hält Henri de Monfreid nichts mehr in Europa. Trotz seiner tiefen Verbundenheit zu der deutschen Künstlerin Armgart Freudenfeld zieht es ihn in die Ferne. Er reist nach Dschibuti und Äthiopien, um ein neues Leben zu beginnen. Fernab der Konventionen verdingt er sich als Kaffeekaufmann, Spion, Waffenschmuggler und Haschischhändler. Inmitten von Korruption und den Gefahren des Roten Meeres wird er von den Kolonialherren geächtet. Durch den ständigen Briefwechsel mit Armgart bleibt jedoch ein unsichtbares Band bestehen, das schließlich auf die Probe gestellt wird, als Henri in Gefangenschaft gerät.
+______
+
+TXT:
+das bildgewaltige und biografische abenteuerdrama „der glücksritter vom roten meer“ (originaltitel: lettres de la mer rouge) wurde von dem regieduo emmanuel caussé und éric martin inszeniert. das drehbuch, verfasst von gilles taurand, basiert auf den echten briefen und aufzeichnungen des berühmten französischen abenteurers henry de monfreid. im jahr 1911 beschließt der vom bürgerlichen leben gelangweilte chemiker henri, intensiv verkörpert von arnaud giovaninetti, nach einer schwer überstandenen krankheit radikal aus der europäischen enge auszubrechen. er lässt seine kinder in frankreich zurück und bricht in richtung dschibuti und abessinien auf. vor ort taucht er tief in eine ihm völlig fremde welt ein und verdingt sich als perlenfischer, kaffeekaufmann, waffenschmuggler und haschischhändler, wobei er sich auch die feindschaft der kolonialen siedler zuzieht. während er in afrika eine intensive verbindung zu seinem hausjungen ali (kalassahun bekele) aufbaut und sich die sklavin fatouma (mata gabin) kauft, hält er per briefpost ständigen kontakt zu seiner heimat. seine wichtigste bezugsperson bleibt die unkonventionelle deutsche armgart freudenfeld, feinfühlig gespielt von élodie navarre
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:27.5000
+txt_year: 2005
+nfo_year: 2005
+year_diff: 0.0
+file_type: log
+recognized_meta_line: Spielfilm Frankreich 2005 (Lettres de la mer rouge)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

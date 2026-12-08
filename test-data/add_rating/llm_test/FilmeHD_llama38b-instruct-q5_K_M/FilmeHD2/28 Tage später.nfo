@@ -1,0 +1,223 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>28 Days Later</title>
+  <originaltitle>28 Days Later</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.600000</value>
+      <votes>370080</votes>
+    </rating>
+    <rating name="metacritic" max="10">
+      <value>7.300000</value>
+      <votes>39</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.200000</value>
+      <votes>4229</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>Four weeks after a mysterious, incurable virus spreads throughout the UK, a handful of survivors try to find sanctuary.</outline>
+  <plot>Bei einer Aktion militanter Tierschützer wird in London ein tödlicher, sich rasend schnell verbreitender Virus freigesetzt, der friedliche Menschen innerhalb von Sekunden in mörderische Bestien verwandelt. 28 Tage nach der Katastrophe machen sich vier Überlebende auf den Weg nach Manchester, wo eine kleine Armee-Einheit angeblich Herr der Lage sein soll. Die Reise durch das verwüstete Großbritannien erweist sich als überaus gefährlich. Auf der Militärbasis angekommen, müssen Jim, Selina, Hannah und Frank erkennen, daß das schlimmste erst noch vor ihnen liegt.</plot>
+  <tagline>Deine Tage sind gezählt</tagline>
+  <runtime>106</runtime>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/170/movieposter/28-days-later-5216064230cc0.jpg">https://assets.fanart.tv/fanart/movies/170/movieposter/28-days-later-5216064230cc0.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/170/movieposter/28-days-later-523071cdae1ba.jpg">https://assets.fanart.tv/fanart/movies/170/movieposter/28-days-later-523071cdae1ba.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/170/movieposter/28-days-later-5224d441023eb.jpg">https://assets.fanart.tv/fanart/movies/170/movieposter/28-days-later-5224d441023eb.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/170/movieposter/28-days-later-55b14404ad745.jpg">https://assets.fanart.tv/fanart/movies/170/movieposter/28-days-later-55b14404ad745.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/170/movieposter/28-days-later-5224d408436b2.jpg">https://assets.fanart.tv/fanart/movies/170/movieposter/28-days-later-5224d408436b2.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/170/movieposter/28-days-later-5224d42269f2f.jpg">https://assets.fanart.tv/fanart/movies/170/movieposter/28-days-later-5224d42269f2f.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/170/movieposter/28-days-later-555b55a783b98.jpg">https://assets.fanart.tv/fanart/movies/170/movieposter/28-days-later-555b55a783b98.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/170/movieposter/28-days-later-59ff3c764a54e.jpg">https://assets.fanart.tv/fanart/movies/170/movieposter/28-days-later-59ff3c764a54e.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/170/movieposter/28-days-later-5855b1e38a313.jpg">https://assets.fanart.tv/fanart/movies/170/movieposter/28-days-later-5855b1e38a313.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/170/movieposter/28-days-later-56479f2388910.jpg">https://assets.fanart.tv/fanart/movies/170/movieposter/28-days-later-56479f2388910.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/170/movieposter/28-days-later-56479f2388fd7.jpg">https://assets.fanart.tv/fanart/movies/170/movieposter/28-days-later-56479f2388fd7.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/170/movieposter/28-days-later-5e78acd4c5e24.jpg">https://assets.fanart.tv/fanart/movies/170/movieposter/28-days-later-5e78acd4c5e24.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/170/movieposter/28-days-later-56759b253d3a4.jpg">https://assets.fanart.tv/fanart/movies/170/movieposter/28-days-later-56759b253d3a4.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/170/movieposter/28-days-later-5485e3a4da3f5.jpg">https://assets.fanart.tv/fanart/movies/170/movieposter/28-days-later-5485e3a4da3f5.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/iME8NTowyi42Dp2YpSp17J59wyO.jpg">http://image.tmdb.org/t/p/original/iME8NTowyi42Dp2YpSp17J59wyO.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/vPqKQukqrz81wHky9ZvaYunEgo.jpg">http://image.tmdb.org/t/p/original/vPqKQukqrz81wHky9ZvaYunEgo.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/bIGHgH8OY6S6sbEJvZcanzJtqpr.jpg">http://image.tmdb.org/t/p/original/bIGHgH8OY6S6sbEJvZcanzJtqpr.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/btMEm37982VkH8F3UfoMMle5PQF.jpg">http://image.tmdb.org/t/p/original/btMEm37982VkH8F3UfoMMle5PQF.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/sQckQRt17VaWbo39GIu0TMOiszq.jpg">http://image.tmdb.org/t/p/original/sQckQRt17VaWbo39GIu0TMOiszq.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/qHB5oAl7TFuHRy0k3DjwINGU6DV.jpg">http://image.tmdb.org/t/p/original/qHB5oAl7TFuHRy0k3DjwINGU6DV.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/bYtiEiL0nfPb00vZGjtAJe4O5kN.jpg">http://image.tmdb.org/t/p/original/bYtiEiL0nfPb00vZGjtAJe4O5kN.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/w4SL5hv0qOanrN7GjwNgtjF1RtD.jpg">http://image.tmdb.org/t/p/original/w4SL5hv0qOanrN7GjwNgtjF1RtD.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/1PvdfCJ45Uzpqe6H78H8JWNCQq0.jpg">http://image.tmdb.org/t/p/original/1PvdfCJ45Uzpqe6H78H8JWNCQq0.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/eLkK61sugPYOzWYOyZTl1qsuMFs.jpg">http://image.tmdb.org/t/p/original/eLkK61sugPYOzWYOyZTl1qsuMFs.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/u4CBgH3jwkRCWG2Vp5WYZDWV2j4.jpg">http://image.tmdb.org/t/p/original/u4CBgH3jwkRCWG2Vp5WYZDWV2j4.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/3Pcdmfsopi9vvELUfbG0Ncb3faO.jpg">http://image.tmdb.org/t/p/original/3Pcdmfsopi9vvELUfbG0Ncb3faO.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/8D5CnZQMNAEebajCGKpZ4YKLj9S.jpg">http://image.tmdb.org/t/p/original/8D5CnZQMNAEebajCGKpZ4YKLj9S.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BYTFkM2ViMmQtZmI5NS00MjQ2LWEyN2EtMTI1ZmNlZDU3MTZjXkEyXkFqcGdeQXVyNjU0OTQ0OTY@._V1_.jpg</thumb>
+  <fanart>
+    <thumb preview="https://assets.fanart.tv/preview/movies/170/moviebackground/28-days-later-5522c1559c50a.jpg">https://assets.fanart.tv/fanart/movies/170/moviebackground/28-days-later-5522c1559c50a.jpg</thumb>
+    <thumb preview="https://assets.fanart.tv/preview/movies/170/moviebackground/28-days-later-5522c1738e5dd.jpg">https://assets.fanart.tv/fanart/movies/170/moviebackground/28-days-later-5522c1738e5dd.jpg</thumb>
+    <thumb preview="https://assets.fanart.tv/preview/movies/170/moviebackground/28-days-later-519252c6ea596.jpg">https://assets.fanart.tv/fanart/movies/170/moviebackground/28-days-later-519252c6ea596.jpg</thumb>
+    <thumb preview="https://assets.fanart.tv/preview/movies/170/moviebackground/28-days-later-5522c1909295c.jpg">https://assets.fanart.tv/fanart/movies/170/moviebackground/28-days-later-5522c1909295c.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 18</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0289043</id>
+  <uniqueid type="imdb" default="true">tt0289043</uniqueid>
+  <uniqueid type="tmdb">170</uniqueid>
+  <genre>Horror</genre>
+  <genre>Thriller</genre>
+  <genre>Science Fiction</genre>
+  <country>UK</country>
+  <country>Spain</country>
+  <tag>brutality</tag>
+  <tag>violence</tag>
+  <tag>daughter</tag>
+  <tag>cult film</tag>
+  <tag>zombie</tag>
+  <tag>london, england</tag>
+  <tag>survivor</tag>
+  <tag>hospital</tag>
+  <tag>church</tag>
+  <tag>manchester city</tag>
+  <tag>taxi</tag>
+  <tag>submachine gun</tag>
+  <tag>gas station</tag>
+  <tag>laboratory</tag>
+  <tag>rage</tag>
+  <tag>epidemic</tag>
+  <tag>military</tag>
+  <tag>virus</tag>
+  <tag>waking from coma</tag>
+  <tag>animal research</tag>
+  <credits>Alex Garland</credits>
+  <director>Danny Boyle</director>
+  <premiered>2002-10-31</premiered>
+  <year>2002</year>
+  <status />
+  <code />
+  <aired />
+  <studio>DNA Films</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=Uk-klRi8Jpk</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6363</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Alex Palmer</name>
+    <role>Activist</role>
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNTQxNDI5MjAwOF5BMl5BanBnXkFtZTcwNjExNjQxOA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bindu De Stoppani</name>
+    <role>Activist</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTk4MTM5NzY4Ml5BMl5BanBnXkFtZTYwNzQyMzEz._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Schneider</name>
+    <role>Scientist</role>
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTgxNjg2MDE1M15BMl5BanBnXkFtZTcwMjQ1MjkxOA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Cillian Murphy</name>
+    <role>Jim</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/3DZAf9CwXmfV2HZOEdqeZAGTndV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Toby Sedgwick</name>
+    <role />
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTQzNzc5NDQ1Nl5BMl5BanBnXkFtZTgwMzc5OTk2MjE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Naomie Harris</name>
+    <role>Selena</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/pDFs4gSeKSyIF8PditvtHqAq687.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Noah Huntley</name>
+    <role>Mark</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/tTeks76Ka5KN3EutTZzSr7Z6URO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christopher Dunne</name>
+    <role />
+    <order>7</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZDczYWVmOGYtNjQ4Ny00OTA5LTg5YzYtYmQzNDBmMDQzNjZiXkEyXkFqcGdeQXVyMTMwOTI0MzU@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Brendan Gleeson</name>
+    <role>Frank</role>
+    <order>8</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTA3NTMxODI0OTBeQTJeQWpwZ15BbWU3MDQ1NTY5Mjc@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jukka Hiltunen</name>
+    <role>Activist</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Emma Hitching</name>
+    <role>Jim's Mother</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alexander Delamere</name>
+    <role />
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kim McGarrity</name>
+    <role />
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Megan Burns</name>
+    <role>Hannah</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Justin Hackney</name>
+    <role />
+    <order>23</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-06-24 23:21:26</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <videostatus>shorter:00:03:56</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

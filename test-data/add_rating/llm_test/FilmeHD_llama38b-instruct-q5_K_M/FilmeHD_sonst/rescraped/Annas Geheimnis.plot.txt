@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:29 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Anna Ingstrup ist glücklich mit Christian verheiratet. Zusammen bewirtschaften sie den familieneigenen Apfelhof im Alten Land. Beide sind dort groß geworden, kennen jeden und fühlen sich hier zu Hause. Bis eines Tages Annas uneheliche Tochter Ines Arnold auftaucht. Niemand weiß, dass es Ines gibt, weder Christian noch der leibliche Vater. Annas Eltern hatten der damals 16-Jährigen zur Adoptionsfreigabe geraten. Als Christian schließlich hinter Annas Geheimnis kommt, bricht für ihn eine Welt zusammen. Johann Quast, einer der reichsten Bauern der Gegend, nutzt die Gunst der Stunde: Christian will seinen Hof verkaufen. Jetzt und sofort. Der Preis ist ihm egal. Als Anna erfährt, dass ihr Hof nun Johann Quast gehört, weiß sie, dass sie nicht länger schweigen darf.
+______
+
+TXT:
+anna und christian führen eine kinderlose, aber glückliche ehe. die bewirtschaftung des gemeinsamen apfelhofes im alten land füllt das paar vollkommen aus. eines tages taucht jedoch annas uneheliche tochter ines auf, von der weder christian noch der leibliche vater wissen. annas eltern zwangen die damals 16-jährige, das kind zur adoption freizugeben. seither hat anna ihre tochter nicht mehr gesehen und will zunächst auch keinen kontakt. doch dann kommt auch christian hinter ihr geheimnis und ist erschüttert. er trennt sich und verkauft den hof. gemeinsam mit tochter und enkelin versucht anna nun, ihre ehe und den hof zu retten.||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.0000
+txt_year: 2008
+nfo_year: 2009
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2008
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

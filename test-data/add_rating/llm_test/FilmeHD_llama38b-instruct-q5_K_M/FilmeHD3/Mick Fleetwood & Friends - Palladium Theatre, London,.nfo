@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Mick Fleetwood and Friends: Celebrate the Music of Peter Green and the Early Years of Fleetwood Mac</title>
+  <originaltitle>Mick Fleetwood and Friends: Celebrate the Music of Peter Green and the Early Years of Fleetwood Mac</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>9.000000</value>
+      <votes>3</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>8.400000</value>
+      <votes>52</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>Der legendäre Schlagzeuger Mick Fleetwood schaffte es eine Starbesetzung für ein einzigartiges Konzert zu Ehren der frühen Jahre von Fleetwood Mac und seinem Gründer Peter Green zu gewinnen, welches am 25. Februar 2020 im Londoner Palladium stattfand. Mit dabei waren Neil Finn (Crowded House), Noel Gallagher (Oasis), Billy Gibbons (ZZ Top), David Gilmour (Pink Floyd), Kirk Hammett (Metallica), John Mayall (Blues Breakers), Christine McVie (Fleetwood Mac), Jeremy Spencer (Fleetwood Mac), Pete Townshend (The Who), Steven Tyler (Aerosmith) und Bill Wyman (Rolling Stones). Der legendäre Produzent Glyn Johns kam als Executive Sound Producer hinzu. Die Stammbesetzung der Band war Mick Fleetwood selbst, zusammen mit Andy Fairweather Low, Dave Bronze, Rick Vito, Jonny Lang und Ricky Peterson.</plot>
+  <tagline />
+  <runtime>146</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/flTdI0fAv9y0uGPryNrLIt0Mkq0.jpg">https://image.tmdb.org/t/p/original/flTdI0fAv9y0uGPryNrLIt0Mkq0.jpg</thumb>
+  <mpaa />
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/vUk0DLnmE3mx5xh0fmgFDn49TUJ.jpg">https://image.tmdb.org/t/p/original/vUk0DLnmE3mx5xh0fmgFDn49TUJ.jpg</thumb>
+  </fanart>
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">810891</uniqueid>
+  <uniqueid type="imdb">tt14063960</uniqueid>
+  <premiered>2021-04-30</premiered>
+  <year>2021</year>
+  <genre>Musik</genre>
+  <country>United Kingdom</country>
+  <director>Martyn Atkins</director>
+  <status />
+  <code />
+  <aired />
+  <studio />
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Mick Fleetwood</name>
+    <role>Self</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/3P2zyAWLTBgOxfitOYnzbeI7Sif.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Noel Gallagher</name>
+    <role>Self</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/aBFYsStheYLMxlmyugFBgEEa7dA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Billy Gibbons</name>
+    <role>Self</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/5Dl50pMilm9DwA0at6BTdezad0d.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kirk Hammett</name>
+    <role>Self</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/wMsYlpaoALVgtOColQ9Fl68mx0u.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Steven Tyler</name>
+    <role>Self</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/t1ElEeigYwZfktgGr1VUcKBXkgB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Gilmour</name>
+    <role>Self</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/7ak50rcJgAiDOT0gGNLvLldum9G.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pete Townshend</name>
+    <role>Self</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/juqxP6G6O7i4bOHuIwdyVHNyHME.jpg</thumb>
+  </actor>
+  <actor>
+    <name>John Mayall</name>
+    <role>Self</role>
+    <order>7</order>
+  </actor>
+  <actor>
+    <name>Christine McVie</name>
+    <role>Self</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/3tSllY1ighzcKyasy2K3hJMO1ir.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zak Starkey</name>
+    <role>Self</role>
+    <order>9</order>
+    <thumb>http://image.tmdb.org/t/p/original/4xLgdF9Xpv0FooQq3GMcycS5MQO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bill Wyman</name>
+    <role>Self</role>
+    <order>10</order>
+    <thumb>http://image.tmdb.org/t/p/original/hMWZY48RBeRd3dWNOmUDbvQOXn9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jeremy Spencer</name>
+    <role>Self</role>
+    <order>11</order>
+    <thumb>http://image.tmdb.org/t/p/original/ldzfUywZd3ECeLFaIqqBNExW3DU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jonny Lang</name>
+    <role>Self</role>
+    <order>12</order>
+  </actor>
+  <actor>
+    <name>Rick Vito</name>
+    <role>Self</role>
+    <order>13</order>
+    <thumb>http://image.tmdb.org/t/p/original/kgm3rzERCAzcj5otNv4Qg4ZrsKC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Neil Finn</name>
+    <role>Self</role>
+    <order>14</order>
+    <thumb>http://image.tmdb.org/t/p/original/rQ33gREfk9OYVd8Mz1Tn36yy4p9.jpg</thumb>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

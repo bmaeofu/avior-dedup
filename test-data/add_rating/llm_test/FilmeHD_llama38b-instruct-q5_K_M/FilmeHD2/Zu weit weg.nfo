@@ -1,0 +1,114 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Zu weit weg</title>
+  <originaltitle>Zu weit weg</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.500000</value>
+      <votes>178</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.700000</value>
+      <votes>6</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der elfjährige Ben zieht mit seinen Eltern in eine neue Stadt und ist an seiner Schule der Außenseiter. Im zwölfjährigen Tariq aus Syrien findet er schließlich einen engen Freund.</plot>
+  <tagline>Competitors become friends</tagline>
+  <runtime>92</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/sT3qAyFHo4SdA991UNq0mSITS8F.jpg">https://image.tmdb.org/t/p/original/sT3qAyFHo4SdA991UNq0mSITS8F.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/k7gt1ncNqfaZmLcATMdOtbsIKLO.jpg">https://image.tmdb.org/t/p/original/k7gt1ncNqfaZmLcATMdOtbsIKLO.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/bjYE98AJok0lf2AAgv7MwpzpMYZ.jpg">https://image.tmdb.org/t/p/original/bjYE98AJok0lf2AAgv7MwpzpMYZ.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/zJUuMFLs1ZTiR5lfyqR5I6nK1p7.jpg">https://image.tmdb.org/t/p/original/zJUuMFLs1ZTiR5lfyqR5I6nK1p7.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/th6up77uqfOsxaLKOWj46DTYIKM.jpg">https://image.tmdb.org/t/p/original/th6up77uqfOsxaLKOWj46DTYIKM.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/zC3xI9UJmVAmyHQ7wOXoE4pXPqm.jpg">https://image.tmdb.org/t/p/original/zC3xI9UJmVAmyHQ7wOXoE4pXPqm.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/u7inWHk3svRPi9a6ktbgO021M55.jpg">https://image.tmdb.org/t/p/original/u7inWHk3svRPi9a6ktbgO021M55.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 0</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt9382140</id>
+  <uniqueid type="imdb" default="true">tt9382140</uniqueid>
+  <uniqueid type="tmdb">641373</uniqueid>
+  <genre>Familie</genre>
+  <country>Germany</country>
+  <credits>Susanne Finken</credits>
+  <director>Sarah Winkenstette</director>
+  <premiered>2019-05-30</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Orange Roughy Filmproduktion</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=xo3MIoADv8o</trailer>
+  <actor>
+    <name>Yoran Leicher</name>
+    <role>Ben</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/xn7csx8aw5VjPyNMxoViyfF8EyQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sobhi Awad</name>
+    <role>Tariq</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/Ahs1MqUzaMykczcaVCyjsoxVfnH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anna König</name>
+    <role>Nane Lübertz</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/r6rrVmgIb6txbAs7I0fTjem10sw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Andreas Nickl</name>
+    <role>Sven</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/jX60elmIypF5HTOpAoLAmZybV2E.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anna Böttcher</name>
+    <role>Frau Pawletta</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/63SoWC9M4ypoJC2XKX5u1cixWQ9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Petra Nadolny</name>
+    <role>Direktorin Melanie</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/vQSZoECLtiZu82sI3jiQtidA3k5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tobias Schäfer</name>
+    <role>Felix</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Julia Schmitt</name>
+    <role>Frau Loer</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Bilal Bahadir</name>
+    <role>Security</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-04-09 19:04:15</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

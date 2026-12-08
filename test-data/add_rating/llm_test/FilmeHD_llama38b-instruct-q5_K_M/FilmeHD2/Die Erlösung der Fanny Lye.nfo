@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Erlösung der Fanny Lye</title>
+  <originaltitle>Fanny Lye Deliver'd</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.200000</value>
+      <votes>1395</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.800000</value>
+      <votes>10</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Auf einer abgelegenen Farm in Shropshire im Jahr 1657: Fanny Lye lernt, ihre bedrückende Ehe zu überwinden und eine neue Welt voller Möglichkeiten zu entdecken - wenn auch zu einem hohen Preis. Sie lebt ein Leben puritanischer Strenge mit ihrem Ehemann John und dem kleinen Sohn Arthur. Die Welt von Fanny Lye wird durch die unerwartete Ankunft zweier bedürftiger Fremder, eines jungen Paares, das von einem rücksichtslosen Sheriff und seinem Stellvertreter verfolgt wird, bis ins Mark erschüttert.</plot>
+  <tagline>Her world transform'd</tagline>
+  <runtime>101</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/oc5OEgpvFXrPiRbc9IiCgJTlg8.jpg">https://image.tmdb.org/t/p/original/oc5OEgpvFXrPiRbc9IiCgJTlg8.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/pOv76Cr5wHLUYyjHvk0C33GaWC8.jpg">https://image.tmdb.org/t/p/original/pOv76Cr5wHLUYyjHvk0C33GaWC8.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/fw70VsVgWJf3uzf0FJSRgggP1ih.jpg">https://image.tmdb.org/t/p/original/fw70VsVgWJf3uzf0FJSRgggP1ih.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/6xJxChLsFc7wdvMEPZ65GsWkhNh.jpg">https://image.tmdb.org/t/p/original/6xJxChLsFc7wdvMEPZ65GsWkhNh.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/z0XQiZgwyZ6nTNiczviB7jTiqMR.jpg">https://image.tmdb.org/t/p/original/z0XQiZgwyZ6nTNiczviB7jTiqMR.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/gKSZtniRbEnaLeeHYuSEHlKFhpl.jpg">https://image.tmdb.org/t/p/original/gKSZtniRbEnaLeeHYuSEHlKFhpl.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/m41x9nSavP3MmgWRd93ABIOvbSd.jpg">https://image.tmdb.org/t/p/original/m41x9nSavP3MmgWRd93ABIOvbSd.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/mwafuSIggooke4x50nalaVM3MM.jpg">https://image.tmdb.org/t/p/original/mwafuSIggooke4x50nalaVM3MM.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/eeAlUt6wpfSW5gfR6N5UmwKqXci.jpg">https://image.tmdb.org/t/p/original/eeAlUt6wpfSW5gfR6N5UmwKqXci.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/oRqguGg9P3IqsPCHBYWS33hmcHS.jpg">https://image.tmdb.org/t/p/original/oRqguGg9P3IqsPCHBYWS33hmcHS.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/rxcgiArLGwLAGKcp3OCZUCkeNBI.jpg">https://image.tmdb.org/t/p/original/rxcgiArLGwLAGKcp3OCZUCkeNBI.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/pKIWbPuRQy7hWUqKjpOM82dp1H6.jpg">https://image.tmdb.org/t/p/original/pKIWbPuRQy7hWUqKjpOM82dp1H6.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/2VZ68NAKCIPwcOK4vU5A6JhfKdF.jpg">https://image.tmdb.org/t/p/original/2VZ68NAKCIPwcOK4vU5A6JhfKdF.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 18</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt5686112</id>
+  <uniqueid type="imdb" default="true">tt5686112</uniqueid>
+  <uniqueid type="tmdb">443072</uniqueid>
+  <genre>Drama</genre>
+  <genre>Historie</genre>
+  <genre>Thriller</genre>
+  <country>Germany</country>
+  <credits>Thomas Clay</credits>
+  <director>Thomas Clay</director>
+  <premiered>2021-07-29</premiered>
+  <year>2021</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Head Gear Films</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=7yFV8a2yTZE</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6119</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Maxine Peake</name>
+    <role>Fanny Lye</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/6H2yLBIQDWgDmBkS5exDHGlZgqt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Charles Dance</name>
+    <role>John Lye</role>
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMzY0Mjg4MzM0Ml5BMl5BanBnXkFtZTcwODc4NTIxNw@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Freddie Fox</name>
+    <role>Thomas Ashbury</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/7ZlFtKmlEea0997qT4UWMOwmy3N.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tanya Reynolds</name>
+    <role>Rebecca Henshaw</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/m5FP6lzbxYon8W6hEvj9d4h21i4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zak Adams</name>
+    <role>Arthur Lye</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/J20yTSMyZbo45rlhlWYMXH2EdL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Peter McDonald</name>
+    <role>High Sheriff for the Council of State</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/ahacAWWP4zzuVumOUB8hZoJcHTA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Perry Fitzpatrick</name>
+    <role>Sheriff's Deputy</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/m6xLOTyZaDzQ3ds1GWnvJb7F4L9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kenneth Collard</name>
+    <role>Constable</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/xUMUdN52gCIRjHzUc1uw1F0ZAfz.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-06-30 10:26:22</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:14 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Auf einer abgelegenen Farm in Shropshire im Jahr 1657: Fanny Lye lernt, ihre bedrückende Ehe zu überwinden und eine neue Welt voller Möglichkeiten zu entdecken - wenn auch zu einem hohen Preis. Sie lebt ein Leben puritanischer Strenge mit ihrem Ehemann John und dem kleinen Sohn Arthur. Die Welt von Fanny Lye wird durch die unerwartete Ankunft zweier bedürftiger Fremder, eines jungen Paares, das von einem rücksichtslosen Sheriff und seinem Stellvertreter verfolgt wird, bis ins Mark erschüttert.
+______
+
+TXT:
+england, 1657: die zeit der bürger- und religionskriege des oliver cromwell. die eheleute john und fanny lye, gläubige puritaner, leben auf einem abgelegenen hof, als plötzlich ein nacktes junges paar bei ihnen auftaucht. die gäste erweisen sich als verfolgte "ranter" (eine pantheistische glaubensgruppe, die den begriff der sünde negiert) und bringen das weltbild der hausherrin fanny ins wanken. denn thomas und rebecca leben freier, gleicher und heiterer als ihr strenger mann john. der kampf um die religiöse deutungshoheit wird rasch zu einem brutalen ringen um den körper und die seele fannys.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 2019
+nfo_year: 2021
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Großbritannien/Deutschland/Frankreich 2019 (Fanny Lye Deliver'd)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france, germany, united kingdom

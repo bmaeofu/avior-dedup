@@ -1,0 +1,298 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Unter den Sternen von Paris</title>
+  <originaltitle>Sous les étoiles de Paris</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.000000</value>
+      <votes>267</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.952000</value>
+      <votes>84</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Seit vielen Jahren schon lebt die obdachlose Christine völlig isoliert von Freunden und Familie unter einer Pariser Brücke. In einer schicksalshaften kalten Nacht, wie es sie sonst eigentlich nur im Märchen gibt, platzt ein achtjähriger Junge mitten in ihr Lager. Der kleine Suli aus Eritrea ist hoffnungslos verloren, er spricht kein Wort französisch und wurde von seiner Mutter getrennt. Zusammen brechen die Beiden auf um Sulis Mutter zu suchen. Während Catherine und Suli durch die Straßen von Paris irren, kommen die beiden sich näher und entwickeln eine große Wertschätzung füreinander. Dabei entdeckt Christine eine tiefe Menschlichkeit und Hilfsbereitschaft wieder, die sie lange verloren glaubte.</plot>
+  <tagline />
+  <runtime>86</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/uEU3itWUaxWkCvNr5975gEsztvq.jpg">https://image.tmdb.org/t/p/original/uEU3itWUaxWkCvNr5975gEsztvq.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/nUOhm94Qz9SPJozytJgF8iZyArs.jpg">https://image.tmdb.org/t/p/original/nUOhm94Qz9SPJozytJgF8iZyArs.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/7EbolY27WYPafVNFSCGbgtz14pH.jpg">https://image.tmdb.org/t/p/original/7EbolY27WYPafVNFSCGbgtz14pH.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt11188734</id>
+  <uniqueid type="imdb" default="true">tt11188734</uniqueid>
+  <uniqueid type="tmdb">575293</uniqueid>
+  <genre>Drama</genre>
+  <genre>Komödie</genre>
+  <country>France</country>
+  <credits>Claus Drexel</credits>
+  <credits>Olivier Brunhes</credits>
+  <director>Claus Drexel</director>
+  <premiered>2021-04-08</premiered>
+  <year>2021</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Arches Films</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=z8lxkR9dy64</trailer>
+  <actor>
+    <name>Catherine Frot</name>
+    <role>Christine</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/mLYcrvglYGoPEjwBB5jyUe2ku8e.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mahamadou Yaffa</name>
+    <role>Suli</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/2VSJeJqPrY8YfrOBf6jJlLeBWHZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dominique Frot</name>
+    <role>La prostituée</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/hvhM1SX3nMBT2PqGjuGb680Qb0C.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean-Henri Compère</name>
+    <role>Patrick</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/lKlvckBsOnA0TzZQ4nWLp20x0QI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Richna Louvet</name>
+    <role>Mama</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Raphaël Thiéry</name>
+    <role>Travailleur des quais</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/cbpo6XicX4cMGajTWAomOJT5wHW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Baptiste Amann</name>
+    <role>Jeune SDF</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/wfhaVDHWkg9DKKVB24MiBNHG2oY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Farida Rahouadj</name>
+    <role>Doctoresse</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/1zTWRNZ62exUkBA0O81sxGZ4auS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Antonio Lubaki</name>
+    <role>Chinchin</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Barthélémy Bakouan</name>
+    <role>Jeune Burkinabé</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Suzanne Couvelard</name>
+    <role>Coiffeuse salon Château d'Eau</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Xavier Gojo</name>
+    <role>Agent de sécurité Tati</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/v0lvWqNhDX8F7nl7twoBPlCm2e0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yves Krähenbühl</name>
+    <role>Employé Money Converter</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/4jS1AbcpZx6F5LN5O0qJgHqR0Sr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Chiew Lin</name>
+    <role>Employé point info CDG</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jérémy Coraud</name>
+    <role>Vigile aéroport</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/w7T9uNpkMxq1ZW9II65xcqDBsP5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anna Tournaire</name>
+    <role>Femme toxico</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/AmRdbg2llXJfeqge1iCUMWRqjzr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Esthèle Dumand</name>
+    <role>Policière CRA #1</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/hrE0BmyWbkVGyLvKTVBXEEbRxpI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marlène Veyriras</name>
+    <role>Policière CRA #2</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/m2GGF6CYCFPwdEGvW2Nhr1TMBA4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Paul Granier</name>
+    <role>Policier CRA</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/lOzybFPKgExqhGZsV9Avlpwr09V.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Émilie Favre-Bertin</name>
+    <role>Conductrice Les Halles</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/3JyF9Od1upc8toBTSJ415xOkfml.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Driss Ramdi</name>
+    <role>Coursier Les Halles</role>
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/pjnFrTZR1kvsYabYz9IUfUbkDyT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lucien Jacques-Frot</name>
+    <role>Le vagabond chanteur</role>
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Fatimata Diallo</name>
+    <role>La fée rouge</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Boris Gillot</name>
+    <role>Homme libidineux des quais</role>
+    <order>23</order>
+    <thumb>https://image.tmdb.org/t/p/original/9XZL4bDQipI8oV4qoLrEwtdxFVR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alexandrine Pirrera</name>
+    <role>Femme de ménage CDG</role>
+    <order>24</order>
+    <thumb>https://image.tmdb.org/t/p/original/iC2tKKcem68aJfW6RjPtUOAn7f0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gérard Guérin</name>
+    <role>Usager petit-déjeuner St. Leu</role>
+    <order>25</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Pierre Perret</name>
+    <role>Usager petit-déjeuner St. Leu</role>
+    <order>26</order>
+    <thumb>https://image.tmdb.org/t/p/original/3IUsE8oJuk6ovovaY8oaUfWpGDb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mariano Abad</name>
+    <role>Usager petit-déjeuner St. Leu</role>
+    <order>27</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ibo Akou</name>
+    <role>Usager petit-déjeuner St. Leu</role>
+    <order>28</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marcin Sarek</name>
+    <role>Usager petit-déjeuner St. Leu</role>
+    <order>29</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Rémy Boutin</name>
+    <role>Usager petit-déjeuner St. Leu</role>
+    <order>30</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Blandine Bidault</name>
+    <role>Bénévole petit-déjeuner St. Leu</role>
+    <order>31</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Claus Drexel</name>
+    <role>Touriste bavarois</role>
+    <order>32</order>
+    <thumb>https://image.tmdb.org/t/p/original/s9AUqAwZW1q7FnVQya56WLyXbAH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Géraldine Drexel</name>
+    <role>Touriste bavaroise</role>
+    <order>33</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kamel Benchemekh</name>
+    <role>Passant La Chapelle</role>
+    <order>34</order>
+    <thumb>https://image.tmdb.org/t/p/original/bFRDCBNTsTZnSP9MmwX4tg9RBCu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nouche Juglet-Marcus</name>
+    <role>Passant La Chapelle</role>
+    <order>35</order>
+    <thumb>https://image.tmdb.org/t/p/original/jodSmaKmRWJ6QaNeSkW6KROLFLu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alexis Mukenge</name>
+    <role>Passant La Chapelle</role>
+    <order>36</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>David Contaret</name>
+    <role>SDF rigolo CDG</role>
+    <order>37</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>David Garbay</name>
+    <role>Vendeur de bonnet</role>
+    <order>38</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Barbara Canale</name>
+    <role>La passante providentielle</role>
+    <order>39</order>
+    <thumb>https://image.tmdb.org/t/p/original/wbIjzECNql8lzH2TRn0RgeLegtT.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-12-28 01:58:35</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

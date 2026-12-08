@@ -1,0 +1,206 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Trauen Sie Alfredo einen Mord zu?</title>
+  <originaltitle>L'assassino</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.000000</value>
+      <votes>1291</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.100000</value>
+      <votes>52</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Alfredo Martelli ist ein berüchtigter Antiquitätenhändler, der keine Gelegenheit auslässt, um seine wirtschaftliche Situation zu verbessern. Eines Morgens wird er von der Polizei in seine Wohnung gerufen, die ihn des Mordes an Adalgisa de Matteis beschuldigt, einer ehemaligen Geliebten, die in seine Geschäfte verwickelt war. Während des langen und schmerzhaften Verhörs erinnert sich Alfredo an einige Abschnitte seines Lebens, in denen er sich nicht besonders gut benommen hat...</plot>
+  <tagline />
+  <runtime>93</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/kFxmjIcfsxDeiuna9SzPPtzwlZ4.jpg">https://image.tmdb.org/t/p/original/kFxmjIcfsxDeiuna9SzPPtzwlZ4.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/vgk26DQ441KaPj80y3APANoyxxo.jpg">https://image.tmdb.org/t/p/original/vgk26DQ441KaPj80y3APANoyxxo.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/iILH38d6svBaalO4o3IWQATDWDF.jpg">https://image.tmdb.org/t/p/original/iILH38d6svBaalO4o3IWQATDWDF.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/lsrwhfG5tH0yURA0yXyhxR9AgDZ.jpg">https://image.tmdb.org/t/p/original/lsrwhfG5tH0yURA0yXyhxR9AgDZ.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0054640</id>
+  <uniqueid type="imdb" default="true">tt0054640</uniqueid>
+  <uniqueid type="tmdb">47240</uniqueid>
+  <genre>Krimi</genre>
+  <genre>Mystery</genre>
+  <genre>Thriller</genre>
+  <country>France</country>
+  <credits>Tonino Guerra</credits>
+  <credits>Massimo Franciosa</credits>
+  <credits>Pasquale Festa Campanile</credits>
+  <credits>Elio Petri</credits>
+  <director>Elio Petri</director>
+  <premiered>1961-04-01</premiered>
+  <year>1961</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Titanus</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=oDK7EsYjHAY</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5593</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Marcello Mastroianni</name>
+    <role>Alfredo Martelli</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/bfLnFfNfMC73Q7WW90xQy2PvRZm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Micheline Presle</name>
+    <role>Adalgisa De Matteis</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/l3JEGPsntAwicRgZaNelmVoYGmg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Cristina Gaioni</name>
+    <role>Antonella Nogara</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/ghgVf4o6HgmdQyo3U2RRjnoCzlg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Salvo Randone</name>
+    <role>Commissario Palumbo</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/jjCd9gFzvpZOrbQLgsnnRhDT6fh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Andrea Checchi</name>
+    <role>Morello</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/u17146Cldv7L8mjSdNkOx76n01r.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Francesco Grandjacquet</name>
+    <role>Vecchio Signore</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Enrico Maria Salerno</name>
+    <role />
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/ySg0jdiGCK9bAep13Wu9IARnTXK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marco Mariani</name>
+    <role>Commissario Margiotta</role>
+    <order>7</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZjJmNDdhMTQtMzhlYS00NjVjLWJhZTYtMTYzMmFmY2E2MmQyXkEyXkFqcGdeQXVyMTI3MDk3MzQ@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Franco Ressel</name>
+    <role>Dottore Francesconi</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/F16LrHbja0oWut18cQI951pLDd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mac Ronay</name>
+    <role>Suicida</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/9oCn2l7e5aRTiDPxDPbmaJDlICW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Toni Ucci</name>
+    <role>Toni</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/qOwxtC5epaYS2L7h8dCAs1sR6gZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Max Cartier</name>
+    <role>Bruno</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/2KaZVdXagpiQkmwiUhr1k6Lbiqk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Giovanna Gagliardo</name>
+    <role>Rosetta</role>
+    <order>12</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BY2U3NmY3MzktMjViMS00MDNmLWFhYmItYzI5NDdlOWZiZWE0XkEyXkFqcGdeQXVyMTI3MDk3MzQ@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bruno Scipioni</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Liana Ferri</name>
+    <role />
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Carlo Egidi</name>
+    <role />
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Paolo Panelli</name>
+    <role>Paolo</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/iipGSkC7ogAT5Nf645UHYGcNyIr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eugenio Maggi</name>
+    <role />
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Franco Freda</name>
+    <role />
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Giuliano Montaldo</name>
+    <role />
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/ncuf7q1nVfUpCJPK8YHwfHZVaG0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Corrado Zingaro</name>
+    <role />
+    <order>21</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-08-05 02:32:22</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:06:47</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

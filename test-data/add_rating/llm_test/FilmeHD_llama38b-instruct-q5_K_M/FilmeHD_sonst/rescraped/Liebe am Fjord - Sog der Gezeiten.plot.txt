@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:48 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Agnes Wallem ist guter Dinge: Die zielstrebige Architektin hat den Sprung in die Selbstständigkeit gewagt, und gleich ihr erster Auftrag erweist sich als echte Herausforderung. Für eine Kleinstadt am tiefen Sognefjord, in der eine der schönsten Stabkirchen Norwegens steht, soll sie das passende Gemeindehaus entwerfen. Beim Ortstermin erlebt sie jedoch eine herbe Überraschung: Ihr Exfreund Kristian arbeitet hier als Schiffsbauingenieur.
+______
+
+TXT:
+der bau des neuen gemeindehauses für eine stadt am sognefjord könnte agnes' karriere beflügeln. kurz nach der anreise trifft die architektin unerwartet ihre langjährige jugendliebe kristian wieder. obwohl er inzwischen mit der bürgermeisterin luisa verheiratet ist, flammen zwischen den beiden alte gefühle auf. warum nur hat luisa unter zahlreichen architekten ausgerechnet agnes für diesen auftrag ausgewählt? es sieht alles danach aus, als ob luisa das aufeinandertreffen von langer hand eingefädelt hat. doch was bezweckt sie damit?||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.5000
+txt_year: 2013
+nfo_year: 2010
+year_diff: 3.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2013
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

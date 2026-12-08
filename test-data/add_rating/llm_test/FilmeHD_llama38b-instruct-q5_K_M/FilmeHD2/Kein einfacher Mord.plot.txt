@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:01 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Ein Mann ist tot - erschlagen von der Frau, die er vergewaltigen wollte. Die Ehe von Nina und Paul ist am Ende. Sie warten nur noch auf eine Gelegenheit, es ihrem Sohn Tim beizubringen. Bei einer zufälligen Begegnung lässt sich Nina auf einen Flirt mit Viktor, dem Hockeytrainer ihres Sohnes ein, und geht alleine mit zu ihm nach Hause. Eine Entscheidung mit schwerwiegenden Folgen. Nina wird beinahe von ihm vergewaltigt, wehrt sich und tötet Viktor dabei. Paul ist den beiden gefolgt und wird Zeuge des Unglücks, was eine Notwehrsituation unglaubwürdig macht. Aufgewühlt fahren die beiden nach Hause, ohne die Polizei zu verständigen.
+______
+
+TXT:
+die ehe von nina und paul ist am ende. sie warten nur noch auf eine gelegenheit, es ihrem sohn tim beizubringen. bei einer zufälligen begegnung lässt sich nina auf einen flirt mit viktor, dem hockeytrainer ihres sohnes ein, und geht alleine mit zu ihm nach hause. eine entscheidung mit schwerwiegenden folgen. nina wird beinahe von ihm vergewaltigt, wehrt sich und tötet viktor dabei. paul ist den beiden gefolgt und wird zeuge des unglücks, was eine notwehrsituation unglaubwürdig macht. aufgewühlt fahren die beiden nach hause, ohne die polizei zu verständigen.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.5000
+txt_year: 2020
+nfo_year: 2022
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Bundesrepublik Deutschland 2020
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

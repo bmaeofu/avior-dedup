@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Ohne Dich</title>
+  <originaltitle>Ohne Dich</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.600000</value>
+      <votes>133</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>3.550000</value>
+      <votes>10</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Martina und Ralf sind ein echtes Traumpaar: Glücklich wie am ersten Tag, betreiben sie in Köln ein gut gehendes Restaurant. Während eines romantischen Urlaubs an der französischen Atlantikküste finden sie Erholung vom alltäglichen Stress zwischen Küche und Gastraum. Alles scheint perfekt, bis Ralf eines Tages nicht mehr von einem Segelausflug zurückkehrt. Die Polizei geht von einem Unfall aus, bei dem er ins Meer stürzte. Doch Martina kann nicht glauben, dass Ralf tot ist. Auf eigene Faust begibt sie sich auf die Suche nach ihm...</plot>
+  <tagline />
+  <runtime>0</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/cXKm9wtDu6XACo1SmVvyMSV82Q4.jpg">https://image.tmdb.org/t/p/original/cXKm9wtDu6XACo1SmVvyMSV82Q4.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/zzxzrlAHxdixBMi2TcY5QpmxjTj.jpg">https://image.tmdb.org/t/p/original/zzxzrlAHxdixBMi2TcY5QpmxjTj.jpg</thumb>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt3084336</id>
+  <uniqueid type="imdb" default="true">tt3084336</uniqueid>
+  <uniqueid type="tmdb">247383</uniqueid>
+  <genre>Drama</genre>
+  <genre>Thriller</genre>
+  <country>Germany</country>
+  <credits>Ulli Stephan</credits>
+  <director>Florian Baxmeyer</director>
+  <premiered>2014-01-02</premiered>
+  <year>2014</year>
+  <status />
+  <code />
+  <aired />
+  <studio>ARD</studio>
+  <trailer />
+  <actor>
+    <name>Stefanie Stappenbeck</name>
+    <role>Martina</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/kR1kSuVp82L3TC8HoqTWM3TMkbC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Andreas Pietschmann</name>
+    <role>Ralf</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/2eXCr0GfkjVRbPgMacZlR8fMjYL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Oliver Mommsen</name>
+    <role>Johannes</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/a8mAZdiAGIIVqMZpY22PHPXn0bV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Renate Krößner</name>
+    <role>Martinas Mutter</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/A0me7L0bry9O37qe7PiC4nQbfiE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stephan Grossmann</name>
+    <role>Andreas</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/ei3hTQZWC9W4nUa8AZ7NVkg89O9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Elmira Rafizadeh</name>
+    <role>Hülya</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/908EJElkYnar8lMoY1ChfUzp9VQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jan Niklas Berg</name>
+    <role>Oskar</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/8SATIqT0Spb20nA7yiz3EB4U9jg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Katja Danowski</name>
+    <role>Clara</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/xHoLGgIa2aJwlcVufc44yj56dlv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David C. Bunners</name>
+    <role>Christian</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/oNtAC4qYkyRVynXJAU0x2yYYn0t.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alex Tondowski</name>
+    <role>Léger</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/jJMUi7MoTwgaCVLxwDPIT0cW2wf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mathias Eysen</name>
+    <role>alter Mann</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/xngH4AgLLmGeGDgBI3klHmF0RZd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Murali Perumal</name>
+    <role>Dr. Lorenzo</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/43qAv6ZB48UUr2lBlRQ7IlCjS0J.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nolwenn Korbell</name>
+    <role>Landlady</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/xlGRkRB7PVzz65RGUDG7IgEJlEV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Micki Bertling</name>
+    <role>Aushilfskoch</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/pOqH6D3DOhjGX6hcgejYowb2dPC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thomas Eickhoff</name>
+    <role>Restaurantgast</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jonas Baeck</name>
+    <role>Hülyas Freund</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/tpxfg55YJ0hVjzf41Wc9VvvSCwT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dagmar Sachse</name>
+    <role>Aushilfsköchin</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/ltjBib2sCdG2XpVrIrwVNkwkWDV.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-12-28 23:10:15</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

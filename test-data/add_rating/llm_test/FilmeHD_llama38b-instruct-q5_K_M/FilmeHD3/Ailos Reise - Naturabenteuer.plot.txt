@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:20 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Für ein kleines Rentier wie Ailo ist die Welt ein großes Abenteuer! Geboren in der wilden und majestätischen Natur Lapplands, muss Ailo zusammen mit seiner Herde eine gefährliche Reise durch die gefrorene Taiga, vorbei an imposanten Fjorden und unwegsamen Bergen antreten, die ein ganzes Jahr dauern wird. Jeder neue Tag bringt für Ailo Überraschungen, aber auch Gefahren: Er trifft auf Polarfüchse, Lemminge, Adler, Wölfe, Eichhörnchen und Hermeline – harmlose Tiere und solche, vor denen sich ein kleines Rentier in Acht nehmen sollte. An der Seite seiner Mutter lernt Ailo zu überleben und wächst auf der Wanderung seiner Herde durchs wilde Lappland zu einem großen Rentier heran.
+______
+
+TXT:
+tierfilm, finnland / frankreich 2019|das kleine rentier ailo kommt inmitten der rauen natur lapplands zur welt. gemeinsam mit seiner mutter muss es sich auf eine große und gefährliche reise begeben, um seine herde wiederzufinden.||jeder tag bringt neue überraschungen für ailo, aber auch gefahren. er trifft auf polarfüchse, wölfe und allerhand weitere tiere. an der seite seiner mutter lernt er, zu überleben, und wächst auf der einjährigen wanderung allmählich zu einem großen rentier heran.|darsteller:|erzählerin - anke engelke|hd-produktion||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:13.5000
+txt_year: 2019
+nfo_year: 2018
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Tierfilm, Finnland / Frankreich 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:finland, france

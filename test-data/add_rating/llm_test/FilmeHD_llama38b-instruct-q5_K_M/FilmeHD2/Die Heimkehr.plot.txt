@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:42 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+August Staudenmeyer returns after thirty years absence as a wealthy man in his hometown Gerbersau. First, the successful businessman is received with open arms. But when he stands up for the outlawed widow Katharina Entriss, he gets sidelined. August realizes that the narrow-mindedness of the Gerbersauer has by no means changed. Richer for an experience and a love, he leaves home a second time.
+______
+
+TXT:
+august staudenmeyer kehrt nach dreißig jahren abwesenheit als wohlhabender mann in seine heimatstadt gerbersau zurück. zunächst wird der erfolgreiche geschäftsmann mit offenen armen aufgenommen. doch als er sich für die im ort geächtete witwe katharina entriß einsetzt, gerät er ins abseits. august erkennt, dass sich die engstirnigkeit der gerbersauer keineswegs verändert hat. um eine erfahrung und um eine liebe reicher, verlässt er die heimat ein zweites mal.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.5000
+txt_year: 2012
+nfo_year: 2012
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2012
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

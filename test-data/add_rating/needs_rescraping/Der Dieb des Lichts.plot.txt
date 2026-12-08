@@ -1,0 +1,18 @@
+Datum: 2026-04-27 16:48:44 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+Svet-Ake lebt in einem kleinen kirgisischen Dorf und ist dort sehr beliebt, denn der Elektriker mit Herz lässt auch schon mal den Stromzähler des einen oder anderen Nachbarn rückwärts laufen, um dessen Geldbeutel etwas zu schonen. Bald werden seine illegalen Machenschaften jedoch publik und er verliert seinen Posten. Ungeachtet dessen will Svet-Ake jetzt aber seine Vision eines Windparks verwirklichen, der dem Dorf endlich die verdiente, absolute Elektro-Unabhängigkeit bringen und das Leben dort wieder lebenswert machen soll.
+______
+
+TXT:
+assan, der von seinen mitmenschen bezeichnenderweise svet-ake, herr licht, genannt wird, ist der elektriker eines kleinen dorfes in der kirgisischen steppe. der familienvater hat es sich zur aufgabe gemacht, den kleinen leuten zu helfen, für die sich der lokale energiekonzern wenig interessiert. als dieser eines tages auf svet-akes ambitioniertes windenergieprojekt aufmerksam wird, glaubt der einfache mann vom lande es endlich geschafft zu haben. doch gutherzigkeit wird in einem land, das in vetternwirtschaft und korruption unterzugehen droht, nicht automatisch belohnt.|produziert in hd|
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:12.0000
+txt_year: 2010
+nfo_year: 2011
+year_diff: 1.0

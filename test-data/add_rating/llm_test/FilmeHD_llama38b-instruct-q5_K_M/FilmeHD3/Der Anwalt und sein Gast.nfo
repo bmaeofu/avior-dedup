@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Der Anwalt und sein Gast</title>
+  <originaltitle>Der Anwalt und sein Gast</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>4.800000</value>
+      <votes>4</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>6.800000</value>
+      <votes>62</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>Karmann soll drei Frauen ermordet haben. Trotzdem holt ihn Anwalt Weller aus der Haft und nimmt ihn sogar zuhause auf. Während Karmann Wellers Frau  für sich einnimmt, reift im Anwalt die Gewissheit, dass sein Mandant tatsächlich ein Mörder ist.</plot>
+  <tagline />
+  <runtime />
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/tg8w8dLVYFzGLFPLfK7gUuPBMtO.jpg">https://image.tmdb.org/t/p/original/tg8w8dLVYFzGLFPLfK7gUuPBMtO.jpg</thumb>
+  <mpaa />
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/95buUpCrtx5E0JJjeTuqTIFEScS.jpg">https://image.tmdb.org/t/p/original/95buUpCrtx5E0JJjeTuqTIFEScS.jpg</thumb>
+  </fanart>
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">439292</uniqueid>
+  <uniqueid type="imdb">tt0360372</uniqueid>
+  <premiered>2003-01-29</premiered>
+  <year>2003</year>
+  <genre>Drama</genre>
+  <genre>Thriller</genre>
+  <credits>Jörg von Schlebrügge</credits>
+  <credits>Torsten C. Fischer</credits>
+  <credits>Jörg von Schlebrügge</credits>
+  <credits>Jörg von Schlebrügge</credits>
+  <credits>Jörg von Schlebrügge</credits>
+  <director>Torsten C. Fischer</director>
+  <status />
+  <code />
+  <aired />
+  <studio />
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Heino Ferch</name>
+    <role>Anwalt Weller</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/orqYafNbzIezRcRDSE8gdxOUGqk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Götz George</name>
+    <role>Frank Karmann</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/jGnP1ErwHBMobS0yltcpBrNKa2O.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Claudia Michelsen</name>
+    <role>Katja Weller</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/fsXA7ysKZ00Re2d6qZqrIuREf5J.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Fabio Beyer</name>
+    <role>Daniel Weller</role>
+    <order>3</order>
+  </actor>
+  <actor>
+    <name>Julia Jäger</name>
+    <role>Staatsanwältin</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/2XzL2aVhY0oIMRTcemlj9NTJNxW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marie Zielcke</name>
+    <role>Juliette</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/4aDDPKGNlSRjAUPGrgKRvXZqQ9c.jpg</thumb>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

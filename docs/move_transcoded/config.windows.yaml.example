@@ -1,0 +1,43 @@
+# move_transcoded — Windows/UNC CLI-Konfiguration (Beispiel)
+#
+# Diese Datei ist für lokale CLI-Aufrufe gedacht (z. B. via VS Code), bei denen
+# die Container-config.yaml (POSIX-Pfade wie /media) nicht greift. Kopiere sie
+# nach config.windows.yaml und passe die Pfade an dein Netzwerk an. NICHT die
+# Container-config.yaml im Repo überschreiben — die behält die POSIX-Pfade.
+#
+# Aufruf:  python -m move_transcoded --config config.windows.yaml
+media_root: "\\\\192.168.178.75\\media"
+source_dirs:
+  hd720: "transcoded\\HD720"
+  hd1080: "transcoded\\HD1080"
+  sd: "transcoded\\SD"
+active_sources: ["hd720"]
+searches_xml: "C:\\repos\\DVBviewer_config\\searches.xml"
+genres:
+  krimi: "KrimiHD"
+  serien: "SerienHD"
+  filme: "FilmeHD\\FilmeHD7"
+  dok: "DokHD"
+  musik: "MusikvideosHD"
+  unterhaltung: "Unterhaltung, Kabarret & Comedy"
+log_file: "transfer.log"
+plan_file: "moveplan.txt"
+undo_file: "undo.txt"
+organize_dirs: ["KrimiHD", "SerienHD", "DokHD"]
+series_genre_overrides:
+  "die 2010er - jahrzehnt der illusionen": "dok"
+  "zora kocht's einfach": "dok"
+krimi_series_keywords: ["tatort", "soko", "kommissar", "polizeiruf", "krimi", "mord", "detektiv", "ermittler", "verbrechen", "inspector", "police"]
+dok_series_keywords: ["terra", "quarks", "geo", "planet", "universum", "natur", "wildnis", "ozean", "traum", "garten", "abenteuer", "expedition", "wissen", "reportage", "welt der", "erlebnis", "schätze", "nordstory", "mythen", "faszination", "wunder", "frontmen", "puls", "stille wasser", "konquistadoren", "wanderparadies", "kesslers", "schnittgut", "mit offenen karten", "geschichte der", "spiele der welt", "momente der geschichte", "arktis", "eisige welten"]
+musik_series_keywords: ["jazz", "bigband", "orchester", "orchestra", "konzert", "jazztage", "philharmon", "symphonie", "sinfonie", "rockpalast", "livekonzert"]
+musik_composers: ["bach", "beethoven", "mozart", "schubert", "chopin", "brahms", "haydn", "schumann", "liszt", "debussy", "ravel", "tschaikowsky", "händel", "vivaldi", "mendelssohn", "wagner", "mahler", "bruckner", "strawinsky", "bartok", "rachmaninow", "scarlatti", "telemann", "purcell", "grieg", "goldberg", "variationen"]
+flat_series_genres: ["musik"]
+pool_min_occurrences: 2
+excluded_genres: ["filme", "unterhaltung"]
+# NOTE: the four rule maps (epg_genre_rules, filename_keyword_rules,
+# title_genre_rules, description_genre_rules) are intentionally OMITTED here.
+# Omitting them makes the code use its built-in defaults (the full vocabulary
+# harvested from the legacy script). Writing them as empty lists (`krimi: []`)
+# would OVERRIDE and thereby disable that vocabulary — only do that if you
+# really want those rules off. For a complete, explicit copy use `config.yaml`
+# as the starting point instead of this template.

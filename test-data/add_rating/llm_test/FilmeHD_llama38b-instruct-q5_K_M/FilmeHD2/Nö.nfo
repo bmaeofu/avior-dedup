@@ -1,0 +1,166 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Nö</title>
+  <originaltitle>Nö</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10" default="true">
+      <value>5.900000</value>
+      <votes>12</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Dina und Michael, er Arzt, sie Schauspielerin, sind eigentlich glücklich in ihrer Beziehung, bis Michael beginnt, laut über eine Trennung nachzudenken. Die Frage „Könnten wir nicht glücklicher sein als in dieser Konstellation?“ steht im Raum. Aber Dina sagt: „Nö.“ In fünfzehn Situationen und über sieben Jahre hinweg begleiten wir das Paar, wie es sich durchs Leben laviert und dabei versucht, die Liebe nicht aus den Augen zu verlieren. Wie es versucht, den eigenen Eltern gerecht zu werden, im Beruf nicht unterzugehen und selbst gute Eltern zu sein.</plot>
+  <tagline />
+  <runtime>110</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/v2Poz2bYE3wsdUBY7No1cnE2knF.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/gBDhsM1Dd1QeV3SzB3vA0xYx6Ru.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/jy4K74rjwfMy8fHW3pvObHYr1YR.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/gNq72qLtQdEMPXR4pXvCG0pzYfV.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/4h8jX6NdiP8ESzNQpp9wa0p18XL.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/7gmUNw7ds5cpFZ0MaPmABGRWdzI.jpg</thumb>
+  <fanart>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/gNq72qLtQdEMPXR4pXvCG0pzYfV.jpg">https://image.tmdb.org/t/p/original/gNq72qLtQdEMPXR4pXvCG0pzYfV.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/4h8jX6NdiP8ESzNQpp9wa0p18XL.jpg">https://image.tmdb.org/t/p/original/4h8jX6NdiP8ESzNQpp9wa0p18XL.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/7gmUNw7ds5cpFZ0MaPmABGRWdzI.jpg">https://image.tmdb.org/t/p/original/7gmUNw7ds5cpFZ0MaPmABGRWdzI.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>567927</id>
+  <uniqueid type="imdb">tt9409660</uniqueid>
+  <uniqueid type="tmdb" default="true">567927</uniqueid>
+  <genre>Drama</genre>
+  <genre>Komödie</genre>
+  <country>Germany</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Dietrich Brüggemann</credits>
+  <credits>Anna Brüggemann</credits>
+  <director>Dietrich Brüggemann</director>
+  <premiered>2021-09-30</premiered>
+  <year>2021</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Flare Film</studio>
+  <trailer>plugin://plugin.video.youtube/play/?video_id=ZLHSUZrstL0</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6615</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Anna Brüggemann</name>
+    <role>Dina</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/6H244UMDqShks2eokCOPrMDkOSf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alexander Khuon</name>
+    <role>Michael</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/taAAHpX4XT9giqqEheftvMuoE5j.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Monika Anna Wojtyllo</name>
+    <role>Dental Assistant</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/8mt7JgZNdYowoxb05ibm7vGLE0y.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rike Eckermann</name>
+    <role />
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/qJTPSWFFsNOkfCtKg34sYQl7u0G.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mark Waschke</name>
+    <role />
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/3oj00IFsIcWjcCCfwsFAnxFzssP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hanns Zischler</name>
+    <role>Joachim</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/5O4Dum1OuKI4RMB24xjACkL22iA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rüdiger Vogler</name>
+    <role>Patient at the operation</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/8q5HOiqdWC2Y23IHjnOnsTeUBX8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Petra Schmidt-Schaller</name>
+    <role>Henriette</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/ezOqrbTM4747vnHTn5vJZw6MYct.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Andreas Döhler</name>
+    <role>Mathias</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/ie0EpjPa9bZvaqNJKR21xKjs4hf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Isolde Barth</name>
+    <role>Gertrud</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/nYUvJewwKevpDp7ho3kRMSTUZip.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dulcie Smart</name>
+    <role>Hannah Garson</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/7ALwnkTE4ufV40jYQwG3nd1IoY0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Toby Ashraf</name>
+    <role>Thomas</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/v0NIXx8FFw8NSDvQemmfSKAqTHf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stefanie Ren</name>
+    <role>Antonia</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/czUBk2wHHz7FSenh4n7I3VMrY1O.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-27 18:43:01</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <videostatus>shorter:00:04:44</videostatus>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

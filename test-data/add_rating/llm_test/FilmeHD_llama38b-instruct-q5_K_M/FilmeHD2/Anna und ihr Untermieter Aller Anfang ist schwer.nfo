@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title />
+  <originaltitle>Anna und ihr Untermieter: Aller Anfang ist schwer</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.600000</value>
+      <votes>20</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>"Agreeing with the imperfect makes life easier," says Anna. And some things are imperfect when she suddenly finds herself without a job in her early 60s. After all, the spirited hobby gardener now has more time for her granddaughter Nele and her volunteer work in telephone counseling.In order to make ends meet financially, Anna advertises the former nursery of her sin...</outline>
+  <plot>Dass Gegensätze einander nicht zwangsläufig anziehen, sondern sich erst im Ernstfall ergänzen - das macht die besondere Chemie der beiden Protagonisten in "Anna und ihr Untermieter - Aller Anfang ist schwer" aus.</plot>
+  <tagline />
+  <runtime>88</runtime>
+  <mpaa />
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/pknrUz1DpyCiRgdEB9QNB2z9gko.jpg">https://image.tmdb.org/t/p/original/pknrUz1DpyCiRgdEB9QNB2z9gko.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/gJpuB7tF2jqEl7jzrDniORfbW0g.jpg">https://image.tmdb.org/t/p/original/gJpuB7tF2jqEl7jzrDniORfbW0g.jpg</thumb>
+  </fanart>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt10913654</id>
+  <uniqueid type="imdb" default="true">tt10913654</uniqueid>
+  <uniqueid type="tmdb">751498</uniqueid>
+  <genre>Comedy</genre>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <credits>Martin Rauhaus</credits>
+  <director>Ralf Huettner</director>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5281</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Nora Huetz</name>
+    <role>Marie</role>
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNWJlNmUxZTItNTBjNi00MTVkLTg2ZmYtOWQ4MzFkYjNmZjQ0XkEyXkFqcGdeQXVyMTA2NjY2NzQ0._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Katerina Jacob</name>
+    <role>Anna Welsendorf</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZTVmMTdhZGEtZGM2MC00MWQwLTk2NDItYWU2YmUxOGRjNmFkXkEyXkFqcGdeQXVyNTM3MDMyMDQ@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Enno Kalisch</name>
+    <role>Herr Gödeke</role>
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjRlODI4ODItOGM4Mi00YTVjLWE1MTAtM2EwMDRjMjBlMDliXkEyXkFqcGdeQXVyMTI2Njg3MzI0._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Murali Perumal</name>
+    <role>Jeff</role>
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNThiZmUzNmQtZGU3NS00N2FjLWJlOTMtNWE4ZmJlOGI4ZGU3XkEyXkFqcGdeQXVyMjQwMDg0Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Camilla Renschke</name>
+    <role>Ilona Kurtz</role>
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMzI5MzA5NTgtZmMyMi00MDI5LTkxZDctMTViZTBlZDM5MDNhXkEyXkFqcGdeQXVyNjQ5NzI0MDA@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Katharina Schlothauer</name>
+    <role>Karin Welsendorf</role>
+    <order>5</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMzEzYmNmZDgtYjgxZi00OGI5LTg3NTgtZWNhY2RkYjE2MDU5XkEyXkFqcGdeQXVyNDg3NjMzOTI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sabine Barth</name>
+    <role>Telefonseelsorge</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Luana Bellinghausen</name>
+    <role>Rezeptionistin</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nikolaus Benda</name>
+    <role>Frederic</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Andreas Birkner</name>
+    <role>Michael Kurtz</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mareile Blendl</name>
+    <role>Vorzimmerdame</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dominik Buch</name>
+    <role>Tobias</role>
+    <order>11</order>
+    <thumb>http://image.tmdb.org/t/p/original/lE5RMBWGZlMBOdzJIfMK1PJQnUI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maxime Diemer</name>
+    <role>Nele Welsendorf</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Max Herbrechter</name>
+    <role>Klaus</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/2382bAd6P62X1YRBlgXxB9RF2nq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ernst Stötzner</name>
+    <role>Werner Kurtz</role>
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/zZ7oEIbgoonsDIYuTxZ4HK2weJY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Amorn Surangkanjanajai</name>
+    <role>Rezeptionist Somchai</role>
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kerstin Thielemann</name>
+    <role>Frau Glubowski</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Berit Vander</name>
+    <role>Saskia</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Rainer Will</name>
+    <role>Professor Halversen</role>
+    <order>24</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Christian Skibinski</name>
+    <role>Fahrradfahrer</role>
+    <order>25</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-10-10 23:56:08</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

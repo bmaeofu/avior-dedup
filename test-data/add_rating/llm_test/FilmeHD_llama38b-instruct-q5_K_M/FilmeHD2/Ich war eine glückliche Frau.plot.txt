@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:11 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Seit Frau Blok an Demenz leidet, verlässt sie kaum noch das Haus und verbringt ihren Tag zumeist damit, das Familienglück der Nachbarn zu beobachten: Eva, ihr Mann und deren zwei halbwüchsige Kinder führen nach dem Einzug ins Haus nebenan ein harmonisches Familienleben und Frau Blok nimmt daran großen emotionalen Anteil. Ihr gesundheitlicher Zustand verbessert sich in der Folge zusehends. Doch aufgrund ihrer guten Beobachtungsgabe bemerkt sie eines Tages auch als Erste feine Anzeichen dafür, dass das Familienglück ins Wanken gerät. Herr Blok, der feststellt, dass es nun auch seiner Frau sehr viel schlechter geht, beschließt daraufhin, in das Geschehen einzugreifen – mit fatalen Konsequenzen für beide Familien…
+______
+
+TXT:
+als eva mit ihrem mann und den zwei kindern in ihr neues, wunderschönes haus einzieht, ist alles in ordnung. die liebe und das leben scheinen leicht und die zukunft wunderbar. im gegenüberliegenden haus wohnt das ältere ehepaar blok. frau blok ist krank und verlässt kaum das haus. mit freundlichem interesse verfolgt sie den einzug der familie und das weitere kommen und gehen. sie freut sich über das glück der jungen frau mit ihrer familie. frau blok geht es in der folge von tag zu tag besser, bis sie eines tages feine zeichen bemerkt, die das unglück gegenüber ankündigen.||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 2017
+nfo_year: 2017
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2017
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

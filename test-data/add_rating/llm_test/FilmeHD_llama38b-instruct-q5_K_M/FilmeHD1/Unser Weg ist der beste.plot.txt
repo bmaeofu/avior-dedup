@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:58 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+In a vacation camp somewhere in the French country, 1960. Marc et Philippe are two of the counsellors. Marc is very virile, while Philippe is more reserved. A night, Marc surprises Philippe dressed and made-up like a woman. From now on, he will keep on humiliating Philippe...
+______
+
+TXT:
+sommer, 1960: marc und philippe arbeiten als betreuer in einem ferienlager in der auvergne. die beiden jungen männer sind völlig unterschiedliche persönlichkeiten. als der offensive marc zufällig philippes heimliche homosexuelle neigung entdeckt, gibt ihm das die möglichkeit, den stillen jungen mann zu drangsalieren ?||produziert in hd|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:14.5000
+txt_year: 1975
+nfo_year: 1976
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 1975 (La meilleure façon de marcher) - Filmreihe: Ein Abend mit Patrick Dewaere
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

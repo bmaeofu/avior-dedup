@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:20 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+1195: Sir Henry von Nottingham kehrt mit dem deutschen Ritter von Wattenberg, einem Gesandten des Kaisers Heinrich VI., von den Kreuzzügen nach England zurück. Zusammen mit dem Gesandten überbringt er dem Bruder des Königs, Prinz John die Nachricht, dass Richard Löwenherz in Österreich gefangen genommen wurde und nur gegen ein hohes Lösegeld freigelassen wird. Beide merken, dass Johns Freude über die Nachricht, dass sein Bruder Löwenherz noch lebt, nur gekünstelt ist und glauben nicht so recht seinen Lösegeldzusagen, so verlassen sie mit gemischten Gefühlen und Höflichkeitsfloskeln den Vizekönig. Henry beschließt, sich der Sache selber anzunehmen, was er auch von Wattenberg zusichert...
+______
+
+TXT:
+man schreibt das jahr 1192. johann ohneland bemächtigt sich des englischen throns, denn er hält den rechtmäßigen herrscher, seinen bruder richard löwenherz, für tot. als er erfährt, dass dieser im kerker des deutschen kaisers schmachtet und gegen ein hohes lösegeld wieder freigekauft werden kann, weigert er sich zu zahlen und befiehlt, die überbringer der botschaft, unter ihnen sir henry von nottingham, zu ermorden.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.0000
+txt_year: 1970
+nfo_year: 1971
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Italien/Spanien/Frankreich 1970 (L'arciere di Sherwood/L'arciere di fuoco)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france, italy, spain

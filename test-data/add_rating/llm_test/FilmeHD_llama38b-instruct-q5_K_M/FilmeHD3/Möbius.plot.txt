@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:22 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+There's a conspiracy about a space shuttle. An agent infiltrates to a software company to prevent leaks through space shuttles computer system.
+______
+
+TXT:
+die programme der nasa sollen mit computerviren infiziert werden, weil ein skrupelloser us-senator sich von einem raumfahrtzwischenfall vorteile für seine präsidentschaftskandidatur verspricht. eine unerfahrene cia-agentin, die in diesem bösen spiel als marionette missbraucht wird, merkt (fast) zu spät, dass der eigene chef in das komplott verstrickt ist. als sie versucht, die katastrophe zu verhindern, gerät sie in höchste lebensgefahr.
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.7500
+txt_year: 1996
+nfo_year: 1997
+year_diff: 1.0
+file_type: log
+recognized_meta_line: Thriller USA/1996
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america

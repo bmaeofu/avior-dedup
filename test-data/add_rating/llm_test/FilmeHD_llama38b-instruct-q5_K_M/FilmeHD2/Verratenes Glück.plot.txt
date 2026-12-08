@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:54 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Setting out on her own, 25-year-old Alice visits several apartments with the help of real estate agent Julien, a married man with children. They soon fall in love. Around the same time, Alice takes work at Julien's wife Marie's tea shop. Charmed by the interest Alice shows in her, Marie lets her guard down and starts confiding in her. In return, Alice, tells Marie about her affair with a married man. Things come to a head when Julien has a car accident and the affair is exposed.
+______
+
+TXT:
+ein ehebruch, drei erzählperspektiven: die junge, unbefangene illustratorin alice verliebt sich während ihrer wohnungssuche in paris in den immobilienmakler julien. doch julien ist scheinbar glücklich verheiratet mit marie, die auch die mutter seines jugendlichen sohnes mathias ist. trotzdem beginnt julien nach kurzem zögern eine leidenschaftliche affäre mit alice. marie lernt alice alias "lilli" in ihrem tee-salon kennen und stellt die junge frau ahnungslos als aushilfe ein. als julien einen schweren autounfall hat und ins krankenhaus kommt, erfährt marie von der affäre ihres mannes.|
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.5000
+txt_year: 2017
+nfo_year: 2018
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Frankreich 2017
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

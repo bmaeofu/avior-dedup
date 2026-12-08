@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Blindgänger</title>
+  <originaltitle>Blindgänger</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10" default="true">
+      <value>4.300000</value>
+      <votes>6</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>In der Mitte von Hamburg führt der Fund eines Blindgängers aus dem Zweiten Weltkrieg nicht nur zu einer weitreichenden Evakuierung, sondern auch zu einem zwischenmenschlichen Ausnahmezustand. Während die Bewohner ihre lang verdrängten Ängste und Traumata konfrontieren müssen, entwickeln sich inmitten des Chaos unvorhergesehene Verbindungen.</plot>
+  <tagline />
+  <runtime>95</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/aoBwNRnAe34B24Tn9DVeq1I9Lnh.jpg">https://image.tmdb.org/t/p/original/aoBwNRnAe34B24Tn9DVeq1I9Lnh.jpg</thumb>
+  <mpaa />
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/jxXibjyLghVYYqKk6dY7mjURQtk.jpg">https://image.tmdb.org/t/p/original/jxXibjyLghVYYqKk6dY7mjURQtk.jpg</thumb>
+  </fanart>
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">1080005</uniqueid>
+  <uniqueid type="imdb">tt33666277</uniqueid>
+  <premiered>2025-05-29</premiered>
+  <year>2025</year>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <country>Switzerland</country>
+  <credits>Kerstin Polte</credits>
+  <director>Kerstin Polte</director>
+  <status />
+  <code />
+  <aired />
+  <studio>Tamtam Film</studio>
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Anne Ratte-Polle</name>
+    <role>Lane Petersen</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/urX3hisdzUOs4eBEvLeiEY5uDRh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Haley Louise Jones</name>
+    <role>Ava Shabani</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/zWcFsmBJTe0oRh2BMNiAoVqhusA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bernhard Schütz</name>
+    <role>Otto Bismarck</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/h3sRpqPmAHkcG5ifYfiRvArEV46.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Claudia Michelsen</name>
+    <role>Hanne Bismarck</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/fsXA7ysKZ00Re2d6qZqrIuREf5J.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Daniel Sträßer</name>
+    <role>Ben Glaser</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/A9rteZIfPVYrppRWSJmksPqcool.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Karl Markovics</name>
+    <role>Viktor Knigge</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/gQrQLzFze9rPz40kkr1RWuqLAJN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lukas Alexander von Horbatschewsky</name>
+    <role>William Herbst</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/o8pCEJdX8TarmVUDJdffiLftoLv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Barbara Nüsse</name>
+    <role>Margit Petersen</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/zE76X5f1akHFVqkSLkXwE66BXvH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thelma Buabeng</name>
+    <role>Daniela Reiter</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/rUzUb7bNQevVIa70ywoB6Pwc44T.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ramin Yazdani</name>
+    <role>Nika Shabani</role>
+    <order>9</order>
+  </actor>
+  <actor>
+    <name>Genet Zegay</name>
+    <role>Christine</role>
+    <order>10</order>
+  </actor>
+  <actor>
+    <name>Enrique Fiß</name>
+    <role>Philipp</role>
+    <order>11</order>
+    <thumb>http://image.tmdb.org/t/p/original/dryp5wFWSm8zvLHl1pMkLPRmd48.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bineta Hansen</name>
+    <role>Sara</role>
+    <order>12</order>
+  </actor>
+  <actor>
+    <name>Freya Trampert</name>
+    <role>Nina</role>
+    <order>13</order>
+  </actor>
+  <actor>
+    <name>Jing Xiang</name>
+    <role>Conny Zhang</role>
+    <order>14</order>
+    <thumb>http://image.tmdb.org/t/p/original/ih1Y8XyGQkDqhb8QNBRtznvxy2B.jpg</thumb>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+  <ratings_updated>2026-10-13</ratings_updated>
+</movie>

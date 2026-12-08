@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Diamante - Fussballgott</title>
+  <originaltitle>Diamante - Fussballgott</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.100000</value>
+      <votes>20</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>4.500000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Die unglaubliche Geschichte des Fußballers Rudi Varda. Varda galt Mitte der 1970er Jahre als Ausnahmetalent, kam jedoch nie über den Status eines Zweitligaspielers hinaus und verschwand 1982 nach zahlreichen Eskapaden  von der Bildfläche. Nun hat Vardas Bruder Ferdi, Platzwart in Rübenach bei Koblenz, Hinweise erhalten, dass Rudi am anderen Ende der Welt, in Brasilien, unter dem Spitznamen „Diamante“ die Fans begeisterte und dort bis heute als „Magico“, als Ballzauberer, verehrt wird. Eine fußballerische Sensation und eine persönliche Wende. Jahrzehnte nachdem sich die Brüder entzweit hatten, ist Ferdi nun gewillt, Rudis Odyssee vom Rübenacher Ascheplatz ins Maracana-Stadion von Rio nachzuvollziehen – und seinen Bruder wiederzufinden …</plot>
+  <tagline />
+  <runtime>96</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/6JQ4cxqHyuPZyrdvmryxTPl4EyD.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/4UF45GW95gPUdXaRj71b5Eu0iz8.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/zqv188qZXUppPCAH1l6y2r4f3bJ.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/c5yGNQYz6SIlAuR9AoQDNMmfWNK.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/u4B7dEgXnr0wtHOoEjn4FKaOqyG.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/79pYJIe4kS5pEK8tw4YEKjWVSqA.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/tKnLUVEMK1PQtZvKUW8ohrbDMK4.jpg</thumb>
+  <fanart>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/4UF45GW95gPUdXaRj71b5Eu0iz8.jpg">https://image.tmdb.org/t/p/original/4UF45GW95gPUdXaRj71b5Eu0iz8.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/zqv188qZXUppPCAH1l6y2r4f3bJ.jpg">https://image.tmdb.org/t/p/original/zqv188qZXUppPCAH1l6y2r4f3bJ.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/c5yGNQYz6SIlAuR9AoQDNMmfWNK.jpg">https://image.tmdb.org/t/p/original/c5yGNQYz6SIlAuR9AoQDNMmfWNK.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/u4B7dEgXnr0wtHOoEjn4FKaOqyG.jpg">https://image.tmdb.org/t/p/original/u4B7dEgXnr0wtHOoEjn4FKaOqyG.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/79pYJIe4kS5pEK8tw4YEKjWVSqA.jpg">https://image.tmdb.org/t/p/original/79pYJIe4kS5pEK8tw4YEKjWVSqA.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/tKnLUVEMK1PQtZvKUW8ohrbDMK4.jpg">https://image.tmdb.org/t/p/original/tKnLUVEMK1PQtZvKUW8ohrbDMK4.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>1134505</id>
+  <uniqueid type="imdb">tt21980526</uniqueid>
+  <uniqueid type="tmdb" default="true">1134505</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <director>Karin Berghammer</director>
+  <director>Georg Nonnenmacher</director>
+  <director>Ingo Haeb</director>
+  <premiered>2023-10-19</premiered>
+  <year>2023</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Cine Global Filmverleih</studio>
+  <trailer>plugin://plugin.video.youtube/play/?video_id=l9FB5-qMYa4</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5805</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Gerd Dahlheimer</name>
+    <role>Ferdi Varda</role>
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Toni Polster</name>
+    <role>Self</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Guido Buchwald</name>
+    <role>Self</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Rudi Gutendorf</name>
+    <role>Self (archive)</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Erich Ribbeck</name>
+    <role>Self</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Johannes Linßen</name>
+    <role>Self</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Claudia Neumann</name>
+    <role>Self</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/uN6g48FzwkaVBYTMtx6zFTORBuX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Reiner Calmund</name>
+    <role>Self</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/xAOxwW4pOcmAuPTS5WQldazpu86.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gerhart Baum</name>
+    <role>Self</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/kS9Z8tSkCITq7YmhKqROKaZIyUx.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2025-08-02 01:40:24</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>14.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

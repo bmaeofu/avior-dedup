@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:24 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der elfjährige Ben zieht mit seinen Eltern in eine neue Stadt und ist an seiner Schule der Außenseiter. Im zwölfjährigen Tariq aus Syrien findet er schließlich einen engen Freund.
+______
+
+TXT:
+da sein dorf einem braunkohletagebau weichen soll, müssen ben und seine familie umziehen. in der neuen schule ist er nun der außenseiter. auch im neuen fußballverein läuft es nicht wie erhofft. zu allem überfluss gibt es einen weiteren neuen an der schule: tariq, ein flüchtling aus syrien, der ben auf dem fußballplatz konkurrenz macht.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 2019
+nfo_year: 2019
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

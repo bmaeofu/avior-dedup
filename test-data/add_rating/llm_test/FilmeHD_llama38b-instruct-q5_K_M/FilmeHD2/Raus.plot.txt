@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:54 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Glockes Plan war ganz einfach. Den SUV des Zuhälters Hermann anzünden, zum Internetstar zu werden und Lena zu beeindrucken. Stattdessen fällt er während seiner großen Rede in ein Dixie-Klo und wird zum Internetfail. Spontan folgt er dem Internetaufruf, den in den Bergen lebenden Aussteiger Friedrich zu suchen und zusammen macht er sich mit Judith, Steffi, Elias und Paule auf den Weg. Der Plan funktioniert. Ohne Internet und Smartphones ist der Ausflug für jeden ein Neuanfang. Das Abenteuer bringt die fünf Jugendlichen näher. Doch genauso wie Glocke seinen Internetfail nicht erzählt, haben alle Geheimnisse, die die fünf während der Wanderung durch den Harz an ihre Grenzen bringen.
+______
+
+TXT:
+'unsere welt ist am arsch, weil die falschen am drücker sind!' das ist glockes sicht auf die dinge. zumindest im moment. vielleicht auch ein wenig, weil er selbst ganz und gar nicht am drücker ist. er versucht sich als aktivist - gegen kapitalismus, gegen ungerechtigkeit in der welt, für naturschutz und gegen tierversuche. doch im grunde geht es ihm vor allem darum, ein mädchen zu beeindrucken. zum beispiel, als er einen protzigen luxuswagen anzündet... leider wird glocke dabei erwischt und gefilmt. er kann fliehen, aber die bilder seiner missglückten heldentat gehen sofort durchs netz.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:13.5000
+txt_year: 2017
+nfo_year: 2019
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2017
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

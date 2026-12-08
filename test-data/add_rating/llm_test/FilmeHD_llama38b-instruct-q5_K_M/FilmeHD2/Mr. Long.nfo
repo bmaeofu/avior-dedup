@@ -1,0 +1,146 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Mr. Long</title>
+  <originaltitle>ミスター・ロン</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.100000</value>
+      <votes>744</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Nachdem er seinen letzten Job in den Sand gesetzt hat, strandet der taiwanesische Auftragskiller Mr. Long in einer japanischen Vorstadt, wo ihm nur noch fünf Tage bleiben, um das Geld für seine Heimreise zusammenzukratzen. Hilfe erhält er aus ungeahnter Richtung: Der kleine Jun ist begeistert von den Kochkünsten des Fremden und weicht bald nicht mehr von dessen Seite – und auch alle anderen Bewohner des Städtchens können Longs kulinarischen Künsten nicht widerstehen, inklusive Juns Mutter Lily, die Prostituierte war und Junkie. Man stellt dem Neuen eine fahrbare Garküche zur Verfügung, damit er genug Kunden mit chinesischen Spezialitäten beglücken kann. Doch als seine Spur aufgenommen wird, dauert es nicht lange, bis sich Mr. Long wohl oder übel seiner Vergangenheit stellen muss…</plot>
+  <tagline />
+  <runtime>120</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/6xbuK3Y8zonLCuce89gbjXlRcdw.jpg">http://image.tmdb.org/t/p/original/6xbuK3Y8zonLCuce89gbjXlRcdw.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/cG9XjsAWbaD5MZL6wR2BTqNwZgd.jpg">http://image.tmdb.org/t/p/original/cG9XjsAWbaD5MZL6wR2BTqNwZgd.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/y8p7gSMxbVGtPAPdQ8Ag78feUnn.jpg">http://image.tmdb.org/t/p/original/y8p7gSMxbVGtPAPdQ8Ag78feUnn.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/9qYPtKv6Hf4KNkYwA71Y9GhGEvg.jpg">http://image.tmdb.org/t/p/original/9qYPtKv6Hf4KNkYwA71Y9GhGEvg.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/8cK2VYO7y9br9qPlUSa6IllIy09.jpg">http://image.tmdb.org/t/p/original/8cK2VYO7y9br9qPlUSa6IllIy09.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/5nkoAudWORDUvoHsutXGtTsesZO.jpg">http://image.tmdb.org/t/p/original/5nkoAudWORDUvoHsutXGtTsesZO.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt6509862</id>
+  <uniqueid type="imdb" default="true">tt6509862</uniqueid>
+  <uniqueid type="tmdb">436350</uniqueid>
+  <genre>Action</genre>
+  <genre>Crime</genre>
+  <genre>Drama</genre>
+  <country>Japan</country>
+  <country>Hong Kong</country>
+  <country>Taiwan</country>
+  <credits>SABU</credits>
+  <director>SABU</director>
+  <premiered>2017-04-22</premiered>
+  <year>2017</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Rapid Eye Movies</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=Kx-0VNUuT88</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>7250</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Chen Chang</name>
+    <role>Long</role>
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BOWRiMjJkMjYtMWRiYy00YTZmLTg1ODctZTY3N2M5MTIxYjE4XkEyXkFqcGdeQXVyMTAwNDMxOTkz._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yi Ti Yao</name>
+    <role />
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZDNlNjVmZjgtOTFiMS00MGIzLWJhYzUtZjBkOTk2OWU5ZWY1XkEyXkFqcGdeQXVyMjg0MTI5NzQ@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Run-yin Bai</name>
+    <role />
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMGM5ZDQ2ZmQtMWViYy00NDE5LTk4ZDYtYzE1ZDk4YjY5ZDg3XkEyXkFqcGdeQXVyMjg0MTI5NzQ@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tarô Suwa</name>
+    <role />
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZmYzZmJjM2ItOWU0NC00NWU4LWJkMTMtMDJhOTcyZDA4NTI4XkEyXkFqcGdeQXVyMjg0MTI5NzQ@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yasunari Takeshima</name>
+    <role />
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYmNlZTY3YWMtZDI1Zi00ZWIxLWI1MWYtYWRkODBmMzk0NTMwXkEyXkFqcGdeQXVyNjYxMTgzMzQ@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Shô Aoyagi</name>
+    <role />
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Masashi Arifuku</name>
+    <role />
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ritsuko Ohkusa</name>
+    <role />
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Shiiko Utagawa</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Yûsuke Fukuchi</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tetsuya Chiba</name>
+    <role />
+    <order>14</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2019-08-13 02:27:58</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:04:09</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

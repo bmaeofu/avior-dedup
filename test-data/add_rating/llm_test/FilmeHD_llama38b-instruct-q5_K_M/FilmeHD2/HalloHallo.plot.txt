@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:44 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Disa und ihr Mann haben sich getrennt. Doch während er jetzt mit einer Jüngeren zusammen ist und sich komplett neu erfindet, ist Disa immer noch die alte: eine energische Mutter und Krankenschwester mit einem großen Herz und Hintern, die sich für ihr Umfeld aufopfert. Dann aber kommt auch endlich in ihr Leben Schwung: Mit einem libertären Patchwork-Vater, der Kinder von zig unterschiedlichen Frauen hat und ihr zeigt, dass man auch noch ganz anders leben kann. Und mit einer miesepetrigen Patientin, die sie eine wichtige Lektion lehrt: Man sollte öfter mal nur an sich denken! Hallå hallå ist eine warmherzige und turbulente Komödie mit Mut zum Slapstick und zur Sentimentalität.
+______
+
+TXT:
+nach der trennung von ihrem ehemann muss die gutmütige krankenschwester disa, mutter zweier töchter, ihr leben neu ordnen. emotional überfordert, versucht sie, es allen recht zu machen. um neues selbstvertrauen zu tanken, meldet sich disa bei einem kampfsportkurs an. dort lernt sie, sich zu verteidigen und ihre eigenen grenzen zu überwinden. auch die begegnungen mit dem charmanten kent, der lebensfrohen wenche und der störrischen patientin mary, machen disa bewusst, dass sie ihr leben selbst in die hand nehmen muss, um glücklich zu werden.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 2014
+nfo_year: 2014
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Schweden 2014 (HallåHallå)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:sweden

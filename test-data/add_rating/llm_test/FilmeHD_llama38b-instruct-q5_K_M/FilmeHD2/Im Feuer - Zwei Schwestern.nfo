@@ -1,0 +1,219 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Im Feuer</title>
+  <originaltitle>Im Feuer</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.800000</value>
+      <votes>231</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.000000</value>
+      <votes>4</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Rojda, eine gebürtige irakische Kurdin und Soldatin der Bundeswehr, reist in ein Flüchtlingslager in Griechenland, wo sie ihre Mutter trifft, die schlechte Nachrichten über ihre Schwester Dilan hat.</plot>
+  <tagline />
+  <runtime>94</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ft6sTxzqqe4pZps7X8n5TNpxbhC.jpg">https://image.tmdb.org/t/p/original/ft6sTxzqqe4pZps7X8n5TNpxbhC.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/edFG0yO2elwKvvki8cumJz5zGWc.jpg">https://image.tmdb.org/t/p/original/edFG0yO2elwKvvki8cumJz5zGWc.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/a0flxcR8UtNgfPAgXHDHH9x0Ve6.jpg">https://image.tmdb.org/t/p/original/a0flxcR8UtNgfPAgXHDHH9x0Ve6.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/vOBdtbdGtuLQndCz54pz7doBOmB.jpg">https://image.tmdb.org/t/p/original/vOBdtbdGtuLQndCz54pz7doBOmB.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/2iZkqJ384ET1JMxAmMH3Xz9kTvS.jpg">https://image.tmdb.org/t/p/original/2iZkqJ384ET1JMxAmMH3Xz9kTvS.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/ksr495DWP5wUj1uPoc3urBrl4Tx.jpg">https://image.tmdb.org/t/p/original/ksr495DWP5wUj1uPoc3urBrl4Tx.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/2A03K7GokSLYOK9U8N7UmFcgfGg.jpg">https://image.tmdb.org/t/p/original/2A03K7GokSLYOK9U8N7UmFcgfGg.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/5nbCCRYyhubDuezQ5MGyu4TuDKo.jpg">https://image.tmdb.org/t/p/original/5nbCCRYyhubDuezQ5MGyu4TuDKo.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/57qefZMUOPM69S7MNbyHWdHcfg3.jpg">https://image.tmdb.org/t/p/original/57qefZMUOPM69S7MNbyHWdHcfg3.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt5571814</id>
+  <uniqueid type="imdb" default="true">tt5571814</uniqueid>
+  <uniqueid type="tmdb">663991</uniqueid>
+  <genre>Drama</genre>
+  <genre>Kriegsfilm</genre>
+  <country>Germany</country>
+  <credits>Daphne Charizani</credits>
+  <director>Daphne Charizani</director>
+  <premiered>2021-07-15</premiered>
+  <year>2021</year>
+  <status />
+  <code />
+  <aired />
+  <studio>ARTE</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=nwIFQfy2PvU</trailer>
+  <actor>
+    <name>Almila Bagriacik</name>
+    <role>Rojda Xani</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/sNRuvzLAZM91qHHYKAqkbxbWDKr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zübeyde Bulut</name>
+    <role>Berivan</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Maryam Boubani</name>
+    <role>Ferhat Xani</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/gTXOvOoEf9SUIEBIijd0EMTiKwJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christoph Letkowski</name>
+    <role>Alex Breidmeier</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/xpyB4F3qyTaDehpgzSlgEQCAXoz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gonca de Haas</name>
+    <role>Dilan</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Niels-Bruno Schmidt</name>
+    <role>Fuhrmann</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/rsb1NiWWDEdFqFgLbgq5CiAOwmB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yiannis Niarros</name>
+    <role>Officer Dimitri</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/xBTqypklAijT3c41LjSyNUTkJgF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lucas Prisor</name>
+    <role>Tom</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/nqkXOWi60SWBqrxTZR4liSRrRZj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kostas Bazas</name>
+    <role>Officer Costas</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ceylan Bulus</name>
+    <role>Rozerin Mafakhery</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jyana Karami</name>
+    <role>Navdil Abdulquader</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Rosgar Abubakr</name>
+    <role>Berfin Suleiman</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Arin Ahmad</name>
+    <role>Cigdem Eli Mala Mihammed</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gashin Sohrabzadeh</name>
+    <role>Shirin Yosif</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kibar Mohammad</name>
+    <role>Avin Hajiahmadi</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ferhat Keskin</name>
+    <role>Mr. Baharani</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Fermesk Mustafa Abdolrahman</name>
+    <role>Mrs. Baharani</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Avin Khalil</name>
+    <role>Nachbarin</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Diana Ak</name>
+    <role>Safi</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ilaf Ibrahim</name>
+    <role>Joanna</role>
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Bilal Ibrahim</name>
+    <role>Bilal</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Judith Neumann</name>
+    <role>Sandra</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/lvt2BS36DFPJRlHsCtRdhpFMytw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Sulter</name>
+    <role>Van Driver</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nikos Valassis</name>
+    <role>Italian Soldier</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Eva-Maria Sommersberg</name>
+    <role>German Female Soldier</role>
+    <order>24</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Iakovos Sulter</name>
+    <role>Icke - Jeep Driver</role>
+    <order>25</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-09-20 10:11:11</dateadded>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

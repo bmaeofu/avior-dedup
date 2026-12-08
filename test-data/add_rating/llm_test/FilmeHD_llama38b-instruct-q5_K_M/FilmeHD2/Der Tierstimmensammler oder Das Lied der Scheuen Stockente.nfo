@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Der Tierstimmensammler oder Das Lied der Scheuen Stockente</title>
+  <originaltitle>Мої думки тихі</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.800000</value>
+      <votes>3682</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.800000</value>
+      <votes>46</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Wadym ist Sound-Designer und soll für ein Computerspiel Tiergeräusche in Transkarpatien aufnehmen. Ausgerechnet seine Mutter begleitet ihn auf der Reise.</plot>
+  <tagline />
+  <runtime>104</runtime>
+  <thumb aspect="set.fanart" preview="https://image.tmdb.org/t/p/w500/55MOm5d1lphKarkuuup6kOaUDUv.jpg">https://image.tmdb.org/t/p/original/55MOm5d1lphKarkuuup6kOaUDUv.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/5FmCktrkAGPsUl0w8CvYGtUMo9w.jpg">https://image.tmdb.org/t/p/original/5FmCktrkAGPsUl0w8CvYGtUMo9w.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/9DOmWktaCDJtUfXq3hT7RQ8QUkg.jpg">https://image.tmdb.org/t/p/original/9DOmWktaCDJtUfXq3hT7RQ8QUkg.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/s5fxSMiAKiEkGd15Kkl621dkS3D.jpg">https://image.tmdb.org/t/p/original/s5fxSMiAKiEkGd15Kkl621dkS3D.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/tNRHOWkBZW6T7fNIKMQNl17kFyI.jpg">https://image.tmdb.org/t/p/original/tNRHOWkBZW6T7fNIKMQNl17kFyI.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/h7X8uG74BM2rLTXOzBmdtfPVpgB.jpg">https://image.tmdb.org/t/p/original/h7X8uG74BM2rLTXOzBmdtfPVpgB.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt7876510</id>
+  <uniqueid type="imdb" default="true">tt7876510</uniqueid>
+  <uniqueid type="tmdb">609031</uniqueid>
+  <genre>Komödie</genre>
+  <genre>Drama</genre>
+  <country>Ukraine</country>
+  <set>
+    <name>Der Tierstimmensammler Filmreihe</name>
+  </set>
+  <credits>Antonio Lukich</credits>
+  <credits>Valeria Kalchenko</credits>
+  <director>Antonio Lukich</director>
+  <premiered>2020-01-02</premiered>
+  <year>2020</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Toy Cinema</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=RPyCUrLqA4M</trailer>
+  <actor>
+    <name>Andrii Lidahovskyi</name>
+    <role>Vadym Rott</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/1DsLl4U0i7ycPQ3ZSvnJF5jQ7JE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Irma Vitovska</name>
+    <role>Halyna Rott</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/tahFkanJVFA8MaiAWDfL3edqVEl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Iryna Verenych-Ostrovska</name>
+    <role>Vira Ivanivna</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/hoCMtV6r0ixqCTGyJzJU7aLbftz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Serhii Volosovets</name>
+    <role>Yosyp</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/wKZ82bfyBhaK9ojHG61KHyxW0H1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Viktor Shevchenko</name>
+    <role>Conductor</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Istan Rozumny</name>
+    <role />
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/cEgP4ORulIo6VFmS6QWLrHVpg53.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pavlo Dovhan-Levytskyi</name>
+    <role />
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/3kxl82QspaCv7CXEaGB4NjjrCzD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Roland Mishko</name>
+    <role>Pavlik</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/xCyQEX3HAa6Jik70Mde0ZvQQH0d.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-10-22 01:00:12</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

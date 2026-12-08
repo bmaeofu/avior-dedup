@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:06 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der kleine Dylan lebt in Australien und sein liebstes Hobby sind Papier-Flugzeuge. Diese bastelt und wirft er mit großer Leidenschaft. Sogar Dylans Vater, der den Verlust der Mutter noch nicht verwunden hat, lässt sich von der Begeisterung seines Sohnes immer wieder anstecken. Da Dylan sich bei verschiedenen lokalen Wettbewerben durchsetzten kann, geht sein großer Wunsch in Erfüllung: Er darf zu den internationalen Meisterschaften nach Japan fliegen und sein Wurftalent dort unter Beweiß stellen. In dem fremden Land trifft er auf Kimi, die seine Freude an der Flieger-Konstruktion teilt und gemeinsam entwerfen sie ein Modell, das alle anderen überbieten soll.
+______
+
+TXT:
+der elfjährige dylan lebt in australien und seine leidenschaft sind papier flugzeuge. sogar dylans vater jack, der den verlust seiner frau noch nicht verwunden hat, lässt sich von seiner begeisterung anstecken. da dylan sich bei verschiedenen lokalen wettbewerben durchsetzen kann, geht sein großer wunsch in erfüllung: er darf zu den internationalen meisterschaften nach japan fliegen.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 2014
+nfo_year: 2014
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Australien/Japan 2014
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:australia, japan

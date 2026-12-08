@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Swinger</title>
+  <originaltitle>Swinger</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.500000</value>
+      <votes>1257</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.000000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Munch-Fals’ script follows Adam, who has so far been spoiled by life – a good job, a lovely wife, an expensive villa, an independent son – but still it isn’t good enough. Even the swinger weekend trips he has been taking with his wife have become a joyless routine, and his youthful optimism and appetite for life are distant memories. Then, one day, at another swingers’ club, he does what swingers don’t do – he falls in love.</plot>
+  <tagline />
+  <runtime>84</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/onpa3W5Q4oUqiaa6vVdp473Q6XI.jpg">http://image.tmdb.org/t/p/original/onpa3W5Q4oUqiaa6vVdp473Q6XI.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/27wJFhmfT7UHkVBVajTrD6v7HgN.jpg">http://image.tmdb.org/t/p/original/27wJFhmfT7UHkVBVajTrD6v7HgN.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt4665630</id>
+  <uniqueid type="imdb" default="true">tt4665630</uniqueid>
+  <uniqueid type="tmdb">412013</uniqueid>
+  <genre>Liebesfilm</genre>
+  <genre>Komödie</genre>
+  <country>Denmark</country>
+  <credits>Mikkel Munch-Fals</credits>
+  <director>Mikkel Munch-Fals</director>
+  <premiered>2016-09-22</premiered>
+  <year>2016</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Meta Film</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5040</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>ger</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Martin Buch</name>
+    <role>Adam</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/qzhecAS7o1J2ArW7qr2qWKXocK2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mille Dinesen</name>
+    <role>Iris</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/bwdBIrdB0D4NGnqs3ifKVruIkYO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rasmus Botoft</name>
+    <role>Jørgen</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/wq28d0U3XU3Lgf6DZ5jRaL21o3M.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Therese Damsgaard</name>
+    <role>Ingeborg</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dan Zahle</name>
+    <role>Jan</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/dPBtrAEE3ET4ex5i3RhAQAtVt4F.jpg</thumb>
+  </actor>
+  <actor>
+    <name>George Katt</name>
+    <role>Tommy</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/wW51g2WPvFszVgmiL9w0wKhFZ10.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Natalie Madueño</name>
+    <role>Patricia</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/gsHilnWvYTGYH0RPlwCCzzLMK90.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Birthe Neumann</name>
+    <role>Henriette</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/nOfsyHHBxuPtzLIlKfbhuC96kb6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Morten Hebsgaard</name>
+    <role>Finn</role>
+    <order>10</order>
+    <thumb>http://image.tmdb.org/t/p/original/VRMUa1g8SGDSe8cfZf7DB9Tozp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Karl-Erik Falkentorp</name>
+    <role>Karl-Gustav</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Pil Egholm</name>
+    <role>Lone</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Emil Birk Hartmann</name>
+    <role>Patrick</role>
+    <order>13</order>
+    <thumb>http://image.tmdb.org/t/p/original/ssUbSpxg9KlGW5r0fRqbuTAKpuF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lærke Winther Andersen</name>
+    <role>Ninette</role>
+    <order>14</order>
+    <thumb>http://image.tmdb.org/t/p/original/aH6MdKMjJzy6wDNyXPeEqsRHhzP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lisbeth Wulff</name>
+    <role>Bolette</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2018-01-19 03:36:17</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

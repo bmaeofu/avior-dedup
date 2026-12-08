@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:52 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+After Venya's mother receives a call from school reporting her son's refusal to participate in mixed swimming lessons, she first suspects her teenager of being shy and derides his claim that it is "against his religion." As Venya is finally exempted by the school's devout principal, he grows confident that his strict and rigorous study of the Bible gives him the ability to manipulate all forms of authority. Challenged by a teacher who refuses to consent to his dogma, he sets out to eliminate her and subdue an entire community. At a time when arguments over the teaching of religion in public schools are prominent in the media, this wildly escalating classroom drama - based on a play by German playwright Marius von Mayenburg - serves as a frightening cautionary tale.
+______
+
+TXT:
+benjamin ist schüler an einer staatlichen schule. eines tages weigert er sich, am schwimmunterricht teilzunehmen - der anblick seiner knapp bekleideten mitschülerinnen verletze seine religiösen gefühle. in der folge legt benjamin die bibel immer seltener aus der hand, seine christliche mission entwickelt sich zum unerbittlichen kreuzzug. fasziniert, eingeschüchtert oder ehrfurchtsvoll haben schüler und lehrer dem eloquenten, fanatischen glaubensboten nichts entgegenzusetzen. benjamin reicht das jedoch nicht: ein wahrer jünger jesu lässt seine feinde nicht ungeschoren davonkommen.|
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.0000
+txt_year: 2016
+nfo_year: 2016
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Russland 2016 ((M)uchenik)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:russia

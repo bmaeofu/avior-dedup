@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Wolfswinkel</title>
+  <originaltitle>Wolfswinkel</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10" default="true">
+      <value>6.000000</value>
+      <votes>1</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Melanie ist bei der brandenburgischen Polizei und bezeichnet sich als unpolitisch. In ihrem Heimatdorf nördlich von Berlin macht sich ausgerechnet ihre beste Freundin Lydia als Influencerin mit rechten Slogans wichtig und reitet auf der braunen Welle. Und als Lydias Anhänger nicht nur zahlreicher, sondern auch gewaltbereiter werden, muss die Ordnungshüterin Melanie einen Standpunkt entwickeln.</plot>
+  <tagline />
+  <runtime>0</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/lfA1vkXghjHeNvfrbdAJOjdFwER.jpg">https://image.tmdb.org/t/p/original/lfA1vkXghjHeNvfrbdAJOjdFwER.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/5Z6i9SmO0q7r00xEvHRnXBJQmP7.jpg">https://image.tmdb.org/t/p/original/5Z6i9SmO0q7r00xEvHRnXBJQmP7.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>1103670</id>
+  <uniqueid type="tmdb" default="true">1103670</uniqueid>
+  <uniqueid type="imdb" default="true">tt27330422</uniqueid>
+  <credits>Scarlett Kleint</credits>
+  <director>Ruth Olshan</director>
+  <premiered>2023-03-29</premiered>
+  <year>2023</year>
+  <status />
+  <code />
+  <aired />
+  <studio>ARD</studio>
+  <trailer />
+  <actor>
+    <name>Annett Sawallisch</name>
+    <role>Melanie Kosse</role>
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Claudia Eisinger</name>
+    <role>Lydia John</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/oXcVaZ9js3puxY656AAlCUmJYdm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alina Levshin</name>
+    <role>Anja Raabe</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/xz02IjOaOdURMj3nEcJYBHHOnRn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robert Höller</name>
+    <role>Heiko Moede</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lisa-Marie Koroll</name>
+    <role>Eileen Dreetz</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/9rg4AqXIIuEN8TzqS2U7zYIETUm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jörg Schüttauf</name>
+    <role>Elivis Neumann</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/fxQYG2JbWTZv2HRKo7GWl7xaOlH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jonathan Lade</name>
+    <role>Justin Schulte</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Grzegorz Stosz</name>
+    <role>Karol Swiercinski</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/sEB5Jurk6iChHqiJqcEejey4GMx.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-04-02 12:33:41</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

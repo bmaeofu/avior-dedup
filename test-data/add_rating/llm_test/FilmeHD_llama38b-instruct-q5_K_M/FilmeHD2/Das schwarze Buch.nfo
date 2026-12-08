@@ -1,0 +1,317 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Black Book</title>
+  <originaltitle>Zwartboek</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.700000</value>
+      <votes>83618</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.448000</value>
+      <votes>1231</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Holland, gegen Ende des zweiten Weltkriegs: Als das Versteck der attraktiven jüdischen Sängerin Rachel Stein durch eine Streubombe zerstört wird, versucht sie zuammen mit einer Gruppe anderer Juden auf dem Boot in den bereits befreiten Süden der Niederlande zu gelangen.\r Ihr Schiff wird jedoch von einer deutschen Patrouille abgefangen. Alle Flüchtlinge werden ermordet und ausgeraubt. Nur Rachel überlebt.\r Rachel hat nichts mehr zu verlieren. Sie schließt sich dem niederländischen Widerstand an. Als Ellis de Vries bändelt sie mit dem deutschen Offizier des Sicherheitsdienstes Müntze an. Er ist sehr angetan von ihr und bietet ihr eine Stelle als Schreibkraft an.\r Die Widerstandsgruppe entwickelt durch diese Fügung den Plan, mit Ellis’ Hilfe gefangene Widerstandskämpfer zu befreien.\r Rachel verliebt sich allerdings unerwartet in den Bespitzelten und gerät so in Lebensgefahr, wird sie doch von ihren Mitkämpfern plötzlich des Verrats verdächtigt...</plot>
+  <tagline>To fight the enemy, she must become one of them.</tagline>
+  <runtime>133</runtime>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/black-book-65a3a8be6c44c.jpg">https://assets.fanart.tv/fanart/black-book-65a3a8be6c44c.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/black-book-5639bf8a94fe5.jpg">https://assets.fanart.tv/fanart/black-book-5639bf8a94fe5.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/black-book-5835d9e508385.jpg">https://assets.fanart.tv/fanart/black-book-5835d9e508385.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/black-book-5639bfa279419.jpg">https://assets.fanart.tv/fanart/black-book-5639bfa279419.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/black-book-5565544bb827c.jpg">https://assets.fanart.tv/fanart/black-book-5565544bb827c.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/black-book-5beae694209c5.jpg">https://assets.fanart.tv/fanart/black-book-5beae694209c5.jpg</thumb>
+  <thumb aspect="keyart" preview="https://assets.fanart.tv/preview/black-book-5639bfa279419.jpg">https://assets.fanart.tv/fanart/black-book-5639bfa279419.jpg</thumb>
+  <thumb aspect="keyart" preview="https://assets.fanart.tv/preview/black-book-5565544bb827c.jpg">https://assets.fanart.tv/fanart/black-book-5565544bb827c.jpg</thumb>
+  <thumb aspect="keyart" preview="https://assets.fanart.tv/preview/black-book-5beae694209c5.jpg">https://assets.fanart.tv/fanart/black-book-5beae694209c5.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/lB4pv61hgvYX1pxTQkcwik9Qake.jpg">https://image.tmdb.org/t/p/original/lB4pv61hgvYX1pxTQkcwik9Qake.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/s8UyT6tUKJl07gYhPheLAzogG8V.jpg">https://image.tmdb.org/t/p/original/s8UyT6tUKJl07gYhPheLAzogG8V.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vZaYDWa3IqTNKsHCsUr72J4zTJ6.jpg">https://image.tmdb.org/t/p/original/vZaYDWa3IqTNKsHCsUr72J4zTJ6.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/fKBeM6vjMD79G3wAXSpw3pBHsit.jpg">https://image.tmdb.org/t/p/original/fKBeM6vjMD79G3wAXSpw3pBHsit.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/srTSsYyg1sv1O92OPrGVFRxAv2J.jpg">https://image.tmdb.org/t/p/original/srTSsYyg1sv1O92OPrGVFRxAv2J.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7O2SjjRIlH9xg6LkweMnnQyNjFK.jpg">https://image.tmdb.org/t/p/original/7O2SjjRIlH9xg6LkweMnnQyNjFK.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/gAUAE1WiKjcbrPjpMc99MxBR3U2.jpg">https://image.tmdb.org/t/p/original/gAUAE1WiKjcbrPjpMc99MxBR3U2.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/j5KX7vuvIu07o5FAmRuGXV5qUFM.jpg">https://image.tmdb.org/t/p/original/j5KX7vuvIu07o5FAmRuGXV5qUFM.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/pjVweyHLZi7RRUlFIlvw2QnpQV.jpg">https://image.tmdb.org/t/p/original/pjVweyHLZi7RRUlFIlvw2QnpQV.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2nvdrMZ9TvTYglDsISZU38ycbn4.jpg">https://image.tmdb.org/t/p/original/2nvdrMZ9TvTYglDsISZU38ycbn4.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1MYe3UPa5jhUxUBwnBB6gidhwuz.jpg">https://image.tmdb.org/t/p/original/1MYe3UPa5jhUxUBwnBB6gidhwuz.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/or0UI7Ca7HyP6UGLV8u2ygz4k4T.jpg">https://image.tmdb.org/t/p/original/or0UI7Ca7HyP6UGLV8u2ygz4k4T.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/dILVJrVOaPwBaIKQfVKQckxeTsj.jpg">https://image.tmdb.org/t/p/original/dILVJrVOaPwBaIKQfVKQckxeTsj.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vsOYBhcRl5wlcLs9AxNv5DHCXyy.jpg">https://image.tmdb.org/t/p/original/vsOYBhcRl5wlcLs9AxNv5DHCXyy.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/5D0CTw2VjDGEKSA3SlSzUkhg7ul.jpg">https://image.tmdb.org/t/p/original/5D0CTw2VjDGEKSA3SlSzUkhg7ul.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/gK0rp6SZrcPVeBFEkV6crTM0tD7.jpg">https://image.tmdb.org/t/p/original/gK0rp6SZrcPVeBFEkV6crTM0tD7.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/roYvsZGNxSdpiU7pXKt7H5aQm2w.jpg">https://image.tmdb.org/t/p/original/roYvsZGNxSdpiU7pXKt7H5aQm2w.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/oALW0e0SLPH3EiNDCkwBC1iooM.jpg">https://image.tmdb.org/t/p/original/oALW0e0SLPH3EiNDCkwBC1iooM.jpg</thumb>
+  <thumb aspect="clearlogo" preview="https://assets.fanart.tv/preview/black-book-65a3a609a2b83.png">https://assets.fanart.tv/fanart/black-book-65a3a609a2b83.png</thumb>
+  <thumb aspect="clearlogo" preview="https://assets.fanart.tv/preview/black-book-51771fbfe4e16.png">https://assets.fanart.tv/fanart/black-book-51771fbfe4e16.png</thumb>
+  <thumb aspect="clearlogo" preview="https://assets.fanart.tv/preview/black-book-5564ddc89fa2a.png">https://assets.fanart.tv/fanart/black-book-5564ddc89fa2a.png</thumb>
+  <thumb aspect="banner" preview="https://assets.fanart.tv/preview/black-book-5e7f364264a34.jpg">https://assets.fanart.tv/fanart/black-book-5e7f364264a34.jpg</thumb>
+  <thumb aspect="banner" preview="https://assets.fanart.tv/preview/black-book-5a10696fc2f51.jpg">https://assets.fanart.tv/fanart/black-book-5a10696fc2f51.jpg</thumb>
+  <thumb aspect="landscape" preview="https://assets.fanart.tv/preview/black-book-5e7f30f6c2404.jpg">https://assets.fanart.tv/fanart/black-book-5e7f30f6c2404.jpg</thumb>
+  <thumb aspect="clearart" preview="https://assets.fanart.tv/preview/black-book-65a3a614ce063.png">https://assets.fanart.tv/fanart/black-book-65a3a614ce063.png</thumb>
+  <thumb aspect="discart" preview="https://assets.fanart.tv/preview/black-book-5e7f0c502ca73.png">https://assets.fanart.tv/fanart/black-book-5e7f0c502ca73.png</thumb>
+  <thumb aspect="discart" preview="https://assets.fanart.tv/preview/black-book-6101bec70c8fd.png">https://assets.fanart.tv/fanart/black-book-6101bec70c8fd.png</thumb>
+  <thumb aspect="discart" preview="https://assets.fanart.tv/preview/black-book-6101bec9c0eca.png">https://assets.fanart.tv/fanart/black-book-6101bec9c0eca.png</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/tiSH3yOm2CRCemvvg3saI2UPq6w.jpg">https://image.tmdb.org/t/p/original/tiSH3yOm2CRCemvvg3saI2UPq6w.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/1g0WNZVg6Ud4Bui1sSdhZuzu29T.jpg">https://image.tmdb.org/t/p/original/1g0WNZVg6Ud4Bui1sSdhZuzu29T.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/lzlJG6ZHdJDRc3uuiG7afgPzJIj.jpg">https://image.tmdb.org/t/p/original/lzlJG6ZHdJDRc3uuiG7afgPzJIj.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/4hp37I4xp9GW4moemWbKCXrTKuM.jpg">https://image.tmdb.org/t/p/original/4hp37I4xp9GW4moemWbKCXrTKuM.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/3obpfihFtc55J12GGGGT72u51m5.jpg">https://image.tmdb.org/t/p/original/3obpfihFtc55J12GGGGT72u51m5.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/2uaiuXuvdj4m82aW73fCddXK8qj.jpg">https://image.tmdb.org/t/p/original/2uaiuXuvdj4m82aW73fCddXK8qj.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/rJkFQA4wqx7PE8acH7A5uwaT6ib.jpg">https://image.tmdb.org/t/p/original/rJkFQA4wqx7PE8acH7A5uwaT6ib.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/bav5uXa0au5jE6zRZZVZacaAPcW.jpg">https://image.tmdb.org/t/p/original/bav5uXa0au5jE6zRZZVZacaAPcW.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/zYHMsZFWgTWfePyLUsSJbqKoZyp.jpg">https://image.tmdb.org/t/p/original/zYHMsZFWgTWfePyLUsSJbqKoZyp.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/kXUEX9niFR139SSEJV038YBvV26.jpg">https://image.tmdb.org/t/p/original/kXUEX9niFR139SSEJV038YBvV26.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/kEvaLACi5n7bG8MDONWFVnaEo13.jpg">https://image.tmdb.org/t/p/original/kEvaLACi5n7bG8MDONWFVnaEo13.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/41NUxh1enWQseo6JPsfu1ZmGlm6.jpg">https://image.tmdb.org/t/p/original/41NUxh1enWQseo6JPsfu1ZmGlm6.jpg</thumb>
+  <fanart>
+    <thumb preview="https://assets.fanart.tv/preview/black-book-5beafdb5849be.jpg">https://assets.fanart.tv/fanart/black-book-5beafdb5849be.jpg</thumb>
+    <thumb preview="https://assets.fanart.tv/preview/black-book-5f55ff44eb4e4.jpg">https://assets.fanart.tv/fanart/black-book-5f55ff44eb4e4.jpg</thumb>
+  </fanart>
+  <mpaa>Rated R</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0389557</id>
+  <uniqueid type="imdb" default="true">tt0389557</uniqueid>
+  <uniqueid type="tmdb">9075</uniqueid>
+  <genre>Drama</genre>
+  <genre>Thriller</genre>
+  <genre>Kriegsfilm</genre>
+  <country>Belgium</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Paul Verhoeven</credits>
+  <credits>Gerard Soeteman</credits>
+  <director>Paul Verhoeven</director>
+  <premiered>2006-09-14</premiered>
+  <year>2006</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Fu Works</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=DIklvGsU7bM</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>7995</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Carice van Houten</name>
+    <role>Rachel Stein / Ellis de Vries</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/eVJqjb7D4FPRcZZ4nqtBk1gnkkj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sebastian Koch</name>
+    <role>Ludwig Müntze</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/4YFk0qauux4jn68mvIfd5EEtG2v.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thom Hoffman</name>
+    <role>Hans Akkermans</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/9idfzAANRjFDPnPHsRVVBb2LbNR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Halina Reijn</name>
+    <role>Ronnie</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/su9FMcM5wKfZiSNs35OLlot4hLd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Waldemar Kobus</name>
+    <role>Günther Franken</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/9CIngBaUFjdkn1JfMAavMyOno9X.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Matthias Schoenaerts</name>
+    <role>Joop</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/9mRssCj4si6f6IF3nJ2RB5w0J7g.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Theo Maassen</name>
+    <role>Prison Guard with Baret</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/5NbrRvLY0ggTGGnDu4PoEwuOmX5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Derek de Lint</name>
+    <role>Gerben Kuipers</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/8fRRmh8EYZBlUtu1Wlop0j22QcP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christian Berkel</name>
+    <role>General Käutner</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/aKaYqMWK99nVg4CetvZWImK63oC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dolf de Vries</name>
+    <role>Notary Wim Smaal</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/gxw7pM7WzXH8RgZ52Td0BsJX0BH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Peter Blok</name>
+    <role>Van Gein</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/q8ByeMv8i8hBwMGEkwaEAE2GUBA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michiel Huisman</name>
+    <role>Rob</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/4QQp2HIrBubKSBZpSWLzI21fNzA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ronald Armbrust</name>
+    <role>Tim Kuipers</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/uR94qoWDWkWlbHjEJeppwMwHbU3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Frank Lammers</name>
+    <role>Kees</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/rGIikThUCilyt8rgHkeJAxxEhCO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Johnny de Mol</name>
+    <role>Theo</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/5HZ0wzFOElpbQ1cUnBH2up67RYS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Xander Straat</name>
+    <role>Maarten</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/mewehU0rgoDW0lE5CQesG1t1kwq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Diana Dobbelman</name>
+    <role>Mrs. Smaal</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/mtiWeleUiaM7ovzkHiBDJUq9whJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Timothy Deenihan</name>
+    <role>Canadian Colonel</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nolan Hemmings</name>
+    <role>British Intelligence Captain</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/pYbbQMAnxoLIKuhkgclnFz4b8vV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Skip Goeree</name>
+    <role>Ronnie's Husband</role>
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Bert Luppes</name>
+    <role>Mr. Tjepkema</role>
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/6MK38TT8Laz9NwQYntn972IcNX1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marisa Van Eyle</name>
+    <role>Mrs. Tjepkema</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/pL09QvX8AxhTeF3EvHSvMz7ZbUH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Garrick Hagon</name>
+    <role>British General</role>
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/fGz7qzJQdVclj75vDGJDisGmqCH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ronald de Bruin</name>
+    <role>Dutch SD in Train #1</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Menno Van Beekum</name>
+    <role>Dutch SD in Train #2</role>
+    <order>24</order>
+    <thumb>https://image.tmdb.org/t/p/original/5t2pNsv0YJwx9krmn2C6PhK2W3I.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marcel Musters</name>
+    <role>Henk</role>
+    <order>25</order>
+    <thumb>https://image.tmdb.org/t/p/original/aiXu6sbonvxwRAUgd0OPBCFvXZf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gijs Naber</name>
+    <role>Cas</role>
+    <order>26</order>
+    <thumb>https://image.tmdb.org/t/p/original/8Ky6ITtOUsyHgplHnDguZQMPto1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pieter Tiddens</name>
+    <role>Herman</role>
+    <order>27</order>
+    <thumb>https://image.tmdb.org/t/p/original/qyQB8hhOhEHZppBWAoPv20vUMrA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hugo Metsers</name>
+    <role>Shock Trooper</role>
+    <order>28</order>
+    <thumb>https://image.tmdb.org/t/p/original/cCwYS3uh4X5mKEOx662OQdIcFTe.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mike Reus</name>
+    <role>Agent Controlepost</role>
+    <order>29</order>
+    <thumb>https://image.tmdb.org/t/p/original/nGgblCVItNHzYUT6xbOC4NTiIzl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Merel Pauw</name>
+    <role>Children Tjepkema</role>
+    <order>30</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-07 23:11:50</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

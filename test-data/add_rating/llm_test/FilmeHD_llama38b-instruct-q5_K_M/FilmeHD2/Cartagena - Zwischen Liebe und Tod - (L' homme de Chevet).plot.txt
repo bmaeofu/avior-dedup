@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:34 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der ehemalige französische Berufsboxer Leo ist nach diversen persönlichen Schicksalsschlägen ziemlich auf den Hund gekommen, als er in der kolumbianischen Hafenstadt Cartagena bei der reichen und schönen, doch seit einem Unfall vom Hals ab gelähmten Muriel anklingelt und sich als neuer Pfleger bewirbt. Zunächst sind Muriel und ihre treue Haushälterin misstrauisch, doch nach anfänglichen Holprigkeiten beginnen sich Damen und Herr aneinander zu gewöhnen. Da tauchen neue Probleme auf, als Leo von seiner Vergangenheit im Boxring eingeholt wird.
+______
+
+TXT:
+im ring schickte boxchampion léo einst jeden auf die bretter. doch inzwischen hat das leben hart zurückgeschlagen, léo bewohnt ein tristes, heruntergekommenes zimmer in einer südamerikanischen hafenstadt. aus geldnot nimmt er einen job als krankenpfleger bei der schwerbehinderten muriel an, die vor ihrem tragischen unfall ein glückliches und selbstbestimmtes leben führte. zwischen der stolzen frau, die trotz ihrer schwierigen lage die würde bewahrt, und dem gebrochenen quartalstrinker kommt es zur vorsichtigen annäherung - bis léo von seiner vergangenheit eingeholt wird.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.4545
+txt_year: 2009
+nfo_year: 2009
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: (L' homme de Chevet) Spielfilm Frankreich 2009
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

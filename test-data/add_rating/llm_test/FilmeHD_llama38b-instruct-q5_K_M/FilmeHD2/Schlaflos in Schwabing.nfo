@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Schlaflos in Schwabing</title>
+  <originaltitle>Schlaflos in Schwabing</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.900000</value>
+      <votes>51</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>4.300000</value>
+      <votes>3</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Fanny Burkhard is a woman in her prime: attractive, fit and successful at work. Together with Roland Beck, she runs a management consultancy whose specialty is threading hostile company takeovers: large corporations that want to swallow small companies find cunning helpers in the duo. But the collaboration with her ex-boyfriend Roland, who once left her for a younger woman, is noticeably troubling Fanny - she has been suffering from insomnia for three years. She urgently needs distance and a change of scenery.</plot>
+  <tagline />
+  <runtime>110</runtime>
+  <mpaa>Rated</mpaa>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/sy1LAz1PCjfVSFh3cLYnNDvOnUG.jpg">https://image.tmdb.org/t/p/original/sy1LAz1PCjfVSFh3cLYnNDvOnUG.jpg</thumb>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1822261</id>
+  <uniqueid type="imdb" default="true">tt1822261</uniqueid>
+  <uniqueid type="tmdb">267598</uniqueid>
+  <director>Christine Kabisch</director>
+  <year>2012</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6657</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Mariele Millowitsch</name>
+    <role>Fanny</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/ddgnk434eHSEGwZUMAuY23wN3cb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Johanna Gastdorf</name>
+    <role>Nicole</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/bIUOlSi3YDLFY5Xncdhl9tqPQGk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jan-Gregor Kremp</name>
+    <role>Christian</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/aZY500jTlw9vmga0e5CY9QDF813.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2013-05-14 00:14:36</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

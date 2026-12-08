@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Zum Glück gibt's Schreiner</title>
+  <originaltitle>Zum Glück gibt's Schreiner</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.900000</value>
+      <votes>61</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Die junge Anwältin Katharina  aus dem ländlichen Kleinpenning hat es aus eigener Kraft in München zu etwas gebracht. Nur das Beziehungsleben lässt sich optimieren, denn die attraktive Singlefrau hat allerhöchste Ansprüche: Selbst in der Weltstadt kommen – rein statistisch gesehen – nur zwölf Kandidaten infrage! Und von denen war bei den sorgfältig ausgewählten Onlinedates noch keiner dabei. Die Möglichkeit, dem Richtigen in ihrem Heimatort und durch Zufall zu begegnen, käme der Wahlmünchnerin niemals in den Sinn. Als sich Katharina um ihre Mutter Johanna nach einem Sturz im Haushalt kümmern muss, engagiert sie Mike für den seniorengerechten Umbau ihres Elternhauses. Dass ihre Mutter sofort Gefallen an dem gut aussehenden Schreinermeister als potenziellen Schwiegersohn findet, ist eigentlich schon ein Ausschlusskriterium für Katharina.</plot>
+  <tagline />
+  <runtime>88</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/a7c10SkbVeeCSi7mT50SQTOwKHw.jpg">http://image.tmdb.org/t/p/original/a7c10SkbVeeCSi7mT50SQTOwKHw.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BYWVlYTVlZGQtNDA5Zi00YzFkLThlMmUtMmEwMmM3YWExZjZiXkEyXkFqcGdeQXVyMjY5MjE4NDY@._V1_.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/dMgh8KWi7c3fi1c9oXYhITdnR4A.jpg">http://image.tmdb.org/t/p/original/dMgh8KWi7c3fi1c9oXYhITdnR4A.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt9200610</id>
+  <uniqueid type="imdb" default="true">tt9200610</uniqueid>
+  <uniqueid type="tmdb">669107</uniqueid>
+  <genre>Komödie</genre>
+  <credits>Michael Kenda</credits>
+  <credits>Annette Lies</credits>
+  <director>Neelesha Barthel</director>
+  <premiered>2020-02-01</premiered>
+  <year>2020</year>
+  <status />
+  <code />
+  <aired />
+  <studio>W&amp;B Television</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5322</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-02-05 00:48:53</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.97</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

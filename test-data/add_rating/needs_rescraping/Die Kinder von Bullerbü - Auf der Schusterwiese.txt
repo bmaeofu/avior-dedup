@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=26.12.2023 04:45:35
+Channel=ZDF HD (AC3,deu)
+
+[0]
+Id=3777
+Date=26.12.2023
+Time=04:45:00
+Duration=00:25:00
+Title=Die Kinder von Bullerbü
+Info=Auf der Schusterwiese
+Description=Kinderserie, Schweden 1986|Lisa und ihre Freunde spielen gern auf der Schusterwiese hinter dem Haus von Schustermeister Nett. Die Wiese steht oft unter Wasser, nur eine kleine Insel ragt heraus - der ideale Spielplatz.||Die Kinder lassen sich auch von Meister Netts Wutausbrüchen nicht vertreiben. Doch vor dessen Hund Svipp haben sie Angst. Nur Ole gelingt es, sich mit dem Hund anzufreunden. Als Meister Nett eines Tages erkrankt, darf Ole Svipp sogar mit nach Hause nehmen.|Darsteller:|Lisa - Linda Bergström|Lasse - Crispin Dickson Wendenius|Bosse - Henrik Larsson|Ole - Harald Lönnbro|Britta - Ellen Demerus|Inga - Anna Sahlin|Regie: Lasse Hallström||HD-Produktion||[16:9] [SUB]   [PDC 26.12. 04:45]
+Charset=255
+Content=80
+MinimumAge=0
+TimerID={3FC1391A-35D7-4974-91BA-6ECD85AB8FF9}
+
+[Stats]
+Errors=0
+Size=2,39 GB (2563377556 bytes)
+Avr. Datarate=1,731 MB/s
+Device=Tvheadend:9983 20d48b009f 8
+

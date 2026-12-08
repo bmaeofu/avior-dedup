@@ -1,0 +1,350 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Lady Vegas</title>
+  <originaltitle>Lay the Favorite</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.800000</value>
+      <votes>12210</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.234000</value>
+      <votes>244</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Viel Glück hat Beth bisher nicht im Leben gehabt, doch Offenheit und ein großes Herz sollten sich irgendwann auszahlen. In Las Vegas, im kleinen Büro von Sportwettenmacher Dink, könnte sich alles zum Besseren wenden. Tatsächlich steigt auch die Quote von Beth, die für Dink als Rechenkünstlerin und Freundin unentbehrlich wird. Bis dessen eifersüchtige Ehefrau einschreitet und die Aufsteigerin aus dem Paradies vertreibt. Nun versucht Beth auf eigene Faust ihr Glück beim Wetten, und droht alles zu verlieren.</plot>
+  <tagline>How far can a losing shot take you?</tagline>
+  <runtime>82</runtime>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/lay-the-favorite-52339f737fc34.jpg">https://assets.fanart.tv/fanart/lay-the-favorite-52339f737fc34.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/lay-the-favorite-52f73955e308e.jpg">https://assets.fanart.tv/fanart/lay-the-favorite-52f73955e308e.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/3YDphCREORbO8LOuApvGXudonyb.jpg">https://image.tmdb.org/t/p/original/3YDphCREORbO8LOuApvGXudonyb.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/8jaKYOCuKlW2G8lemK7Iogw0f1k.jpg">https://image.tmdb.org/t/p/original/8jaKYOCuKlW2G8lemK7Iogw0f1k.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/v5qdGSZPd0o96SWGS2hOd2HJXt1.jpg">https://image.tmdb.org/t/p/original/v5qdGSZPd0o96SWGS2hOd2HJXt1.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1mncSRZ81FbPXSLG1Y2soulppd1.jpg">https://image.tmdb.org/t/p/original/1mncSRZ81FbPXSLG1Y2soulppd1.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/n57AyhFm5Jhe2qu0yuShYlokPmQ.jpg">https://image.tmdb.org/t/p/original/n57AyhFm5Jhe2qu0yuShYlokPmQ.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/4wn6zHRmLrwTisaBRViTWBq35Nl.jpg">https://image.tmdb.org/t/p/original/4wn6zHRmLrwTisaBRViTWBq35Nl.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/jMslrdfwtCumrmRIwpHl45B3Bti.jpg">https://image.tmdb.org/t/p/original/jMslrdfwtCumrmRIwpHl45B3Bti.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/9lMYe8T8CJoGBNqEEQCb5OcAP7z.jpg">https://image.tmdb.org/t/p/original/9lMYe8T8CJoGBNqEEQCb5OcAP7z.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/hVgaaXr4eQrA8V2ycNPTsyni6YX.jpg">https://image.tmdb.org/t/p/original/hVgaaXr4eQrA8V2ycNPTsyni6YX.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/Aq83hWGu8e50Wldvx4nYToxdbZ0.jpg">https://image.tmdb.org/t/p/original/Aq83hWGu8e50Wldvx4nYToxdbZ0.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/eQxbqhHTwuf8hvvPKRlFnLQcGIr.jpg">https://image.tmdb.org/t/p/original/eQxbqhHTwuf8hvvPKRlFnLQcGIr.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/s756uZX6ANNA3YGhhZqA3aAMAlN.jpg">https://image.tmdb.org/t/p/original/s756uZX6ANNA3YGhhZqA3aAMAlN.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/pCd2FHnbFeoUtzEIOS9EUyIImR3.jpg">https://image.tmdb.org/t/p/original/pCd2FHnbFeoUtzEIOS9EUyIImR3.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/r8eMsiIXoZoyA3dwO6LZqkMxgmT.jpg">https://image.tmdb.org/t/p/original/r8eMsiIXoZoyA3dwO6LZqkMxgmT.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/q4326vUSNVhTDoqEquNOwAtQBP1.jpg">https://image.tmdb.org/t/p/original/q4326vUSNVhTDoqEquNOwAtQBP1.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/8bo1RQizeQyr8teWKjfrYbd1SVK.jpg">https://image.tmdb.org/t/p/original/8bo1RQizeQyr8teWKjfrYbd1SVK.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/xxlUPd8bNKuqqTa1IxPIeTZ1y5r.jpg">https://image.tmdb.org/t/p/original/xxlUPd8bNKuqqTa1IxPIeTZ1y5r.jpg</thumb>
+  <thumb aspect="clearlogo" preview="https://assets.fanart.tv/preview/lay-the-favorite-55febe1aa4926.png">https://assets.fanart.tv/fanart/lay-the-favorite-55febe1aa4926.png</thumb>
+  <thumb aspect="clearlogo" preview="https://assets.fanart.tv/preview/lay-the-favorite-50eda364b334b.png">https://assets.fanart.tv/fanart/lay-the-favorite-50eda364b334b.png</thumb>
+  <thumb aspect="banner" preview="https://assets.fanart.tv/preview/lay-the-favorite-524727e254d87.jpg">https://assets.fanart.tv/fanart/lay-the-favorite-524727e254d87.jpg</thumb>
+  <thumb aspect="landscape" preview="https://assets.fanart.tv/preview/lay-the-favorite-6828adb8c0945.jpg">https://assets.fanart.tv/fanart/lay-the-favorite-6828adb8c0945.jpg</thumb>
+  <thumb aspect="discart" preview="https://assets.fanart.tv/preview/lay-the-favorite-517a83fc74252.png">https://assets.fanart.tv/fanart/lay-the-favorite-517a83fc74252.png</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/fNzRCuIyvo3gCfTHeBG049tDpTa.jpg">https://image.tmdb.org/t/p/original/fNzRCuIyvo3gCfTHeBG049tDpTa.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/e74CN1oqzj5VHBPM4b7qrB9ULeF.jpg">https://image.tmdb.org/t/p/original/e74CN1oqzj5VHBPM4b7qrB9ULeF.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/fdDITM5j7cPmPWUobrjPHA51X9s.jpg">https://image.tmdb.org/t/p/original/fdDITM5j7cPmPWUobrjPHA51X9s.jpg</thumb>
+  <fanart>
+    <thumb preview="https://assets.fanart.tv/preview/lay-the-favorite-53ef14815c1f7.jpg">https://assets.fanart.tv/fanart/lay-the-favorite-53ef14815c1f7.jpg</thumb>
+  </fanart>
+  <mpaa>Rated R</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1132449</id>
+  <uniqueid type="imdb" default="true">tt1132449</uniqueid>
+  <uniqueid type="tmdb">84305</uniqueid>
+  <genre>Drama</genre>
+  <genre>Komödie</genre>
+  <country>France</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>D.V. DeVincentis</credits>
+  <director>Stephen Frears</director>
+  <premiered>2012-06-22</premiered>
+  <year>2012</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Emmett/Furla Films</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=Jr30OocHzVw</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>4930</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Rebecca Hall</name>
+    <role>Beth Raymer</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/coC58ANiDbqRIyle5zEl9QDektf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bruce Willis</name>
+    <role>Dink Heimowitz</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/w3aXr1e7gQCn8MSp1vW4sXHn99P.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Catherine Zeta-Jones</name>
+    <role>Tulip Heimowitz</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/bBZKAbjNCGS9VpDKaK6TWGsL3ws.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joshua Jackson</name>
+    <role>Jeremy</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/mH2a5YFd8J7upjjWwEzM75vitA2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Laura Prepon</name>
+    <role>Holly</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/l0IfCQKpTJfQlh045o69cH1BTVu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Frank Grillo</name>
+    <role>Frankie</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/kuEco4vo1xrsM8DyrNSZUEi593P.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Wayne Pére</name>
+    <role>Scott</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/lwXHBf6Iy627B7wLgzIy43NKzRi.jpg</thumb>
+  </actor>
+  <actor>
+    <name>John Carroll Lynch</name>
+    <role>Dave Greenberg</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/lXlHxLK91U2l3yb77Tw32yEHJyT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vince Vaughn</name>
+    <role>Rosie</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/A9fJ88dfXZGpgFTnQIK0bOtjMrj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Corbin Bernsen</name>
+    <role>Jerry</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/zkftLlEO5fmKmcKienRKw9Gx0U9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Wendell Pierce</name>
+    <role>Dave the Rave</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/r6yKahL6Z8l9aUX5qvWxTmWl8Nm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joel Murray</name>
+    <role>Darren</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/xWkvfTlnEVkUrYKQz4ajRjUWyxC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hugo Armstrong</name>
+    <role>Customer</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/iEvscOR5Js8pXlNbCRGpD2lyXDC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Earl Maddox</name>
+    <role>Manager</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/lyC40IuiMtpQmOYOgXBojGBf6B0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rio Hackford</name>
+    <role>Magic</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/lzRk0FsLIJU8pNHhAlF5jijcdJr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jo Newman</name>
+    <role>Darcy</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/lkJT1mBrYzcPTVul0gdZAiJh413.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Adam Kozlowski</name>
+    <role>Rio Gambler 1</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Al Brown</name>
+    <role>Old Gambler</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/pltOx0XHKPKY3OyPUuEXP5iX2bj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thom Sesma</name>
+    <role>Young Guy</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/kxFi2mTuzXpMIt5RZJxDpw2Bhw4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rusty Meyers</name>
+    <role>Rio Gambler 2</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/6lGZUnMlo5jC2XjF8pbxOFyBLoH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>John J. Mourain</name>
+    <role>Herbie Plane Crash</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ritchie Montgomery</name>
+    <role>Jackie</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/yjbcg32p42Hschjkeytim5yp6dA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>René J.F. Piazza</name>
+    <role>Fat Guy</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Adruitha Lee</name>
+    <role>Cashier</role>
+    <order>23</order>
+    <thumb>https://image.tmdb.org/t/p/original/rBaJQex09HKKBqh2SQOhjP6gR37.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tracy Miller</name>
+    <role>Guy</role>
+    <order>24</order>
+    <thumb>https://image.tmdb.org/t/p/original/nmyNWHyuEwy36PYYsMUZGsthwfP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Matthew Pebler</name>
+    <role>Angelo</role>
+    <order>25</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jerome Katz</name>
+    <role>Some Guy</role>
+    <order>26</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ambyr Childers</name>
+    <role>Receptionist</role>
+    <order>27</order>
+    <thumb>https://image.tmdb.org/t/p/original/gBlz4eeOCM5LCcStAwaXtuXjMYt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rob Steinberg</name>
+    <role>Doctor</role>
+    <order>28</order>
+    <thumb>https://image.tmdb.org/t/p/original/slOCmlksSGNbNyf43RmICXWagJZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lara Grice</name>
+    <role>Waitress</role>
+    <order>29</order>
+    <thumb>https://image.tmdb.org/t/p/original/kDJ5sBQPoMqhSPpLXa0IaQ8Gc0e.jpg</thumb>
+  </actor>
+  <actor>
+    <name>William Sabourin</name>
+    <role>ASAP Crew</role>
+    <order>30</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alexey Marti</name>
+    <role>ASAP Crew</role>
+    <order>31</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lázaro R. Gutiérrez</name>
+    <role>ASAP Crew</role>
+    <order>32</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dominique DuVernay</name>
+    <role>Curacao Hooker</role>
+    <order>33</order>
+    <thumb>https://image.tmdb.org/t/p/original/28dNNgBSLDLyBg5MuXEe0LxbEz3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Darcel White Moreno</name>
+    <role>Curacao Hooker</role>
+    <order>34</order>
+    <thumb>https://image.tmdb.org/t/p/original/2OwTvQllbKsHBpuH1mnqpt9MtTs.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Deven May</name>
+    <role>Bah Bah</role>
+    <order>35</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>John Salvatore</name>
+    <role>Gids</role>
+    <order>36</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Andrea Frankle</name>
+    <role>Marcia Greenberg</role>
+    <order>37</order>
+    <thumb>https://image.tmdb.org/t/p/original/k1xBQPnsPZNe6lX4Y8lZOVZGJZ8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yolanda Windsay</name>
+    <role>Singer</role>
+    <order>38</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Robert Hoerner</name>
+    <role>Back Up Singer</role>
+    <order>39</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-06-24 08:44:28</dateadded>
+  <videostatus>shorter:00:07:50</videostatus>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

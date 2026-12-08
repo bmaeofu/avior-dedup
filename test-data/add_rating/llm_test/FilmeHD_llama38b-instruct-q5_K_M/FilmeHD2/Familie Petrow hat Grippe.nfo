@@ -1,0 +1,404 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Petrov's Flu - Petrow hat Fieber</title>
+  <originaltitle>Петровы в гриппе</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.600000</value>
+      <votes>3248</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.300000</value>
+      <votes>94</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Eine von Grippe geplagte Familie im postsowjetischen Russland lebt ihre gewöhnlichen Tage mit außergewöhnlichen Geheimnissen aus – der Ehemann ist ein Klempner, der Alltagsmomente in wunderbar seltsame japanische Comics verwandelt, während seine Frau, eine Bibliothekarin, ein Faible für das Töten ausfällig gewordener Männer mit einem Küchenmesser hat.</plot>
+  <tagline />
+  <runtime>137</runtime>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/petrovs-flu-636fc8b36c10c.jpg">https://assets.fanart.tv/fanart/petrovs-flu-636fc8b36c10c.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/luobkZOQwT6Bjr5zGIDFacIZsoH.jpg">https://image.tmdb.org/t/p/original/luobkZOQwT6Bjr5zGIDFacIZsoH.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/21tEnMDu4eZ2kYPcdcwibxEqiYr.jpg">https://image.tmdb.org/t/p/original/21tEnMDu4eZ2kYPcdcwibxEqiYr.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/yalK9DDiMEHwbbqBMmZnkLIoRcB.jpg">https://image.tmdb.org/t/p/original/yalK9DDiMEHwbbqBMmZnkLIoRcB.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/aknAsJDlIf7pARFm3KW8MQaZ1Dx.jpg">https://image.tmdb.org/t/p/original/aknAsJDlIf7pARFm3KW8MQaZ1Dx.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1HB8nIrzMVQp7IABdGHrBhqrFuF.jpg">https://image.tmdb.org/t/p/original/1HB8nIrzMVQp7IABdGHrBhqrFuF.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/me5lVZEsLdZSyHdptDLDuOclNXW.jpg">https://image.tmdb.org/t/p/original/me5lVZEsLdZSyHdptDLDuOclNXW.jpg</thumb>
+  <thumb aspect="clearlogo" preview="https://assets.fanart.tv/preview/petrovs-flu-636fc946e95a2.png">https://assets.fanart.tv/fanart/petrovs-flu-636fc946e95a2.png</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/pYrJw5JfNPdl19JKKMS7IS3ZhA.jpg">https://image.tmdb.org/t/p/original/pYrJw5JfNPdl19JKKMS7IS3ZhA.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 18+</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt10380900</id>
+  <uniqueid type="imdb" default="true">tt10380900</uniqueid>
+  <uniqueid type="tmdb">609490</uniqueid>
+  <genre>Drama</genre>
+  <genre>Science Fiction</genre>
+  <genre>Komödie</genre>
+  <country>France</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Kirill Serebrennikov</credits>
+  <credits>Alexey Salnikov</credits>
+  <director>Kirill Serebrennikov</director>
+  <premiered>2021-09-09</premiered>
+  <year>2021</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Bord Cadre Films</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=93Gqd0gw4p4</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>8220</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Semen Serzin</name>
+    <role>Petrov-sr.</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/jOnrYXd62qBWewGPq7jQSYNqyjw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Chulpan Khamatova</name>
+    <role>Nurlynisa Petrova</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/97LVWafPRjyBHJLKdqBHN9dwmEF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yulia Peresild</name>
+    <role>Marina</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/j9Bhi9divIWvDrwpfJH67lEvj90.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yuri Kolokolnikov</name>
+    <role>Igor</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/77g4exFoU4FvCWoWVgn6aXR01rA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yura Borisov</name>
+    <role>Sasha/Ded Moroz</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/zLcD2UmXJG6m3qOQhNZs13SQRIp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ivan Dorn</name>
+    <role>Sergey</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/jeXW2zaRXAH0IzYMvZgoGhvEfVl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Aleksandr Ilyin Jr</name>
+    <role>Viktor Mikhailovich</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/ljBP6ockm60lkplGBCvGxDWYnpq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sergey Dreyden</name>
+    <role>annoying old man</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/2pGZRqmyPMAdt8pKVyXAy66TwKb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Timofey Tribuntsev</name>
+    <role>Natalia Dmitrievna/senior citizen/militia officer/schizo</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/ltsMXQPlt8VuS1f72URYMKThZW8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vladislav Semiletkov</name>
+    <role>Petrov-jr.</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/8bDXJMS2uztwdSACra54dtwG9Mn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Varvara Shmykova</name>
+    <role>Petrov's mother</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/4hmKs9reyCUqWRFf5HPJmX8gdpJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Semen Shteinberg</name>
+    <role>Gera/snowman/journalist/athlete/Caucassian male</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/4duvJrwNp9BKbQg2U1B7ZJe8Vrm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Georgiy Kudrenko</name>
+    <role>Zhora/bear/bald guy/guard/reporter/guy in glasses</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/cxNsp9ZxEoWgEIRMncMEXNmyDAR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nikolay Kolyada</name>
+    <role>Gazel's driver</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/gDHkodz3HjAzCsdV0sXlQLiQUiQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Aleksandra Revenko</name>
+    <role>Olya</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/lyio2bjCGNEWwvsuVbFioc1QhBp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Elena Mushkaeva</name>
+    <role>Snowflake</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lyubov Arkus</name>
+    <role>Marina's mother</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/gGhxfmmOJbNOLlqiZPt3zRQUllR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yuliya Aug</name>
+    <role>the desk lady</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/1brGFcIanOuQ0IGx273MyKPDa1g.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Aydar Salakhov</name>
+    <role>accordion player</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Evgeniya Kuznetsova</name>
+    <role>Sasha's mother</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/hYs0F9FtROqfIBVKWj0xwC4sfn9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Irina Gambarova</name>
+    <role>woman next door</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Irina Vybornova</name>
+    <role>gentle conductor</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/vRnbs2VywRofTVka2Hdv7VK2Dzg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Andrey Rodionov</name>
+    <role>angry passanger</role>
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/oGurSEoFH2JWFat1mNrbLP2xMHq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dmitry Chuverov</name>
+    <role>Petrov the passenger</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Olga Voronina</name>
+    <role />
+    <order>24</order>
+    <thumb>https://image.tmdb.org/t/p/original/mduAXZwKAk1riu6nICQIu3l5Cib.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dmitry Kuznetsov</name>
+    <role>corpse</role>
+    <order>25</order>
+    <thumb>https://image.tmdb.org/t/p/original/bdAnc74XqZd4U2YWN6TwmFX2nSf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ivan Ivashkin</name>
+    <role>Petrov's father</role>
+    <order>26</order>
+    <thumb>https://image.tmdb.org/t/p/original/oFWQW9i2qyGeThim48Y0kOX7Bm8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Aleksandr Gorchilin</name>
+    <role>Sasha's apartment</role>
+    <order>27</order>
+    <thumb>https://image.tmdb.org/t/p/original/5YQczWQZbmsVpRPGVEmrAzZjYL2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Philipp Avdeev</name>
+    <role>Sasha's apartment</role>
+    <order>28</order>
+    <thumb>https://image.tmdb.org/t/p/original/zg252vCV7rejEwcKI7WvjYxq4uG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nastya Dobrovolskaya</name>
+    <role>girl</role>
+    <order>29</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Olga Dobrina</name>
+    <role>Alina</role>
+    <order>30</order>
+    <thumb>https://image.tmdb.org/t/p/original/rBNNgOo8QWmTJgog2IApJw55Ap1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Evgeniy Kulagin</name>
+    <role>Alina's husband</role>
+    <order>31</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nikolay Shrayber</name>
+    <role>drunk poet</role>
+    <order>32</order>
+    <thumb>https://image.tmdb.org/t/p/original/6fQCStiN1GWbM9F6KQVVqFOD29i.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marina Kleshchyova</name>
+    <role>evil conductor</role>
+    <order>33</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Elena Morozova</name>
+    <role>Lybushka</role>
+    <order>34</order>
+    <thumb>https://image.tmdb.org/t/p/original/o2rgEZBpJK0xtIo2dhj4ep1Pz3M.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nadezhda Ilyukevich</name>
+    <role>woman with scarf</role>
+    <order>35</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Evgeny Romantsov</name>
+    <role>Dimon</role>
+    <order>36</order>
+    <thumb>https://image.tmdb.org/t/p/original/u8yJQZz9ZWyi6qJbpm3UNWUI9Sq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tatyana Zakharova</name>
+    <role>editor 3</role>
+    <order>37</order>
+    <thumb>https://image.tmdb.org/t/p/original/6cAQpJ0cEpKhgH83z17loaYwwBm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anastasiya Golub</name>
+    <role>Igor's wife</role>
+    <order>38</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Yuliya Bashorina</name>
+    <role>strict woman</role>
+    <order>39</order>
+    <thumb>https://image.tmdb.org/t/p/original/wJmGOEEbLR4g2KEoN4nrWG36eaJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Savva Savelyev</name>
+    <role>joker</role>
+    <order>40</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lyudmila Titchenkova</name>
+    <role>Snowflake-Girl</role>
+    <order>41</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nikita Elenev</name>
+    <role>Sasha's apartment</role>
+    <order>42</order>
+    <thumb>https://image.tmdb.org/t/p/original/62LDDOsAqrAl6PYJvboyyBcZozA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Igor Bychkov</name>
+    <role>Sasha's apartment</role>
+    <order>43</order>
+    <thumb>https://image.tmdb.org/t/p/original/amNCIGhSSWWxSFPFRz3NdBRrvYM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Artem Shevchenko</name>
+    <role>Sasha's apartment</role>
+    <order>44</order>
+    <thumb>https://image.tmdb.org/t/p/original/bJQrPvwrpVHxWnY0VhqaB9QABte.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Irina Teplukhova</name>
+    <role>Sasha's apartment</role>
+    <order>45</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Yana Irtenyeva</name>
+    <role>Sasha's apartment</role>
+    <order>46</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mariya Selezneva</name>
+    <role>Sasha's apartment</role>
+    <order>47</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dmitriy Vysotskiy</name>
+    <role>Sasha's apartment</role>
+    <order>48</order>
+    <thumb>https://image.tmdb.org/t/p/original/bjm4h1HDzfWFKibSRwrzRtM0d0m.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Artem Nemov</name>
+    <role>Sasha's apartment</role>
+    <order>49</order>
+    <thumb>https://image.tmdb.org/t/p/original/x8nl3Dy0UGlfKSwrmKQeyJOlieO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ekaterina Sergeeva</name>
+    <role>Sasha's apartment</role>
+    <order>50</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Vadim Polubinsky</name>
+    <role />
+    <order>51</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2024-05-07 02:26:54</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

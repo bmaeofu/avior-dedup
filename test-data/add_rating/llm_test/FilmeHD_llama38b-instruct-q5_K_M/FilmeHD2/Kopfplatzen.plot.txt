@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:46 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Markus ist 29, Single und als Architekt beruflich angekommen. Niemand in seiner Familie und seinem Arbeitsumfeld weiß, dass er pädosexuell ist. Körper von kleinen Jungs erregen ihn. Er hasst sich dafür und kämpft jeden Tag gegen sein Verlangen an. Als die alleinerziehende Mutter Jessica mit ihrem achtjährigen Sohn Arthur in die Nachbarswohnung einzieht, verliebt sie sich in den hilfsbereiten Markus. Der kleine Arthur mag es, wenn Markus auf ihn aufpasst, und sieht in ihm eine Vaterfigur. Doch Markus ahnt, dass er sein Verlangen auf Dauer nicht unter Kontrolle haben wird. Er kämpft darum, den lauter werdenden Rufen in seinem Kopf zu widerstehen.
+______
+
+TXT:
+markus ist 29, single und als architekt beruflich angekommen. niemand in seiner familie und seinem arbeitsumfeld weiß, dass er pädosexuell ist. körper von kleinen jungs erregen ihn. er hasst sich dafür und kämpft jeden tag gegen sein verlangen an. als die alleinerziehende mutter jessica mit ihrem achtjährigen sohn arthur in die nachbarswohnung einzieht, verliebt sie sich in den hilfsbereiten markus. der kleine arthur mag es, wenn markus auf ihn aufpasst und sieht in ihm eine vaterfigur. doch markus ahnt, dass er sein verlangen auf dauer nicht unter kontrolle haben wird. er kämpft darum, dem zu widerstehen.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 2018
+nfo_year: 2020
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2018
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

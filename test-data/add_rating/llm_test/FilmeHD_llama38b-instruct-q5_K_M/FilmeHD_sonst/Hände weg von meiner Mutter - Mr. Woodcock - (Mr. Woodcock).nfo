@@ -1,0 +1,268 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Mr. Woodcock</title>
+  <originaltitle>Mr. Woodcock</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.200000</value>
+      <votes>37920</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>John Farley war nicht immer der selbstbewusste Bestseller-Autor von Selbsthilfebüchern, der er heute ist. Es brauchte fast zwei Jahrzehnte, bis er sich von seinem ehemaligen, furchterregenden Highschool Sportlehrer Mr. Woodcock erholen konnte. Denn dieser machte ihm seine gesamte Schulzeit schlicht zur Hölle.  Als John nach Jahren wieder in seine alte Heimatstadt zurückkehrt, muss er jedoch mit Schrecken feststellen, dass sich seine Mutter ausgerechnet in jenen Mr. Woodcock verliebt hat und gedenkt ihn zu heiraten.  Fest entschlossen seiner Mutter zu beweisen, dass sie vor dem größten Fehler ihres Lebens steht, setzt er alles daran diese Hochzeit zu verhindern. Doch je mehr er versucht Mr. Woodcock schlecht aussehen zu lassen, desto schlechter kommt er selbst dabei weg.</plot>
+  <tagline>Deine Vergangenheit hinter Dir zu lassen ist hart … insbesondere wenn sie Deine Mutter dated.</tagline>
+  <runtime>80</runtime>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/mr-woodcock-54eb14c9c6785.jpg">https://assets.fanart.tv/fanart/mr-woodcock-54eb14c9c6785.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/tNOovj6N2C5scr0KgND0aKT2kkd.jpg">https://image.tmdb.org/t/p/original/tNOovj6N2C5scr0KgND0aKT2kkd.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/wSF8dAtPAP9fHnl021xg5XSzV3o.jpg">https://image.tmdb.org/t/p/original/wSF8dAtPAP9fHnl021xg5XSzV3o.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/wWQC7Zc4I4RKjiOb8L1GVvqkrlA.jpg">https://image.tmdb.org/t/p/original/wWQC7Zc4I4RKjiOb8L1GVvqkrlA.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/8PRFxD57WgUHHt6xFLBghRlcxbu.jpg">https://image.tmdb.org/t/p/original/8PRFxD57WgUHHt6xFLBghRlcxbu.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/9YDe5qQ809oE2ZYfYzcYxNjGuL9.jpg">https://image.tmdb.org/t/p/original/9YDe5qQ809oE2ZYfYzcYxNjGuL9.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/aIqqpvEKTf4LXkJERyupteaw44J.jpg">https://image.tmdb.org/t/p/original/aIqqpvEKTf4LXkJERyupteaw44J.jpg</thumb>
+  <thumb aspect="clearlogo" preview="https://assets.fanart.tv/preview/mr-woodcock-53b98d5c6af71.png">https://assets.fanart.tv/fanart/mr-woodcock-53b98d5c6af71.png</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/7Duh7LDNrtn22p2k95FB15ia70C.jpg">https://image.tmdb.org/t/p/original/7Duh7LDNrtn22p2k95FB15ia70C.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/su2uztpuD0dYRJYmfLjMM8WKqBQ.jpg">https://image.tmdb.org/t/p/original/su2uztpuD0dYRJYmfLjMM8WKqBQ.jpg</thumb>
+  </fanart>
+  <mpaa>Rated PG-13</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0419984</id>
+  <uniqueid type="imdb" default="true">tt0419984</uniqueid>
+  <uniqueid type="tmdb">13257</uniqueid>
+  <genre>Komödie</genre>
+  <genre>Liebesfilm</genre>
+  <country>United States of America</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Josh Gilbert</credits>
+  <credits>Michael Carnes</credits>
+  <director>Craig Gillespie</director>
+  <premiered>2007-09-14</premiered>
+  <year>2007</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Landscape Entertainment</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=B7TTA63VFA4</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>2.222220</aspect>
+        <width>1280</width>
+        <height>576</height>
+        <durationinseconds>4806</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>ger</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Billy Bob Thornton</name>
+    <role>Jasper Woodcock</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/i5EKWHuXokznIDMy2prTXzRmklI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Seann William Scott</name>
+    <role>John Farley</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/mKc2YXdh8d4U2jYDwpLWaOY6Jwg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Susan Sarandon</name>
+    <role>Beverly Farley</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/jR6l2EfvvGA8qCzZ7MB5FT9ZLkq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Amy Poehler</name>
+    <role>Maggie</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/rwmvRonpluV6dCPiQissYrchvSD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ethan Suplee</name>
+    <role>Nedderman</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/gGSb8P9nQdDNu0JC65zyAyMUFhS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Melissa Sagemiller</name>
+    <role>Tracy</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/s8JEuWY5wnrm5D0uZCh9ezYztx6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Melissa Leo</name>
+    <role>Sally Jansen</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/tKNTvhmuO7FZMYYgRrZB6k8FT5K.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jacob Davich</name>
+    <role>Nedderman's Brother</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/A2RY8NBfQaDY5PApXb8HYDfpHja.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tyra Banks</name>
+    <role>Self</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/rJKigBhyWG5Hw0TSaZi4qyanUjH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jack Walsh</name>
+    <role>Palumbo</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/hrklvoHt8KuRRUzMxS9YjMSNTEW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alec George</name>
+    <role>Young Nedderman</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/nBzhdhKMWOpnCHYbiOojcJqlXo2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Allisyn Snyder</name>
+    <role>Scout Girl</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/uXZUlrgJXohgj1FOfkpC30UWMkj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>M.C. Gainey</name>
+    <role>Hal - Barber #1</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/nM82se0lOFbOhhj3J6tRFcdEydO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Brent Briscoe</name>
+    <role>Barber #2</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/4N7ZjV0Tb2EwwRzOBGp7h01oXVu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jennifer Aspen</name>
+    <role>Cindy the Realtor</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/ixbCE5L3orS0YEFAa74ez7f2Top.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Brad Beyer</name>
+    <role>Jay Elms - Dumb Jock</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/7h0k75Qcd7n0O4fT1KbOdvMAvNu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joshua Feinman</name>
+    <role>Marine</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/266RobDdAtBu54nJXOdgKinVG7g.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Carissa Kosta</name>
+    <role>Farley Stalker</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/qLhAZIuM7jabwjHCDCh07h2IQH2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Googy Gress</name>
+    <role>Earnest Man</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/kOF6l7A7OaxrbSX2zfZ0Qst2iFz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emily Wagner</name>
+    <role>Cheery Woman</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/q5bD23S8u4WkDxsAyYNs3ZNboS2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lyle Kanouse</name>
+    <role>Carnie #1</role>
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/2yuFNiVDTcB7F9CPLwedKVi9WFk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stephen Monroe Taylor</name>
+    <role>Oates</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/emTn4SxW8IB1AeicMBPSKvdI6nB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Santorico</name>
+    <role>Waiter at Barone's</role>
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/7w7KplmyoVfjWQyNvYbhrZHLw3o.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kurt Fuller</name>
+    <role>Councilman Luke</role>
+    <order>23</order>
+    <thumb>https://image.tmdb.org/t/p/original/kV02XLACLFd1YYQdSOgqy6lFmQ3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lisa K. Wyatt</name>
+    <role>Housewife</role>
+    <order>24</order>
+    <thumb>https://image.tmdb.org/t/p/original/dgaZujuWeS7B2UjXqiRRN0apRtn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Van Epperson</name>
+    <role>Carnie #2</role>
+    <order>25</order>
+    <thumb>https://image.tmdb.org/t/p/original/nqijaVwx4Tu3un2hfonnGaPM0ux.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Scott Adsit</name>
+    <role>Cheesy Salesman</role>
+    <order>26</order>
+    <thumb>https://image.tmdb.org/t/p/original/vbbuugUWrZhxA7ASWYiGqdZ6Dtf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Max Van Ville</name>
+    <role>Pizza Waiter</role>
+    <order>27</order>
+    <thumb>https://image.tmdb.org/t/p/original/ue5mZ3toqGVdYmVCUJSuRyQLOeo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alisha Gaddis</name>
+    <role>Parade Goer (uncredited)</role>
+    <order>28</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dave Kuhr</name>
+    <role>Bookish Guy</role>
+    <order>29</order>
+    <thumb>https://image.tmdb.org/t/p/original/dGwQPOkMBYTNi1N9uC1OAGsHEQI.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-06-24 07:26:22</dateadded>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

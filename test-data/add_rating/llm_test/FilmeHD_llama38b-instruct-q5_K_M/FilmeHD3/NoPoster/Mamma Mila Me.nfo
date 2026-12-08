@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Mamma Mila Me</title>
+  <originaltitle>Mamma Mila Me</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.100000</value>
+      <votes>9</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>What begins as an ordinary family weekend quickly becomes a turning point in Vincent's life, when his mother finally stands up to his father, and Vincent learns to see her in a new light.</outline>
+  <plot>What begins as an ordinary family weekend quickly becomes a turning point in Vincent's life, when his mother finally stands up to his father, and Vincent learns to see her in a new light.</plot>
+  <tagline />
+  <runtime>16</runtime>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt10538560</id>
+  <uniqueid type="imdb" default="true">tt10538560</uniqueid>
+  <uniqueid type="tmdb">1000874</uniqueid>
+  <genre>Short</genre>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <credits>Brock Labrenz</credits>
+  <director>Brock Labrenz</director>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>963</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Samuel Pesch</name>
+    <role>Vincent</role>
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Knud Riepen</name>
+    <role>Henning</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mirka Ritter</name>
+    <role>Theresa</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Erna Imelda Runge</name>
+    <role>Sarah</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gray Thomas</name>
+    <role>Mila</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-06-16 04:17:35</dateadded>
+  <plot_sim_score_date>2026-09-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>13.50</nfo_score>
+  <nfo_score_type>base</nfo_score_type>
+</movie>

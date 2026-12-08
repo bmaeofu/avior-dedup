@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Kill Me Today, Tomorrow I'm Sick!</title>
+  <originaltitle>Kill Me Today, Tomorrow I'm Sick!</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.200000</value>
+      <votes>110</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.700000</value>
+      <votes>3</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Kosovo 1999. Die NATO hat Serbien bombardiert. Die Kosovo-Albaner feiern "ihren Sieg" über die "serbischen Unterdrücker". Ethnischer Hass ist weit verbreitet. Die Internationale Gemeinschaft entsendet Tausende von Abgesandten, um das Land zu demokratisieren. Medienmanagerin Anna (Karin Hanczewski) aus Deutschland ist eine von ihnen. Wenn Anna im Kosovo etwas erreichen will, muss sie selbst zu schmutzigen Tricks greifen. Ausgerechnet der bosnische Gauner Plaka soll ihr dabei helfen. Die beiden erleben eine tragikomische Liebesgeschichte. Sie müssen clever und schnell sein, denn sie haben mächtige Gegner...</plot>
+  <tagline />
+  <runtime>137</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/A2166IftcwHPwFsKu720O3HQ7jk.jpg">https://image.tmdb.org/t/p/original/A2166IftcwHPwFsKu720O3HQ7jk.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/vnAXRRvLXPBZab9zYz6QnCUfgz3.jpg">https://image.tmdb.org/t/p/original/vnAXRRvLXPBZab9zYz6QnCUfgz3.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt8083504</id>
+  <uniqueid type="imdb" default="true">tt8083504</uniqueid>
+  <uniqueid type="tmdb">573159</uniqueid>
+  <genre>Drama</genre>
+  <genre>Komödie</genre>
+  <country>Germany</country>
+  <director>Tobias Streck</director>
+  <director>Joachim Schroeder</director>
+  <premiered>2020-02-13</premiered>
+  <year>2020</year>
+  <status />
+  <code />
+  <aired />
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=Q1_xuFtNKW8</trailer>
+  <actor>
+    <name>David Zimmerschied</name>
+    <role>Dirk Schulz</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/zvNZBqjhsO5GtSI03qiM88FCTJO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sigi Zimmerschied</name>
+    <role>Wimmer</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/a5YPWxtLZFPNxZT4Y4rMzxlyU2F.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Karin Hanczewski</name>
+    <role>Anna</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/ftYfADOsvgRLRoIJylpZnRMmpIn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Carlo Ljubek</name>
+    <role>Plaka</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/vr93zGzF9mvuRejOp7OHmG8R0qZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Wolfgang Maria Bauer</name>
+    <role>Marcello</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/bzJImDiVjdsdKzIRUdiAmweWbd6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Henryk M. Broder</name>
+    <role>Henryk</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/txbTq0NLBLmhcXWIzUfHgGXYquC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joachim Steinhöfel</name>
+    <role>C. Zoet</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/w5OBL9wrxpmfdqirZLeary0ezIQ.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-09-01 01:13:45</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>14.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

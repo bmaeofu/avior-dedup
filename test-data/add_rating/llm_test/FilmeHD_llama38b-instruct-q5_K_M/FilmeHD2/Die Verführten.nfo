@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Verführten</title>
+  <originaltitle>The Beguiled</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.300000</value>
+      <votes>52717</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.800000</value>
+      <votes>1725</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Seit drei Jahren tobt der Amerikanische Bürgerkrieg zwischen Nordstaaten und Südstaaten und mittlerweile sind nur noch fünf Schülerinnen am Mädcheninternat von Schulleiterin Martha Farnsworth verblieben: Alicia, Amy, Jane, Marie und Emily. Von Miss Farnsworth und der einzigen Lehrerin Edwina Dabney unterrichtet, führen die Mädchen an dem Internat in Virginia ein ruhiges Leben, bis Amy eines Tages über den verletzen Nordstaaten-Offizier John McBurney stolpert. Zwar will Miss Farnsworth eigentlich nichts mit dem verfeindeten Soldaten zu tun haben, dennoch entscheidet sie sich nach kurzem Zögern, John erst einmal gesund zu pflegen. Doch schnell stellt sich heraus, dass sich alle Damen, egal ob jung oder alt, in John verguckt haben, und das geordnete Leben in der Schule gerät durcheinander…</plot>
+  <tagline>Innocent, until betrayed.</tagline>
+  <runtime>87</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/9stoJepGuxc3E0RGdyqPPyl8lO3.jpg">https://image.tmdb.org/t/p/original/9stoJepGuxc3E0RGdyqPPyl8lO3.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/nMjdPyZMghWvUGJj8blthU7SHZI.jpg">https://image.tmdb.org/t/p/original/nMjdPyZMghWvUGJj8blthU7SHZI.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/jjN1cBu8af4pFWe5l2ZNq3hZakK.jpg">https://image.tmdb.org/t/p/original/jjN1cBu8af4pFWe5l2ZNq3hZakK.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/qABFiZcQiDGjatQAQSR1mMLDU3s.jpg">https://image.tmdb.org/t/p/original/qABFiZcQiDGjatQAQSR1mMLDU3s.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/uQxfqFAqAvNK5b1wD11b2ycDAVg.jpg">https://image.tmdb.org/t/p/original/uQxfqFAqAvNK5b1wD11b2ycDAVg.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/x4R9jyiZhJzevASus5n6WyHQTdR.jpg">https://image.tmdb.org/t/p/original/x4R9jyiZhJzevASus5n6WyHQTdR.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/oEiPpUzqaLtMHVjDfeDBB8M0H98.jpg">https://image.tmdb.org/t/p/original/oEiPpUzqaLtMHVjDfeDBB8M0H98.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/yOxnPHjuvFjO731iZGx0JRwM3y.jpg">https://image.tmdb.org/t/p/original/yOxnPHjuvFjO731iZGx0JRwM3y.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/qoYW3t8VleLTfuuDDEfdULMrxxG.jpg">https://image.tmdb.org/t/p/original/qoYW3t8VleLTfuuDDEfdULMrxxG.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/qcLiJ8XwJf3xPocPDbb8O0p7HUV.jpg">https://image.tmdb.org/t/p/original/qcLiJ8XwJf3xPocPDbb8O0p7HUV.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/bwBoSGEAma57WN5vDYoy1Pf9r9U.jpg">https://image.tmdb.org/t/p/original/bwBoSGEAma57WN5vDYoy1Pf9r9U.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/tCVxjxCaRLVDJX5JAeUcV0fiDHk.jpg">https://image.tmdb.org/t/p/original/tCVxjxCaRLVDJX5JAeUcV0fiDHk.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/aQPOI3GLBWDQw2OJlSS6JRnpTfz.jpg">https://image.tmdb.org/t/p/original/aQPOI3GLBWDQw2OJlSS6JRnpTfz.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/kK4HqYjM8hcWLedTIaunSZAt9xR.jpg">https://image.tmdb.org/t/p/original/kK4HqYjM8hcWLedTIaunSZAt9xR.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/agNk1YcYxnhPSKMfwxYZO6aN2M.jpg">https://image.tmdb.org/t/p/original/agNk1YcYxnhPSKMfwxYZO6aN2M.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/cG5AYMb2w5QfUjXPCIgdTRYuTc7.jpg">https://image.tmdb.org/t/p/original/cG5AYMb2w5QfUjXPCIgdTRYuTc7.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/b2KoZxu2FkruKZad0tkWC2zEQhX.jpg">https://image.tmdb.org/t/p/original/b2KoZxu2FkruKZad0tkWC2zEQhX.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/5jq7TjRzmvkJsa8bF3zWqxbPtmw.jpg">https://image.tmdb.org/t/p/original/5jq7TjRzmvkJsa8bF3zWqxbPtmw.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/sxoAus5Um98kIcLyjUb1ZP2xIZj.jpg">https://image.tmdb.org/t/p/original/sxoAus5Um98kIcLyjUb1ZP2xIZj.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/4mrReDjYVJGVSsczWgpeI6b04Zs.jpg">https://image.tmdb.org/t/p/original/4mrReDjYVJGVSsczWgpeI6b04Zs.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/fpM7S7MHokXqZl6TOTHC8hXZcKr.jpg">https://image.tmdb.org/t/p/original/fpM7S7MHokXqZl6TOTHC8hXZcKr.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/ArKdC6dDnR9Ex99rmsT41RBARIA.jpg">https://image.tmdb.org/t/p/original/ArKdC6dDnR9Ex99rmsT41RBARIA.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/qU6b4cZK4V1Ih8FgdvOgoGDtncf.jpg">https://image.tmdb.org/t/p/original/qU6b4cZK4V1Ih8FgdvOgoGDtncf.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/fdmWStrMgs3BAKongGY0H6ehLDi.jpg">https://image.tmdb.org/t/p/original/fdmWStrMgs3BAKongGY0H6ehLDi.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/v2puEkObft4jiYZKJ2Y8h94ATdD.jpg">https://image.tmdb.org/t/p/original/v2puEkObft4jiYZKJ2Y8h94ATdD.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/e7KJ1jcRRhzGYVRfOjNjOv3Oij2.jpg">https://image.tmdb.org/t/p/original/e7KJ1jcRRhzGYVRfOjNjOv3Oij2.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/eqgAaPtpWKFrrwinGlWBmhntkhs.jpg">https://image.tmdb.org/t/p/original/eqgAaPtpWKFrrwinGlWBmhntkhs.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/9CyjX0X5gXOB6Q2zAKu13W2rLlA.jpg">https://image.tmdb.org/t/p/original/9CyjX0X5gXOB6Q2zAKu13W2rLlA.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt5592248</id>
+  <uniqueid type="imdb" default="true">tt5592248</uniqueid>
+  <uniqueid type="tmdb">399019</uniqueid>
+  <genre>Drama</genre>
+  <country>United States of America</country>
+  <credits>Sofia Coppola</credits>
+  <credits>Albert Maltz</credits>
+  <credits>Irene Kamp</credits>
+  <credits>Thomas Cullinan</credits>
+  <director>Sofia Coppola</director>
+  <premiered>2017-06-23</premiered>
+  <year>2017</year>
+  <status />
+  <code />
+  <aired />
+  <studio>FR Productions</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=OXybJbdeSXA</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5239</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Colin Farrell</name>
+    <role>Corporal John McBurney</role>
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTg4NzM5NDk0MV5BMl5BanBnXkFtZTcwNzAzMTUxNw@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nicole Kidman</name>
+    <role>Martha Farnsworth</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTk1MjM5NDg4MF5BMl5BanBnXkFtZTcwNDg1OTQ4Nw@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kirsten Dunst</name>
+    <role>Edwina Morrow</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/5dI5s8Oq2Ook5PFzTWMW6DCXVjm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Elle Fanning</name>
+    <role>Alicia</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/e8CUyxQSE99y5IOfzSLtHC0B0Ch.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Oona Laurence</name>
+    <role>Amy</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/OufvM058kDQm8CVKDzRx4XuBsy.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Angourie Rice</name>
+    <role>Jane</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/nWWt25SYct87UQL9C0LbwtiPTDK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Addison Riecke</name>
+    <role>Marie</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/pPu3uEbFMTLVaRqe3ZlMnhIq4LV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emma Howard</name>
+    <role>Emily</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/9SHPwfZmz6c2vHDu6lD04g9Uqpr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Wayne Pére</name>
+    <role>Captain</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/ppVRC4a061nwAOBerUhg0E9sUDJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Matt Story</name>
+    <role>Confederate Soldier</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Joel Albin</name>
+    <role>Cavalry Man</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Eric Ian</name>
+    <role>Confederate Soldier (uncredited)</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/btObxohldy5HQ2znlogtMVa0DYD.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-03-15 20:44:38</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:12:41</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

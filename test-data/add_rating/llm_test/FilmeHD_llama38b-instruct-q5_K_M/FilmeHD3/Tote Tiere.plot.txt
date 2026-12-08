@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:27 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Robert steht mit seinem toten Kater verloren bei der Tierkörpersammelstelle. Dort begegnet er einer geheimnisvollen Tierpräparatorin, die ihm zeigt, dass der Tod des Katers erst der Anfang ist. "Tote Tiere" setzt sich auf humorvolle Weise mit Tierliebe, unerfüllten Wünschen und dem Außenseitertum auseinander. Gedreht wurde im Dachstock des Schlosses Schadau und in der Thuner Tierkörpersammelstelle. In den Hauptrollen treffen Matto Kämpf, Nolundi Tschudi und Markus Schrag aufeinander.
+______
+
+TXT:
+außenseiter robert steht mit seinem toten kater verloren bei der tierkörpersammelstelle. dort begegnet er einer geheimnisvollen tierpräparatorin, die ihm zeigt, dass der tod des katers erst der anfang ist.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 2019
+nfo_year: 2019
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Schweiz 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:switzerland

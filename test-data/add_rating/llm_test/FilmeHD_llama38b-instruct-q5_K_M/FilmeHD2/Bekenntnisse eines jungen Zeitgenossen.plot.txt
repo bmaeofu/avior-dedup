@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:57 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Octave ist jung, schön und verliebt bis er Zeuge der Untreue seiner Geliebten Elise wird. Er ist am Boden zerstört. Unter dem perfiden Einfluss seines Freundes Desgenais wandelt sich seine anfängliche Verzweiflung in Hochmut. Dekadenz wird sein neuer Lebensstil. Zusammen mit Desgenais stürzt sich Octave in ausschweifende Orgien, nimmt keinerlei Rücksicht auf Gefühle. Trotzallem stillt sein neues Leben voller Wollust und Exzess nicht seine Sehnsucht nach wahrer Liebe.  Als Octave hart getroffen durch den Tod seines Vaters aufs Land flüchtet, lernt er die bezaubernde, junge Witwe Brigitte kennen. Diese Begegnung verändert alles. In Octave keimt eine längst verloren geglaubte Sehnsucht auf. Oder behält der fatalistische Desgenais mit seiner These Recht, dass wahre Liebe nicht existiert? Zerrissen zwischen Leidenschaft und Zweifel, Begierde und Eifersucht gerät Octaves Welt immer mehr ins Wanken.
+______
+
+TXT:
+paris, 1830: octave wird von seiner geliebten betrogen und verfällt in tiefe hoffnungslosigkeit: er leidet an der "krankheit des jahrhunderts". octave tröstet sich mit nächtlichen ausflügen und zahlreichen mätressen, die ihm jedoch nur kurzlebige genugtuung verschaffen. nach dem tod seines vaters verlässt er paris und zieht aufs land. dort lernt er die junge witwe brigitte kennen, die zehn jahre älter ist als er. octave verliebt sich und seine leidenschaft entflammt erneut - aber ist er noch echter liebe fähig?|produziert in hd|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.5000
+txt_year: 2011
+nfo_year: 2012
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich / Deutschland / Großbritannien 2011 (Confession d'un enfant du siècle)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france, germany, united kingdom

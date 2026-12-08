@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:17 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Als die Stadt Walbrzych eine Reihe von mysteriösen Kindesentführungen erlebt, taucht die Journalistin Alicja Tabor auf. Nach Jahren der Abwesenheit kehrt die hartnäckige Reporterin nach Hause zurück, um die Familien der vermissten Kinder zu treffen und ein Geheimnis zu lösen, das selbst die Polizei verwirrt. Während ihrer eigenmächtigen Ermittlungen, nimmt Alicja ganz unerwartet eine Spur von dramatischen Ereignissen auf, die Jahrzehnte zuvor begann. Auf der Suche nach der Wahrheit sieht sich die Journalistin einer neuen Bedrohung ausgesetzt. Zudem lassen sie die schockierenden Geschehnisse aus ihrer eigenen Kindheit, vor denen sie ihr gesamtes Erwachsenenleben geflohen war, nicht los. Im Laufe der Geschichte verbinden die düsteren Vorfälle alles miteinander: das Verschwinden der Kinder, die kriegsbefleckte Vergangenheit, die Legende von einem verlorenen Schatz und sogar Alicjas Schicksal.
+______
+
+TXT:
+als ihre heimatstadt walbrzych eine reihe von mysteriösen kindesentführungen erlebt, kehrt die journalistin alicja nach jahren der abwesenheit zurück und will eine story darüber schreiben. sie stößt auf dramatische ereignisse der vergangenheit. auf der suche nach der wahrheit sieht sich die journalistin einer neuen bedrohung ausgesetzt.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 2019
+nfo_year: 2019
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Polen 2019 (Ciemno, prawie noc)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:poland

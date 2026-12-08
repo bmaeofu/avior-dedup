@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Sams im Glück</title>
+  <originaltitle>Sams im Glück</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>5.300000</value>
+      <votes>15</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>5.200000</value>
+      <votes>223</votes>
+    </rating>
+  </ratings>
+  <year>2012</year>
+  <runtime>102</runtime>
+  <plot>Eigentlich könnten die Taschenbiers ein ganz zufriedenes Leben führen – wäre da nicht der seltsame Umstand, dass man, wenn man 10 Jahre ein Sams bei sich beherbergt, selbst langsam aber stetig zu einem Sams wird. Und genau das geschieht mit Herrn Taschenbier. Seine immer wiederkehrenden Verwandlungen sieht man ihm von außen nicht an. Aber sein Verhalten ändert sich umso mehr: Er ist genauso verfressen, aufgekratzt und vorlaut wie unser Sams. Aber wenn er sich wieder zurückverwandelt, kann er sich an nichts mehr erinnern. Und was nur wir wissen: Wenn das Sams bei den Taschenbiers bleibt, dann wird diese Verwandlung so lange voranschreiten, bis Herr Taschenbier selbst vollständig zu einem Sams geworden ist!</plot>
+  <country>Germany</country>
+  <actor>
+    <name>Christine Urspruch</name>
+    <role>Sams</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/rtAZlMCaYs5vkoatEHwVYJMQhxR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ulrich Noethen</name>
+    <role>Bruno Taschenbier</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/wetpWDhR88VBNXq1vjq6JT8N4O1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Aglaia Szyszkowitz</name>
+    <role>Frau Taschenbier</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/8Jju93UvSPszRzZ9Glvjp9z2anF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Armin Rohde</name>
+    <role>Herr Mon</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/h1CuhGgADJFD9vw1IYFskJK9q9V.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eva Mattes</name>
+    <role>Frau Mon</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/63ET2xZ3ezbDGKwXxz2eqwX0pxB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>August Zirner</name>
+    <role>Oliver Oberstein jr.</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/nKjYT4C9KFLFAt45db9FTw6shLm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anna Thalbach</name>
+    <role>Übersams</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/iDO5j72dsEYrLFfSYhQpUSzOYMd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Heio von Stetten</name>
+    <role>Arzt</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/7NzeRqqRGnWmdFX7DoPofPAU8Cc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gustav Peter Wöhler</name>
+    <role>Polizist</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/jI1FZbiU4UYZ0Sn268cm0kIZgf0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Us Conradi</name>
+    <role>Alte Dame</role>
+    <order>9</order>
+    <thumb>http://image.tmdb.org/t/p/original/9ynVBSUQdiLQeesBS4OSZBHQ8P.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anna Böttcher</name>
+    <role>Polizist 2</role>
+    <order>10</order>
+    <thumb>http://image.tmdb.org/t/p/original/63SoWC9M4ypoJC2XKX5u1cixWQ9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thomas Born</name>
+    <role>Hammer-Paule</role>
+    <order>11</order>
+  </actor>
+  <actor>
+    <name>Tobias van Dieken</name>
+    <role>Pizzabote</role>
+    <order>12</order>
+    <thumb>http://image.tmdb.org/t/p/original/z2taNBmkBIrIgA9Zn80iCO8h10K.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Matthias Manz</name>
+    <role>Wärter</role>
+    <order>13</order>
+  </actor>
+  <actor>
+    <name>Jörg Moukaddam</name>
+    <role>Knasti 1</role>
+    <order>14</order>
+    <thumb>http://image.tmdb.org/t/p/original/tKfZiUDZyE0G9KKlRUdFLQYjHNF.jpg</thumb>
+  </actor>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/hYvjfFueJJ8HVoC3PYhOnQpBVGS.jpg">https://image.tmdb.org/t/p/original/hYvjfFueJJ8HVoC3PYhOnQpBVGS.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/nftXOmhRMt6rrbjA3Vl2XRFnTc5.jpg">https://image.tmdb.org/t/p/original/nftXOmhRMt6rrbjA3Vl2XRFnTc5.jpg</thumb>
+  </fanart>
+  <uniqueid type="tmdb" default="true">136387</uniqueid>
+  <uniqueid type="imdb">tt2231495</uniqueid>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_score>14.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:48 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Brett Maverick gilt als gewieftester Spieler und schnellster Schütze des Wilden Westen – auch wenn er keiner Fliege etwas zuleide tun kann. Er befindet sich auf dem Weg nach St. Louis, wo auf einem Schaufelraddampfer ein großes Pokerturnier stattfinden soll. Bei der ereignisreichen Reise trifft Maverick in der cleveren Annabelle und dem schlitzohrigen Sheriff Cooper auf Gleichgesinnte. Nach einer Reihe von aufregenden Abenteuern müssen sie am Pokertisch beweisen, wer der Gerissenste von allen ist.
+______
+
+TXT:
+bret maverick ist ein professioneller pokerspieler. sein talent bringt ihm mehr feinde als freunde ein. die reise nach mississippi ist voller hindernisse, bis es zum gefährlichsten pokerspiel kommt, das maverick je spielen musste. ein kartenspiel vor augen, bei dem es um eine halbe million dollar geht, übt sich ein pokerspieler im wilden westen in der kunst von gewinn, verlust - und bluff.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.0000
+txt_year: 1994
+nfo_year: 1994
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm USA 1994
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america

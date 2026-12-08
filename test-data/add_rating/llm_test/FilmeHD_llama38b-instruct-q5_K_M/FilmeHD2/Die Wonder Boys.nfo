@@ -1,0 +1,184 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die WonderBoys</title>
+  <originaltitle>Wonder Boys</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.300000</value>
+      <votes>63191</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.900000</value>
+      <votes>434</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Das Leben des alternden Englisch-Professors Grady Tripp ist ins Stocken geraten. Wie sein Roman, nicht fertig werden will. Und das obwohl Grady vor Jahren für sein Debütwerk als Wunderknabe gefeiert wurde. Da verlässt ihn mitten in seiner Lethargie die dritte Frau, die Gattin seines Chefs erwartet ein Kind von ihm, und sein Verleger will sein Manuskript.</plot>
+  <tagline>Undependable. Unpredictable. Unforgettable.</tagline>
+  <runtime>103</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/yuiVMHoRGyzGignMphIm4Js4Kld.jpg">https://image.tmdb.org/t/p/original/yuiVMHoRGyzGignMphIm4Js4Kld.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vGOdSLaZmu42qqwDUMgrfctJ65M.jpg">https://image.tmdb.org/t/p/original/vGOdSLaZmu42qqwDUMgrfctJ65M.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/AwpF35cwq0SyoNJFcI38HiYLmM9.jpg">https://image.tmdb.org/t/p/original/AwpF35cwq0SyoNJFcI38HiYLmM9.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/v0JeytwjJlpbgXNzIZFtGzQ1los.jpg">https://image.tmdb.org/t/p/original/v0JeytwjJlpbgXNzIZFtGzQ1los.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/f6axPiSzkPa2ErTtTxBUGfCLFPd.jpg">https://image.tmdb.org/t/p/original/f6axPiSzkPa2ErTtTxBUGfCLFPd.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/hVBdukjBJK9bcGznLX1t3okxQiE.jpg">https://image.tmdb.org/t/p/original/hVBdukjBJK9bcGznLX1t3okxQiE.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0185014</id>
+  <uniqueid type="imdb" default="true">tt0185014</uniqueid>
+  <uniqueid type="tmdb">11004</uniqueid>
+  <genre>Komödie</genre>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <credits>Steve Kloves</credits>
+  <credits>Michael Chabon</credits>
+  <director>Curtis Hanson</director>
+  <premiered>2000-02-22</premiered>
+  <year>2000</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Paramount</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=dZgky1mnqu8</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6238</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Michael Douglas</name>
+    <role>Prof. Grady Tripp</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/kVYGPIZowzXLEQfAGUNOqKjAbBb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tobey Maguire</name>
+    <role>James Leer</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/kOJelnLSb89SeivbOCt1l94Hz2d.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robert Downey Jr.</name>
+    <role>Terry Crabtree</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/im9SAqJPZKEbVZGmjXuLI4O7RvM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Frances McDormand</name>
+    <role>Dean Sara Gaskell</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/r0A7hZsM1zuavTr0jN7bwmBcliR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Katie Holmes</name>
+    <role>Hannah Green</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/gDhc9rLbhpXdY8lISD7yPiIhvp4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rip Torn</name>
+    <role>Quentin 'Q' Morewood</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/jP74MHyQl6R8mH7aZKHrrD2Qjj2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jane Adams</name>
+    <role>Oola</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/2FsPAoatMkUZ7khJ9r4Fa7ZxQzS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Cavadias</name>
+    <role>Miss Antonia 'Tony' Sloviak</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/9NdQ8hbujttNKIJGaYZevAfDZcj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Richard Thomas</name>
+    <role>Walter Gaskell</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/yLV41csipJfb7qF135vD4Wu7VQH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alan Tudyk</name>
+    <role>Sam Traxler</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/jUuUbPuMGonFT5E2pcs4alfqaCN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Richard Knox</name>
+    <role>Vernon Hardapple</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Philip Bosco</name>
+    <role>Emily's Father</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/3EQZt9T6Xe55BtxCy6pBTmSJt3g.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kelly Bishop</name>
+    <role>Amanda Leer</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/8b0SGs60ZiWwoloLZJObJRLkLc3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>George Grizzard</name>
+    <role>Fred Leer</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/4hHTsoTQELWXHRxZLcE6MWV40qx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bingo O'Malley</name>
+    <role>Wordfest Party Guest</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/iGuSef1ooo6wlcfzbLIa60kzjDv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rob McElhenney</name>
+    <role>Student</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/Afz9TeWbdPjP8w4pbaV49nkcsAu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>James Ellroy</name>
+    <role>Wordfest Party Guest</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/d6jBF0w2uQrqsySIyUQDaCCQK1.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-04-17 14:26:48</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:21:02</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

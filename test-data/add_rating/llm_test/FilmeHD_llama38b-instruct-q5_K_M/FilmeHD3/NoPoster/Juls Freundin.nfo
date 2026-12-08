@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Juls Freundin</title>
+  <originaltitle>Juls Freundin</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.200000</value>
+      <votes>39</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>2.700000</value>
+      <votes>3</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Phöbe Panizzi, an attractive woman in her late twenties, has more or less learned to manage her life as an illiterate right in the middle of a large city in Germany. She has arranged herself with the price she has to pay for her s...</plot>
+  <tagline />
+  <runtime>88</runtime>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0339234</id>
+  <uniqueid type="imdb" default="true">tt0339234</uniqueid>
+  <uniqueid type="tmdb">369176</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <director>Kai Wessel</director>
+  <premiered>2002-09-28</premiered>
+  <year>2002</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5298</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>ger</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Anneke Kim Sarnau</name>
+    <role>Phoebe Panizzi</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/oSn2pw3FFuBhI3twxJQ78aT19pR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jacob Matschenz</name>
+    <role>Jul Rosenberg</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/cAl3nOAmdm39CfspHNRE9NPrxcG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Andreas Patton</name>
+    <role>Daniel Rosenberg</role>
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZGZlNWYxNzYtMmM4Ni00ODU0LTllNWUtZjNkM2Q1ZGZmMWJmXkEyXkFqcGdeQXVyMjQwMDg0Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Barbara Nüsse</name>
+    <role>Mme Peters</role>
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTcwNzMwODkwOV5BMl5BanBnXkFtZTgwNTQ1MDg1MzE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Esther Esche</name>
+    <role>Janine</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/lGQs7P9At8QGILBSXLvkRKsFaDD.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2015-04-30 14:28:28</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

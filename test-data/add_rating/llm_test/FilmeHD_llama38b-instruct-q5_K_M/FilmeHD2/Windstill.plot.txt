@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:05 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Hochsommer in Deutschland. Es herrscht lähmende Hitze. Lara (Giulia Goldammer), kümmert sich um ihre einjährige Tochter Olivia, während ihr Freund Jacob (Thomas Schubert) seinem stressigen Job als Koch nachgeht. Er ist genervt von seiner Arbeit und Lara überfordert mit ihren Aufgaben als Mutter. Jacob sucht vergeblich nach Anerkennung von seinem Chef und flüchtet sich in eine Affäre. Lara fühlt sich mit dem Kind allein gelassen und hat die Nase voll. Ohne ein Wort lässt sie das Baby bei Jacob zurück und bricht zu ihrer Schwester Ida (Barbara Krzoska) in ihre Heimat Südtirol auf. Ida kümmert sich zusammen mit ihrer Aushilfe, dem jungen, unbeschwerten Rafael (Anselm Bresgott) rund um die Uhr um den Bauernhof der verstorbenen Eltern. Lara bringt Idas Alltag gehörig durcheinander, sodass die grundverschiedenen Schwestern immer wieder aneinandergeraten.
+______
+
+TXT:
+hochsommer in deutschland. es herrscht lähmende hitze. lara kümmert sich um ihre einjährige tochter olivia, während ihr freund jacob seinem stressigen job als koch nachgeht. lara fühlt sich mit dem kind allein gelassen und hat die nase voll. ohne ein wort lässt sie das baby bei jacob zurück und bricht zu ihrer schwester ida in ihre heimat südtirol auf. |lara bringt idas alltag gehörig durcheinander, sodass die grundverschiedenen schwestern immer wieder aneinandergeraten. währenddessen muss der ratlose jacob mit der neuen situation fertig werden. er beschließt, lara in südtirol zur rede zu stellen.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 2020
+nfo_year: 2021
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2020
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

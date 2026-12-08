@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:26 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Michel aus Lönneberga hält mit seinen Streichen ganz Lönneberga in Atem, egal ob das angemalte Gesicht seiner Schwester, betrunkene Tiere auf dem Hof oder die Behandlung von Zahnweh, er steckt überall dahinter. Michel zeigt sich jedoch auch von seiner hilfsbereiten Seite, als er auf seine ganz eigene Art Zahnschmerzen von Magd Lina behandeln möchte. Die zieht dagegen doch lieber den Dorfschmied vor. Neben seinen neuesten Streichen, deren Opfer seine Schwester, die Tiere des Hofes und sogar er selbst werden, bekommt Michel diesmal jedoch sogar eine echte Verantwortung einem Ferkel gegenüber…
+______
+
+TXT:
+als man in schweden und anderswo auf der welt noch pferde brauchte, um von einer ortschaft zur anderen fahren zu können, lebte auf dem katullt-hof, der zur gemeinde lönneberga in småland gehört, ein kleiner junge namens michel svensson. dieser michel ist ein aufgeweckter blondschopf, der mit seinen verrückten ideen und streichen ganz lönneberga auf trapp hält. insbesondere sein vater anton ist regelmäßig einem nervenzusammenbruch nahe, wenn michel mal wieder chaos verbreitet.
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.0000
+txt_year: 1973
+nfo_year: 1973
+year_diff: 0.0
+file_type: log
+recognized_meta_line: Schweden, 1973
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:sweden

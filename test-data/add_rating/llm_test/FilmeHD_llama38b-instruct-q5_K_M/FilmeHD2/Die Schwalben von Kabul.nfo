@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Schwalben von Kabul</title>
+  <originaltitle>Les Hirondelles de Kaboul</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.400000</value>
+      <votes>2267</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.808000</value>
+      <votes>169</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Afghanistan im Sommer 1998: Die Taliban regieren das Land mit Angst und Schrecken. Das junge Paar Zunaira und Mohsen wünscht sich ein Leben in Freiheit. Als Mohsen bei einem Unfall stirbt, wird Zunaira des Mordes beschuldigt, inhaftiert und zum Tode verurteilt ... - Der Zeichentrickfilm (2017) basiert auf dem gleichnamigen Roman von Mohammed Moulessehoul.</plot>
+  <tagline />
+  <runtime>77</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/djd3QU6ThcDSOEGMuUl1h1Am8sN.jpg">https://image.tmdb.org/t/p/original/djd3QU6ThcDSOEGMuUl1h1Am8sN.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/8mUgUCFgGmVT7r3oeLN8TLcfTKg.jpg">https://image.tmdb.org/t/p/original/8mUgUCFgGmVT7r3oeLN8TLcfTKg.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/ip8BfpLQJ9RKCJcJgAyw8aD28P5.jpg">https://image.tmdb.org/t/p/original/ip8BfpLQJ9RKCJcJgAyw8aD28P5.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/5C1PmlzEYHVgYG9FTKn12wAFQhM.jpg">https://image.tmdb.org/t/p/original/5C1PmlzEYHVgYG9FTKn12wAFQhM.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/3cCzoxOdhYHoFIE3qPVcg40TJ0p.jpg">https://image.tmdb.org/t/p/original/3cCzoxOdhYHoFIE3qPVcg40TJ0p.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/dkntkN5Jv9ACp9CPYydbFhrLJt2.jpg">https://image.tmdb.org/t/p/original/dkntkN5Jv9ACp9CPYydbFhrLJt2.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/4Ub4fwz7XLQ8g4AW9fBDW8NoQfA.jpg">https://image.tmdb.org/t/p/original/4Ub4fwz7XLQ8g4AW9fBDW8NoQfA.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt7534102</id>
+  <uniqueid type="imdb" default="true">tt7534102</uniqueid>
+  <uniqueid type="tmdb">582881</uniqueid>
+  <genre>Animation</genre>
+  <genre>Drama</genre>
+  <country>France</country>
+  <credits>Zabou Breitman</credits>
+  <credits>Sébastien Tavel</credits>
+  <credits>Patricia Mortagne</credits>
+  <credits>Yasmina Khadra</credits>
+  <director>Zabou Breitman</director>
+  <director>Eléa Gobbé-Mévellec</director>
+  <premiered>2019-09-04</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <studio>ARTE</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=e6zyQ7Ek_vk</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>4644</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Simon Abkarian</name>
+    <role>Atiq (voice)</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/rpw1AujIl0vJD6cyMDo2ykJ8rZA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zita Hanrot</name>
+    <role>Zunaira (voice)</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/yan2pv8X4Obg6Lzl6QoK0DRcrwj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Swann Arlaud</name>
+    <role>Mohsen (voice)</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/qgifwj44VARXgwUQfQGM30K48SR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hiam Abbass</name>
+    <role>Mussarat (voice)</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/hkzC5aJKTiuCchBpybaHDVngYZW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean-Claude Deret</name>
+    <role>Nazish</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/7LSkQ1tHkTvF0XDy8Yx6DuFjfLS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sébastien Pouderoux</name>
+    <role>Qassim</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/t8gaD0zata6wOptzCQE5wZYhm8h.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Serge Bagdassarian</name>
+    <role>Mollah</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/sXXnFr4TD8NgQtYuWAUdXQ1MpM2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michel Jonasz</name>
+    <role>Professeur Arash Bayazid (voice)</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/6XFDvIXflF8dE7kdYTLRGEDri64.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pascal Elbé</name>
+    <role>Mirza (voice)</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/hLjPLuVHhMC10LcOTcxvB5vtfRh.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-10-20 01:41:30</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Blutsauger</title>
+  <originaltitle>Blutsauger</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.000000</value>
+      <votes>360</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>4.667000</value>
+      <votes>3</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Ein mittelloser sowjetischer Flüchtling verliebt sich in eine junge, wohlhabende deutsche Vampirin, die mit ihrer ungeschickten Assistentin den Sommer am Meer verbringt.</plot>
+  <tagline>A Marxist Vampire Comedy</tagline>
+  <runtime>125</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/hd658vDV4D254mbdvFTKhKubM0e.jpg">https://image.tmdb.org/t/p/original/hd658vDV4D254mbdvFTKhKubM0e.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/sOKtPIOOYzyNuNhzFt7gC2zQFHQ.jpg">https://image.tmdb.org/t/p/original/sOKtPIOOYzyNuNhzFt7gC2zQFHQ.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/tsHOnjXc1CdGjB0RK1HH7Y2HfHy.jpg">https://image.tmdb.org/t/p/original/tsHOnjXc1CdGjB0RK1HH7Y2HfHy.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/7BiJ0mndmNRcq9OWPn6qfJO7ZYE.jpg">https://image.tmdb.org/t/p/original/7BiJ0mndmNRcq9OWPn6qfJO7ZYE.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/nKhIvx1unIKH4GeqQDlEDrLAAVi.jpg">https://image.tmdb.org/t/p/original/nKhIvx1unIKH4GeqQDlEDrLAAVi.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/bTKQo4SiyjxR8qP5Lla5nKySOBm.jpg">https://image.tmdb.org/t/p/original/bTKQo4SiyjxR8qP5Lla5nKySOBm.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/oJdzHERTRNnLtcfig4ojTYmzrp2.jpg">https://image.tmdb.org/t/p/original/oJdzHERTRNnLtcfig4ojTYmzrp2.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/e3tG5O1OJonGAiwSu9rxujh339H.jpg">https://image.tmdb.org/t/p/original/e3tG5O1OJonGAiwSu9rxujh339H.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt11261296</id>
+  <uniqueid type="imdb" default="true">tt11261296</uniqueid>
+  <uniqueid type="tmdb">633811</uniqueid>
+  <genre>Drama</genre>
+  <genre>Historie</genre>
+  <genre>Fantasy</genre>
+  <country>Germany</country>
+  <credits>Julian Radlmaier</credits>
+  <director>Julian Radlmaier</director>
+  <premiered>2022-05-12</premiered>
+  <year>2022</year>
+  <status />
+  <code />
+  <aired />
+  <studio>faktura film</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=1RzOluARhfI</trailer>
+  <actor>
+    <name>Corinna Harfouch</name>
+    <role>Tante Erkentrud</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/teqUjjqHzqy0mlrvnQBrwd0xOxz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lilith Stangenberg</name>
+    <role>Octavia</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/o0Xy301c6jWHnn0iWanNQFwfaHb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Andreas Döhler</name>
+    <role>Dr. Humburg</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/ie0EpjPa9bZvaqNJKR21xKjs4hf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alexandre Koberidze</name>
+    <role>Ljowushka</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/kvBSVC6npxStKTtosXTJTRl7P0J.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Daniel Hoesl</name>
+    <role />
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marie Rathscheck</name>
+    <role />
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/lnPhNYxtbuKgklk7sUM80MqpO4f.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Baute</name>
+    <role />
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alexander Herbst</name>
+    <role>Jakob</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/yMzoVt6HHnkpUy1Epc4L7NKy73a.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-09-07 00:55:58</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>13.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:53 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Nach ihrer dritten Fehlgeburt hat die Landschaftsarchitektin Katharina Klante ihre Mutterpläne endgültig abgeschrieben. Katharina will sich künftig ganz auf ihre Karriere konzentrieren. Doch zunächst steht ein gemeinsamer Berlin-Urlaub mit ihrer Busenfreundin Monika auf dem Programm.  Auf dem Weg in die Hauptstadt haben die beiden im strömenden Regen eine ungemütliche Autopanne. Der zufällig vorbeikommende Geschäftsmann Christian Michels schlägt den beiden Frauen vor, ihn zum nahe gelegenen Schlosshotel zu begleiten. Der Schlossbesitzer Martin Vogt ist dabei, die beeindruckende Anlage nach alten Plänen zu renovieren. Da Vogt von Katharina fasziniert ist, bietet er ihr die reizvolle Aufgabe an, die verwilderten Parkanlagen nach authentischen Vorgaben zu restaurieren.
+______
+
+TXT:
+eine erfolgreiche landschaftsarchitektin muss nach einer autopanne in einem abgelegenen schlosshotel übernachten, wo sie erfährt, dass die 20-jährige adoptivtochter der schlossbesitzer in wahrheit ihre eigene für tot gehaltene tochter ist.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 1999
+nfo_year: 2000
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 1999
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

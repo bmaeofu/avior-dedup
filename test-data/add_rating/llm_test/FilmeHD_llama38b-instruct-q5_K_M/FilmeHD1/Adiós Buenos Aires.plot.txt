@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:58 Requested Deep Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Julio Färber (Diego Cremonesi) ist Mitte 40, als 2001 in Argentinien die Wirtschaft vor die Wand fährt und er deshalb noch einmal die Koffer packen will, um vor der Krise zu fliehen. Zurück würde er einen kleinen Schuhladen in Buenos Aires lassen. Er macht Deutschland als Ziel aus, wo einst seine Mutter geboren wurde. Doch bevor er sich auf die Reise machen kann, lernt er durch einen Autofunfall die Taxifahrerin Mariela (Marina Bellati) kennen. Lange dauert es nicht, bis sich die beiden gegenseitig in ihre Herzen schließen. Und auch Julios Band bekommt noch einmal neues Leben eingehaucht. Und so beginnt er zu zweifeln, ob es immer noch so ein guter Plan ist, auszuwandern.
+______
+
+TXT:
+buenos aires, 2001: argentinien steckt in einer tiefen wirtschaftskrise, und julio färber, ein mittelloser musiker und schuhladenbesitzer, plant die auswanderung nach deutschland, dem geburtsland seiner mutter. doch ein zufälliger zusammenstoß mit der temperamentvollen taxifahrerin mariela stellt sein leben auf den kopf. während sich ihre beziehung vertieft und julios tango-band unverhofft neue auftritte bekommt, beginnt er zu zweifeln: soll er wirklich alles hinter sich lassen?|"adiós buenos aires" ist eine bittersüße geschichte über die suche nach glück und zusammenhalt in krisenzeiten - untermalt mit melancholischer tango-musik.||
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:13.5000
+txt_year: 2020
+nfo_year: 2023
+year_diff: 3.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland/Argentinien 2020
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:argentina, germany

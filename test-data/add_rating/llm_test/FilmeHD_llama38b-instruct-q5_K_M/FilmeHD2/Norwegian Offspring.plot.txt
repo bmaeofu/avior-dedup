@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:32 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Ein Mann, der von Theorien über die Unterdrückung der männlichen Sexualität in modernen Gesellschaften besessen ist, hat den Kontakt zu seiner Mutter abgebrochen. Als diese stirbt, beginnt er, sich nach Nachkommen zu sehnen.
+______
+
+TXT:
+ein mann, der von der theorie besessen ist, die männliche sexualität werde in modernen gesellschaften unterdrückt, wünscht sich nach dem tod seiner mutter ein kind.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 2023
+nfo_year: 2023
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Dänemark 2023 (Norwegian Offspring)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:denmark

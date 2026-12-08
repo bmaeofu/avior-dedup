@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:52 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Kaum hat Jaswinder, die Mutter von Alices Freund Tarun einen Weg zur Plastikvermeidung entdeckt, wird diese überfallen und die Unterlagen darüber, die darüber hinaus noch streng geheim sind, entwendet. Kurz darauf verschwindet auch sie spurlos. Alice macht sich als verbliebenes Pfefferkorn auf die Suche nach Hinweisen und stößt dabei auf Giftmüllunternehmen, die um jeden Preis eine Veröffentlichung der Unterlagen verhindern wollen. Werden sie Alice zu Jaswinder führen...?
+______
+
+TXT:
+pfefferkorn alice besucht ihren freund tarun in nordirland. dort hat seine mutter jaswinder ein labor aufgebaut und forscht an einem projekt, das den plastikmüll in den weltmeeren drastisch reduzieren könnte. doch damit macht sie sich nicht nur freunde: sie erhält drohmails, ein dieb bricht in irland ins labor ein und schließlich verschwindet jaswinder spurlos von bord ihres forschungsschiffes.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:14.5000
+txt_year: 2019
+nfo_year: 2021
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

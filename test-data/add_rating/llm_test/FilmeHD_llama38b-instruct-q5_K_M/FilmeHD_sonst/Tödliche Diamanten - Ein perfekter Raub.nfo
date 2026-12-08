@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Tödliche Diamanten</title>
+  <originaltitle>Un printemps à Paris</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.600000</value>
+      <votes>222</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Ex-Knacki Georges (Eddy Mitchell) will eigentlich keine krummen Dinger mehr drehen - außer vielleicht Parkuhren knacken. Doch sein Komplize Pierrot (Sagamore Stévenin) überredet ihn zu einem letzten Coup, dem Raub millionenschwerer Diamanten. Aber als sie die edlen Klunker in den Händen halten, gerät alles außer Kontrolle: Ein Hehler spielt falsch, und Pierrot verguckt sich auch noch in die Besitzerin der gestohlenen Juwelen ...</plot>
+  <tagline>Ein perfekter Raub</tagline>
+  <runtime>110</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/or29HTb5BUOCiaZXW9JQB4tV7MK.jpg">https://image.tmdb.org/t/p/original/or29HTb5BUOCiaZXW9JQB4tV7MK.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/3u4nSpUtzKAdHauOv3OSdPwZmc6.jpg">https://image.tmdb.org/t/p/original/3u4nSpUtzKAdHauOv3OSdPwZmc6.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/uPstsRQ9l4eLszVFVjVa8VgN1QY.jpg">https://image.tmdb.org/t/p/original/uPstsRQ9l4eLszVFVjVa8VgN1QY.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0492498</id>
+  <uniqueid type="imdb" default="true">tt0492498</uniqueid>
+  <uniqueid type="tmdb">79033</uniqueid>
+  <genre>Krimi</genre>
+  <genre>Thriller</genre>
+  <country>France</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Jacques Bral</credits>
+  <director>Jacques Bral</director>
+  <premiered>2006-03-01</premiered>
+  <year>2006</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Thunder Films International</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6658</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Eddy Mitchell</name>
+    <role>Georges</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/krcrbKymA0S2hnOuHqAQhDIUK40.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sagamore Stévenin</name>
+    <role>Pierrot</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/9br3ZNBbNqD3PhKOX3UXQwa5K12.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pascale Arbillot</name>
+    <role>Louise</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/sFLTfpEqhkEYwYKWxrWlGW2CVXt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pierre Santini</name>
+    <role>Jérôme</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/gDHcr2WRFdrNwY2nXoPbxzVMeSJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gérard Jugnot</name>
+    <role>Alex</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/8fvIsaf0a5e60IvtNddKCcOZXFO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean-François Balmer</name>
+    <role>Gaspacho</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/5CLhlqqDJMjTx8t9ZkAyNwRBzQR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean-Michel Dupuis</name>
+    <role>Anatole</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/lAtT1U3r1erjyevLyYuzsRHBt7Z.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Géraldine Danon</name>
+    <role>Cécile</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/l8CWKmpzMCWs4LxEk3SqO7VmZLW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maxime Leroux</name>
+    <role>Denis</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/3BMEQbuPDLtpRCOrKLJVa9p3EB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Florence Darel</name>
+    <role>Angélique</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/uzAS55wo86DViezCbrv1jnzwXt9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anne Roussel</name>
+    <role>Hélène</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/gD9yJnZ5X8rF5dvSmf9AdDGqFxU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Frédéric Jessua</name>
+    <role>Le gardien de prison</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gabrielle Forest</name>
+    <role>La femme en noir, la veuve</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/qLxP0Txkbm6ROu7lBe45oZI1c6G.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marianne Epin</name>
+    <role>L'infirmière</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Xavier Deluc</name>
+    <role>L'homme d'Hélène</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/gzIuViUIacUQNtqTEc50ibraFtM.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-06-24 19:41:11</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

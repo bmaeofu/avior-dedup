@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=23.08.2015 01:48:01
+Channel=ZDF HD (AC3,ger)
+
+[0]
+Id=774
+Date=23.08.2015
+Time=01:50:00
+Duration=01:40:00
+Title=Der Flug der Störche 2
+Info=
+Series=
+Description=Jonathan folgt längst nicht mehr nur den Störchen, er ist seiner eigenen Vergangenheit auf der Spur - und die führt ihn in den Kongo. Was ist damals wirklich mit seiner Familie passiert?|Während er versucht, sich im Drogenrausch an seine Kindheit zu erinnern, hat sich Sarah mit den Diamanten nach Antwerpen abgesetzt. Doch noch bevor sie diese verkaufen kann, lauert ihr der zwielichtige Kommissar Hervé Dumaz auf.|HD-Produktion|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 5.1] [deu]|[DVB subtitles] [deu]|PDC: 23.08. 01:55 (770167)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={AD5669D0-303B-4292-8584-AB8A6A9D5D09}
+
+[Stats]
+Errors=1
+Size=8,84 GB (9491916960 bytes)
+Avr. Datarate=1,548 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 2 (2)
+

@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Le voleur</title>
+  <originaltitle>Le voleur</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.100000</value>
+      <votes>1395</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.600000</value>
+      <votes>32</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>In Paris around 1900, Georges Randal is brought up by his wealthy uncle, who steals his inheritance. Georges hopes to marry his cousin Charlotte, but his uncle arranges for her to marry a ...</outline>
+  <plot>In Paris around 1900, Georges Randal is brought up by his wealthy uncle, who steals his inheritance. Georges hopes to marry his cousin Charlotte, but his uncle arranges for her to marry a rich neighbour. As an act of revenge, Georges steals the fiance's family jewels, and enjoys the experience so much that he embarks upon a life-time of burglary.</plot>
+  <tagline>The light touch of the masters! Malle makes ... Belmondo takes.</tagline>
+  <runtime>115</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/pohsfdoGSnGRVIpnLGItwdZIk25.jpg">http://image.tmdb.org/t/p/original/pohsfdoGSnGRVIpnLGItwdZIk25.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/r6zvoWcm7YiKhb2qA5cvzUsVD1P.jpg">http://image.tmdb.org/t/p/original/r6zvoWcm7YiKhb2qA5cvzUsVD1P.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/r1nlpaFRywyv0GoQskBGN31eKrC.jpg">http://image.tmdb.org/t/p/original/r1nlpaFRywyv0GoQskBGN31eKrC.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/tPEDn3u2q8q82kREjiGKmfA7rPm.jpg">http://image.tmdb.org/t/p/original/tPEDn3u2q8q82kREjiGKmfA7rPm.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/wOR3hRsjtlxSguNyXzCEf759Rit.jpg">http://image.tmdb.org/t/p/original/wOR3hRsjtlxSguNyXzCEf759Rit.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/qCJD06gXZYLyu3uYZIL3i9DeEcw.jpg">http://image.tmdb.org/t/p/original/qCJD06gXZYLyu3uYZIL3i9DeEcw.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/2FSby7OuKpL4bW5Ck8Ujc2cRi3Q.jpg">http://image.tmdb.org/t/p/original/2FSby7OuKpL4bW5Ck8Ujc2cRi3Q.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0062457</id>
+  <uniqueid type="imdb" default="true">tt0062457</uniqueid>
+  <genre>Comedy</genre>
+  <genre>Crime</genre>
+  <genre>Drama</genre>
+  <country>France</country>
+  <country>Italy</country>
+  <credits>Georges Darien</credits>
+  <credits>Jean-Claude Carrière</credits>
+  <director>Louis Malle</director>
+  <premiered>1967-02-22</premiered>
+  <year>1967</year>
+  <uniqueid type="tmdb">55370</uniqueid>
+  <status />
+  <code />
+  <aired />
+  <studio>Nouvelles Éditions de Films (NEF)</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=6KBztmDgSAk</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6954</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>mul</language>
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Jean-Paul Belmondo</name>
+    <role>Georges Randal</role>
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTI4MTAwNDUxMV5BMl5BanBnXkFtZTcwODI0MDgzMw@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Geneviève Bujold</name>
+    <role>Charlotte</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/hrVtNWI2WqGD4jmnYcWoiIeyNXQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marie Dubois</name>
+    <role />
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/9CY4MOKCAYC9dex7J4xcYkEq2wp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Julien Guiomar</name>
+    <role>L'abbé Félix La Margelle</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/zbgWU6iMHhn8aApkwgmpvjG3vRT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Françoise Fabian</name>
+    <role />
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/jfyNu84D9RK7HHvxOWzch5p0pUo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marlène Jobert</name>
+    <role />
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/qNdptSUnLuWKV0vw0QMdYk5IwBi.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bernadette Lafont</name>
+    <role />
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/5kaw6XGK8u6pWvrAq54I4KMQJqe.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jacques Debary</name>
+    <role>Courbassol</role>
+    <order>7</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZjg5NDA0NGQtZWI4YS00NGM0LWFkNGEtNjlkOTA5ODM5NTg1XkEyXkFqcGdeQXVyMjUyNDk2ODc@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Paul Le Person</name>
+    <role>Roger Voisin dit Roger-La-Honte</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/mUY8JZFTEm13KUsMrJFx7ENOaHw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christian Lude</name>
+    <role>Urbain Randal - l'oncle et tuteur de Georges</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Martine Sarcey</name>
+    <role />
+    <order>17</order>
+    <thumb>http://image.tmdb.org/t/p/original/ydIng9RXeMw7crxYDybFHRKaTV8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Roger Crouzet</name>
+    <role />
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Fernand Guiot</name>
+    <role />
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marc Dudicourt</name>
+    <role />
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/jhQYysuKt1gFlLgXnzmPnPXHTuw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Paul Vally</name>
+    <role />
+    <order>22</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2019-01-20 16:00:13</dateadded>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

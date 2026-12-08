@@ -1,0 +1,171 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Europa Europa</title>
+  <originaltitle>Europa Europa</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10" default="true">
+      <value>7.200000</value>
+      <votes>72</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>A boy in Nazi Germany, trying to conceal that he is Jewish, joins the Hitler Youth.</outline>
+  <plot>A Jewish boy separated from his family in the early days of WWII poses as a German orphan and is taken into the heart of the Nazi world as a 'war hero' and eventually becomes a Hitler Youth.</plot>
+  <tagline>In the tradition of Voltaire's Candide and Jerzy Kosinski's The Painted Bird.</tagline>
+  <runtime>107</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/AijctQDkS3FQhk3CdNIXLWj9F9Z.jpg">http://image.tmdb.org/t/p/original/AijctQDkS3FQhk3CdNIXLWj9F9Z.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/bvHq04YxkUrSdpgvzlpvXqDPfvN.jpg">http://image.tmdb.org/t/p/original/bvHq04YxkUrSdpgvzlpvXqDPfvN.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/iGliCLHCP6AdOZs3g7Ii81yXgmE.jpg">http://image.tmdb.org/t/p/original/iGliCLHCP6AdOZs3g7Ii81yXgmE.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/1BufsXykWHINVvwQVROVqOwFBQ7.jpg">http://image.tmdb.org/t/p/original/1BufsXykWHINVvwQVROVqOwFBQ7.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/fcZ4bhEtlFuoPAaby2RmWdgSQkZ.jpg">http://image.tmdb.org/t/p/original/fcZ4bhEtlFuoPAaby2RmWdgSQkZ.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/sA7IkhuIU2beq1kRoqwhpu0ZyTn.jpg">http://image.tmdb.org/t/p/original/sA7IkhuIU2beq1kRoqwhpu0ZyTn.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/49MnUP1rx0c601c3KT5JZkFs3H6.jpg">http://image.tmdb.org/t/p/original/49MnUP1rx0c601c3KT5JZkFs3H6.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/kTzxoFoQkBHjqgKkCuM2CuCLuwT.jpg">http://image.tmdb.org/t/p/original/kTzxoFoQkBHjqgKkCuM2CuCLuwT.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/ok9Vuw9EBCehQdc4foagHPhVFQc.jpg">http://image.tmdb.org/t/p/original/ok9Vuw9EBCehQdc4foagHPhVFQc.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/dDc7q2Bn1CyX1E98Z4CA8MgARAN.jpg">http://image.tmdb.org/t/p/original/dDc7q2Bn1CyX1E98Z4CA8MgARAN.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/9E8O53ZcZO1x17KKgHCbN7GdPVn.jpg">http://image.tmdb.org/t/p/original/9E8O53ZcZO1x17KKgHCbN7GdPVn.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/bPz68VqN8oiDeVcJNvTH0Ym1ap6.jpg">http://image.tmdb.org/t/p/original/bPz68VqN8oiDeVcJNvTH0Ym1ap6.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0099776</id>
+  <uniqueid type="imdb" default="true">tt0099776</uniqueid>
+  <genre>Drama</genre>
+  <genre>History</genre>
+  <genre>War</genre>
+  <credits>,</credits>
+  <credits>(memoir: Ich war Hitlerjunge Salomon)</credits>
+  <premiered>1990-11-14</premiered>
+  <year>1990</year>
+  <uniqueid type="tmdb">8996</uniqueid>
+  <status />
+  <code />
+  <aired />
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=JqMBNCo7LPE</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6424</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>mul</language>
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Marco Hofschneider</name>
+    <role>Salomon Perel jung</role>
+    <order>0</order>
+    <thumb>http://ia.media-imdb.com/images/M/MV5BMTk2NzcyODQ3N15BMl5BanBnXkFtZTcwOTMxNzgwMw@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Piotr Kozlowski</name>
+    <role />
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNjJjYjI5MGMtZTk2My00YTI5LWE4ODAtMWNhYTYxNTkyMmI5XkEyXkFqcGdeQXVyMTc4MzI2NQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Andrzej Mastalerz</name>
+    <role />
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BODYxZTMxNGQtZWEyZS00NzM5LWFhY2QtMjQ2MDdkM2EwOTA1XkEyXkFqcGdeQXVyMTc4MzI2NQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Wlodzimierz Press</name>
+    <role />
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNjM3YjliMzEtZmI4YS00OWIxLWIzYTUtNjAzMDAxMDU3YzU3XkEyXkFqcGdeQXVyMTc4MzI2NQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Solomon Perel</name>
+    <role />
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>René Hofschneider</name>
+    <role>Isaak</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Klaus Abramowsky</name>
+    <role>Vater</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Michèle Gleizer</name>
+    <role />
+    <order>9</order>
+    <thumb>http://image.tmdb.org/t/p/original/9fDy9XUMCbzoy5ngnzHs7gquf79.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marta Sandrowicz</name>
+    <role />
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nathalie Schmidt</name>
+    <role />
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Delphine Forest</name>
+    <role>Inna</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Martin Maria Blau</name>
+    <role />
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Klaus Kowatsch</name>
+    <role />
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Holger Kunkel</name>
+    <role />
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Bernhard Howe</name>
+    <role />
+    <order>18</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2018-08-02 14:05:48</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

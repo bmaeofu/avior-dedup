@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Tagebücher von Adam und Eva</title>
+  <originaltitle>Die Tagebücher von Adam und Eva</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10" default="true">
+      <value>4.200000</value>
+      <votes>6</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>Als unerwartet ein Wesen mit langen Haaren im Paradies erscheint, ist Adam zutiefst überrascht. Eva, so nennt sich das Wesen, begleitet ihn auf Schritt und Tritt überall hin, stellt unzählige Fragen und entdeckt zudem ihre künstlerische Ader. Adam hingegen erscheint Eva etwas naiv, doch auf seltsame Weise fühlt sie sich zu diesem tollpatschigen Kerl hingezogen. Gemeinsam lernen sie nach und nach, sich aufeinander einzulassen und eine Art Zusammenleben zu gestalten. Die beiden entdecken, dass sie unterschiedliche Stärken haben und sich gegenseitig ergänzen können.</plot>
+  <tagline />
+  <runtime>88</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/eTJPAMxiO2DVl7eL5VH3sHZP40b.jpg">https://image.tmdb.org/t/p/original/eTJPAMxiO2DVl7eL5VH3sHZP40b.jpg</thumb>
+  <mpaa />
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/irMlDO8ZI2CqPLvIThRTVq74AaE.jpg">https://image.tmdb.org/t/p/original/irMlDO8ZI2CqPLvIThRTVq74AaE.jpg</thumb>
+  </fanart>
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">1132465</uniqueid>
+  <uniqueid type="imdb">tt9249092</uniqueid>
+  <premiered>2025-01-23</premiered>
+  <year>2025</year>
+  <genre>Komödie</genre>
+  <country>Germany</country>
+  <credits>Franz Müller</credits>
+  <director>Franz Müller</director>
+  <status />
+  <code />
+  <aired />
+  <studio />
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Anca Androne</name>
+    <role>Eva</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/1EQqCZtu98KhGfHYYvNeRrKk9K1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Àlex Brendemühl</name>
+    <role>Adam</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/zdXGMFFgMRo0JZlSoNP05v1mXj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eva Löbau</name>
+    <role />
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/iHZVFa0GLXU5MeU4SUN20SgYWVS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Belina Mohamed-Ali</name>
+    <role />
+    <order>3</order>
+  </actor>
+  <actor>
+    <name>Andrea Dolente</name>
+    <role />
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/gWr7VN3p2IUbR4t9EUgajCjTNdy.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Laura Tonke</name>
+    <role />
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/3tunqYBaoMEpeWQUu25qjGgse3v.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lisa Hrdina</name>
+    <role />
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/ifypWXzLNSIa6OTmuQUNLYrKRSB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jakob D'Aprile</name>
+    <role />
+    <order>7</order>
+  </actor>
+  <actor>
+    <name>Oldřich Kaiser</name>
+    <role />
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/dGbXhIqxC8BVkJlL1V276vc9ZcR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Helke Misselwitz</name>
+    <role />
+    <order>9</order>
+    <thumb>http://image.tmdb.org/t/p/original/sxZgbM5mgCTdSfwJRgtfBvTh0sp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eurydice El-Etr</name>
+    <role />
+    <order>10</order>
+    <thumb>http://image.tmdb.org/t/p/original/1GZBJMZpvTBK3C40a4Jnq4J9eyC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sofía Brockenshire</name>
+    <role />
+    <order>11</order>
+  </actor>
+  <actor>
+    <name>Katja Sallay</name>
+    <role />
+    <order>12</order>
+    <thumb>http://image.tmdb.org/t/p/original/fCCyAxnHDhKjcb2XxZtOtt15k6h.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nicolás Payueta</name>
+    <role />
+    <order>13</order>
+  </actor>
+  <actor>
+    <name>Eva-Maria Weerts</name>
+    <role />
+    <order>14</order>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>14.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+  <ratings_updated>2026-10-13</ratings_updated>
+</movie>

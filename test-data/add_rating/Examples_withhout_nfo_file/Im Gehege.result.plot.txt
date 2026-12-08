@@ -1,0 +1,17 @@
+Datum: 2026-04-27 16:40:17 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+Teacher Jon Ewermann, in his early 50s, has found the love of his life: Julie, a 20 years younger woman
+______
+
+TXT:
+
+#####
+
+End of Plot
+
+similarity_score:0.0000
+explanation:Insufficient content in one or both texts
+Score:3.5000
+txt_year: None
+nfo_year: 2008

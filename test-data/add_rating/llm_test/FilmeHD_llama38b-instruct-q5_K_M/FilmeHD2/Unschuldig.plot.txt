@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:42 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der Familienvater Alex Schwarz wird nach sieben Jahren Haft durch Revision einer Zeugenaussage für den vermeintlichen Mord an seiner Frau Dana aus dem Gefängnis entlassen. Mit Unterstützung seines Bruders Daniel will Alex nun seine Unschuld beweisen und seine beiden Kinder Lasse und Lena zurückhaben, die inzwischen in der Obhut von Marion leben, der kinderlosen Schwester seiner verstorbenen Frau. Der damalige Ermittler Jan Menhart ist alles andere als begeistert, dass der Fall von der Polizei wieder aufgerollt wird. Ausgerechnet seine Kollegin Katrin , mit der Menhart heimlich eine Beziehung hat, soll nun den wahren Mörder finden. Darüber hinaus gerät Alex’ früherer Freund Sven der eine Affäre mit Alex’ Frau Dana hatte, ebenso ins Visier der Polizei wie Marion und Uwe.
+______
+
+TXT:
+ein verurteilter kommt aus dem gefängnis und setzt alles daran, den wahren mörder seiner frau zu finden, um seine kinder zurückzubekommen. das ist die ausgangssituation für das berührende krimidrama "unschuldig" mit tatortkommissar felix klare in der hauptrolle. er spielt mit großer intensität den familienvater, der auf sich gestellt die wahrheit ans licht bringen will. |für angehörige, zeugen und sogar die polizei könnte genau das zum problem werden. zwischen die fronten gerät britta hammelstein als unbeugsame kommissarin, die ein fatales netz aus falschaussagen und ermittlungsfehlern freilegt.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 2018
+nfo_year: 2019
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2018
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

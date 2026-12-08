@@ -1,0 +1,163 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Ottilie von Faber-Castell</title>
+  <originaltitle>Ottilie von Faber-Castell</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.300000</value>
+      <votes>38</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Ottilie Faber (Kristin Suckow) ist gerade einmal 16 Jahre, als ihr Vater, der Kopf eines erfolgreichen Bleistift-Imperiums, einen plötzlichen Tod stirbt. Ihr Großvater Lothar (Martin Wuttke) macht sie daraufhin zur Alleinerbin des weltweit operierenden Unternehmens, was für die junge Frau schon früh zu einer schweren Bürde wird. Schließlich lebt sie in einer Zeit, die noch von Männern bestimmt wird, während Frauen sich aus Geschäften lieber raushalten sollen. Nun muss sie sich gegen alle Widerstände durchsetzen und sich Respekt verschaffen. Unterdessen wird sie sowohl von Alexander Graf zu Castell-Rüdenhausen (Johannes Zirner) als auch von Philipp von Brand zu Neidstein (Hannes Wegener) umworben. Doch für wen soll sie sich entscheiden? Es ist nicht nur die Wahl zwischen zwei Männern, sondern auch zwischen ihren Gefühlen und der Pflicht ihrer Familie gegenüber.</plot>
+  <tagline />
+  <runtime>181</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/xSQXQHzeAz41AKGF9yvTfQGJahn.jpg">http://image.tmdb.org/t/p/original/xSQXQHzeAz41AKGF9yvTfQGJahn.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BYTY1YzQ4MWEtNTFhNS00YzdmLTlhMWYtOTg4ZWNlYTc4NzZlXkEyXkFqcGdeQXVyNTM2NTg3Nzg@._V1_.jpg</thumb>
+  <mpaa>Rated 16</mpaa>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/7hzmVK5mjDdHfA7kYxxqnQlW3L1.jpg">https://image.tmdb.org/t/p/original/7hzmVK5mjDdHfA7kYxxqnQlW3L1.jpg</thumb>
+  </fanart>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt8485626</id>
+  <uniqueid type="imdb" default="true">tt8485626</uniqueid>
+  <genre>Biography</genre>
+  <genre>Drama</genre>
+  <genre>History</genre>
+  <country>Germany</country>
+  <credits>Claudia Garde</credits>
+  <director>Claudia Garde</director>
+  <premiered>2019-09-14</premiered>
+  <year>2019</year>
+  <uniqueid type="tmdb">631210</uniqueid>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>10861</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Martin Wuttke</name>
+    <role />
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTMxMjBhNzEtODRjMi00NzYwLTgzNTItMDEyZDk1NzMzZWM4XkEyXkFqcGdeQXVyNjUxMjc1OTM@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Johannes Zirner</name>
+    <role />
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZGQ5MDZiYzYtMmNmZS00NGY3LTlkMjYtNzViYTQ4YjM5MTYyXkEyXkFqcGdeQXVyMTgzMzQwOQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hannes Wegener</name>
+    <role />
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZTlhYTllODYtYmU3ZS00MGMwLWIxZDEtYWFhYzY4Y2MxMDJhXkEyXkFqcGdeQXVyODQyODM3MzY@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jasmin Schwiers</name>
+    <role />
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/yyleh2BTrMXZcFxjtajaBJMm00v.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pit Bukowski</name>
+    <role />
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/h4nHsMTehfJvtdZENWy7g9dr7k3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Franziska Wulf</name>
+    <role />
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/yxGsAKnrJZs2g6q4unNgkfm7NAA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Butz Ulrich Buse</name>
+    <role />
+    <order>6</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNjE3YjgyOWQtYWQ3ZS00NDUxLWFiNzgtMDdjODZlMzUxNmQ1XkEyXkFqcGdeQXVyNTA4MDcxOTA@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lukás Bech</name>
+    <role />
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/oUHmxYXVfP5zvC8jHtfYw5A0C9L.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kristin Suckow</name>
+    <role />
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/rHzdrUjitNGSbNgwt6REGqVKz6x.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eleonore Weisgerber</name>
+    <role />
+    <order>12</order>
+    <thumb>http://image.tmdb.org/t/p/original/1fXXyEviqavlNaSXzS9KCKanxt6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maren Eggert</name>
+    <role />
+    <order>13</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNTYwMGFjZjktZGU2MC00Mzk3LWJkMGYtYTBiMmMxZjViOTk1XkEyXkFqcGdeQXVyMTc4MzI2NQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lena Klenke</name>
+    <role />
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/ssSvTEnbtG3bLixVrLbf4xWxoDc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Leslie Malton</name>
+    <role />
+    <order>19</order>
+    <thumb>http://image.tmdb.org/t/p/original/62qPBQ0yQdDZn0UzuwBl2dqFsWM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Philipp Schenker</name>
+    <role />
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Patrik Böhm</name>
+    <role />
+    <order>22</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2019-09-16 02:44:41</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.59</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

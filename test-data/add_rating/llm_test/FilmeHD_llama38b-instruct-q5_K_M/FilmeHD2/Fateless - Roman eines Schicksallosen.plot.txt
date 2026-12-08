@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:59 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Budapest 1944: Die jüdische Bevölkerung hofft auf ein baldiges Ende von Verfolgung und Krieg. Der 14-jährige György Köves muss den schmerzhaften Abschied seines Vaters ins „Arbeitslager“, die eigene Brandmarkung und die seiner Freunde durch den Judenstern erleben. Er kommt in die Konzentrationslager Auschwitz, Buchenwald und Zeitz deportiert. György beobachtet und erlebt Leid, Demütigung, Solidarität, Angst und Gleichgültigkeit und „…dort bei den Schornsteinen gab es in den Pausen zwischen den Qualen etwas, das dem Glück ähnlich war“.
+______
+
+TXT:
+filmische umsetzung des "roman eines schicksallosen" von nobelpreisträger imre kertész (2002), der auch das drehbuch schrieb. imre kertész beschreibt, wie er als kind die grauen des lagerlebens in buchenwald, auschwitz und zeitz erfuhr.
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.0000
+txt_year: 2004
+nfo_year: 2005
+year_diff: 1.0
+file_type: log
+recognized_meta_line: Spielfilm Ungarn / Deutschland / Großbritannien 2004
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany, hungary, united kingdom

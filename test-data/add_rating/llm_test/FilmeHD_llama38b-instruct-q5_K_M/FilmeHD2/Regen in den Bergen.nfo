@@ -1,0 +1,166 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Regen in den Bergen</title>
+  <originaltitle>空山靈雨</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.300000</value>
+      <votes>1172</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.952000</value>
+      <votes>31</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der alternde Abt eines buddhistischen Klosters lädt Herrn Wen, General Wang und den Gelehrten Wu Wai in sein Kloster ein, um Rat sich bei der Wahl eines geeigneten Nachfolgers zu holen. Doch Wen und Wangs eigentlicher Grund für ihr Kommen ist ein kostbares Sutra, das in dem Kloster aufbewahrt wird. Mit Unterstützung ihres Gefolges versuchen die beiden, jeweils als erste an die kostbare Schriftrolle zu gelangen. Doch ihre Absichten werden durchkreuzt durch die Ankunft des zu unrecht verurteilten Chiu Ming, der vom Abt mit der Bewachung des Sutras beauftragt wird...</plot>
+  <tagline>Action / Drama / History</tagline>
+  <runtime>116</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/8AcRIo5tAQdNIBOu1TW251OBNPT.jpg">https://image.tmdb.org/t/p/original/8AcRIo5tAQdNIBOu1TW251OBNPT.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7Yc18BY80ELTdlam5rXLzXWkt0i.jpg">https://image.tmdb.org/t/p/original/7Yc18BY80ELTdlam5rXLzXWkt0i.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/nAZtxTr5Rkfvj8Gj64WlRfWiJKo.jpg">https://image.tmdb.org/t/p/original/nAZtxTr5Rkfvj8Gj64WlRfWiJKo.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/6wJHtakgVZih4hqQ2ZtkoZ1W2IV.jpg">https://image.tmdb.org/t/p/original/6wJHtakgVZih4hqQ2ZtkoZ1W2IV.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/zWSZPyCEmDkL0Uq63dyA2X6VhZj.jpg">https://image.tmdb.org/t/p/original/zWSZPyCEmDkL0Uq63dyA2X6VhZj.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/jlVuydADVXkVbsvN4jMaROgpPyb.jpg">https://image.tmdb.org/t/p/original/jlVuydADVXkVbsvN4jMaROgpPyb.jpg</thumb>
+  </fanart>
+  <mpaa>Rated U</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0192213</id>
+  <uniqueid type="imdb" default="true">tt0192213</uniqueid>
+  <uniqueid type="tmdb">76294</uniqueid>
+  <genre>Action</genre>
+  <genre>Abenteuer</genre>
+  <genre>Drama</genre>
+  <country>Hong Kong</country>
+  <credits>King Hu</credits>
+  <director>King Hu</director>
+  <premiered>1979-07-11</premiered>
+  <year>1979</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Lo &amp; Hu Company Productions Ltd.</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=Gsq6wKpfUjY</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>7009</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Hsu Feng</name>
+    <role>White Fox</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/uA1LHF62vkphNiCzrfRxCPC2mHz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sun Yueh</name>
+    <role>Esquire Wen</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/6XDg8HRINPMIYNivtfeT2wiS5Oq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tung Lam</name>
+    <role>Monk Chiu Ming (Hui Ming)</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/9HcDYVqKzCZkkc3pjuLty7Kc7v9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tien Feng</name>
+    <role>General Wang</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/gzwmcNvbF9AcmmVCtJ3lqBOYiqE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Chen Hui-Lou</name>
+    <role>Lieutenant Chang Cheng</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/vdy77PVi3yVCZUBqiCjHP2oKOH6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Paul Chun</name>
+    <role />
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/v1G2sIZzKDBcex2nFKpNk9SVBD0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Shih Chun</name>
+    <role>Hui-Tung</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/vc163tIreoqREnmHn1I2VbImWsm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Wu Ming-Tsai</name>
+    <role>Gold Lock</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lin Tung</name>
+    <role />
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Chin Pei</name>
+    <role />
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Su Han</name>
+    <role />
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Wen Tai Li</name>
+    <role />
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Chin-Ku Lu</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Wu Chia-Hsiang</name>
+    <role />
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/eT1vqsjltsZNpLllACFG1fz0J6t.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-02-17 12:17:19</dateadded>
+  <videostatus>shorter:00:03:11</videostatus>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

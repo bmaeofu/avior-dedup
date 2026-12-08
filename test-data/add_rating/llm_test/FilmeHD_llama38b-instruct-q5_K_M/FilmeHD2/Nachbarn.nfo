@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Nachbarn</title>
+  <originaltitle>Nachbarn</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.500000</value>
+      <votes>337</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.222000</value>
+      <votes>9</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>In einem syrischen Grenzdorf in den frühen 1980er-Jahren erlebt der kleine Sero sein erstes Schuljahr. Er spielt freche Streiche mit seinen Kameraden, träumt von einem Fernseher, damit er endlich Cartoons schauen kann und muss gleichzeitig erleben, wie die Erwachsenen um ihn herum immer mehr von nationalistischer Willkür und Gewalt erdrückt werden. Mit feinem Gespür für Humor und Satire zeichnet der Regisseur Mano Khalil das Bild einer Kindheit, die unter der Assad-Diktatur auch leichte Momente findet. Der Film ist inspiriert von seinen persönlichen Kindheitserlebnissen und spannt die berührende Erzählung bis in die syrische Tragödie der Gegenwart.</plot>
+  <tagline />
+  <runtime>127</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2rm0C6PnNfoiRTIIxTc0MOCGSts.jpg">https://image.tmdb.org/t/p/original/2rm0C6PnNfoiRTIIxTc0MOCGSts.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1byGNlwQy6rNX4qV6Xcoslo0y0N.jpg">https://image.tmdb.org/t/p/original/1byGNlwQy6rNX4qV6Xcoslo0y0N.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/mZp7QmmeCgOoNGnXbKLB5IcVOXn.jpg">https://image.tmdb.org/t/p/original/mZp7QmmeCgOoNGnXbKLB5IcVOXn.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/uHrQzZwwFL36o7fU8Ktf48cE6sm.jpg">https://image.tmdb.org/t/p/original/uHrQzZwwFL36o7fU8Ktf48cE6sm.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/XF2j23KtqGeDuyTyTMksp5hXWS.jpg">https://image.tmdb.org/t/p/original/XF2j23KtqGeDuyTyTMksp5hXWS.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt14452802</id>
+  <uniqueid type="imdb" default="true">tt14452802</uniqueid>
+  <uniqueid type="tmdb">783459</uniqueid>
+  <genre>Drama</genre>
+  <country>Switzerland</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Mano Khalil</credits>
+  <director>Mano Khalil</director>
+  <premiered>2022-10-13</premiered>
+  <year>2022</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Frame Film</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=mSzkntElVEY</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>7635</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Jay Abdo</name>
+    <role>Nahum</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/qxgBekBKia9n58MdrdG8ar7fHhQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mazen Al Natour</name>
+    <role>Djasim</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/rXtSUlqPmMWlKGJwZ9G2nw0vzE3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tuna Dwek</name>
+    <role>Rosa</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/f7luVhKzzuqeK0NAt4NhcAbOpm6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sarhad Khalil</name>
+    <role>Shiro</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Heval Naif</name>
+    <role>Salim</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Bangen Ali</name>
+    <role>Ali</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/w04Crld0dsRfrybF1jhmJj5zfju.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ismail Zagros</name>
+    <role>Aram</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/iTJ2EQPZPkyQeorR3viVVp6hzy7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sherzad Abdullah</name>
+    <role>Old Shiro</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ivan Anderson</name>
+    <role>Sawda</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jiyan Armanc</name>
+    <role>Raoshan</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Brigitte Freyer</name>
+    <role>Hannah 70</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Zirek</name>
+    <role>Hamo</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/8L3yEJUn7fP9zekYuMeNBYuWOEH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Uygurlar Derya</name>
+    <role>Hannah</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nasimeh Aldahir</name>
+    <role>Shamsa</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jalal Altawil</name>
+    <role>Wahid Hanouf</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/wClkk1yikQenh06IOsbQjylYZxJ.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2025-03-10 00:34:17</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>13.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Transfer</title>
+  <originaltitle>Transfer</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.800000</value>
+      <votes>878</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Deutschland in der nahen Zukunft. Der Gentechnikfirma "Menzana" gelingt mit dem Persönlichkeitstransfer der entscheidende Schritt, hin zur ewigen Jugend. Für den hochbetagten Hermann und seine schwerkranke Frau Anna wird der uralte Traum vom ewigen Leben wahr. Bei "Menzana" kaufen sie für eine Million Euro die jungen, attraktiven Körper von Apolain und Sarah. Durch den Transfer erhalten Hermann und Anna am Tage die Kontrolle über die beiden Schwarzafrikaner. Nur nachts können Apolain und Sarah für vier Stunden wieder sie selbst sein...</plot>
+  <tagline />
+  <runtime>91</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/9a6frmbCyv20Pr4TDkDzVglflCU.jpg">https://image.tmdb.org/t/p/original/9a6frmbCyv20Pr4TDkDzVglflCU.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7wsnGDAJDudTXydSjNsPB4J5WfT.jpg">https://image.tmdb.org/t/p/original/7wsnGDAJDudTXydSjNsPB4J5WfT.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/yXzKFn66avNUP5v5eXNdkQ97J4R.jpg">https://image.tmdb.org/t/p/original/yXzKFn66avNUP5v5eXNdkQ97J4R.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/o2uOwwcneWlQTl8w8SdYe4rL1pb.jpg">https://image.tmdb.org/t/p/original/o2uOwwcneWlQTl8w8SdYe4rL1pb.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1270120</id>
+  <uniqueid type="imdb" default="true">tt1270120</uniqueid>
+  <uniqueid type="tmdb">73283</uniqueid>
+  <genre>Drama</genre>
+  <genre>Science Fiction</genre>
+  <country>Germany</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Gabi Blauert</credits>
+  <credits>Damir Lukacevic</credits>
+  <director>Damir Lukacevic</director>
+  <premiered>2010-09-23</premiered>
+  <year>2010</year>
+  <status />
+  <code />
+  <aired />
+  <studio>ZDF</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5460</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>ger</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Regine Nehy</name>
+    <role>Sarah / Anna</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/nv8SJyzu9TSCDTUiFORCrEEoc0t.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ingrid Andree</name>
+    <role>Anna</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/2Hzr6qHi1X6AS2oWkDt8cMWpcQS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hans-Michael Rehberg</name>
+    <role>Hermann</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/10VtnxsW6h8hsKYmPc2qimiBQiz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mehmet Kurtulus</name>
+    <role>Laurin</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/mHkq4abZoUbIPMEdNhHutkI5zxk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>B.J. Britt</name>
+    <role>Apolain / Hermann</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/9uxuWSAgeLSNqSA1gPI9t9Sa4Ej.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eric P. Caspar</name>
+    <role>Werner</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/fCRLU4cF1EO1Bo2wFXltJKBwE7W.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jeanette Hain</name>
+    <role>Dr. Menzel</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/hfE2fjdms4XW1LZphRQ1JwFoha7.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-15 11:36:42</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

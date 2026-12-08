@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=08.09.2015 01:16:03
+Channel=arte HD (AC3,deu)
+
+[0]
+Id=24896
+Date=08.09.2015
+Time=01:15:00
+Duration=01:30:00
+Title=Camille Claudel 1915
+Info=Spielfilm, Frankreich, 2012, ARTE F              91 Min.
+Series=
+Description=Winter, 1915: Camille Claudel wurde zwei Jahre zuvor gegen ihren Willen, auf das Bestreben ihrer Familie in eine psychiatrische Klinik im Süden Frankreichs eingewiesen. Dort fristet sie nun ein trostloses Leben und erwartet sehnsüchtig den Besuch ihres Bruders Paul. "Camille Claudel 1915" ist die Chronik der Einsamkeit der Künstlerin Camille Claudel während ihrer ersten Jahre in einer der psychiatrischen Einrichtungen, in denen sie den Rest ihres Lebens fristen sollte.|Produziert in HD|[16:9] [H.264] [HD]|[stereo] [deu]|franz. oder Audiodeskription [mis]|[stereo] [fra]|[AC-3] [mul]|[DVB subtitles] [deu]|[DVB subtitles] [fra]|[DVB subtitles] [deu]|PDC: 08.09. 01:15 (280655)
+Charset=255
+Content=0
+MinimumAge=0
+TimerID={653F8FA5-B083-433F-A983-71BBD56EBE1D}
+
+[Stats]
+Errors=8
+Size=4,94 GB (5307720904 bytes)
+Avr. Datarate=0,928 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+

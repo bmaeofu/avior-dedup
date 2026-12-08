@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:46 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Ein verwildertes, etwa achtjähriges Mädchen gibt den thailändischen Behörden Rätsel auf. Sie wurde in einer Stadt am Rande des Regenwaldes aufgegriffen. Der Polizeipräfekt bittet die renommierte deutsche Kinderpsychologin Dr. Julia Wagner, die in einer internationalen Privatklinik in Bangkok arbeitet, um Hilfe. Rührend nimmt sie sich des Kindes an. Als sich alles zum Guten zu wenden scheint, kommt der Vater des Mädchens ins Spiel: Ist dieser zu Unrecht der Entführung seiner Frau und seines Kindes beschuldigt worden?
+______
+
+TXT:
+psychotherapeutin dr. julia wagner praktiziert an einer internationalen privatklinik in bangkok. dank ihres ausgezeichneten rufes bittet der polizeipräsident von chantaburi sie bei einem kuriosen fall um hilfe. julia soll sich um ein verwildertes achtjähriges mädchen kümmern, das am eingang des regenwaldes gefunden wurde. niemand vermisst das traumatisierte kindd - für dr. wagner die größte herausforderung ihres bisherigen berufslebens.||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.0000
+txt_year: 2011
+nfo_year: 2012
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2011
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

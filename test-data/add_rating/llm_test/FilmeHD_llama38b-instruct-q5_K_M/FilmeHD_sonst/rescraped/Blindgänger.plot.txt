@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:27 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+In der Mitte von Hamburg führt der Fund eines Blindgängers aus dem Zweiten Weltkrieg nicht nur zu einer weitreichenden Evakuierung, sondern auch zu einem zwischenmenschlichen Ausnahmezustand. Während die Bewohner ihre lang verdrängten Ängste und Traumata konfrontieren müssen, entwickeln sich inmitten des Chaos unvorhergesehene Verbindungen.
+______
+
+TXT:
+der fund einer fliegerbombe aus dem zweiten weltkrieg im hamburger schanzenviertel führt nicht nur zu einer weitreichenden evakuierung, sondern auch zu einem zwischenmenschlichen ausnahmezustand. während die einen mit lange verdrängten ängsten konfrontiert werden, entwickeln sich inmitten des chaos auch zarte begegnungen und nähe.|tiefgründiges drama von kerstin polte (2025).||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.0000
+txt_year: 2024
+nfo_year: 2025
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Tiefgründiges Drama von Kerstin Polte (2025).
+meta_line_present: True
+meta_line_contains_year: False
+recognized_txt_countries_canonical:germany

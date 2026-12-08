@@ -1,0 +1,161 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Zurück vom River Kwai</title>
+  <originaltitle>Return from the River Kwai</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.900000</value>
+      <votes>1060</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.000000</value>
+      <votes>27</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>A group of war prisoners has spilt blood, sweat and tears to construct a bridge over the river Kwai in Thailand. Just when the bridge is ready, an American bomber arrives and destroys it. Camp commander Tanaka wants to set an example and orders that some of the prisoners must be executed. Just in time major Harada arrives with orders that the healthiest prisoners must be transported to Japan by train and boat. A treacherous journey since the allied forces keep a close eye on railroads and practically own the seas. The prisoners are thinking of plans to escape. Meanwhile the American bomber has been shot down and it's pilot, Leyland Crawford, is being rescued by the indigenous people, the Meo. The Meo have formed a resistance group against the Japanese, led by the British colonel Grayson</plot>
+  <tagline />
+  <runtime>109</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/eKsPZvjqUkI6YECGgaBR1D8n5mZ.jpg">http://image.tmdb.org/t/p/original/eKsPZvjqUkI6YECGgaBR1D8n5mZ.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/65fiGdFPuCC2mx65nshowIBZQXX.jpg">http://image.tmdb.org/t/p/original/65fiGdFPuCC2mx65nshowIBZQXX.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/3g6uW7tFbUEM2nbEFBqSbTQ5zLa.jpg">http://image.tmdb.org/t/p/original/3g6uW7tFbUEM2nbEFBqSbTQ5zLa.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/dpi3GRK2XgUnXtvR3mkqOTySDx.jpg">http://image.tmdb.org/t/p/original/dpi3GRK2XgUnXtvR3mkqOTySDx.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/gkbyPkYaA4e4MzloYjGYkVI49bM.jpg">http://image.tmdb.org/t/p/original/gkbyPkYaA4e4MzloYjGYkVI49bM.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/hoV1itzEKOdCyqnEwPIokZwxaTy.jpg">http://image.tmdb.org/t/p/original/hoV1itzEKOdCyqnEwPIokZwxaTy.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0095985</id>
+  <uniqueid type="imdb" default="true">tt0095985</uniqueid>
+  <director>Andrew McLaglen</director>
+  <year>1989</year>
+  <uniqueid type="tmdb">59487</uniqueid>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6598</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Timothy Bottoms</name>
+    <role>Seaman Miller</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/pTw7LySB4jJv9PfJfx3Hjj9GKQw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nick Tate</name>
+    <role>Lt. Commander Hunt</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/N3wyGlm8JPSaiqdWyO78wAA8GJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>George Takei</name>
+    <role>Lieutenant Tanaka</role>
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNDU4MDUwMTAxOV5BMl5BanBnXkFtZTgwNjEzOTU4NjE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Edward Fox</name>
+    <role>Major Benford</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/pEDs4mSeYRaZ1ky57I06Ek4b3k6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Chris Penn</name>
+    <role>Lieutenant Crawford (as Christopher Penn)</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/57imnLRyaOowXElsxNESvhG1UZk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tatsuya Nakadai</name>
+    <role>Major Harada</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/2rx0P5YiINQvla6bsJoAyQKNOIz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Denholm Elliott</name>
+    <role>Colonel Grayson</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/knXXDDYckQ0yQsR0OFbEL8O8RtF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Richard Graham</name>
+    <role>Sergeant Perry</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/1pKHcTuENyDQV4ayCdC9DZ6FyE4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Paul Holme</name>
+    <role>Benford's Patient</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ronnie Lazaro</name>
+    <role>Boonrod</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anna Maria Tirol</name>
+    <role>Meo Girl</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Andres Tepongco</name>
+    <role>Anon</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Masato Nagamori</name>
+    <role>Lieutenant Yamashita</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Pierre Valderon</name>
+    <role>Frenchman in Saigon</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Patricia Edmondson</name>
+    <role>Lady in Saigon</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2012-06-25 03:14:03</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>14.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

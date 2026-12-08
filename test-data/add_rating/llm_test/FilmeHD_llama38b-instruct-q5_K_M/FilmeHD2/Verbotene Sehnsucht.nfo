@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Chocolat – Verbotene Sehnsucht</title>
+  <originaltitle>Chocolat</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.300000</value>
+      <votes>4012</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.592000</value>
+      <votes>65</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>On her way to visit her childhood home in a colonial outpost in Northern Cameroon, a young French woman recalls her childhood, her memories concentrating on her family's houseboy.</plot>
+  <tagline />
+  <runtime>100</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/9WPgnlFqQkO0feerZwXLz6W5cwY.jpg">https://image.tmdb.org/t/p/original/9WPgnlFqQkO0feerZwXLz6W5cwY.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7OvXaQOpQhWwpHuJymFQDFfppPM.jpg">https://image.tmdb.org/t/p/original/7OvXaQOpQhWwpHuJymFQDFfppPM.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/rdFeANFYhfiEVoLT2K9q8t6xRVT.jpg">https://image.tmdb.org/t/p/original/rdFeANFYhfiEVoLT2K9q8t6xRVT.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/czhFHbUG5cCCK6Tt4NtuyihR3z0.jpg">https://image.tmdb.org/t/p/original/czhFHbUG5cCCK6Tt4NtuyihR3z0.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0094868</id>
+  <uniqueid type="imdb" default="true">tt0094868</uniqueid>
+  <uniqueid type="tmdb">41951</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <credits>Claire Denis</credits>
+  <credits>Jean-Pol Fargeau</credits>
+  <director>Claire Denis</director>
+  <premiered>1988-05-18</premiered>
+  <year>1988</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Cinémanuel</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=K2y-h4fUR4c</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec />
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6002</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Isaach De Bankolé</name>
+    <role>Protée</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/aGjABQBgTA3tduuh54hzWx0aQ44.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Giulia Boschi</name>
+    <role>Aimée Dalens</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/8OYcwaz9STbOMzc4JJQRh6Gu9X8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>François Cluzet</name>
+    <role>Marc Dalens</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/4mijw9u5p4MJw3OPiHY6glNiA0P.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean-Claude Adelin</name>
+    <role>Luc</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/wBNRTZCUdNdT883K6c1hD0mZOar.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mireille Perrier</name>
+    <role>France Dalens</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/6TzbJ8AMnR9PRUjbYic6qYkMvU3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Laurent Arnal</name>
+    <role>Machinard</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jean Bediebe</name>
+    <role>Prosper</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/qIOZswVrhrnv3kWWLtKRm4OyKB6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Cécile Ducasse</name>
+    <role>France Enfant</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Didier Flamand</name>
+    <role>Capt. Védrine</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/n4VZ9sIWK2InBYzFScY0anVbvw1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emmanuelle Chaulet</name>
+    <role>Mireille Machinard</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/chPJ6A3Gha4XjJhlui0ckQjcoaF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kenneth Cranham</name>
+    <role>Boothby</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/9lzTbNgaoArlxpEkYtWQfOyiYwu.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-05-30 03:50:30</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:04:58</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

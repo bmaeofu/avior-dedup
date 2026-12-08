@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:55 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Eine von Grippe geplagte Familie im postsowjetischen Russland lebt ihre gewöhnlichen Tage mit außergewöhnlichen Geheimnissen aus – der Ehemann ist ein Klempner, der Alltagsmomente in wunderbar seltsame japanische Comics verwandelt, während seine Frau, eine Bibliothekarin, ein Faible für das Töten ausfällig gewordener Männer mit einem Küchenmesser hat.
+______
+
+TXT:
+petrow hat grippe, sein sohn fiebert und seine ex-frau lebt in einem paralleluniversum: eine familie im fieberwahn, aber auch eine gesellschaft (das postsowjetische russland), in der sich die realität und der alltag im suff und im chaos auflösen. |regisseur kirill serebrennikov verfilmt einen russischen kultroman, in dem an jeder ecke ein erschießungskommando lauern könnte, alle menschen sich aus der realität in grausame, wahnwitzige, wunderbar bunte träume flüchten und als konstante nur die nostalgie für eine schwarz-weiße sowjetunion bleibt.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.0000
+txt_year: 2021
+nfo_year: 2021
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Russland/Frankreich/Deutschland 2021 (Petrovy v grippe)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france, germany, russia

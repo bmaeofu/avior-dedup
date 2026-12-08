@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:07 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Karla Eckhardt (Julia Koschitz) ist forensische Psychiaterin und arbeitet als Gutachterin in Strafprozessen. Sie soll beurteilen, ob der Angeklagte Carsten Spanger (Justus von Dohnányi) schuldfähig ist. Der bekannte Architekt hat eine junge Frau entführt. Karla diagnostiziert bei ihm eine schwerwiegende Persönlichkeitsstörung und hat bald den Verdacht, einen Serienmörder vor sich zu haben. Als sich andeutet, dass noch ein Opfer in einem Versteck leben könnte, muss sie Spangers Vertrauen gewinnen. Doch Spanger zwingt Karla dazu, sich ihren eigenen Dämonen zu stellen.
+______
+
+TXT:
+psychothriller, österreich / deutschland 2020|die psychiaterin karla eckhardt soll beurteilen, ob der bekannte architekt carsten spanger schuldfähig ist. er hat eine junge frau in seinem keller gefesselt und in todesangst versetzt.||karla eckhardt diagnostiziert bei ihm eine schwerwiegende narzisstische persönlichkeitsstörung und hat bald den verdacht, einen routinierten täter vor sich zu haben. ist spanger womöglich ein serienmörder?|darsteller:|karla eckhardt - julia koschitz|carsten spanger - justus von dohnányi|niklas teubert - aaron friesz|sandra hinzey - marie-christine friedrich|erich bruckner - andreas patton|dr. angelika harmer - michou friesz|regie: till endemann|buch/autor: rebekka reuber, marie-therese thill|kamera: lars liebold|schnitt: kilian von keyserlingk|musik: oliver thiede|hd-produktion||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.0000
+txt_year: 2020
+nfo_year: 2019
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Psychothriller, Österreich / Deutschland 2020
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:austria, germany

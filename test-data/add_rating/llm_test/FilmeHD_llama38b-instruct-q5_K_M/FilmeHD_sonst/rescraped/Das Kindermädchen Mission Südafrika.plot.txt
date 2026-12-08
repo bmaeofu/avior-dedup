@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:32:54 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Auch Henriettes zweiter Einsatz als Premium-Nanny führt sie an einen exotischen Ort. Die junggebliebene Frau Mitte 50 reist nach Südafrika, um dort auf einer Farm in der Einöde auf zwei gelangweilte Kinder aufzupassen. Anton und Linus sind für vier Wochen bei ihrem Opa Konrad Eckstein untergebracht. Eckstein hat eigenlich kein großes Interesse an seinen Enkeln, er widmet sich lieber seinen Tieren. Da kommt Nanny Henriette gerade richtig – auch wenn er sich für die ältere Dame ebenfalls nicht erwärmen kann. Doch Henriette will die stoische Art Ecksteins nicht hinnehmen. Sie forscht nach, warum der Großvater keine Lust hat, sich mit seinen Enkeln zu beschäftigen und fragt sich außerdem, warum Johanna Ecksteins Tochter, die Farm vor langer Zeit verlassen hat. Wer weiß, vielleicht kann Henriette die Familie wieder vereinen.
+______
+
+TXT:
+henriette bricht auf zum zweiten auslandseinsatz als weltweit tätiges kindermädchen. diesmal geht es für die eigentlich 'arbeitssuchend' gemeldete münchnerin auf eine idyllische, aber abgelegene farm in südafrika. henriette soll auf den 16-jährigen anton und dessen jüngeren bruder linus aufpassen, die ohne ihre eltern vier wochen bei ihrem großvater konrad eckstein verbringen sollen. der vielbeschäftigte tierarzt und wildhüter hat aber weder zeit noch lust, sich selbst um die gelangweilten stadtkinder zu kümmern. auch der nanny, die er aus deutschland eingeflogen hat, begegnet der 60-jährige alles andere als freundlich.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:13.5000
+txt_year: 2018
+nfo_year:None
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2018
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

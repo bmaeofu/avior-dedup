@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Ailos Reise</title>
+  <originaltitle>Aïlo : Une odyssée en Laponie</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>6.500000</value>
+      <votes>56</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>6.800000</value>
+      <votes>883</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>Für ein kleines Rentier wie Ailo ist die Welt ein großes Abenteuer! Geboren in der wilden und majestätischen Natur Lapplands, muss Ailo zusammen mit seiner Herde eine gefährliche Reise durch die gefrorene Taiga, vorbei an imposanten Fjorden und unwegsamen Bergen antreten, die ein ganzes Jahr dauern wird. Jeder neue Tag bringt für Ailo Überraschungen, aber auch Gefahren: Er trifft auf Polarfüchse, Lemminge, Adler, Wölfe, Eichhörnchen und Hermeline – harmlose Tiere und solche, vor denen sich ein kleines Rentier in Acht nehmen sollte. An der Seite seiner Mutter lernt Ailo zu überleben und wächst auf der Wanderung seiner Herde durchs wilde Lappland zu einem großen Rentier heran.</plot>
+  <tagline>Grosse Abenteuer beginnen mit kleinen Schritten</tagline>
+  <runtime>87</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2uxPDa8CwF0sOoiA93dh9QJZUm.jpg">https://image.tmdb.org/t/p/original/2uxPDa8CwF0sOoiA93dh9QJZUm.jpg</thumb>
+  <mpaa />
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/xY9IzhFvrGoyRNXIXbNOsvs7TTy.jpg">https://image.tmdb.org/t/p/original/xY9IzhFvrGoyRNXIXbNOsvs7TTy.jpg</thumb>
+  </fanart>
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">478503</uniqueid>
+  <uniqueid type="imdb">tt8242340</uniqueid>
+  <premiered>2018-12-21</premiered>
+  <year>2018</year>
+  <genre>Dokumentarfilm</genre>
+  <genre>Familie</genre>
+  <genre>Abenteuer</genre>
+  <country>Finland</country>
+  <country>France</country>
+  <credits>Guillaume Maidatchevsky</credits>
+  <director>Guillaume Maidatchevsky</director>
+  <status />
+  <code />
+  <aired />
+  <studio>Borsalino Productions</studio>
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Aldebert</name>
+    <role>Narrator (voice)</role>
+    <order>0</order>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score>0.9000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>13.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

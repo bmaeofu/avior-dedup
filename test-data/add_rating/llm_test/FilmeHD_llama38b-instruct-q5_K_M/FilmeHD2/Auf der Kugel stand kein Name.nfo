@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Auf der Kugel stand kein Name</title>
+  <originaltitle>No Name on the Bullet</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.200000</value>
+      <votes>2697</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.718000</value>
+      <votes>55</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Ein professioneller Killer namens John Gant (Audie Murphy) taucht in Lordsburg auf und macht gleich klar, was er will: Einer der Bewohner der Stadt wird durch seine Kugel sterben. Es ist die Rache für ein vergangenes Verbrechen. Unter der Bevölkerung bricht Panik aus, denn die meisten tragen ein düsteres Geheimnis mit sich. Paranoia und gegenseitige Schuldzuweisungen vergiften die Atmosphäre in der Stadt. Nur der Arzt Luke Canfield (Charles Drake) will die Bedrohung durch den Mörder nicht hinnehmen. Doch die Frage bleibt: Auf wen hat es der Gunman abgesehen?</plot>
+  <tagline>Twenty-four "victims" had died before his lightning draw...until he came to the quiet town that had marked him for death!</tagline>
+  <runtime>74</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2hl5f6pEcO0jNwH3PUtY31xxpEq.jpg">https://image.tmdb.org/t/p/original/2hl5f6pEcO0jNwH3PUtY31xxpEq.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/70CYSpN8z5npNlVUC9rAewaSnnm.jpg">https://image.tmdb.org/t/p/original/70CYSpN8z5npNlVUC9rAewaSnnm.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/lqajhCQhtyzDfj7vKAfpVVw68B8.jpg">https://image.tmdb.org/t/p/original/lqajhCQhtyzDfj7vKAfpVVw68B8.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/n8qVixxzI01vNDJbeXuIpxX675O.jpg">https://image.tmdb.org/t/p/original/n8qVixxzI01vNDJbeXuIpxX675O.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2wS5PmzoPkpqY2E9r9lWNzQa1ES.jpg">https://image.tmdb.org/t/p/original/2wS5PmzoPkpqY2E9r9lWNzQa1ES.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/7le6rsPOLfuXcTh1XeSqKCe0SOe.jpg">https://image.tmdb.org/t/p/original/7le6rsPOLfuXcTh1XeSqKCe0SOe.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/rlwBhlNkLMBGEQ2EuBNhVfyDUlx.jpg">https://image.tmdb.org/t/p/original/rlwBhlNkLMBGEQ2EuBNhVfyDUlx.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/ur65xlPrz6w2e27IZlFBvYTLUjh.jpg">https://image.tmdb.org/t/p/original/ur65xlPrz6w2e27IZlFBvYTLUjh.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0052002</id>
+  <uniqueid type="imdb" default="true">tt0052002</uniqueid>
+  <uniqueid type="tmdb">51997</uniqueid>
+  <genre>Action</genre>
+  <genre>Thriller</genre>
+  <genre>Western</genre>
+  <country>United States of America</country>
+  <credits>Gene L. Coon</credits>
+  <director>Jack Arnold</director>
+  <premiered>1959-02-01</premiered>
+  <year>1959</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Universal International Pictures</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=MwW2r1NCLQA</trailer>
+  <actor>
+    <name>Audie Murphy</name>
+    <role>John Gant</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/ttrnDwo6jE4Z0m48vZ0KceO4Bap.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Charles Drake</name>
+    <role>Luke Canfield</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/8MbNiIMYrJ7UgKseAmBbw2sXH1M.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joan Evans</name>
+    <role>Anne Benson</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/tlU9vBJiyumQ7Zj0Sa05m6TuNIB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Virginia Grey</name>
+    <role>Roseanne Fraden</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/ftyCI3XPJoGS75m3DFXOgOpw58z.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Warren Stevens</name>
+    <role>Lou Fraden</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/fUgrPN5x99MYr8yB9Nu77kFWivm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>R. G. Armstrong</name>
+    <role>Asa Canfield</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/wDsIQBOtNZotwMEi2QJLSNrLEXc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Willis Bouchey</name>
+    <role>Buck Hastings</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/dmipukZJWhaLpfANMA3CsErPTKV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Edgar Stehli</name>
+    <role>Judge Benson</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/2J6hxF2xzq69OXvsmbKYtgd9LIT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Simon Scott</name>
+    <role>Reeger</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/l5ktBCeDYBxazViqCyDO8cc9Q9w.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Karl Swenson</name>
+    <role>Stricker</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/5VZ6exiXp5PY7EhgyPEeUHfB7wJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Whit Bissell</name>
+    <role>Pierce</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/utFxx3j5J4zg7YMZ5Y0Bp4RBBFO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Charles Watts</name>
+    <role>Sid</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/A9SdpXRPy7o4JuQ2w4YxTajC4bx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>John Alderson</name>
+    <role>Chaffee</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/3FocJGetbAj9nsUuJqjNIqbZGzU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jerry Paris</name>
+    <role>Harold Miller</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/n8XC8lgLlaZipx5iHWtwxBNueVZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Russ Bender</name>
+    <role>Storekeeper</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/c82ao0WswUguVNjXfAP8Cie0w4I.jpg</thumb>
+  </actor>
+  <actor>
+    <name>James Hyland</name>
+    <role>Hugo Mott (as Jim Hyland)</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-09-30 21:04:04</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:31:08</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

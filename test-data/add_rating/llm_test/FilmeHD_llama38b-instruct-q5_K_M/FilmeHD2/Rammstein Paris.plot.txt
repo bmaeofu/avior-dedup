@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:09 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Ein Konzert der Band Rammstein auf Film zu bringen, ist eine außerordentlich schwierige Aufgabe. Den gewaltigen Sound, die Menge an visuellen Eindrücken, die Details und großen Gesten so einzufangen, dass auch Kino- oder Fernsehzuschauer die Rammstein-Experience nachempfinden können: Wer das schaffen will, muss einerseits die unmittelbare Nähe zum Bühnengeschehen vermitteln, andererseits den Blick aus der Totalen, drittens die Aufregung des Dabeiseins – und die Musik muss brachial gut klingen.\r Der Konzertfilm setzt hier einen neuen Maßstab. Während der „Made in Germany“-Tour drehte der schwedische Regisseur Jonas Akerlund im März 2012 bei zwei umjubelten Rammstein-Konzerten, die vor jeweils 17.000 Zuschauern im Palais Omnisports in Paris stattfanden. Der Film, der daraus entstanden ist, ist mit 22 Songs nicht nur das bislang spektakulärste Bilddokument über die derzeit erfolgreichste deutsche Rock-Band – er ist ein Meisterwerk des Musikkinos.
+______
+
+TXT:
+während der "made in germany"-tour drehte der gefeierte schwedische regisseur jonas åkerlund im märz 2012 bei zwei umjubelten rammstein-konzerten, die vor jeweils 17.000 zuschauern in der bercy arena in paris stattfanden. der 100-minütige film umfasst 16 songs aus dem gesamten rammstein-repertoire.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 2017
+nfo_year: 2017
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Musik Deutschland 2017
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

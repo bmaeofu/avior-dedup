@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>De ofrivilliga</title>
+  <originaltitle>De ofrivilliga</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.100000</value>
+      <votes>4667</votes>
+    </rating>
+    <rating name="metacritic" max="10">
+      <value>7.400000</value>
+      <votes>9</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.800000</value>
+      <votes>38</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>In several unrelated stories, the consequences of putting one's foot down - or failing to do so - are explored.</outline>
+  <plot>Ein Mann verletzt sich durch eine Rakete am Auge und weigert sich daraufhin, ins Krankenhaus zu fahren. Währenddessen testen zwei noch junge Mädchen ihre Grenzen mit Alkohol und laszivem Verhalten aus. Eine Schauspielerin hat etwas in einem Bus beschädigt und der Busfahrer fordert von den Fahrgästen ein Geständnis. Eine junge Lehrerin wendet sich gegen das unprofessionelle Verhalten ihrer Kollegen.</plot>
+  <tagline>Involuntary</tagline>
+  <runtime>97</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/8Ee06BGQeRtPvVk5mXu9GcEQL4Z.jpg">http://image.tmdb.org/t/p/original/8Ee06BGQeRtPvVk5mXu9GcEQL4Z.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BZDY0ZjRkYTAtZmFlOS00YjE0LWIyNmItMTg5OGViN2NkYTRhXkEyXkFqcGdeQXVyNzQxNDExNTU@._V1_.jpg</thumb>
+  <mpaa />
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/h7srk5ZZQl5fMws9HIevUtBmJvC.jpg">https://image.tmdb.org/t/p/original/h7srk5ZZQl5fMws9HIevUtBmJvC.jpg</thumb>
+  </fanart>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1232826</id>
+  <uniqueid type="imdb" default="true">tt1232826</uniqueid>
+  <uniqueid type="tmdb">8927</uniqueid>
+  <genre>Komödie</genre>
+  <genre>Drama</genre>
+  <country>Sweden</country>
+  <country>France</country>
+  <tag>multiple storylines</tag>
+  <tag>sweden</tag>
+  <tag>photograph</tag>
+  <tag>bus driver</tag>
+  <tag>tongue</tag>
+  <credits>Erik Hemmendorff</credits>
+  <credits>Ruben Östlund</credits>
+  <director>Ruben Östlund</director>
+  <premiered>2008-11-28</premiered>
+  <year>2008</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Plattform Produktion</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5853</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Alexandra Hummingson</name>
+    <role />
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNmQ1YWE0MmQtMzY0ZS00NWFhLTljNjctZGJkNGJiZGY1ZjM4XkEyXkFqcGdeQXVyMjQwMDg0Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maria Lundqvist</name>
+    <role />
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNDU3YjVjYWYtNDkyMi00NTZkLTgwMjctMjI2YzkwYjA2ZTU0XkEyXkFqcGdeQXVyODMxODI5MjU@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vera Vitali</name>
+    <role />
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZjkyZDE2ZDctYjMwNC00MDRkLWEyMDItNDY1NDUyMGEzMTRhXkEyXkFqcGdeQXVyMjQwMDg0Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Villmar Björkman</name>
+    <role />
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Linnea Cart-Lamy</name>
+    <role />
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Leif Edlund</name>
+    <role />
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sara Eriksson</name>
+    <role />
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lola Ewerlund</name>
+    <role />
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Hanna Lekander</name>
+    <role />
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Olle Liljas</name>
+    <role />
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Cecilia Milocco</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Simeon Nordius</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Guje Palm</name>
+    <role />
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Henrik Vikman</name>
+    <role />
+    <order>15</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-05-31 17:07:25</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

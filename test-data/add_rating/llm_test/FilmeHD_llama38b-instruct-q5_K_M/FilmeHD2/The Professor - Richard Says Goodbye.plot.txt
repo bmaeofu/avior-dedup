@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:53 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Eines Tages bekommt Richard eine niederschmetternde Diagnose: Plötzlich sieht sich der ausgebrannte College-Professor mit einer unheilbaren Krankheit und dem unweigerlichen Ende seines Daseins konfrontiert. Er beschliesst, sein Leben komplett umzukrempeln und jegliche Konventionen über Bord zu werfen. Die restliche Zeit, die ihm noch bleibt, möchte Richard in vollen Zügen auskosten – so frei und ungestüm wie nur möglich. Dabei lässt er keine Sünde aus – er trinkt, raucht, stürzt sich in sexuelle Eskapaden und legt sich mit jedem an, der ihm in den Weg kommt. Ein Akt der Befreiung, der Richard zurück ins Leben holt. Doch die Zeit läuft ihm unaufhaltsam davon.
+______
+
+TXT:
+richard, ein frustrierter college professor, erhält die diagnose einer unheilbaren krankheit. die verbleibende zeit möchte er auskosten und stellt sein leben komplett auf den kopf. er legt sich mit jedem an, stürzt sich in sexuelle eskapaden, raucht und trinkt. er fühlt sich lebendig wie schon lange nicht, doch die zeit läuft ihm davon.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.0000
+txt_year: 2018
+nfo_year: 2018
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm USA 2018 (Richard says goodbye)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america

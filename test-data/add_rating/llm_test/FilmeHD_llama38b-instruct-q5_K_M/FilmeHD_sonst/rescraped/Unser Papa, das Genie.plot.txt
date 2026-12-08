@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:34 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Im neuen Heim der Familie Stern herrscht Chaos. Papa Julius ist zwar ein genialer Physiker, fürs Alltagsmanagement aber nicht zu gebrauchen - was seine mit Job und Kindererziehung überlastete Frau Ulrike zunehmend aufbringt. Kleinigkeiten wie Renovierungsarbeiten, Verwandtenbesuche und Ehekrach gipfeln in einer handfesten Krise. Dann entdeckt Julius auch noch das Geheimnis des Beamens.
+______
+
+TXT:
+im neuen heim der familie stern herrscht chaos. papa julius ist zwar ein genialer physiker, fürs alltagsmanagement aber nicht zu gebrauchen - was seine mit job und kindererziehung überlastete frau ulrike zunehmend aufbringt. kleinigkeiten wie renovierungsarbeiten, verwandtenbesuche und ehekrach gipfeln in einer handfesten krise. dann entdeckt julius auch noch das geheimnis des beamens.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.0000
+txt_year: 2001
+nfo_year: 2002
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2001
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

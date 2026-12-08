@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title />
+  <originaltitle>Rückkehr nach Rimini</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.700000</value>
+      <votes>14</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>Rimini, 1971. Adventure, zest for life, love and an unforgettable vacation for school friends Helmut, Peter, Edgar and Peter's sister Josefine. The friendship fell apart after the vacation in Rimini and now, after forty years, little is left but the occasional card night.</outline>
+  <plot>Die Rentner Edgar, Peter und Helmut unternehmen einen Spontan-Trip zu ihrem alten Sehnsuchtsort Rimini, wo sie als junge Leute den Sommer ihres Lebens verbrachten, eine Reise in die Vergangenheit.</plot>
+  <tagline />
+  <runtime>87</runtime>
+  <mpaa />
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/zzv3W1zLeT1n6MHu1mIu4wKZST1.jpg">https://image.tmdb.org/t/p/original/zzv3W1zLeT1n6MHu1mIu4wKZST1.jpg</thumb>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt15399698</id>
+  <uniqueid type="imdb" default="true">tt15399698</uniqueid>
+  <uniqueid type="tmdb">950200</uniqueid>
+  <genre>Comedy</genre>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <credits>Kerstin Pistorius</credits>
+  <director>Sarah Winkenstette</director>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5270</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Bruno Bilotta</name>
+    <role>Adonis</role>
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNTE2ZDcxNjEtMmY4Mi00MjQyLWFlOGYtODBlMzE3NWY1YTI0XkEyXkFqcGdeQXVyMjQwMDg0Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rainer Bock</name>
+    <role>Peter Cerny</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZmQ1M2Y2NjgtZDRmNy00NDM5LTk2NzctN2MwYjRiNWI1ZmM4XkEyXkFqcGdeQXVyNDkzNTM2ODg@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Flaminia Fegarotti</name>
+    <role>Chefin Trattoria</role>
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTc2MzY1NjQyMl5BMl5BanBnXkFtZTcwOTU4NzQxMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Karl Fischer</name>
+    <role>Helmut Ortel</role>
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTQzNTg3MzU1MV5BMl5BanBnXkFtZTcwMTA4MzgyMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Daniela Giordano</name>
+    <role>Flavia</role>
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZjc1OTAzMjctODNiMS00Yzc4LTlkZTItY2NmYTBmYWJhZWVhXkEyXkFqcGdeQXVyMjQwMDg0Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Enzo Salomone</name>
+    <role>Massimo</role>
+    <order>5</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjI4MjQxODkyM15BMl5BanBnXkFtZTgwMjIyOTU5OTE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bernhard Schütz</name>
+    <role>Edgar Singer</role>
+    <order>6</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjkyM2FlYjktMzMwNy00OGRhLThhZmEtMTMwZGU1MzRmYzdmXkEyXkFqcGdeQXVyNTM3MDMyMDQ@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lena Stolze</name>
+    <role>Maria Cerny</role>
+    <order>7</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMDIwOTQ4NzUtZjRjYy00NTJkLWIyMmQtNDVlYTZkMTNjNDU3XkEyXkFqcGdeQXVyMjk3NTUyOTc@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maurizio Tabani</name>
+    <role>Bagnino Giorgio Moliere</role>
+    <order>8</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMGJhYjQ1ZmItMTg1Ni00ZWFmLTg2ZjItZmViOGYwYzMxMWY4XkEyXkFqcGdeQXVyMzQ0NTk5NzU@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nicolò Barbiani</name>
+    <role>Comparsa</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mirella Cicilano</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Giorgio Gobbi</name>
+    <role>Toni</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Miriam Maertens</name>
+    <role>Fritzi Ortel</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Larissa Sophie Römer</name>
+    <role>Nelly</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alex Tonti</name>
+    <role>Comparsa</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jacopo Zera</name>
+    <role />
+    <order>24</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-03-20 21:00:03</dateadded>
+  <videostatus>shorter:00:02:42</videostatus>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

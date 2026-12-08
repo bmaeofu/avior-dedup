@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Fluss des Lebens - Verloren am Amazonas</title>
+  <originaltitle>Fluss des Lebens - Verloren am Amazonas</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.200000</value>
+      <votes>212</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.000000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <sorttitle>Fluss des Lebens 01 - Verloren am Amazonas</sorttitle>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>Bauunternehmer Robert glaubt auf einem Dschungelfoto seine totgeglaubte Ehefrau wiederzuerkennen und begibt sich auf eine emotionale Suche am Amazonas.</outline>
+  <plot>Robert und Katja sind ein glückliches Paar. Doch dann taucht ein Schatten aus Roberts Vergangenheit auf: Auf einem Foto meint er seine erste Frau Iris wiederzuerkennen, die vor fünf Jahren im Amazonas bei einem Hubschrauberabsturz ums Leben kam. Robert fliegt in seine Vergangenheit, an den Ort, an dem er seine große Liebe aufgeben musste: an den Amazonas. Völlig unvorbereitet trifft es ihn wie ein Blitz: Er findet Iris, die unter Amnesie leidet und nun unter dem Namen Yara lebt, doch sie kann sich absolut nicht an ihn oder ihr früheres Leben erinnern.</plot>
+  <tagline>Eine emotionale Suche im Herzen des Dschungels.</tagline>
+  <runtime>90</runtime>
+  <fanart>
+    </fanart>
+  <mpaa>Germany:12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt2801132</id>
+  <uniqueid type="tmdb" default="true">244460</uniqueid>
+  <uniqueid type="imdb">tt2801132</uniqueid>
+  <genre>Melodram</genre>
+  <genre>Drama</genre>
+  <genre>Herzkino</genre>
+  <country>Deutschland</country>
+  <credits>Michel Birbæk</credits>
+  <credits>Andy T. Hoetzel</credits>
+  <credits>Ina Siefert</credits>
+  <director>Carlo Rola</director>
+  <premiered>2013-04-21</premiered>
+  <year>2013</year>
+  <status />
+  <code />
+  <aired>2013-04-21</aired>
+  <studio>Schiwago Film</studio>
+  <studio>ZDF</studio>
+  <trailer />
+  <actor>
+    <name>Felix Klare</name>
+    <role>Robert Wegner</role>
+    <order>0</order>
+    <thumb>https://tmdb.org</thumb>
+  </actor>
+  <actor>
+    <name>Isabell Gerschke</name>
+    <role>Iris Wegner / Yara</role>
+    <order>1</order>
+    <thumb>https://tmdb.org</thumb>
+  </actor>
+  <actor>
+    <name>Edita Malovcic</name>
+    <role>Katja</role>
+    <order>2</order>
+    <thumb>https://tmdb.org</thumb>
+  </actor>
+  <actor>
+    <name>Walter Kreye</name>
+    <role>Karl</role>
+    <order>3</order>
+    <thumb>https://tmdb.org</thumb>
+  </actor>
+  <actor>
+    <name>Inga Busch</name>
+    <role>Anne</role>
+    <order>4</order>
+    <thumb>https://tmdb.org</thumb>
+  </actor>
+  <actor>
+    <name>Tobias Oertel</name>
+    <role>Marco</role>
+    <order>5</order>
+    <thumb>https://tmdb.org</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2026-09-11 16:06:00</dateadded>
+  <nfo_score>31.50</nfo_score>
+  <nfo_score_type>base</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_updated>2026-10-13</nfo_updated>
+</movie>

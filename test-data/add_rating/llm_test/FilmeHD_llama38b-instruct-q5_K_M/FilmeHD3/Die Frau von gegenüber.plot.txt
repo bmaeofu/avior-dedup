@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:21 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Von seiner Frau verlassen, kämpft Bernard mit seiner Trauer und zieht in ein Single-Haus. Um seine Schlaflosigkeit zu bekämpfen, arbeitet er für „SOS Doctors“ und leistet Nachtwache. So kommt es, dass er eines Nachts seiner Nachbarin Nadine Foulon hilft, die im Aufzug ein mulmiges Gefühl verspürt. Wie sich herausstellt, macht auch Nadine eine schwere Zeit durch, seit ihr Lebensgefährte Terry, ein Sänger und Gitarrist, sie verlassen hat. Als professionelle Fotografin kann sie ihm das nicht verzeihen und schwankt seither zwischen Depressionen und Bulimie. Verbunden durch ihren Herzschmerz, werden die beiden durch das Band der Vertraulichkeiten einander näherkommen …
+______
+
+TXT:
+nachdem ihn seine frau nach fünf gemeinsamen jahren verlässt, zieht bernard in eine single-residenz und übernimmt nachtschichten bei sos médecins, um nicht an liebeskummer zu zerbrechen. arbeit als betäubung gegen die schlaflosen stunden, in denen die trennung am lautesten nachhallt.|als seine nachbarin nadine im aufzug zusammen bricht, bringt bernard sie in ihre wohnung, hört zu, tröstet und erkennt im kummer der anderen den eigenen.|bittersüße beziehungskomödie von patrice leconte über einsamkeit, trost und die tücken neuer gefühle.||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.0000
+txt_year: 1982
+nfo_year: 1982
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 1982
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:56 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+In einem syrischen Grenzdorf in den frühen 1980er-Jahren erlebt der kleine Sero sein erstes Schuljahr. Er spielt freche Streiche mit seinen Kameraden, träumt von einem Fernseher, damit er endlich Cartoons schauen kann und muss gleichzeitig erleben, wie die Erwachsenen um ihn herum immer mehr von nationalistischer Willkür und Gewalt erdrückt werden. Mit feinem Gespür für Humor und Satire zeichnet der Regisseur Mano Khalil das Bild einer Kindheit, die unter der Assad-Diktatur auch leichte Momente findet. Der Film ist inspiriert von seinen persönlichen Kindheitserlebnissen und spannt die berührende Erzählung bis in die syrische Tragödie der Gegenwart.
+______
+
+TXT:
+wie viel freundschaft, liebe und solidarität sind in zeiten von repression und willkür möglich? diese frage stellt sich täglich in einem dorf an der syrisch-türkischen grenze. der sechsjährige kurdische junge sero absolviert anfang der 80er jahre sein erstes schuljahr in einer arabischen schule und muss erleben, wie ein absurder nationalismus in seiner kleinen welt radikale veränderungen hervorruft, die auch sein engstes umfeld nicht unberührt lassen.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:13.5000
+txt_year: 2020
+nfo_year: 2022
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Schweiz/Deutschland/Frankreich 2020
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france, germany, switzerland

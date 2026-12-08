@@ -1,0 +1,182 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Michel bringt die Welt in Ordnung</title>
+  <originaltitle>Emil och griseknoen</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.200000</value>
+      <votes>3090</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.756000</value>
+      <votes>78</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Michel aus Lönneberga hält mit seinen Streichen ganz Lönneberga in Atem, egal ob das angemalte Gesicht seiner Schwester, betrunkene Tiere auf dem Hof oder die Behandlung von Zahnweh, er steckt überall dahinter. Michel zeigt sich jedoch auch von seiner hilfsbereiten Seite, als er auf seine ganz eigene Art Zahnschmerzen von Magd Lina behandeln möchte. Die zieht dagegen doch lieber den Dorfschmied vor. Neben seinen neuesten Streichen, deren Opfer seine Schwester, die Tiere des Hofes und sogar er selbst werden, bekommt Michel diesmal jedoch sogar eine echte Verantwortung einem Ferkel gegenüber…</plot>
+  <tagline />
+  <runtime>140</runtime>
+  <thumb aspect="set.poster" preview="https://image.tmdb.org/t/p/w500/3211a4YRiXMgDD6CKCowNVeAkFU.jpg">https://image.tmdb.org/t/p/original/3211a4YRiXMgDD6CKCowNVeAkFU.jpg</thumb>
+  <thumb aspect="set.poster" preview="https://image.tmdb.org/t/p/w500/kGcEZf6LUqQJJhyPteIt2dLJFn7.jpg">https://image.tmdb.org/t/p/original/kGcEZf6LUqQJJhyPteIt2dLJFn7.jpg</thumb>
+  <thumb aspect="set.fanart" preview="https://image.tmdb.org/t/p/w500/g2ns1KfgbGs9rVKV7AbYnOPRUgl.jpg">https://image.tmdb.org/t/p/original/g2ns1KfgbGs9rVKV7AbYnOPRUgl.jpg</thumb>
+  <thumb aspect="set.fanart" preview="https://image.tmdb.org/t/p/w500/kimUtmJBO9S6sRmoih6Tbq24ECw.jpg">https://image.tmdb.org/t/p/original/kimUtmJBO9S6sRmoih6Tbq24ECw.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/d0ljZdK8BPkFAbpnSfTNHogFFPu.jpg">https://image.tmdb.org/t/p/original/d0ljZdK8BPkFAbpnSfTNHogFFPu.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/nwQ7MWUEr2wUEy8gKjPDHahwI7B.jpg">https://image.tmdb.org/t/p/original/nwQ7MWUEr2wUEy8gKjPDHahwI7B.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/hiTlK6zzFq4iTMaI5j6kQkUTcc6.jpg">https://image.tmdb.org/t/p/original/hiTlK6zzFq4iTMaI5j6kQkUTcc6.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/w6gGZAW8KVuP8PEv4PEQLC3fnv9.jpg">https://image.tmdb.org/t/p/original/w6gGZAW8KVuP8PEv4PEQLC3fnv9.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/5u5BXfMuGLOkerR1qJPDBdg1fI9.jpg">https://image.tmdb.org/t/p/original/5u5BXfMuGLOkerR1qJPDBdg1fI9.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0072931</id>
+  <uniqueid type="imdb" default="true">tt0072931</uniqueid>
+  <uniqueid type="tmdb">11947</uniqueid>
+  <genre>Komödie</genre>
+  <genre>Familie</genre>
+  <country>Sweden</country>
+  <set>
+    <name>Michel aus Lönneberga Filmreihe</name>
+    <overview>Michel, der ganz Loenneberga mit seinen Streichen in Atem hält, erweist sich als hilfsbereiter, netter Junge, als er feststellt, daß die Magd Lina fürchterliche Zahnschmerzen und Angst vor dem Schmied hat, der in dem Dorf gleichzeitig auch als Zahnarzt fungiert. Leider sind Michels Vorschläge so abenteuerlich schlimm, daß sich Lina dann doch entschließt, zum Dorfschmied zu gehen. Aber Michel hat inzwischen gelernt, daß man bei Typhus blau anläuft, und schon beschmiert er seine Schwester Ida im Gesicht mit Tinte. Nach dem Schrecken, den Michel damit verursacht hat, kommt schon wieder neuer Ärger. Er sperrt seinen Vater auf die Toilette ein.</overview>
+  </set>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Astrid Lindgren</credits>
+  <credits>Astrid Lindgren</credits>
+  <director>Olle Hellbom</director>
+  <premiered>1973-10-06</premiered>
+  <year>1973</year>
+  <status />
+  <code />
+  <aired />
+  <studio>SF Studios</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>8440</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Jan Ohlsson</name>
+    <role>Emil Svensson</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/aWRVILM8cZm395IgwJfc5pHR0Wt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lena Wisborg</name>
+    <role>Ida Svensson</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/8e1OBIhWgssUmGLP1UzW4n0l7eB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Allan Edwall</name>
+    <role>Anton Svensson</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/tleoCES9SH3D6Z8Vp8PcGzu5Rzt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emy Storm</name>
+    <role>Alma Svensson</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/3rBoORjZUb0YxSg7NzvvhQRmTIH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Björn Gustafson</name>
+    <role>Alfred</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/4cUP1d0hAEeZ1KOQASf3WMoKzra.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maud Hansson</name>
+    <role>Lina</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/91sveuL9d3Lasq7V0ryWEvmda98.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Carsta Löck</name>
+    <role>Krösa-Maja</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/jhBUeOC5z88QugMmEyrAlFhFKoA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Isa Quensel</name>
+    <role>Krösa-Maja (voice)</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/wcVV15JtZNSFc4PJVTW7Rho7SoF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hannelore Schroth</name>
+    <role>Ms. Petrell</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/1pPdox3wDLQMwefuoRPoxZ39qdx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jan Nygren</name>
+    <role>Auctioneer</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/hIDKDVXniAkL2wj0zSD1Vs2dQbY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pierre Lindstedt</name>
+    <role>Bulten i Bo</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/plyA562GeUc8j2VFB2wP7Zkfv8X.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Göthe Grefbo</name>
+    <role>Kråkstorparen</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/rCU2zdRogQgjxwbiAvYj7Aiby8h.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Wilhelm Clason</name>
+    <role>Bastefallarn</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Georg Årlin</name>
+    <role>Provost</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/hGrWuYdqDklh5ImnYc638eRwCEc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gisela Hahn</name>
+    <role>Teacher</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/xeh0ThNSD0zBIFWVuwDnCs4TUBY.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-01 12:54:34</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

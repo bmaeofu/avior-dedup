@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Der Hauptgewinn</title>
+  <originaltitle>Der Hauptgewinn</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10" default="true">
+      <value>8.000000</value>
+      <votes>1</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Albert wohnt mit seinem Huhn Eugenie als Einsiedler auf einer kleinen Insel im Fluss. Er überlässt in seinem Leben alles dem Zufall, bis eben dieser, eine Flasche mit dem Gewinncode für einen ausgeschriebenen Hauptgewinn in sein Treibgutnetz spült.</plot>
+  <tagline>Eine moderne Märchensatire, in der die gute hausgemachte Zitronenlimo gegen ein klebriges lila Brausenmonopol kämpft</tagline>
+  <runtime>20</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/rannq54xO58w2g0HTxrmExmyIrp.jpg">https://image.tmdb.org/t/p/original/rannq54xO58w2g0HTxrmExmyIrp.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/cuHM4j3eFqEUkZbjmD90vyPGD0o.jpg">https://image.tmdb.org/t/p/original/cuHM4j3eFqEUkZbjmD90vyPGD0o.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt7922284</id>
+  <uniqueid type="imdb" default="true">tt7922284</uniqueid>
+  <uniqueid type="tmdb">571150</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <director>Alice von Gwinner</director>
+  <premiered>2020-01-11</premiered>
+  <year>2020</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>1244</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Britta Horn</name>
+    <role>Emiliana</role>
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Daniel Krauss</name>
+    <role>Albert</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/haHcr3LBb1qUTNHhayQDKf7gwmS.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-02-05 18:05:29</dateadded>
+  <videostatus>shorter:00:04:16</videostatus>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

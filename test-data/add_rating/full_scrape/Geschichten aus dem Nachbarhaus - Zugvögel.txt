@@ -1,0 +1,28 @@
+[General]
+Version=1.1
+
+[Media]
+Created=14.08.2016 20:16:10
+Channel=BR Süd HD (AC3,deu)
+
+[0]
+Id=46553
+Date=14.08.2016
+Time=20:15:00
+Duration=01:30:00
+Title=Geschichten aus dem Nachbarhaus
+Info=Zugvögel - Fernsehfilm Deutschland 2000
+Series=
+Description=Bankdirektor Robert Heinrich geht einem bis ins kleinste Detail geregelten Single-Leben nach, das keinen Platz für Zufälligkeiten und Spontaneitäten lässt. So ist es nicht verwunderlich, dass er dem bevorstehenden Besuch seiner isländischen Nichte Jónina mit großer Besorgnis entgegenblickt. Die Ankunft Jóninas übersteigt jedoch Heinrichs schlimmste Befürchtungen: Anstatt des erwarteten halbwüchsigen Mädchens steht eine junge und attraktive Frau vor seiner Tür, die in kürzester Zeit Heinrichs Leben gehörig durcheinanderbringt.|[16:9] [H.264] [HD]|[stereo] [deu]|[Dolby Digital 2.0] [deu]|[stereo] [deu]|[Teletext subtitles] [deu]|[DVB subtitles] [deu]|PDC: 14.08. 20:15 (476431)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={A416C2BC-3632-45D9-9D3D-C07C62DEDE92}
+
+[Stats]
+Errors=0
+Size=7,78 GB (8348921140 bytes)
+Avr. Datarate=1,493 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+
+ 

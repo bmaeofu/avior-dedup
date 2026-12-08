@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:49 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Mit einer ungewöhnlichen Absicht sucht Professor Wall eine ehemalige Studentin im Bordell auf: Er möchte die Prostituierte Aurelie überreden, ihr Studium wieder aufzunehmen. Sie zeigt jedoch wenig Interesse an seiner Fürsorge und lässt ihn erst einmal auflaufen. Schließlich hat Aurelie alles hingeschmissen, weil der Juraprofessor sie vor dem ganzen Seminar bei einem Vortrag gedemütigt hat. Auf das Gespräch lässt sie sich nur ein, da für die Zeit bei der strengen Chefin Astrid bereits bezahlt ist. Wenn Wall wirklich wissen will, warum sie sich bei einem Vortrag über den tragischen Fall einer Bankräuberin verrannt hat, dann muss alles nach ihren Spielregeln laufen. Schon bald stellt nicht mehr der Professor die Fragen, sondern seine frühere Studentin, die ihn mit harten Bandagen ins Verhör nimmt.
+______
+
+TXT:
+mit einer ungewöhnlichen absicht sucht professor wall eine ehemalige studentin im bordell auf: er möchte die prostituierte aurelie überreden, ihr studium wieder aufzunehmen. sie zeigt jedoch wenig interesse an seiner fürsorge und lässt ihn erst einmal auflaufen. schließlich hat aurelie alles hingeschmissen, weil der juraprofessor sie vor dem ganzen seminar bei einem vortrag gedemütigt hat. auf das gespräch lässt sie sich nur ein, da für die zeit bei der strengen chefin astrid bereits bezahlt ist, und alles muss nach ihren spielregeln laufen. schon bald stellt nicht mehr der professor die fragen, sondern seine frühere studentin.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.0000
+txt_year: 2017
+nfo_year: 2019
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2017
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

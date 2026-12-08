@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:46 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Martial arts legend Huo Yuanjia became the most famous fighter in all of China at the turn of the 20th Century. Huo faced personal tragedy but ultimately fought his way out of darkness and into history, defining the true spirit of martial arts. His self-discovery, and the choices he made, inspired his nation. The son of a great fighter who did not wish for his child to follow in his footsteps, the bullied Huo Yuanjia resolves to teach himself how to fight - and win. Years of training enable him to ace match after match in his home region of Tianjin. But as his fame as a martial arts master grows, so does his pride. After an ill-advised fight leads to another master's death, members of Huo's family are slain in revenge. Grieving and ashamed, Huo wanders the country in shock. Near death, he is rescued by women from an idyllic village, and is offered simple kindness and generosity that help him heal and regain his equilibrium over a period of several years. Huo realizes that the future ...
+______
+
+TXT:
+huo yuanjia, sohn eines großen kung-fu-meisters, kommt schon in jungen jahren mit der kampfkunst in berührung. trotz seines asthmas beschließt er, sein leben dem kämpfen zu widmen und mit seinem kompromisslosen und seelenlosen kampfstil der beste kämpfer in tianjin zu werden. sein erfolg beschert ihm allerdings nicht nur macht, sondern auch feinde, und so muss yuanjia fliehen und sich wohl seiner größten herausforderung - sich selbst - stellen.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.5000
+txt_year: 2005
+nfo_year: 2006
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Hongkong / China 2005
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:china, hong kong

@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:32:23 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Die Rentner Edgar, Peter und Helmut unternehmen einen Spontan-Trip zu ihrem alten Sehnsuchtsort Rimini, wo sie als junge Leute den Sommer ihres Lebens verbrachten, eine Reise in die Vergangenheit.
+______
+
+TXT:
+rimini - das klingt nach spaß, amore und abenteuer. für die drei schulfreunde helmut, peter und edgar war der urlaub dort als anfang 20-jährige unvergesslich. als rentner unternehmen sie einen spontan-trip zum alten sehnsuchtsort. eine reise in die vergangenheit, die zur bewährungsprobe ihrer freundschaft wird und zum unerwarteten wendepunkt, um das leben in seinen bisherigen bahnen neu zu überdenken.|"rückkehr nach rimini" ist ein vielschichtiger film mit humor und herz über männerfreundschaft, nostalgie und die ewige frage nach dem "was wäre, wenn ...".||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 2022
+nfo_year:None
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2022
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

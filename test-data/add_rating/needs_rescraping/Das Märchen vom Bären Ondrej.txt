@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=22.10.2023 13:50:33
+Channel=MDR Sachsen HD (AC3,deu)
+
+[0]
+Id=2147
+Date=22.10.2023
+Time=13:50:00
+Duration=00:45:00
+Title=Das Märchen vom Bären Ondrej
+Info=Spielfilm Tschechoslowakei 1959 (O medv_du Ondrejovi)
+Description=Vor Zeiten gab es einen dicken, freundlichen König, der hatte eine Tochter, die liebte er sehr.  Voller Ungeduld wartete er auf den Tag, an dem die Hochzeit gefeiert werden würde, damit er endlich einem Schwiegersohn die Staatsgeschäfte übergeben könnte. Er sucht also einen Mann für seine Tochter und glaubt in dem Prinzen Hynek die richtige Wahl getroffen zu haben.||[16:9] [SUB] [AD]   [PDC 22.10. 13:50]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={9E874211-81C5-4D54-A181-3E8AE07E552F}
+
+[Stats]
+Errors=0
+Size=3,11 GB (3344345348 bytes)
+Avr. Datarate=1,208 MB/s
+Device=Tvheadend:9983 20d48b009f 4
+

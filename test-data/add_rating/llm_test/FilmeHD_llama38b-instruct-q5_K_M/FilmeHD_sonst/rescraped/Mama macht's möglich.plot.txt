@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:41 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+After the death of her husband, the single-parent Pia Brandt lives with her four lively children as well as dog Jack in a house on the outskirts of town. The house is in need of renovation, but the money extremely scarce. In order to escape the foreclosure, Pia needs a job as soon as possible- for a housewife and multiple mother, actually a mission impossible. But with the help of the pathetic friend Nele, she quickly changes her resume: the children fall under the table, and references are generously invented. She is given a position as a personal speaker of the noble Isabel Haberland.
+______
+
+TXT:
+um ihr wundervolles haus nicht zu verlieren, fälscht die arbeitslose witwe pia brandt ihre zeugnisse und erhält eine stelle als privatsekretärin. pia soll isabel haberland zur hand gehen, die mit ihrer "stiftung für die natur und umwelt" ein ehrgeiziges neues projekt auf die beine stellen will. deshalb muss pia auch die damen der feinen gesellschaft bei laune halten und gerät dabei gehörig ins schlittern. auch ihre vier lebhaften kinder lassen sich nicht einfach wegretuschieren.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.9615
+txt_year: 2002
+nfo_year: 2003
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2002
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

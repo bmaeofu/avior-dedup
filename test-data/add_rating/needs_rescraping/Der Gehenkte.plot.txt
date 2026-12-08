@@ -1,0 +1,18 @@
+Datum: 2026-04-27 16:48:44 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+A small-town detective unravels a web of secrets after a mysterious hanging jolts the community. As whispers of betrayal surface, he confronts his own demons, navigating the fine line between justice and vengeance in a chilling quest for truth.
+______
+
+TXT:
+regisseurin claire devers zeichnet in "der gehenkte" mit viel humor und kleinen spitzen ein porträt zweier starker frauenfiguren: suzanne und alma erben gemeinsam ein anwesen, das sie bewohnen müssen - zusammen mit dem hausgespenst...
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:13.0000
+txt_year: 2006
+nfo_year: 2007
+year_diff: 1.0

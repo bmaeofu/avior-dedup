@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Manifesto</title>
+  <originaltitle>Manifesto</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.500000</value>
+      <votes>6454</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.100000</value>
+      <votes>131</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>Die zweifach oscarprämierte Schauspielerin Cate Blanchett spricht eine Reihe von Monologen in verschiedenen Episoden und ist dabei in zwölf unterschiedlichen Rollen zu sehen: Als Brokerin, konservative Mutter, Geschäftsführerin, Grabrednerin, Punkerin, Choreographin, Lehrerin, Fabrikarbeiterin, Journalistin, Puppenspielerin, Wissenschaftlerin sowie als Obdachloser. Alle Figuren tragen ein kulturhistorisches oder politisches Manifest vor. Karl Max und Friedrich Engels mit ihrer Vorstellung von Kommunismus sind vertreten, die Filmemacher Lars von Trier und Thomas Vinterberg und ihr Dogma 95 ebenfalls. Blanchett präsentiert in ihren Rollen auch die Manifeste von Futuristen, Dadaisten, Fluxus-Künstlern, Suprematisten und Situationisten.</outline>
+  <plot>Die zweifach oscarprämierte Schauspielerin Cate Blanchett spricht eine Reihe von Monologen in verschiedenen Episoden und ist dabei in zwölf unterschiedlichen Rollen zu sehen: Als Brokerin, konservative Mutter, Geschäftsführerin, Grabrednerin, Punkerin, Choreographin, Lehrerin, Fabrikarbeiterin, Journalistin, Puppenspielerin, Wissenschaftlerin sowie als Obdachloser. Alle Figuren tragen ein kulturhistorisches oder politisches Manifest vor. Karl Max und Friedrich Engels mit ihrer Vorstellung von Kommunismus sind vertreten, die Filmemacher Lars von Trier und Thomas Vinterberg und ihr Dogma 95 ebenfalls. Blanchett präsentiert in ihren Rollen auch die Manifeste von Futuristen, Dadaisten, Fluxus-Künstlern, Suprematisten und Situationisten.</plot>
+  <tagline />
+  <runtime>91</runtime>
+  <thumb aspect="poster">https://image.tmdb.org/t/p/original/v28hwu0wOhzPfhKfhnI7vZkRDxi.jpg</thumb>
+  <fanart>
+    <thumb>https://image.tmdb.org/t/p/original/1jSXnWo7Nyh264EyxsUrZz3vqWS.jpg</thumb>
+  </fanart>
+  <mpaa>DE:FSK 0 / DE:FSK-0 / DE:FSK0 / DE:0</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt4511200</id>
+  <uniqueid type="imdb" default="true">tt4511200</uniqueid>
+  <uniqueid type="tmdb">382127</uniqueid>
+  <genre>Drama</genre>
+  <country>Australien</country>
+  <country>Deutschland</country>
+  <tag>art</tag>
+  <tag>manifesto</tag>
+  <credits>Julian Rosefeldt</credits>
+  <director>Julian Rosefeldt</director>
+  <premiered>2017-11-23</premiered>
+  <year>2017</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Bayerischer Rundfunk</studio>
+  <studio>Schiwago Film</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=y7FdBCxtsT0</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.780000</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5511</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Cate Blanchett</name>
+    <role>Various</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/h632/vUuEHiAR0eD3XEJhg2DWIjymUAA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Erika Bauer</name>
+    <role>Situationism Extra #4</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ruby Bustamante</name>
+    <role>Flight Attendant</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Carl Dietrich Carls</name>
+    <role>Situationism Extra #5</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marie Borkowski Foedrowitz</name>
+    <role>Situationism Extra #1</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ea-Ja Kim</name>
+    <role>Pop Art Extra</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marina Michael</name>
+    <role>Situationism Extra #3</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Hannelore Ohlendorf</name>
+    <role>Situationism Extra #2</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ottokar Sachse</name>
+    <role>Situationism Extra #6</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ralf Tempel</name>
+    <role>Catholic Priest (Dadaism)</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jimmy Trash</name>
+    <role>Himself</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Andrew Upton</name>
+    <role>Pop Art Extra</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-04-01 18:38:35</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

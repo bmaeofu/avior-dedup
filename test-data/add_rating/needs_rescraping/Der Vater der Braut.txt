@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=01.05.2014 20:15:48
+Channel=zdf_neo HD (AC3,ger)
+
+[0]
+Id=10408
+Date=01.05.2014
+Time=20:15:00
+Duration=01:40:00
+Title=Der Vater der Braut
+Info=Komödie USA/1991
+Series=
+Description=Annie, zarte 22 Jahre alt, eröffnet ihrem schockierten Vater George, dass sie heiraten möchte. Als wäre der Wunsch, das elterliche Nest zu verlassen, nicht schon schlimm genug, entspricht der Auserwählte zu allem Übel so gar nicht Georges Vorstellungen von seinem zukünftigen Schwiegersohn. |Seine Frau Nina kann ihn ein wenig besänftigen, da wartet schon die nächste böse Überraschung: Die Kosten für die Hochzeit drohen vollkommen aus dem Ruder zu laufen. |Vereinigte Staaten von Amerika, 1991|Altersfreigabe: 6|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 2.0] [deu]|PDC: 01.05. 20:15 (44303)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={8718A53D-07A5-4BFD-9AF8-9DC434823C85}
+
+[Stats]
+Errors=0
+Size=8,27 GB (8881302548 bytes)
+Avr. Datarate=1,449 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 2 (2)
+

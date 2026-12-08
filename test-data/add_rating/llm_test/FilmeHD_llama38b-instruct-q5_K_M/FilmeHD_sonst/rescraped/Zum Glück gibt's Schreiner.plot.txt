@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:53 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Die junge Anwältin Katharina  aus dem ländlichen Kleinpenning hat es aus eigener Kraft in München zu etwas gebracht. Nur das Beziehungsleben lässt sich optimieren, denn die attraktive Singlefrau hat allerhöchste Ansprüche: Selbst in der Weltstadt kommen – rein statistisch gesehen – nur zwölf Kandidaten infrage! Und von denen war bei den sorgfältig ausgewählten Onlinedates noch keiner dabei. Die Möglichkeit, dem Richtigen in ihrem Heimatort und durch Zufall zu begegnen, käme der Wahlmünchnerin niemals in den Sinn. Als sich Katharina um ihre Mutter Johanna nach einem Sturz im Haushalt kümmern muss, engagiert sie Mike für den seniorengerechten Umbau ihres Elternhauses. Dass ihre Mutter sofort Gefallen an dem gut aussehenden Schreinermeister als potenziellen Schwiegersohn findet, ist eigentlich schon ein Ausschlusskriterium für Katharina.
+______
+
+TXT:
+thekla carola wied und henriette richter-röhl als mutter-tochter-gespann haben in der komödie "zum glück gibt's schreiner" einiges zu reparieren  - vom seniorengerechten umbau des in die jahre gekommenen hauses bis zum schwierigen verhältnis der ungleichen frauen. die erfolgreiche großstadt-fachanwältin und ihre auf dem land lebende mutter haben seit jeher wenig gemeinsam - umso schwerer fällt es ihnen, zusammen die weichen für die zukunft zu stellen. in jochen matschke als selbstbewusstem schreinermeister finden die beiden den richtigen generalunternehmer - nicht nur fürs handwerkliche.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.9706
+txt_year: 2019
+nfo_year: 2020
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

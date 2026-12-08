@@ -1,0 +1,18 @@
+# move_transcoded — Merge-Overrides (optional)
+#
+# Pinnt Zielschreibweisen für --merge-duplicates. Overrides haben Vorrang vor
+# searches.xml und der eingebauten Regel. Format pro Zeile:
+#
+#     <Suchname> = <Zielname>
+#
+# Der Suchname wird case-insensitiv und mit normalisierten Leerzeichen gegen
+# JEDE Variante einer Gruppe geprüft; die erste passende Zeile legt den
+# Zielordner fest. Kommentare (#) und Leerzeilen sind erlaubt.
+#
+# Diese Datei liegt standardmäßig neben der Config (config.windows.yaml ->
+# merge_overrides.txt). Aufruf/Überschreiben: --merge-overrides <PATH>.
+#
+# Beispiele (anpassen/entfernen):
+# Babbel Net! = Babbel net!
+# Totally phenomenal = Totally Phenomenal
+# Das bayerische Jahrtausend = Das Bayerische Jahrtausend

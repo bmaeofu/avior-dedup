@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:11 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Mila, eine junge Pianistin, versucht sich auf ein Probevorspiel im Ausland vorzubereiten. Doch ihr jüngerer Bruder Niki hört nicht auf, sie mit seinen nervtötend absurden Aktionen abzulenken. Milas und Nikis Vater Todor, Astrophysiker, scheint unfähig zu sein, mit den Sorgen seiner Kinder angemessen umzugehen.\r „3/4 - Drei Viertel“ ist ein Familienporträt, festgehalten während des letzten gemeinsamen Sommers.
+______
+
+TXT:
+mila, eine junge pianistin, versucht sich auf ein probevorspiel im ausland vorzubereiten. doch ihr jüngerer bruder niki hört nicht auf, sie mit seinen nervtötend absurden aktionen abzulenken. milas und nikis vater todor, astrophysiker, scheint unfähig zu sein, mit den sorgen seiner kinder angemessen umzugehen. "3/4 - drei viertel" ist ein familienporträt, festgehalten während des letzten gemeinsamen sommers.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.5000
+txt_year: 2016
+nfo_year: 2017
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Bulgarien/Deutschland 2016
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:bulgaria, germany

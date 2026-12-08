@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:59 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+In dieser Geschichte reisen Stan und Ollie in die Berge damit sich Ollie von seiner Gicht erholen kann. Sie parken ihren Wohnwagen in der Nähe einer Hütte von Schwarzbrennern. Die Schwarzbrenner werfen ihr Gebräu in einen Brunnen, aus dem Stan und Ollie in der Annahme trinken, es handle sich um gesundes Quellwasser.
+______
+
+TXT:
+mitten in den bergen versucht ollie, sich von den folgen eines gichtanfalls zu erholen. in einem leeren haus in der nähe des campingplatzes, auf dem sich ollie mit seinem freund stan eingemietet hat, treiben schwarzbrenner ihr unwesen ...
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5870
+txt_year: 1934
+nfo_year: 1934
+year_diff: 0.0
+file_type: log
+recognized_meta_line: Laurel & Hardy: Them Thar Hills
+meta_line_present: True
+meta_line_contains_year: False
+recognized_txt_countries_canonical:united states of america

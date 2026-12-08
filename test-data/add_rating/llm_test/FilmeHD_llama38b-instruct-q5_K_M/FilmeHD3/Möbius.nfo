@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Mobius</title>
+  <originaltitle>Mobius</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.800000</value>
+      <votes>61</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.500000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>There's a conspiracy about a space shuttle. An agent infiltrates to a software company to prevent leaks through space shuttles computer system.</plot>
+  <tagline />
+  <runtime>89</runtime>
+  <thumb aspect="poster" preview="https://m.media-amazon.com/images/M/MV5BOTdlOGVmZTYtMTgxOS00OTVjLWFlNjAtZDUzY2IzODk5MDk4XkEyXkFqcGdeQXVyMjY4NDQyNDI@._V1_SX300.jpg">https://m.media-amazon.com/images/M/MV5BOTdlOGVmZTYtMTgxOS00OTVjLWFlNjAtZDUzY2IzODk5MDk4XkEyXkFqcGdeQXVyMjY4NDQyNDI@._V1_SX300.jpg</thumb>
+  <fanart />
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>1000226</id>
+  <uniqueid type="imdb">tt0119685</uniqueid>
+  <uniqueid type="tmdb" default="true">1000226</uniqueid>
+  <genre>Science Fiction</genre>
+  <genre>Thriller</genre>
+  <country>United States of America</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Monica Sandberg</credits>
+  <director>Noel Sterrett</director>
+  <premiered>1997-12-12</premiered>
+  <year>1997</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5354</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Korbi Dean</name>
+    <role />
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Leslie Stevens</name>
+    <role />
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/dhyfnPOk6p70z2ghHFwgKsPV9BK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Weck</name>
+    <role />
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>T.S. Morgan</name>
+    <role />
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>paula benjamin</name>
+    <role />
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Thomas S. Campbell</name>
+    <role />
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Pat Cusick</name>
+    <role />
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Allen Simpson</name>
+    <role />
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nagesh Kukunoor</name>
+    <role />
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/km7h1Dp2TLL1TlXZIype9rN1fjX.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-10 19:11:26</dateadded>
+  <nfo_score>16.75</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+</movie>

@@ -1,0 +1,209 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Laissez-passer</title>
+  <originaltitle>Laissez-passer</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.900000</value>
+      <votes>1482</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.800000</value>
+      <votes>20</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>Im besetzten Frankreich hat die deutsche Filmfirma Continental das Sagen im französischen Filmgeschäft. Regieassistent und Résistance-Aktivist Jean Devaivre arbeitet für Continental, wo er "zwischen die Zähne der Wölfe geraten und nicht zerkaut werden" kann. Der umtriebige Drehbuchautor Jean Aurenche nutzt jede Möglichkeit, um nicht für den deutschen Feind zu arbeiten. Für beide ist die Kriegszeit ein Kampf ums Überleben…</outline>
+  <plot>Im besetzten Frankreich hat die deutsche Filmfirma Continental das Sagen im französischen Filmgeschäft. Regieassistent und Résistance-Aktivist Jean Devaivre arbeitet für Continental, wo er "zwischen die Zähne der Wölfe geraten und nicht zerkaut werden" kann. Der umtriebige Drehbuchautor Jean Aurenche nutzt jede Möglichkeit, um nicht für den deutschen Feind zu arbeiten. Für beide ist die Kriegszeit ein Kampf ums Überleben…</plot>
+  <tagline>Der Passierschein</tagline>
+  <runtime>161</runtime>
+  <thumb aspect="poster">https://image.tmdb.org/t/p/original/miCWerNXbxHNv5A9Ybe7sifnxgN.jpg</thumb>
+  <fanart>
+    <thumb>https://image.tmdb.org/t/p/original/2qqGIj2BVPRgQdU11LZD3yBIQj4.jpg</thumb>
+  </fanart>
+  <mpaa>DE:FSK 12 / DE:FSK-12 / DE:FSK12 / DE:12 / DE:ab 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0269461</id>
+  <uniqueid type="imdb" default="true">tt0269461</uniqueid>
+  <uniqueid type="tmdb">70443</uniqueid>
+  <genre>Krieg</genre>
+  <genre>Drama</genre>
+  <genre>Geschichte</genre>
+  <country>Frankreich</country>
+  <credits>Bertrand Tavernier</credits>
+  <credits>Jean Cosmos</credits>
+  <credits>Jean Devaivre</credits>
+  <director>Bertrand Tavernier</director>
+  <premiered>2002-02-08</premiered>
+  <year>2002</year>
+  <status />
+  <code />
+  <aired />
+  <studio>France 2 Cinéma</studio>
+  <studio>KC Medien</studio>
+  <studio>Les Films Alain Sarde</studio>
+  <studio>StudioCanal</studio>
+  <studio>Vertigo Films</studio>
+  <studio>Little Bear</studio>
+  <studio>France 3 Cinéma</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=auCmeQL_2rs</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.780000</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>9687</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Jacques Gamblin</name>
+    <role>Jean-Devaivre</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/h632/yUf8mLiFtIwfgreb5ozp5qGDt7h.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Denis Podalydès</name>
+    <role>Jean Aurenche</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/h632/3Uj30GqwL9PTt3mQWeGEmaG840v.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Charlotte Kady</name>
+    <role>Suzanne Raymond</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/h632/2Z3EHkbG0dHEqRxPk7KraNL3xkZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marie Desgranges</name>
+    <role>Simone Devaivre</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/h632/sjcWrMAZSTqKG405uAO6voFx2fm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ged Marlon</name>
+    <role>Jean-Paul Le Chanois</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/h632/yIMobPDsKU7NTHXysxmbEHwLlZO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Philippe Morier-Genoud</name>
+    <role>Maurice Tourneur</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/h632/vMGXntjEzXx7n1gyWi11I2urB9k.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Laurent Schilling</name>
+    <role>Charles Spaak</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/h632/cEwrKIgcivndMmiEGWEGjqDk2WK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maria Pitarresi</name>
+    <role>Reine Sorignal</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/h632/wRilvhFSXmIStVXd2wqMlF9vBmB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christian Berkel</name>
+    <role>Alfred Greven</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/h632/phNI6gPxJuizP0WFsOewpM1nESM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Richard Sammel</name>
+    <role>Richard Pottier</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/h632/91IPxy0IuHhIqcrJdI0hYBpJmOg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marie Gillain</name>
+    <role>Olga</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/h632/bY65N0Y26E5bl1OmEDu0mnQKXgF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Olivier Gourmet</name>
+    <role>Roger Richebé</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/h632/mWQI1SSVcdnCxrZ4TVSRLW0MwrY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Philippe Saïd</name>
+    <role>Pierre Nord</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/h632/aHxab7yIM6vRzYXKpLRqwKZnrXb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Liliane Rovère</name>
+    <role>Mémaine</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/h632/mo7NTceScg2S8YByd9Nc5jCsdfm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Götz Burger</name>
+    <role>Bauermeister</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/h632/x9D0LiASjrS9ADO6pOD0iPlcux6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Serge Riaboukine</name>
+    <role>Louis Née</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/h632/G2Lv14IXlkK5WuwaS89XbJF5Ki.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Didier Sauvegrain</name>
+    <role>Armand Thirard</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/h632/nNa7bKmzeYfDsF2zwPcIo1UsvdZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thierry Gibault</name>
+    <role>Paul Maillebuau</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/h632/3ZJFmxVXKsWKBk8dGgWIaAZoROF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christophe Odent</name>
+    <role>Pierre Bost</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/h632/rpI9yPVFjKueVTw7SGmT2BUdT1D.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lara Guirao</name>
+    <role>Chanteuse dans la rue</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/h632/4xo2qurPH1QOG6FAwJfNU3v1OXb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hans-Werner Meyer</name>
+    <role>Von Schertell</role>
+    <order>20</order>
+    <thumb>http://image.tmdb.org/t/p/original/fz211JlJ6QrWPVZTj8x817NBiow.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-04-01 18:38:30</dateadded>
+  <videostatus>shorter:00:03:32</videostatus>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.94</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,176 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>The Science of Sleep - Anleitung zum Träumen</title>
+  <originaltitle>The Science of Sleep</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.200000</value>
+      <votes>69076</votes>
+    </rating>
+    <rating name="metacritic" max="10">
+      <value>7.000000</value>
+      <votes>33</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.100000</value>
+      <votes>585</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>A man entranced by his dreams and imagination is love-struck with a French woman and feels he can show her his world.</outline>
+  <plot>Mit La Science des Rêves ist Michel Gondry nach einigen US-amerikanischen Produktionen ins französische Kino zurückgekehrt. Das einfühlsame Drama zeigt die Welt aus der Innensicht eines jungen Mannes, dem es schwerfällt, zwischen Realität und Traum zu unterscheiden.</plot>
+  <tagline>Close your eyes. Open your heart.</tagline>
+  <runtime>98</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/afUTispBIA3HpOIrQ90eN2pXqEf.jpg">https://image.tmdb.org/t/p/original/afUTispBIA3HpOIrQ90eN2pXqEf.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1qCq228LsNtUseCnNE7Naw6NBUz.jpg">https://image.tmdb.org/t/p/original/1qCq228LsNtUseCnNE7Naw6NBUz.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/f4nkkSF7Fpyv7Rv31RCEEfw060P.jpg">https://image.tmdb.org/t/p/original/f4nkkSF7Fpyv7Rv31RCEEfw060P.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/bHePzkyRcMhnab2qZbhj1bCElnf.jpg">https://image.tmdb.org/t/p/original/bHePzkyRcMhnab2qZbhj1bCElnf.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/TtoKJVEAZ56GCJN230MNOAvUCO.jpg">https://image.tmdb.org/t/p/original/TtoKJVEAZ56GCJN230MNOAvUCO.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 6</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0354899</id>
+  <uniqueid type="imdb" default="true">tt0354899</uniqueid>
+  <genre>Comedy</genre>
+  <genre>Drama</genre>
+  <genre>Fantasy</genre>
+  <country>France</country>
+  <country>Italy</country>
+  <country>United States</country>
+  <credits>Michel Gondry</credits>
+  <director>Michel Gondry</director>
+  <premiered>2006-02-11</premiered>
+  <year>2006</year>
+  <uniqueid type="tmdb">300</uniqueid>
+  <status />
+  <code />
+  <aired />
+  <studio>Partizan Films</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=GCYAQn7W19s</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5930</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Gael García Bernal</name>
+    <role>Stéphane Miroux</role>
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTkzNjg4NzMwNF5BMl5BanBnXkFtZTYwMjExNjQ0._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Charlotte Gainsbourg</name>
+    <role>Stéphanie</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNDQyMzQ5NTEzNl5BMl5BanBnXkFtZTcwNjI3NTEzNQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alain Chabat</name>
+    <role>Guy</role>
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTYwODMzMTc3Nl5BMl5BanBnXkFtZTYwMjk2NDM0._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Miou-Miou</name>
+    <role>Christine Miroux</role>
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTQ4MTQwNjQ3NF5BMl5BanBnXkFtZTcwMzk4ODgwMw@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pierre Vaneck</name>
+    <role>Monsieur Pouchet</role>
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZDViZjdlYjAtZWRlNS00NWMwLWI2NWMtYzQzYTM3ZGFlN2M5XkEyXkFqcGdeQXVyMzI5NDcxNzI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emma de Caunes</name>
+    <role>Zoé</role>
+    <order>5</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTg1OTk5MTQ1OV5BMl5BanBnXkFtZTcwODQ3OTc1Mg@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sacha Bourdo</name>
+    <role>Serge</role>
+    <order>6</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTE5MzM4NzQwOV5BMl5BanBnXkFtZTYwNDE3NDM0._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean-Michel Bernard</name>
+    <role>Piano-playing Policeman</role>
+    <order>7</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTYyNjk0NjkwMl5BMl5BanBnXkFtZTcwNDU1OTcyMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Aurélia Petit</name>
+    <role>Martine</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/h632/gxg8AnIVsC9QdHiAmiBJQ23wH6Z.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stéphane Metzger</name>
+    <role>Sylvain</role>
+    <order>16</order>
+    <thumb>http://image.tmdb.org/t/p/original/lrQthI3W6FkNQ4W4dFiD5QykHM6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alain de Moyencourt</name>
+    <role>Gérard</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Inigo Lezzi</name>
+    <role>Monsieur Persinnet</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Yvette Petit</name>
+    <role>Ivana</role>
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Eric Mariotto</name>
+    <role>Policeman</role>
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Bertrand Delpierre</name>
+    <role>Présentateur JT</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-05-15 23:24:12</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

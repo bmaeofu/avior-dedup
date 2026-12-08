@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=15.10.2023 00:56:26
+Channel=rbb Berlin HD (AC3,deu)
+
+[0]
+Id=44723
+Date=15.10.2023
+Time=00:55:00
+Duration=00:35:00
+Title=Almost Home
+Info=Spielfilm Deutschland 2022
+Description=Nachdem er zwei Jahre mit seiner Mutter Nico an Bord eines engen Raumschiffs gelebt hat, träumt Jakob davon, endlich nach Hause zurückzukehren und seine Teenagerjahre nachzuholen. Doch als sie sich der Erde nähern, erhalten die beiden Nachricht vom Ausbruch eines tödlichen Virus, das besonders Jakob in Gefahr bringen könnte. Mit der Ungewissheit seiner Rückkehr stellt sich eine noch entscheidendere Frage: Ist der Junge reif genug, um selbst über sein Schicksal zu entscheiden?||Bei der Verleihung der 49. Student Academy Awards in Los Angeles erhielt Almost Home den "Studenten-Oscar" in Gold in der Kategorie "Narrativ".||[16:9] [SUB]   [PDC 15.10. 00:55]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={5B4E1A54-F237-4312-B4EF-D9577626AD58}
+
+[Stats]
+Errors=0
+Size=1,86 GB (1997328732 bytes)
+Avr. Datarate=0,902 MB/s
+Device=Tvheadend:9983 20d48b009f 6
+

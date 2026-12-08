@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Invisible Sue</title>
+  <originaltitle>Invisible Sue</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.500000</value>
+      <votes>514</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.400000</value>
+      <votes>45</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Die clevere Sue liebt Superheldencomics. Als sie ihre Mutter Maria, eine Wissenschaftlerin, in ihrem Labor besucht, passiert ein Unfall. Sue stellt fest, dass sie sich fortan - wie die Helden aus ihren Comics - unsichtbar machen kann. Ein cooler Spaß, finden auch Tüftlerin Kaya, genannt App, und der neue Schulkamerad Tobi. Doch als Maria entführt wird, heißt es für Sue ihre neue Fähigkeit im Ernstfall zu nutzen. Die drei Kinder schließen sich zu den Fantastischen Drei zusammen und versuchen Maria auf eigene Faust zu retten.</plot>
+  <tagline>Plötzlich unsichtbar</tagline>
+  <runtime>86</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/gVYjXhvnWljimJsO5EYiZHRcsvV.jpg">https://image.tmdb.org/t/p/original/gVYjXhvnWljimJsO5EYiZHRcsvV.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/A24T5yPJL9pGNEOLmm5gonB8Qm4.jpg">https://image.tmdb.org/t/p/original/A24T5yPJL9pGNEOLmm5gonB8Qm4.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/gxr1MJF6BNLzVojtVjaGRWvfLEp.jpg">https://image.tmdb.org/t/p/original/gxr1MJF6BNLzVojtVjaGRWvfLEp.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/sTibdl3hAoCsxgzmtQZS0mvxKMx.jpg">https://image.tmdb.org/t/p/original/sTibdl3hAoCsxgzmtQZS0mvxKMx.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/8Zzp6QQDxWt367YE88ilZAcO7MH.jpg">https://image.tmdb.org/t/p/original/8Zzp6QQDxWt367YE88ilZAcO7MH.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/nldWwjQo9p6aZg1umzhOnXjlo0A.jpg">https://image.tmdb.org/t/p/original/nldWwjQo9p6aZg1umzhOnXjlo0A.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/f62hmD34TvffRBuoyWp2MbPH5qn.jpg">https://image.tmdb.org/t/p/original/f62hmD34TvffRBuoyWp2MbPH5qn.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/1bHp2hFAlYhBhN3PGYhFcIj9mpq.jpg">https://image.tmdb.org/t/p/original/1bHp2hFAlYhBhN3PGYhFcIj9mpq.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/jrOPKBwyUhkiZg3ZnxRHKaHZW2x.jpg">https://image.tmdb.org/t/p/original/jrOPKBwyUhkiZg3ZnxRHKaHZW2x.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 6</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt7689532</id>
+  <uniqueid type="imdb" default="true">tt7689532</uniqueid>
+  <uniqueid type="tmdb">581599</uniqueid>
+  <genre>Abenteuer</genre>
+  <genre>Fantasy</genre>
+  <country>Germany</country>
+  <credits>Markus Dietrich</credits>
+  <director>Markus Dietrich</director>
+  <premiered>2019-10-31</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Ostlicht Filmproduktion</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=1dcVo0PB7zM</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5184</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Ruby M. Lichtenberg</name>
+    <role>Sue Hartmann</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/zbMOQo2wuFCEoaBC8in1jaMbfL2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anna Shirin Habedank</name>
+    <role>Kaya 'App' Wells</role>
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMDQ4MmI5OWMtOTI4OC00ODhjLTk2ZTAtMmEwMDhlOWM5NzQ5XkEyXkFqcGdeQXVyOTYxNzM2MTc@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lui Eckhardt</name>
+    <role>Tobi Grimm</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/nVj78OivpkfLkStOy98xAI3KCop.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Victoria Mayer</name>
+    <role>Maria Hartmann</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/gzczae0XiE2d6D13FMtM6xO0ar7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Luc Schiltz</name>
+    <role>Christoph Hartmann</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/zSS5kUvwPazxfhSo2GLLRoIZmwl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jeanne Werner</name>
+    <role>Lenia Romanowa</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/A2n2e3wrdaCErKCS9MlaMbcVi6m.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-06-30 13:43:09</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,169 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Anna und ihr Untermieter: Wenn du träumst von der Liebe</title>
+  <originaltitle>Anna und ihr Untermieter: Wenn du träumst von der Liebe</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.400000</value>
+      <votes>7</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>0.000000</value>
+      <votes>0</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Anna and her lodger, Mr. Kurtz, have come to terms with each other in their shared flat. But both Mr. Kurtz's planned conversion of the cosy four walls into a smart home and Anna's feelings for a new acquaintance shake up their life together.</plot>
+  <tagline />
+  <runtime>88</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/4yimEFjA7tAEct98RtLeJYnOfuZ.jpg">https://image.tmdb.org/t/p/original/4yimEFjA7tAEct98RtLeJYnOfuZ.jpg</thumb>
+  <fanart />
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>1313529</id>
+  <uniqueid type="imdb">tt29414645</uniqueid>
+  <uniqueid type="tmdb" default="true">1313529</uniqueid>
+  <genre>Komödie</genre>
+  <country>Germany</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Martin Rauhaus</credits>
+  <director>Dagmar Seume</director>
+  <premiered>2023-11-03</premiered>
+  <year>2023</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Degeto Film</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5312</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>8</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Katerina Jacob</name>
+    <role>Karin Welsendorf</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/r4ZGhhPerKFn0VtOhia9WjLviD0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ernst Stötzner</name>
+    <role>Werner Kurtz</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/zZ7oEIbgoonsDIYuTxZ4HK2weJY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Richy Müller</name>
+    <role>Godehard Wendling</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/69W9VO478asbTZJrhqOfHddyunF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Katharina Schlothauer</name>
+    <role>Karin Welsendorf</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/iXphjrYTdi6U3BvEfxmGUl11Ebr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hannes Hellmann</name>
+    <role>Günter Kurtz</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/y9tEzBMQJb8wiP1YAmHoGtCPSib.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Max Herbrechter</name>
+    <role>Klaus Schneider</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/2382bAd6P62X1YRBlgXxB9RF2nq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Murali Perumal</name>
+    <role>Jeff</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/43qAv6ZB48UUr2lBlRQ7IlCjS0J.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nadja Becker</name>
+    <role>Bianca Lehnert</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/pvYJDhcPskRTuxWzek6xAOSPBG7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Katerina Medvedeva</name>
+    <role>Sorana</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/2QV5o6dxD4C3YjZmIhHNpwCDHfB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dunja Dogmani</name>
+    <role>Arjuna Gopalavindram</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Maxime Diemer</name>
+    <role>Nele Welsendorf</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mark Oliver Bögel</name>
+    <role>Herr Schubert</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Matthias van den Berg</name>
+    <role>Pförtner</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/1cApGqdauVBRWxbwXlOJYQ0gSKO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Simon Awiszio</name>
+    <role>Polizist</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Cecil von Renner</name>
+    <role>Maik Wieland</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/pKyhCiss7BK4RQ3PaxamIUFYQrC.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2024-07-13 10:38:26</dateadded>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

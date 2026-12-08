@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Freistatt</title>
+  <originaltitle>Freistatt</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.200000</value>
+      <votes>1298</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.300000</value>
+      <votes>40</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>A young free-minded German 14 year old boy in a northern Lower Saxony province town is in love with his mother. His stepfather identifies him as a competitor, and has him brought to a ...</outline>
+  <plot>Sommer, 1968: Während die Studenten rebellieren und nach Freiheit streben, wird der 14-jährige Wolfgang von seinem Stiefvater in die abgelegene Fürsorgeanstalt Freistatt, ein Heim für Schwererziehbare, abgeschoben. Dort scheint die Zeit stehengeblieben zu sein: Verschlossene Türen, vergitterte Fenster und militärischer Drill sind allgegenwärtig. Doch für Wolfgang ist klar: Seine Sehnsucht nach Freiheit wird er so schnell nicht aufgeben. * Der Film beruht auf wahren Begebenheiten und verleiht den unzähligen Kindern eine Stimme, die in Freistatt und ähnlichen Einrichtungen seelisch und körperlich misshandelt wurden.</plot>
+  <tagline />
+  <runtime>97</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/fSyAmVOVOit6PYo0A3emPzOTYRG.jpg">http://image.tmdb.org/t/p/original/fSyAmVOVOit6PYo0A3emPzOTYRG.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/dPkvyAESIHuI4hBTepcmM5X9U9v.jpg">http://image.tmdb.org/t/p/original/dPkvyAESIHuI4hBTepcmM5X9U9v.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BYWM4MTEzYTktNmRkOC00NTdhLWJhZjgtNGFlMzdmNjNjOGU3XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg</thumb>
+  <mpaa>Rated 12</mpaa>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/bqYBlzidXG5wkCn9KCceMooNexT.jpg">https://image.tmdb.org/t/p/original/bqYBlzidXG5wkCn9KCceMooNexT.jpg</thumb>
+  </fanart>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt3127698</id>
+  <uniqueid type="imdb" default="true">tt3127698</uniqueid>
+  <uniqueid type="tmdb">315196</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <tag>based on a true story</tag>
+  <tag>parent child relationship</tag>
+  <tag>coming of age</tag>
+  <tag>step father</tag>
+  <tag>incest overtones</tag>
+  <tag>1960s</tag>
+  <tag>school for delinquent boys</tag>
+  <tag>borstal</tag>
+  <tag>youth correctional facility</tag>
+  <credits>Nicole Armbruster</credits>
+  <credits>Marc Brummund</credits>
+  <director>Marc Brummund</director>
+  <premiered>2015-06-18</premiered>
+  <year>2015</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Zum Goldenen Lamm Filmproduktion</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=b72pSA7aGyY</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5878</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>mul</language>
+        <channels>6</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Louis Hofmann</name>
+    <role>Wolfgang</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/m3Mo38afbKmy9EOsfmUagvTFM9q.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stephan Grossmann</name>
+    <role>Bruder Wilde</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BOGNkMWY1N2UtMGViOS00YTUxLTk2OGMtZjdlMjQ4M2I2M2Y4XkEyXkFqcGdeQXVyNDE4MDU5OTE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Max Riemelt</name>
+    <role />
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/y3w5MgRPOD9M1gsBcbmylNAOi4F.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Katharina Lorenz</name>
+    <role />
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/et4tyP1DDU0WAeRaBc0N3YACoYb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Langston Uibel</name>
+    <role>Anton</role>
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMWQ0OWZkYWYtNzk0NS00NjlkLWEwOTgtODRjOTMwNmYyMDQ3XkEyXkFqcGdeQXVyMjk1MTEwMjY@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Enno Trebs</name>
+    <role />
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/eqMYiGPl2te8OnMNOdxyQKa3zMS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anna Bullard</name>
+    <role>Angelika</role>
+    <order>6</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNzdkMWQ0YWEtNmVlOS00MTg0LTg5OGUtNjdkOWIwMTY3MzEwXkEyXkFqcGdeQXVyMjA5MzE2NzU@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Megan Gay</name>
+    <role />
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/rXC7S4SINcpbwboIxxvegdcmXtt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alexander Held</name>
+    <role />
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/6Cv257bpembDgswcSTwXg1AWnaI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Uwe Bohm</name>
+    <role />
+    <order>13</order>
+    <thumb>http://image.tmdb.org/t/p/original/48ELPDv1dwGZIASj1TpBOhEPimo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Justus Rosenkranz</name>
+    <role />
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ole Joensson</name>
+    <role />
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Hans-Peter Korff</name>
+    <role />
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/55s5KhehFMSRDB1X5jIIcxuzqKl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hendrik von Bültzingslöwen</name>
+    <role />
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/eedYttz3kyZBjanPU4JQLGqJprJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Katharina Schütz</name>
+    <role />
+    <order>22</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2018-08-20 14:58:32</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

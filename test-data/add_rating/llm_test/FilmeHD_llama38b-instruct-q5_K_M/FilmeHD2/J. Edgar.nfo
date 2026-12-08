@@ -1,0 +1,477 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>J. Edgar</title>
+  <originaltitle>J. Edgar</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.500000</value>
+      <votes>126167</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.200000</value>
+      <votes>1933</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>J. Edgar Hoover ist ein schwieriger Charakter, der in seiner 50 Jahre währenden Karriere einerseits als Musterbild für Gesetzessinn und Moralität gilt, anderseits kontrollsüchtig, egozentrisch, erpresserisch und rassistisch ist. Er revolutioniert die kriminalistische Spurensicherung, sammelt zugleich ein geheimes Aktenarsenal an, mit dem er die mächtigsten Politiker erpresste. Sein Assistenzdirektor Clyde Tolson ist ihm tief ergeben, doch Hoover unterdrückt seine homosexuellen Neigungen.</plot>
+  <tagline>Der mächtigste Mann der Welt.</tagline>
+  <runtime>128</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/hWHFPhGvCvfHbZCxJSR3n6GsXIf.jpg">https://image.tmdb.org/t/p/original/hWHFPhGvCvfHbZCxJSR3n6GsXIf.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/suUYlD0b0zagjMoHkclfi3BffAV.jpg">https://image.tmdb.org/t/p/original/suUYlD0b0zagjMoHkclfi3BffAV.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/r4DIx2F0lRlMPNeKQXz9VE5mLAQ.jpg">https://image.tmdb.org/t/p/original/r4DIx2F0lRlMPNeKQXz9VE5mLAQ.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/boy5SdnoMg8mi37AZKaNTG9sYJd.jpg">https://image.tmdb.org/t/p/original/boy5SdnoMg8mi37AZKaNTG9sYJd.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/kkEBw8DvJXSsBvP4xhKYNfqZi7f.jpg">https://image.tmdb.org/t/p/original/kkEBw8DvJXSsBvP4xhKYNfqZi7f.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/fcUuxpfpoXd9TvC9pdpL6tWPe1R.jpg">https://image.tmdb.org/t/p/original/fcUuxpfpoXd9TvC9pdpL6tWPe1R.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/2qM3DsUILkozVy61eN0w7J64GOm.jpg">https://image.tmdb.org/t/p/original/2qM3DsUILkozVy61eN0w7J64GOm.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/sl7VRkF2bMGUBShAHgkWzTeOFlW.jpg">https://image.tmdb.org/t/p/original/sl7VRkF2bMGUBShAHgkWzTeOFlW.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/m73VQrHljpvACDgVbALo9UCbL5C.jpg">https://image.tmdb.org/t/p/original/m73VQrHljpvACDgVbALo9UCbL5C.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/abLepE3HlrtkPByZbKQ45Zb3Z3C.jpg">https://image.tmdb.org/t/p/original/abLepE3HlrtkPByZbKQ45Zb3Z3C.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/u98Gea8MHBu25Cc9cgG7Xv2m2ck.jpg">https://image.tmdb.org/t/p/original/u98Gea8MHBu25Cc9cgG7Xv2m2ck.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1616195</id>
+  <uniqueid type="imdb" default="true">tt1616195</uniqueid>
+  <uniqueid type="tmdb">88794</uniqueid>
+  <genre>Drama</genre>
+  <genre>Krimi</genre>
+  <genre>Historie</genre>
+  <country>United States of America</country>
+  <credits>Dustin Lance Black</credits>
+  <director>Clint Eastwood</director>
+  <premiered>2011-11-09</premiered>
+  <year>2011</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Imagine Entertainment</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=J6JKComVMig</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>7710</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Leonardo DiCaprio</name>
+    <role>John Edgar Hoover</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Naomi Watts</name>
+    <role>Helen Gandy</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/5s6UE6VjYx5TBDvyFk4vfOdS9GR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Armie Hammer</name>
+    <role>Clyde Tolson</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/dacZbbnheEhejYbkDgz7WhhSBJp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Josh Lucas</name>
+    <role>Charles Lindbergh</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/aHYyysVwQ7D0iYLjlUgiknBQGwW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Josh Hamilton</name>
+    <role>Robert Irwin</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/1TdB6DTRkFJgurWeXtJIOHtMOw7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Judi Dench</name>
+    <role>Anna Marie Hoover</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/1KqI8VYcbawaQYf0eIfajXqXTIn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Geoff Pierson</name>
+    <role>Mitchell Palmer</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/vIhxKBwqV19CwHdPuycmkchYOba.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gunner Wright</name>
+    <role>Dwight Eisenhower</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/b61iQAcvqxzEu866MZkn7C2buya.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dermot Mulroney</name>
+    <role>Colonel Schwarzkopf</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/5gJszOF45KMPB5tmAbKdK0qgQBx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kaitlyn Dever</name>
+    <role>Palmer's Daughter</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/np5rBCFRdeS1sXePL8uY09ktoC4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Adam Driver</name>
+    <role>Walter Lyle</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/fsbGQ1eZFgdsG1XnKlhNSvHsiGo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ed Westwick</name>
+    <role>Agent Smith</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/1IfkKI3zxASJSrlMpnlEPpofacD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jessica Hecht</name>
+    <role>Emma Goldman</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/5JVd1ZLnhdZVFInDy8Zut9M1M5C.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Denis O'Hare</name>
+    <role>Albert Osborne</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/6NlYnzkp8QMfADWRNYNj6xAWes4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lea Thompson</name>
+    <role>Lela Rogers</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/85E9NTEfkRdUdK4kTrrnk5of25w.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Damon Herriman</name>
+    <role>Bruno Hauptmann</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/6Wb5q2nua0JGJRdtZLRBon6uAua.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sadie Calvano</name>
+    <role>Edgar's Niece</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/5yJ3kG30CFTVdo7qlt4IlO7Z0Ci.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Amanda Schull</name>
+    <role>Anita Colby</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/uXcKWYCGoDJilx3fCYBkUBSuQ2k.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Roberta Bassin</name>
+    <role>Roosevelt's Secretary</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Emily Alyn Lind</name>
+    <role>Shirley Temple</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/clCrzVr5SzWWohYaTC1VABnBvFd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Barbara Keegan</name>
+    <role>Bombing Witness</role>
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/6dbEmCiDXHROGzmRMzgiAruBWwE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gerald Downey</name>
+    <role>FBI Agent</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/8yCC7RJc02xoyff3s0Jd4J9KqAR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jeffrey Donovan</name>
+    <role>Robert Kennedy</role>
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/wlDXfXpu6Uz32LUmbFzU8QPDoQH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Geoff Stults</name>
+    <role>Raymond Caffrey</role>
+    <order>23</order>
+    <thumb>https://image.tmdb.org/t/p/original/815Unu0MUnwsmeAbjR2qNh9toSU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thomas Langston</name>
+    <role>Young Boy</role>
+    <order>24</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lea Coco</name>
+    <role>Agent Sisk</role>
+    <order>25</order>
+    <thumb>https://image.tmdb.org/t/p/original/3oKT7YA487mGALbFXUqys6bfVqj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Aaron Lazar</name>
+    <role>Prosecutor Wilentz</role>
+    <order>26</order>
+    <thumb>https://image.tmdb.org/t/p/original/yWdPAR3SihD6FjZelNLEeWLLE3e.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Cheryl Lawson</name>
+    <role>Palmer's Wife</role>
+    <order>27</order>
+    <thumb>https://image.tmdb.org/t/p/original/ogZLCulgn3ErV3sTyi4lPwxDJrD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Brady Matthews</name>
+    <role>Inspector</role>
+    <order>28</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>David A. Cooper</name>
+    <role>Franklin Roosevelt</role>
+    <order>29</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kelly Lester</name>
+    <role>Head Secretary</role>
+    <order>30</order>
+    <thumb>https://image.tmdb.org/t/p/original/3tqcGESzkBsoYNuV8olBxfroSs3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jack Donner</name>
+    <role>Edgar's Father</role>
+    <order>31</order>
+    <thumb>https://image.tmdb.org/t/p/original/A0J82LZUwwME6cFsVeeYpo5SSqu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dylan Burns</name>
+    <role>Hoover as a Child</role>
+    <order>32</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jack Axelrod</name>
+    <role>Caminetti</role>
+    <order>33</order>
+    <thumb>https://image.tmdb.org/t/p/original/AmwJoLaeWV1wk6whuVaqVyK3oM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael James Faradie</name>
+    <role>Bureau Agent (1919)</role>
+    <order>34</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Josh Stamberg</name>
+    <role>Agent Stokes</role>
+    <order>35</order>
+    <thumb>https://image.tmdb.org/t/p/original/h3WKQr0771BfvrDWpqxOVUlZCOm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christian Clemenson</name>
+    <role>Inspector Schell</role>
+    <order>36</order>
+    <thumb>https://image.tmdb.org/t/p/original/v8SCbTWKBPil2N5YqTy5EmCI4Wp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Billy Smith</name>
+    <role>Secret Service Officer</role>
+    <order>37</order>
+    <thumb>https://image.tmdb.org/t/p/original/uzFxV2l3ODxfknHhIAgvLf0ihH6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ken Howard</name>
+    <role>Harlan Fiske Stone</role>
+    <order>38</order>
+    <thumb>https://image.tmdb.org/t/p/original/fscTtY1JYJSxQdwk7ybtTtWTKiN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zach Grenier</name>
+    <role>John Condon</role>
+    <order>39</order>
+    <thumb>https://image.tmdb.org/t/p/original/fSyQKZO39sUsqY283GXiScOg3Hi.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Johnny Cicco</name>
+    <role>Young Agent</role>
+    <order>40</order>
+    <thumb>https://image.tmdb.org/t/p/original/ooEiY9wZcT8tXKR1KmBtDnRqDwk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Steve Monroe</name>
+    <role>Restaurant Host</role>
+    <order>41</order>
+    <thumb>https://image.tmdb.org/t/p/original/y9HJvzY0ONMDDeTQiHSWGWSHNr4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stephen Root</name>
+    <role>Arthur Koehler</role>
+    <order>42</order>
+    <thumb>https://image.tmdb.org/t/p/original/ihcP1Bbnj9QkC9tEoDA4IkmV2tX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gary Werntz</name>
+    <role>Attorney General</role>
+    <order>43</order>
+    <thumb>https://image.tmdb.org/t/p/original/cf5PEMrCfNOVRGWTgT26wEMqhkS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Clennon</name>
+    <role>Senator Friendly</role>
+    <order>44</order>
+    <thumb>https://image.tmdb.org/t/p/original/1N4KuiRXoX5fAJu9vHpiPOJRGLG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael O'Neill</name>
+    <role>Senator McKellar</role>
+    <order>45</order>
+    <thumb>https://image.tmdb.org/t/p/original/u9Ejl9iS4ZJ36Y653UCe8huLaOn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eric Larkin</name>
+    <role>Fred Hunter</role>
+    <order>46</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Eric Frentzel</name>
+    <role>William Mahan</role>
+    <order>47</order>
+    <thumb>https://image.tmdb.org/t/p/original/cXXPx5NNCYrUWXzSSEknqJpGmap.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kyle Eastwood</name>
+    <role>Stork Club Band</role>
+    <order>48</order>
+    <thumb>https://image.tmdb.org/t/p/original/no2TuwiRS6tgcpg61wGS4ndttFn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gregory Hoyt</name>
+    <role>Agent One</role>
+    <order>49</order>
+    <thumb>https://image.tmdb.org/t/p/original/rR2YBdTfJyFA3Ix7XWReLTQ5Fw3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jenny Phagan</name>
+    <role>Baker's Wife</role>
+    <order>50</order>
+    <thumb>https://image.tmdb.org/t/p/original/pztGuvHcXrUHD8OlVlKNi458kkT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Chris Caputo</name>
+    <role>Bronx Baker</role>
+    <order>51</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Shannon McClain Robertson</name>
+    <role>African American Woman (as Shannon McClain)</role>
+    <order>52</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Leslie Augustine</name>
+    <role>Lindbergh Nanny (uncredited)</role>
+    <order>53</order>
+    <thumb>https://image.tmdb.org/t/p/original/8t0G5jECM6QZxPTz5LiRvFk93Yt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Fileena Bahris</name>
+    <role>Starlet (uncredited)</role>
+    <order>54</order>
+    <thumb>https://image.tmdb.org/t/p/original/sxbHLlfBpu3k10rbkbDETQN2I5p.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emily Banks</name>
+    <role>Radical Citizen (uncredited</role>
+    <order>55</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jennipher Foster</name>
+    <role>Lucille Ball (uncredited)</role>
+    <order>56</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Belinda Gosbee</name>
+    <role>Gangster's Moll (uncredited)</role>
+    <order>57</order>
+    <thumb>https://image.tmdb.org/t/p/original/xo0j4qhNCeBfxfaY0Q89XJUFqI9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Elizabeth Karr</name>
+    <role>Secretary (uncredited)</role>
+    <order>58</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Martin Luther King Jr.</name>
+    <role>Self (archive footage) (uncredited)</role>
+    <order>59</order>
+    <thumb>https://image.tmdb.org/t/p/original/5AYILU60HVNMWmhDEhFtnJVv31O.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lindsay Lucas-Bartlett</name>
+    <role>Hollywood Starlet (uncredited)</role>
+    <order>60</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Pat Nixon</name>
+    <role>Self (archive footage) (uncredited)</role>
+    <order>61</order>
+    <thumb>https://image.tmdb.org/t/p/original/55hOiJiSNqu9G0i8UMNMdcxz82g.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Richard Nixon</name>
+    <role>Self (archive footage) (uncredited)</role>
+    <order>62</order>
+    <thumb>https://image.tmdb.org/t/p/original/uCJeC6LXnv3KVA1YUNTpBh8uAhC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jamie Noel</name>
+    <role>Racetrack Gambler (uncredited)</role>
+    <order>63</order>
+    <thumb>https://image.tmdb.org/t/p/original/qC9zxvSc9IUnHKBKZeyOQRFkBtt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Miles Fisher</name>
+    <role>Agent Garrison</role>
+    <order>64</order>
+    <thumb>https://image.tmdb.org/t/p/original/mqH1ymCE7dXU6YZQgBI9kpx8JLR.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-11-22 22:28:29</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:31:30</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

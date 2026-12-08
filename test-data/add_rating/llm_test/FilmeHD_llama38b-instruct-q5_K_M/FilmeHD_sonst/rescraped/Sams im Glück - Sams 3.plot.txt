@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:32:30 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Eigentlich könnten die Taschenbiers ein ganz zufriedenes Leben führen – wäre da nicht der seltsame Umstand, dass man, wenn man 10 Jahre ein Sams bei sich beherbergt, selbst langsam aber stetig zu einem Sams wird. Und genau das geschieht mit Herrn Taschenbier. Seine immer wiederkehrenden Verwandlungen sieht man ihm von außen nicht an. Aber sein Verhalten ändert sich umso mehr: Er ist genauso verfressen, aufgekratzt und vorlaut wie unser Sams. Aber wenn er sich wieder zurückverwandelt, kann er sich an nichts mehr erinnern. Und was nur wir wissen: Wenn das Sams bei den Taschenbiers bleibt, dann wird diese Verwandlung so lange voranschreiten, bis Herr Taschenbier selbst vollständig zu einem Sams geworden ist!
+______
+
+TXT:
+das sams lebt nun schon zehn jahre bei familie taschenbier. es schlägt alle warnungen des übersams in den wind, dass sich laut sams-regel 418 nun seltsame dinge ereignen werden. und es passiert: herr taschenbier verwandelt sich schubweise in ein sams. aber er kann sich einfach an nichts erinnern, was er dann anstellt. er will seinen job beim schirmfabrikanten oberstein kündigen und sich mit seiner vollautomatischen regenschirmfabrikationsmaschine selbstständig machen.||im gespräch mit seinem chef verwandelt er sich in ein sams und stellt seinem chef ein ultimatum: entweder oberstein beteiligt sich bei taschenbiers neuer firma oder die beiden sind konkurrenten. nachdem der "samsige" taschenbier einen stadtbus gekapert hat, endet die verwandlung. in der nächsten nacht verwandelt er sich aber wieder und plündert den kühlschrank. der verdacht fällt natürlich auf das echte sams. ...|hd-produktion||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:14.0000
+txt_year:None
+nfo_year: 2012
+file_type: txt
+recognized_meta_line: Sams 3
+meta_line_present: True
+meta_line_contains_year: False
+recognized_txt_countries_canonical:None

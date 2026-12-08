@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:36 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Paula, Frau eines umtriebigen Immobilienmaklers, will nach dem überraschenden Tod ihrer Schwester deren verwaister Tochter Maggie dabei helfen, einen verschuldeten Gasthof zu sanieren. Dabei kommt sie ihrem eigenen Mann in die Quere, der das Objekt hinter ihrem Rücken gemeinsam mit seiner jungen Geliebten an eine Investorengruppe verschachern will.
+______
+
+TXT:
+die scheinbar glücklich verheiratete frau eines umtriebigen immobilienmaklers will nach dem überraschenden tod ihrer schwester deren verwaister tochter dabei helfen, einen verschuldeten gasthof zu sanieren. dabei kommt sie ihrem eigenen mann in die quere, der das objekt hinter ihrem rücken gemeinsam mit seiner jungen geliebten an eine investorengruppe verschachern will.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.3846
+txt_year: 2000
+nfo_year: 2001
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2000
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Dunkel, fast Nacht</title>
+  <originaltitle>Ciemno, prawie noc</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.600000</value>
+      <votes>668</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>3.941000</value>
+      <votes>34</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Als die Stadt Walbrzych eine Reihe von mysteriösen Kindesentführungen erlebt, taucht die Journalistin Alicja Tabor auf. Nach Jahren der Abwesenheit kehrt die hartnäckige Reporterin nach Hause zurück, um die Familien der vermissten Kinder zu treffen und ein Geheimnis zu lösen, das selbst die Polizei verwirrt. Während ihrer eigenmächtigen Ermittlungen, nimmt Alicja ganz unerwartet eine Spur von dramatischen Ereignissen auf, die Jahrzehnte zuvor begann. Auf der Suche nach der Wahrheit sieht sich die Journalistin einer neuen Bedrohung ausgesetzt. Zudem lassen sie die schockierenden Geschehnisse aus ihrer eigenen Kindheit, vor denen sie ihr gesamtes Erwachsenenleben geflohen war, nicht los. Im Laufe der Geschichte verbinden die düsteren Vorfälle alles miteinander: das Verschwinden der Kinder, die kriegsbefleckte Vergangenheit, die Legende von einem verlorenen Schatz und sogar Alicjas Schicksal.</plot>
+  <tagline />
+  <runtime>114</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/eMFNQWVHfHI6tvcikG5K7gxUFib.jpg">https://image.tmdb.org/t/p/original/eMFNQWVHfHI6tvcikG5K7gxUFib.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ayNQIrEDAbubx4DgvqVcFdmSEiX.jpg">https://image.tmdb.org/t/p/original/ayNQIrEDAbubx4DgvqVcFdmSEiX.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/zVZqIZjOGMGQWuxNIqRzlbPMiLN.jpg">https://image.tmdb.org/t/p/original/zVZqIZjOGMGQWuxNIqRzlbPMiLN.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/eTy3o7M5NDd4LalY4Q1TCwoO3c2.jpg">https://image.tmdb.org/t/p/original/eTy3o7M5NDd4LalY4Q1TCwoO3c2.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/f5EzA8oiwy0W4zxpWtULTCiCQlr.jpg">https://image.tmdb.org/t/p/original/f5EzA8oiwy0W4zxpWtULTCiCQlr.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt7790894</id>
+  <uniqueid type="imdb" default="true">tt7790894</uniqueid>
+  <uniqueid type="tmdb">573858</uniqueid>
+  <genre>Thriller</genre>
+  <country>Poland</country>
+  <credits>Borys Lankosz</credits>
+  <credits>Magdalena Lankosz</credits>
+  <director>Borys Lankosz</director>
+  <premiered>2019-03-22</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Aurum Film</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=GI9Sz5d8XT4</trailer>
+  <actor>
+    <name>Magdalena Cielecka</name>
+    <role>Alicja Tabor</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/5lL9yMqYrUAnoi8Twq782YDbL7P.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marcin Dorociński</name>
+    <role>Marcin Schwartz</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/u1UL7rvC3ZJJvHOk31jk212QTXz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dawid Ogrodnik</name>
+    <role>Mareczek</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/7wo7wVjq5S1enCMiTIGyG3tit0Q.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dorota Kolak</name>
+    <role>Maria Waszkiewicz</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/qKkVO7nMB47DrY3hae7CcQxrDHm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Aleksandra Konieczna</name>
+    <role>Babcyjka</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/t8saVN6kIv2ivUidXcdre7JzElQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jerzy Trela</name>
+    <role>Albert</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/rem3V2py3o6eaaR4KQTvClVKX6n.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eliza Rycembel</name>
+    <role>Ewa 17 years</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/gADocFPKyc8PmGw8cuc9S3vmBhg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Piotr Fronczewski</name>
+    <role>Marian Waszkiewicz</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/np0Fh5T3GihYKWiJeusfLvf9UVp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Roma Gąsiorowska</name>
+    <role>Mizera</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/j7Zl0eo2NPzsZh0oZBv0nTN0ZR2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Piotr Żurawski</name>
+    <role>Albert</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/xGIgeJ49iNgVXBA0aZiHsGzVr03.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anja Rubik</name>
+    <role />
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/f8or402OLaMlBUzMredaNDXZHDj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rafał Maćkowiak</name>
+    <role>Paweł Kupczyk</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/1U3F59N8lgdO18CtoZgHp7EKosr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Modest Ruciński</name>
+    <role />
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/1icpR6SwlW02KQfbVOeAtGQoalb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Antonina Litwiniak</name>
+    <role>Alicja Tabor 8 years</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/fWJ5Jc2oV6lgBbLH7uQKOUsk4FY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Krystyna Tkacz</name>
+    <role>Socha</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/vwgPkWqk5FzxqpS5cKzaECp5dCP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Agata Buzek</name>
+    <role>Anna Lipiec</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/5hDbyoCdPKyA2fmw17wYfjWxR2y.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-10-18 00:59:11</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

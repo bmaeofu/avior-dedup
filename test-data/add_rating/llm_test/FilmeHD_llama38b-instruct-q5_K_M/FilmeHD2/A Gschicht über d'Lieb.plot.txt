@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:58 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Sankt Peter, ein kleines Dorf im Baden-Württemberg in den frühen 1950er Jahren. Gregor und Maria sind Geschwister und die Kinder des Bacherbauern. Ihr Vater geht davon aus, dass Gregor, sein einziger Sohn, einmal den Hof übernimmt. Doch der hat einen anderen Traum: Er will an der künftig am Dorf vorbeiführenden Bundesstraße eine Tankstelle errichten. Dazu braucht er aber die finanzielle Hilfe des Vaters. Schließlich lenkt der Vater ein: Er ist bereit, seinen Sohn zu unterstützen, wenn Maria bald heiratet und so für eine ordentliche Fortführung des Familienhofs sorgt. Doch beide verknüpft ein besonderes Band.
+______
+
+TXT:
+sankt peter, ein kleines dorf im baden-württemberg der frühen 1950er jahre. gregor und maria sind geschwister und die kinder des bacherbauern. ihr vater geht davon aus, dass gregor, sein einziger sohn, einmal den hof übernimmt. doch der hat einen anderen traum: er will an der künftig am dorf vorbeiführenden bundesstraße eine tankstelle errichten. dazu braucht er aber die finanzielle hilfe des vaters. schließlich lenkt der vater ein: er ist bereit, seinen sohn zu unterstützen, wenn maria bald heiratet und so für eine ordentliche fortführung des familienhofs sorgt. doch beide verknüpft ein besonderes band.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.9651
+txt_year: 2018
+nfo_year: 2019
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2018
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

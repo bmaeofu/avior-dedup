@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Shana: The Wolf's Music</title>
+  <originaltitle>Shana: The Wolf's Music</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.400000</value>
+      <votes>80</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.500000</value>
+      <votes>3</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Ein Lehrerin entdeckt die versteckten Talente von Shana, die wunderbar Geige spielen kann. Als Shana sich auf eine spirituelle Reise begibt, freundet sie sich mit einem Wolf an, der sie führt und ihr den Weg zu ihren Vorfahren weist, inklusive ihrer Mutter. So kann sie endlich mit dem Tod ihrer Mutter Frieden schließen und so findet Shana eine einzigartige Weise, sich auf musikalischem Wege auszudrücken, was ihr eine Karriere als Violinistin ebnet.</plot>
+  <tagline>A First Nations girl, a wolf and a violin – and the magic of music.</tagline>
+  <runtime>92</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/1O1aU8DpVYWcFyg1lbBjtO89ud0.jpg">http://image.tmdb.org/t/p/original/1O1aU8DpVYWcFyg1lbBjtO89ud0.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/1gWYvVHv1v87dpejzZI2hPfZil7.jpg">http://image.tmdb.org/t/p/original/1gWYvVHv1v87dpejzZI2hPfZil7.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/1O1aU8DpVYWcFyg1lbBjtO89ud0.jpg">http://image.tmdb.org/t/p/original/1O1aU8DpVYWcFyg1lbBjtO89ud0.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/1gWYvVHv1v87dpejzZI2hPfZil7.jpg">http://image.tmdb.org/t/p/original/1gWYvVHv1v87dpejzZI2hPfZil7.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/eKaNQvFy9zDyYpWdF2oeztfWXTq.jpg">http://image.tmdb.org/t/p/original/eKaNQvFy9zDyYpWdF2oeztfWXTq.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/cwQsN9cyIRToTZ4l4rYTZfKsDgc.jpg">http://image.tmdb.org/t/p/original/cwQsN9cyIRToTZ4l4rYTZfKsDgc.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/cxATdAKTMSWAOeB6EZKsLJvuaD.jpg">http://image.tmdb.org/t/p/original/cxATdAKTMSWAOeB6EZKsLJvuaD.jpg</thumb>
+  </fanart>
+  <mpaa>Rated</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt2390792</id>
+  <uniqueid type="imdb" default="true">tt2390792</uniqueid>
+  <uniqueid type="tmdb">300403</uniqueid>
+  <genre>Abenteuer</genre>
+  <genre>Drama</genre>
+  <genre>Musik</genre>
+  <country>Canada</country>
+  <credits>Nino Jacusso</credits>
+  <director>Nino Jacusso</director>
+  <premiered>2014-08-17</premiered>
+  <year>2014</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Really Real Films</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5520</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>ger</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Alana Aspinall</name>
+    <role>Mother</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marty Aspinall</name>
+    <role>Primordial Mother</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Delilah Dick</name>
+    <role>Teacher</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Vonnet Hall</name>
+    <role />
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sunshine O'Donovan</name>
+    <role>Shana</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marcel Shackely</name>
+    <role>Father</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2018-01-14 13:03:48</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

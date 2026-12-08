@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:35:20 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+While on a longer business trip, a wannabe poet urges his beautiful but more simple wife to answer his overly swollen love letters. With no idea how to respond she forwards the letters to a new young school teacher to use his answ...
+______
+
+TXT:
+viggi störteler, der unter dem pseudonym kurt von walde literarische produkte publiziert, muss für vier monate nach berlin reisen. aus diesem anlass plant er einen "briefwechsel zweier zeitgenossen: kurt - alwina". dafür schreibt er seiner frau gritli einen geschwollenen liebesbrief, den sie geistreich beantworten soll. weil sich die überforderte nicht anders zu helfen weiß, greift sie zu einer list: sie schreibt viggis brief ab, unterzeichnet mit ihrem namen und steckt ihn kommentarlos dem jungen dorflehrer wilhelm zu. der glaubt an eine romanze und antwortet prompt ...|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:14.0000
+txt_year:None
+nfo_year: 1942
+file_type: txt
+recognized_meta_line:None
+meta_line_present: False
+meta_line_contains_year: False
+recognized_txt_countries_canonical:None

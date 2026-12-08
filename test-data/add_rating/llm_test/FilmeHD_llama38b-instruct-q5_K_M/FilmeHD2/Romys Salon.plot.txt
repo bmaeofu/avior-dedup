@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:43 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Seit ihre Mutter so viel arbeitet, geht Romy (Vita Heijmen) nach der Schule zu ihrer Oma. Sie hilft ihr dann meist im Frisiersalon. Doch in letzter Zeit ist Oma Stine Rasmussen (Beppie Melissen) anders, sie vergisst vieles, spricht plötzlich Dänisch und erzählt immer wieder von ihrer Kindheit in Dänemark und vom Meer. Romy unterstützt ihre Oma, wo sie kann, damit keiner etwas merkt - bis zu dem Tag, an dem ihre Oma im Nachthemd im Salon steht. Oma Stine kommt in ein Pflegeheim. Ob es ihr dort wirklich gut geht? Bestimmt würde sie sich riesig freuen, wenn Romy noch einmal mit ihr an den Strand ihrer Kindheit fahren würde...
+______
+
+TXT:
+erzählt wird die geschichte der 9-jährigen romy und ihrer 69 jahre alten oma stine. romy lebt mit ihrer mutter margot in einer kleinen stadt in der nähe der deutsch-holländischen grenze. ihre eltern haben sich getrennt und da margot wenig zeit hat, sich um ihre tochter zu kümmern, muss romy jeden tag nach der schule zu ihrer oma, die einen friseursalon betreibt. ihre oma ist eine eher strenge, ordentliche und beherrschte frau und romy fühlt sich bei ihr nicht wirklich willkommen. doch dann ändert sich etwas. die beziehung zu ihrer großmutter wird besser, näher. bis der grund für die verhaltensänderung klar wird: stine hat alzheimer.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 2018
+nfo_year: 2020
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Niederlande/Deutschland 2018
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany, netherlands

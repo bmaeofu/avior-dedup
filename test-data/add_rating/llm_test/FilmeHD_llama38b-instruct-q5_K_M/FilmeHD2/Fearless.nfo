@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Huo yuanjia</title>
+  <originaltitle>Huo yuanjia</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.600000</value>
+      <votes>69953</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>A biography of Chinese Martial Arts Master Huo Yuanjia, who is the founder and spiritual guru of the Jin Wu Sports Federation.</outline>
+  <plot>Martial arts legend Huo Yuanjia became the most famous fighter in all of China at the turn of the 20th Century. Huo faced personal tragedy but ultimately fought his way out of darkness and into history, defining the true spirit of martial arts. His self-discovery, and the choices he made, inspired his nation. The son of a great fighter who did not wish for his child to follow in his footsteps, the bullied Huo Yuanjia resolves to teach himself how to fight - and win. Years of training enable him to ace match after match in his home region of Tianjin. But as his fame as a martial arts master grows, so does his pride. After an ill-advised fight leads to another master's death, members of Huo's family are slain in revenge. Grieving and ashamed, Huo wanders the country in shock. Near death, he is rescued by women from an idyllic village, and is offered simple kindness and generosity that help him heal and regain his equilibrium over a period of several years. Huo realizes that the future ...</plot>
+  <tagline>Take destiny by the fist.</tagline>
+  <runtime>98</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/nPku02hVAFPsAd1pJr81OkdBidw.jpg">http://image.tmdb.org/t/p/original/nPku02hVAFPsAd1pJr81OkdBidw.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/yKJ7rjIwOa8XvACELo9eV8IvMPb.jpg">http://image.tmdb.org/t/p/original/yKJ7rjIwOa8XvACELo9eV8IvMPb.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/91VK3YzeQ7t6yONV6dTohP4QL3q.jpg">http://image.tmdb.org/t/p/original/91VK3YzeQ7t6yONV6dTohP4QL3q.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/rBUHuJ781Xbk4ZzMM3LtkOpw05y.jpg">http://image.tmdb.org/t/p/original/rBUHuJ781Xbk4ZzMM3LtkOpw05y.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/u3IAHh9UJOV1f4XCptdqKQn5u0l.jpg">http://image.tmdb.org/t/p/original/u3IAHh9UJOV1f4XCptdqKQn5u0l.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/syouR2rMWvUjocmhR5EYcNDIq8S.jpg">http://image.tmdb.org/t/p/original/syouR2rMWvUjocmhR5EYcNDIq8S.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/5gqM2IUANPvM5JnB4m5wePhH3Nt.jpg">http://image.tmdb.org/t/p/original/5gqM2IUANPvM5JnB4m5wePhH3Nt.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/kHYijNaq66nW6URlr1lZmQpga6M.jpg">http://image.tmdb.org/t/p/original/kHYijNaq66nW6URlr1lZmQpga6M.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/o1XjyIq4YxWvFWWn71ODWWtugho.jpg">http://image.tmdb.org/t/p/original/o1XjyIq4YxWvFWWn71ODWWtugho.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/nPku02hVAFPsAd1pJr81OkdBidw.jpg">http://image.tmdb.org/t/p/original/nPku02hVAFPsAd1pJr81OkdBidw.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/yKJ7rjIwOa8XvACELo9eV8IvMPb.jpg">http://image.tmdb.org/t/p/original/yKJ7rjIwOa8XvACELo9eV8IvMPb.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/91VK3YzeQ7t6yONV6dTohP4QL3q.jpg">http://image.tmdb.org/t/p/original/91VK3YzeQ7t6yONV6dTohP4QL3q.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/rBUHuJ781Xbk4ZzMM3LtkOpw05y.jpg">http://image.tmdb.org/t/p/original/rBUHuJ781Xbk4ZzMM3LtkOpw05y.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/u3IAHh9UJOV1f4XCptdqKQn5u0l.jpg">http://image.tmdb.org/t/p/original/u3IAHh9UJOV1f4XCptdqKQn5u0l.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/syouR2rMWvUjocmhR5EYcNDIq8S.jpg">http://image.tmdb.org/t/p/original/syouR2rMWvUjocmhR5EYcNDIq8S.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/5gqM2IUANPvM5JnB4m5wePhH3Nt.jpg">http://image.tmdb.org/t/p/original/5gqM2IUANPvM5JnB4m5wePhH3Nt.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/kHYijNaq66nW6URlr1lZmQpga6M.jpg">http://image.tmdb.org/t/p/original/kHYijNaq66nW6URlr1lZmQpga6M.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/o1XjyIq4YxWvFWWn71ODWWtugho.jpg">http://image.tmdb.org/t/p/original/o1XjyIq4YxWvFWWn71ODWWtugho.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/9DlrsXH9LOgPeuF6Hljmx8GQNlM.jpg">http://image.tmdb.org/t/p/original/9DlrsXH9LOgPeuF6Hljmx8GQNlM.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/xfxWysY2dl9okH96BqJ1oePEBYt.jpg">http://image.tmdb.org/t/p/original/xfxWysY2dl9okH96BqJ1oePEBYt.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/eYzHRuzwaI13ln5eO3XRnCN7Vo5.jpg">http://image.tmdb.org/t/p/original/eYzHRuzwaI13ln5eO3XRnCN7Vo5.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/6yFtd1s69XRTGIOD6yIoZ3EebKx.jpg">http://image.tmdb.org/t/p/original/6yFtd1s69XRTGIOD6yIoZ3EebKx.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/haKojL8CkQ5evZx7EsYROmRh7Vf.jpg">http://image.tmdb.org/t/p/original/haKojL8CkQ5evZx7EsYROmRh7Vf.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/fDOHkWhaqqtZqjgYiiOysjVjYv8.jpg">http://image.tmdb.org/t/p/original/fDOHkWhaqqtZqjgYiiOysjVjYv8.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/dkpOIfGLHaJIvvzeyhW3Zdrf9A5.jpg">http://image.tmdb.org/t/p/original/dkpOIfGLHaJIvvzeyhW3Zdrf9A5.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/hiCVaMTAty4BNp2PXYO2F7jMCvt.jpg">http://image.tmdb.org/t/p/original/hiCVaMTAty4BNp2PXYO2F7jMCvt.jpg</thumb>
+  </fanart>
+  <mpaa>Rated PG-13</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0446059</id>
+  <uniqueid type="imdb" default="true">tt0446059</uniqueid>
+  <genre>Action</genre>
+  <genre>Biography</genre>
+  <genre>Drama</genre>
+  <genre>Sport</genre>
+  <country>China</country>
+  <country>Hong Kong</country>
+  <credits>Chris Chow</credits>
+  <credits>Richard Epcar</credits>
+  <director>Ronny Yu</director>
+  <premiered>2006-01-26</premiered>
+  <year>2006</year>
+  <uniqueid type="tmdb">7549</uniqueid>
+  <status />
+  <code />
+  <aired />
+  <studio>China Film Group Corporation</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=d1SSn64xeTg</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5881</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Jet Li</name>
+    <role>Huo Yuanjia</role>
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjAxNjc0MjIyM15BMl5BanBnXkFtZTcwNTM2NDA4MQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Li Sun</name>
+    <role>Moon</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BY2NmMmRhOTEtNmRjZC00NDZiLWFkZTMtZTRkOTBmYzg4MWM1XkEyXkFqcGdeQXVyMjg0MTI5NzQ@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Collin Chou</name>
+    <role />
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTc4MDg3ODUzNF5BMl5BanBnXkFtZTcwNzc2MzQzMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hee Ching Paw</name>
+    <role />
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjEzMzY2OTMyOV5BMl5BanBnXkFtZTgwMjYzOTQ4MTE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nathan Jones</name>
+    <role>Hercules O'Brien</role>
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BODI0YjI0YzMtNjIyMy00ZWRiLTljNzEtZTI4YzU2MGI4ODY1XkEyXkFqcGdeQXVyMTAwNTEwNTE4._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Shidô Nakamura</name>
+    <role>Anno Tanaka</role>
+    <order>5</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTg1ODk5ODg4N15BMl5BanBnXkFtZTYwNTg1MDM3._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Brandon Rhea</name>
+    <role />
+    <order>6</order>
+    <thumb>http://ia.media-imdb.com/images/M/MV5BMTM3ODI4NzA0MV5BMl5BanBnXkFtZTYwNzgzMTgy._V1._SX512_SY512_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anthony De Longis</name>
+    <role>Spanish Swordman</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/diSeADBcychtSiDsXlrpdth5u7f.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean Claude Leuyer</name>
+    <role />
+    <order>8</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNTBjYzU0MmQtMzlkZS00OGVkLWJhMWQtNDE3ZmFhMTQxOTM2XkEyXkFqcGdeQXVyMTMyNzM1NDY@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jacky Heung</name>
+    <role />
+    <order>9</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BOTUyNjQ4MzI2Ml5BMl5BanBnXkFtZTgwMjI1OTMxNDE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yong Dong</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Yun Qu</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ailing Xu</name>
+    <role />
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Zhi-Hui Chen</name>
+    <role>Master Chin</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Zhigang Zhao</name>
+    <role />
+    <order>24</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2019-08-13 16:00:21</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <videostatus>shorter:00:06:58</videostatus>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

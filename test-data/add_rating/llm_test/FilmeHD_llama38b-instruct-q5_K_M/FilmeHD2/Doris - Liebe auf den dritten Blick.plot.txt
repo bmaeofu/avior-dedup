@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:53 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Was wenn man kurz vor seinem 45. Geburtstag realisiert, dass das eigene Leben nicht so ist, wie man es sich mal vorgestellt hat? So geht es der geschiedenen Mutter Doris, die sowohl privat wie auch beruflich in der Sackgasse steckt. Auch den Glauben an die Liebe hat sie verloren ... -
+______
+
+TXT:
+was, wenn man kurz vor seinem 45. geburtstag realisiert, dass das eigene leben nicht so ist, wie man es sich einmal vorgestellt hat? so geht es der geschiedenen mutter doris, die sowohl privat wie auch beruflich in einer sackgasse steckt. nicht nur sind tolle jobs für unausgebildete mittvierzigerinnen rar, auch hat doris ihren glauben an die liebe verloren. zu allem überfluss träumt sie neuerdings auch noch ständig davon, ihren besten freund tim abzuknutschen, einen erfolgreichen tv-moderator. was doris nun vollends aus der bahn wirft, denn schließlich war bisher doch gerade tim ihr stein in der brandung.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.5000
+txt_year: 2018
+nfo_year: 2018
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Niederlande 2018
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:netherlands

@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Une vie après</title>
+  <originaltitle>Une vie après</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.100000</value>
+      <votes>22</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.000000</value>
+      <votes>1</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>Marion does not love her husband anymore. She decides to leave him to live fully, not to be locked in the reassuring comfort of a family life. Dominique lives with his wife an identical situation but he can not take the plunge.</outline>
+  <plot>Marion has fallen out of love with her husband. She decides to stop lying to herself, live him, and live to the full rather than remain stuck in the reassuring routine of family life. Dominique (Frédéric Pierrot) is in an identical situation with his wife but he cannot take the next step. His meeting with Mation is a make-or-break moment - Fate throws them together face-to-face with the guilt they feel: for daring "a new life".</plot>
+  <tagline />
+  <runtime>95</runtime>
+  <mpaa />
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/6LEj3MJnQSZ29XyXYA2K2fVde0C.jpg">https://image.tmdb.org/t/p/original/6LEj3MJnQSZ29XyXYA2K2fVde0C.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/h8Bm2yjgqzAEIeCmJee6HMHQoPL.jpg">https://image.tmdb.org/t/p/original/h8Bm2yjgqzAEIeCmJee6HMHQoPL.jpg</thumb>
+  </fanart>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt8669342</id>
+  <uniqueid type="imdb" default="true">tt8669342</uniqueid>
+  <uniqueid type="tmdb">589435</uniqueid>
+  <genre>Comedy</genre>
+  <genre>Drama</genre>
+  <country>France</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Jean-Marc Brondolo</credits>
+  <credits>Emmanuel Mauro</credits>
+  <director>Jean-Marc Brondolo</director>
+  <premiered>2019-03-29</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Pierre Javaux Productions</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5759</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>mul</language>
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Émilie Dequenne</name>
+    <role />
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/hvDRr36AcX8JjfhiU5qsvQNQKWw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Frédéric Pierrot</name>
+    <role />
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/7tdnvy2cLeohbF7p4RnpzHKG8u2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marilyne Canto</name>
+    <role />
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNjQxMzczNzYyM15BMl5BanBnXkFtZTgwNTExNjA1MTE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Wim Willaert</name>
+    <role />
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/wJrWt3jPitmSTlXtb2xDVl3fNAt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Florence Huige</name>
+    <role />
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BN2IzZDg3NjQtOTU1ZC00OTJmLWE5NGEtYjZiZDg3YjA2MDNlXkEyXkFqcGdeQXVyMzc3OTY4ODE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Laurent Bateau</name>
+    <role />
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/t9eOdFBBc96jNUaHj6FWaX3GcFK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>François Loriquet</name>
+    <role />
+    <order>9</order>
+    <thumb>http://image.tmdb.org/t/p/original/mD9ozoCmRelC3df3xiW0HjEDNT3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Daniel Berlioux</name>
+    <role />
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Franck Desmaroux</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Carine Bouquillon</name>
+    <role />
+    <order>14</order>
+    <thumb>http://image.tmdb.org/t/p/original/8KjPmS4s70ZEnf0pJw3uEx5TXmo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Saverio Maligno</name>
+    <role />
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Rémy Gence</name>
+    <role />
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Pierre Javaux</name>
+    <role />
+    <order>17</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2019-04-05 23:30:47</dateadded>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+</movie>

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:59 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Wadym ist Sound-Designer und soll für ein Computerspiel Tiergeräusche in Transkarpatien aufnehmen. Ausgerechnet seine Mutter begleitet ihn auf der Reise.
+______
+
+TXT:
+der 22-jährige wadym ist sound-designer erhält aus kanada den auftrag, für ein computerspiel die geräusche von tieren in transkarpatien aufzunehmen. er reist in seine heimatstadt uschhorod, wo er mit der suche nach der scheuen stockente beginnen will. doch er kann nicht verhindern, dass ausgerechnet seine mutter mit ihm kommt.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.0000
+txt_year: 2019
+nfo_year: 2020
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Ukraine 2019 (My Thoughts Are Silent)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:ukraine

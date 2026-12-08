@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>I AM</title>
+  <originaltitle>I Am</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.200000</value>
+      <votes>15</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Seit dem Tod ihrer Schwester lebt Noé zurückgezogen in einem kleinen Waldhäuschen. Bei einem ihrer täglichen Spaziergänge findet sie die reglose Androidin ELA und nimmt sie kurzerhand mit nach Hause. Dort reinigt, repariert und reaktiviert sie sie. Eine sonderbare, aber zugleich befreiende Beziehung beginnt – und erst viel zu spät realisiert Noé, dass die Androidin im Begriff ist, ihre Persönlichkeit zu kopieren.</plot>
+  <tagline />
+  <runtime>27</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/x6zPCCRBSE7cADeV3X4PEfyZySI.jpg">https://image.tmdb.org/t/p/original/x6zPCCRBSE7cADeV3X4PEfyZySI.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/7QNt8wdcQ3H7qlPiLt9ozbPkpNk.jpg">https://image.tmdb.org/t/p/original/7QNt8wdcQ3H7qlPiLt9ozbPkpNk.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt13919854</id>
+  <uniqueid type="imdb" default="true">tt13919854</uniqueid>
+  <uniqueid type="tmdb">788501</uniqueid>
+  <genre>Science Fiction</genre>
+  <genre>Horror</genre>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <credits>Florens Huhn</credits>
+  <director>Jerry Hoffmann</director>
+  <premiered>2021-08-23</premiered>
+  <year>2021</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Hamburg Media School</studio>
+  <trailer />
+  <actor>
+    <name>Sheri Hagen</name>
+    <role>Noé</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/mzEgAUB3IK0hQkon0aPFDiDb85Q.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mélodie Wakivuamina</name>
+    <role>Androidin Ela</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/cjJo3wUUkamNh9z4DxpMD7CCj2j.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Andreas Grötzinger</name>
+    <role>Mann</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/aGW3dHlnVv2BsaSkkAuw25NNiRL.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-10-11 14:11:11</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

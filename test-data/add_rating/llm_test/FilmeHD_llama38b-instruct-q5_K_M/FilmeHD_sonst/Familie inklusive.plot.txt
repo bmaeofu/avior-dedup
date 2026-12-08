@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:13 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Nachdem sie sieben Jahre lang eine glückliche Fernbeziehung geführt haben, wollen die Münchner Galeristin Katharina und der Murnauer Hotelier Peter endlich zusammenziehen. Allerdings scheint dieser Entschluss unter keinem guten Stern zu stehen: Wegen eines Wasserschadens können sie nicht in ihr neues Haus und müssen sich notgedrungen bei Peters Tochter Verena und deren Kindern einquartieren. Als Verena zu ihrem in Chile verunglückten Ehemann reisen muss, fällt Peter und Katharina die Aufgabe zu, sich um die Kinder zu kümmern.
+______
+
+TXT:
+nachdem sie sieben jahre lang eine glückliche fernbeziehung geführt haben, wollen die münchner galeristin katharina und der murnauer hotelier peter endlich zusammenziehen. allerdings scheint dieser entschluss unter keinem guten stern zu stehen: wegen eines wasserschadens können sie nicht in ihr neues haus und müssen sich notgedrungen bei peters tochter verena und deren kindern einquartieren. als verena zu ihrem in chile verunglückten ehemann reisen muss, fällt peter und katharina die aufgabe zu, sich um die kinder zu kümmern.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.5000
+txt_year: 2013
+nfo_year: 2013
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2013
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

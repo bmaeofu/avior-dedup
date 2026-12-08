@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:03 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Für Candice Phee beginnt eine abenteuerliche Mission, als sich das Mädchen im Rahmen eines Schulprojekts zum Ziel setzt, ihre von Trauer und Streit zerrüttete Familie zu versöhnen. Unerschütterlich enthusiastisch setzt sie sich für das Glück ihrer Mitmenschen ein. In ihrem neuen Mitschüler Douglas Benson findet sie einen unerwarteten Komplizen und glühenden Verehrer.
+______
+
+TXT:
+als die zwölfjährige candice sich in der schule für ein schulprojekt mit einer wahren begebenheit ihrem leben befassen soll, fasst sie einen mutigen entschluss: sie will ihre trauernde und zerstrittene familie wieder vereinen und das glück in ihr leben zurückzuholen. "ich fürchte, dass meine familie vergessen hatte, glücklich zu sein. das glück schien an einen anderen ort ausgewandert zu sein - ohne nachsendeadresse", sagt sie. candice möchte ihren eltern helfen, die trauer über den plötzlichen kindstod ihrer schwester zu überwinden und ihren vater wieder mit seinem bruder zu versöhnen...||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.5000
+txt_year: 2019
+nfo_year: 2021
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Australien 2019 (H Is for Happiness)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:australia

@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Cartagena</title>
+  <originaltitle>L'Homme de Chevet</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.700000</value>
+      <votes>1233</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.700000</value>
+      <votes>37</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>Léo, an alcoholic French ex-boxer in Cartagena, Colombia, takes a job looking after a bedridden, pretty Frenchwoman - quadriplegic after an injury 3 years ago.</outline>
+  <plot>Der ehemalige französische Berufsboxer Leo ist nach diversen persönlichen Schicksalsschlägen ziemlich auf den Hund gekommen, als er in der kolumbianischen Hafenstadt Cartagena bei der reichen und schönen, doch seit einem Unfall vom Hals ab gelähmten Muriel anklingelt und sich als neuer Pfleger bewirbt. Zunächst sind Muriel und ihre treue Haushälterin misstrauisch, doch nach anfänglichen Holprigkeiten beginnen sich Damen und Herr aneinander zu gewöhnen. Da tauchen neue Probleme auf, als Leo von seiner Vergangenheit im Boxring eingeholt wird.</plot>
+  <tagline />
+  <runtime>86</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/k0XYSgv66pHV1sOm8iSOYvrFkL5.jpg">https://image.tmdb.org/t/p/original/k0XYSgv66pHV1sOm8iSOYvrFkL5.jpg</thumb>
+  <mpaa>Rated 12</mpaa>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/yKS1FhezmyFsrAGe6g5wK1L7aSD.jpg">https://image.tmdb.org/t/p/original/yKS1FhezmyFsrAGe6g5wK1L7aSD.jpg</thumb>
+  </fanart>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1282155</id>
+  <uniqueid type="imdb" default="true">tt1282155</uniqueid>
+  <uniqueid type="tmdb">52628</uniqueid>
+  <country>France</country>
+  <credits>Eric Holder</credits>
+  <credits>Alain Monne</credits>
+  <credits>Nathalie Vailloud</credits>
+  <director>Alain Monne</director>
+  <premiered>2009-11-18</premiered>
+  <year>2009</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Thelma Films</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5200</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Sophie Marceau</name>
+    <role>Muriel</role>
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTc5NjA5OTk4Ml5BMl5BanBnXkFtZTYwNzkyNzYz._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christopher Lambert</name>
+    <role>Léo</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjY0NjQ1Mjc5NF5BMl5BanBnXkFtZTYwOTUzMDc2._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Margarita Rosa De Francisco</name>
+    <role>Lucia</role>
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTUwOTM5Mzk4MV5BMl5BanBnXkFtZTgwNTg5MjU5NjE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Salvatore Basile</name>
+    <role>Le kinésithérapeute</role>
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYTQyY2E3ODQtNTE1Mi00NjMyLWFmMWItMDU4ODgwZDA3NjRmXkEyXkFqcGdeQXVyMjUyNDk2ODc@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rodolfo De Souza</name>
+    <role>Valdes</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/1OE0sSnEmEprd166YfVWxKVg1E1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Linnett Hernandez Valdes</name>
+    <role>Lina</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/jyImdiZH5SYoVnyCY8EwaB8VgDf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Elizabeth del Carmen Bonilla Isaza</name>
+    <role>Infirmière remplaçante</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Yamile Cardenas Moreno</name>
+    <role>Fille blonde coup de poing</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Hancel Gonzalez Forero</name>
+    <role>L'enfant rêve</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anibal Gonzalez Parra</name>
+    <role>Ami Léo</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Diogenes Guerra Miranda</name>
+    <role>Ecrivain public</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Julian Iragorri</name>
+    <role>Homme bagarre</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Juliana Morales Uribe</name>
+    <role>Fille blonde</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nelson Pallares Narvaez</name>
+    <role>L'enfant crocodiles</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alberto Thiele Cenzato</name>
+    <role>Homme bagarre</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Angelica Vargas</name>
+    <role>Fille blonde</role>
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Eparkio Vega</name>
+    <role>Vendeur de livres</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-02-18 20:16:37</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:06:20</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.45</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

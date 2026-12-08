@@ -279,6 +279,8 @@ Required environment for add-rating jobs: `TMDB_API_KEY`. The optional
 
 Agentenregeln des Ursprungs: `AGENTS.md` → Add Rating (`C:/repos/add_rating-ui`).
 
+Weitere Unterlagen aus dem Ursprungs-Repo: `docs/add_rating/` (Beschreibung, Pläne, Specs).
+
 ### Scraper
 
 The Scraper module creates missing `.nfo` files for `.mkv`/`.mp4` files. It
@@ -424,6 +426,8 @@ npm run build  # Client + Server TypeScript-Build
 **Hinweis:** Die API-Keys und Ollama-Endpunkte sind **nicht mehr hartkodiert** in der Bibliothek. Sie kommen ausschließlich aus den Env-Variablen. Fehlt `TMDB_API_KEY`, startet der Server nicht (Pflicht-Check). Die Ollama-URLs haben Defaults (siehe Tabelle); ein zweiter Fallback-Endpunkt kann optional über `OLLAMA_BASE_URL_FALLBACK` gesetzt werden.
 
 Agentenregeln des Ursprungs: `AGENTS.md` → Scraper (`C:/repos/movie-scraper-ui`, Vorgänger `scraper`).
+
+Weitere Unterlagen aus dem Ursprungs-Repo: `docs/scraper/superpowers/` (Pläne, Specs).
 
 ### Move Transcoded
 
@@ -698,6 +702,8 @@ Current state: `Ran 191 tests - OK`.
 - The CIFS volume needs the SMB credentials in the stack env, otherwise the container fails to mount.
 
 Agentenregeln des Ursprungs: `AGENTS.md` → Move Transcoded (`C:/repos/move_transcoded`, Vorgänger `mov_from_transcoded`).
+
+Weitere Unterlagen aus dem Ursprungs-Repo: `docs/move_transcoded/` (Migration, Keyword-Vorschlag, Beispiel-Configs).
 
 ### Docker
 
@@ -1706,3 +1712,4 @@ The container includes `ffprobe` from the `ffmpeg` package and listens on port `
 - Verify connectivity from the container to `server.base_url`; if the channel list is unavailable, check container DNS/networking and DVBMS HTTP access settings.
 - Verify connectivity from the container to `avior_go.mongo_url` and confirm `Avior.name_exclude` and `Avior.sub_exclude` exist. A Mongo read failure reports `error` and blocks timer mutations.
 - Because identification uses the filename, a series whose Info line lacks an episode name collapses to its bare title: `Catastrophe (4)` with Info line `Serie Großbritannien 2016` becomes `Catastrophe (4)` when `Serie` sits in `Avior.sub_exclude` and truncates the remainder, making later seasons with the same episode number collide. Removing the genre word from `Avior.sub_exclude` restores the full filename in Avior-Go and separates the seasons again.
+

@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Helix</title>
+    <originaltitle>Helix</originaltitle>
+    <ratings>
+        <rating name="themoviedb" max="10" default="true">
+            <value>5.833000</value>
+            <votes>6</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>Als Personenschützerin beim BKA ist Helen Schilling für die Sicherheit des umstrittenen Wirtschafts- und Umweltministers Richard Bauer bei einem Pressetermin verantwortlich. Als Bauer vor den Augen der Journalisten einen Anfall erleidet, ist schnell klar: Der Minister wurde Opfer eines gezielten Anschlags. Im Laufe der Ermittlungen gerät Helen in ein hochbrisantes Komplott, hinter dem sich ein Krieg um die Vorherrschaft der zukünftigen Gen-Forschung und ihrer ethischen Grenzen auftut. Auch privat ist Helen unter Druck: Sie leidet wie ihre jüngere Schwester Paula unter einer genetisch vererbbaren, tödlichen Krankheit. Um ihren sehnlichen Wunsch nach einem gesunden Kind zu erfüllen, entschließt sie sich zu einer illegalen Keimbahntherapie im Ausland. Das Angebot dazu kam überraschenderweise von Dr. Wöllner, der internationalen Koryphäe auf dem Gebiet der Gen-Optimierung. Kurz darauf spitzen sich die Ereignisse zu. Wer benutzt Helen als Spielball eines ausgefeilten Plans?</plot>
+    <tagline>Es ist in deiner DNA</tagline>
+    <runtime>89</runtime>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/5AKLHhKPhIbTk59AwNOcdLoZxmC.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/dggOv4JNQIeeu2PNmKnAhVpNhbW.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/qYHOiGmvFrDZJEddiObHbC3AcDS.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/o8LV20GIXHDkbAnSEtjR5eMO2Ji.jpg</thumb>
+    <thumb spoof="" cache="" aspect="clearlogo" preview="">https://assets.fanart.tv/fanart/movies/382651/hdmovielogo/helix-5d00f63a01608.png</thumb>
+    <fanart>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/o8LV20GIXHDkbAnSEtjR5eMO2Ji.jpg">https://image.tmdb.org/t/p/original/o8LV20GIXHDkbAnSEtjR5eMO2Ji.jpg</thumb>
+    </fanart>
+    <mpaa>Rated 16</mpaa>
+    <playcount>0</playcount>
+    <lastplayed />
+    <genre>Action</genre>
+    <uniqueid type="tmdb" default="true">1256654</uniqueid>
+    <uniqueid type="imdb">tt31542175</uniqueid>
+    <genre>Mystery</genre>
+    <genre>Science Fiction</genre>
+    <country>Germany</country>
+    <tag>future</tag>
+    <tag>framed</tag>
+    <tag>computer</tag>
+    <videoassettitle>Standard Edition</videoassettitle>
+    <videoassetid>40400</videoassetid>
+    <videoassettype>0</videoassettype>
+    <hasvideoversions>false</hasvideoversions>
+    <hasvideoextras>false</hasvideoextras>
+    <isdefaultvideoversion>true</isdefaultvideoversion>
+    <credits>Jörg Tensing</credits>
+    <director>Elmar Fischer</director>
+    <premiered>2024-11-01</premiered>
+    <year>2024</year>
+    <status />
+    <code />
+    <aired />
+    <studio>Greendale Productions</studio>
+    <trailer>plugin://plugin.video.youtube/play/?video_id=rDO1FrudotQ</trailer>
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>av1</codec>
+                <aspect>1.777780</aspect>
+                <width>1280</width>
+                <height>720</height>
+                <durationinseconds>5343</durationinseconds>
+                <stereomode />
+                <hdrtype />
+            </video>
+            <audio>
+                <codec>opus</codec>
+                <language>deu</language>
+                <channels>2</channels>
+            </audio>
+            <subtitle>
+                <language />
+            </subtitle>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Svenja Jung</name>
+        <role>Helen Schilling</role>
+        <order>0</order>
+        <thumb>http://image.tmdb.org/t/p/original/j8x2jGFNf3gDDhIKqmrgAt4S6kH.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Marie Bloching</name>
+        <role>Paula</role>
+        <order>1</order>
+        <thumb>http://image.tmdb.org/t/p/original/fToxiFAsmID7XPUG57QsudHh1Cn.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Samuel Finzi</name>
+        <role>Prof. Wöllner</role>
+        <order>2</order>
+        <thumb>http://image.tmdb.org/t/p/original/pCMO1RAgikPaCt9wTOBnSZ2iM2S.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Mina Tander</name>
+        <role>Nina Karlström</role>
+        <order>3</order>
+        <thumb>http://image.tmdb.org/t/p/original/tt4qCEs4cih62LpYtbpaLB7mX1e.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Ugur Kaya</name>
+        <role>Cem</role>
+        <order>4</order>
+        <thumb>http://image.tmdb.org/t/p/original/nqu8uait6mQAiHgZrWRVKefHxEK.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Benny O. Arthur</name>
+        <role>Ed Deaver</role>
+        <order>5</order>
+        <thumb>http://image.tmdb.org/t/p/original/hFWkp2jf8sw3NFslAmZxmTFNM1b.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Helene Grass</name>
+        <role>Lisa Hoettger</role>
+        <order>6</order>
+        <thumb>http://image.tmdb.org/t/p/original/fcJ4Yi8EP3mgKhEhyLoyLVDrpi.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Hannes Jaenicke</name>
+        <role>Richard Bauer</role>
+        <order>7</order>
+        <thumb>http://image.tmdb.org/t/p/original/v8tuXD74U4ZBf2q0PmCK5VZ5m1n.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Bastian Trost</name>
+        <role>Helge Jacobsen</role>
+        <order>8</order>
+        <thumb>http://image.tmdb.org/t/p/original/vjPzw0ZQtirb7ipo2VbV9QrRNFq.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Andreas Warmbrunn</name>
+        <role>Severin Prinz</role>
+        <order>9</order>
+        <thumb>http://image.tmdb.org/t/p/original/76KkZvvbKEw9d8NdAN3nk0BW7Nj.jpg</thumb>
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2025-01-09 12:59:31</dateadded>
+    <nfo_updated>2026-04-11</nfo_updated>
+</movie>

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:02 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+In Paris around 1900, Georges Randal is brought up by his wealthy uncle, who steals his inheritance. Georges hopes to marry his cousin Charlotte, but his uncle arranges for her to marry a rich neighbour. As an act of revenge, Georges steals the fiance's family jewels, and enjoys the experience so much that he embarks upon a life-time of burglary.
+______
+
+TXT:
+durch einen persönlichen racheakt wird der junge georges randal zum besten dieb von paris. mit seiner kleidung und seinem vornehmen auftreten perfekt getarnt, unterwandert er nacht für nacht das system der wohlhabenden gesellschaft, indem er deren häuser plündert. der preis, den er für dieses leben bezahlt, ist seine einsamkeit.|
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 1966
+nfo_year: 1967
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 1966
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

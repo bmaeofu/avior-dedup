@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:44 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Vier verurteilte Gewaltstraftäter, drei hochgradig bissige Hunde und eine Frau, die bereit ist, in den Kampf zu ziehen gegen den Kreislauf der Gewalt und gegen starre Institutionen. Vor allem aber gegen ihre eigenen Zweifel an der Erlösung von dem Bösen.
+______
+
+TXT:
+im gesicherten raum einer haftanstalt arbeiten junge strafgefangene unter anleitung einer hundetrainerin mit hunden, die menschen attackieren. nur wenn aggression stattfinden darf, so die haltung dieser trainerin, könne der ewige kreislauf von gewalt und gegengewalt unterbrochen werden. doch wer therapiert hier wen? und was ist mit den beiden therapeut:innen, die alles aus sicherer entfernung beobachten und auswerten? in einem intensiven prozess der auseinandersetzung mit gesellschaftlichen und individuellen glaubenssätzen wird auf dem engen raum der gefangenschaft über innere freiheit verhandelt.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.0000
+txt_year: 2021
+nfo_year: 2020
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2021
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

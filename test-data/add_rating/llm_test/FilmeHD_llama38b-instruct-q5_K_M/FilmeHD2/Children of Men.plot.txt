@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:01 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Im Jahre 2027 hat die Menschheit die Zeugungskraft verloren und steuert in einem letzten anarchistischen Aufbäumen dem eigenen Aussterben entgegen. Mittendrin: Theo, einst idealistischer Kämpfer für eine bessere Welt, jetzt resignierter, angepasster Regierungsagent in einem mitleidslosen Wettlauf um die Macht auf den kriminellen Straßen. Sein neuer Auftrag ist anders als die anderen: Er soll die junge Kee beschützen. Auf Kee hat es die ganze Welt abgesehen. Denn Kee ist schwanger.
+______
+
+TXT:
+das letzte kind wurde vor 18 jahren geboren, 2027 steht die menschheit vor dem aussterben. während das chaos nur durch gewalt in schach gehalten wird, erwartet eine einzige frau ein baby. doch das wunder dieser schwangerschaft ist bedroht: um die werdende mutter, eine illegale einwanderin, in sicherheit zu bringen, begibt sich ein britischer regierungsbeamter auf die reise durch ein zerfallendes england, das von marodierenden gruppen heimgesucht wird.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 2006
+nfo_year: 2006
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Großbritannien 2006
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united kingdom

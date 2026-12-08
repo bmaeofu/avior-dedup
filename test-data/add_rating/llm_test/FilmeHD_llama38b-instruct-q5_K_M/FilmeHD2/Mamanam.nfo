@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Mamanam</title>
+  <originaltitle>Mamanam</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.200000</value>
+      <votes>6</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.000000</value>
+      <votes>4</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>West Germany, Christmas Eve, 1971. 7-year-old Kimîa captures her family’s celebration through the lens of her Super 8 camera. But the mood changes when her mother, Hanna, discovers her husband’s plans.</plot>
+  <tagline />
+  <runtime>23</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/hthZe3bZh4m30LQgWrNW60qF3se.jpg">https://image.tmdb.org/t/p/original/hthZe3bZh4m30LQgWrNW60qF3se.jpg</thumb>
+  <mpaa />
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/e7PffoZWSg6zmMRAnXDwe1rqo92.jpg">https://image.tmdb.org/t/p/original/e7PffoZWSg6zmMRAnXDwe1rqo92.jpg</thumb>
+  </fanart>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt15738384</id>
+  <uniqueid type="imdb" default="true">tt15738384</uniqueid>
+  <uniqueid type="tmdb">775283</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <credits>Philipp Link</credits>
+  <director>Linda-Schiwa Klinkhammer</director>
+  <premiered>2020-11-29</premiered>
+  <year>2020</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Gute Zeit Film</studio>
+  <trailer />
+  <actor>
+    <name>Pia Micaela Barucki</name>
+    <role>Hanna</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/n8U0xkjNiVAlpXOAw8po6hBcZrV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Arash Marandi</name>
+    <role>Daryoush</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/2t0oSf4RHIiG2XlLqaSKBvMiRwx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sara Spaeth</name>
+    <role>Kimîa</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kirsten Block</name>
+    <role>Hilde</role>
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNzFjYzEwOTktZmU2Ny00YzUwLTliOGYtMWRiZWVhYzM4NTU0XkEyXkFqcGdeQXVyMTc1ODExMA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Azar Shahidi</name>
+    <role>Parvin</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Julian Felix</name>
+    <role>le policier</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-09-24 02:19:43</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+  <ratings_updated>2026-10-13</ratings_updated>
+</movie>

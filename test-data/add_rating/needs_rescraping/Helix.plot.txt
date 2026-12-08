@@ -1,0 +1,18 @@
+Datum: 2026-04-27 16:48:44 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+Als Personenschützerin beim BKA ist Helen Schilling für die Sicherheit des umstrittenen Wirtschafts- und Umweltministers Richard Bauer bei einem Pressetermin verantwortlich. Als Bauer vor den Augen der Journalisten einen Anfall erleidet, ist schnell klar: Der Minister wurde Opfer eines gezielten Anschlags. Im Laufe der Ermittlungen gerät Helen in ein hochbrisantes Komplott, hinter dem sich ein Krieg um die Vorherrschaft der zukünftigen Gen-Forschung und ihrer ethischen Grenzen auftut. Auch privat ist Helen unter Druck: Sie leidet wie ihre jüngere Schwester Paula unter einer genetisch vererbbaren, tödlichen Krankheit. Um ihren sehnlichen Wunsch nach einem gesunden Kind zu erfüllen, entschließt sie sich zu einer illegalen Keimbahntherapie im Ausland. Das Angebot dazu kam überraschenderweise von Dr. Wöllner, der internationalen Koryphäe auf dem Gebiet der Gen-Optimierung. Kurz darauf spitzen sich die Ereignisse zu. Wer benutzt Helen als Spielball eines ausgefeilten Plans?
+______
+
+TXT:
+als personenschützerin beim bka ist helen schilling für die sicherheit des umstrittenen wirtschafts- und umweltministers richard bauer bei einem pressetermin verantwortlich. als bauer vor den augen der journalisten einen anfall erleidet und stirbt, ist schnell klar: der minister ist keines natürlichen todes gestorben. im laufe der ermittlungen gerät helen in ein hochbrisantes komplott, hinter dem sich ein krieg um die vorherrschaft der zukünftigen gen-forschung und ihrer ethischen grenzen auftut.||
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:18.0000
+txt_year: 2025
+nfo_year: 2024
+year_diff: 1.0

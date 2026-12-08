@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:25 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Karmann soll drei Frauen ermordet haben. Trotzdem holt ihn Anwalt Weller aus der Haft und nimmt ihn sogar zuhause auf. Während Karmann Wellers Frau  für sich einnimmt, reift im Anwalt die Gewissheit, dass sein Mandant tatsächlich ein Mörder ist.
+______
+
+TXT:
+dem erfolgreichen anwalt christian weller geht der ruf eines kämpfers für die entrechteten voraus. sein mandant frank karmann, verdächtiger in einem mordfall, behauptet unschuldig zu sein. weller gelingt es, ihn aus der untersuchungshaft zu holen. der dankbare mandant sucht danach die private nähe zu seinem anwalt und bittet um vorübergehendes asyl. während karmann sich in wellers familie unentbehrlich macht und die herzen von wellers frau und sohn im sturm erobert, verdichten sich für christian weller die hinweise, dass sein mandant vielleicht doch der gesuchte mörder ist. er will den ungebetenen gast wieder loswerden.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 2002
+nfo_year: 2003
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2002
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

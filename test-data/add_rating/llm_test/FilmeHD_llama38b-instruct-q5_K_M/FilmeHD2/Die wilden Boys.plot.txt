@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:04 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Anfang des 20. Jahrhunderts begehen fünf schwer erziehbare Jungen ein Sexualverbrechen. Zur Strafe kommen sie auf ein Schiff, dessen strenger Kapitän ihnen Gehorsam und Ordnung einbläuen soll. Als sie auf einer Insel mit mysteriösen Pflanzen landen, bemerken die Jungen merkwürdige Veränderungen.
+______
+
+TXT:
+fünf jugendliche aus gutem hause verüben ein schreckliches verbrechen. zur strafe werden sie einem kapitän anvertraut, der ihnen disziplin und ordnung beibringen soll. nach tagen der folter auf deck, erreichen sie das reiseziel, eine tropische insel, die die fünf jugendlichen für immer verändern wird.|bildgewaltig, kreativ, bizarr, erotisch sind nur einige adjektive, die bertrand mandicos einzigartigen experimentalfilm beschreiben.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.1786
+txt_year: 2016
+nfo_year: 2017
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 2016
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

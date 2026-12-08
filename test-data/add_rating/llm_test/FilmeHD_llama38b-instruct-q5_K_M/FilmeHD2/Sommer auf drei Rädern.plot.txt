@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:58 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+„Sommer auf drei Rädern“ ist die Geschichte des schüchternen Außenseiters Flake, der nicht nur darunter leidet, dass ihn seine Eltern nach dem stotternden Keyboarder einer berühmten Rockband benannt haben. Er schafft es auch partout nicht, dem Mädchen, für das er heimlich schmachtet, seine Liebe zu gestehen und sich gegen seinen Rivalen zu behaupten.\r So trifft Flake erst die falschen Entscheidungen – und dann auf die Drogendealerin Kim sowie den verbitterten Rollstuhlfahrer Philipp. Aus dieser Begegnung entwickelt sich eine Tour de force der besonderen Art: ein Roadmovie, das in einem Piaggio-Mopedauto mit 45 km/h in der Spitze von Stuttgart an den Bodensee führt. (Text: Giganten Film Produktions GmbH)
+______
+
+TXT:
+der schüchterne außenseiter flake schafft es partout nicht, dem mädchen, für das er heimlich schmachtet, seine liebe zu gestehen und sich gegen seinen rivalen zu behaupten. so trifft flake erst die falschen entscheidungen - und dann auf die drogendealerin kim sowie den verbitterten rollstuhlfahrer philipp. |daraus entwickelt sich eine tour de force der besonderen art: ein roadmovie, das in einem piaggio-mopedauto mit 45 km/h in der spitze von stuttgart an den bodensee führt.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 2023
+nfo_year: 2021
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2023
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

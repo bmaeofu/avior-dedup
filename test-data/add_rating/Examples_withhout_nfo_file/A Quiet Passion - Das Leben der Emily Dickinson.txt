@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=15.10.2024 22:05:16
+Channel=ONE HD (AC3,deu)
+
+[0]
+Id=40425
+Date=15.10.2024
+Time=22:05:00
+Duration=01:55:00
+Title=A Quiet Passion - Das Leben der Emily Dickinson
+Info=Spielfilm Großbritannien 2016 (A Quiet Passion)
+Description=Ausstrahlung auch im englischen Originalton||Emily Dickinson, 1830 in Amherst, Massachusetts geboren, erfasste mit ihren gefühlvollen Gedichten auf unnachahmliche Art und Weise sowohl den Schrecken, als auch die Schönheit der Welt.||'A Quiet Passion' beleuchtet das Leben und die Werke der herausragenden Poetin, die mit einem außerordentlichen Intellekt, aber einer labilen Psyche ausgestattet war, in ihrer großen Schaffensphase.||[16:9] [SUB] [12+]   [PDC 15.10. 22:05]
+Charset=255
+Content=112
+MinimumAge=12
+TimerID={84DCA8B5-32BD-4542-A204-E7959313886A}
+
+[Stats]
+Errors=0
+Size=2,13 GB (2286443028 bytes)
+Avr. Datarate=0,315 MB/s
+Device=Tvheadend:9983 20d48b009f 6
+

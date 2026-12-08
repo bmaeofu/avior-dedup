@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Sumpf der Bestien</title>
+  <originaltitle>Baixio das Bestas</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.200000</value>
+      <votes>1429</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Inmitten einer Zuckerrohrplantage, deren große Zeiten schon längst vorbei sind, befindet sich ein kleines, verarmtes Dorf, in dem die junge Auxiliadora mit ihrem Großvater lebt. Der behandelt seine Enkelin nicht mit Liebe und Zuneigung, sondern wie eine Haussklavin. Ihr Großvater stellt sie gegen Bezahlung an einer Tankstelle nackt zur Schau, wo die betrunkenen Männer des Dorfes Schlange stehen, um einen Blick auf sie zu erhaschen und sich dann im lokalen Bordell befriedigen. Betrunken, auf Randale aus, machen einige junge Männer die Straßen unsicher, der hochprozentige Zuckerrohrschnaps lässt sie alle Grenzen überschreiten und die Scham vergessen. Gewalt, Sex und völlige Hemmungslosigkeit dominieren das nächtliche Leben. Frauen werden für die Männer zum Objekt und sie ergeben sich ihrer Rolle ohne Widerstand, weil sie keinen Ausweg kennen.</plot>
+  <tagline />
+  <runtime>88</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/sOkGy5yg5jSJJvmSuKDddUqzmkd.jpg">https://image.tmdb.org/t/p/original/sOkGy5yg5jSJJvmSuKDddUqzmkd.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/hn18UpRIUY6K5Tj5pUPkXZKThT4.jpg">https://image.tmdb.org/t/p/original/hn18UpRIUY6K5Tj5pUPkXZKThT4.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/21N3pEmSRyG3be8dEILxIINKPlH.jpg">https://image.tmdb.org/t/p/original/21N3pEmSRyG3be8dEILxIINKPlH.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/bf0VZGCCU6ONDTdtlZokl99qvAI.jpg">https://image.tmdb.org/t/p/original/bf0VZGCCU6ONDTdtlZokl99qvAI.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/btf5hNXZXMKkgkje4eNJEMqMlkU.jpg">https://image.tmdb.org/t/p/original/btf5hNXZXMKkgkje4eNJEMqMlkU.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0982849</id>
+  <uniqueid type="imdb" default="true">tt0982849</uniqueid>
+  <uniqueid type="tmdb">46647</uniqueid>
+  <genre>Drama</genre>
+  <country>Brazil</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Hilton Lacerda</credits>
+  <director>Cláudio Assis</director>
+  <premiered>2006-12-12</premiered>
+  <year>2006</year>
+  <status />
+  <code />
+  <aired />
+  <studio>REC Produtores Associados</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=bvPMB-vqMiA</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5330</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Fernando Teixeira</name>
+    <role>Heitor</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/qcUlYCrCUOtIC1ywSi04vhDSBx9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Caio Blat</name>
+    <role>Cícero</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/1mzdCl1OtMlnFwxlYlMNeJ94zjw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Matheus Nachtergaele</name>
+    <role>Everardo</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/zgTT5AP7NYa2hN0jUqHIHkNyp2v.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dira Paes</name>
+    <role>Bela</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/xMUb1GNsUaGazcPm0KhmYfRbMwU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hermila Guedes</name>
+    <role>Dora</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/dJJh7sekL9dl77tviU5yEVXa1qo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Irandhir Santos</name>
+    <role>Maninho</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/kBwk9e25OV32nTRRhBOPEneHUm3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marcelia Cartaxo</name>
+    <role />
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/ch8qtxE9oy9lwNzoksjnRCjfoEu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Conceição Camaroti</name>
+    <role>Dona Margarida</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>João Ferreira</name>
+    <role>Mestre Mário</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mariah Teixeira</name>
+    <role>Auxiliadora</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/nHdTkflhdXRh1K8I79qdTo7UEVD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Magdale Alves</name>
+    <role />
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/wdfWrlt7uMlF3P9cVe5WBiT7uZQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Samuel Vieira</name>
+    <role />
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/ftOGUukK68TsMTOxupsIgPSc77W.jpg</thumb>
+  </actor>
+  <actor>
+    <name>China</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jones Melo</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mano Fialho</name>
+    <role />
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Zezita Matos</name>
+    <role />
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/foQ1jZOHrMjTJB7xd2V8qVEhv5x.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-06-25 05:48:31</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,18 @@
+Datum: 2026-04-27 16:48:42 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+Paris im ausgehenden 19. Jahrhundert: Auguste Rodin, genialer Bildhauer der impressionistischen Skulptur, lernt im Alter von 44 Jahren die talentierte 20-jährige Bildhauerin Camille Claudel, Schwester des Lyrikers Paul Claudel, kennen. Rodin und Camille verbindet bald nicht nur die Liebe zur Bildhauerei. Ihre Beziehung zueinander ist von großer Leidenschaft geprägt, und es entsteht eine enge geistige Verwandtschaft, die sich auch in den künstlerischen Produkten beider äußert. Da Rodin unfähig zu bedingungsloser Liebe ist, trennt sich Camille nach 15 Jahren und geht einen eigenen künstlerischen Weg, der gleichzeitig den Versuch eines selbstständigen Lebens als Frau in einer von Männern geprägten Gesellschaft darstellt. Camille erfährt die Leiden der Einsamkeit und zerbricht.
+______
+
+TXT:
+winter, 1915: camille claudel wurde zwei jahre zuvor gegen ihren willen, auf das bestreben ihrer familie in eine psychiatrische klinik im süden frankreichs eingewiesen. dort fristet sie nun ein trostloses leben und erwartet sehnsüchtig den besuch ihres bruders paul. "camille claudel 1915" ist die chronik der einsamkeit der künstlerin camille claudel während ihrer ersten jahre in einer der psychiatrischen einrichtungen, in denen sie den rest ihres lebens fristen sollte.|produziert in hd|
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:12.2750
+txt_year: 2012
+nfo_year: 2012
+year_diff: 0.0

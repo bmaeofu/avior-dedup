@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:47 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Indochina, 1931: Die Witwe eines französischen Siedlers versucht verzweifelt, sich und ihre beiden Kinder Suzanne und Joseph vor der endgültigen Verarmung zu bewahren. Seit dem Tod des Vaters bewirtschaften sie ihr unfruchtbares Land, das der Ozean jedes Jahr überschwemmt. Für den Kauf des Landes wurden sämtliche Ersparnisse aufgebraucht; als ein reicher chinesischer Landbesitzer, Herr Jo, sich für die junge Suzanne interessiert, sieht die kranke Mutter in einer Heirat der Tochter die Chance, aus dem Elend herauszukommen. Eine Adaption des gleichnamigen Romans von Marguerite Duras
+______
+
+TXT:
+indochina, 1931: die witwe eines französischen siedlers versucht verzweifelt, sich und ihre beiden kinder suzanne und joseph vor der endgültigen verarmung zu bewahren. seit dem tod des vaters bewirtschaften sie ihr unfruchtbares land, das der ozean jedes jahr überschwemmt. für den kauf des landes wurden sämtliche ersparnisse aufgebraucht; als ein reicher chinesischer landbesitzer, herr jo, sich für die junge suzanne interessiert, sieht die kranke mutter in einer heirat der tochter die chance, aus dem elend herauszukommen. eine adaption des gleichnamigen romans von marguerite duras.|
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 2007
+nfo_year: 2009
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 2007
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

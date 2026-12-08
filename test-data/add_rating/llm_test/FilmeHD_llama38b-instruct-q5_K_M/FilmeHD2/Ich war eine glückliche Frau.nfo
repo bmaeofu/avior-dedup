@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Ich war eine glückliche Frau</title>
+  <originaltitle>Ich war eine glückliche Frau</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.800000</value>
+      <votes>50</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.200000</value>
+      <votes>3</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Seit Frau Blok an Demenz leidet, verlässt sie kaum noch das Haus und verbringt ihren Tag zumeist damit, das Familienglück der Nachbarn zu beobachten: Eva, ihr Mann und deren zwei halbwüchsige Kinder führen nach dem Einzug ins Haus nebenan ein harmonisches Familienleben und Frau Blok nimmt daran großen emotionalen Anteil. Ihr gesundheitlicher Zustand verbessert sich in der Folge zusehends. Doch aufgrund ihrer guten Beobachtungsgabe bemerkt sie eines Tages auch als Erste feine Anzeichen dafür, dass das Familienglück ins Wanken gerät. Herr Blok, der feststellt, dass es nun auch seiner Frau sehr viel schlechter geht, beschließt daraufhin, in das Geschehen einzugreifen – mit fatalen Konsequenzen für beide Familien…</plot>
+  <tagline />
+  <runtime>0</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ykoW56oKu7EdmYi7mb2Km35wQS.jpg">https://image.tmdb.org/t/p/original/ykoW56oKu7EdmYi7mb2Km35wQS.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/sI2d31d45hxdjN8aVjhHM8ulUv5.jpg">https://image.tmdb.org/t/p/original/sI2d31d45hxdjN8aVjhHM8ulUv5.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt6084102</id>
+  <uniqueid type="imdb" default="true">tt6084102</uniqueid>
+  <uniqueid type="tmdb">435854</uniqueid>
+  <genre>TV-Film</genre>
+  <genre>Drama</genre>
+  <genre>Liebesfilm</genre>
+  <country>Germany</country>
+  <director>Martin Enlen</director>
+  <premiered>2017-09-01</premiered>
+  <year>2017</year>
+  <status />
+  <code />
+  <aired />
+  <studio>ARD</studio>
+  <trailer />
+  <actor>
+    <name>Rainer Bock</name>
+    <role>Hermann Blok</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/wLn46JXsZDt0pVnheUEWJZ8IvHo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Petra Schmidt-Schaller</name>
+    <role>Eva Sanders</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/ezOqrbTM4747vnHTn5vJZw6MYct.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marc Hosemann</name>
+    <role>Jan Sanders</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/kSsTne6BPaWfMdaKBJp4f4u1rhV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Imogen Kogge</name>
+    <role>Sylvia Blok</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/uEeQNMCfYJ8vLgO7GHubmWezn1e.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Laura Louisa Garde</name>
+    <role>Helen</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/wijPpM5f2oLNKiQ1tYS30QH7hNR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Abendroth</name>
+    <role>Jans Vater</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/icN1MLLzg3mg3aDYfkCl7uJLcbQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Katalyn Bohn</name>
+    <role>Freundin von Eva</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Momo Beier</name>
+    <role>Lena Sanders</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/8C9tFD8EvTntOEQkK4pg4Lft2XY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ben Nicolas Behrend</name>
+    <role>Max Sanders</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Torben Kessler</name>
+    <role>Krankenhausarzt</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-11-02 01:04:54</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

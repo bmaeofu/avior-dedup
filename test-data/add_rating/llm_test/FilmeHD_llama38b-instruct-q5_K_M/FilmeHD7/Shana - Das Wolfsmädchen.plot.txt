@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:33 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Ein Lehrerin entdeckt die versteckten Talente von Shana, die wunderbar Geige spielen kann. Als Shana sich auf eine spirituelle Reise begibt, freundet sie sich mit einem Wolf an, der sie führt und ihr den Weg zu ihren Vorfahren weist, inklusive ihrer Mutter. So kann sie endlich mit dem Tod ihrer Mutter Frieden schließen und so findet Shana eine einzigartige Weise, sich auf musikalischem Wege auszudrücken, was ihr eine Karriere als Violinistin ebnet.
+______
+
+TXT:
+shana ist musikalisch hoch talentiert. sie lebt mit ihrem vater in einem indianerdorf in kanada. seit ihre mutter vor zwei jahren in den wald gegangen und nicht wieder gekommen ist, fühlt sie sich oft einsam. dann spielt sie ganz allein unter dem ahnenbaum auf ihrer geige und scheint damit einen weißen wolf magisch anzulocken.|produziert in hd|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.0000
+txt_year: 2014
+nfo_year: 2014
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Schweiz / Kanada 2014 - basierend auf dem gleichnamigen Roman von Frederica de Cesco
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:canada, switzerland

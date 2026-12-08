@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Bella Amore - Widerstand zwecklos</title>
+  <originaltitle>Bella Amore - Widerstand zwecklos</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.200000</value>
+      <votes>6</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>4.000000</value>
+      <votes>3</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>So ein Pech aber auch... Bella hat ihrem Ex mit einem Baseball die letzten Jahre seines Lebens weggeschossen inklusive seines folgenschweren Seitensprungs. Und der erinnert sich plötzlich nur noch an die guten Jahre mit Bella.</plot>
+  <tagline />
+  <runtime>88</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/m3HpjxXMmxIOjzfAjGq9LskxGwP.jpg">http://image.tmdb.org/t/p/original/m3HpjxXMmxIOjzfAjGq9LskxGwP.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BMGNmMTc4NGUtYjk4Ny00MWIzLTk5ZTEtNTRhZTAyYTkzODFmXkEyXkFqcGdeQXVyMzA3Njg4MzY@._V1_.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/bP0BmBNigjmfiMGrgzGKDmQFmaT.jpg">http://image.tmdb.org/t/p/original/bP0BmBNigjmfiMGrgzGKDmQFmaT.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt4333806</id>
+  <uniqueid type="imdb" default="true">tt4333806</uniqueid>
+  <uniqueid type="tmdb">330067</uniqueid>
+  <genre>Comedy</genre>
+  <country>Germany</country>
+  <set>
+    <name>Bella ... Filmreihe</name>
+  </set>
+  <credits>Melanie Brügel</credits>
+  <director>Edzard Onneken</director>
+  <premiered>2014-09-25</premiered>
+  <year>2014</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5310</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>ger</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Andrea Sawatzki</name>
+    <role />
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BODkxNDY5NzU2M15BMl5BanBnXkFtZTcwNjU1ODMwNw@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Juliane Köhler</name>
+    <role />
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/xEdf9OS5v5pvbbl8lZFlKpHQCjo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Matthias Brenner</name>
+    <role />
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/m28WGfLmVUeeDmxmrWjD0JgVOd8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Katharina Nesytowa</name>
+    <role />
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYzYzZDMwMmQtYjBlMC00Njc2LWJjMGQtODE2MjcxNDRmYzQ0XkEyXkFqcGdeQXVyODAyODU4NjY@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rainer Sellien</name>
+    <role />
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYWNmNjM2YmMtM2NiMi00NDg1LWIyNDctYWNiMGJjODA0YjdhXkEyXkFqcGdeQXVyMjU0NTM4NDg@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thomas Sarbacher</name>
+    <role />
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/pM1YxV8zbYLsUlmu7a4cDyukZfr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Julia Richter</name>
+    <role />
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/eNKaejQvsPZX0KEfr0X3Io0zve3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lucie Hollmann</name>
+    <role />
+    <order>10</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNDJiZGE3ODUtZTYxMi00YWMxLWEyMDYtOTQwMzJmNDljM2VjXkEyXkFqcGdeQXVyMTAwMzUyMzUy._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David A. Hamade</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Patrick Diemling</name>
+    <role />
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Leon Neumann</name>
+    <role />
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Noel Neumann</name>
+    <role />
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Leopold von Verschuer</name>
+    <role />
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Christian Gaul</name>
+    <role />
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alice Köfer</name>
+    <role />
+    <order>19</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2014-09-27 11:47:35</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>13.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

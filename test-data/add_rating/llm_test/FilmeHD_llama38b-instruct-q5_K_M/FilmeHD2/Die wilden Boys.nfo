@@ -1,0 +1,374 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>The Wild Boys</title>
+  <originaltitle>Les Garçons sauvages</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.800000</value>
+      <votes>3463</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.494000</value>
+      <votes>170</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Anfang des 20. Jahrhunderts begehen fünf schwer erziehbare Jungen ein Sexualverbrechen. Zur Strafe kommen sie auf ein Schiff, dessen strenger Kapitän ihnen Gehorsam und Ordnung einbläuen soll. Als sie auf einer Insel mit mysteriösen Pflanzen landen, bemerken die Jungen merkwürdige Veränderungen.</plot>
+  <tagline />
+  <runtime>103</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/gcJsLZvBQCQCT30Wy0lOKASJVM1.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/1PZYJ5G12NpmUzt8q3qi0f34z6M.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/m1W1JFnlNwtEr99SYclKYhORMXQ.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/qRXNWM6aMSfmgiiho62XNbheSo4.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/q0q8mlXJDMQn5RfGfKmykRIVNPV.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/91kszgKuWRTdc8NhhuUSwXJNLsf.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/3P3hZcXDnfBukxIVRnYEtEsBq2O.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/9ETiFw68ogf0lb5U438OtHrGyaC.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/7GyZrbsv1Dg8l025LfTaSKrKTOk.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/zAdnO2Ju3IALOruGiHRco1ik1jx.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/3L8Q48lhHOrIucsJNmYhhS8Su4y.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/wPuTuFbIbgvfIAkwvh7bMhZbKzR.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/48zzeVK4lHZkb2HIEIp4XmjUqWu.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/k3NXFZu3u1cKieuNZGupLlnLvnS.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/x6b1kt8270BW4W8cAIrjfwwVYT5.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/qY0h7pO6x5Qe5oLAhptV1VHlnju.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/yzziERoRYtD0WQXfgInw679WyXN.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/aywbsoJX2WHazvVFCHHowYFXd4h.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/dHZfyiiWWWZzKJ2WdOeuwTAJSQc.jpg</thumb>
+  <fanart>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/zAdnO2Ju3IALOruGiHRco1ik1jx.jpg">https://image.tmdb.org/t/p/original/zAdnO2Ju3IALOruGiHRco1ik1jx.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/3L8Q48lhHOrIucsJNmYhhS8Su4y.jpg">https://image.tmdb.org/t/p/original/3L8Q48lhHOrIucsJNmYhhS8Su4y.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/wPuTuFbIbgvfIAkwvh7bMhZbKzR.jpg">https://image.tmdb.org/t/p/original/wPuTuFbIbgvfIAkwvh7bMhZbKzR.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/48zzeVK4lHZkb2HIEIp4XmjUqWu.jpg">https://image.tmdb.org/t/p/original/48zzeVK4lHZkb2HIEIp4XmjUqWu.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/k3NXFZu3u1cKieuNZGupLlnLvnS.jpg">https://image.tmdb.org/t/p/original/k3NXFZu3u1cKieuNZGupLlnLvnS.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/x6b1kt8270BW4W8cAIrjfwwVYT5.jpg">https://image.tmdb.org/t/p/original/x6b1kt8270BW4W8cAIrjfwwVYT5.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/qY0h7pO6x5Qe5oLAhptV1VHlnju.jpg">https://image.tmdb.org/t/p/original/qY0h7pO6x5Qe5oLAhptV1VHlnju.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/yzziERoRYtD0WQXfgInw679WyXN.jpg">https://image.tmdb.org/t/p/original/yzziERoRYtD0WQXfgInw679WyXN.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/aywbsoJX2WHazvVFCHHowYFXd4h.jpg">https://image.tmdb.org/t/p/original/aywbsoJX2WHazvVFCHHowYFXd4h.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/dHZfyiiWWWZzKJ2WdOeuwTAJSQc.jpg">https://image.tmdb.org/t/p/original/dHZfyiiWWWZzKJ2WdOeuwTAJSQc.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>474444</id>
+  <uniqueid type="imdb">tt6340640</uniqueid>
+  <uniqueid type="tmdb" default="true">474444</uniqueid>
+  <genre>Drama</genre>
+  <genre>Abenteuer</genre>
+  <genre>Fantasy</genre>
+  <country>France</country>
+  <tag>shipwreck</tag>
+  <tag>magic land</tag>
+  <tag>youth gang</tag>
+  <tag>isolated island</tag>
+  <tag>mysterious lands</tag>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Bertrand Mandico</credits>
+  <director>Bertrand Mandico</director>
+  <premiered>2017-06-13</premiered>
+  <year>2017</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Ecce Films</studio>
+  <trailer>plugin://plugin.video.youtube/play/?video_id=pHkoQQEiVsg</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6219</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Pauline Lorillard</name>
+    <role>Romuald</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/j7ODrhbBIIHOQx2z2olXGWoRcFD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vimala Pons</name>
+    <role>Jean-Louis</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/fPbAn7NyV6n3BXZlFOlmBmgUKoP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Diane Rouxel</name>
+    <role>Hubert</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/aGUPuN5g9PmgYIbIWjjl7y34RPY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anaël Snoek</name>
+    <role>Tanguy / Narrator (voice)</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/3K2mw7ODkLIgnrrxEOuRoSq6xY8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mathilde Warnier</name>
+    <role>Sloane</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/xDqKNPhXzTPY5Wh9uAGx8rlHznJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sam Louwyck</name>
+    <role>The Captain</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/lNBebf27sqh0FTYyyvikp77R197.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Elina Löwensohn</name>
+    <role>Doctor Séverin(e)</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/pRFLUsONKzg0hnl2CLnNBE4AJZ1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nathalie Richard</name>
+    <role>Literature Teacher</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/299hXLV3NikHBGFm7J2iIO3c699.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christophe Bier</name>
+    <role>Prosecutor</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/ciFizKHcOMqWuEXq3GMnkAP7JHm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Margaux Fabre</name>
+    <role>Octavio</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/7x7i6PuyMhRVS3ZIklGUa27PHse.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lola Créton</name>
+    <role>Narrator (voice)</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/nD1MS6GZe32kR6JhmXtYghD0P0u.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Coralie Ever Noel</name>
+    <role>The Captain's Daughter</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Stéphane Thomas</name>
+    <role>Tanguy's Mother</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alex Gador</name>
+    <role>Servant</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Olivier Appollodorus</name>
+    <role>Parent #1</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Patrick Fary-Olax</name>
+    <role>Parent #2</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Emmanuel Genvrin</name>
+    <role>Parent #3</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mirella Hoareau</name>
+    <role>Parent #4</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Florence Laroche</name>
+    <role>Parent #5</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dominique Lebot</name>
+    <role>Parent #6</role>
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Pascal Perriaud</name>
+    <role>Parent #7</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Frédérique Plateau</name>
+    <role>Parent #8</role>
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Béatrice Clement</name>
+    <role>Parent Double #1</role>
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/xI1mpoSusAxMvGK5vSwgRT5jqPC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jacques Colin</name>
+    <role>Parent Double #2</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jean-Luc Masquelier</name>
+    <role>Parent Double #3</role>
+    <order>24</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anne Perbal</name>
+    <role>Parent Double #4</role>
+    <order>25</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>France Abar</name>
+    <role>Plant Woman #1</role>
+    <order>26</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Muriel Benard</name>
+    <role>Plant Woman #2</role>
+    <order>27</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marine Inbern</name>
+    <role>Plant Woman #3</role>
+    <order>28</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Véronique Soandraza</name>
+    <role>Plant Woman #4</role>
+    <order>29</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Stéphane Bellenger</name>
+    <role>Statue Man #1</role>
+    <order>30</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tristan Godat</name>
+    <role>Statue Man #2</role>
+    <order>31</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Serge Huo-Chao-Si</name>
+    <role>Sailor #1</role>
+    <order>32</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jean-Pierre Bondu</name>
+    <role>Sailor #2</role>
+    <order>33</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Rémy Cheval</name>
+    <role>Sailor #3</role>
+    <order>34</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Adrien Dourado</name>
+    <role>Sailor #4</role>
+    <order>35</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Julien Graff</name>
+    <role>Sailor #5</role>
+    <order>36</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Erwin Goujon</name>
+    <role>Sailor #6</role>
+    <order>37</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Loïc Pierre</name>
+    <role>Sailor #7</role>
+    <order>38</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Benoît Serre</name>
+    <role>Sailor #8</role>
+    <order>39</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Emmanuel Teillet</name>
+    <role>Sailor #9</role>
+    <order>40</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>François Chaumette</name>
+    <role>Officer</role>
+    <order>41</order>
+    <thumb>https://image.tmdb.org/t/p/original/goqNLuORKf9iu6a0yTsrvfvTHZ4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Felipe Salazar</name>
+    <role>Un marin</role>
+    <order>42</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-04-16 13:17:37</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.18</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

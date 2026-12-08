@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:17 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Nur zu gerne mischt Pater Brown sich bei der Lösung kniffliger Kriminalfälle in die Arbeit der Polizei ein, meist mit durchschlagendem Erfolg. Deswegen wird der Geistliche strafversetzt, auf eine verschlafene Insel namens Abbott's Rock. Zunächst geschieht dort gar nichts, aber irgendwie scheint Pater Brown das Verbrechen anzuziehen: Schon bald treibt eine Diebesbande ihr Unwesen auf der Insel. So macht Brown wieder Schlagzeilen, und wird erneut strafversetzt. Diesmal verschlägt es ihn in eine beschauliche irische Millionärsgemeinde.
+______
+
+TXT:
+die insel abbotts rock ist kaum der platz, wo sich aufregende kriminalfälle zu ereignen pflegen. eben darum hat der bischof sein sorgenkind pater brown dorthin abgeschoben; so hofft er, endlich ruhe vor dessen kriminalistischem tatendrang zu haben. das erweist sich als irrtum. als pater brown sich erneut eines falles annimmt, ist das presse-echo darauf wieder so peinlich, dass hochwürden sich zu einer neuerlichen versetzung des paters gezwungen sieht. diesmal kommt der hobby-detektiv in eine gegend, wo verbrechen seltener sind als regen in der wüste gobi. kaum ist er jedoch ein paar tage dort, ereignet sich ein tödlicher unfall.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.6455
+txt_year: 1962
+nfo_year: 1962
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 1962
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Alt Heidelberg</title>
+    <originaltitle>Alt Heidelberg</originaltitle>
+    <ratings>
+        <rating name="themoviedb" max="10">
+            <value>7.000000</value>
+            <votes>1</votes>
+        </rating>
+        <rating name="imdb" max="10" default="true">
+            <value>6.700000</value>
+            <votes>71</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>Auf Beschluss seines Onkels wird der junge Karl-Heinrich, Erbprinz von Sachsen-Karlsburg, für ein Jahr zum Studium nach Heidelberg geschickt. Nach einer freudlosen Jugend im düster-vornehmen Schloss Karlsburg beginnt für den Prinzen die unbeschwerteste Zeit seines Lebens. Er verliebt sich rettungslos in Käthi, die reizende Tochter seiner Wirtsleute. Doch es ruft die Pflicht: Der Fürst ist schwer erkrankt, und Karl-Heinrich muss zurück, um seine Aufgaben als Erbprinz und künftiger Landesherr zu übernehmen. Zwei Jahre später kommt er noch einmal zu Besuch - aber die frohen Jugendtage und die Liebe sind unwiederbringlich vergangen.</plot>
+    <tagline>Watch your own first timid flight of young love unfold before your eyes in this sweet-scented romance. Hear the "Student Prince" music.</tagline>
+    <runtime>102</runtime>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/yWp1wjIpXIArqdzxFqFIKEXvQNx.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/3OUjEGUjo9SeO7VwMhukNZofuXF.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/nlRSafujZwg50QBRJnx2JfhUjRT.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/npIKTLHQXpqjyPDu8NuV5JDMp20.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/jnn5faNhpAkzVu9CmSr22NWXRvq.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/uO7ap9gqYPUsbO17ErpiE3Zvotb.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/1GoVD44q0kXRSaFAdExHGEpjzV6.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/xylm6zAC8W64LJ4KS5Gw6WEwcXJ.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/iskdFNgj0gPzo0ImG0AFrn7YUDQ.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/nwV7A7J883LQVhAVMMX3GCjyE6U.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/sK98bTQyBBeXkcr1AmU6tAJiPOf.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/lSRKhko8Sc1glSxLBFYWsvbnNfk.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/nwu2oAU6bYqXpfEnYtQyRQy9xKM.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/8LvjfRnpj8ZA2k0u8A0Z6vvFlLW.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/wn3OuWAH920qQk6ct0kqm4GB0zZ.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/enOrvnMfmQibrYZREYGWQBxvKB9.jpg</thumb>
+    <fanart>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/xylm6zAC8W64LJ4KS5Gw6WEwcXJ.jpg">https://image.tmdb.org/t/p/original/xylm6zAC8W64LJ4KS5Gw6WEwcXJ.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/iskdFNgj0gPzo0ImG0AFrn7YUDQ.jpg">https://image.tmdb.org/t/p/original/iskdFNgj0gPzo0ImG0AFrn7YUDQ.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/nwV7A7J883LQVhAVMMX3GCjyE6U.jpg">https://image.tmdb.org/t/p/original/nwV7A7J883LQVhAVMMX3GCjyE6U.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/sK98bTQyBBeXkcr1AmU6tAJiPOf.jpg">https://image.tmdb.org/t/p/original/sK98bTQyBBeXkcr1AmU6tAJiPOf.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/lSRKhko8Sc1glSxLBFYWsvbnNfk.jpg">https://image.tmdb.org/t/p/original/lSRKhko8Sc1glSxLBFYWsvbnNfk.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/nwu2oAU6bYqXpfEnYtQyRQy9xKM.jpg">https://image.tmdb.org/t/p/original/nwu2oAU6bYqXpfEnYtQyRQy9xKM.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/8LvjfRnpj8ZA2k0u8A0Z6vvFlLW.jpg">https://image.tmdb.org/t/p/original/8LvjfRnpj8ZA2k0u8A0Z6vvFlLW.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/wn3OuWAH920qQk6ct0kqm4GB0zZ.jpg">https://image.tmdb.org/t/p/original/wn3OuWAH920qQk6ct0kqm4GB0zZ.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/enOrvnMfmQibrYZREYGWQBxvKB9.jpg">https://image.tmdb.org/t/p/original/enOrvnMfmQibrYZREYGWQBxvKB9.jpg</thumb>
+    </fanart>
+    <mpaa />
+    <playcount>0</playcount>
+    <lastplayed />
+    <genre>Drama</genre>
+    <uniqueid type="tmdb" default="true">262797</uniqueid>
+    <uniqueid type="imdb">tt0052551</uniqueid>
+    <genre>Liebesfilm</genre>
+    <country>Germany</country>
+    <tag>love</tag>
+    <tag>silent film</tag>
+    <tag>prince</tag>
+    <tag>university</tag>
+    <tag>duty</tag>
+    <tag>beer</tag>
+    <tag>heidelberg</tag>
+    <tag>tutor</tag>
+    <tag>barmaid</tag>
+    <tag>camaraderie</tag>
+    <videoassettitle>Standard Edition</videoassettitle>
+    <videoassetid>40400</videoassetid>
+    <videoassettype>0</videoassettype>
+    <hasvideoversions>false</hasvideoversions>
+    <hasvideoextras>false</hasvideoextras>
+    <isdefaultvideoversion>true</isdefaultvideoversion>
+    <director>Ernst Marischka</director>
+    <premiered>1959-12-21</premiered>
+    <year>1959</year>
+    <status />
+    <code />
+    <aired />
+    <studio>Metro-Goldwyn-Mayer</studio>
+    <trailer />
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>av1</codec>
+                <aspect>1.303620</aspect>
+                <width>936</width>
+                <height>718</height>
+                <durationinseconds>6157</durationinseconds>
+                <stereomode />
+                <hdrtype />
+            </video>
+            <audio>
+                <codec>opus</codec>
+                <language>ger</language>
+                <channels>2</channels>
+            </audio>
+            <subtitle>
+                <language />
+            </subtitle>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Christian Wolff</name>
+        <role>Erbprinz Karl-Heinrich</role>
+        <order>0</order>
+        <thumb>http://image.tmdb.org/t/p/original/5vc7Fgk7gmsoYDiPoq03UZJsR3C.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Gert Fröbe</name>
+        <role>Doktor Jüttner</role>
+        <order>1</order>
+        <thumb>http://image.tmdb.org/t/p/original/lIobC5BdEUf4bKHnDBaFGspb3ve.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Sabine Sinjen</name>
+        <role>Käthi</role>
+        <order>2</order>
+        <thumb>http://image.tmdb.org/t/p/original/6MUZzW54yCKvXZCcRi8sg6u3vnD.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Ernst Stahl-Nachbaur</name>
+        <role>Fürst von Sachsen-Karlsburg</role>
+        <order>3</order>
+        <thumb>http://image.tmdb.org/t/p/original/bP2S0I3TB5Ti155aGt3BArTeIY2.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Heinrich Gretler</name>
+        <role>Gastwirt Rüder</role>
+        <order>4</order>
+        <thumb>http://image.tmdb.org/t/p/original/w4kI5xWkrVjbea3sHKvzxlQWFSe.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Rudolf Vogel</name>
+        <role>Kammerdiener Lutz</role>
+        <order>5</order>
+        <thumb>http://image.tmdb.org/t/p/original/7C5ArHHfYi5n1JiEtAOgFqLH2AP.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Walter Bluhm</name>
+        <role>Diener Schölermann</role>
+        <order>6</order>
+        <thumb>http://image.tmdb.org/t/p/original/ajzAFBRKA8ibEHPO8J40oC7t3zT.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Siegfried Schürenberg</name>
+        <role>Staatsminister Haugk</role>
+        <order>7</order>
+        <thumb>http://image.tmdb.org/t/p/original/ywx6wQw1x7m40Id3SlFvsUXgtDd.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Tilo von Berlepsch</name>
+        <role>Kammerherr von Metzing</role>
+        <order>8</order>
+        <thumb>http://image.tmdb.org/t/p/original/gy3DmEYCCE3mNaU8RKZCe4Kuprt.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Harry Meyen</name>
+        <role>Graf Detlev von Asterberg</role>
+        <order>9</order>
+        <thumb>http://image.tmdb.org/t/p/original/tOKBx161dR5zfMqKM33rR1gvCGQ.jpg</thumb>
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2023-07-11 02:31:17</dateadded>
+    <nfo_updated>2026-04-11</nfo_updated>
+</movie>

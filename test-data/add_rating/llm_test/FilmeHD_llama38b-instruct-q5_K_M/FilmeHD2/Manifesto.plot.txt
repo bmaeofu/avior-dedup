@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:49 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Die zweifach oscarprämierte Schauspielerin Cate Blanchett spricht eine Reihe von Monologen in verschiedenen Episoden und ist dabei in zwölf unterschiedlichen Rollen zu sehen: Als Brokerin, konservative Mutter, Geschäftsführerin, Grabrednerin, Punkerin, Choreographin, Lehrerin, Fabrikarbeiterin, Journalistin, Puppenspielerin, Wissenschaftlerin sowie als Obdachloser. Alle Figuren tragen ein kulturhistorisches oder politisches Manifest vor. Karl Max und Friedrich Engels mit ihrer Vorstellung von Kommunismus sind vertreten, die Filmemacher Lars von Trier und Thomas Vinterberg und ihr Dogma 95 ebenfalls. Blanchett präsentiert in ihren Rollen auch die Manifeste von Futuristen, Dadaisten, Fluxus-Künstlern, Suprematisten und Situationisten.
+______
+
+TXT:
+von der nachrichtensprecherin bis zum obdachlosen, von der pop-art bis hin zu dogma 95: in "manifesto" ist die zweifache oscar-gewinnerin cate blanchett in zwölf episoden zu sehen, die allesamt manifeste verschiedener kunstströmungen des 20. jahrhunderts behandeln. unter der regie des film- und videokünstlers julian rosefeldt brilliert cate blanchett chamäleonhaft in einer schauspielerischen tour de force.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 2015
+nfo_year: 2017
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm 2015
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:None

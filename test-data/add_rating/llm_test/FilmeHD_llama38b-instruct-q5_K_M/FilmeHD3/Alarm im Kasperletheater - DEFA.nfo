@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Alarm im Kasperletheater</title>
+  <originaltitle>Alarm im Kasperletheater</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>6.500000</value>
+      <votes>2</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>6.900000</value>
+      <votes>29</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>Bei den Vorbereitungen zur Geburtstagsfeier der Oma soll das Kasperle frische Pfannkuchen einkaufen. Doch das kleine Teufelchen stiehlt ihm die Pfannkuchen. Gemeinsam mit der Kräuterhexe Adelheid, dem Schutzmann Schill, dem König, dem Räuber Fridolin und dem Krokodil will das Kasperle sich die Pfannkuchen zurückholen. Doch das Teufelchen hat alle Pfannkuchen allein verzehrt. Daher plagen ihn nun starke Bauchschmerzen, wodurch er die doch noch stattfindende Feier nicht genießen kann.</plot>
+  <tagline />
+  <runtime>16</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1cMhR2KP5KcpqmnRZYpJPn4rffA.jpg">https://image.tmdb.org/t/p/original/1cMhR2KP5KcpqmnRZYpJPn4rffA.jpg</thumb>
+  <mpaa />
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/pnkRBlE1Z0HQgSlvddL6GnMtNK9.jpg">https://image.tmdb.org/t/p/original/pnkRBlE1Z0HQgSlvddL6GnMtNK9.jpg</thumb>
+  </fanart>
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">356165</uniqueid>
+  <uniqueid type="imdb">tt0815491</uniqueid>
+  <premiered>1960-12-23</premiered>
+  <year>1960</year>
+  <genre>Animation</genre>
+  <genre>Fantasy</genre>
+  <genre>Familie</genre>
+  <country>East Germany</country>
+  <credits>Nils Werner</credits>
+  <credits>Heinz Behling</credits>
+  <credits>Lothar Barke</credits>
+  <director>Lothar Barke</director>
+  <status />
+  <code />
+  <aired />
+  <studio>DEFA-Studio für Trickfilme</studio>
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Peter Voigt</name>
+    <role>(voice)</role>
+    <order>0</order>
+  </actor>
+  <actor>
+    <name>Lothar Barke</name>
+    <role>(voice)</role>
+    <order>1</order>
+  </actor>
+  <actor>
+    <name>Werner Baensch</name>
+    <role>(voice)</role>
+    <order>2</order>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.86</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:32:51 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Die 12-jährige Mickey Miller liebt Pferde über alles. Von den Umzugsplänen ihrer Mutter nach Irland ist das moderne amerikanische Mädchen überhaupt nicht begeistert. Allerdings fällt Mickeys Anwesenheit in Longwood mit der Rückkehr des schwarzen Ritters zusammen, der das verschlafene irische Dorf heimsucht. Mickey hört und sieht Dinge, die für andere versteckt bleiben und stellt schon bald eine besondere Beziehung zu Silver her, einem stolzen und unzähmbaren Pferd in den Ställen eines nahen Schlosses. Als sie erkennt, dass sie unmittelbar mit der Legende des mysteriösen Ritters verbunden ist, macht sie sich gemeinsam mit ihrem neuen Freund Séan (Lorcan Cranitch) auf, ihr neues Zuhause zu beschützen. Zuerst muss sie jedoch das Leben von sieben geheimnisvollen Pferden retten und die Machenschaften einer bösen Dame vereiteln.
+______
+
+TXT:
+mickey muss mit ihrer mutter und ihrem bruder danny vom lebendigen new york in die irische provinz ziehen. sie ist alles andere als begeistert, allerdings ändert sich ihre meinung schlagartig, als sie von geheimnisvollen weißen pferden erfährt, die in den umliegenden wäldern leben sollen. zusammen mit ihrem neu gewonnenen freund sean setzt sie alles daran, die pferde vor der eingebildeten caitlin zu schützen. zudem soll ein alter fluch auf dem ort lasten: man sagt, dass der geist eines schwarzen ritters umherstreife, und erzählt sich von den sieben seelen, die in weißen pferden gefangen sind. die geschichte weckt mickeys neugierde und so will sie von lady thyrza alles wissenswerte über ihren neuen heimatort erfahren. ...|hd-produktion||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:12.5000
+txt_year:None
+nfo_year: 2014
+file_type: txt
+recognized_meta_line:None
+meta_line_present: False
+meta_line_contains_year: False
+recognized_txt_countries_canonical:None

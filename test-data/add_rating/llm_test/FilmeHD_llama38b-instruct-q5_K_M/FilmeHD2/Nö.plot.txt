@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:00 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Dina und Michael, er Arzt, sie Schauspielerin, sind eigentlich glücklich in ihrer Beziehung, bis Michael beginnt, laut über eine Trennung nachzudenken. Die Frage „Könnten wir nicht glücklicher sein als in dieser Konstellation?“ steht im Raum. Aber Dina sagt: „Nö.“ In fünfzehn Situationen und über sieben Jahre hinweg begleiten wir das Paar, wie es sich durchs Leben laviert und dabei versucht, die Liebe nicht aus den Augen zu verlieren. Wie es versucht, den eigenen Eltern gerecht zu werden, im Beruf nicht unterzugehen und selbst gute Eltern zu sein.
+______
+
+TXT:
+dina und michael, er arzt, sie schauspielerin, sind eigentlich glücklich in ihrer beziehung, bis michael beginnt, laut über eine trennung nachzudenken. die frage "könnten wir nicht glücklicher sein als in dieser konstellation?" steht im raum. aber dina sagt: "nö." in fünfzehn situationen und über sieben jahre hinweg begleiten wir das paar, wie es sich durchs leben laviert und dabei versucht, die liebe nicht aus den augen zu verlieren. wie es versucht, den eigenen eltern gerecht zu werden, im beruf nicht unterzugehen und selbst gute eltern zu sein.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.5000
+txt_year: 2019
+nfo_year: 2021
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

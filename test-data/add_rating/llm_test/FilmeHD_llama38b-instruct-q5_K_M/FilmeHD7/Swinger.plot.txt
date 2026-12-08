@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:37 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Munch-Fals’ script follows Adam, who has so far been spoiled by life – a good job, a lovely wife, an expensive villa, an independent son – but still it isn’t good enough. Even the swinger weekend trips he has been taking with his wife have become a joyless routine, and his youthful optimism and appetite for life are distant memories. Then, one day, at another swingers’ club, he does what swingers don’t do – he falls in love.
+______
+
+TXT:
+erotikdrama, großbritannien 2015|das junge glück der journalistin alice mit dem arbeitslosen designer david ist von dessen sexueller impotenz belastet. ein ausflug in die swinger-szene soll abhilfe schaffen.|der debütfilm, der 2015 beim filmfestival edinburgh seine premiere feierte, wagt ein delikates experiment. er zeigt die menschliche verrohung sexbesessener paare ebenso wie einen sextempel als feststätte der freien liebe.|darsteller:|alice - elena anaya|david - owen macdonnell|dolly - elizabeth mcgovern|u. a.|regie: colin kennedy|hd-produktion|altersfreigabe: 16|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 2015
+nfo_year: 2016
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Erotikdrama, Großbritannien 2015
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united kingdom

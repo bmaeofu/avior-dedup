@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:32:33 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Nirgendwo passieren so komische und aufregende Sachen wie in Ellas Schule, das liegt an ihren Mitschülern Hanna, Timo, Pekka, Tiina, Mika, Rambo und natürlich an ihrem Lehrer.Was für ein Schreck: Ellas schöne alte Schule soll abgerissen werden. Dort, wo sie jetzt steht, ist eine Formel 1-Rennstrecke geplant und Ellas Klasse soll in eine ungemütliche Riesenschule wechseln.Um das zu verhindern gibt es nur eine Chance: Ella und ihre Freunde müssen ein Rennen gegen den zukünftigen Formel 1-Weltmeister gewinnen.Die Ella-Bücher sind mit insgesamt 250.000 verkauften Bänden die derzeit erfolgreichste Kinderbuchreihe im Deutschen Buchhandel. Seit 2007 sind 8 Geschichte der finnischen Erfolgsserie von Autor Timo Parvela in Deutschland erschienen. Jetzt kommt die erste Verfilmung der sympathischen Abenteuer nach ihrem großen Erfolg in Finnland auch zu uns ins Kino.
+______
+
+TXT:
+nirgendwo passieren so komische und aufregende sachen wie in ellas schule, das liegt an ihren mitschülern hanna, timo, pekka, tiina, mika, rambo und natürlich an ihrem lehrer.was für ein schreck: ellas schöne alte schule soll abgerissen werden. dort, wo sie jetzt steht, ist eine formel 1-rennstrecke geplant und ellas klasse soll in eine ungemütliche riesenschule wechseln.um das zu verhindern, gibt es nur eine chance: ella und ihre freunde müssen ein rennen gegen den zukünftigen formel 1-weltmeister gewinnen.||info: die ella-bücher sind mit insgesamt 250.000 verkauften bänden die derzeit erfolgreichste kinderbuchreihe im deutschen buchhandel. seit 2007 sind 8 geschichten der finnischen erfolgsserie von autor timo parvela in deutschland erschienen. ...|hd-produktion||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.5000
+txt_year:None
+nfo_year: 2012
+file_type: txt
+recognized_meta_line:None
+meta_line_present: False
+meta_line_contains_year: False
+recognized_txt_countries_canonical:None

@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Eine Kindheit in Tiflis</title>
+  <originaltitle>ძმა</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.700000</value>
+      <votes>273</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.700000</value>
+      <votes>9</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Georgien nach der Unabhängigkeit 1991: Inmitten von Wirtschaftskollaps, Korruption und separatistischen Konflikten geht das Leben weiter. Giorgis kleiner Bruder Datuna ist ein junger Klaviervirtuose. Begeistert hört er klassische Musik, übt stundenlang Klavier und schult sein Gehör. Giorgi selbst hingegen ist mit seinen Kumpels in einige krumme Machenschaften verstrickt. Wie soll er seinem kleinen Bruder so ein gutes Vorbild sein? Die alltägliche Gewalt manifestiert sich immer mehr. Giorgi wird angeschossen und Datuna wird Zeuge einer kaltblütigen Hinrichtung.</plot>
+  <tagline />
+  <runtime>86</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/9TvSyhWVP7ePuL1bzfAjOws05T3.jpg">https://image.tmdb.org/t/p/original/9TvSyhWVP7ePuL1bzfAjOws05T3.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/jK5iaV6bvY51MhJUqoI8Ud8x6jd.jpg">https://image.tmdb.org/t/p/original/jK5iaV6bvY51MhJUqoI8Ud8x6jd.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/mbkDy95WFSFG0g9G4SWWkboKHpb.jpg">https://image.tmdb.org/t/p/original/mbkDy95WFSFG0g9G4SWWkboKHpb.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/dt1te2xNohVG147owwrp6dVDdGH.jpg">https://image.tmdb.org/t/p/original/dt1te2xNohVG147owwrp6dVDdGH.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/xsqNgpKeldEf44Rf53DZp87vIJc.jpg">https://image.tmdb.org/t/p/original/xsqNgpKeldEf44Rf53DZp87vIJc.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/yScvfzGA4guzFuGJi1iXjQkCLo3.jpg">https://image.tmdb.org/t/p/original/yScvfzGA4guzFuGJi1iXjQkCLo3.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt2343465</id>
+  <uniqueid type="imdb" default="true">tt2343465</uniqueid>
+  <uniqueid type="tmdb">249927</uniqueid>
+  <genre>Drama</genre>
+  <country>France</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Dato Chubinishvili</credits>
+  <credits>Téona Grenade</credits>
+  <director>Téona Grenade</director>
+  <director>Thierry Grenade</director>
+  <premiered>2014-01-25</premiered>
+  <year>2014</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5202</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Irakli Basti Ramishvili</name>
+    <role>Giorgi</role>
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Zuka Tsirekidze</name>
+    <role>Datuna</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nato Shengelaya</name>
+    <role>Maia</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/rQqzmZkmqzSp6gA9S67oBiEPlDz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kakhi Kavsadze</name>
+    <role>Archil</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/6izdVXQGrDAxwjLYabA3hcin5oS.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-01 06:54:56</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <videostatus>shorter:00:08:17</videostatus>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

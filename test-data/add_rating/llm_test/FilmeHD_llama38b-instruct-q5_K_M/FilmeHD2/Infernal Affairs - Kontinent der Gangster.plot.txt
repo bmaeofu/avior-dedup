@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:14 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Lau Kin Ming, ein aufstrebender junger Cop, der an vorderster Front bei der Bekämpfung illegaler Banden eingesetzt wird, hat die besten Karten bei seinem Vorgesetzten Wong Chi Shing. Und er ist an den internen Ermittlungen der Dienstaufsicht betreffs Kriminalität in den eigenen Reihen beteiligt. Chen Wing Yan ist ein abgebrühter Ganove, mit Sinn für ausgefallene Tricks. Er genießt mehr Vertrauen bei seinem Boss Hon Sam als jeder andere Killer oder Handlanger und soll jetzt endlich den Polizeispitzel zur Strecke bringen, der die Bande unterwandert hat und jede kriminelle Handlung im Kern sabotiert. Die Realität sieht jedoch ganz anders aus – Lau ist der Gangster und Chen in Wirklichkeit der Undercover-Cop. Als sich die Machtprobe zwischen Gesetz und Triaden dramatisch verhärtet, wird ein direktes Duell unvermeidlich.
+______
+
+TXT:
+ein polizeispitzel, der im innersten kreis einer mafiaorganisation agiert und ein mafiaspitzel, der im innersten kreis der hongkonger polizei spioniert, geraten in ein perfides fernduell.
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.0000
+txt_year: 2002
+nfo_year: 2002
+year_diff: 0.0
+file_type: log
+recognized_meta_line: Spielfilm Hongkong 2002 (Mou gaan dou) - Kontinent der Gangster
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:hong kong

@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=26.09.2015 23:36:35
+Channel=zdf_neo HD (AC3,ger)
+
+[0]
+Id=1999
+Date=26.09.2015
+Time=23:35:00
+Duration=01:30:00
+Title=Quicksand - Gefangen im Treibsand
+Info=Französisch-britischer Spielfilm von 2003
+Series=
+Description=USA 2003|In dem französisch-britischen Thriller "Quicksand - Gefangen im Treibsand" legt sich das Star-Duo Michael Keaton und Michael Caine an der Côte d'Azur mit der russischen Mafia an.|Der New Yorker Finanzprüfer Martin Raikes (Michael Keaton) reist nach Südfrankeich, um für seine Bank Unregelmäßigkeiten in den Transaktionen einer Filmproduktionsfirma zu prüfen. Schon bald entpuppt sich das Ganze jedoch als gefährliches Katz-und-Maus-Spiel.|Darsteller:|Martin Raikes - Michael Keaton|Jake Mellows - Michael Caine|Lela Forin - Judith Godrèche|Oleg Butraskaya - Rade Serbedzija|Vincent Deschamps - Jean-Yves Berteloot|Michael Cote - Matthew Marsh|Joey Patterson - Xander Berkeley|Regie: John Mackenzie|HD-Produktion|Altersfreigabe: 16|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 2.0] [deu]|PDC: 26.09. 23:15 (871887)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={9132434E-5578-4EFA-A79A-C7C439B3B82C}
+
+[Stats]
+Errors=1
+Size=89,90 GB (96527240384 bytes)
+Avr. Datarate=1,420 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+

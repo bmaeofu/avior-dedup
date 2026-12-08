@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:05 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+In der Nähe der kalifornischen Küste kreist ein Hubschrauber, der nach eventuellen überlebenden Ausschau hält. Nach trostloser Suche fliegt man zu der geheimen, unterirdischen Millitärbasis zurück. Dort lebt eine kleine Anzahl von Menschen, die sich aus Wissenschaftlern und Millitär zusammensetzt und Experimente an Zombies durchführen. Man will versuchen die lebenden Toten zu kontrollieren. Als die Versuche mit den Zombies immer noch keine Früchte tragen und der Chef herausfindet, dass einer seiner toten Männer von Oberarzt Frankenstein an einen Zombie verfüttert wurde, dreht er durch. Jetzt kämpfen die Wissenschaftlerin und ihre beiden verbliebenen Freunde gegen das Millitär und die Zombies…
+______
+
+TXT:
+eine kleine gruppe flüchtender - militärs, wissenschaftler und zivilisten - verschanzt sich in einem unterirdischen bunker in florida. milliarden blutgieriger zombies belagern das winzige refugium der letzten überlebenden. deren aussichtslose lage verschärft sich noch, als in der gruppe zunehmend konflikte aufbrechen - mit blutigen konsequenzen ...||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:13.5000
+txt_year: 1985
+nfo_year: 1987
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm USA 1985 (Day of the Dead)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america

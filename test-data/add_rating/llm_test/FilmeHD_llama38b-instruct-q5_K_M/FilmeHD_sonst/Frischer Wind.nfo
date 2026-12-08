@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Frischer Wind</title>
+  <originaltitle>Frischer Wind</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.100000</value>
+      <votes>13</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.000000</value>
+      <votes>3</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Ein halbes Jahr ist es jetzt her, seit seine geliebte Frau starb, und noch immer kann Kurt Tobaben den Verlust nicht überwinden. Der wohlhabende Handschuhfabrikant aus Hamburg vernachlässigt seine Firma, verschanzt sich in seiner Villa und trauert der Vergangenheit nach. Erst ein Ausflug nach Travemünde bringt den verzweifelten Witwer auf andere Gedanken: In einer Hotelbar lernt er Luzy Ditten kennen, die dort als Serviererin arbeitet und ihn mit ihrer offenen, verständnisvollen Art sofort in ihren Bann zieht.</plot>
+  <tagline />
+  <runtime>87</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/88tFsaLXwT6Hv8iKFRyd0zb5Kks.jpg">http://image.tmdb.org/t/p/original/88tFsaLXwT6Hv8iKFRyd0zb5Kks.jpg</thumb>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1598804</id>
+  <uniqueid type="imdb" default="true">tt1598804</uniqueid>
+  <uniqueid type="tmdb">408717</uniqueid>
+  <genre>TV-Film</genre>
+  <genre>Drama</genre>
+  <credits>Gabriele Kreis</credits>
+  <director>Imogen Kimmel</director>
+  <premiered>2009-07-30</premiered>
+  <year>2009</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.738890</aspect>
+        <width>1252</width>
+        <height>720</height>
+        <durationinseconds>5244</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>ger</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Günther Maria Halmer</name>
+    <role>Kurt Tobaben</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/lw9vSGAlFE0dLnleN2BqepXjW4e.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Teresa Weißbach</name>
+    <role>Luzy Ditten</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/al0Gm1KmOP8jwtVs5bhYsSitaFv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Floriane Daniel</name>
+    <role>Karin Kracht</role>
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjA5OTgzNTAxM15BMl5BanBnXkFtZTgwOTA1MDk1MDE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ingeborg Westphal</name>
+    <role>Ruth Brede</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/aYbpi4FN29jmBLXikDwovjn8CI5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dirk Martens</name>
+    <role>Viktor Kracht</role>
+    <order>5</order>
+    <thumb>http://ia.media-imdb.com/images/M/MV5BMTgwNzkwODMyNV5BMl5BanBnXkFtZTgwMDU2MTAwMTE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ole Tillmann</name>
+    <role>Kai Tobaben</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2016-04-09 15:35:21</dateadded>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

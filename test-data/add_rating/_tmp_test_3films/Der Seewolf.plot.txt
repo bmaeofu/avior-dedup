@@ -1,0 +1,22 @@
+Datum: 2026-04-27 16:48:39 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+Ein Gentleman ist gezwungen, auf einem Segelschiff  beherrscht von einem tyrannischen Kapitän zu arbeiten.
+______
+
+TXT:
+brd 1971|der schiffbrüchige schriftsteller humphrey van weyden wird von dem robbenfänger "ghost" gerettet. doch einmal an bord muss er feststellen, dass er das schiff nicht mehr verlassen kann.||kapitän larsen, genannt der seewolf, herrscht unerbittlich auf der "ghost", es gelten allein seine gesetze. er lässt van weyden als schiffsjungen arbeiten und demütigt ihn unablässig. plötzlich erkennt van weyden, dass er larsen schon einmal begegnet ist.|darsteller:|wolf larsen - raimund harmstorf|humphrey van weyden - edward meeks|maud brewster - beatrice cardon|thomas mugridge - emmerich schäfer|george leach - peter kock|wolf larson als junge - dieter schidor|regie: wolfgang staudte||hd-produktion||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens: 100
+Time deepcompare: 36.585s
+
+Score:16.0000
+txt_year: 1971
+nfo_year: 1975
+year_diff: 4.0

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:54 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Die bodenständige Kristin ist es gewohnt, alle Fäden in der Hand zu halten. Das gilt für ihr Geschäft ebenso wie für die rebellischen Anflüge ihrer pubertierenden Tochter Ida. Mit dem Auftauchen ihrer jüngeren Schwester Marit gerät diese wohlgeordnete Welt in Gefahr. Kristin hat Ida niemals erzählt, dass Marit Idas leibliche Mutter ist. Bei der Geburt selbst fast noch ein Kind hatte diese ihre Tochter bei Kristin gelassen - und verschwand daraufhin.
+______
+
+TXT:
+die bodenständige kristin ist es gewohnt, alle fäden in der hand zu halten. das gilt für ihr geschäft ebenso wie für die rebellischen anflüge ihrer pubertierenden tochter ida. mit dem auftauchen ihrer jüngeren schwester marit gerät diese wohlgeordnete welt in gefahr. kristin hat ida niemals erzählt, dass marit idas leibliche mutter ist.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 2011
+nfo_year: 2010
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2011
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

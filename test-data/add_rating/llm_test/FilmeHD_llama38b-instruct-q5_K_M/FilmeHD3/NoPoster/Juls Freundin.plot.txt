@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:35:29 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Phöbe Panizzi, an attractive woman in her late twenties, has more or less learned to manage her life as an illiterate right in the middle of a large city in Germany. She has arranged herself with the price she has to pay for her s...
+______
+
+TXT:
+die 25-jährige, unkonventionelle phoebe panizzi führt ein eigenbrötlerisches leben. sie hangelt sich von aushilfsjob zu aushilfsjob, geht alleine zum angeln und beschränkt ihre zuneigung auf die kaninchen, die sie auf ihrem dachgarten hält. phoebe hat ein großes geheimnis: sie hat nie richtig lesen und schreiben gelernt. der 16-jährige jul hat sich in phoebe verliebt und ringt hartnäckig um jeglicher art von zuneigung ihrerseits. die hat allerdings nur augen für juls vater daniel. nach vielen missverständnissen kommt jul hinter phoebes geheimnis und versucht sie zu einem besuch in der sprachschule zu motivieren.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year:None
+nfo_year: 2002
+file_type: txt
+recognized_meta_line: PDC: 30.04. 11:30 (991966)
+meta_line_present: True
+meta_line_contains_year: False
+recognized_txt_countries_canonical:None

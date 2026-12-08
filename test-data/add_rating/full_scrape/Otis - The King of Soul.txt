@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=13.02.2015 02:08:06
+Channel=arte HD (AC3,deu)
+
+[0]
+Id=18461
+Date=13.02.2015
+Time=02:05:00
+Duration=01:00:00
+Title=Otis - The King of Soul
+Info=Musik, Deutschland, 2013, SWR / WDR              58 Min.
+Series=
+Description=Otis Redding war einer der einflussreichsten Soulsänger der 60er Jahre: Er gilt bis heute als eine der eindrucksvollsten Stimmen dieser Musikrichtung. Trotz seines frühen Todes 1967 hat der US-amerikanische Musiker zahllose Künstler seiner und nachfolgender Generationen beeinflusst. Der Film zeichnet ein Porträt von Otis Redding mit Originalkonzertaufnahmen aus den 60ern, Kommentaren seiner Weggefährten und Impressionen aus seiner Heimat in den Südstaaten der USA, die zeigen, wie präsent Otis Redding und seine Musik auch heute noch sind.. |Produziert in HD|[16:9] [H.264] [HD]|[stereo] [deu]|franz. oder Audiodeskription [mis]|[stereo] [fra]|[AC-3] [mul]|[DVB subtitles] [deu]|[DVB subtitles] [fra]|[DVB subtitles] [deu]|PDC: 13.02. 02:25 (430233)
+Charset=255
+Content=0
+MinimumAge=0
+TimerID={61E04D31-D3BC-4B85-8950-322BC52CE62E}
+
+[Stats]
+Errors=0
+Size=3,52 GB (3781220124 bytes)
+Avr. Datarate=1,029 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+

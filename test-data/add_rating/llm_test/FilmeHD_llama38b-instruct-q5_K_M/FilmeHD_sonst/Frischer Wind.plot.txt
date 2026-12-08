@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:18 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Ein halbes Jahr ist es jetzt her, seit seine geliebte Frau starb, und noch immer kann Kurt Tobaben den Verlust nicht überwinden. Der wohlhabende Handschuhfabrikant aus Hamburg vernachlässigt seine Firma, verschanzt sich in seiner Villa und trauert der Vergangenheit nach. Erst ein Ausflug nach Travemünde bringt den verzweifelten Witwer auf andere Gedanken: In einer Hotelbar lernt er Luzy Ditten kennen, die dort als Serviererin arbeitet und ihn mit ihrer offenen, verständnisvollen Art sofort in ihren Bann zieht.
+______
+
+TXT:
+der tod seiner geliebten frau hat kurt tobaben aus der bahn geworfen. in dem gefühlvollen drama kehrt der gebrochene witwer mit hilfe einer jungen kellnerin ins leben zurück - und nicht nur er erlebt dabei so manche überraschung.||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 2011
+nfo_year: 2009
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2011
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

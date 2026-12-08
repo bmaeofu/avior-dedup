@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Das Kindermädchen - Mission Südafrika</title>
+  <originaltitle>Das Kindermädchen - Mission Südafrika</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.400000</value>
+      <votes>26</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.700000</value>
+      <votes>3</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Auch Henriettes zweiter Einsatz als Premium-Nanny führt sie an einen exotischen Ort. Die junggebliebene Frau Mitte 50 reist nach Südafrika, um dort auf einer Farm in der Einöde auf zwei gelangweilte Kinder aufzupassen. Anton und Linus sind für vier Wochen bei ihrem Opa Konrad Eckstein untergebracht. Eckstein hat eigenlich kein großes Interesse an seinen Enkeln, er widmet sich lieber seinen Tieren. Da kommt Nanny Henriette gerade richtig – auch wenn er sich für die ältere Dame ebenfalls nicht erwärmen kann. Doch Henriette will die stoische Art Ecksteins nicht hinnehmen. Sie forscht nach, warum der Großvater keine Lust hat, sich mit seinen Enkeln zu beschäftigen und fragt sich außerdem, warum Johanna Ecksteins Tochter, die Farm vor langer Zeit verlassen hat. Wer weiß, vielleicht kann Henriette die Familie wieder vereinen.</plot>
+  <tagline />
+  <runtime>88</runtime>
+  <mpaa />
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/jZxejXG3TdRfdbeQ32ZZRnQ7fPF.jpg">https://image.tmdb.org/t/p/original/jZxejXG3TdRfdbeQ32ZZRnQ7fPF.jpg</thumb>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt9159146</id>
+  <uniqueid type="imdb" default="true">tt9159146</uniqueid>
+  <uniqueid type="tmdb">571407</uniqueid>
+  <genre>Comedy</genre>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <credits>Robert Krause</credits>
+  <director>Udo Witte</director>
+  <status />
+  <code />
+  <aired />
+  <studio>FFP New Media GmbH</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5321</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Filip Peeters</name>
+    <role />
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/sHLGYgP1RvZPFnkP2pwO0vASsL5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Saskia Vester</name>
+    <role />
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/80nWkRKN9BY5b5XyloWTlcxrRxo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Liam Bosman</name>
+    <role />
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Neels Clasen</name>
+    <role />
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jenna Dover</name>
+    <role />
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/3sPpYR122yoFS83mdlQcBKSwAHb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Finn Kenny</name>
+    <role />
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anton Petzold</name>
+    <role />
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/jvCs7y3tUfMRTsHmMjUSIPneIj2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jürgen Tonkel</name>
+    <role />
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/AdK9P9lWYNIiT4g6hIahPpTp6zX.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2019-01-01 02:09:14</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>13.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

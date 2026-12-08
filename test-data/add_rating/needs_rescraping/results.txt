@@ -1,0 +1,18 @@
+Datum: 26-04-11 07:55:23
+Datum: 26-04-11 07:56:20
+Datum: 26-04-11 07:56:47
+Datum: 26-04-11 07:57:40
+Datum: 26-04-11 08:03:32
+Datum: 26-04-11 08:03:58
+Datum: 26-04-11 08:04:20
+/media/transcoded/check_nfo/HD2/Der Vater der Braut.nfo	nfostatus:*Year difference*	Check nfo file (Year difference=41)
+/media/transcoded/check_nfo/HD2/Der Seewolf.nfo	nfostatus:*Year difference*	Check nfo file (Year difference=30)
+/media/transcoded/check_nfo/HD2/Der Dieb des Lichts.nfo	nfostatus:*Year difference*	Check nfo file (Year difference=4)
+/media/transcoded/check_nfo/HD2/Camille Claudel 1915.nfo	nfostatus:*Year difference*	Check nfo file (Year difference=24)
+/media/transcoded/check_nfo/HD2/Brief einer Unbekannten.nfo	nfostatus:*Year difference*	Check nfo file (Year difference=53)
+/media/transcoded/check_nfo/HD2/Helix.nfo	nfostatus:*Year difference*	Check nfo file (Year difference=10)
+/media/transcoded/check_nfo/HD2/Möbius.nfo	nfostatus:*Year difference*	Check nfo file (Year difference=17)
+/media/transcoded/check_nfo/HD2/Bach in Brazil.nfo	nfostatus:*Year difference*	Check nfo file (Year difference=4)
+/media/transcoded/check_nfo/HD2/Alt-Heidelberg.nfo	nfostatus:*Year difference*	Check nfo file (Year difference=31)
+/media/transcoded/check_nfo/HD2/Angst.nfo	nfostatus:*Year difference*	Check nfo file (Year difference=32)
+/media/transcoded/check_nfo/HD2/Der Gehenkte.nfo	nfostatus:*Year difference*	Check nfo file (Year difference=41)

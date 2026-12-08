@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:19 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Da die tolldreisten Streiche der 11a vehement zunehmen, muss nach Meinung der Lehrerschaft endlich hart durchgegriffen werden. So bittet Oberstudiendirektor Taft beim Kultusministerium um einen besonders “harten” Spezialisten für die renitente Klasse. Dank Pepes Eingreifen wird jedoch der besonders sanftmütige Dr. Glücklich geschickt.
+______
+
+TXT:
+pepe nietnagel, pfiffiger pennäler an einem gymnasium, heckt mit seinen klassenkameraden immer neue streiche aus. ein junger lehrer zeigt verständnis für die rasselbande - darum möchte pepe ihm gern helfen, die hübsche tochter des direktors zur frau zu gewinnen, und lässt sich dafür einiges einfallen.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 1968
+nfo_year: 1969
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 1968
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

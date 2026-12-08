@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:35:36 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der korrupte österreichische Polizist Albert Schuh arbeitet in der Abteilung „Einbruch und Diebstahl“. Und er ist nicht gut drauf. Sein Partner Hintermeier wurde vor vier Monaten erschossen und der Mörder ist noch nicht gefasst.  Mit dem Leiter der Mordkommission, Grubmüller verbindet Schuh eine langjährige Feindschaft. Schuh ermittelt deshalb selbst.\r In seine privaten Ermittlungen platzt dann ein Deutscher namens Thorsten, den er von seiner Chefin, als neuen Partner vorgesetzt bekommt. Was soll das? Hat Schuh nicht schon genug Probleme? Schuh ist angefressen. Thorsten, ein Ausbund aus Korrektheit und Ehrgeiz klebt an Schuh wie eine Klette, ist ihm bei seinen Ermittlungen nur im Weg, kritisiert alles was er tut und ist für Schuh so entbehrlich wie ein Loch im Knie.
+______
+
+TXT:
+fernsehfilm, österreich / deutschland 2010|seit monaten ermittelt der korrupte wiener polizist albert schuh erfolglos im mordfall an seinem ehemaligen freund und kollegen. dann bekommt er einen jungen, überambitionierten partner.||die krimikomödie lebt vom gelungenen zusammenspiel seiner hauptdarsteller wolfgang böck als wiener urgestein und florian bartholomäi als ambitionierter deutscher nachwuchspolizist mit pennäler-charme.|darsteller:|schuh - wolfgang böck|thorsten - florian bartholomäi|stadthauptfrau - aglaia szyszkowitz|susi wagner - julia stemberger|lucy - ursula strauss|regie: nikolaus leytner|buch/autor: nikolaus leytner, katarina bali||hd-produktion||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:13.5000
+txt_year: 2010
+nfo_year:None
+file_type: txt
+recognized_meta_line: Fernsehfilm, Österreich / Deutschland 2010
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:austria, germany

@@ -1,0 +1,240 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Irrlicht</title>
+  <originaltitle>Fogo-Fátuo</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.000000</value>
+      <votes>1029</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.880000</value>
+      <votes>25</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Wir schreiben das Jahr 2069. Auf dem Sterbebett erinnert sich der ehrwürdige Regent Alfredo, König ohne Krone, an seine ausschweifende Jugend als Feuerwehr-Azubi. Die Begegnung mit seinem Ausbilder Afonso entzündete damals eine leidenschaftliche Liebe – und den gemeinsamen Willen, den Status quo zu verändern.</plot>
+  <tagline>A musical fantasy by João Pedro Rodrigues</tagline>
+  <runtime>43</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/sM7nXjtRnCfsDhbqv44L9HzEWQC.jpg">https://image.tmdb.org/t/p/original/sM7nXjtRnCfsDhbqv44L9HzEWQC.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/11DCSb6hWSok3zF0MDFalLCkCiB.jpg">https://image.tmdb.org/t/p/original/11DCSb6hWSok3zF0MDFalLCkCiB.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/kokOS8sAfNyzcflvJK9xXRZPe9Z.jpg">https://image.tmdb.org/t/p/original/kokOS8sAfNyzcflvJK9xXRZPe9Z.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/AeTcDA1gQKH2SuN7aPn8hA35yZX.jpg">https://image.tmdb.org/t/p/original/AeTcDA1gQKH2SuN7aPn8hA35yZX.jpg</thumb>
+  </fanart>
+  <mpaa>Rated VM18</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt11460816</id>
+  <uniqueid type="imdb" default="true">tt11460816</uniqueid>
+  <uniqueid type="tmdb">964704</uniqueid>
+  <genre>Komödie</genre>
+  <genre>Musik</genre>
+  <genre>Liebesfilm</genre>
+  <genre>Fantasy</genre>
+  <country>France</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>João Rui Guerra da Mata</credits>
+  <credits>João Pedro Rodrigues</credits>
+  <credits>Paulo Lopes Graça</credits>
+  <director>João Pedro Rodrigues</director>
+  <premiered>2022-09-14</premiered>
+  <year>2022</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Terratreme</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=yhxLSXpMUhI</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>2639</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Mauro Costa</name>
+    <role>Alfredo</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/lt6221EeBVdKtdBEm6ROajEnjvR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>André Cabral</name>
+    <role>Afonso</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/cVm7qjxaJmdlLduyNl1nrUccSwS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joel Branco</name>
+    <role>Alfredo - 2069</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/khiznngRLKOpxwP4OFxfVRU5kzx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Oceano Cruz</name>
+    <role>Afonso - 2069</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Margarida Vila-Nova</name>
+    <role>Teresa</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/xhuae5uvfzonRaIy1jR8ctKVal4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Miguel Loureiro</name>
+    <role>Eduardo</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/nEl8k5amhVchwKHjKNIOlygZTYg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dinis Vila-Nova</name>
+    <role>Sebastião</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Luísa Castelo Branco</name>
+    <role>Carlota</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Teresa Madruga</name>
+    <role>Ama</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/yJ10VBNn1aNavJD09tv0nGPop2R.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ana Bustorff</name>
+    <role>Cunhada de Alfredo</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/8DCRwf1qBHjmXxEnWHwxWV3wIyA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anabela Moreira</name>
+    <role>Rata de sacristia</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/s8PnfdqEMQKhC22exGYh9MYOcUa.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Raquel Rocha Vieira</name>
+    <role>Rata de sacristia</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/mbCuBLlhdLadYtsMavgWvC9uCpA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Cláudia Jardim</name>
+    <role>Comandante</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Joana Barrios</name>
+    <role>Bombeira Otília</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/wCFiGdm5nwaSeWD9hLwVhR8SVSs.jpg</thumb>
+  </actor>
+  <actor>
+    <name>João Villas-Boas</name>
+    <role>Marido da Cunhada</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/zXiuO72IdrUZ1zTAszyzunD0mUq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>João Reis Moreira</name>
+    <role>Bombeiro</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Vasco Redondo</name>
+    <role>Sancho</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>João Mota</name>
+    <role>Marido da Cunhada</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/jL0ZPZkp1wiLVDUMbI7WIAs1ObO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Paulo Bragança</name>
+    <role>Primo de Alfredo</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/d5QjOadp1UCG2KP1ehWAdy5NISw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>João Caçador</name>
+    <role>Bombeiro</role>
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sérgio Coragem</name>
+    <role>Comandante - 2069</role>
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/n1JCA1YkoiFDGz0iv1tq6BV23Je.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Antonio Calpi</name>
+    <role>Bombeiro - 2069</role>
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mick Bateman</name>
+    <role>Bombeiro - 2069</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Pedro Antunes</name>
+    <role>Bombeiro - 2069</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Altina Martins</name>
+    <role>Freira - 2069</role>
+    <order>24</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-11-05 01:41:20</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <videostatus>shorter:00:06:00</videostatus>
+  <nfo_score>13.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

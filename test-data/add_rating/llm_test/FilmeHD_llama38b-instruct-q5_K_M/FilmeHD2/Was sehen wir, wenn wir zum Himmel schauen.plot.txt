@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:17 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Es ist Liebe auf den ersten Blick, als sich Lisa und Giorgi in der georgischen Stadt Kutaissi für einen kurzen Moment begegnen. Die Liebe erwischt sie so plötzlich, dass sie sogar vergessen, sich gegenseitig ihre Namen zu verraten. Bevor sie beide wieder ihrer Wege gehen, vereinbaren sie, sich am nächsten Tag zu treffen. Doch die beiden ahnen nicht, dass sie einem Fluch zum Opfer fallen. Gelingt es ihnen, sich wiederzusehen? Und falls es ihnen gelingt, werden sie sich wiedererkennen? Das Leben in der Stadt geht währenddessen weiter, die Straßenhunde streunen herum, die Fußballweltmeisterschaft beginnt und eine Filmcrew, die sich der Aufgabe verschrieben hat, die wahre Liebe zu finden, könnte Lisas und Giorgis Rettung sein.
+______
+
+TXT:
+es ist liebe auf den ersten blick, als lisa und giorgi sich in der georgischen stadt kutaissi für einen kurzen moment begegnen. in diesem seltsamen augenblick, in dem ihre liebe beginnt, fallen lisa und giorgi einem fluch zum opfer, der sie dazu verdammt, am nächsten tag mit einem völlig anderen aussehen zu erwachen, so dass sie sich nicht wiederfinden sollen.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:14.5000
+txt_year: 2019
+nfo_year: 2021
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland/Georgien 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:georgien, germany

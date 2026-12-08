@@ -1,0 +1,226 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Rotfuchs</title>
+  <originaltitle>Rotfuchs</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>1.000000</value>
+      <votes>2</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>5.700000</value>
+      <votes>22</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Briefträgerin Eva ist Ende zwanzig, unverheiratet und Mutter eines zwölfjährigen Sohns. Sie verliebt sich in den Binnenschiffer Jon ­ der leider schon verlobt ist. Das spornt Eva dazu an, ihr Leben umzukrempeln. Sie wechselt den Job und ändert ihr Aussehen. Das Glück scheint perfekt, als Eva schwanger wird…</plot>
+  <tagline />
+  <runtime>78</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/wSlwAJKL0bXcnLA2QXFYfJvv7hA.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/iyIoYlQMGJ85lmTWOp2uNuiDIEp.jpg</thumb>
+  <fanart />
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>259957</id>
+  <uniqueid type="imdb">tt0124100</uniqueid>
+  <uniqueid type="tmdb" default="true">259957</uniqueid>
+  <genre>Komödie</genre>
+  <genre>Drama</genre>
+  <genre>Liebesfilm</genre>
+  <genre>TV-Film</genre>
+  <country>East Germany</country>
+  <country>Germany</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Manfred Mosblech</credits>
+  <credits>Peter Abraham</credits>
+  <director>Manfred Mosblech</director>
+  <premiered>1976-04-01</premiered>
+  <year>1976</year>
+  <status />
+  <code />
+  <aired />
+  <studio>DEFA-Studio für Spielfilme</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>4710</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Angelika Waller</name>
+    <role>Eva</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/uuZJuAq2DWJWMhHsQrm8nDBDMRO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jürgen Zartmann</name>
+    <role>Jon</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/zb3tdMo5XVKgl8ndXvSThYz26Fh.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Günter Naumann</name>
+    <role>Engel</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/rYHUSKKTF5eSzWJkszjXzy6yVBN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Harald Wandel</name>
+    <role>Martin</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Manfred Borges</name>
+    <role>Marski</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/xvTVIpL2FlRTeTDPe6WvoJ7ODZ6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Norbert Christian</name>
+    <role>Albert</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/jBt2lEiQ2tQ1IrRLbSiTXH5zW8p.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ruth Kommerell</name>
+    <role>Gertrud</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/1xMYa93XrEbCaxrz6anHFOsy3uN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Karin Schröder</name>
+    <role>Sabine</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/cVU8Z5f1k2hRgRf8faFG9vyEO6R.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Evelyn Opoczynski</name>
+    <role>Lisa</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/7yMweVIdgEm9DG8GRtkqD5Vd0yf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marianne Behrens</name>
+    <role />
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Heinz Behrens</name>
+    <role>Pilarski</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/roQdoJ6at5U4xTSSnr1JPpnbKvO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christoph Beyertt</name>
+    <role>Head of office</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/uv8iBaelN47buIiWWqOo6Z0p7u9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Fred Mahr</name>
+    <role />
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/6IWv5CxN53O6RuSBfg6Ekp9vwBG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Willi Neuenhahn</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Erich Petraschk</name>
+    <role>Nikodemus</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Berthold Schulze</name>
+    <role />
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ernst-Georg Schwill</name>
+    <role />
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/phVEUQ9aqfZS5pzPJxIGCjrvKWD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gudrun Wendler</name>
+    <role />
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anne Wollner</name>
+    <role />
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Else Wolz</name>
+    <role />
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ostara Körner</name>
+    <role />
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/jglCEq3tewFgE0YMMf32gdLnqc3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Klaus Bamberg</name>
+    <role />
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Angela Brunner</name>
+    <role />
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/1vxFFEmemwZEv6OXYkbGLd9mndq.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2024-04-20 21:44:29</dateadded>
+  <plot_sim_score_date>2026-03-25</plot_sim_score_date>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>base</nfo_score_type>
+  <year_diff>3</year_diff>
+  <nfostatus>Check nfo file (year_difference=3)</nfostatus>
+</movie>

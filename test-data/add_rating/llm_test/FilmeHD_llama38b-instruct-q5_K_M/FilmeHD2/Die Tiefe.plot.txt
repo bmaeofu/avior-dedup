@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:40 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Die Nordsee vor Islands Küste im Winter 1984: Es sollte eine Ausfahrt wie immer werden für einen Fischkutter und es wurde die letzte. Kurz vor den für ihre felsigen Gewässer bekannten Westmännerinseln verhakt sich das Schleppnetz im Untergrund und bringt das Schiff zum Kentern. Ein Teil der Mannschaft ertrinkt direkt. Den anderen steht ein Tod durch Unterkühlung in den eisigen Fluten bevor. Doch wie durch ein Wunder erreicht Crew-Mitglied Gulli das rettende Ufer. Als einziger Überlebender sieht er sich mit einer zweifelhaften Gnade konfrontiert.
+______
+
+TXT:
+eisige see, klirrende kälte: der fischkutter, auf dem gulli seinem dienst nachgeht, ist gekentert, die anderen crewmitglieder sind ertrunken oder erfroren. nur gulli schwimmt weiter und weiter, den blick gen himmel, im zwiegespräch mit den möwen. es ist der beginn eines dramatischen abenteuers, unglaublich aber wahr. islands kultregisseur baltasar kormákur ("contraband", "101 reykjavík") verfilmt eine wahre begebenheit, die sich 1984 in seiner heimat zugetragen hat - eine reale heldengeschichte, ein moderner mythos.|produziert in hd|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.0000
+txt_year: 2012
+nfo_year: 2012
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Island 2012 (Djupid)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:iceland

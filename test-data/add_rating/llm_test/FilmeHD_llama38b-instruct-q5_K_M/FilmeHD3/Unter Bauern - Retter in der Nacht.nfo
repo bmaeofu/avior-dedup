@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Saviors in the Night</title>
+  <originaltitle>Unter Bauern</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.500000</value>
+      <votes>319</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>Based on the memories of Marga Spiegel. In her narrative, published in 1965, she describes how courageous farmers in southern Munsterland hid her, her husband Siegfried and their little daughter Karin from 1943 until 1945, thus saving them from deportation to the extermination camps in the East.. Without reservation, the farmers offer the refugees their protection. Th...</outline>
+  <plot>Based on the memories of Marga Spiegel. In her narrative, published in 1965, she describes how courageous farmers in southern Munsterland hid her, her husband Siegfried and their little daughter Karin from 1943 until 1945, thus saving them from deportation to the extermination camps in the East.. Without reservation, the farmers offer the refugees their protection. That this turns them into heroes would never occur to them. They are used to weathering even dangerous situations somehow, guided only by their instinct and century-old code of ethics. They risk their own lives, and, if necessary, even that of their families. There is never a discussion about friendship, reliability, humanity.</plot>
+  <tagline />
+  <runtime>92</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1qtCzEwwvUMC69c4b1PR8meLrbT.jpg">https://image.tmdb.org/t/p/original/1qtCzEwwvUMC69c4b1PR8meLrbT.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ksdd3k4TkQGscvMCYWHt0QGPb9U.jpg">https://image.tmdb.org/t/p/original/ksdd3k4TkQGscvMCYWHt0QGPb9U.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/tRPbMaSCtCsAbxT7DSQ5wlFoDLn.jpg">https://image.tmdb.org/t/p/original/tRPbMaSCtCsAbxT7DSQ5wlFoDLn.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/34sMp67HAjFIJg0RCzkTHMQMljt.jpg">https://image.tmdb.org/t/p/original/34sMp67HAjFIJg0RCzkTHMQMljt.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1298617</id>
+  <uniqueid type="imdb" default="true">tt1298617</uniqueid>
+  <uniqueid type="tmdb">37980</uniqueid>
+  <genre>Drama</genre>
+  <genre>History</genre>
+  <country>Germany</country>
+  <country>France</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Otto Jägersberg</credits>
+  <credits>Imo Moszkowicz</credits>
+  <credits>Heidrun Schleef</credits>
+  <director>Ludi Boeken</director>
+  <premiered>2009-10-07</premiered>
+  <year>2009</year>
+  <status />
+  <code />
+  <aired />
+  <studio>3L Filmproduktion</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.849710</aspect>
+        <width>1280</width>
+        <height>692</height>
+        <durationinseconds>5550</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Veronica Ferres</name>
+    <role>Marga Spiegel</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/coHFoFuANZyDaIUBuJoOeSgGEKl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Armin Rohde</name>
+    <role>Menne Spiegel</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/h1CuhGgADJFD9vw1IYFskJK9q9V.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Margarita Broich</name>
+    <role>Frau Aschoff</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/h632/6O1RCsEu7olUgWjvO9tSEsTX7EZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Luisa Mix</name>
+    <role>Karin Spiegel</role>
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjAxMTYxODYzM15BMl5BanBnXkFtZTcwNDYwMTk4NA@@._V1_QL75_UY140_CR36,0,140,140_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marlon Kittel</name>
+    <role>Klemens Aschoff</role>
+    <order>4</order>
+    <thumb>http://ia.media-imdb.com/images/M/MV5BMTk2MjQ5NTE4MV5BMl5BanBnXkFtZTcwMzYxNjQ3Mw@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nicole Unger</name>
+    <role>Josefa Schwester</role>
+    <order>5</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYjg1YTEyOWYtMjI1OS00ZjhlLTlkOWMtYTVhY2UxMmY3OWQyXkEyXkFqcGc@._V1_CR102,12,2010,3015_QL75_UX140_CR0,12,140,140_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Smadi Wolfman</name>
+    <role>Frau Albermann</role>
+    <order>6</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMDg1YTkwYjktYWEzNC00MDE1LWE1NGYtYzM0NzRlNTk3NDk3XkEyXkFqcGc@._V1_QL75_UX140_CR0,0,140,140_.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-06-27 09:53:44</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:07:30</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

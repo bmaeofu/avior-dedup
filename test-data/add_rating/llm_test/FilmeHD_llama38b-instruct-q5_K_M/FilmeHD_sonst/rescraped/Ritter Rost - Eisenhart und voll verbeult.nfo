@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Ritter Rost - Eisenhart &amp; voll verbeult</title>
+  <originaltitle>Ritter Rost - Eisenhart &amp; voll verbeult</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.800000</value>
+      <votes>353</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Ritter Rost ist das Unglaubliche gelungen: Unerwartet hat er das große Ritterturnier gewonnen, ausgerechnet im Duell gegen Prinz Protz, den eigentlich unschlagbaren Favoriten. Der erweist sich als schlechter Verlierer und beschuldigt Ritter Rost des Diebstahls und Betrugs. König Bleifuß entzieht Rost daraufhin seine Ritterlizenz und lässt seine Eiserne Burg schließen. Es kommt noch schlimmer: Sogar Burgfräulein Bö, sonst verlässliche Retterin in der Not, wendet sich von ihm ab. Nur auf die Freundschaft von Drache Koks und Pferd Feuerstuhl kann sich Ritter Rost verlassen: Gemeinsam wollen sie die Ehre des Ritters wieder herstellen und das Herz der holden Bö zurückerobern. Dabei erleben sie das größte Abenteuer ihres Lebens.</plot>
+  <tagline />
+  <runtime>73</runtime>
+  <thumb aspect="set.poster" preview="https://image.tmdb.org/t/p/w500/heJqR7wqBeqcDg7SyeERGh6ntOs.jpg">https://image.tmdb.org/t/p/original/heJqR7wqBeqcDg7SyeERGh6ntOs.jpg</thumb>
+  <thumb aspect="set.fanart" preview="https://image.tmdb.org/t/p/w500/yNxnMtcgitdi4oE96GrxUDjLFoM.jpg">https://image.tmdb.org/t/p/original/yNxnMtcgitdi4oE96GrxUDjLFoM.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/knight-rusty-6294063a67865.jpg">https://assets.fanart.tv/fanart/knight-rusty-6294063a67865.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/sAXLvlv3gv6B5CKhlt5v0BhhOft.jpg">https://image.tmdb.org/t/p/original/sAXLvlv3gv6B5CKhlt5v0BhhOft.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7wENIL5BNYTlqaD1OaT4otxAsX4.jpg">https://image.tmdb.org/t/p/original/7wENIL5BNYTlqaD1OaT4otxAsX4.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/mejzOoZRF27ht4G0NIgUIZkdDGi.jpg">https://image.tmdb.org/t/p/original/mejzOoZRF27ht4G0NIgUIZkdDGi.jpg</thumb>
+  <thumb aspect="landscape" preview="https://assets.fanart.tv/preview/knight-rusty-629405f30eea7.jpg">https://assets.fanart.tv/fanart/knight-rusty-629405f30eea7.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/f2nS2G5SWlc9rwwlnsUTUcm8bIp.jpg">https://image.tmdb.org/t/p/original/f2nS2G5SWlc9rwwlnsUTUcm8bIp.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 0</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt2408734</id>
+  <uniqueid type="imdb" default="true">tt2408734</uniqueid>
+  <uniqueid type="tmdb">160873</uniqueid>
+  <genre>Animation</genre>
+  <genre>Familie</genre>
+  <country>Germany</country>
+  <set>
+    <name>Ritter Rost Filmreihe</name>
+    <overview>1187846</overview>
+  </set>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Gabriele M. Walther</credits>
+  <credits>Mark Slater</credits>
+  <director>Nina Wels</director>
+  <director>Hubert Weiland</director>
+  <director>Thomas Bodenstein</director>
+  <premiered>2013-01-08</premiered>
+  <year>2013</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Caligari Films S.A.</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>4430</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Ulrich Frank</name>
+    <role>Ratzefummel, der königliche Hofschreiber (voice)</role>
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tom Gerhardt</name>
+    <role>Feuerzangenbruder Brenner (voice)</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/5Jh2jW7WULSbp9XLIWlYDHSHhgq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christoph Maria Herbst</name>
+    <role>Prinz Protz (voice)</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/8v3lDa0QCJlDtOx9flqlMNIA3uf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rick Kavanian</name>
+    <role>Ritter Rost (voice)</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/bj0PIhuv8LfuCznJxPHMyEbXdYd.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Carolin Kebekus</name>
+    <role>Burgfräulein Bö (voice)</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/82z2QGHvY8t4Koej2PtYaDxMRnr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dustin Semmelrogge</name>
+    <role>Koks (voice)</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/of9VQj2ouLYR1nPOH3lOLerNbXT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hartmut Neugebauer</name>
+    <role>König Bleifuß der Verbogene (voice)</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Detlev Redinger</name>
+    <role>Brutus Feuerzange (voice)</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/8XkGL62xB0Emun6yKc32B0oF4pz.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-12-27 10:50:06</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

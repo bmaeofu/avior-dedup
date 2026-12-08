@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Dick und Doof - Die Sache mit der Hose</title>
+  <originaltitle>Liberty</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.600000</value>
+      <votes>1808</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.700000</value>
+      <votes>41</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Während sie sich im Fluchtauto umziehen, setzen sich die entlaufenen Sträflinge Stan und Ollie versehentlich gegenseitig auf die Hosen. Danach versuchen sie, die Hosen in verschiedenen unwahrscheinlichen Stellungen auszutauschen.</plot>
+  <tagline />
+  <runtime>17</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/3jHphZixgjIDpv2PrpTHNgVNv1q.jpg">https://image.tmdb.org/t/p/original/3jHphZixgjIDpv2PrpTHNgVNv1q.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/8knuXKKHUb8JhXeq7oMriII2Tl.jpg">https://image.tmdb.org/t/p/original/8knuXKKHUb8JhXeq7oMriII2Tl.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/m4FcHixPwwjxLlcuBGSkV5njhcn.jpg">https://image.tmdb.org/t/p/original/m4FcHixPwwjxLlcuBGSkV5njhcn.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/6FuCDu9kaea1EiiW2vBDgI7GjYw.jpg">https://image.tmdb.org/t/p/original/6FuCDu9kaea1EiiW2vBDgI7GjYw.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0020094</id>
+  <uniqueid type="imdb" default="true">tt0020094</uniqueid>
+  <uniqueid type="tmdb">48734</uniqueid>
+  <genre>Komödie</genre>
+  <country>United States of America</country>
+  <credits>Leo McCarey</credits>
+  <credits>H.M. Walker</credits>
+  <director>Leo McCarey</director>
+  <premiered>1929-01-26</premiered>
+  <year>1929</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Hal Roach Studios</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>1076</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Stan Laurel</name>
+    <role>Stan</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/eT15ERUT5T3CVyf2a9JD1VAzC6q.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Oliver Hardy</name>
+    <role>Ollie</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/byzeG5z2HRMajhI7ML2zbcSyuvv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sam Lufkin</name>
+    <role>Getaway Driver</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>James Finlayson</name>
+    <role>Store keeper</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/zjXj6nsspQycUXTnwejTLikeswA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Harry Bernard</name>
+    <role>Worker at Sea Food dealer</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/AvfYVWZUE1CxoF0EB4Rr2WJ7cTR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean Harlow</name>
+    <role>Woman in cab (as Harlean Carpenter)</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/ccboNNEr7KBe0QhKGKZpWpDoZTC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ed Brandenburg</name>
+    <role>Cab driver</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jack Hill</name>
+    <role>Officer</role>
+    <order>7</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTYxMDAzMDIxMl5BMl5BanBnXkFtZTcwMzE0OTQzMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2012-02-06 23:25:10</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <videostatus>shorter:00:07:03</videostatus>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

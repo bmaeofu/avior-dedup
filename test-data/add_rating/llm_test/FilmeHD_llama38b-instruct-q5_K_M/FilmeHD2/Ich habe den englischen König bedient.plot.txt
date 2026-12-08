@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:09 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Prague, Czechoslovakia, during the inter-war period. Jan Dítě, a young and clever waiter who wants to become a millionaire, comes to the conclusion that to achieve his ambitious goal he must be diligent, listen and observe as much as he can, be always discreet and use what he learns to his own advantage; but the turbulent tides of history will continually stand in his way.
+______
+
+TXT:
+jan dít_ ist einen kopf kleiner als die anderen, aber er hat große pläne: er will millionär werden. doch kaum hat seine karriere im besten restaurant prags begonnen, verliebt er sich in die sudetendeutsche lisa. deren fanatische liebe zum führer bringt ihn zuerst um seinen job und nach hitlers einmarsch zu neuem ruhm.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 2006
+nfo_year: 2007
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Tschechien/Slowakei 2006 (Obsluhoval jsem anglického krále)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:czech republic, slovakia

@@ -1,0 +1,200 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Zwischen den Zeilen</title>
+  <originaltitle>Doubles vies</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.400000</value>
+      <votes>5051</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.400000</value>
+      <votes>188</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>Manchmal fällt es nicht schwer, zwischen den Zeilen zu lesen: Léonard schreibt Romane, in denen er vergangene Liebschaften verarbeitet und die realen Bezüge mehr schlecht als recht verschleiert. Sein Verleger Alain ist jedoch von dem letzten Manuskript wenig überzeugt und im Augenblick auch mehr mit der Digitalisierung seines Verlags beschäftigt – oder vielmehr mit der attraktiven jungen Mitarbeiterin, die hierfür zuständig ist. Alains Frau Selena dagegen gefällt Léonards Text, vielleicht, weil sie selbst mit einer Affäre in die Angelegenheit verstrickt ist. Ehrlichkeit ist hier ein zumindest flexibles Konzept. Und so diskutieren alle mit viel Witz über Dichtung und Wahrheit sowie den kulturellen und digitalen Wandel, und sehen über ihr zweifelhaftes frivoles Handeln entspannt hinweg.</outline>
+  <plot>Manchmal fällt es nicht schwer, zwischen den Zeilen zu lesen: Léonard schreibt Romane, in denen er vergangene Liebschaften verarbeitet und die realen Bezüge mehr schlecht als recht verschleiert. Sein Verleger Alain ist jedoch von dem letzten Manuskript wenig überzeugt und im Augenblick auch mehr mit der Digitalisierung seines Verlags beschäftigt – oder vielmehr mit der attraktiven jungen Mitarbeiterin, die hierfür zuständig ist. Alains Frau Selena dagegen gefällt Léonards Text, vielleicht, weil sie selbst mit einer Affäre in die Angelegenheit verstrickt ist. Ehrlichkeit ist hier ein zumindest flexibles Konzept. Und so diskutieren alle mit viel Witz über Dichtung und Wahrheit sowie den kulturellen und digitalen Wandel, und sehen über ihr zweifelhaftes frivoles Handeln entspannt hinweg.</plot>
+  <tagline />
+  <runtime>101</runtime>
+  <thumb aspect="poster">https://image.tmdb.org/t/p/w500/Y53RXHnbpoVE1ACfkzxzkFKVeq.jpg</thumb>
+  <fanart>
+    <thumb>https://image.tmdb.org/t/p/original/96FSuNGiuHAJnDsxlVExafH6LZy.jpg</thumb>
+  </fanart>
+  <mpaa>DE:FSK 6 / DE:FSK-6 / DE:FSK6 / DE:6 / DE:ab 6</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt7250056</id>
+  <uniqueid type="imdb" default="true">tt7250056</uniqueid>
+  <uniqueid type="tmdb">471856</uniqueid>
+  <genre>Komödie</genre>
+  <country>Frankreich</country>
+  <credits>Olivier Assayas</credits>
+  <director>Olivier Assayas</director>
+  <premiered>2019-06-06</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <studio>CG Cinéma</studio>
+  <studio>ARTE France Cinéma</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=5YSvT701TKM</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.780000</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6092</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Guillaume Canet</name>
+    <role>Alain</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/h632/qy0xe5k8tz2K7HYArBIfyKN90Vj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Juliette Binoche</name>
+    <role>Selena</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/h632/llNGfF2gNBa1l39iqmjhZuDDzn6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vincent Macaigne</name>
+    <role>Léonard</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/h632/n5XgXwtpYfZvjCh0jUydis2fjV3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nora Hamzawi</name>
+    <role>Valérie</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/h632/ieUI1VN3lpbie7ugSuuO16RfgGe.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christa Theret</name>
+    <role>Laure</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/h632/9z2jrL8qtsmkoS2kZCiKsmxftlU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pascal Greggory</name>
+    <role>Marc-Antoine</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/h632/1J3QISHIZg6C1xkhvshtX2lEiDG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Laurent Poitrenaux</name>
+    <role>L'auteur, chez Alain</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/h632/6yfD3nolyHqWhnxFBV2unNeF2KD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sigrid Bouaziz</name>
+    <role>L'éditrice</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/h632/h7MPoCDefNWM6GmKizs1WAneAMf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lionel Dray</name>
+    <role>L'éditeur</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/h632/g9a8jRijWvciFWcng8dYexbkcmM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nicolas Bouchaud</name>
+    <role>David</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/h632/ayDptpbPNmugtPFppolnE9Fo6S9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Antoine Reinartz</name>
+    <role>Le libraire à Arles</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/h632/20zZ17vGbtXgWsJV8HGw1GdihVb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Aurélia Petit</name>
+    <role>Invitée de Marc-Antoine</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/h632/gxg8AnIVsC9QdHiAmiBJQ23wH6Z.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thierry de Peretti</name>
+    <role>Invité de Marc-Antoine</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/h632/zgZmOdunSKi34A86xnKmLOkKzJs.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Violaine Gillibert</name>
+    <role>Paloma, l'amie de Marc-Antoine</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/h632/jleveUZ7V7oFyCGSwejNVDG4oxK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean-Luc Vincent</name>
+    <role>L'auteur de Marécage</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/h632/pmVI6ztpLLstIXrNVBLC13W5Q0H.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Laëtitia Spigarelli</name>
+    <role>Amélia</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/h632/xe1aUplohFhg3xWtbn9I7TqWRFP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stéphane Roger</name>
+    <role>L'agent de Séléna</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>David Blot</name>
+    <role>L'animateur radio</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jeanne Candel</name>
+    <role>L'attachée de presse</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/h632/7RUdMhnl7hQc67dpSTQEyQNbBRT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Olivia Ross</name>
+    <role>L'amie de Laure</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/h632/5CSTFYU5WrhTqhN9ewN6NWDxOcc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean-François Auguste</name>
+    <role>L'attaché de presse</role>
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/h632/gxHCIwVzwMK2nog4OpaO9okGd9J.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-04-01 18:38:24</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:03:28</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

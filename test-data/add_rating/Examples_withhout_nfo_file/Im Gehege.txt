@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=05.02.2014 01:08:15
+Channel=3sat HD (AC3,ger)
+
+[0]
+Id=16831
+Date=05.02.2014
+Time=00:55:00
+Duration=01:30:00
+Title=Im Gehege
+Info=
+Series=
+Description=Deutschland, 2008|Die Tierärztin Tanja führt mit ihrem Mann Paul ein beschauliches Leben in der Provinz, bis ein tragischer Unfall alles verändert. Paul überfährt versehentlich einen Mann und begeht Fahrerflucht. Während Tanja versucht, die Tat zu decken, verstrickt sich das Paar in einem Netz aus Lügen und gegenseitigem Misstrauen, das ihre Existenz und Moral auf eine harte Probe stellt.[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 2.0] [deu]|[DVB subtitles] [deu]|PDC: 05.02. 01:00 (168000)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={1FC71A94-606E-420A-9CA2-9A04D3B308F8}
+
+[Stats]
+Errors=0
+Size=7,80 GB (8370363856 bytes)
+Avr. Datarate=1,479 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 2 (2)
+

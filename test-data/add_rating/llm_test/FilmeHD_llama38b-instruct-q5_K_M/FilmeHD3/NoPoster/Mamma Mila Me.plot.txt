@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:35:29 Requested Deep Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+What begins as an ordinary family weekend quickly becomes a turning point in Vincent's life, when his mother finally stands up to his father, and Vincent learns to see her in a new light.
+______
+
+TXT:
+vincent ist das älteste kind einer traditionellen familie. das jähzornige verhalten des vaters überschattet das zusammenleben. die mutter erträgt dies, um den familienalltag am laufen zu halten. vincent wächst mit diesen spannungen auf; für ihn sind sie so normal wie das gemeinsame frühstück. doch als der vater gegenüber seiner kleinen schwester und ihrer babysitterin ausrastet, bricht vincent zum ersten mal sein schweigen und steht für seine mutter ein.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-09-13
+Score:13.5000
+txt_year: 2019
+nfo_year:None
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

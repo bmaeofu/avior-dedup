@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Professor Wall im Bordell</title>
+  <originaltitle>Professor Wall im Bordell</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.700000</value>
+      <votes>65</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>10.000000</value>
+      <votes>1</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Mit einer ungewöhnlichen Absicht sucht Professor Wall eine ehemalige Studentin im Bordell auf: Er möchte die Prostituierte Aurelie überreden, ihr Studium wieder aufzunehmen. Sie zeigt jedoch wenig Interesse an seiner Fürsorge und lässt ihn erst einmal auflaufen. Schließlich hat Aurelie alles hingeschmissen, weil der Juraprofessor sie vor dem ganzen Seminar bei einem Vortrag gedemütigt hat. Auf das Gespräch lässt sie sich nur ein, da für die Zeit bei der strengen Chefin Astrid bereits bezahlt ist. Wenn Wall wirklich wissen will, warum sie sich bei einem Vortrag über den tragischen Fall einer Bankräuberin verrannt hat, dann muss alles nach ihren Spielregeln laufen. Schon bald stellt nicht mehr der Professor die Fragen, sondern seine frühere Studentin, die ihn mit harten Bandagen ins Verhör nimmt.</plot>
+  <tagline />
+  <runtime>84</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/qQgBBCkLYrkQMJiUDS3lrRKCSEq.jpg">https://image.tmdb.org/t/p/original/qQgBBCkLYrkQMJiUDS3lrRKCSEq.jpg</thumb>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt6089730</id>
+  <uniqueid type="imdb" default="true">tt6089730</uniqueid>
+  <uniqueid type="tmdb">433591</uniqueid>
+  <genre>Komödie</genre>
+  <country>Germany</country>
+  <credits>Daniel Nocke</credits>
+  <director>Stefan Krohmer</director>
+  <premiered>2019-10-27</premiered>
+  <year>2019</year>
+  <status />
+  <code />
+  <aired />
+  <studio>ARD</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5045</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Hanns Zischler</name>
+    <role>Professor Wall</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/5O4Dum1OuKI4RMB24xjACkL22iA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emilia Schüle</name>
+    <role>Aurelie Heinrich</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/em77YMVTapnvCSq44Bs99OcDdLv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Petra Kleinert</name>
+    <role>Astrid</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/tPqGIETrV3FzUzeuRvWgZoR5SO8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Bredin</name>
+    <role>Tordi</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/xtlq8um74buz4apunl5jQbtYo2o.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Katrin Wichmann</name>
+    <role>Susie</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/oQvac1Ivymtezu5ikkHTKLdBpBA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Manuel Bettencourt</name>
+    <role>Security I</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ralf Warneking</name>
+    <role>Security II</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Annika Martens</name>
+    <role>Nicole</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/5CXUBRXxcDzCRbN5Y0nntocsUy3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Konstantin Brackelmann</name>
+    <role>Dennis</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-01-27 23:50:14</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <videostatus>shorter:00:03:55</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

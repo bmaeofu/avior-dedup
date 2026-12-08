@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Tsunami - Das Leben danach</title>
+    <originaltitle>Tsunami - Das Leben danach</originaltitle>
+    <ratings>
+        <rating name="imdb" max="10" default="true">
+            <value>5.400000</value>
+            <votes>90</votes>
+        </rating>
+        <rating name="themoviedb" max="10">
+            <value>5.600000</value>
+            <votes>6</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>Weihnachten 2004: Beim Tsunami in Thailand verliert Billi Cramer (Veronica Ferres) ihren Mann und die beiden Söhne. Zurück in München verkriecht sie sich starr vor Trauer in ihrem Haus, bis ein Psychiater ihr die Nummer von Michael Schäffer (Hans-Werner Meyer) gibt, der das Gleiche erlebt hat… Fängt stark an, gleitet aber schnell ins Melodram ab. Dem emotional komplexen Stoff wäre ein Mehrteiler besser gerecht geworden.</plot>
+    <tagline />
+    <runtime>116</runtime>
+    <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/sjC18JFoHTYOrTu1FKqm398XTVh.jpg">http://image.tmdb.org/t/p/original/sjC18JFoHTYOrTu1FKqm398XTVh.jpg</thumb>
+    <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/sjC18JFoHTYOrTu1FKqm398XTVh.jpg">http://image.tmdb.org/t/p/original/sjC18JFoHTYOrTu1FKqm398XTVh.jpg</thumb>
+    <fanart>
+        <thumb preview="http://image.tmdb.org/t/p/w780/g5JWNCC1SyBGxlCROQZ1tP5bNWU.jpg">http://image.tmdb.org/t/p/original/g5JWNCC1SyBGxlCROQZ1tP5bNWU.jpg</thumb>
+        <thumb preview="http://image.tmdb.org/t/p/w780/bkuV3oDTDqkaj6te2wltNpVF2E5.jpg">http://image.tmdb.org/t/p/original/bkuV3oDTDqkaj6te2wltNpVF2E5.jpg</thumb>
+    </fanart>
+    <mpaa>Rated</mpaa>
+    <playcount>0</playcount>
+    <lastplayed />
+    <id>tt1961631</id>
+    <uniqueid type="imdb" default="true">tt1961631</uniqueid>
+    <country>Germany</country>
+    <director>Christine Hartmann</director>
+    <year>2012</year>
+    <status />
+    <code />
+    <aired />
+    <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=bHqkW1AOgco</trailer>
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>h264</codec>
+                <aspect>1.777780</aspect>
+                <width>1280</width>
+                <height>720</height>
+                <durationinseconds>7015</durationinseconds>
+                <stereomode />
+            </video>
+            <audio>
+                <codec>ac3</codec>
+                <language />
+                <channels>2</channels>
+            </audio>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Veronica Ferres</name>
+        <role>Billi Cramer</role>
+        <order>0</order>
+        <thumb>https://image.tmdb.org/t/p/original/coHFoFuANZyDaIUBuJoOeSgGEKl.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Ole Eisfeld</name>
+        <role>Jan</role>
+        <order>1</order>
+        <thumb>https://m.media-amazon.com/images/M/MV5BOGQwMWNiNWItMDA3My00N2JmLTk2YmUtZDljYThlYzY3YWU1XkEyXkFqcGdeQXVyNDU3NjA2NTQ@._V1_SX1024_SY1024_.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Hans Werner Meyer</name>
+        <role>Michael Schäffer</role>
+        <order>2</order>
+        <thumb>http://image.tmdb.org/t/p/original/fz211JlJ6QrWPVZTj8x817NBiow.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Lilli Forgach</name>
+        <role>Grit</role>
+        <order>3</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Nicole Marischka</name>
+        <role>Tammy</role>
+        <order>4</order>
+        <thumb>https://image.tmdb.org/t/p/original/itWohZeUpAy4N9tBXzS74cAX9Gu.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Tim Rietz</name>
+        <role>Simon</role>
+        <order>5</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Herbert Trattnigg</name>
+        <role>Andi</role>
+        <order>6</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Roeland Wiesnekker</name>
+        <role>Burkhard Cramer</role>
+        <order>7</order>
+        <thumb>https://image.tmdb.org/t/p/original/A6Yyyvq8gxru7wVgxdGskCtwnzt.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Noah Hartung</name>
+        <role>Henry Cramer</role>
+        <order>8</order>
+        <thumb />
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2012-07-03 21:42:02</dateadded>
+    <ratings_updated>2026-03-06</ratings_updated>
+    <nfostatus />
+    <videostatus>longer:00:21:56</videostatus>
+</movie>

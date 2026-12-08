@@ -1,0 +1,158 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Vater der Braut</title>
+    <originaltitle>Father of the Bride</originaltitle>
+    <ratings>
+        <rating name="imdb" max="10" default="true">
+            <value>6.600000</value>
+            <votes>92106</votes>
+        </rating>
+        <rating name="themoviedb" max="10">
+            <value>6.473000</value>
+            <votes>1477</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>George Banks fällt aus allen Wolken, als ihm sein 22-jähriges Töchterchen Annie offenbart, sie hätte den Mann fürs Leben gefunden und wolle heiraten. Die sechs Monate bis zur Hochzeit erlebt der schockierte George wie in Trance: An seinem künftigen Schwiegersohn Bryan kann er einfach nichts Gutes finden. Tatsächlich kann George sich nicht damit abfinden, daß Annie den Schutz ihrer Familie verlassen wird. Erst Georges Frau Nina kann den aufgebrachten Ehemann beruhigen. Da steht der nächste Schock ins Haus: Die Hochzeit wird teurer, als George es sich in seinen kühnsten Träumen ausgemalt hätte. Schließlich ist es sogar George, der einen ersten Krach der beiden Liebenden schlichtet.</plot>
+    <tagline>You're invited... to a hilarious wedding!</tagline>
+    <runtime>97</runtime>
+    <thumb aspect="set.poster" preview="https://image.tmdb.org/t/p/w500/11jxyHB3cJzmWV5zHtERAo6rJtI.jpg">https://image.tmdb.org/t/p/original/11jxyHB3cJzmWV5zHtERAo6rJtI.jpg</thumb>
+    <thumb aspect="set.poster" preview="https://image.tmdb.org/t/p/w500/xtx1JoHNvoprUJF84YUAmMQxurs.jpg">https://image.tmdb.org/t/p/original/xtx1JoHNvoprUJF84YUAmMQxurs.jpg</thumb>
+    <thumb aspect="set.fanart" preview="https://image.tmdb.org/t/p/w500/1CNToIKeLTuO6dq0CcDRKlhoRfw.jpg">https://image.tmdb.org/t/p/original/1CNToIKeLTuO6dq0CcDRKlhoRfw.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vUkrl3bD36CeBQkHF8IRmVR6QMw.jpg">https://image.tmdb.org/t/p/original/vUkrl3bD36CeBQkHF8IRmVR6QMw.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/sygyqqXq41SBZiYjY8nuQRAcuUv.jpg">https://image.tmdb.org/t/p/original/sygyqqXq41SBZiYjY8nuQRAcuUv.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/pT5JPpYASZqpmXylaaRHt4EBFN0.jpg">https://image.tmdb.org/t/p/original/pT5JPpYASZqpmXylaaRHt4EBFN0.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/aI2nbS6BxK1wDK945DWCvE3lqPG.jpg">https://image.tmdb.org/t/p/original/aI2nbS6BxK1wDK945DWCvE3lqPG.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7lsVLOq5u8a9o719g4gpOyTY98e.jpg">https://image.tmdb.org/t/p/original/7lsVLOq5u8a9o719g4gpOyTY98e.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/y4okIiJLPrJlbAtZE3wX24UaK2G.jpg">https://image.tmdb.org/t/p/original/y4okIiJLPrJlbAtZE3wX24UaK2G.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/aNbtzamBp70ZsgVt61rMixs7kIR.jpg">https://image.tmdb.org/t/p/original/aNbtzamBp70ZsgVt61rMixs7kIR.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/dkV0xjBcaGUGovAZbfjJcQgVeX.jpg">https://image.tmdb.org/t/p/original/dkV0xjBcaGUGovAZbfjJcQgVeX.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/aJJVciozGtrjVrwBaaaMCn1cT64.jpg">https://image.tmdb.org/t/p/original/aJJVciozGtrjVrwBaaaMCn1cT64.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/v1mMDKH5UmRNURUDKJNUQeL1qjD.jpg">https://image.tmdb.org/t/p/original/v1mMDKH5UmRNURUDKJNUQeL1qjD.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/8buK4zjqJEmRbYdHWSAvwmqv6vh.jpg">https://image.tmdb.org/t/p/original/8buK4zjqJEmRbYdHWSAvwmqv6vh.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/4EAitGFc7ckR2gAjqxT9eklPViT.jpg">https://image.tmdb.org/t/p/original/4EAitGFc7ckR2gAjqxT9eklPViT.jpg</thumb>
+    <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/pRqRIGBQGLFq2utnDCEwVyisckq.jpg">https://image.tmdb.org/t/p/original/pRqRIGBQGLFq2utnDCEwVyisckq.jpg</thumb>
+    <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/dWJ03BWykuUpT239U4GwmVSkTly.jpg">https://image.tmdb.org/t/p/original/dWJ03BWykuUpT239U4GwmVSkTly.jpg</thumb>
+    <fanart>
+        <thumb preview="https://assets.fanart.tv/preview/father-of-the-bride-67b3564fb6c41.jpg">https://assets.fanart.tv/fanart/father-of-the-bride-67b3564fb6c41.jpg</thumb>
+        <thumb preview="https://assets.fanart.tv/preview/father-of-the-bride-67b35688a0cee.jpg">https://assets.fanart.tv/fanart/father-of-the-bride-67b35688a0cee.jpg</thumb>
+    </fanart>
+    <mpaa>Rated NR</mpaa>
+    <playcount>0</playcount>
+    <lastplayed />
+    <genre>Komödie</genre>
+    <uniqueid type="tmdb" default="true">11846</uniqueid>
+    <uniqueid type="imdb">tt0101862</uniqueid>
+    <genre>Liebesfilm</genre>
+    <genre>Drama</genre>
+    <country>United States of America</country>
+    <set>
+        <name>Vater der Braut (Spencer Tracy) Filmreihe</name>
+        <overview>511021</overview>
+    </set>
+    <videoassettitle>Standard Edition</videoassettitle>
+    <videoassetid>40400</videoassetid>
+    <videoassettype>0</videoassettype>
+    <hasvideoversions>false</hasvideoversions>
+    <hasvideoextras>false</hasvideoextras>
+    <isdefaultvideoversion>true</isdefaultvideoversion>
+    <credits>Nancy Meyers</credits>
+    <credits>Charles Shyer</credits>
+    <director>Charles Shyer</director>
+    <premiered>1991-12-20</premiered>
+    <year>1991</year>
+    <status />
+    <code />
+    <aired />
+    <studio>Metro-Goldwyn-Mayer</studio>
+    <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=7EMQgVqta_M</trailer>
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>av1</codec>
+                <aspect>1.777780</aspect>
+                <width>1280</width>
+                <height>720</height>
+                <durationinseconds>5846</durationinseconds>
+                <stereomode />
+                <hdrtype />
+            </video>
+            <audio>
+                <codec>opus</codec>
+                <language>ger</language>
+                <channels>2</channels>
+            </audio>
+            <subtitle>
+                <language />
+            </subtitle>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Steve Martin</name>
+        <role>George Banks</role>
+        <order>0</order>
+        <thumb>http://image.tmdb.org/t/p/original/d0KthX8hVWU9BxTCG1QUO8FURRm.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Diane Keaton</name>
+        <role>Nina Banks</role>
+        <order>1</order>
+        <thumb>http://image.tmdb.org/t/p/original/A8B3BsFgbmw2WEmJuQX38qeU9eR.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Kimberly Williams-Paisley</name>
+        <role>Annie Banks</role>
+        <order>2</order>
+        <thumb>http://image.tmdb.org/t/p/original/eTI5HvnVZoaFgdwERtboGJfREhD.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Kieran Culkin</name>
+        <role>Matty Banks</role>
+        <order>3</order>
+        <thumb>http://image.tmdb.org/t/p/original/b5EC4nziLhBRX4GOcYx2BdS3FTt.jpg</thumb>
+    </actor>
+    <actor>
+        <name>George Newbern</name>
+        <role>Bryan MacKenzie</role>
+        <order>4</order>
+        <thumb>http://image.tmdb.org/t/p/original/1Xx0K3KGqxyIpL6o2eVQKui86jS.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Martin Short</name>
+        <role>Franck Eggelhoffer</role>
+        <order>5</order>
+        <thumb>http://image.tmdb.org/t/p/original/vWoZIOk7K8TSKu1IN90akswsWjZ.jpg</thumb>
+    </actor>
+    <actor>
+        <name>BD Wong</name>
+        <role>Howard Weinstein</role>
+        <order>6</order>
+        <thumb>http://image.tmdb.org/t/p/original/w7Hs9m6ocS2qlibvrLOvmyCKbAN.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Peter Michael Goetz</name>
+        <role>John MacKenzie</role>
+        <order>7</order>
+        <thumb>http://image.tmdb.org/t/p/original/b2a1VpVWLCp1Ux9ipo1SVormkW7.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Kate McGregor-Stewart</name>
+        <role>Joanna MacKenzie</role>
+        <order>8</order>
+        <thumb>http://image.tmdb.org/t/p/original/vsvdAmMZgX85AvnVFd4jigOUipZ.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Carmen Hayward</name>
+        <role>Grace</role>
+        <order>9</order>
+        <thumb>http://image.tmdb.org/t/p/original/evtxKd5gBZum9yUrzGCfR50MoeH.jpg</thumb>
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2023-07-16 03:28:25</dateadded>
+    <nfo_updated>2026-04-11</nfo_updated>
+</movie>

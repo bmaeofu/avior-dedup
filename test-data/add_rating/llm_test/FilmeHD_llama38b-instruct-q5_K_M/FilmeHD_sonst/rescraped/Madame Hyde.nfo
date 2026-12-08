@@ -1,0 +1,235 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Madame Hyde</title>
+  <originaltitle>Madame Hyde</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10" default="true">
+      <value>4.300000</value>
+      <votes>117</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Madame Géquil ist Physiklehrerin an einem Lycée. Die Kollegen schauen auf sie herab, der Schulleiter nimmt sie nicht ernst, und die täglichen Physikstunden werden ihr besonders von einem Schüler zur Hölle gemacht ...</plot>
+  <tagline>Ein schüchterner Lehrer bei Tag. Eine gefährliche Kreatur in der Nacht?</tagline>
+  <runtime>91</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://assets.fanart.tv/fanart/madame-hyde-5b789ad69d49f.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/oGolRZ4pwq42wY45pbErEtLc3oO.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/lmBGn8QBWG8ojGdKemY959qjdMq.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/kkP0OpBoFWqkKrBPHpt3IChPUt0.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/sbdWk5aZwWumnL4V0ipCvE2dEqu.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/4F49qaAAByaA5NSHfWlUXRBb2D5.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/fxUojxi4GMfB9RWzzmZpEUI4RFj.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/5Il8y3imbwdZQal9RqIfhUZIeyn.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/a1Attsf1B8EdiRlVQvjhu7ztwSq.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/xq4asuUdyyskBBs7x7sQhuXfJSr.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/qVco8vYKMnq68k4n4PENVWe5qlA.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/oa8aG3JLYhfu3gqpLeptoLn6ImH.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/1SJuxVF1uPi8eWee5tdpHixEJQs.jpg</thumb>
+  <thumb spoof="" cache="" aspect="clearlogo" preview="">https://assets.fanart.tv/fanart/madame-hyde-5b789abc05915.png</thumb>
+  <fanart>
+    <thumb colors="" preview="https://assets.fanart.tv/preview/madame-hyde-5b789ae41f89c.jpg">https://assets.fanart.tv/fanart/madame-hyde-5b789ae41f89c.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/4F49qaAAByaA5NSHfWlUXRBb2D5.jpg">https://image.tmdb.org/t/p/original/4F49qaAAByaA5NSHfWlUXRBb2D5.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/fxUojxi4GMfB9RWzzmZpEUI4RFj.jpg">https://image.tmdb.org/t/p/original/fxUojxi4GMfB9RWzzmZpEUI4RFj.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/5Il8y3imbwdZQal9RqIfhUZIeyn.jpg">https://image.tmdb.org/t/p/original/5Il8y3imbwdZQal9RqIfhUZIeyn.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/a1Attsf1B8EdiRlVQvjhu7ztwSq.jpg">https://image.tmdb.org/t/p/original/a1Attsf1B8EdiRlVQvjhu7ztwSq.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/qVco8vYKMnq68k4n4PENVWe5qlA.jpg">https://image.tmdb.org/t/p/original/qVco8vYKMnq68k4n4PENVWe5qlA.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/oa8aG3JLYhfu3gqpLeptoLn6ImH.jpg">https://image.tmdb.org/t/p/original/oa8aG3JLYhfu3gqpLeptoLn6ImH.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/1SJuxVF1uPi8eWee5tdpHixEJQs.jpg">https://image.tmdb.org/t/p/original/1SJuxVF1uPi8eWee5tdpHixEJQs.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>446171</id>
+  <uniqueid type="imdb">tt5338644</uniqueid>
+  <uniqueid type="tmdb" default="true">446171</uniqueid>
+  <genre>Fantasy</genre>
+  <genre>Komödie</genre>
+  <country>France</country>
+  <tag>lightning</tag>
+  <tag>high school</tag>
+  <tag>teacher</tag>
+  <tag>jekyll and hyde</tag>
+  <tag>friendship</tag>
+  <tag>violence</tag>
+  <tag>school</tag>
+  <tag>teenager</tag>
+  <tag>france</tag>
+  <tag>paranormal phenomena</tag>
+  <tag>romance</tag>
+  <tag>tears</tag>
+  <tag>education</tag>
+  <tag>fantasy</tag>
+  <tag>strange</tag>
+  <tag>scientists</tag>
+  <tag>accidents</tag>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Axelle Ropert</credits>
+  <credits>Serge Bozon</credits>
+  <director>Serge Bozon</director>
+  <premiered>2018-03-28</premiered>
+  <year>2018</year>
+  <status />
+  <code />
+  <aired />
+  <studio>ARTE France Cinéma</studio>
+  <trailer>plugin://plugin.video.youtube/play/?video_id=y1KzHPDN1JI</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5479</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Isabelle Huppert</name>
+    <role>Madame Géquil / Madame Hyde</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/wGG9v1Uci3sfrbjt0bRXkLrTqjY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Romain Duris</name>
+    <role>Le proviseur</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/70KN228eNpvouPTCxDSurnCzx9G.jpg</thumb>
+  </actor>
+  <actor>
+    <name>José Garcia</name>
+    <role>Monsieur Géquil</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/8KqGjV89hgj15yDeWZkk0FUsr13.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Adda Senani</name>
+    <role>Malik</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/l1z0QUvQin1N5MpkrTiPXbs2RtC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Guillaume Verdier</name>
+    <role>Le stagiaire</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/vXLUeAyk43qpeFqDItAfKyly5A5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Patricia Barzyk</name>
+    <role>La voisine</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/lsJ82vvtJVB6sEkOCzwxMTQWJVW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pierre Léon</name>
+    <role>L'inspecteur</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/vnlYQO91dmz4a70NdmBjyuP31yz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Roxane Arnal</name>
+    <role>Déléguée</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/hDBIwpAtGdtgH3v623V8jGcBMMm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Angèle Metzger</name>
+    <role>Déléguée</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/fRiYbk5Vg8QJkbyYax2MB51rau7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Belkacem Lalaoui</name>
+    <role>Belkacem</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jamel Barbouche</name>
+    <role>Le père de Malik</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gernina Mombili</name>
+    <role>Fille du TPE</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sanaa El Morsali</name>
+    <role>Fille du TPE</role>
+    <order>12</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMDJhNWZhZDctYjVmZi00YjcwLTgwZGMtYzZmNWM1ZjkzY2UwXkEyXkFqcGdeQXVyNDY5MTYyNTQ@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Youssouf Diagouraga</name>
+    <role>Youssouf</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Charlotte Véry</name>
+    <role>La prof de français</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/mTAW8qpzhvwvqTxxMU3bWKtNGDL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tristan Pagès</name>
+    <role>Le poissonnier</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Nassim Amaouche</name>
+    <role>Le responsable TPE</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/kBnxh9YKZDZY9kr5TnEUAvnTDc7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Karole Rocher</name>
+    <role>Collègue</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/uMTpHBGEohwGrbOOBaLvHQvHJJS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>François Négret</name>
+    <role>Collègue</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/3QG0kPmtl9wNUctaxvZVOgrjTmr.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-09-11 01:05:21</dateadded>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>3</year_diff>
+  <nfostatus>Check nfo file (year_difference=3 plot_sim=0.9000)</nfostatus>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

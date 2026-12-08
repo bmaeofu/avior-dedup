@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Bach in Brazil</title>
+    <originaltitle>Bach in Brazil</originaltitle>
+    <ratings>
+        <rating name="themoviedb" max="10">
+            <value>8.000000</value>
+            <votes>4</votes>
+        </rating>
+        <rating name="imdb" max="10" default="true">
+            <value>6.100000</value>
+            <votes>116</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>Der frühere Musiklehrer Marten Brückling erhält die überraschende Nachricht, dass er von einem alten Jugendfreund ein Original-Notenblatt von Johann Sebastian Bachs Sohn geerbt hat. Besagter Freund lebte jedoch schon seit einiger Zeit in Brasilien, weswegen Marten persönlich nach Südamerika reisen muss, um das kostbare Stück entgegenzunehmen. Am Ziel angekommen, erhält er das Notenblatt und ist schon fast wieder auf der Heimreise, als ihm sein gesamtes Hab und Gut – mitsamt Papieren und Notenblatt – geklaut wird. Der Einzige, der ihm helfen kann, ist Candido der Deutsch spricht und in einer Jugendstrafanstalt arbeitet. Im Gegenzug soll Marten allerdings den Insassen der Anstalt Musikunterricht geben. Notgedrungen willigt er ein und merkt schon bald, auf welche Freude und Leidenschaft er bei den Kindern stößt.</plot>
+    <tagline />
+    <runtime>86</runtime>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/qPDjo5Qvj4SVEJJpww6noNt96ZI.jpg</thumb>
+    <fanart />
+    <mpaa />
+    <playcount>0</playcount>
+    <lastplayed />
+    <id>388921</id>
+    <uniqueid type="imdb">tt4715290</uniqueid>
+    <uniqueid type="tmdb" default="true">388921</uniqueid>
+    <genre>Drama</genre>
+    <genre>Komödie</genre>
+    <country>Brazil</country>
+    <country>Germany</country>
+    <videoassettitle>Standard Edition</videoassettitle>
+    <videoassetid>40400</videoassetid>
+    <videoassettype>0</videoassettype>
+    <hasvideoversions>false</hasvideoversions>
+    <hasvideoextras>false</hasvideoextras>
+    <isdefaultvideoversion>true</isdefaultvideoversion>
+    <credits>Ansgar Ahlers</credits>
+    <credits>Soern Finn Menning</credits>
+    <director>Ansgar Ahlers</director>
+    <premiered>2016-03-24</premiered>
+    <year>2016</year>
+    <status />
+    <code />
+    <aired />
+    <studio>Miravista</studio>
+    <trailer>plugin://plugin.video.youtube/play/?video_id=bZBScAZ2RhU</trailer>
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>av1</codec>
+                <aspect>1.777780</aspect>
+                <width>1280</width>
+                <height>720</height>
+                <durationinseconds>5174</durationinseconds>
+                <stereomode />
+                <hdrtype />
+            </video>
+            <audio>
+                <codec>opus</codec>
+                <language>ger</language>
+                <channels>2</channels>
+            </audio>
+            <subtitle>
+                <language />
+            </subtitle>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Edgar Selge</name>
+        <role>Marten Brückling</role>
+        <order>0</order>
+        <thumb>https://image.tmdb.org/t/p/original/27bNgjrdwsigAvHPe84T8QDLrOl.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Pablo Vinicius</name>
+        <role>Fernando</role>
+        <order>1</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Aldri Anunciação</name>
+        <role>Candido</role>
+        <order>2</order>
+        <thumb>https://image.tmdb.org/t/p/original/59BC15spGfReHW7GhG4OCEi1F3B.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Franziska Walser</name>
+        <role>Marianne</role>
+        <order>3</order>
+        <thumb>https://image.tmdb.org/t/p/original/xk5jXr4s7zVODHydgT1lnqZYMDZ.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Hans Peter Korff</name>
+        <role>Prinz</role>
+        <order>4</order>
+        <thumb>https://image.tmdb.org/t/p/original/icvFtJ8Hh3KytL9lqHBZApRkIh.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Dhonata Augusto</name>
+        <role>Heitor</role>
+        <order>5</order>
+        <thumb>https://image.tmdb.org/t/p/original/1qUI6jAAPYWlMwScyPA5yWuqXvT.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Marília Gabriela</name>
+        <role>Ministerin</role>
+        <order>6</order>
+        <thumb>https://image.tmdb.org/t/p/original/vK3n8V7TFdQ7jloAX0DgrXegpig.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Thaís Garayp</name>
+        <role>Aufseherin</role>
+        <order>7</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Helene Grass</name>
+        <role>Notarin</role>
+        <order>8</order>
+        <thumb>https://image.tmdb.org/t/p/original/fcJ4Yi8EP3mgKhEhyLoyLVDrpi.jpg</thumb>
+    </actor>
+    <actor>
+        <name>George Lenz</name>
+        <role>Festivalveranstalter</role>
+        <order>9</order>
+        <thumb>https://image.tmdb.org/t/p/original/csBXY5E1buN2InXnAtWrfPPR5mA.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Peter Lohmeyer</name>
+        <role>Knut Schuhmann</role>
+        <order>10</order>
+        <thumb>https://image.tmdb.org/t/p/original/1hnbaz9deXeNzCDwPxudTea17rV.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Stepan Nercessian</name>
+        <role>Direktor</role>
+        <order>11</order>
+        <thumb>https://image.tmdb.org/t/p/original/d0NfxANbOtT55dQj7xC28YtBoHg.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Isabella Parkinson</name>
+        <role>Brazilian Advocate</role>
+        <order>12</order>
+        <thumb>https://image.tmdb.org/t/p/original/uAqG0FSMtvJ01IGXBh0204E4vum.jpg</thumb>
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2023-07-17 19:24:58</dateadded>
+    <nfostatus />
+    <nfo_updated>2026-04-11</nfo_updated>
+</movie>

@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Dick und Doof - Der Prinz im Fahrstuhlschacht</title>
+  <originaltitle>Double Whoopee</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.000000</value>
+      <votes>1254</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.500000</value>
+      <votes>24</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Stan und Ollie verursachen in einem Hotel der gehobenen Klasse in ihrem Job als Diener (Hardy) und Portier (Laurel) eine Verwüstung. Sie entkleiden teilweise die blonde Sexbombe Jean Harlow und begleiten immer wieder einen gestopften Adligen in den leeren Aufzugschacht</plot>
+  <tagline />
+  <runtime>18</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/jvEJu1mGr5cS36t6mWJ6hbrI0EB.jpg">https://image.tmdb.org/t/p/original/jvEJu1mGr5cS36t6mWJ6hbrI0EB.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/mc4DLcLwAOyof2CRvBJk9q1N6li.jpg">https://image.tmdb.org/t/p/original/mc4DLcLwAOyof2CRvBJk9q1N6li.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1lXfytUhRTy3aw8CqvGmDP4P1rz.jpg">https://image.tmdb.org/t/p/original/1lXfytUhRTy3aw8CqvGmDP4P1rz.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vTYomyzfDfm0VQ5NbIbcA8QqCVI.jpg">https://image.tmdb.org/t/p/original/vTYomyzfDfm0VQ5NbIbcA8QqCVI.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vyownaiMzWiQYSjPkh24PXKK1rs.jpg">https://image.tmdb.org/t/p/original/vyownaiMzWiQYSjPkh24PXKK1rs.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/uLOfdNikzUG6UTnpyFSyMVkJzR2.jpg">https://image.tmdb.org/t/p/original/uLOfdNikzUG6UTnpyFSyMVkJzR2.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/3HkK4ONoocxZwW9L4D6XfvJ0rvz.jpg">https://image.tmdb.org/t/p/original/3HkK4ONoocxZwW9L4D6XfvJ0rvz.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/v5O6ko4IoqbZvteMjnS6QpTXXnX.jpg">https://image.tmdb.org/t/p/original/v5O6ko4IoqbZvteMjnS6QpTXXnX.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0019832</id>
+  <uniqueid type="imdb" default="true">tt0019832</uniqueid>
+  <uniqueid type="tmdb">48815</uniqueid>
+  <genre>Komödie</genre>
+  <country>United States of America</country>
+  <credits>H.M. Walker</credits>
+  <director>Lewis R. Foster</director>
+  <premiered>1929-05-18</premiered>
+  <year>1929</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Hal Roach Studios</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>1080</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Stan Laurel</name>
+    <role>Stan</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/eT15ERUT5T3CVyf2a9JD1VAzC6q.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Oliver Hardy</name>
+    <role>Ollie</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/byzeG5z2HRMajhI7ML2zbcSyuvv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean Harlow</name>
+    <role>Swanky blonde</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/ccboNNEr7KBe0QhKGKZpWpDoZTC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ed Brandenburg</name>
+    <role>Bellhop</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>William Gillespie</name>
+    <role>Hotel manager</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Charlie Hall</name>
+    <role>Cabdriver</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/huLPhEhh8pO9v0gSJb7HVB76GRZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ham Kinsey</name>
+    <role>Cabdriver</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/sQxDJcLmPRRNF4lQzp8KRGBIsQI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sam Lufkin</name>
+    <role>Man poked in eye</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>John S. Peters</name>
+    <role>Prince (as Captain John Peters)</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Charley Rogers</name>
+    <role>Prime Minister</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/yXSB1Vjy0tMvVTJnbR3gDdf1qw6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tiny Sandford</name>
+    <role>Policeman</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/mDL9DtQoVVLuVbQzeom1A9loFTt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rolfe Sedan</name>
+    <role>Desk clerk</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/6ZOlWQ4QziNnYwtzqj2komEvlG5.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2012-05-09 18:42:37</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.66</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

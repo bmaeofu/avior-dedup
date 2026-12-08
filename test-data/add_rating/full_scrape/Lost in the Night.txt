@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=01.08.2025 21:56:33
+Channel=arte HD (deu)
+
+[0]
+Id=51924
+Date=01.08.2025
+Time=21:55:00
+Duration=02:00:00
+Title=Lost in the Night
+Info=Spielfilm Mexiko/Deutschland/Niederlande 2023
+Description=Im mexikanische Hochland: Auf der Suche nach den Mördern seiner Mutter landet Emiliano als Hausmeister im exklusiven Seehaus der Familie Aldama. Er vermutet, dass ihre nie gefundene Leiche hier verscharrt wurde und die reiche weiße Familie etwas mit dem Mord zu tun hat. Doch je näher er den einzelnen Familienmitgliedern kommt, die so mit sich und ihren Social-Media-Auftritten beschäftigt sind, dass sie von Emiliano kaum Notiz nehmen, desto unklarer wird das Bild. Nicht nur seine Mutter, sondern auch die Lebenden scheinen für immer "verloren in der Nacht".||[16:9] [SUB] [16+]   [PDC 01.08. 21:55]
+Charset=255
+Content=16
+MinimumAge=16
+TimerID={C1653C87-CC2E-4B25-AD2A-7D577E1F8A77}
+
+[Stats]
+Errors=0
+Size=8,29 GB (8897002616 bytes)
+Avr. Datarate=1,193 MB/s
+Device=Tvheadend:9983 20d48b009f 7
+

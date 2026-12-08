@@ -1,0 +1,168 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Miss Mobbing</title>
+  <originaltitle>Corporate</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.400000</value>
+      <votes>765</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Emilie gilt in einem Lebensmittelkonzern als unterkühlte, wenn nicht kaltblütige Personalmanagerin. Als ein ein Mitarbeiter der Finanzabteilung sich aus dem Bürofenster stürzt, wird die junge Frau in der nachfolgenden Untersuchung durch die Arbeitsaufsicht zur Hauptverdächtigen.</plot>
+  <tagline />
+  <runtime>89</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/7d26ADMbnEBB3DfT0sm1MGI5dNV.jpg">http://image.tmdb.org/t/p/original/7d26ADMbnEBB3DfT0sm1MGI5dNV.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/8khbCJsway5eysBq3ALUL06HZur.jpg">http://image.tmdb.org/t/p/original/8khbCJsway5eysBq3ALUL06HZur.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/aXCXeNa4xsVNDf2kmswe8AWYSnd.jpg">http://image.tmdb.org/t/p/original/aXCXeNa4xsVNDf2kmswe8AWYSnd.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/YNWauB6OxCKUWmPpwKXXl1c3vz.jpg">http://image.tmdb.org/t/p/original/YNWauB6OxCKUWmPpwKXXl1c3vz.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/x80I3L5DY5hE56f1T4JRz1TLuU3.jpg">http://image.tmdb.org/t/p/original/x80I3L5DY5hE56f1T4JRz1TLuU3.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/3Szt3K3Q2xGajdWPZmmafQcgr9d.jpg">http://image.tmdb.org/t/p/original/3Szt3K3Q2xGajdWPZmmafQcgr9d.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt5460548</id>
+  <uniqueid type="imdb" default="true">tt5460548</uniqueid>
+  <uniqueid type="tmdb">431479</uniqueid>
+  <genre>Drama</genre>
+  <genre>Thriller</genre>
+  <country>France</country>
+  <credits>Nicolas Fleureau</credits>
+  <credits>Nicolas Silhol</credits>
+  <director>Nicolas Silhol</director>
+  <premiered>2017-04-05</premiered>
+  <year>2017</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Kazak Productions</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5348</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Céline Sallette</name>
+    <role>Emilie Tesson-Hansen</role>
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTgzNzgwMDEyM15BMl5BanBnXkFtZTcwMDYzMzExOA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lambert Wilson</name>
+    <role>Stéphane Froncart</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTU3NDQ5MjYzOF5BMl5BanBnXkFtZTcwMzU5OTEzMw@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stéphane De Groodt</name>
+    <role>Vincent Philippon</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/k9bGPbkFRbBZQizg1IMMdFQucvy.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Charlie Anson</name>
+    <role />
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BODI0MTczNDYtNWI0MS00NWEzLWE1MjctODI1ZmY3NjE0MTMyXkEyXkFqcGdeQXVyOTgxMzE1OA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Séverine Warneys</name>
+    <role />
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZjQ5NzQyOTgtYmEyMi00ZDc0LWE1NTktNDI5MDk4ZjJlZjE0XkEyXkFqcGdeQXVyNDY5MTYyNTQ@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Violaine Fumeau</name>
+    <role>Marie Borrel</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alice de Lencquesaing</name>
+    <role>Sophie</role>
+    <order>9</order>
+    <thumb>http://image.tmdb.org/t/p/original/ovhdSEb0sg0uSD6ULcaCIidxwzg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Camille Japy</name>
+    <role />
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/lfdIIkhlh2nQ94iRq4pC3UYxJX6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yannick Choirat</name>
+    <role />
+    <order>11</order>
+    <thumb>http://image.tmdb.org/t/p/original/yICkawhbfX0QHfy6Owj5bOghwPY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hyam Zaytoun</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Arnaud Bedouët</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Pierre-Loup Silhol</name>
+    <role />
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Xavier De Guillebon</name>
+    <role />
+    <order>16</order>
+    <thumb>http://image.tmdb.org/t/p/original/8o5p6XIGaXZXAFdGBcJVlXhMKAv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nathalie Dubourdieu</name>
+    <role />
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jacques Chambon</name>
+    <role />
+    <order>19</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2019-09-27 20:56:20</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <videostatus>shorter:00:25:52</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

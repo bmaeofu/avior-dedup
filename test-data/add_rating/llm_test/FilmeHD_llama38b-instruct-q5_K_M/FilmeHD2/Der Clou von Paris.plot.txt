@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:02 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+A thief known as Simon the Swiss faces up and downs in his criminal profession.
+______
+
+TXT:
+simon duroc, namens "der schweizer", ist aus dem gefängnis ausgebrochen und hat nur ein ziel: sich an monsieur gallois zu rächen, der ihn fünf jahre zuvor wegen entführung bei der polizei denunziert hatte. dabei war der familienvater selbst maßgeblich an dem verbrechen beteiligt. claude lelouch erzählt eine amüsante kriminalkomödie voller unerwarteter wendungen.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.0000
+txt_year: 1970
+nfo_year: 1970
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: PDC: 09.12. 22:10 (320906)
+meta_line_present: True
+meta_line_contains_year: False
+recognized_txt_countries_canonical:france

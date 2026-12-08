@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=27.10.2013 01:19:07
+Channel=BR Süd HD (AC3,deu)
+
+[0]
+Id=7552
+Date=27.10.2013
+Time=01:20:00
+Duration=02:20:00
+Title=Armee der Stille
+Info=(Tage, die bleiben) Spielfilm Deutschland 2011
+Series=
+Description=Andrea Dewenter kommt bei einem Autounfall ums Leben. Zum ersten Mal sind ihr untreuer Ehemann, ihr der Familie entfremdeter Sohn und ihre Teenager-Tochter gezwungen, gemeinsam als Familie zu handeln. Während jeder für sich mit den eigenen Gefühlen kämpft, schaffen sie es nicht, sich gemeinsam ihrer Trauer zu stellen. Bei den Versuchen, die Trauerfeier zu organisieren, erkennen die drei, dass sie mit sich und ihren Lebenslügen aufräumen müssen.|[16:9] [H.264] [HD]|[stereo] [deu]|[Dolby Digital 2.0] [deu]|[stereo] [deu]|[Teletext subtitles] [deu]|[DVB subtitles] [deu]|PDC: 27.10. 01:19 (905299)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={93555992-D830-4840-B65F-2D0C30170A35}
+
+[Stats]
+Errors=1
+Size=5,63 GB (6048681356 bytes)
+Avr. Datarate=1,179 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+

@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:32:27 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der Vater des zwölfjährigen Sönke bekommt von seinem Chef einen All-inclusive-Urlaub in Griechenland in Aussicht gestellt. Als sich die Angelegenheit zerschlägt, will er seine Familie nicht enttäuschen und bucht die Pauschalreise schweren Herzens auf eigene Kosten. In Griechenland versucht er deshalb, die All-inclusive-Möglichkeiten voll auszuschöpfen. Sönke hingegen, der sich zuhause vorsichtshalber von seiner Freundin Sophie getrennt hatte, muss feststellen, dass er offenbar doch nicht so anziehend auf das weibliche Geschlecht wirkt wie gedacht.
+______
+
+TXT:
+der 12jährige sönke freut sich, die sommerferien endlich mal nicht im wohnwagen an der mückenbucht verbringen zu müssen. sein vater rudolf, ein geiziger steuerfachangestellter, hat von seinem chef das angebot erhalten "gegen etwas extraarbeit" zu einem steuerkongress nach griechenland zu fahren - all inclusive für die ganze familie. vorsorglich trennt sönke sich vor der abreise von seiner freundin, falls ihm ein urlaubsflirt begegnen sollte. prompt trifft er im flieger auf die schöne edda, doch die interessiert sich nicht ein stück für ihn. schlimmer noch. ihre mutter ist die lebensgefährtin seines schwimmlehrers, dem er vor den ferien ein gebrochenes bein vorgegaukelt hatte, um dem unterricht zu entgehen. dann verlangt auch noch sein vater, dass die familie in der ferienanlage an so vielen aktivitäten teilnimmt, wie nur irgendwie möglich. ...|hd-produktion||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:12.5000
+txt_year:None
+nfo_year: 2012
+file_type: txt
+recognized_meta_line:None
+meta_line_present: False
+meta_line_contains_year: False
+recognized_txt_countries_canonical:None

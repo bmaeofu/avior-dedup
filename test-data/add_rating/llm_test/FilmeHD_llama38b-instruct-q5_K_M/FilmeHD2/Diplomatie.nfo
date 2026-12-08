@@ -1,0 +1,218 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Diplomatie</title>
+  <originaltitle>Diplomatie</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.000000</value>
+      <votes>5550</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.000000</value>
+      <votes>189</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Es ist die Nacht vom 24. auf den 25. August 1944. Die Alliierten stehen vor den Toren von Paris. Adolf Hitler hat den Befehl erteilt, die französische Hauptstadt dürfe "nicht oder nur als Trümmerfeld in die Hand des Feindes fallen". Kurz vor Tagesanbruch bereitet sich Dietrich von Choltitz  Kommandierender General von Groß-Paris, in seinem Hauptquartier im Hotel Meurice darauf vor, Hitlers Befehl auszuführen und die Stadt dem Erdboden gleichzumachen. Alles ist vorbereitet: Die Brücken über der Seine, die Kathedrale Notre-Dame, der Louvre, Sacré-Coeur, Place de la Concorde und der Eiffelturm sind bereits vermint - doch in letzter Minute verhindert von Choltitz die Sprengung, Paris wird nicht zerstört. Was bewegt den als gnadenlos befehlstreu geltenden General die Anordnung des "Führers" nicht auszuführen? Sind es moralische Bedenken oder der Druck der alliierten Mächte?</plot>
+  <tagline />
+  <runtime>80</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2nkOvY4quScKeCMou94nMUsGaGk.jpg">https://image.tmdb.org/t/p/original/2nkOvY4quScKeCMou94nMUsGaGk.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/eG0QiflFJsFRDq3QWoihMnWoqKC.jpg">https://image.tmdb.org/t/p/original/eG0QiflFJsFRDq3QWoihMnWoqKC.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7BubnC79zcldqsP8OcxL6nDxw7B.jpg">https://image.tmdb.org/t/p/original/7BubnC79zcldqsP8OcxL6nDxw7B.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/8rECi529Ep0fS0bXKjZl643DvK9.jpg">https://image.tmdb.org/t/p/original/8rECi529Ep0fS0bXKjZl643DvK9.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/sW8L1TnXEMXErUVQLECjVAIvwqq.jpg">https://image.tmdb.org/t/p/original/sW8L1TnXEMXErUVQLECjVAIvwqq.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/8LefbrkLZVUs6d42VPV1envSpaT.jpg">https://image.tmdb.org/t/p/original/8LefbrkLZVUs6d42VPV1envSpaT.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/nvBFakb5UNhxKzA8DKSd8a3KwAJ.jpg">https://image.tmdb.org/t/p/original/nvBFakb5UNhxKzA8DKSd8a3KwAJ.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/yKC1JQiNXH5Ao2RxtNi0WfUJUNN.jpg">https://image.tmdb.org/t/p/original/yKC1JQiNXH5Ao2RxtNi0WfUJUNN.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 6</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt3129564</id>
+  <uniqueid type="imdb" default="true">tt3129564</uniqueid>
+  <uniqueid type="tmdb">253239</uniqueid>
+  <genre>Drama</genre>
+  <country>France</country>
+  <credits>Volker Schlöndorff</credits>
+  <credits>Cyril Gely</credits>
+  <director>Volker Schlöndorff</director>
+  <premiered>2014-03-05</premiered>
+  <year>2014</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Gaumont</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=F7pibHIBjBI</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>4808</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>André Dussollier</name>
+    <role>Raoul Nordling</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/hDROAFwZG5F7eduBQEbR1QXOwj2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Niels Arestrup</name>
+    <role>General Dietrich von Choltitz</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/zjPnleZ6PthQWPIvloiiQbr2rCt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Burghart Klaußner</name>
+    <role>Captain Werner Ebernach</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/1cho8ICKaIeHHtYI9cepB1XfzKA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robert Stadlober</name>
+    <role>Lieutenant Bressensdorf</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/6qWVsJ39TwUD9MZ2BqrKlwjR4bZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Charlie Nelson</name>
+    <role>The caretaker</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/dl5e3duCFBR2cVDnJ1rZl0v1FFP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean-Marc Roulot</name>
+    <role>Jacques Lanvin</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/2BCTPnnggxCl68o6aVZNii36EQx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stefan Wilkening</name>
+    <role>Caporal Mayer</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/1OR9pstfp0yRHtQhIhXY5WsFazg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thomas Arnold</name>
+    <role>Lieutenant Hegger</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/3vrDsvVu6wQxzQLzKMBFygsBXyD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lucas Prisor</name>
+    <role>SS soldier</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/nqkXOWi60SWBqrxTZR4liSRrRZj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Attila Borlan</name>
+    <role>SS officer</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/yKU3Amf96uDnve82C4cSMjgxNi6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marie Dompnier</name>
+    <role>The makeup lady</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/vvi3ICP4lHjRCIzngD8RtpoGMSD.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Claudine Acs</name>
+    <role>The maid</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/qUvddL5rsEp402qpwthV75NGBFl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dominique Engelhardt</name>
+    <role>Hans, the guard</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/ro9gBeUhT6Y9PvyrttuJ6coAdNq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Johannes Klaußner</name>
+    <role>18 year old soldier</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/ibHXNjOZQ0FsrhWfhXTkOxpQOpB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Charles Morillon</name>
+    <role>The vestibule guard</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/rRme4EixYTgMT8sLmiBaMEtiJpo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Olivier Ythier</name>
+    <role>Lieutenant Karcher</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/mPSXo8JgKSOMelRdwyGjNtGX9SX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pierre-Marie Rochefort-Schneider</name>
+    <role>The radio operator</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/uSdzae8jG1fieIY9DH39p1v8taF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jochen Hägele</name>
+    <role>Escort soldier</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/p5u3tFIOIL6hhq7WeWUlMCzchow.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean-Cyril Durieux</name>
+    <role>Escort soldier</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/AilApljo7bCuF8FwqmjEoVVCpsl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bodo Wolf</name>
+    <role />
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/uSEtdt3jKFG5CegNd0xUjusz67r.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tristan Robin</name>
+    <role>Dankwart Von Arnim (uncredited)</role>
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/uvDXTTR7DI9L8LzvYvF9RzZuTi6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eric Moreau</name>
+    <role>A resistant (uncredited)</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/n2pIKg4u3rWkz1ZHOOFSUjN7h0e.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Paula Beer</name>
+    <role>Ingrid (uncredited)</role>
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/55u3LUZfBjowwJ6q367mh3hrIE5.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-07-05 17:18:58</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:09:52</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:02 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Das etwas biedere türkische Ehepaar Bahar und Cüneyt geht auf die 40 zu und wünscht sich nichts sehnlicher als ein Kind. Die beiden entschließen sich zu einer Adoption, wollen es jedoch für ihre Umgebung so aussehen lassen, als sei es das eigene Kind. Schwangerschaft und Geburt müssen also sorgfältig gefälscht und per Fotoalbum dokumentiert werden. Wie lange kann das Paar Freunden, Kollegen und der Familie etwas vormachen?
+______
+
+TXT:
+das etwas biedere türkische ehepaar bahar und cüneyt geht auf die 40 zu und wünscht sich nichts sehnlicher als ein kind. die beiden entschließen sich zu einer adoption, wollen es jedoch für ihre umgebung so aussehen lassen, als sei es das eigene kind. schwangerschaft und geburt müssen also sorgfältig gefälscht und per fotoalbum dokumentiert werden. wie lange kann das paar freunden, kollegen und der familie etwas vormachen?|
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 2014
+nfo_year: 2016
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich / Deutschland /Türkei 2014
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france, germany, turkey

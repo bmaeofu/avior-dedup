@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:20 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Gabriel, Mitte zwanzig und Irak-Veteran, kehrt ins ländliche New Mexico zu seiner Familie zurück. Der angebliche Selbstmord seiner Zwillingsschwester Naomi hat ihn vollends aus der Bahn geworfen...
+______
+
+TXT:
+gabriel, mitte 20 und irak-veteran, kehrt ins ländliche new mexico zu seiner familie zurück. der angebliche selbstmord seiner zwillingsschwester naomi hat ihn vollends aus der bahn geworfen. gabriel ist davon überzeugt, dass naomi ermordet wurde. nun sucht er einen schuldigen.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:14.5000
+txt_year: 2016
+nfo_year: 2018
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2016
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:32:41 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der kleine Drache Kokosnuss lebt auf der Dracheninsel zusammen mit seinen Freunden Oscar und Matilda. Die drei haben zusammengefunden, weil sie alle etwas anders sind als der Rest der Dracheninselbevölkerung. Kokosnuss ist zwar ein Drache, kann aber nicht fliegen, Oscar ist ein Fressdrache, ernährt sich aber lieber vegetarisch und Matilda ist ein Stachelschwein, wohnt aber unglücklicherweise trotzdem auf der Dracheninsel. Eines Tages wird das wertvolle Feuergras aus dem Dorf der Feuerdrachen gestohlen. Kokosnuss, der wegen seiner Flugunfähigkeit von seiner Mutter Adele und anderen Familienmitgliedern als Drache noch nicht für voll genommen wird, sieht jetzt seine Chance gekommen, doch noch allen zu beweisen, dass ein echtes Ungeheuer in ihm steckt. Gemeinsam mit Oscar und Matilda macht er sich auf, das Feuergras zurückzubringen und lernt dabei viel über Freundschaft und Zusammenhalt...
+______
+
+TXT:
+der simulant||mit einer vorgetäuschten verletzung gelingt es chef, sich bei den feuerdrachen als übernachtungsgast einzuschleichen. in wahrheit will er nur das frisch geerntete feuergras stehlen.||glücklicherweise riecht der kleine drache kokosnuss den braten. gemeinsam mit oskar und matilda stellt er dem hinterlistigen fressdrachen eine falle. aber mit chef ist nicht gut kirschenessen. zudem hat er unterstützung von seinen gehilfen trutjan und trutbert.|regie: elena miroglio, hubert weiland|buch/autor: richard brookes, tony powers, jimmy hibbert, jonathan evans, shelley hoffmann, robert pincombe, dört/ingo siegner||hd-produktion||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:12.5000
+txt_year:None
+nfo_year: 2014
+file_type: txt
+recognized_meta_line: Der Simulant
+meta_line_present: True
+meta_line_contains_year: False
+recognized_txt_countries_canonical:None

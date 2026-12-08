@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:38 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Auch der große Leonardo da Vinci war einmal jung, und nach "Leo da Vinci: Mission Mona Lisa" bereits mit 16 Jahren voller erfinderischer Ideen und Tatendrang. Sehr zum Leidwesen seines besten Freundes Lollo, der immer wieder als Testperson für die abenteuerlichsten Konstruktionen des zukünftigen Genies herhalten muss. Als der Hof der Eltern der wagemutigen Lisa abbrennt, beschließen Leo da Vinci und sein Freund Lollo ihrer Freundin zu helfen und nach Florenz zu reisen. Dort will Leo bei dem berühmten Bildhauer Verrocchio in die Lehre gehen und so schnell wie möglich Geld verdienen, um somit den Wiederaufbau des Hofes zu finanzieren. Denn nur auf diese Weise kann Lisa der Vermählung mit einem Adligen entgehen. Während ihres Aufenthaltes in Florenz erfahren die drei von einem versunkenen Schatz und beschließen, ihn mit Hilfe von Leos neuester Erfindung - einem Taucheranzug - zu heben. Dabei ahnen sie nicht, dass es eine Horde Piraten ebenfalls auf den Schatz abgesehen hat.
+______
+
+TXT:
+die meisten stellen sich den großen leonardo da vinci als alten, weisen mann mit rauschebart vor. doch auch er war einmal jung. und bereits mit sechzehn jahren voller erfinderischem tatendrang. sehr zum leidwesen seines besten freundes lollo, der immer wieder als testperson für die abenteuerlichsten konstruktionen des zukünftigen genies herhalten muss! leo und lollo sind besorgt: der hof der eltern ihrer freundin mona lisa ist abgebrannt! um ihr zu helfen, wollen sie nach florenz zu reisen. dort will leo bei dem berühmten bildhauer verocchio in die lehre gehen und so schnell wie möglich geld verdienen ...||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 2018
+nfo_year: 2018
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Italien 2018
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:italy

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:50 Requested Deep Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Briefträgerin Eva ist Ende zwanzig, unverheiratet und Mutter eines zwölfjährigen Sohns. Sie verliebt sich in den Binnenschiffer Jon ­ der leider schon verlobt ist. Das spornt Eva dazu an, ihr Leben umzukrempeln. Sie wechselt den Job und ändert ihr Aussehen. Das Glück scheint perfekt, als Eva schwanger wird…
+______
+
+TXT:
+die rothaarige, alleinerziehende briefträgerin eva glaubt fest an die große liebe mit binnenschiffer jon. aber der ist eigentlich schon vergeben. die warnungen ihres ziehvaters, des alten schleusenwärters albert, überhört eva im überschwang. flott und sinnlich erzählte geschichte über eine junge frau auf der suche nach ihrem lebensglück mit angelika waller und jürgen zartmann in den hauptrollen.||
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:18.5000
+txt_year: 1973
+nfo_year: 1976
+year_diff: 3.0
+file_type: txt
+recognized_meta_line: Fernsehfilm DDR 1973
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:east germany

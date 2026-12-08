@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Tai-pan</title>
+  <originaltitle>Tai-pan</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.600000</value>
+      <votes>1984</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.100000</value>
+      <votes>32</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>The film begins following the British victory of the first Opium War and the seizure of Hong Kong. Although the island is largely uninhabited and the terrain unfriendly, it has a large port that both the British government and various trading companies believe will be useful for the import of merchandise to be traded on mainland China, a highly lucrative market.</plot>
+  <tagline />
+  <runtime>134</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/cqYC8p22nbPU7o3xr0FiPeCPBRm.jpg">http://image.tmdb.org/t/p/original/cqYC8p22nbPU7o3xr0FiPeCPBRm.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/AcH2Qfq2d2h57fg97jTqsIezaSg.jpg">http://image.tmdb.org/t/p/original/AcH2Qfq2d2h57fg97jTqsIezaSg.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/iy58di6tQRs2rEXLnUBC8MLZmeU.jpg">http://image.tmdb.org/t/p/original/iy58di6tQRs2rEXLnUBC8MLZmeU.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0092042</id>
+  <uniqueid type="imdb" default="true">tt0092042</uniqueid>
+  <genre>Action</genre>
+  <genre>Drama</genre>
+  <genre>Historie</genre>
+  <genre>Indie</genre>
+  <director>Daryl Duke</director>
+  <year>1986</year>
+  <uniqueid type="tmdb">29584</uniqueid>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>8090</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Bryan Brown</name>
+    <role>Dirk Struan</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/ppE8Gy8jyjB5oQwwryVFgvQlHUr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joan Chen</name>
+    <role>May-May</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTMxNTA3MTQxNV5BMl5BanBnXkFtZTYwNjY2NDk3._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tim Guinee</name>
+    <role>Culum Struan</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/rS2K7cJx6Vm2buE0HhIUp9tuC1g.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kyra Sedgwick</name>
+    <role>Tess Brock</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/udLKlspMdXSC9LMdhygL5rcJ4XI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>John Stanton</name>
+    <role>Tyler Brock</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Bill Leadbitter</name>
+    <role>Gorth Brock</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2012-07-03 21:34:12</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.88</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

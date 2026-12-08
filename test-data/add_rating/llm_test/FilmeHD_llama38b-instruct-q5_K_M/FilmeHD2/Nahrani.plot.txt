@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:43 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Development aid worker Carina Nowak walks into a trap set by the Taliban, together with a squadron of German army soldiers. Only she and young soldier Luca survive and they both have to fight to reach their own goals.
+______
+
+TXT:
+ein routinebesuch läuft anders als geplant: die entwicklungshelferin carina nowak gerät zusammen mit einer bundeswehrtruppe in eine falle der taliban. den angriff überleben nur nowak und der junge soldat luca schorb. beide kämpfen gegen die zeit, um ihre jeweils eigenen ziele zu erreichen.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.5000
+txt_year: 2021
+nfo_year: 2023
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland/Spanien 2021
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany, spain

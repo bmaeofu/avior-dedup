@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:35:32 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Andrea actually wanted to spend a nice weekend in Italy with her brother Martin and her mother Helga. But when Martin abandons her shortly before departure, she sets off to Verona alone with her mother, to whom they had given the trip as a present for her 75th birthday. The meticulously planned short vacation soon turns out very differently than planned and the mother-daughter relationship is put to the test. When the return flight is canceled due to a volcanic eruption, Helga steals a rental car without further ado. She actually wants to help her daughter, who has to return to Hamburg as quickly as possible due to a work emergency, but Andrea has her problems with her mother's irresponsible behavior...
+______
+
+TXT:
+aus einem minutiös geplanten kurztrip nach verona wird eine odyssee, bei der sich die stets pflichtbewusste tochter darüber klar wird, was in ihrem bisherigen leben schiefläuft. im gegensatz zu ihr weiß "la mama" den augenblick zu genießen und beweist ein erstaunliches talent, unwägbarkeiten wie flugausfälle, bahnstreiks und pannen zu überwinden. regisseur florian froschmayer inszenierte die unterhaltsame geschichte über einen mutter-tochter-konflikt als roadmovie an italienischen schauplätzen. eine spektakuläre kulisse für eine verdi-aufführung bietet das amphitheater in der stadt von romeo und julia.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:13.5000
+txt_year: 2018
+nfo_year:None
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2018
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

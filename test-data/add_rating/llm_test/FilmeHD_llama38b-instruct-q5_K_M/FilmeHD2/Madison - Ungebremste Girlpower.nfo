@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Madison</title>
+  <originaltitle>Madison</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.300000</value>
+      <votes>73</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.800000</value>
+      <votes>9</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Madison ist 12 und schon eine richtige Radrennfahrerin. Doch die ehrgeizige Sportlerin wird auf den Boden der Tatsachen geholt, als sie von einem sehr wichtigen Trainingscamp ausgeschlossen wird. Als ihr Vater Wind davon bekommt, ist er rasend vor Wut, schließlich ist er selbst ein international bekannter Radprofi und seine Tochter soll ihm einmal in nichts nachstehen. Anders als vorgesehen, steht Madison nun ein sehr langweiliger Sommer mit ihrer Mutter Katharina in den Bergen Tirols bevor. Als sie dann auch noch das Rennrad an den Nagel und auf ein Mountainbike umsatteln soll, scheint für Madison der Sommer endgültig gelaufen. Es dauert aber nicht lange und Madison findet mit Vicky, Jo und Luggi Verbündete, eigentlich sind es sogar die ersten richtigen Freunde, die sie je hatte.</plot>
+  <tagline />
+  <runtime>80</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/a2hqstLwVrw6bpdNrcHdlEqiWCU.jpg">https://image.tmdb.org/t/p/original/a2hqstLwVrw6bpdNrcHdlEqiWCU.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vRpZP1qRtVET5PiUlreTyYVdAQ9.jpg">https://image.tmdb.org/t/p/original/vRpZP1qRtVET5PiUlreTyYVdAQ9.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/nWjCU7X3D6NIWUi4qUPYAljVtLV.jpg">https://image.tmdb.org/t/p/original/nWjCU7X3D6NIWUi4qUPYAljVtLV.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/1xd0eOsRITv224wIFbp3Nr0WDR3.jpg">https://image.tmdb.org/t/p/original/1xd0eOsRITv224wIFbp3Nr0WDR3.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt10397306</id>
+  <uniqueid type="imdb" default="true">tt10397306</uniqueid>
+  <uniqueid type="tmdb">753236</uniqueid>
+  <genre>Familie</genre>
+  <country>Austria</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Milan Dor</credits>
+  <credits>Kim Strobl</credits>
+  <director>Kim Strobl</director>
+  <premiered>2020-08-29</premiered>
+  <year>2020</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Dor Film</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>4818</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>8</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Felice Ahrens</name>
+    <role>Madison</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/aENOC4qFZ1e6pUV2vxxSdPto09G.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Florian Lukas</name>
+    <role>Timo</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/cZ8ONguycVXYfZGLlAgrhLrjVWg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maxi Warwel</name>
+    <role>Katharina</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/dN0khGEhiOsO66586kXpMnBfF3A.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emilia Warenski</name>
+    <role>Vicky</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/tF0WWscJ7n6YFLiNJ35vDQaE7wp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Valentin Schreyer</name>
+    <role>Andi</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Yanis Scheurer</name>
+    <role>Jo</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Leevi Schlemmer</name>
+    <role>Sammy</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Samuel Girardi</name>
+    <role>Luggi</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/dFKxFfwnXu1G8do0IeFntGEDXm1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pauline Grabosch</name>
+    <role>Self</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2025-02-22 07:12:44</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>14.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

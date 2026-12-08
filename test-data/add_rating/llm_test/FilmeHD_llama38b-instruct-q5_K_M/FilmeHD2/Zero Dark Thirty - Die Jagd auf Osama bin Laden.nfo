@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Zero Dark Thirty</title>
+  <originaltitle>Zero Dark Thirty</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.400000</value>
+      <votes>268493</votes>
+    </rating>
+    <rating name="metacritic" max="10">
+      <value>9.500000</value>
+      <votes>46</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.900000</value>
+      <votes>3149</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>A chronicle of the decade-long hunt for al-Qaeda terrorist leader Osama bin Laden after the September 2001 attacks, and his death at the hands of the Navy S.E.A.L.s Team 6 in May 2011.</outline>
+  <plot>Ein Jahr nach den Anschlägen vom 11. September beteiligt sich die CIA-Analystin Maya an der Jagd auf den Terroristen Osama bin Laden. Es wird eine zermürbende, jahrelange Suche nach Hinweisen, bin Ladens Kontaktmännern und seinem Aufenthaltsort. Das Ganze wird begleitet von vielen Rückschlägen und sogar dem Tod einer engen Kollegin Mayas - bei einem Treffen mit einem Bin-Laden-Informant wird sie Opfer eines Bombenattentats. Immer fanatischer stürzt sich Maya in die Suche, bis sie den richtigen Treffer landet: Alles deutet darauf hin, dass sich bin Laden in einem Anwesen im pakistanischen Abottabad versteckt. Und Maya bekommt von ganz oben das "Go" für die Operation "Neptun's Spear", die in der Nacht vom 2. auf den 3. Mai 2011 um 00.30 Uhr, "Zero Dark Thirty", stattfindet.</plot>
+  <tagline>Die Jagd nach dem meistgesuchten Mann der Geschichte</tagline>
+  <runtime>147</runtime>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/97630/movieposter/zero-dark-thirty-5562459cef801.jpg">https://assets.fanart.tv/fanart/movies/97630/movieposter/zero-dark-thirty-5562459cef801.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/97630/movieposter/zero-dark-thirty-524103c32611a.jpg">https://assets.fanart.tv/fanart/movies/97630/movieposter/zero-dark-thirty-524103c32611a.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/97630/movieposter/zero-dark-thirty-522366625b7df.jpg">https://assets.fanart.tv/fanart/movies/97630/movieposter/zero-dark-thirty-522366625b7df.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/97630/movieposter/zero-dark-thirty-522366625c22e.jpg">https://assets.fanart.tv/fanart/movies/97630/movieposter/zero-dark-thirty-522366625c22e.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/97630/movieposter/zero-dark-thirty-57d47717310c9.jpg">https://assets.fanart.tv/fanart/movies/97630/movieposter/zero-dark-thirty-57d47717310c9.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/97630/movieposter/zero-dark-thirty-57d4772939806.jpg">https://assets.fanart.tv/fanart/movies/97630/movieposter/zero-dark-thirty-57d4772939806.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/97630/movieposter/zero-dark-thirty-57d6ec15e7307.jpg">https://assets.fanart.tv/fanart/movies/97630/movieposter/zero-dark-thirty-57d6ec15e7307.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/97630/movieposter/zero-dark-thirty-54045068b5816.jpg">https://assets.fanart.tv/fanart/movies/97630/movieposter/zero-dark-thirty-54045068b5816.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/97630/movieposter/zero-dark-thirty-58878aa2819f0.jpg">https://assets.fanart.tv/fanart/movies/97630/movieposter/zero-dark-thirty-58878aa2819f0.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/kA7JEMgCFjtStjf7YeZGgC8KtqF.jpg">https://image.tmdb.org/t/p/original/kA7JEMgCFjtStjf7YeZGgC8KtqF.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/7Miu3Ay4vdnNb1excWe7yibQqHh.jpg">https://image.tmdb.org/t/p/original/7Miu3Ay4vdnNb1excWe7yibQqHh.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/cEeuRZauQO3uikZqYR6t0k7ez1j.jpg">https://image.tmdb.org/t/p/original/cEeuRZauQO3uikZqYR6t0k7ez1j.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/pjcaClwTjPS3ipoFaYbD7NokpJy.jpg">https://image.tmdb.org/t/p/original/pjcaClwTjPS3ipoFaYbD7NokpJy.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/coeTvXKAYZlrcIfsCfYV5Hw1npu.jpg">https://image.tmdb.org/t/p/original/coeTvXKAYZlrcIfsCfYV5Hw1npu.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/944B3uuUgOXmXCsWaAPFa8WYrLO.jpg">https://image.tmdb.org/t/p/original/944B3uuUgOXmXCsWaAPFa8WYrLO.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1AqDGoWODIWTP5MDsbw91iDpZ2d.jpg">https://image.tmdb.org/t/p/original/1AqDGoWODIWTP5MDsbw91iDpZ2d.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/wNSdSSxowM3WIqmPJNg3RagYbwP.jpg">https://image.tmdb.org/t/p/original/wNSdSSxowM3WIqmPJNg3RagYbwP.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/clE3yb46bv9YwsxSgqRpp01Am2B.jpg">https://image.tmdb.org/t/p/original/clE3yb46bv9YwsxSgqRpp01Am2B.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/zZJxE5anq0amyoqAJJTZnzUazMb.jpg">https://image.tmdb.org/t/p/original/zZJxE5anq0amyoqAJJTZnzUazMb.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/gx8KZ2mmB0K1veaukwWDsNQGXid.jpg">https://image.tmdb.org/t/p/original/gx8KZ2mmB0K1veaukwWDsNQGXid.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ypNbkI2y8CAe32Qi7XovVm2vDd2.jpg">https://image.tmdb.org/t/p/original/ypNbkI2y8CAe32Qi7XovVm2vDd2.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/5XzsijQUjaXa6Pkdn8AHulEg9w9.jpg">https://image.tmdb.org/t/p/original/5XzsijQUjaXa6Pkdn8AHulEg9w9.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/yPEJvwktyfM0Fn58PZn1AkTJJ0W.jpg">https://image.tmdb.org/t/p/original/yPEJvwktyfM0Fn58PZn1AkTJJ0W.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/i4CQr9Ot0S8pAdWRh0BpempTb6G.jpg">https://image.tmdb.org/t/p/original/i4CQr9Ot0S8pAdWRh0BpempTb6G.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/leZy40erBoAEUs1rgk7DDWNgAaW.jpg">https://image.tmdb.org/t/p/original/leZy40erBoAEUs1rgk7DDWNgAaW.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/u303S7WWTJgCX13envzwhH8nJfv.jpg">https://image.tmdb.org/t/p/original/u303S7WWTJgCX13envzwhH8nJfv.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BMTQ4OTUyNzcwN15BMl5BanBnXkFtZTcwMTQ1NDE3OA@@._V1_.jpg</thumb>
+  <fanart>
+    <thumb preview="https://assets.fanart.tv/preview/movies/97630/moviebackground/zero-dark-thirty-5f7bf5f1bf029.jpg">https://assets.fanart.tv/fanart/movies/97630/moviebackground/zero-dark-thirty-5f7bf5f1bf029.jpg</thumb>
+    <thumb preview="https://assets.fanart.tv/preview/movies/97630/moviebackground/zero-dark-thirty-5a4ee98c55706.jpg">https://assets.fanart.tv/fanart/movies/97630/moviebackground/zero-dark-thirty-5a4ee98c55706.jpg</thumb>
+    <thumb preview="https://assets.fanart.tv/preview/movies/97630/moviebackground/zero-dark-thirty-5a4ee9b2ed6a4.jpg">https://assets.fanart.tv/fanart/movies/97630/moviebackground/zero-dark-thirty-5a4ee9b2ed6a4.jpg</thumb>
+    <thumb preview="https://assets.fanart.tv/preview/movies/97630/moviebackground/zero-dark-thirty-51324a4671d12.jpg">https://assets.fanart.tv/fanart/movies/97630/moviebackground/zero-dark-thirty-51324a4671d12.jpg</thumb>
+    <thumb preview="https://assets.fanart.tv/preview/movies/97630/moviebackground/zero-dark-thirty-5133e3ac27d4a.jpg">https://assets.fanart.tv/fanart/movies/97630/moviebackground/zero-dark-thirty-5133e3ac27d4a.jpg</thumb>
+    <thumb preview="https://assets.fanart.tv/preview/movies/97630/moviebackground/zero-dark-thirty-51324a46713d1.jpg">https://assets.fanart.tv/fanart/movies/97630/moviebackground/zero-dark-thirty-51324a46713d1.jpg</thumb>
+    <thumb preview="https://assets.fanart.tv/preview/movies/97630/moviebackground/zero-dark-thirty-5133e3ac28a3a.jpg">https://assets.fanart.tv/fanart/movies/97630/moviebackground/zero-dark-thirty-5133e3ac28a3a.jpg</thumb>
+    <thumb preview="https://assets.fanart.tv/preview/movies/97630/moviebackground/zero-dark-thirty-5133e3ac290bf.jpg">https://assets.fanart.tv/fanart/movies/97630/moviebackground/zero-dark-thirty-5133e3ac290bf.jpg</thumb>
+    <thumb preview="https://assets.fanart.tv/preview/movies/97630/moviebackground/zero-dark-thirty-544ef0aa4df44.jpg">https://assets.fanart.tv/fanart/movies/97630/moviebackground/zero-dark-thirty-544ef0aa4df44.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1790885</id>
+  <uniqueid type="imdb" default="true">tt1790885</uniqueid>
+  <uniqueid type="tmdb">97630</uniqueid>
+  <genre>Thriller</genre>
+  <genre>Drama</genre>
+  <genre>Historie</genre>
+  <country>USA</country>
+  <country>United Arab Emirates</country>
+  <tag>violence</tag>
+  <tag>female protagonist</tag>
+  <tag>woman director</tag>
+  <tag>mossad</tag>
+  <tag>terrorist</tag>
+  <tag>assassination</tag>
+  <tag>gunfight</tag>
+  <tag>dog</tag>
+  <tag>hotel</tag>
+  <tag>cia</tag>
+  <tag>prisoner</tag>
+  <tag>special forces</tag>
+  <tag>military</tag>
+  <tag>car dealer</tag>
+  <tag>van</tag>
+  <tag>iraq</tag>
+  <tag>pakistan</tag>
+  <tag>osama bin laden</tag>
+  <tag>man hunt</tag>
+  <tag>u.s. navy seal</tag>
+  <tag>f word</tag>
+  <tag>raid</tag>
+  <tag>text message</tag>
+  <tag>monkey</tag>
+  <tag>tied up</tag>
+  <tag>area 51</tag>
+  <tag>terrorist group</tag>
+  <tag>torturing</tag>
+  <tag>al qaeda</tag>
+  <tag>prison camp</tag>
+  <tag>water torture</tag>
+  <tag>suicide bombing</tag>
+  <tag>21st century</tag>
+  <tag>ex special forces</tag>
+  <tag>post 9/11</tag>
+  <tag>helicopter crash</tag>
+  <tag>islamabad</tag>
+  <credits>Mark Boal</credits>
+  <director>Kathryn Bigelow</director>
+  <premiered>2012-12-19</premiered>
+  <year>2012</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Columbia Pictures</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=1uR-Nzqhedo</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>8856</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Jason Clarke</name>
+    <role>Dan</role>
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNzU5ODU0MzY1MV5BMl5BanBnXkFtZTcwMTY2MDE4OA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Reda Kateb</name>
+    <role>Ammar</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/mvDuT7covYkAjK2Ix2VHJcvPyE0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jessica Chastain</name>
+    <role>Maya</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/lodMzLKSdrPcBry6TdoDsMN3Vge.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kyle Chandler</name>
+    <role>Joseph Bradley</role>
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNTM5NDM4ODg3MV5BMl5BanBnXkFtZTcwNTA3MTk3Mw@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jennifer Ehle</name>
+    <role>Jessica</role>
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjI4MzMwMzg5NV5BMl5BanBnXkFtZTcwMDI4MTIyNw@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Harold Perrineau</name>
+    <role>Jack</role>
+    <order>5</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjE4MDE4ODA5Nl5BMl5BanBnXkFtZTYwMzg0MjE0._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jeremy Strong</name>
+    <role>Thomas</role>
+    <order>6</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BN2MwNWY4Y2EtZmViNy00ODgyLThjZTAtNmJjYjgxZDA0OGExXkEyXkFqcGdeQXVyOTYxMTYwMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>J.J. Kandel</name>
+    <role>J.J.</role>
+    <order>7</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZWRhNmRjM2YtYTg1ZS00Yjg0LWFmNmQtOTU3NWUxODE4ODhlXkEyXkFqcGdeQXVyNzM1MDEwNQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alexander Karim</name>
+    <role />
+    <order>8</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BODk5NjM3NDA4M15BMl5BanBnXkFtZTgwMjE1MTMzMDE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nabil Elouahabi</name>
+    <role />
+    <order>9</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTA4MzIxNjI2ODReQTJeQWpwZ15BbWU4MDUwNDM0Mjkx._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Aymen Hamdouchi</name>
+    <role />
+    <order>10</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTFhNWFiM2ItOTdlOC00MzUxLTliMWQtMmZmZTM0NTgxYzM5XkEyXkFqcGdeQXVyNTM3MDMyMDQ@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Simon Abkarian</name>
+    <role />
+    <order>11</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTc5MDc4MDU5NV5BMl5BanBnXkFtZTYwNzc5OTc0._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Parker Sawyers</name>
+    <role />
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/9YonM2rlIEV9rwGbIcX6uB8bJZW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Wahab Sheikh</name>
+    <role />
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ali Marhyar</name>
+    <role />
+    <order>26</order>
+    <thumb>http://image.tmdb.org/t/p/original/2dJKavVasaDFpudUV0CtPygyNHh.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-10-05 19:34:32</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

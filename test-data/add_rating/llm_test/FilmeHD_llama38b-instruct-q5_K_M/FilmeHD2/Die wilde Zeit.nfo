@@ -1,0 +1,247 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die wilde Zeit</title>
+  <originaltitle>Après Mai</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.400000</value>
+      <votes>4584</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.993000</value>
+      <votes>72</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Paris in den frühen 1970er Jahren. Gilles ist ein junger Student, der sich von der politisch aufgeladenen und kreativen Aufbruchstimmung seiner Zeit mitreißen lässt. Gemeinsam engagieren sich seine Freunde und er für eine neue Gesellschaftsordnung. Dabei lernt er die ebenfalls rebellische Christine kennen, die für die gleiche Sache kämpft wie er, und verliebt sich auf der Stelle in sie. Neben der Liebe entdeckt er auch die Welt der Kunst und sein Interesse für Malerei und Film. Gilles erkennt, dass die Zeit gekommen ist, seinem Leben eine Richtung zu geben – und so sucht er seinen eigenen Weg, hin- und hergerissen zwischen der Liebe zu Christine, seinen Freunden, seinen politischen Überzeugungen und seinen ganz persönlichen Träumen. Gilles muss jetzt die richtigen Entscheidungen treffen.</plot>
+  <tagline />
+  <runtime>115</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/3WeXk2n6xn0638ZpXjUaVVYS8EG.jpg">https://image.tmdb.org/t/p/original/3WeXk2n6xn0638ZpXjUaVVYS8EG.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/lNK5WkNlTyi6FbHMaCYYBCoKL88.jpg">https://image.tmdb.org/t/p/original/lNK5WkNlTyi6FbHMaCYYBCoKL88.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/cgSoh23xxVgIMelVsCXuezaKPK7.jpg">https://image.tmdb.org/t/p/original/cgSoh23xxVgIMelVsCXuezaKPK7.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/yJmQv7LDtkjJDWJkqMEXxw1jk0r.jpg">https://image.tmdb.org/t/p/original/yJmQv7LDtkjJDWJkqMEXxw1jk0r.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/tDbWiJNqQHBqyaAs4vaAlEYwujQ.jpg">https://image.tmdb.org/t/p/original/tDbWiJNqQHBqyaAs4vaAlEYwujQ.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/vaIhEFlIz96MTFhRzMT51DKk1kW.jpg">https://image.tmdb.org/t/p/original/vaIhEFlIz96MTFhRzMT51DKk1kW.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/75ay51rgnSozrr98DFA5JtNM7d4.jpg">https://image.tmdb.org/t/p/original/75ay51rgnSozrr98DFA5JtNM7d4.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1846472</id>
+  <uniqueid type="imdb" default="true">tt1846472</uniqueid>
+  <uniqueid type="tmdb">122089</uniqueid>
+  <genre>Liebesfilm</genre>
+  <genre>Drama</genre>
+  <country>France</country>
+  <credits>Olivier Assayas</credits>
+  <director>Olivier Assayas</director>
+  <premiered>2012-11-14</premiered>
+  <year>2012</year>
+  <status />
+  <code />
+  <aired />
+  <studio>MK2 Films</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=Rw0hc7V6Yrc</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec />
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6911</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Clément Métayer</name>
+    <role>Gilles</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/jMkfZCAjATYjHdk5pajyRlvOvdy.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lola Créton</name>
+    <role>Christine</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/nD1MS6GZe32kR6JhmXtYghD0P0u.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Felix Armand</name>
+    <role>Alain</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/4Y92he1OhFS1UgiusUddJU45mMN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Carole Combes</name>
+    <role>Laure</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/lT8GDiJdjMmvTtlkEYRI2S6p1q7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bobbi Salvör Menuez</name>
+    <role>Leslie</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/7IX79wQVDy2ypWfXpyxXIDFeFYJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hugo Conzelmann</name>
+    <role>Jean-Pierre</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/6V3kE8GujP0XOD6I5ikZ4FAgcMr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mathias Renou</name>
+    <role>Vincent</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/nBtCxYElBy6vFoLAL1YxgchnKWt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Léa Rougeron</name>
+    <role>Maria</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/3At7PUztqZGcCnrV54pxXH89jFZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Martin Loizillon</name>
+    <role>Rackam le Rouge</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/qwRcEjuPmZCGcPnJvLzEKQGAJUg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>André Marcon</name>
+    <role>Gilles' father</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/tQFEk49npJO1XHh4OfSAjCfQTIz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Simon-Pierre Boireau</name>
+    <role>Jean-René</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/xXDcUA0vovDKouZ1YmGWVN2JVdL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Laurent Ramacciotti</name>
+    <role>Security guard / Coach</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Philippe Paimblanc</name>
+    <role>Principal</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/auH4QUn0ubra1RbkhHP6uErlqPq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alain Gluckstein</name>
+    <role>French teacher</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jean-François Ragot</name>
+    <role>Philosophy teacher</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lionel Dray</name>
+    <role>Activist filmmaker</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/g9a8jRijWvciFWcng8dYexbkcmM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Guillaume Saurrel</name>
+    <role>Activist filmmaker</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/wPjIT44uudGLlgxMUOYM1q7zok6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jeanne Candel</name>
+    <role>Member of Porc-Épic Collective</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/7RUdMhnl7hQc67dpSTQEyQNbBRT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Adrien Lamande</name>
+    <role>Member of Porc-Épic Collective</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Paul Spera</name>
+    <role>Carl</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/4qlCzGHJ0b0Kh4bTFx9Ofuy8RbT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dolores Chaplin</name>
+    <role>Actress (London)</role>
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/t3YpVHzg6ewnb7viCG7LMEiCxtY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Johnny Flynn</name>
+    <role>Folk singer</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/mDD9Dh101map9KzJejtVk5QxuWu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Félix de Givry</name>
+    <role>High School student activist</role>
+    <order>22</order>
+    <thumb>https://image.tmdb.org/t/p/original/1n1bDbtxCju55WvnkhkCCdDZhG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean Garreau</name>
+    <role>High School student activist</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Louise Chennevière</name>
+    <role>Activist</role>
+    <order>24</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Manuel Mazaudier</name>
+    <role>Gérard</role>
+    <order>25</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Maxime Jullia</name>
+    <role>Gérard’s brother</role>
+    <order>26</order>
+    <thumb>https://image.tmdb.org/t/p/original/h1MG1trQ6JkWoeshwpPYKcKK3v1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sylvain Jacques</name>
+    <role>Jean-Serge</role>
+    <order>27</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-05-10 05:05:29</dateadded>
+  <videostatus>shorter:00:04:49</videostatus>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

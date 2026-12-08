@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:48 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+When her father is put into jail, the spoiled teenager Dani loses everything. Forced to live with her uncle Sam on a farm without horses to ride and to train a sad Dani takes care of a young mule and learns what really counts.
+______
+
+TXT:
+die 18-jährige dani führt ein perfektes teenagerleben. sie hat ein schönes zuhause, einen liebevollen vater und ein reitpferd, mit dem sie ein turnier nach dem anderen gewinnt. als ihr vater aber ins gefängnis muss, verliert sie auf einen schlag alles. schlimmer noch: dani muss zu ihrem onkel sam, einem raubeinigen tierarzt, aufs land ziehen. natürlich will sie hier so schnell wie möglich wieder weg. das ändert sich erst, als sam ihr ein junges maultier anvertraut.|
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.0000
+txt_year: 2013
+nfo_year: 2013
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm USA 2013
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america

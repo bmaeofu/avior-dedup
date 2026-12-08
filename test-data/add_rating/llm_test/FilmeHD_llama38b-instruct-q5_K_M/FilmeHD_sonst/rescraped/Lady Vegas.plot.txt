@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:30 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Viel Glück hat Beth bisher nicht im Leben gehabt, doch Offenheit und ein großes Herz sollten sich irgendwann auszahlen. In Las Vegas, im kleinen Büro von Sportwettenmacher Dink, könnte sich alles zum Besseren wenden. Tatsächlich steigt auch die Quote von Beth, die für Dink als Rechenkünstlerin und Freundin unentbehrlich wird. Bis dessen eifersüchtige Ehefrau einschreitet und die Aufsteigerin aus dem Paradies vertreibt. Nun versucht Beth auf eigene Faust ihr Glück beim Wetten, und droht alles zu verlieren.
+______
+
+TXT:
+die junge beth hat die nase voll von ihrem job als stripperin. kurz entschlossen zieht sie nach las vegas, um in der glamourstadt als kellnerin zu arbeiten. doch es kommt anders: sie heuert im wettbüro des buchmachers dink an, und dank ihres außergewöhnlichen zahlentalents avanciert sie zu seiner absoluten wettkönigin. dann aber kommt es zu einem streit. beth geht nach new york und beginnt, für den großspurigen zocker rosie zu arbeiten. allerdings ist buchmacherei in new york streng verboten...|nach einer wahren geschichte erzählt der film vom abenteuerlichen karriereweg einer äußerst ungewöhnlichen frau.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 2012
+nfo_year: 2012
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm USA / Großbritannien 2012 (Lay the Favorite)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united kingdom, united states of america

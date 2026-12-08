@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Lederhosenaffäre</title>
+  <originaltitle>Die Lederhosenaffäre</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>3.600000</value>
+      <votes>16</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.200000</value>
+      <votes>6</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Wer hat die "kurzen Lederhosen" zuerst erfunden: die Tiroler oder die Bayern? Diese Frage muss sich der Innsbrucker Konstantin Zeller stellen, der einen Markenrechtsstreit gegen einen übermächtigen bayrischen Konzern führt, um seine Exfreundin Olivia zurückzugewinnen. Nur leider ist Konstantin in Wahrheit kein richtiger Anwalt und Olivia glücklich verheiratet.</plot>
+  <tagline />
+  <runtime>89</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/TfYW9JE2G9XypJFTPQGezCcRK6.jpg">https://image.tmdb.org/t/p/original/TfYW9JE2G9XypJFTPQGezCcRK6.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/aKhnrCcmehnZxwwyYg38KK1y5jS.jpg">https://image.tmdb.org/t/p/original/aKhnrCcmehnZxwwyYg38KK1y5jS.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/c3jMMzZK6N4J8JKn7epifvH1kid.jpg">https://image.tmdb.org/t/p/original/c3jMMzZK6N4J8JKn7epifvH1kid.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/2vUEV5GiMz6x5kHO2zidiY5ong4.jpg">https://image.tmdb.org/t/p/original/2vUEV5GiMz6x5kHO2zidiY5ong4.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt13329264</id>
+  <uniqueid type="imdb" default="true">tt13329264</uniqueid>
+  <uniqueid type="tmdb">916453</uniqueid>
+  <genre>Komödie</genre>
+  <genre>TV-Film</genre>
+  <country>Austria</country>
+  <director>Markus Engel</director>
+  <premiered>2021-12-15</premiered>
+  <year>2021</year>
+  <status />
+  <code />
+  <aired />
+  <studio>ORF</studio>
+  <trailer />
+  <actor>
+    <name>Stefan Pohl</name>
+    <role>Konstantin Zeller</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/qpmxafiNAgY38IFpH705zrFub8H.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Josephine Bloéb</name>
+    <role>Olivia</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Erwin Steinhauer</name>
+    <role>Dr. Valentin Kuschka</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/lEDs1d0uTu01uLdOpcw1EmmT2YS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jasmin Mairhofer</name>
+    <role>Uli Martens</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Fabian Schiffkorn</name>
+    <role>Georg Heindl</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Katerina Jacob</name>
+    <role>DDr. Hitzeck</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/r4ZGhhPerKFn0VtOhia9WjLviD0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Daniel Christensen</name>
+    <role>Dr. Vinzent Sparber</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/csIjW5tZcywwkL56YusPUPZ0mfe.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christine Neubauer</name>
+    <role>Marlene Fischer</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/jk8UUqjCmfda7wsbJw50YM0Vfd9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Armin Wolf</name>
+    <role>Armin Wolf</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/i2swtaNlF4uaUABFy2MKSAswBtg.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-12-22 13:13:07</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:26 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Im Ruhrpott führt das Paar Ava und Sascha die Kneipe Störenfrieda. Ein Herzensprojekt, das als Schutzraum für die Community aber auch als Zuhause für das Paar dient. In diese geschlossene Welt tritt plötzlich Avas Vater Gunter, ein ehemaliger Bergarbeiter, der für ein paar Wochen eine Unterkunft braucht.
+______
+
+TXT:
+im ruhrpott führt das lesbische paar ava und sascha die flint-kneipe das störenfrieda. ein herzensprojekt, das als schutzraum für die community, aber auch als zuhause für das paar dient. in diese geschlossene welt tritt plötzlich avas vater gunter, ein ehemaliger bergarbeiter, der für ein paar wochen eine unterkunft braucht. anhand dieser aufgeladenen dreiecks-konstellation stellt der film die inklusivität und exklusivität von schutzräumen dar und setzt sich kritisch mit vermeintlich weiblichen und männlichen räumen auseinander.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.0000
+txt_year: 2021
+nfo_year: 2022
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2021
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

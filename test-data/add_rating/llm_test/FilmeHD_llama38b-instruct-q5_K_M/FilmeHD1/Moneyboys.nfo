@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Moneyboys</title>
+  <originaltitle>金錢男孩</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.400000</value>
+      <votes>1327</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.303000</value>
+      <votes>38</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Fei arbeitet illegal als Stricher, um seine Familie zu ernähren, doch als er merkt, dass sie bereit sind, sein Geld, aber nicht seine Lebensweise anzunehmen, kommt es zu einem großen Zusammenbruch ihrer Beziehungen. Durch seine Beziehung zu dem eigensinnigen Long scheint Fei zu neuem Leben zu finden, doch dann trifft er auf Xiaolai, seine Jugendliebe, die ihn mit der Schuld seiner verdrängten Vergangenheit konfrontiert.</plot>
+  <tagline />
+  <runtime>114</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/x2zLC4Ww78F2fp42JHH0ftjxkkQ.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://assets.fanart.tv/fanart/moneyboys-6621ca7c75a91.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/mxAb2X8y6YitZesV3KpxOWTi8p0.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/xW3xt3AKXVML2WcizhagF27YdzU.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/yuPjBEGscgQsuwCIz6MQoCB3rxE.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/sQu59SqzzKA4jHOFUAVlIgTv95B.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/e1R18iGRe5MoPfUpTuAWxKE5hE8.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/30ZEXSIp1mEnI0Y9obhqA91z7aN.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/33Y0UrggZHXK5iY0uVLrLokfumQ.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/4RMHz5c156Ekbl1OqBaAiEyiGOF.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/j8cxLIY6HOqVfAlUgnjrwHC0gjS.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/cYyRO2TcbNlDNeckDfdUMZ78liA.jpg</thumb>
+  <thumb spoof="" cache="" aspect="clearlogo" preview="">https://image.tmdb.org/t/p/original/4enqJ3auBER0wtGf6A1AD0mydHZ.png</thumb>
+  <fanart>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/sQu59SqzzKA4jHOFUAVlIgTv95B.jpg">https://image.tmdb.org/t/p/original/sQu59SqzzKA4jHOFUAVlIgTv95B.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/e1R18iGRe5MoPfUpTuAWxKE5hE8.jpg">https://image.tmdb.org/t/p/original/e1R18iGRe5MoPfUpTuAWxKE5hE8.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/30ZEXSIp1mEnI0Y9obhqA91z7aN.jpg">https://image.tmdb.org/t/p/original/30ZEXSIp1mEnI0Y9obhqA91z7aN.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/33Y0UrggZHXK5iY0uVLrLokfumQ.jpg">https://image.tmdb.org/t/p/original/33Y0UrggZHXK5iY0uVLrLokfumQ.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/4RMHz5c156Ekbl1OqBaAiEyiGOF.jpg">https://image.tmdb.org/t/p/original/4RMHz5c156Ekbl1OqBaAiEyiGOF.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/j8cxLIY6HOqVfAlUgnjrwHC0gjS.jpg">https://image.tmdb.org/t/p/original/j8cxLIY6HOqVfAlUgnjrwHC0gjS.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/cYyRO2TcbNlDNeckDfdUMZ78liA.jpg">https://image.tmdb.org/t/p/original/cYyRO2TcbNlDNeckDfdUMZ78liA.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>676819</id>
+  <uniqueid type="imdb">tt11783988</uniqueid>
+  <uniqueid type="tmdb" default="true">676819</uniqueid>
+  <genre>Drama</genre>
+  <country>Austria</country>
+  <country>Belgium</country>
+  <country>France</country>
+  <country>Taiwan</country>
+  <tag>prostitute</tag>
+  <tag>lgbt</tag>
+  <tag>prostitution</tag>
+  <tag>gay theme</tag>
+  <tag>boys' love (bl)</tag>
+  <tag>capitalism</tag>
+  <tag>taboo</tag>
+  <tag>erotic</tag>
+  <tag>male prostitution</tag>
+  <tag>sex industry</tag>
+  <tag>taipei</tag>
+  <tag>angst</tag>
+  <tag>rent boy</tag>
+  <tag>nudity</tag>
+  <tag>disapproving parent</tag>
+  <tag>ex-boyfriend comes back</tag>
+  <tag>rural exodus</tag>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>C.B. Yi</credits>
+  <director>C.B. Yi</director>
+  <premiered>2021-11-19</premiered>
+  <year>2021</year>
+  <status />
+  <code />
+  <aired />
+  <studio>KGP Kranzelbinder Gabriele Production</studio>
+  <trailer>plugin://plugin.video.youtube/play/?video_id=i3KKJfIkpow</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6899</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>柯震東</name>
+    <role>Liang Fei</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/ysiKZ8Vp6xd19Uoklzagbr0LK1a.jpg</thumb>
+  </actor>
+  <actor>
+    <name>曾美慧孜</name>
+    <role>Lu Lu / Liang Hong / Li Yu</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/pWqis5tAvGtZexuObCNWzO5AKd3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>白宇帆</name>
+    <role>Liang Long</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/oYSpkzTHRirZUbSCrxgC0KfCd9g.jpg</thumb>
+  </actor>
+  <actor>
+    <name>林哲熹</name>
+    <role>Han Xiaolai</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/i9EP9fLy62SEIx3FWsFypE8Z714.jpg</thumb>
+  </actor>
+  <actor>
+    <name>孙启恒</name>
+    <role>Chen Wei</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/plbKVD3355jaj7iRtN3vhaDIq0M.jpg</thumb>
+  </actor>
+  <actor>
+    <name>盧彥澤</name>
+    <role>Xiangdong</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/jfFMnI3rCrPQXFEOAAifANZaIiL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Daphne Low</name>
+    <role>Alian</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/4r8gd139gzsyuk38YO0H7l3uWW1.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Chen Mu</name>
+    <role>Guo Yong</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/sVz0jAvvsXpGyZrNCODlAzUoGCP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>黃鐙輝</name>
+    <role>Client Zhang</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/7FRImEjw1mmJX2XRUnSrE6JT5qx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>林義雄</name>
+    <role>Fei's Grandfather</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/w2AigKllqr4x8HdQGJX60Zg8vzR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>傅雷</name>
+    <role>Fei's Father</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/f7POqdwxGJDBlX3sCRG3CLiUpo6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ming-shiou Tsai</name>
+    <role>Fei's Uncle Liu</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/7DLcmEikMeIkl8WcMJNFZW1ntl9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mountain Kao</name>
+    <role>Fei's Uncle Liang</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/9NKJtfZYCmSZt3O91J6IR4R6G7m.jpg</thumb>
+  </actor>
+  <actor>
+    <name>沈威年</name>
+    <role>Zhang Feng</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/qNUIJzkP3cxX6bpgCk0rzM2pBVJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Joey Yu</name>
+    <role>Li Kang</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/msCPOt3WojK9RvYVqrXgxU7kcgC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>劉昌翰</name>
+    <role>Client at Spa</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/1QEe1JK2dGsH8tvTgNBvxXviOvW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gino Yang</name>
+    <role>Baozi</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/iPBbjieA22zTWBs4jAdVL6ucYTa.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Lin</name>
+    <role>Undercover Policeman</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/rV7AKkcRLtRibXv8aLhGfE2uzCM.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2025-06-28 01:39:21</dateadded>
+  <plot_sim_score_date>2026-03-24</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>14.50</nfo_score>
+  <nfo_score_type>base</nfo_score_type>
+  <year_diff>3</year_diff>
+  <nfostatus>Check nfo file (year_difference=3)</nfostatus>
+</movie>

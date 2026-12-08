@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:20 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Die quirlige jüdische Grossmutter Berta und ihre nicht weniger leidenschaftliche Enkelin Shira streiten inniglich über die Liebe und darüber, was Frau darf und was nicht. Vor allem als sich ihre geliebte Enkeltochter ausgerechnet für Maria, eine Deutsche, entscheidet. Die beiden jungen Frauen machen richtig ernst sie wollen heiraten. So unterschiedlich beide Familien sind, so einig sind sich alle in einem Punkt: Die Hochzeit muss geplant werden. Nur eine versucht mit allen Mitteln diesen Bund des Lebens zu verhindern Berta. Für sie ist eine Ehe zwischen einer Israelin und einer Deutschen ein Ding der Unmöglichkeit. Obwohl auch sie mit dem Palästinenser Ibrahim ein recht unkonventionelles Liebesglück gefunden hat, das sie im Gegensatz zur lebensfrohen Enkeltochter vor der Familie verheimlicht. Aber wie lange kann das noch so gutgehen? Am Ende der turbulenten Familienfehde wird geheiratet.
+______
+
+TXT:
+sollte man sich für die taten seiner vorfahren schuldig fühlen? die deutsche maria muss leider schnell feststellen, dass für die jüdische familie ihrer neuen angebeteten shira ihre herkunft sehr wohl eine rolle spielt. insbesondere shiras großmutter, die den holocaust überlebt hat, sträubt sich, die "neue" kennenzulernen. als die beiden frauen dann aber ernst machen wollen und sich verloben, beginnt es zu krachen, vor allem zwischen shira und ihrer großmutter. als zudem marias eltern auch noch in jerusalem auftauchen, ist das chaos perfekt. ist die liebe der beiden stark genug, um gegen vorurteile ihrer familien zu bestehen?||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 2020
+nfo_year: 2020
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland/Israel 2020
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany, israel

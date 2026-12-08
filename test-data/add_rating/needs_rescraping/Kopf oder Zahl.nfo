@@ -1,0 +1,230 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Kopf oder Zahl</title>
+    <originaltitle>Kopf oder Zahl</originaltitle>
+    <ratings>
+        <rating name="imdb" max="10" default="true">
+            <value>2.800000</value>
+            <votes>311</votes>
+        </rating>
+        <rating name="themoviedb" max="10">
+            <value>3.100000</value>
+            <votes>7</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>Zwei junge Gauner klauen Stoff, der natürlich schmerzlich vermisst wird. Außer den ehemaligen Besitzern setzen sich auch eine Enthüllungsjournalistin und ein Bad Cop, der einen Reibach wittert, auf ihre Fährte. Ein frisch entlassener Knacki wird indes vom Zuhälter seiner Ex gezwungen, sich noch mal in die tiefsten Tiefen zu begeben. Dort trifft er auf einen ehemaligen Arzt, der Drogen für die Mafia schmuggelt, um Geld zur Tochter zu schicken, die er daheim in Grosny wähnt, und die doch nur ein paar Häuser weiter für die Mafia anschafft.</plot>
+    <tagline>Am Ende ist man immer allein</tagline>
+    <runtime>101</runtime>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/kVodGXFBxokHpTeuhLDhPZKHlR.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/krAWmcQT0FhD7q5sYak8JLCXWH3.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/cKRXAkkVoDIbObfgFSFRq2OFO4G.jpg</thumb>
+    <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/dtmAWHchDQC4ufOxClQtdPfCPK2.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/3KgbDhOj5hVX0gYFHgm9EQDRBvZ.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/juN3BSXaPjmg1RwfIGuOUCptblh.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/3aBBk3nICyndsSwlugdJU2ocFFt.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/d02r8SfDKu9Bp7J7nuGfi7IIMUY.jpg</thumb>
+    <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/lxEkY7EGJQkk0O5BM1CBTGKHNM5.jpg</thumb>
+    <fanart>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/3KgbDhOj5hVX0gYFHgm9EQDRBvZ.jpg">https://image.tmdb.org/t/p/original/3KgbDhOj5hVX0gYFHgm9EQDRBvZ.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/juN3BSXaPjmg1RwfIGuOUCptblh.jpg">https://image.tmdb.org/t/p/original/juN3BSXaPjmg1RwfIGuOUCptblh.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/3aBBk3nICyndsSwlugdJU2ocFFt.jpg">https://image.tmdb.org/t/p/original/3aBBk3nICyndsSwlugdJU2ocFFt.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/d02r8SfDKu9Bp7J7nuGfi7IIMUY.jpg">https://image.tmdb.org/t/p/original/d02r8SfDKu9Bp7J7nuGfi7IIMUY.jpg</thumb>
+        <thumb colors="" preview="https://image.tmdb.org/t/p/w780/lxEkY7EGJQkk0O5BM1CBTGKHNM5.jpg">https://image.tmdb.org/t/p/original/lxEkY7EGJQkk0O5BM1CBTGKHNM5.jpg</thumb>
+    </fanart>
+    <mpaa>Rated 16</mpaa>
+    <playcount>0</playcount>
+    <lastplayed />
+    <id>28990</id>
+    <uniqueid type="imdb">tt0870157</uniqueid>
+    <uniqueid type="tmdb" default="true">28990</uniqueid>
+    <genre>Drama</genre>
+    <country>Germany</country>
+    <tag>prison</tag>
+    <tag>heroine</tag>
+    <tag>drugs</tag>
+    <tag>blind woman</tag>
+    <videoassettitle>Standard Edition</videoassettitle>
+    <videoassetid>40400</videoassetid>
+    <videoassettype>0</videoassettype>
+    <hasvideoversions>false</hasvideoversions>
+    <hasvideoextras>false</hasvideoextras>
+    <isdefaultvideoversion>true</isdefaultvideoversion>
+    <credits>Benjamin Eicher</credits>
+    <credits>Marcus Stotz</credits>
+    <credits>Timo Joh. Mayer</credits>
+    <credits>Michael Glasauer</credits>
+    <director>Benjamin Eicher</director>
+    <director>Timo Joh. Mayer</director>
+    <premiered>2009-04-23</premiered>
+    <year>2009</year>
+    <status />
+    <code />
+    <aired />
+    <studio>Los Banditos Films</studio>
+    <trailer>plugin://plugin.video.youtube/play/?video_id=ybFQB3LNAww</trailer>
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>av1</codec>
+                <aspect>1.777780</aspect>
+                <width>1280</width>
+                <height>720</height>
+                <durationinseconds>6111</durationinseconds>
+                <stereomode />
+                <hdrtype />
+            </video>
+            <audio>
+                <codec>opus</codec>
+                <language>deu</language>
+                <channels>2</channels>
+            </audio>
+            <subtitle>
+                <language />
+            </subtitle>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Ralf Richter</name>
+        <role>Ron</role>
+        <order>0</order>
+        <thumb>https://image.tmdb.org/t/p/original/bHAjEep912NzHpmA4tKhEj13BmP.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Heinz Hoenig</name>
+        <role>Milos</role>
+        <order>1</order>
+        <thumb>https://image.tmdb.org/t/p/original/7UEy95iM0OLLThG26ZdLL0H8vPt.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Mark Keller</name>
+        <role>Richie</role>
+        <order>2</order>
+        <thumb>https://image.tmdb.org/t/p/original/aec9uA8LPRSKSmqNkjo3dzrGo6V.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Jana Pallaske</name>
+        <role>Irina</role>
+        <order>3</order>
+        <thumb>https://image.tmdb.org/t/p/original/fEDRyck1LGH20l4XHlyBDhLtYlk.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Saskia Valencia</name>
+        <role>Valerie Kaiser</role>
+        <order>4</order>
+        <thumb>https://image.tmdb.org/t/p/original/nUsZrDvdHAP7In5LRC0RHdPam6J.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Claude-Oliver Rudolph</name>
+        <role>Schrotthändler Karl</role>
+        <order>5</order>
+        <thumb>https://image.tmdb.org/t/p/original/8UpFkgpI82YcWM8zhSLpBkUX8Ji.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Tyron Ricketts</name>
+        <role>Phil</role>
+        <order>6</order>
+        <thumb>https://image.tmdb.org/t/p/original/rPw0hjmjASLhel1el4aAqWoZxOU.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Dirk Heinrichs</name>
+        <role>Thomas</role>
+        <order>7</order>
+        <thumb>https://image.tmdb.org/t/p/original/jTfDnGaXERp0YWlQVv5TGY8ONzY.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Afrob</name>
+        <role>Aron</role>
+        <order>8</order>
+        <thumb>https://image.tmdb.org/t/p/original/TE5AuP7XVFipt7yZWZvv4zzPlT.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Oliver Harris</name>
+        <role>Sammy</role>
+        <order>9</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Joshua Keller</name>
+        <role>Tommy</role>
+        <order>10</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Martin Semmelrogge</name>
+        <role>Eule</role>
+        <order>11</order>
+        <thumb>https://image.tmdb.org/t/p/original/w8UBZMC8SAX9ldIVaFkC1q0hNLo.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Morgan Domingos</name>
+        <role>Omar</role>
+        <order>12</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Jenny Elvers</name>
+        <role>Blinde Prostituierte</role>
+        <order>13</order>
+        <thumb>https://image.tmdb.org/t/p/original/ffSoNMAxabDVWQCjgecXKagJ3ny.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Karin Mikityla</name>
+        <role>Massadome Assadi</role>
+        <order>14</order>
+        <thumb>https://image.tmdb.org/t/p/original/6GqpWeAgJAThELxm4fswZSDutBv.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Uwe Rohde</name>
+        <role>Kameramann</role>
+        <order>15</order>
+        <thumb>https://image.tmdb.org/t/p/original/rwWuVTpQ71Pttt4XP9QSY7IsGRF.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Eralp Uzun</name>
+        <role>Wahlid Assadie</role>
+        <order>16</order>
+        <thumb>https://image.tmdb.org/t/p/original/4NwadejbixTRbtz62yu9VPIEhG9.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Orhan Güner</name>
+        <role>Jafar Assadi</role>
+        <order>17</order>
+        <thumb>https://image.tmdb.org/t/p/original/mvsdG6i2KbqTjLqC6RNV7sFmByP.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Traudel Haas</name>
+        <role>Mutter (voice)</role>
+        <order>18</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Torsten Hoffmann</name>
+        <role>Max</role>
+        <order>19</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Andreas Konzack</name>
+        <role>Polizist</role>
+        <order>20</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Damiano von Erckert</name>
+        <role />
+        <order>21</order>
+        <thumb />
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2025-02-25 01:23:57</dateadded>
+    <plot_sim_score>0.0000</plot_sim_score>
+    <plot_sim_score_date>2026-06-06</plot_sim_score_date>
+    <nfo_updated>2026-06-06</nfo_updated>
+    <nfostatus>Check nfo file (year_difference=29 plot_sim=0.0000; score=5.50 Threshold 12.0 plot_sim=0.0000)</nfostatus>
+</movie>

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:17 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Die junge Afro-Amerikanerin Dorothy gerät auf den Straßen des New Yorker Stadtteils Harlem in einen Schneesturm, der sie in das farbenprächtige Land Oz trägt. Dort stoßen mit einer einfältigen Vogelscheuche, einem Blechmann ohne Herz und einem ängstlichen Löwen Weggefährten zu ihr, mit denen sie schließlich zum mächtigen Zauberer des Landes vordringt. Dieser entpuppt sich allerdings als Scharlatan, kann aber jedem der Ankömmlinge zu einer Selbsterkenntnis verhelfen, die sie glücklich und zufrieden macht. Farbenprächtige Musicaladaption von Erfolgsregisseur Sidney Lumet mit bekannten Musikern.
+______
+
+TXT:
+die junge afro-amerikanerin dorothy gerät auf den straßen des new yorker stadtteils harlem in einen schneesturm, der sie in das farbenprächtige land oz trägt. dort stoßen mit einer einfältigen vogelscheuche, einem blechmann ohne herz und einem ängstlichen löwen weggefährten zu ihr, mit denen sie schließlich zum mächtigen zauberer des landes vordringt. dieser entpuppt sich allerdings als scharlatan, kann aber jedem der ankömmlinge zu einer selbsterkenntnis verhelfen, die sie glücklich und zufrieden macht. farbenprächtige musicaladaption von erfolgsregisseur sidney lumet mit bekannten musikern.
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 1978
+nfo_year: 1978
+year_diff: 0.0
+file_type: log
+recognized_meta_line: Spielfilm USA 1978 - Thema: Michael Jackson - The King of Pop
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america

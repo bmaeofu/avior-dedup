@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Stromboli</title>
+  <originaltitle>Stromboli (Terra di Dio)</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.200000</value>
+      <votes>7287</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.931000</value>
+      <votes>145</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>In den Jahren nach dem Zweiten Weltkrieg strandet die Litauerin Karin in einem italienischen Flüchtlingslager. Dort begegnet sie dem Soldaten Antonio. Um dem Lager zu entfliehen, zögert sie nicht lange: Sie heiratet Antonio und folgt ihm auf seine Heimatinsel Stromboli, wo er vor dem Krieg als Fischer sein Tagewerk verrichtete. Karin ist entsetzt über die Armut und die in jeder Beziehung einfachen Verhältnisse, die sie dort vorfindet. Als am schlimmsten empfindet sie jedoch die Bedrohung, die als Damoklesschwert über der Insel hängt – der aktive Vulkan, der über den Siedlungen thront. Die Bewohner der Insel empfangen Karin überwiegend mit Argwohn. Und auch Antonio stellt sich tumb und gewalttätig heraus. Die inzwischen schwangere Karin beschließt, dass sie ihr Kind nicht in dieser Umgebung zur Welt bringen will. Doch gerade, als sie einen Entschluss fasst, bricht der Vulkan aus und die Insel versinkt im Chaos…</plot>
+  <tagline>Raging Island... Raging Passions!</tagline>
+  <runtime>107</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/jovWokke2FwRIaMewLEUzEAvfng.jpg">https://image.tmdb.org/t/p/original/jovWokke2FwRIaMewLEUzEAvfng.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/nGQwqxXyhciDe1oDp7K87D1tRh5.jpg">https://image.tmdb.org/t/p/original/nGQwqxXyhciDe1oDp7K87D1tRh5.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/oscdCQe6W1TorOXAIagkyW9B1fG.jpg">https://image.tmdb.org/t/p/original/oscdCQe6W1TorOXAIagkyW9B1fG.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/tdMo5XEgHd3J2dADQlJOwhacbMM.jpg">https://image.tmdb.org/t/p/original/tdMo5XEgHd3J2dADQlJOwhacbMM.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/o7hGWc8TtRH7tjF1IAZ1UMfnFcy.jpg">https://image.tmdb.org/t/p/original/o7hGWc8TtRH7tjF1IAZ1UMfnFcy.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/58wyozfcoM7mFiA0soOJfHEA27N.jpg">https://image.tmdb.org/t/p/original/58wyozfcoM7mFiA0soOJfHEA27N.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/1UJQVWtjr4BivOwjWZ75GnFrlm.jpg">https://image.tmdb.org/t/p/original/1UJQVWtjr4BivOwjWZ75GnFrlm.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/28qg1pjV05yUZ91ujm0oZ3sEwqN.jpg">https://image.tmdb.org/t/p/original/28qg1pjV05yUZ91ujm0oZ3sEwqN.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/7NLj0l9Fcnmx8Aea0BYSl9cxWPV.jpg">https://image.tmdb.org/t/p/original/7NLj0l9Fcnmx8Aea0BYSl9cxWPV.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/oqBmvMdYLM1c67KyShSEq5wctR9.jpg">https://image.tmdb.org/t/p/original/oqBmvMdYLM1c67KyShSEq5wctR9.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/khtcl4Zbz6s4yVJTPVGghBoqie9.jpg">https://image.tmdb.org/t/p/original/khtcl4Zbz6s4yVJTPVGghBoqie9.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0041931</id>
+  <uniqueid type="imdb" default="true">tt0041931</uniqueid>
+  <uniqueid type="tmdb">4173</uniqueid>
+  <genre>Drama</genre>
+  <country>United States of America</country>
+  <credits>Roberto Rossellini</credits>
+  <director>Roberto Rossellini</director>
+  <premiered>1950-02-15</premiered>
+  <year>1950</year>
+  <status />
+  <code />
+  <aired />
+  <studio>RKO Radio Pictures</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=n1cWuVFEtsU</trailer>
+  <actor>
+    <name>Ingrid Bergman</name>
+    <role>Karin</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/ncKMKRkK5JpCZ2c4A5e9erN8w0j.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mario Vitale</name>
+    <role>Antonio Mastrostefano</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/ilyaKzrkssetdp8XOIi4jQPrMhV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Renzo Cesana</name>
+    <role>The Priest</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/2YtSiM0f3rgFcexWLud5fX3ViJ7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mario Sponzo</name>
+    <role>The Man from the Lighthouse</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gaetano Famularo</name>
+    <role>Man with Guitar (uncredited)</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Angelo Molino</name>
+    <role>Child (uncredited)</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Roberto Onorati</name>
+    <role>Man (uncredited)</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-12-10 03:57:37</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

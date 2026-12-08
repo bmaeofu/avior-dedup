@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:35 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Nachdem er seinen letzten Job in den Sand gesetzt hat, strandet der taiwanesische Auftragskiller Mr. Long in einer japanischen Vorstadt, wo ihm nur noch fünf Tage bleiben, um das Geld für seine Heimreise zusammenzukratzen. Hilfe erhält er aus ungeahnter Richtung: Der kleine Jun ist begeistert von den Kochkünsten des Fremden und weicht bald nicht mehr von dessen Seite – und auch alle anderen Bewohner des Städtchens können Longs kulinarischen Künsten nicht widerstehen, inklusive Juns Mutter Lily, die Prostituierte war und Junkie. Man stellt dem Neuen eine fahrbare Garküche zur Verfügung, damit er genug Kunden mit chinesischen Spezialitäten beglücken kann. Doch als seine Spur aufgenommen wird, dauert es nicht lange, bis sich Mr. Long wohl oder übel seiner Vergangenheit stellen muss…
+______
+
+TXT:
+mr. long, ein mit dem messer mörderisch schneller taiwanischer auftragskiller, wird von seinem boss nach tokio geschickt, um dort einen yakuza-chef zu töten. der anschlag misslingt, und so flieht long schwer verletzt in eine verlassene siedlung, wo er von einem kleinen jungen wieder aufgepäppelt wird. zum dank kümmert sich long um den jungen und dessen drogensüchtige mutter und baut mit ihnen eine fragile neue existenz auf. bis die vergangenheit sie einholt ?|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 2017
+nfo_year: 2017
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Japan / Deutschland / Hongkong 2017
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany, hong kong, japan

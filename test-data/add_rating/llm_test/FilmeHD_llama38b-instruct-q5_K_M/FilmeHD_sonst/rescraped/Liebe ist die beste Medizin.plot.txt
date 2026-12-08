@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:54 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Dr. Peter Haller ist ein erfolgreicher Arzt, der nach vielen Jahren in seinen kleinen Heimatort zurückkehren muss: Sein Vater, Dr. Maximilian Haller, ist gestorben. Was Peter nicht ahnt; Maximilian ist gar nicht tot, er hat lediglich nach einem Weg gesucht, seinen Sohn zurück nach Hause zu locken - denn Peter soll die gut gehende Praxis seines ungeliebten Vaters übernehmen. Während seines Aufenthaltes behandelt Peter die hübsche Stella - und verliebt sich prompt in seine Patientin. Das gibt Ärger mit deren temperamentvollen Verlobten Giuseppe. Und dann erleidet sein "toter" Vater auch noch einen Herzanfall.
+______
+
+TXT:
+auf die nachricht vom tod seines vaters hin reist der erfolgreiche großstadtarzt dr. peter haller zur beerdigung in seinen heimatort. was er nicht ahnt: sein vater, ebenfalls ein angesehener arzt, hat sein ableben nur vorgetäuscht! mit diesem trick will er peter, der sich vor vielen jahren von ihm abgewendet hatte, dazu bewegen, die väterliche praxis zu übernehmen. doch dieser will schnell wieder verschwinden.|seine haltung ändert sich erst, als er sich in die ebenso hübsche wie sensible stella verliebt.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.0000
+txt_year: 2003
+nfo_year: 2004
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2003
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

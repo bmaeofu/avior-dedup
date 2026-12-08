@@ -1,0 +1,465 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Prinz Bajaja</title>
+  <originaltitle>Princ Bajaja</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.000000</value>
+      <votes>174</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.000000</value>
+      <votes>3</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Prinz Bajaja ist einer der tschechoslowakischen Märchenfilme, die das Sagenhafte und Mythische lebendig erscheinen lassen.  Der junge Prinz zieht verkleidet durch die Lande, um das Glück zu suchen. Schon bald entdeckt er, wo es zu finden ist: Bajaja begegnet der schönen Slavena und verliebt sich auf der Stelle. Doch die Prinzessin ist bereits versprochen. An ihrem 18. Geburtstag wird ein dreiköpfiger Drache erscheinen und des Königs Tochter zur Frau fordern. Bajaja entschließt sich, für Slavena zu kämpfen. ...  Der Film setzt Versatzstücke aus unterschiedlichen Märchen, Mythologien und Sagen zu einer abenteuerlichen Geschichte zusammen, die dank spielfreudiger Darsteller und einiger spektakulärer Kampf- und Reiterszenen gute Unterhaltung bietet.</plot>
+  <tagline />
+  <runtime>81</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/5SEDupTVwCcEe6fttW8uCWonbn2.jpg">https://image.tmdb.org/t/p/original/5SEDupTVwCcEe6fttW8uCWonbn2.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/fvoc4E0x5dwwgk6Ejq4n2bJ89or.jpg">https://image.tmdb.org/t/p/original/fvoc4E0x5dwwgk6Ejq4n2bJ89or.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0067616</id>
+  <uniqueid type="imdb" default="true">tt0067616</uniqueid>
+  <uniqueid type="tmdb">306260</uniqueid>
+  <genre>Familie</genre>
+  <genre>Fantasy</genre>
+  <country>Czechoslovakia</country>
+  <credits>František Pavlíček</credits>
+  <credits>Antonín Kachlík</credits>
+  <director>Antonín Kachlík</director>
+  <premiered>1971-12-17</premiered>
+  <year>1971</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Filmové studio Barrandov</studio>
+  <trailer />
+  <actor>
+    <name>Ivan Palúch</name>
+    <role>Prince Bajaja</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/kQipJi6SNcbJUf3WREVGP33SP9l.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Magda Vášáryová</name>
+    <role>Princess Slavěna</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/aDNEiVISpQi4rqimk1Lp7mvlGQb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>František Velecký</name>
+    <role>Black Prince</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/xZIzrCOnOJuY7hSsAXvZM7wufdG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jiří Krampol</name>
+    <role>Yokel</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/yu93V28gwxmf28uHavqjI2SN7Mq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Josef Kubíček</name>
+    <role>Yokel</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/6VyDz0NTtrGPBAhXuULuwPyGzll.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Karel Hábl</name>
+    <role>Yokel</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/btKwrFNh6TXvndf6MIN8N0QZKxw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gustav Opočenský</name>
+    <role>King</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Karel Augusta</name>
+    <role>Wandering Knight</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/temFo1KTajXDiq6U2lgbj7P0Sl0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jiří Ptáčník</name>
+    <role>Princelet</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>František Kubíček</name>
+    <role>Princelet's Servant</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Vladimír Hlavatý</name>
+    <role>Gardener</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/fFI0apVLquQpg881xUGGaYAs83D.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Miroslav Vlček</name>
+    <role>Inn-keeper</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Josef A. Stehlík</name>
+    <role>Shepherd</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Vlasta Jelínková</name>
+    <role>Grandma</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Milan Jonáš</name>
+    <role>Carter</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Miroslav Mokošín</name>
+    <role>Courtier</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Václav Křístek</name>
+    <role>Courtier</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Karel Fiala</name>
+    <role>Counsellor</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/a6xCkH2UmWkAidY1fthrMDN6n7M.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Karel Dellapina</name>
+    <role>Counsellor</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Petr Skarke</name>
+    <role>Counsellor</role>
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Josef Šebek</name>
+    <role>Counsellor</role>
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jana Možíšová</name>
+    <role>Lady-in-waiting</role>
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jarmila Orlová</name>
+    <role>Lady-in-waiting</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Johana Saudková</name>
+    <role>Lady-in-waiting</role>
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Hana Vítková</name>
+    <role>Lady-in-waiting</role>
+    <order>24</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>J. Grdeva</name>
+    <role>Lady-in-waiting</role>
+    <order>25</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jiří Kryšpín</name>
+    <role>Courtier</role>
+    <order>26</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Vladimír Zoubek</name>
+    <role>Courtier</role>
+    <order>27</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jan Krafka</name>
+    <role>Underling</role>
+    <order>28</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ilona Jirotková</name>
+    <role>Esquire</role>
+    <order>29</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>J. Černíková</name>
+    <role>Esquire</role>
+    <order>30</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>A. Marešová</name>
+    <role>Esquire</role>
+    <order>31</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>D. Weinfurterová</name>
+    <role>Esquire</role>
+    <order>32</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>B. Cenková</name>
+    <role>Girl</role>
+    <order>33</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>H. Gruntová</name>
+    <role>Girl</role>
+    <order>34</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>D. Heindlová</name>
+    <role>Girl</role>
+    <order>35</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ivan Anthon</name>
+    <role>Puppeteer</role>
+    <order>36</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jaroslav Holeček</name>
+    <role>Puppeteer</role>
+    <order>37</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jaroslav Vidlař</name>
+    <role>Puppeteer</role>
+    <order>38</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Karel Anderle</name>
+    <role>Swordsman</role>
+    <order>39</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Václav Formánek</name>
+    <role>Swordsman</role>
+    <order>40</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Zdeněk Houška</name>
+    <role>Swordsman</role>
+    <order>41</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ivan Chrz</name>
+    <role>Swordsman</role>
+    <order>42</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>R. Kahofer</name>
+    <role>Swordsman</role>
+    <order>43</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Petr Lebeda</name>
+    <role>Swordsman</role>
+    <order>44</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>M. Lhotský</name>
+    <role>Swordsman</role>
+    <order>45</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>František Plecháček</name>
+    <role>Swordsman</role>
+    <order>46</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>J. Plecháčková</name>
+    <role>Swordsman</role>
+    <order>47</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ivo Prokop</name>
+    <role>Swordsman</role>
+    <order>48</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Miloslav Průša</name>
+    <role>Swordsman</role>
+    <order>49</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Robert Ritschel</name>
+    <role>Swordsman</role>
+    <order>50</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Svatopluk Skýva</name>
+    <role>Swordsman</role>
+    <order>51</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Tomáš Svoboda</name>
+    <role>Swordsman</role>
+    <order>52</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Josef Šolc</name>
+    <role>Swordsman</role>
+    <order>53</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>D. Kroupa</name>
+    <role>Courtier</role>
+    <order>54</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Václav Mařík</name>
+    <role>Courtier</role>
+    <order>55</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>L. Bálek</name>
+    <role>Rider</role>
+    <order>56</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jan Bozáň</name>
+    <role>Rider</role>
+    <order>57</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Hynek Býček</name>
+    <role>Rider</role>
+    <order>58</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>V. Čechura</name>
+    <role>Rider</role>
+    <order>59</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jan Minář</name>
+    <role>Rider</role>
+    <order>60</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jar. Pecháček</name>
+    <role>Rider</role>
+    <order>61</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jiří Pecháček</name>
+    <role>Rider</role>
+    <order>62</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jan Touška</name>
+    <role>Rider</role>
+    <order>63</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Vít Buček</name>
+    <role>Rider</role>
+    <order>64</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Petr Štěpánek</name>
+    <role>Prince Bajaja (voice)</role>
+    <order>65</order>
+    <thumb>https://image.tmdb.org/t/p/original/oVSSjKRcYDUoMRBcaUO0xlDoiHj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Petr Čepek</name>
+    <role>Black Prince (voice)</role>
+    <order>66</order>
+    <thumb>https://image.tmdb.org/t/p/original/21xLDJ02TAHEf5Sb8QXtaLtcOZc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Josef Hlinomaz</name>
+    <role>Yokel (voice)</role>
+    <order>67</order>
+    <thumb>https://image.tmdb.org/t/p/original/gHi4WV92jM1cckm27p0k2xeC8lG.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-03-12 15:08:35</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

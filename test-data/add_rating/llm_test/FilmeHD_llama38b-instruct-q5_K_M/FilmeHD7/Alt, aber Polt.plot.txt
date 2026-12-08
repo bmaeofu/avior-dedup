@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:35:33 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Simon Polt has aged and is enjoying his retirement. It got quiet in his world. Polt likes the Weinviertel's people as well as its villages. And of course he has not lost his sense of justice. A celebration in a village ends with a dead young woman. The police excludes the thought of a third party being involved. Polt soon discovers that this death concerns many people. He can't look past it. He wants clarification. As always.
+______
+
+TXT:
+zum sechsten mal ermittelt simon polt, gendarm im ruhestand und mittlerweile weinbauer, im idyllischen wiesbachtal.||er ist alt geworden und genießt es, kein gendarm mehr zu sein. in seiner welt ist es ruhig geworden. doch polt mag die menschen und die dörfer des weinviertels, nimmt aktiv anteil - und sein sinn für recht und unrecht hat nichts von seiner kraft verloren. ein fest in der kellergasse, ein todesfall anderntags ... die polizei schließt fremdverschulden aus. doch mehr und mehr erkennt polt: dieser tod betrifft viele. er kann nicht einfach wegschauen, er will klarheit. so wie immer!||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 2017
+nfo_year:None
+file_type: txt
+recognized_meta_line: Fernsehfilm Österreich 2017
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:austria

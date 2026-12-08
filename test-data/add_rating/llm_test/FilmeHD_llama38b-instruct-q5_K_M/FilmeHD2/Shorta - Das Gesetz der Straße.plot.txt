@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:11 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Als der 19-jährige Talib in Polizeigewahrsam seinen tödlichen Verletzungen erliegt, brechen in einem dänischen Vorstadt-Ghetto Proteste aus. In dieser heiklen Situation werden zwei ungleiche Cops auf Streife geschickt. Als sie einen jungen Unruhestifter festnehmen, kommt es zur Eskalation. Zusammen mit ihrem Gefangenen fliehen sie durch das urbane Labyrinth, das sich immer mehr in einen Bürgerkriegsschauplatz verwandelt.
+______
+
+TXT:
+"shorta - das gesetz der straße" ist ein moderner, spannungsgeladener und unkonventioneller actionthriller. als ausgangspunkt dienen der tod eines jugendlichen durch polizeigewalt und eine rassistisch motivierte personenkontrolle, durch die sich zwei streifenbeamte in eine gefährliche situation manövrieren. anders ølholm und frederik louis hviid zeigen in ihrem gemeinsamen regiedebüt das fatale zusammenspiel von fragwürdigen polizeiroutinen, individueller überforderung und falschem korpsgeist auf.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 2020
+nfo_year: 2020
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Dänemark 2020 (Shorta)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:denmark

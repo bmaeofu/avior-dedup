@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Romeo</title>
+    <originaltitle>Romeo</originaltitle>
+    <ratings>
+        <rating name="themoviedb" max="10">
+            <value>4.000000</value>
+            <votes>2</votes>
+        </rating>
+        <rating name="imdb" max="10" default="true">
+            <value>6.100000</value>
+            <votes>1096</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>Romeo is a romantic Bengali film directed by Sujit Mondol and starring Dev and Subhashree Ganguly in lead roles with Sabyasachi Chakrabarty, Laboni Sarkar, Koushik Banerjee in supporting roles, whilst the music was scored by critically acclaimed Jeet Ganguly. The film was released on 4 November 2011. It is an official remake of the Telugu movie Konchem Ishtam Konchem Kashtam. It was a flop for Dev after a long time.</plot>
+    <tagline />
+    <runtime>87</runtime>
+    <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/z0vM6MmUr0ZKGFvR9n2YKBNocC4.jpg">http://image.tmdb.org/t/p/original/z0vM6MmUr0ZKGFvR9n2YKBNocC4.jpg</thumb>
+    <mpaa />
+    <playcount>0</playcount>
+    <lastplayed />
+    <id>245363</id>
+    <uniqueid type="tmdb" default="true">245363</uniqueid>
+    <genre>Komödie</genre>
+    <genre>Drama</genre>
+    <genre>Liebesfilm</genre>
+    <country>India</country>
+    <credits>N.K. Salil</credits>
+    <director>Sujit Mondal</director>
+    <premiered>2011-11-03</premiered>
+    <year>2011</year>
+    <status />
+    <code />
+    <aired />
+    <studio>Shree Venkatesh Films</studio>
+    <trailer />
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>h264</codec>
+                <aspect>1.755560</aspect>
+                <width>1264</width>
+                <height>720</height>
+                <durationinseconds>5266</durationinseconds>
+                <stereomode />
+            </video>
+            <audio>
+                <codec>ac3</codec>
+                <language>ger</language>
+                <channels>2</channels>
+            </audio>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Dev</name>
+        <role>Siddhartha Roy (Siddhu)</role>
+        <order>0</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Subhashree Ganguly</name>
+        <role>Pooja Chatterjee</role>
+        <order>1</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Sabyasachi Chakraborty</name>
+        <role>Aviraj Roy</role>
+        <order>2</order>
+        <thumb>http://image.tmdb.org/t/p/original/8bdgL11AV0byt51uADc60pUjWrH.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Laboni Sarkar</name>
+        <role>Nandini Roy</role>
+        <order>3</order>
+        <thumb />
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2014-10-30 01:38:14</dateadded>
+    <plot_sim_score>0.0000</plot_sim_score>
+    <plot_sim_score_date>2026-03-31</plot_sim_score_date>
+    <nfostatus>Check nfo file (score=4.50 Threshold 12.0 plot_sim=0.0000)</nfostatus>
+    <nfo_updated>2026-04-28</nfo_updated>
+</movie>

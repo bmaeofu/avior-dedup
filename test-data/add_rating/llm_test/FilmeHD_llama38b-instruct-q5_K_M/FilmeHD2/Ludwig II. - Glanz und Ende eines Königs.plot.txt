@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:58 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Ludwig II. ist ein Liebhaber der schönen Künste. Schon bald nach seinem Regierungsantritt holt er den bis dahin völlig unbekannten Richard Wagner an den Hof. Doch seine absolute Hingabe an den Komponisten wird bald ausgenutzt und Ludwigs Minister sorgen für Wagners Entlassung. Enttäuscht sucht der Bayernkönig bei seiner Jugendfreundin Sissi Trost, für die er eine tiefe Zuneigung empfindet. Doch diese ist inzwischen Kaiserin von Österreich.
+______
+
+TXT:
+vielfach prämierter klassiker von helmut käutner um den bayernkönig mit o. w. fischer. ludwig ii., der junge könig von bayern, ist der kriegerischen politik überdrüssig. er überlässt die regierungsgeschäfte immer mehr seinen ministern. sein interesse gilt der kunst, vor allem der musik und ihrem genialen schöpfer richard wagner.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:13.5000
+txt_year: 1954
+nfo_year: 1955
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 1954
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

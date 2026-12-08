@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Heimkehr</title>
+  <originaltitle>Die Heimkehr</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.200000</value>
+      <votes>123</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.300000</value>
+      <votes>6</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>August Staudenmeyer returns after thirty years absence as a wealthy man in his hometown Gerbersau. First, the successful businessman is received with open arms. But when he stands up for the outlawed widow Katharina Entriss, he gets sidelined. August realizes that the narrow-mindedness of the Gerbersauer has by no means changed. Richer for an experience and a love, he leaves home a second time.</plot>
+  <tagline />
+  <runtime>104</runtime>
+  <mpaa />
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/a1OClh52cNmSO7zGqcCZHaLUJOU.jpg">https://image.tmdb.org/t/p/original/a1OClh52cNmSO7zGqcCZHaLUJOU.jpg</thumb>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt2358993</id>
+  <uniqueid type="imdb" default="true">tt2358993</uniqueid>
+  <uniqueid type="tmdb">127485</uniqueid>
+  <credits>Jo Baier</credits>
+  <credits>Hermann Hesse</credits>
+  <director>Jo Baier</director>
+  <year>2012</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6296</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>August Zirner</name>
+    <role>August Staudenmeyer</role>
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BZjU5MjljOGQtYjY5Mi00ODA0LTlhNjAtNGExYzhhZTcyYmM3XkEyXkFqcGdeQXVyMjM1MDEyNjU@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Heike Makatsch</name>
+    <role>Katarina Endriss</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/plwQwvsMG18F3eiD0rWN1Vpw75u.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Herbert Knaup</name>
+    <role>Bürgermeister</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/iJoUgtL9bcy2NkBi0LDXVGZSIVt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Margarita Broich</name>
+    <role>Leonore</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/6O1RCsEu7olUgWjvO9tSEsTX7EZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Oliver Stokowski</name>
+    <role>Hermann Mohrle</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/lsw8F9zJSr1kfCaiIdQBKabUPI6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robert Spitz</name>
+    <role>Lukas Pfrommer</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Annette Paulmann</name>
+    <role>Berta</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Vera Lippisch</name>
+    <role>Frau Dreiss</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gottfried Breitfuss</name>
+    <role>Oberamtsarzt Weil</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2012-07-03 21:00:37</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

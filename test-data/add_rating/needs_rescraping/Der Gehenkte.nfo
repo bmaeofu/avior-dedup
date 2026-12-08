@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Der Gehenkte</title>
+    <originaltitle>Le Pendu</originaltitle>
+    <ratings>
+        <rating name="themoviedb" max="10">
+            <value>4.500000</value>
+            <votes>1</votes>
+        </rating>
+        <rating name="imdb" max="10" default="true">
+            <value>6.000000</value>
+            <votes>53</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>A small-town detective unravels a web of secrets after a mysterious hanging jolts the community. As whispers of betrayal surface, he confronts his own demons, navigating the fine line between justice and vengeance in a chilling quest for truth.</plot>
+    <tagline />
+    <runtime>92</runtime>
+    <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/mIm8XUsMA0Xb6PnJ1xW5eFeG4Ij.jpg">http://image.tmdb.org/t/p/original/mIm8XUsMA0Xb6PnJ1xW5eFeG4Ij.jpg</thumb>
+    <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/prx7M1XNGFRe7ODCj0nd5QaiWVE.jpg">http://image.tmdb.org/t/p/original/prx7M1XNGFRe7ODCj0nd5QaiWVE.jpg</thumb>
+    <fanart>
+        <thumb preview="http://image.tmdb.org/t/p/w780/bwo2VA3sftzaZOAeRycZ2wWJeGA.jpg">http://image.tmdb.org/t/p/original/bwo2VA3sftzaZOAeRycZ2wWJeGA.jpg</thumb>
+    </fanart>
+    <mpaa />
+    <playcount>0</playcount>
+    <lastplayed />
+    <genre>Drama</genre>
+    <uniqueid type="tmdb" default="true">79239</uniqueid>
+    <uniqueid type="imdb">tt0833999</uniqueid>
+    <genre>Historie</genre>
+    <genre>Lovestory</genre>
+    <genre>Kriegsfilm</genre>
+    <country>France</country>
+    <credits>Jean-Louis Benoît</credits>
+    <credits>Claire Devers</credits>
+    <director>Claire Devers</director>
+    <year>2007</year>
+    <status />
+    <code />
+    <aired />
+    <studio>Filmstudio Bucuresti</studio>
+    <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=Ll7-T65zgHw</trailer>
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>h264</codec>
+                <aspect>1.777780</aspect>
+                <width>1280</width>
+                <height>720</height>
+                <durationinseconds>5523</durationinseconds>
+                <stereomode />
+            </video>
+            <audio>
+                <codec>aac</codec>
+                <language />
+                <channels>2</channels>
+            </audio>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Dominique Blanc</name>
+        <role>Alma</role>
+        <order>0</order>
+        <thumb>http://image.tmdb.org/t/p/original/yxy0yaSu7Zk7gecvjRJ55TBTze8.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Dominique Reymond</name>
+        <role>Susanne</role>
+        <order>1</order>
+        <thumb>http://image.tmdb.org/t/p/original/7FFvvt6s1M0R0edQLA1hjaeNCXE.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Denis Podalydès</name>
+        <role>Legoff</role>
+        <order>2</order>
+        <thumb>http://image.tmdb.org/t/p/original/uKEvUFBjdkDuNQgDoEVwFw1TvSa.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Eric Ruf</name>
+        <role>Gustave Frémy</role>
+        <order>3</order>
+        <thumb>http://image.tmdb.org/t/p/original/vC6LRPnj8ItbbuclJrEHaEMa3jk.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Aymen Saïdi</name>
+        <role>Luan</role>
+        <order>4</order>
+        <thumb>http://image.tmdb.org/t/p/original/jDaet9q4T5y29fyN3YPOKmn4kjC.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Jean-Noël Brouté</name>
+        <role>Le notaire</role>
+        <order>5</order>
+        <thumb>http://image.tmdb.org/t/p/original/vf4zSHL7UcwyOcpyrQ0BKOw54Fq.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Jean-Paul Bonnaire</name>
+        <role>Le jardinier</role>
+        <order>6</order>
+        <thumb>http://image.tmdb.org/t/p/original/ebowJ2uZ36tPYbGrW4BT3FuBfd8.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Emeline Bayart</name>
+        <role>La femme du notaire</role>
+        <order>7</order>
+        <thumb>http://image.tmdb.org/t/p/original/gxJf4c4ACWYfKCOb55ViaIKPCay.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Jean-Claude Bolle-Reddat</name>
+        <role>Le Maire</role>
+        <order>8</order>
+        <thumb>http://image.tmdb.org/t/p/original/dUXgRfBDUz0wFIsP3FtwRk5Rc0t.jpg</thumb>
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2011-06-13 10:14:41</dateadded>
+    <nfo_updated>2026-04-11</nfo_updated>
+    <premiered>2007-09-13</premiered>
+</movie>

@@ -1,0 +1,18 @@
+Datum: 2026-04-27 16:48:42 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+Auf Beschluss seines Onkels wird der junge Karl-Heinrich, Erbprinz von Sachsen-Karlsburg, für ein Jahr zum Studium nach Heidelberg geschickt. Nach einer freudlosen Jugend im düster-vornehmen Schloss Karlsburg beginnt für den Prinzen die unbeschwerteste Zeit seines Lebens. Er verliebt sich rettungslos in Käthi, die reizende Tochter seiner Wirtsleute. Doch es ruft die Pflicht: Der Fürst ist schwer erkrankt, und Karl-Heinrich muss zurück, um seine Aufgaben als Erbprinz und künftiger Landesherr zu übernehmen. Zwei Jahre später kommt er noch einmal zu Besuch - aber die frohen Jugendtage und die Liebe sind unwiederbringlich vergangen.
+______
+
+TXT:
+auf beschluss seines onkels wird der junge karl-heinrich, erbprinz von sachsen-karlsburg, für ein jahr zum studium nach heidelberg geschickt. nach einer freudlosen jugend im düster-vornehmen schloss karlsburg beginnt für den prinzen die unbeschwerteste zeit seines lebens. er verliebt sich rettungslos in käthi, die reizende tochter seiner wirtsleute. doch es ruft die pflicht: der fürst ist schwer erkrankt, und karl-heinrich muss zurück, um seine aufgaben als erbprinz und künftiger landesherr zu übernehmen. zwei jahre später kommt er noch einmal zu besuch - aber die frohen jugendtage und die liebe sind unwiederbringlich vergangen.|produziert in hd|
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:16.5000
+txt_year: 1959
+nfo_year: 1959
+year_diff: 0.0

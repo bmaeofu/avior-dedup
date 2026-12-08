@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:16 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Wie weit darf man gehen, um den eigenen Traum zu verwirklichen? Lügen? Verrat? Einbruch? Der 18-jährige in der Bretagne lebende Colin möchte Romanautor werden. Er träumt davon, mit seiner ersten Liebe Elise nach Paris zu gehen, um an der Universität Sorbonne Literatur zu studieren. Aber Paris ist teuer und als seine wohlhabende Großmutter Manou ihm finanziell nicht helfen will, lässt er sich darauf ein mit Kevin, dem Sohn von Manous Putzfrau einige von den wertvollen Bildern ihres verblichenen Ehemanns zu stehlen. Doch als Colin nun fünf Jahre später aus Paris zurückkommt, realisiert er, dass seine Eltern Manou nicht nur um ihr Vermögen gebracht haben, sondern dass sie sich auch nie von seinem Verrat erholt hat.
+______
+
+TXT:
+wie weit darf man gehen, um den eigenen traum zu verwirklichen? lügen? verrat? einbruch? der 18-jährige, in der bretagne lebende colin möchte romanautor werden. er träumt davon, mit seiner ersten liebe elise nach paris zu gehen, um an der sorbonne literatur zu studieren. aber paris ist teuer, und als seine wohlhabende großmutter manou ihn nicht finanziell unterstützen will, lässt er sich darauf ein, mit kevin, dem sohn von manous putzfrau, einige der wertvollen bilder ihres verblichenen ehemanns zu stehlen.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.0000
+txt_year: 2019
+nfo_year: 2020
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Spielfilm Frankreich 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

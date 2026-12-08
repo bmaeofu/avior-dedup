@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Rückkehr der glorreichen Sieben</title>
+  <originaltitle>Return of the Seven</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.500000</value>
+      <votes>4991</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.100000</value>
+      <votes>295</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Erste Fortsetzung über die glorreichen Sieben aus dem Jahr 1966. Aus der Originalbesetzung ist jedoch nur Yul Brynner als Chris Adams dabei, der im zweiten Teil wieder gen Mexiko reiten muss, um Entführungsopfer zu befreien, unter denen sich auch Chris' Freund Chico befindet. Regie führte Burt Kennedy.</plot>
+  <tagline>Between the law and the lawless - SEVEN again... MAGNIFICENT again!</tagline>
+  <runtime>119</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/4SPg41ZuXGiMeN83RRurSz73zu5.jpg">http://image.tmdb.org/t/p/original/4SPg41ZuXGiMeN83RRurSz73zu5.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/tEytiNL38qaK8U0gHiNoxMCKWmT.jpg">http://image.tmdb.org/t/p/original/tEytiNL38qaK8U0gHiNoxMCKWmT.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/hSbYOG0Bwj0kYSnT2hfIS3DE4GW.jpg">http://image.tmdb.org/t/p/original/hSbYOG0Bwj0kYSnT2hfIS3DE4GW.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/5yz1t362RCP7gAIiL4uZ21TEU35.jpg">http://image.tmdb.org/t/p/original/5yz1t362RCP7gAIiL4uZ21TEU35.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/xjAczX1ZflugVVvgtu673XMG9g.jpg">http://image.tmdb.org/t/p/original/xjAczX1ZflugVVvgtu673XMG9g.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/znYpdGPnNW1mP9WOpJuugAo5oq9.jpg">http://image.tmdb.org/t/p/original/znYpdGPnNW1mP9WOpJuugAo5oq9.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/xyki7P6ikq0jOEcMpc0FjajWTWB.jpg">http://image.tmdb.org/t/p/original/xyki7P6ikq0jOEcMpc0FjajWTWB.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/px0VQjOSehiCUWxFXVOpUNOS8IR.jpg">http://image.tmdb.org/t/p/original/px0VQjOSehiCUWxFXVOpUNOS8IR.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/5mCUpaLXx1t6ncD1sx4F24FKioq.jpg">http://image.tmdb.org/t/p/original/5mCUpaLXx1t6ncD1sx4F24FKioq.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/i1H11GK98FZ8edvpZ6xtTpRw7eo.jpg">http://image.tmdb.org/t/p/original/i1H11GK98FZ8edvpZ6xtTpRw7eo.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/uFhfM47fuSePnOSrRwIIOXkrs9d.jpg">http://image.tmdb.org/t/p/original/uFhfM47fuSePnOSrRwIIOXkrs9d.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/i1M6C3INEMe89GGjxd9jHCnzHuo.jpg">http://image.tmdb.org/t/p/original/i1M6C3INEMe89GGjxd9jHCnzHuo.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/aUjK7VnbZQdoqy8lxGngUSYfkbV.jpg">http://image.tmdb.org/t/p/original/aUjK7VnbZQdoqy8lxGngUSYfkbV.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/k58KHiIDcC5rax1v4Bjbg60uez0.jpg">http://image.tmdb.org/t/p/original/k58KHiIDcC5rax1v4Bjbg60uez0.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0060897</id>
+  <uniqueid type="imdb" default="true">tt0060897</uniqueid>
+  <genre>Action</genre>
+  <genre>Western</genre>
+  <country>Spain</country>
+  <set>
+    <name>The Magnificent Seven Collection</name>
+  </set>
+  <credits>Larry Cohen</credits>
+  <director>Burt Kennedy</director>
+  <year>1966</year>
+  <uniqueid type="tmdb">12639</uniqueid>
+  <status />
+  <code />
+  <aired />
+  <studio>The Mirisch Production Company</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>7198</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <language>und</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Yul Brynner</name>
+    <role>Chris Adams</role>
+    <order>0</order>
+    <thumb>http://ia.media-imdb.com/images/M/MV5BNDQ2ODQ2MjQ5NV5BMl5BanBnXkFtZTYwODk4MjM2._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robert Fuller</name>
+    <role>Vin</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/wOUkvybLEYDVYJcaofIKS3Bioul.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Warren Oates</name>
+    <role>Colbee</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/qgelB9xOkMDLf2sDQH5XfVPh29K.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Claude Akins</name>
+    <role>Frank</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/qu44ndODOkPZCOJhntBNWQ6hzm2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Elisa Montés</name>
+    <role>Petra, Chico's Wife</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/xfohMXGAAoL8JzTRDCGtcqCY0vO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Fernando Rey</name>
+    <role>Priest</role>
+    <order>5</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTM0ODc3NDM0NV5BMl5BanBnXkFtZTYwNDI3MjI2._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emilio Fernández</name>
+    <role>Francisco Lorca</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/pNCyE6A8wgBtQjdF2o2aKDLFAH5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Virgílio Teixeira</name>
+    <role>Luis</role>
+    <order>7</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BOGQ4ZTQ2NzktMjkxMS00ODU0LWFjNGMtODQwOTc3M2E5Y2M0L2ltYWdlXkEyXkFqcGdeQXVyNTUyMTMyMDg@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rodolfo Acosta</name>
+    <role>Lopez</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/fD4xfnQcgAUTpcJT2ht2aZwJa3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Julián Mateos</name>
+    <role>Chico</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jordan Christopher</name>
+    <role>Manuel</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gracita Sacromonte</name>
+    <role>Flamenco Dancer</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2012-07-03 22:04:04</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

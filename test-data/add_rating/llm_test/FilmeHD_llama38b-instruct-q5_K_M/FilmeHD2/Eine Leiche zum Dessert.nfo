@@ -1,0 +1,153 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Eine Leiche zum Dessert</title>
+  <originaltitle>Murder by Death</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.300000</value>
+      <votes>38587</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.200000</value>
+      <votes>663</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Die brillantesten Meisterdetektive der Welt versammeln sich auf dem Anwesen von Lionel Twain. Der geheimnisvolle Millionär hat die Verbrecherjäger Sidney Wang aus China, Dick Charleston aus New York, Milo Perrier aus Belgien, Jessica Marbles aus England und Sam Diamond aus San Francisco zu einem Wochenende inklusive Dinner in sein Haus eingeladen. Als die neugierigen Detektive mitsamt ihren Begleitungen dort eintreffen, werden sie aber lediglich von einem blinden Butler und einer taubstummen Köchin erwartet. Von Twain fehlt zunächst jede Spur – bis er plötzlich am Esstisch auftaucht und seinen verdutzten Gästen den Grund der Einladung verrät: Um Punkt Mitternacht wird ein Mord geschehen, und derjenige, der dieses Verbrechen löst, soll eine Million Dollar kassieren. Dann ist der exzentrische Gastgeber wieder wie vom Erdboden verschluckt. Damit stellt Twain sogar die genialen Meisterdetektive vor ein Rätsel, zumal die erste Leiche schon weit vor Mitternacht gefunden wird…</plot>
+  <tagline>By the time the world's greatest detectives figure out whodunnit... you could die laughing!</tagline>
+  <runtime>94</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/3220wLMjhWN8lQZ2sAlSkW7QGid.jpg">https://image.tmdb.org/t/p/original/3220wLMjhWN8lQZ2sAlSkW7QGid.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/y9MzPIGPW1rQRXRpa4lqzBRvh3z.jpg">https://image.tmdb.org/t/p/original/y9MzPIGPW1rQRXRpa4lqzBRvh3z.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/rNYS3Ak43HiqFTpoWEFmsykY2Xu.jpg">https://image.tmdb.org/t/p/original/rNYS3Ak43HiqFTpoWEFmsykY2Xu.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/tJVegdM9HmNbn66qFi0kNubC3PC.jpg">https://image.tmdb.org/t/p/original/tJVegdM9HmNbn66qFi0kNubC3PC.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/p1huAMUhcm39lClvyiBI4uemVBY.jpg">https://image.tmdb.org/t/p/original/p1huAMUhcm39lClvyiBI4uemVBY.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/9HlvA3JUn0yuUvWUXJTfMJB1Vge.jpg">https://image.tmdb.org/t/p/original/9HlvA3JUn0yuUvWUXJTfMJB1Vge.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/tM0acFLrIDvcHw7u3br2Al5IcGz.jpg">https://image.tmdb.org/t/p/original/tM0acFLrIDvcHw7u3br2Al5IcGz.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/avuhhpulafBOvQXK2e4GwGXu5CV.jpg">https://image.tmdb.org/t/p/original/avuhhpulafBOvQXK2e4GwGXu5CV.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/f3H1Pz15MkSfzyYXnrRZNtoTpK8.jpg">https://image.tmdb.org/t/p/original/f3H1Pz15MkSfzyYXnrRZNtoTpK8.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/frM7pCS0vWnT1Utb81YyErmohmg.jpg">https://image.tmdb.org/t/p/original/frM7pCS0vWnT1Utb81YyErmohmg.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/6nSFlcrUh61jzlcilRhV2VZY6ua.jpg">https://image.tmdb.org/t/p/original/6nSFlcrUh61jzlcilRhV2VZY6ua.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/dh6wl9eDf02DPpEjUlFRCj94jaP.jpg">https://image.tmdb.org/t/p/original/dh6wl9eDf02DPpEjUlFRCj94jaP.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0074937</id>
+  <uniqueid type="imdb" default="true">tt0074937</uniqueid>
+  <uniqueid type="tmdb">6037</uniqueid>
+  <genre>Komödie</genre>
+  <genre>Krimi</genre>
+  <genre>Mystery</genre>
+  <genre>Thriller</genre>
+  <country>United States of America</country>
+  <credits>Neil Simon</credits>
+  <director>Robert Moore</director>
+  <premiered>1976-06-23</premiered>
+  <year>1976</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Rastar Productions</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=EWiW2rKn8YE</trailer>
+  <actor>
+    <name>Alec Guinness</name>
+    <role>Bensonmum</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/gplGgl6XERpvYdluiwY8GlxSdpi.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Niven</name>
+    <role>Dick Charleston</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/3l4hldACWcnR3z6SPE7Y24hDjNV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maggie Smith</name>
+    <role>Dora Charleston</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/qZyJ7DaOtkfqw58Iv7EqADi428P.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Peter Sellers</name>
+    <role>Sidney Wang</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/sCVIv2DGoC9U16anTjLwMxKBPZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Peter Falk</name>
+    <role>Sam Diamond</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/5HhzU8ErKK5tUSRMUAE8P4n26C0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eileen Brennan</name>
+    <role>Tess Skeffington</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/6QQNB6tuHf7tZlaMjfUZf0NGeaJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>James Coco</name>
+    <role>Milo Perrier</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/sJRnrOeQfhP3r541nSTQqGKSHWx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nancy Walker</name>
+    <role>Maid</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/6ifidaJPTm9pDuVjEnqRsifnlgR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Elsa Lanchester</name>
+    <role>Jessica Marbles</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/jek9jcqODZGWnmcMm7ynkSaLSWb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Estelle Winwood</name>
+    <role>Nurse</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/vhdmvmkYXa0dH3wWmBgm8uiszGZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Truman Capote</name>
+    <role>Lionel Twain</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/lkBM2Xu5tlGkcMgdlxo1BPJWOiP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>James Cromwell</name>
+    <role>Marcel Cassette</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/vpNQQbM5PtxsYmVm4oh79SGFyUK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Richard Narita</name>
+    <role>Willie Wang</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/mPwqeZ6QGTnaZnCBBq4mSOFlcS7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Fay Wray</name>
+    <role>Door Bell (archive sound) (uncredited)</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/dfpwqfEulBX06hOrX56fLhGSWAz.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-11-17 23:34:38</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <videostatus>shorter:00:14:15</videostatus>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

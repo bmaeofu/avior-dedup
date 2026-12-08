@@ -1,0 +1,169 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Gänsehirtin am Brunnen</title>
+  <originaltitle>Die Gänsehirtin am Brunnen</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.300000</value>
+      <votes>33</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.100000</value>
+      <votes>5</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Der arme Hans zieht in die Welt, um Macht und Reichtum zu gewinnen. Eine Fee erfüllt seine maßlosen Erwartungen. Doch jedes Mal erleidet er empfindliche Rückschläge. Nur einen Wunsch hat Hans noch offen. Er möchte die Prinzessin finden, deren trauriger Lebensweg ihm im Traum begegnet ist. Lange braucht er, um zu erkennen, dass die Prinzessin Marie niemand anderes ist als die bei der Fee lebende Gänsemagd.</plot>
+  <tagline />
+  <runtime>56</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/mVA5YMpJvMd1YAlTVCeBBzw4dW0.jpg">http://image.tmdb.org/t/p/original/mVA5YMpJvMd1YAlTVCeBBzw4dW0.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BYjU2NWUyZDItZTY5ZC00YmE3LTgyYzAtNzQzNTRjNDBhOWI0XkEyXkFqcGdeQXVyNDUxNjc5NjY@._V1_.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/5YVDwnktXxqCf6YZZOLnzcNiZEN.jpg">http://image.tmdb.org/t/p/original/5YVDwnktXxqCf6YZZOLnzcNiZEN.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 0</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0079253</id>
+  <uniqueid type="imdb" default="true">tt0079253</uniqueid>
+  <uniqueid type="tmdb">101331</uniqueid>
+  <genre>Fantasy</genre>
+  <genre>Familie</genre>
+  <country>East Germany</country>
+  <tag>fairy tale</tag>
+  <credits>Margot Beichler</credits>
+  <credits>Eberhard Borkmann</credits>
+  <director>Ursula Schmenger</director>
+  <premiered>1979-12-22</premiered>
+  <year>1979</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Deutsche Film (DEFA)</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>3401</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Jaroslava Schallerová</name>
+    <role />
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTczNDk3OTc0MF5BMl5BanBnXkFtZTcwMTI3OTQyMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Viola Schweizer</name>
+    <role />
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNjNmODI5ZTItMGI5ZS00ZmQzLTg5OTQtOWRiNjE3MDJiYjFmXkEyXkFqcGdeQXVyMzI5NDcxNzI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Schneider</name>
+    <role />
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTgxNjg2MDE1M15BMl5BanBnXkFtZTcwMjQ1MjkxOA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Christine Schorn</name>
+    <role />
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/A49dnk5DKnLzlTADAkEAIJQYac0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Günter Naumann</name>
+    <role />
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/rYHUSKKTF5eSzWJkszjXzy6yVBN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ingrid Föhr</name>
+    <role />
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Manja Göring</name>
+    <role />
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Joachim Zschocke</name>
+    <role />
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Peter Dommisch</name>
+    <role />
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Klaus-Peter Pleßow</name>
+    <role />
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Thomas Wolff</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Annemarie Ripperger</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Willi Schrade</name>
+    <role />
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/1Y6owktmUDU6bBXPi3jQM47a3mZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Horst Papke</name>
+    <role />
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Erik Veldre</name>
+    <role />
+    <order>16</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2019-12-24 16:01:12</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

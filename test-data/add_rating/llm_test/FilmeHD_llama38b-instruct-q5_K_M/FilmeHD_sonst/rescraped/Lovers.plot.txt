@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:32:40 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Lavinia entdeckt, dass eine von Jakobs Dienstreisen so dienstlich nicht ist - ihr Ehemann betrügt sie. Als er nach Hause kommt, ist die Wohnung leer: Lavinia ist mit ihren beiden Töchtern ausgezogen und hat die Scheidung eingereicht.
+______
+
+TXT:
+die turnaus sind eine musterfamilie: ehemann jakob hat eine gute stellung, die beiden töchter theres, 17, und kati, zwölf, sind gut geraten und machen ihren eltern viel freude. als mutter lavinia eines tages ihren mann, der angeblich auf geschäftsreise ist, mit einer anderen frau erwischt, bricht für sie eine welt zusammen. für lavinia kommt jetzt nur eins in frage: die scheidung. doch jakob, für den die andere frau nur einen seitensprung bedeutete, weigert sich. mindestens zehn liebhaber muss lavinia haben, erst dann wird jakob in die scheidung einwilligen. lavinia geht sofort ans werk, während die kinder ihren vater gewaltig unter druck setzen: er soll nicht tatenlos zusehen, wie seine frau sich womöglich ernsthaft in einen anderen mann verliebt. die unterhaltsame komödie "lovers" erzählt die geschichte einer ehe.
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.5000
+txt_year:None
+nfo_year: 1995
+file_type: log
+recognized_meta_line:None
+meta_line_present: False
+meta_line_contains_year: False
+recognized_txt_countries_canonical:None

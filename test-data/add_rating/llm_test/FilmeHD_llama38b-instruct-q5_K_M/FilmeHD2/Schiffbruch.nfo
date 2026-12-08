@@ -1,0 +1,114 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Schiffbruch</title>
+  <originaltitle>Naufragio</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>5.200000</value>
+      <votes>5</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>6.800000</value>
+      <votes>92</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Ein Mann erleidet Schiffbruch am südlichsten Zipfel Spaniens. Nach einem verzweifelten Überlebenskampf in stürmischer See rettet er sich an das spanische Festland. Der junge Mann kommt aus Afrika, sein Name ist Robinson. Er sieht aus wie tausend andere Migranten, die weit weg von ihrer Heimat nach Arbeit suchen. Doch Robinsons Verstand wird geplagt von dem Geist seines verstorbenen Vaters.</plot>
+  <tagline />
+  <runtime>86</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/mqPySjeXXiauxbtVVxjz58MPVwO.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/oZLXIWJYsPvMvwikky54WEcstq3.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/qOp33jsJrQtBn5W1C0P7f0qKgIy.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/1EXtVduYzveGwyFv0LCEN08w027.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/nF4IzEi442OxwooQhmRu1t5XWaP.jpg</thumb>
+  <thumb spoof="" cache="" aspect="landscape" preview="">https://image.tmdb.org/t/p/original/4LLwdztREldTOoA2pKtBMAmSHTd.jpg</thumb>
+  <fanart>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/nF4IzEi442OxwooQhmRu1t5XWaP.jpg">https://image.tmdb.org/t/p/original/nF4IzEi442OxwooQhmRu1t5XWaP.jpg</thumb>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/4LLwdztREldTOoA2pKtBMAmSHTd.jpg">https://image.tmdb.org/t/p/original/4LLwdztREldTOoA2pKtBMAmSHTd.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>112251</id>
+  <uniqueid type="imdb">tt1709714</uniqueid>
+  <uniqueid type="tmdb" default="true">112251</uniqueid>
+  <genre>Drama</genre>
+  <genre>Fantasy</genre>
+  <genre>Mystery</genre>
+  <tag>gay theme</tag>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Pedro Aguilera</credits>
+  <director>Pedro Aguilera</director>
+  <premiered>2010-10-01</premiered>
+  <year>2010</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>2.162160</aspect>
+        <width>1280</width>
+        <height>592</height>
+        <durationinseconds>5162</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Solo Turé</name>
+    <role />
+    <order>0</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kandido Uranga</name>
+    <role />
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/wbI5XwwzaqxcxctuqNMHG3Qecmr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Iñake Irastorza</name>
+    <role />
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/cTFB8kCtque2bQyQpRY3jAOJi8e.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alex Merino</name>
+    <role />
+    <order>3</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-14 19:51:42</dateadded>
+  <videostatus>shorter:00:03:57</videostatus>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

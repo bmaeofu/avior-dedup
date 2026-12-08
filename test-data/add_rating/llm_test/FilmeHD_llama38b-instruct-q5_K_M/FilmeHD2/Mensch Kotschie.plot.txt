@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:34:18 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Jürgen Kotschie steht kurz vor seinem 50. Geburtstag. Dank einer Familie einem großen Haus und einen guten Job als Bauingenieur sollte Jürgen eigentlich keine Sorgen mehr haben
+______
+
+TXT:
+jürgen kotschie fällt kurz vor seinem 50. geburtstag in ein tiefes seelisches loch und erlebt eine schwere sinnkrise. seine vorläufige lebensbilanz kann sich zwar sehen lassen - familie, großes haus, guter job -, trotzdem stellt kotschie plötzlich alles in frage. der alltags macht ihm zunehmend zu schaffen - und dann der körperliche niedergang: gewichtszunahme, schweißausbrüche, atemnot - männliche menopause. obwohl sein arzt entwarnung gibt, steigert sich kotschie immer mehr in seine sorgen. ...|altersfreigabe: 12|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year:None
+nfo_year: 2009
+file_type: txt
+recognized_meta_line: PDC: 23.04. 01:00 (761920)
+meta_line_present: True
+meta_line_contains_year: False
+recognized_txt_countries_canonical:None

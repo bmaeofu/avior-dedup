@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:13 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Ein Jahr nach den Anschlägen vom 11. September beteiligt sich die CIA-Analystin Maya an der Jagd auf den Terroristen Osama bin Laden. Es wird eine zermürbende, jahrelange Suche nach Hinweisen, bin Ladens Kontaktmännern und seinem Aufenthaltsort. Das Ganze wird begleitet von vielen Rückschlägen und sogar dem Tod einer engen Kollegin Mayas - bei einem Treffen mit einem Bin-Laden-Informant wird sie Opfer eines Bombenattentats. Immer fanatischer stürzt sich Maya in die Suche, bis sie den richtigen Treffer landet: Alles deutet darauf hin, dass sich bin Laden in einem Anwesen im pakistanischen Abottabad versteckt. Und Maya bekommt von ganz oben das "Go" für die Operation "Neptun's Spear", die in der Nacht vom 2. auf den 3. Mai 2011 um 00.30 Uhr, "Zero Dark Thirty", stattfindet.
+______
+
+TXT:
+die jagd auf osama bin laden hielt die welt ein jahrzehnt lang in atem. am ende spürte ein kleines team von cia und navy seals den meistgesuchten terroristen auf. jeder aspekt dieser operation war geheim. einige details sind inzwischen veröffentlicht, die entscheidenden aspekte wurden jedoch erstmals in diesem film der beiden oscarpreisträger kathryn bigelow und mark boal enthüllt. im zentrum der geschichte steht die leitende ermittlerin maya.||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.0000
+txt_year: 2012
+nfo_year: 2012
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm USA 2012
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america

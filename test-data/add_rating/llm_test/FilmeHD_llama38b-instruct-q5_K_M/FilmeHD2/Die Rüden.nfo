@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Rüden</title>
+  <originaltitle>Die Rüden</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.600000</value>
+      <votes>42</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.700000</value>
+      <votes>3</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Vier verurteilte Gewaltstraftäter, drei hochgradig bissige Hunde und eine Frau, die bereit ist, in den Kampf zu ziehen gegen den Kreislauf der Gewalt und gegen starre Institutionen. Vor allem aber gegen ihre eigenen Zweifel an der Erlösung von dem Bösen.</plot>
+  <tagline />
+  <runtime>110</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/mivTkApl3m6ThWxTfepOYUVXZQl.jpg">https://image.tmdb.org/t/p/original/mivTkApl3m6ThWxTfepOYUVXZQl.jpg</thumb>
+  <mpaa>Rated 12</mpaa>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/rXqKsCmU4QpXqIkPOauXGgyvvuv.jpg">https://image.tmdb.org/t/p/original/rXqKsCmU4QpXqIkPOauXGgyvvuv.jpg</thumb>
+  </fanart>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt7350856</id>
+  <uniqueid type="imdb" default="true">tt7350856</uniqueid>
+  <uniqueid type="tmdb">689856</uniqueid>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <director>Connie Walther</director>
+  <premiered>2020-08-20</premiered>
+  <year>2020</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Zero One Film</studio>
+  <trailer />
+  <actor>
+    <name>Nadin Matthews</name>
+    <role>Lu</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ibrahim Al-Khalil</name>
+    <role>Ali</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Konstantin Philippe Benedikt</name>
+    <role>Volker</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ali Khalil</name>
+    <role>Adam</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Marcel Andrée</name>
+    <role>Lukas</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sabine Winterfeldt</name>
+    <role>Frau Mischlick</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/y0nfO3Vk21iGO1AJvPqBwL5Wi4C.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robert Mehl</name>
+    <role>Therapist</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mathis Landwehr</name>
+    <role>Engel</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/c1mhdAhhEApERfhIYq9zMSTK4W7.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-09-11 23:33:17</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,152 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Rindvieh à la carte</title>
+  <originaltitle>Rindvieh à la carte</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.200000</value>
+      <votes>63</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>3.900000</value>
+      <votes>6</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Felix Hauser is the high-flyer par excellence in haute cuisine. He hosts a popular cooking show and his upmarket restaurant is frequented by hand-picked celebrities. A restaurant chain with branches in Tokyo and New York is in the pipeline. As he rushes from appointment to appointment in his convertible, he overlooks Frieda, a cyclist, who crashes into a ditch. The prudent farmer's wife is fuming with rage - not only because she has broken her ankle, leaving her with a lot of work to do on the farm, but also because the driver simply speeds off.</plot>
+  <tagline />
+  <runtime>87</runtime>
+  <mpaa />
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/fpaWlaYb4t47iSjejrrlJZwV77b.jpg">https://image.tmdb.org/t/p/original/fpaWlaYb4t47iSjejrrlJZwV77b.jpg</thumb>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt2022519</id>
+  <uniqueid type="imdb" default="true">tt2022519</uniqueid>
+  <uniqueid type="tmdb">279728</uniqueid>
+  <genre>Romance</genre>
+  <country>Germany</country>
+  <credits>Christiane Dienger</credits>
+  <director>Marcus Ulbricht</director>
+  <year>2011</year>
+  <status />
+  <code />
+  <aired />
+  <studio>ARD Degeto Film</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5269</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>ger</language>
+        <channels>6</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Bernhard Schir</name>
+    <role>Felix Hauser</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/1JdMnja0SKCruOVux7qs2UCTSzr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yuki Iwamoto</name>
+    <role>Richter</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTI5ODIyNDcyOF5BMl5BanBnXkFtZTcwMDEyNTgyMQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Muriel Baumeister</name>
+    <role>Frieda</role>
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYzhmZWJjYTEtZTNiNS00ZWQwLWI5OGYtY2ViZWU1M2ZmMDI5XkEyXkFqcGdeQXVyMTAwMzUyMzUy._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Monique Schröder</name>
+    <role>Amy</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Luise von Finckh</name>
+    <role>Lotte</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Clelia Sarto</name>
+    <role>Karolin</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/x4nyH4hSgIFATD2j7n7zubWly0S.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Roman Knizka</name>
+    <role>Dennis</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/vwMaBe14YucOXmmk6eA4HrqyR1z.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Frank Riede</name>
+    <role>Hannes</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Edgar M. Böhlke</name>
+    <role>Werner</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Stephan Grossmann</name>
+    <role>Marcus Brauer</role>
+    <order>9</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BOGNkMWY1N2UtMGViOS00YTUxLTk2OGMtZjdlMjQ4M2I2M2Y4XkEyXkFqcGdeQXVyNDE4MDU5OTE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Philippe Jacq</name>
+    <role>Jacques</role>
+    <order>10</order>
+    <thumb>http://image.tmdb.org/t/p/original/8xUjFGvQLZ6KFzuTSAbccyTnUpC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nora Jokhosha</name>
+    <role>Popsängerin</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Helen Schilp</name>
+    <role>Richterin</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sabine Vitua</name>
+    <role>Regina</role>
+    <order>13</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BOTdhMjBjOWUtOTQ4Zi00YjNlLWJhY2UtNzA4MmMyOTk3MjYyXkEyXkFqcGdeQXVyODEyMTAwMDI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2013-06-29 07:28:03</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

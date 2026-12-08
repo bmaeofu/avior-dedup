@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Das Letzte Problem</title>
+  <originaltitle>Das Letzte Problem</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>5.500000</value>
+      <votes>20</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>6.200000</value>
+      <votes>309</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Im eingeschneiten und von der Umwelt abgeschnittenen Ferienhotel Edelweiß wird vom Zimmermädchen Lise Nader die Leiche des Hotelgastes Albert Hefenstein, eines Meeresbiologen, in einem von innen verschlossenen Zimmer gefunden. Er wurde mit einem Messer erstochen. Die Hoteldirektorin Beate Riegler möchte die Sache möglichst unter den Teppich kehren, allerdings weiß in Kürze das gesamte Hotel Bescheid. Unter den Hotelgästen findet sich Jonas Horak, der angibt ein Kommissar von der Kriminalpolizei aus Wien zu sein und mit seinem mitgereisten Assistenten Freitag Ermittlungen aufnimmt. Sie befragen alle Gäste und Angestellten, darunter Hoteldirektorin Riegler und ihren Bruder Franz, der stiller Teilhaber des Hotels ist. Sie geben sich gegenseitig ein Alibi für den Tatzeitpunkt.</plot>
+  <tagline />
+  <runtime>88</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/bPLd0fESIgTeDvIPx7JnD7csrCN.jpg">http://image.tmdb.org/t/p/original/bPLd0fESIgTeDvIPx7JnD7csrCN.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/zqyGUBvkbzHd0zdUcjFRN9CKe30.jpg">http://image.tmdb.org/t/p/original/zqyGUBvkbzHd0zdUcjFRN9CKe30.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>661419</id>
+  <uniqueid type="tmdb" default="true">661419</uniqueid>
+  <uniqueid type="imdb" default="true">tt11422488</uniqueid>
+  <genre>Krimi</genre>
+  <genre>TV-Film</genre>
+  <premiered>2020-01-07</premiered>
+  <year>2020</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5303</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>mp2</codec>
+        <language>mul</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-03-13 18:47:46</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

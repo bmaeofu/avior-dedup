@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Eine Liebe in St. Petersburg</title>
+  <originaltitle>Eine Liebe in St. Petersburg</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>4.100000</value>
+      <votes>4</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>4.400000</value>
+      <votes>31</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>The young Berlin anesthesiologist Nora is facing exciting times: her partner Eric makes her a marriage proposal and she has the opportunity to give her first important speech at an international congress in St. Petersburg. Nora goes to Russia, where she gets a frosty reception. The Russian pediatrician Andrej, who has been assigned to her as a personal companion, is not very enthusiastic about this task. So he puts Nora in a taxi soon. But then Nora is attacked and Andrej plagues his guilty conscience. Soon, the people are coming closer to the fight.</plot>
+  <tagline />
+  <runtime>87</runtime>
+  <mpaa>Rated</mpaa>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/zTjsdqLC95GzfExlnx7Fff31Edd.jpg">https://image.tmdb.org/t/p/original/zTjsdqLC95GzfExlnx7Fff31Edd.jpg</thumb>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1527104</id>
+  <uniqueid type="imdb" default="true">tt1527104</uniqueid>
+  <uniqueid type="tmdb">34149</uniqueid>
+  <director>Dennis Satin</director>
+  <year>2009</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5276</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>ger</language>
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2014-02-22 17:35:04</dateadded>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.62</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

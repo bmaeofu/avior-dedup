@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:19 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Mit La Science des Rêves ist Michel Gondry nach einigen US-amerikanischen Produktionen ins französische Kino zurückgekehrt. Das einfühlsame Drama zeigt die Welt aus der Innensicht eines jungen Mannes, dem es schwerfällt, zwischen Realität und Traum zu unterscheiden.
+______
+
+TXT:
+was passiert, wenn ein tagträumer sich in seine nachbarin verliebt und anfängt traum mit realität zu verwechseln? eine tragikomische komödie im magischen stil des filmemachers michel gondry, der uns in eine unglaubliche welt der träume mitnimmt.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.0000
+txt_year: 2006
+nfo_year: 2006
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: (La Science des rêves) - Spielfilm Frankreich 2006
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

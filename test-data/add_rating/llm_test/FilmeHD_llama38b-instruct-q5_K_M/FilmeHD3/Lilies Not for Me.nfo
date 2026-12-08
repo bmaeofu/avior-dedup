@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Lilies Not for Me</title>
+  <originaltitle>Lilies Not for Me</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>6.609000</value>
+      <votes>23</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>7.400000</value>
+      <votes>228</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>England in den 1920ern. Der Schriftsteller Owen landet wegen seiner Homosexualität in der geschlossenen Psychiatrie. Bei einer Reihe ärztlich verordneter „romantischer Verabredungen“ entsteht eine tiefe Freundschaft mit der Krankenpflegerin Dorothy, der er sich langsam öffnet und seine Geschichte erzählt: Wie er erst glaubte, Frieden und Glück mit seiner großen Liebe Philip gefunden zu haben – und zu spät erkannte, wie tief dessen Selbsthass wirklich saß. Mit einer brutalen, riskanten Operation wollte Philip seine verbotenen Gefühle zügeln – und Owen sollte das Messer führen.</plot>
+  <tagline />
+  <runtime>99</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/5tiSeRHwKni0N4yG8AiXXNnCvwB.jpg">https://image.tmdb.org/t/p/original/5tiSeRHwKni0N4yG8AiXXNnCvwB.jpg</thumb>
+  <mpaa />
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/zLfbpkO2b8Gb3fhM54xnmKtKFBD.jpg">https://image.tmdb.org/t/p/original/zLfbpkO2b8Gb3fhM54xnmKtKFBD.jpg</thumb>
+  </fanart>
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">1315655</uniqueid>
+  <uniqueid type="imdb">tt30700695</uniqueid>
+  <premiered>2025-04-30</premiered>
+  <year>2025</year>
+  <genre>Drama</genre>
+  <genre>Historie</genre>
+  <country>France</country>
+  <country>United States of America</country>
+  <credits>Will Seefried</credits>
+  <director>Will Seefried</director>
+  <status />
+  <code />
+  <aired />
+  <studio>Paradise City</studio>
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Fionn O'Shea</name>
+    <role>Owen James</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/9N6urqHr74JaBVfV227Wj4aDHL6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robert Aramayo</name>
+    <role>Philip Fairfax</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/o7qAOrcW70LD4oz8fcubZUcYDAU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Erin Kellyman</name>
+    <role>Dorothy Ellis</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/ngTdJIcwZ9YsyvXIR5PUzv9plwV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jodi Balfour</name>
+    <role>Alice Green</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/6MbFmoFtHdxcy6CPTJJhTu2FBGp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Louis Hofmann</name>
+    <role>Charles Green</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/m3Mo38afbKmy9EOsfmUagvTFM9q.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nicholas Pauling</name>
+    <role>Mr. Green</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/kx0eUarVo5nsDHSKlB9wbcTMWBY.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Benjamin Pelser</name>
+    <role>Baby Vicky</role>
+    <order>6</order>
+  </actor>
+  <actor>
+    <name>Albert Pretorius</name>
+    <role>Attendant</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/2kOCpuPGiAD4DhOYnBlgHT6kMZ8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Adrienne Pearce</name>
+    <role>Matron</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/n4ZXCDsFGu2LWFd6eeTu0cL35wc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Aidan Scott</name>
+    <role>Young Man</role>
+    <order>9</order>
+    <thumb>http://image.tmdb.org/t/p/original/4qjtMLDKSjQP9LzaFugvyRCrwuS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Francis Chouler</name>
+    <role>Arthur</role>
+    <order>10</order>
+    <thumb>http://image.tmdb.org/t/p/original/bh5AA5BphrALu04tOdKYl7Lf0st.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jacques Bessenger</name>
+    <role>Bartender</role>
+    <order>11</order>
+    <thumb>http://image.tmdb.org/t/p/original/gMq3RPi1vRJNUzZsDq1aIPlKD2N.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marc Pleass</name>
+    <role>Doctor</role>
+    <order>12</order>
+  </actor>
+  <actor>
+    <name>Celeste Loots</name>
+    <role>Nurse</role>
+    <order>13</order>
+    <thumb>http://image.tmdb.org/t/p/original/fbUO4PSWS2qzyaVUZkNSzZWe4xt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Everson</name>
+    <role>Orderly</role>
+    <order>14</order>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>19.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,225 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Children of Men</title>
+  <originaltitle>Children of Men</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.900000</value>
+      <votes>442010</votes>
+    </rating>
+    <rating name="metacritic" max="10">
+      <value>8.400000</value>
+      <votes>38</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>7.600000</value>
+      <votes>4130</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>In 2027, in a chaotic world in which women have become somehow infertile, a former activist agrees to help transport a miraculously pregnant woman to a sanctuary at sea.</outline>
+  <plot>Im Jahre 2027 hat die Menschheit die Zeugungskraft verloren und steuert in einem letzten anarchistischen Aufbäumen dem eigenen Aussterben entgegen. Mittendrin: Theo, einst idealistischer Kämpfer für eine bessere Welt, jetzt resignierter, angepasster Regierungsagent in einem mitleidslosen Wettlauf um die Macht auf den kriminellen Straßen. Sein neuer Auftrag ist anders als die anderen: Er soll die junge Kee beschützen. Auf Kee hat es die ganze Welt abgesehen. Denn Kee ist schwanger.</plot>
+  <tagline>The future's a thing of the past.</tagline>
+  <runtime>96</runtime>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/9693/movieposter/children-of-men-5c42dc035b438.jpg">https://assets.fanart.tv/fanart/movies/9693/movieposter/children-of-men-5c42dc035b438.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/9693/movieposter/children-of-men-5385cbd14a30f.jpg">https://assets.fanart.tv/fanart/movies/9693/movieposter/children-of-men-5385cbd14a30f.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/9693/movieposter/children-of-men-5d0a16377106f.jpg">https://assets.fanart.tv/fanart/movies/9693/movieposter/children-of-men-5d0a16377106f.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/9693/movieposter/children-of-men-5d0a172f4e406.jpg">https://assets.fanart.tv/fanart/movies/9693/movieposter/children-of-men-5d0a172f4e406.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/9693/movieposter/children-of-men-573f7728d50ce.jpg">https://assets.fanart.tv/fanart/movies/9693/movieposter/children-of-men-573f7728d50ce.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/9693/movieposter/children-of-men-5d0a16bf92018.jpg">https://assets.fanart.tv/fanart/movies/9693/movieposter/children-of-men-5d0a16bf92018.jpg</thumb>
+  <thumb aspect="poster" preview="https://assets.fanart.tv/preview/movies/9693/movieposter/children-of-men-57ae64437eb65.jpg">https://assets.fanart.tv/fanart/movies/9693/movieposter/children-of-men-57ae64437eb65.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/oSfplqwDnPDZFj3zE4N7tw10EWD.jpg">http://image.tmdb.org/t/p/original/oSfplqwDnPDZFj3zE4N7tw10EWD.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/8Xgvmx7WWc7Z9Ws9RAYk7uya2kh.jpg">http://image.tmdb.org/t/p/original/8Xgvmx7WWc7Z9Ws9RAYk7uya2kh.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/kuL8tEgsvGjMcKHizVd92BNtneR.jpg">http://image.tmdb.org/t/p/original/kuL8tEgsvGjMcKHizVd92BNtneR.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/gZ6i32Da76EUxta06GL2BxpC4Cn.jpg">http://image.tmdb.org/t/p/original/gZ6i32Da76EUxta06GL2BxpC4Cn.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/w42HNVUsHT4dDdbG3hFo9smRvjV.jpg">http://image.tmdb.org/t/p/original/w42HNVUsHT4dDdbG3hFo9smRvjV.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/bi8wiRcc3zaO9ITDOdl8v7JSpir.jpg">http://image.tmdb.org/t/p/original/bi8wiRcc3zaO9ITDOdl8v7JSpir.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/lg7s7U1FQtB4VbLzvFUSgDX0frZ.jpg">http://image.tmdb.org/t/p/original/lg7s7U1FQtB4VbLzvFUSgDX0frZ.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/vpjPtqoWvaq82MPMAQquSLrwUeo.jpg">http://image.tmdb.org/t/p/original/vpjPtqoWvaq82MPMAQquSLrwUeo.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/u4bv2tzmOEpnqoEtDnZtYARpeEn.jpg">http://image.tmdb.org/t/p/original/u4bv2tzmOEpnqoEtDnZtYARpeEn.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/keaErYWU6EvsRTtycg7VUtUr8DG.jpg">http://image.tmdb.org/t/p/original/keaErYWU6EvsRTtycg7VUtUr8DG.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/8jktZXfECP3GzSeH6zf89pJDvyD.jpg">http://image.tmdb.org/t/p/original/8jktZXfECP3GzSeH6zf89pJDvyD.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/74QhvsOtmBXsjVNw5QvqOnsSz3j.jpg">http://image.tmdb.org/t/p/original/74QhvsOtmBXsjVNw5QvqOnsSz3j.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/6how45I0lRarWeUrDkUqU4YPKy6.jpg">http://image.tmdb.org/t/p/original/6how45I0lRarWeUrDkUqU4YPKy6.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/DUwIcEiF9YHkee7wsAMtfKt7Pa.jpg">http://image.tmdb.org/t/p/original/DUwIcEiF9YHkee7wsAMtfKt7Pa.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/fxSAJB63gfohIeBj2YCl1wRvXNZ.jpg">http://image.tmdb.org/t/p/original/fxSAJB63gfohIeBj2YCl1wRvXNZ.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/fzZgo0J42XT86Hl4g5dbh7PWZCO.jpg">http://image.tmdb.org/t/p/original/fzZgo0J42XT86Hl4g5dbh7PWZCO.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/htEHcUd2nJmkHU49OQSPvFbFdCZ.jpg">http://image.tmdb.org/t/p/original/htEHcUd2nJmkHU49OQSPvFbFdCZ.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/oUkBTxNJLjjPxxxRxdmm1MWK02e.jpg">http://image.tmdb.org/t/p/original/oUkBTxNJLjjPxxxRxdmm1MWK02e.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/8V8sOo1C5jtCM1clQcsIBACctHm.jpg">http://image.tmdb.org/t/p/original/8V8sOo1C5jtCM1clQcsIBACctHm.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/kKShlkMlhvbW5VJ1eNSt1IqGTW5.jpg">http://image.tmdb.org/t/p/original/kKShlkMlhvbW5VJ1eNSt1IqGTW5.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/dAlu7JhZ3iczazFRTvtzdUCA6T1.jpg">http://image.tmdb.org/t/p/original/dAlu7JhZ3iczazFRTvtzdUCA6T1.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/pGksHILD8UljwU1J3ZLPPRgyvF8.jpg">http://image.tmdb.org/t/p/original/pGksHILD8UljwU1J3ZLPPRgyvF8.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/geRS2ATBs1fF96sayzYNqKSIlhm.jpg">http://image.tmdb.org/t/p/original/geRS2ATBs1fF96sayzYNqKSIlhm.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/lQRxFhZst444HXE21tBnOVW6oG4.jpg">http://image.tmdb.org/t/p/original/lQRxFhZst444HXE21tBnOVW6oG4.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/7r7TZWRKod6gl42zIpJFtCO75vR.jpg">http://image.tmdb.org/t/p/original/7r7TZWRKod6gl42zIpJFtCO75vR.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/1pI9Gjf50bbLzzlol1ErvQ2RuYF.jpg">http://image.tmdb.org/t/p/original/1pI9Gjf50bbLzzlol1ErvQ2RuYF.jpg</thumb>
+  <thumb aspect="poster">https://m.media-amazon.com/images/M/MV5BMTQ5NTI2NTI4NF5BMl5BanBnXkFtZTcwNjk2NDA2OQ@@._V1_.jpg</thumb>
+  <fanart>
+    <thumb preview="https://assets.fanart.tv/preview/movies/9693/moviebackground/children-of-men-5c05da9d7d467.jpg">https://assets.fanart.tv/fanart/movies/9693/moviebackground/children-of-men-5c05da9d7d467.jpg</thumb>
+    <thumb preview="https://assets.fanart.tv/preview/movies/9693/moviebackground/children-of-men-5c05dac631599.jpg">https://assets.fanart.tv/fanart/movies/9693/moviebackground/children-of-men-5c05dac631599.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0206634</id>
+  <uniqueid type="imdb" default="true">tt0206634</uniqueid>
+  <uniqueid type="tmdb">9693</uniqueid>
+  <genre>Drama</genre>
+  <genre>Action</genre>
+  <genre>Thriller</genre>
+  <genre>Science Fiction</genre>
+  <country>USA</country>
+  <country>UK</country>
+  <country>Japan</country>
+  <tag>violence</tag>
+  <tag>england</tag>
+  <tag>survival</tag>
+  <tag>dystopia</tag>
+  <tag>dying</tag>
+  <tag>police state</tag>
+  <tag>hippie</tag>
+  <tag>rebel</tag>
+  <tag>refugee camp</tag>
+  <tag>miracle</tag>
+  <tag>future</tag>
+  <tag>chaos</tag>
+  <tag>aging</tag>
+  <tag>childlessness</tag>
+  <tag>faith</tag>
+  <tag>birth</tag>
+  <credits>Alfonso Cuarón</credits>
+  <credits>Timothy J. Sexton</credits>
+  <director>Alfonso Cuarón</director>
+  <premiered>2006-09-22</premiered>
+  <year>2006</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Universal Pictures</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=HRHsJYJtSfQ</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5800</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Clive Owen</name>
+    <role>Theo Faron</role>
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjA4MzAyOTc5Ml5BMl5BanBnXkFtZTcwOTQ5NzEzMg@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Caine</name>
+    <role>Jasper</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjAwNzIwNTQ4Ml5BMl5BanBnXkFtZTYwMzE1MTUz._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Chiwetel Ejiofor</name>
+    <role>Luke</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/kq5DDnqqofoRI0t6ddtRlsJnNPT.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Julianne Moore</name>
+    <role>Julian</role>
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTM5NDI1MjE2Ml5BMl5BanBnXkFtZTgwNDE0Nzk0MDE@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rita Davies</name>
+    <role />
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMGVkYTI5NmItYjI2ZS00ZWEyLWE2MmUtMTU3MGFjYzVkNTA2XkEyXkFqcGdeQXVyNTc0NjY1ODk@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Charlie Hunnam</name>
+    <role>Patric</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/rC7zE2CYpGE7qVRngVQBSI8yZWE.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Juan Gabriel Yacuzzi</name>
+    <role>Baby Diego</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mishal Husain</name>
+    <role>Newsreader</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Rob Curling</name>
+    <role>Newsreader</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jon Chevalier</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Kim Fenton</name>
+    <role />
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Chris Gilbert</name>
+    <role />
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Phoebe Hawthorne</name>
+    <role />
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Rebecca Howard</name>
+    <role />
+    <order>19</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Atalanta White</name>
+    <role />
+    <order>20</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-02-29 23:16:56</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>La vérité sur Bébé Donge</title>
+  <originaltitle>La vérité sur Bébé Donge</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.700000</value>
+      <votes>319</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.300000</value>
+      <votes>4</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>François Donge, a rich industrialist and womaniser, meets a girl nicknamed Bébé who he marries. Ten years later, poisoned by his wife and dying in hospital, he recalls his married life and understands how his wife who adored him suffered from his many affairs and indifference.</plot>
+  <tagline />
+  <runtime>110</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/jdFu2T7bV3yT8lwlLW9PfHXZCtb.jpg">http://image.tmdb.org/t/p/original/jdFu2T7bV3yT8lwlLW9PfHXZCtb.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/7OZhRfv5Br7lum2GmJTn7cluvBl.jpg">http://image.tmdb.org/t/p/original/7OZhRfv5Br7lum2GmJTn7cluvBl.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/nl5AhQn6aQafiCADgHYibQD1FlQ.jpg">http://image.tmdb.org/t/p/original/nl5AhQn6aQafiCADgHYibQD1FlQ.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/o1VWQUHnKYdXA0Ut7aJTQnzXUK3.jpg">http://image.tmdb.org/t/p/original/o1VWQUHnKYdXA0Ut7aJTQnzXUK3.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0045302</id>
+  <uniqueid type="imdb" default="true">tt0045302</uniqueid>
+  <uniqueid type="tmdb">63224</uniqueid>
+  <genre>Drama</genre>
+  <country>France</country>
+  <credits>Maurice Aubergé</credits>
+  <director>Henri Decoin</director>
+  <premiered>1952-02-13</premiered>
+  <year>1952</year>
+  <status />
+  <code />
+  <aired />
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=zgeiuB89xPA</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6640</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>mul</language>
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Jean Gabin</name>
+    <role>François Donge</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/diESXaMVsKONRD50oaRRd26ehmr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gabrielle Dorziat</name>
+    <role>Mme d'Ortemont</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/2BvO754Wtp1LYPJTYKPD4o62HOy.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Claude Génia</name>
+    <role>Jeanne Donge</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/B63Bvv6qfMoUOdn9bYIGseYBdm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marcel André</name>
+    <role>le juge d'instruction</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/jBPZVh9qSdItlCfn2frFFfswhiB.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jacques Castelot</name>
+    <role>le docteur Jalabert</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Daniel Lecourtois</name>
+    <role>Georges Donge</role>
+    <order>5</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMDU2NTEwOGQtMDAyYS00NzRmLThhNjMtN2M5ZTk1ODhjNWIwXkEyXkFqcGdeQXVyNTUyMTMyMDg@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Madeleine Lambert</name>
+    <role>Mme d'Onneville</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Juliette Faber</name>
+    <role>Marthe</role>
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jacqueline Porel</name>
+    <role>Françoise de P.</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Danielle Darrieux</name>
+    <role>Elisabeth 'Bébé' Donge</role>
+    <order>9</order>
+    <thumb>http://ia.media-imdb.com/images/M/MV5BMjIxNDMyMjAzNV5BMl5BanBnXkFtZTcwMzk4MTM5Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2019-04-17 21:39:50</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

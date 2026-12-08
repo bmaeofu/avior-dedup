@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:30 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Albert wohnt mit seinem Huhn Eugenie als Einsiedler auf einer kleinen Insel im Fluss. Er überlässt in seinem Leben alles dem Zufall, bis eben dieser, eine Flasche mit dem Gewinncode für einen ausgeschriebenen Hauptgewinn in sein Treibgutnetz spült.
+______
+
+TXT:
+emiliana aus der großen stadt verwickelt ihre große liebe, den einsiedler albert, ohne sein wissen in ein schicksalhaftes glücksspiel. sein huhn und seine vorliebe für zitronenbrause helfen ihm dabei, den überblick zu behalten.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 2020
+nfo_year: 2020
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 2020
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

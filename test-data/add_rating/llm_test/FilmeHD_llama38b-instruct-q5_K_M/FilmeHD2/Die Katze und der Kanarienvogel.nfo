@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Katze und der Kanarienvogel</title>
+  <originaltitle>The Cat and the Canary</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.600000</value>
+      <votes>1252</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.700000</value>
+      <votes>27</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Ein exzentrischer Millionär lässt noch 20 Jahre nach seinem Tod die Verwandtschaft zusammenkommen, um sein Testament mithilfe einer Filmaufzeichnung "persönlich" zu verlesen. Nach der Testamentseröffnung sieht sich die Alleinerbin Annabelle Nachstellungen und Anschlägen ihrer leer ausgegangenen Verwandten ausgesetzt.</plot>
+  <tagline>For God's Sake, Stay in Your Rooms and Lock the Doors!</tagline>
+  <runtime>84</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/z0rqlx4msaubLe7nYP5E1IEHQtg.jpg">https://image.tmdb.org/t/p/original/z0rqlx4msaubLe7nYP5E1IEHQtg.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/nIMcBARAW6wVgdl6SDqMTOl6MsZ.jpg">https://image.tmdb.org/t/p/original/nIMcBARAW6wVgdl6SDqMTOl6MsZ.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/1kBwtrjCGEWvK4UxHbdxkKVFAPi.jpg">https://image.tmdb.org/t/p/original/1kBwtrjCGEWvK4UxHbdxkKVFAPi.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/1t6dwXOlnphNBn36u9cD1mNybrX.jpg">https://image.tmdb.org/t/p/original/1t6dwXOlnphNBn36u9cD1mNybrX.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0077304</id>
+  <uniqueid type="imdb" default="true">tt0077304</uniqueid>
+  <uniqueid type="tmdb">86182</uniqueid>
+  <genre>Komödie</genre>
+  <genre>Horror</genre>
+  <genre>Mystery</genre>
+  <genre>Thriller</genre>
+  <country>United Kingdom</country>
+  <credits>Radley Metzger</credits>
+  <director>Radley Metzger</director>
+  <premiered>1978-11-01</premiered>
+  <year>1978</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Grenadier Films</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=NSvfNZtR8ds</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5059</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Honor Blackman</name>
+    <role>Susan Sillsby</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/qLCzXBrdKWjCecNzozyR4CD9KBX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Edward Fox</name>
+    <role>Hendricks</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/pEDs4mSeYRaZ1ky57I06Ek4b3k6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michael Callan</name>
+    <role>Paul Jones</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/dFoGc7I1u7Hnd8qI3WGA4VKeroG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Wendy Hiller</name>
+    <role>Alison Crosby</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/psF8n2DRp0UCsmUBnRKwu6YmMoA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Olivia Hussey</name>
+    <role>Cicily Young</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/n5j2kzrktNoTzyn3TiHvrHgW0g3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Carol Lynley</name>
+    <role>Annabelle West</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/9dxF0lP9OOKXZjSaidxIXXvKT4p.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Beatrix Lehmann</name>
+    <role>Mrs. Pleasant</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/sOP39Rs0aMk0mzuA89mc2SX6omt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Daniel Massey</name>
+    <role>Dr. Harry Blythe</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/90WXpS4JNSRhStrZN5vdBHCIvlW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Wilfrid Hyde-White</name>
+    <role>Cyrus West</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/dqdw6iQgMxHp7v5wdI5a2VI6Rwp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Peter McEnery</name>
+    <role>Charlie Wilder</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/eV0bJERk0ZQRDxUi5e2ZyPdEN8M.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-01-09 12:36:44</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

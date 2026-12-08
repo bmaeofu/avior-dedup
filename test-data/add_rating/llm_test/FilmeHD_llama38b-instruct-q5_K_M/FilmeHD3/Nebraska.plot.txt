@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:35:24 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Woody Grant leidet an Demenz. Da er glaubt, dass er bei einem Gewinnspiel eine Million Dollar gewonnen hat, will er nun von seinem Haus in Billings nach Lincoln reisen, um das Geld abzuholen. Nach langem hin und her erklärt sich sein entfremdeter Sohn David dazu bereit, ihn zu fahren. Doch durch einen Unfall sind die beiden dazu gezwungen, einen Zwischenstopp in Hawthorne, einem Städtchen in Nebraska, einzulegen: Woodys Geburtsstadt.
+______
+
+TXT:
+ein vater und sein erwachsener sohn begeben sich auf eine reise, um einen vermeintlichen millionen-dollar-gewinn abzuholen. was als mühsamer aber vergeblicher road-trip beginnt, wird schließlich zur suche nach einem weg zur wiedergutmachung.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 2013
+nfo_year: 2013
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm USA 2013
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america

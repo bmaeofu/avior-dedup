@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:32:45 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Franz, Cheflektor eines großen Verlags, selbst kein Kind von Traurigkeit, erfährt kurz vor dem Tod seiner Frau Simone, dass sie ihn betrogen hat. Fassungslos über diese Untreue macht er sich verbissen auf die Suche nach dem Nebenbuhler. Auf Simones Beerdigung kreuzt ein Zuhälter mit zwei Bodyguards auf und legt einen Kranz mit der Widmung `In Liebe - Dein Tiger' nieder. Diesen Rivalen will Franz näher kennenlernen und verfolgt ihn sogar auf dessen stattliches Anwesen in Andalusien.
+______
+
+TXT:
+franz, cheflektor eines großen verlags, selbst kein kind von traurigkeit, erfährt kurz vor dem tod seiner frau simone, dass sie ihn betrogen hat. fassungslos über diese untreue macht er sich verbissen auf die suche nach dem nebenbuhler. auf simones beerdigung kreuzt ein zuhälter mit zwei bodyguards auf und legt einen kranz mit der widmung "in liebe - dein tiger" nieder. diesen rivalen will franz näher kennenlernen und verfolgt ihn sogar auf dessen stattliches anwesen in andalusien.|produziert in hd|
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.5000
+txt_year: 2009
+nfo_year:None
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2009
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

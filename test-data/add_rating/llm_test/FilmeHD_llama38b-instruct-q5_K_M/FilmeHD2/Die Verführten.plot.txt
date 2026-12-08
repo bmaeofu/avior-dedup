@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:48 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Seit drei Jahren tobt der Amerikanische Bürgerkrieg zwischen Nordstaaten und Südstaaten und mittlerweile sind nur noch fünf Schülerinnen am Mädcheninternat von Schulleiterin Martha Farnsworth verblieben: Alicia, Amy, Jane, Marie und Emily. Von Miss Farnsworth und der einzigen Lehrerin Edwina Dabney unterrichtet, führen die Mädchen an dem Internat in Virginia ein ruhiges Leben, bis Amy eines Tages über den verletzen Nordstaaten-Offizier John McBurney stolpert. Zwar will Miss Farnsworth eigentlich nichts mit dem verfeindeten Soldaten zu tun haben, dennoch entscheidet sie sich nach kurzem Zögern, John erst einmal gesund zu pflegen. Doch schnell stellt sich heraus, dass sich alle Damen, egal ob jung oder alt, in John verguckt haben, und das geordnete Leben in der Schule gerät durcheinander…
+______
+
+TXT:
+usa, virginia: das große eiserne tor vor dem mädcheninternat von miss martha bleibt tag und nacht fest verschlossen. denn nicht weit entfernt wütet das grauen des us-amerikanischen bürgerkriegs. umgeben von tod und verwüstung führen die leiterin miss martha, die junge lehrerin edwina und die fünf verbliebenen schülerinnen ein ruhiges, behütetes leben. bis eines tages der verwundete yankee-soldat corporal mcburney in die zerbrechliche idylle eindringt .|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:18.5000
+txt_year: 2017
+nfo_year: 2017
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm USA 2017 (The Beguiled)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america

@@ -1,0 +1,280 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Den Seinen gibt's der Herr</title>
+  <originaltitle>Un drôle de paroissien</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.000000</value>
+      <votes>681</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.636000</value>
+      <votes>55</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Die verarmte großbürgerliche Familie Lachaunaye ist in finanziellen Nöten. Doch will kein Familienmitglied das müßige Leben aufgeben, denn Müßiggang ist ihnen eine alte Tradition. Beim Kirchgang meint der älteste Sohn Georges ein göttliches Zeichen zu vernehmen, wie er seiner Familie aus der Not helfen kann: indem er Spenden aus den Opferstöcken entwendet. Schließlich seien diese für Bedürftige wie sie gedacht. Als eine Art "Robin Hood der Kirchen" muss sich Georges auf der Flucht vor den Gesetzeshütern fortan immer kreativere Verstecke ersinnen.</plot>
+  <tagline />
+  <runtime>92</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/v2qHZG6J5Ar6GBu1qkjZD9WEGku.jpg">https://image.tmdb.org/t/p/original/v2qHZG6J5Ar6GBu1qkjZD9WEGku.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/3b30ubVVlAFAJpLt7Dt6RxQJQda.jpg">https://image.tmdb.org/t/p/original/3b30ubVVlAFAJpLt7Dt6RxQJQda.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/1cY1AEw0OjFrN1alED6PmM2jT0T.jpg">https://image.tmdb.org/t/p/original/1cY1AEw0OjFrN1alED6PmM2jT0T.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/5MKVckkxgxY0Az2LlDu3eJXuTiw.jpg">https://image.tmdb.org/t/p/original/5MKVckkxgxY0Az2LlDu3eJXuTiw.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0057616</id>
+  <uniqueid type="imdb" default="true">tt0057616</uniqueid>
+  <uniqueid type="tmdb">62848</uniqueid>
+  <genre>Komödie</genre>
+  <country>France</country>
+  <credits>Jean-Pierre Mocky</credits>
+  <credits>Michel Servin</credits>
+  <director>Jean-Pierre Mocky</director>
+  <premiered>1963-08-28</premiered>
+  <year>1963</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Société Nouvelle de Cinématographie (SNC)</studio>
+  <trailer />
+  <actor>
+    <name>Bourvil</name>
+    <role>Georges Lachaunaye</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/h9eYqmgnBhRoccnTFKo0Y05dI8b.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Francis Blanche</name>
+    <role>Chief Insp. Cucherat</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/qVsqVa28aUG2zm9snBog2ZJPQTv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean Poiret</name>
+    <role>Raoul</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/7IK2vfMmwgnyuZlYrFPiriEoOrn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean Yonnel</name>
+    <role>Mattieu Lachaunaye</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/gGSdRD56eHFFGunehjBfk16vMAk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean Tissier</name>
+    <role>Inspector Bridoux</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/aAm4MMYrxQOPkUKXegDU5vRHqsL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Véronique Nordey</name>
+    <role>Françoise Lachaunaye</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/eUJ1ucHTJkld1rL7HGyAqKLt4tL.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Bernard Lavalette</name>
+    <role>Prefect of Police</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/lzkcbGht0iDaOJlzJWNFJahzVBR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marcel Pérès</name>
+    <role>Chief Inspector Raillargaud</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/kLp5c2KT0YiSgz1IyBrvPUdDsms.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean Galland</name>
+    <role>Bishop</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/aj8lnB6qAAxKCwRhe4RaLLkfJ65.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Solange Certain</name>
+    <role>Juliette Lachaunaye</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/t7C5EhNfKqMXSK0BJHtrJx5p5VW.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Denise Péronne</name>
+    <role>Claire Lachaunaye</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/aDgBFquqXntnvjDglwoRxrEzffC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Roger Legris</name>
+    <role>Sacristain of Saint-Étienne du Mont</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/45LiOyJcadeg1p47LUrDEYWFz7n.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Guy Denancy</name>
+    <role>Curé of Saint-Étienne du Mont</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Richard Francoeur</name>
+    <role>Clergyman with a toothache</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/4GOo11Pt7GhcC7pbT09V13jJNgm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rudy Lenoir</name>
+    <role>Inspector Quiqueville</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Max Desrau</name>
+    <role>Clergyman at statue Ste-Cécile</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/jj9hvM5S2QQhH2Z5sf1MhfL05WK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean-Claude Rémoleux</name>
+    <role>Inspector Bartin</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/7q969M9xEP18hWjnx7fbNqRQ3DC.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Albert Michel</name>
+    <role>Sacristain</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/c3o6L6fd9tccO456OkjCm5CzvB6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gloria France</name>
+    <role>Cafe patron</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gérard Hoffmann</name>
+    <role>One-eyed log looter</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/hTeX2lZZDWw0jUxv4OVeaB7z25p.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Claude Mansard</name>
+    <role>Grocer</role>
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/vnxKGtSkKDBxejd8nT0xgsBR25x.jpg</thumb>
+  </actor>
+  <actor>
+    <name>René-Jean Chauffard</name>
+    <role>Inspector guarding Raoul</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/cBpB0YofSW6DrNPTa6JakrUVMyw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jo Charrier</name>
+    <role>Inspector</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mohamed Jamoussy</name>
+    <role />
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>André Chanu</name>
+    <role />
+    <order>24</order>
+    <thumb>https://image.tmdb.org/t/p/original/sgM1koUmwB4uYM2AAaNvCp9QtO4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jacques Denoël</name>
+    <role />
+    <order>25</order>
+    <thumb>https://image.tmdb.org/t/p/original/kuoUqsyu80nhsnYrBVWADZbW2P5.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Michel Nastorg</name>
+    <role />
+    <order>26</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Fred Pasquali</name>
+    <role />
+    <order>27</order>
+    <thumb>https://image.tmdb.org/t/p/original/zpYI1Yspq9c8Rj4ocANj70sgx1U.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Alexandre Randall</name>
+    <role />
+    <order>28</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Dominique Zardi</name>
+    <role>Tramp (uncredited)</role>
+    <order>29</order>
+    <thumb>https://image.tmdb.org/t/p/original/go1b6s9ZOwbBRUfWZztrJsxOcPF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean-Pierre Mocky</name>
+    <role>Tramp with pram (uncredited)</role>
+    <order>30</order>
+    <thumb>https://image.tmdb.org/t/p/original/ykVFM6kuMh8HZjt8FlVuzTf1N2j.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Willy Braque</name>
+    <role>Albert, servant (uncredited)</role>
+    <order>31</order>
+    <thumb>https://image.tmdb.org/t/p/original/f2mRbUSaQ3f2odjGXip3LwS8rx6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Philippe Dehesdin</name>
+    <role>Hand bag thief (uncredited)</role>
+    <order>32</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Luc Andrieux</name>
+    <role>Tramp with pram (uncredited)</role>
+    <order>33</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Pierre Durou</name>
+    <role>Discontented sacristan (uncredited)</role>
+    <order>34</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Adrien Cayla-Legrand</name>
+    <role>Inspector (uncredited)</role>
+    <order>35</order>
+    <thumb>https://image.tmdb.org/t/p/original/xN44Px1Iqoo3jK8oKnPccKwruQK.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Annick Tanguy</name>
+    <role>Lady of the confessional (uncredited)</role>
+    <order>36</order>
+    <thumb>https://image.tmdb.org/t/p/original/2AJWhpS2GhJ1MXWe8FOxrQ8An8o.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-03-24 16:56:45</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.47</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

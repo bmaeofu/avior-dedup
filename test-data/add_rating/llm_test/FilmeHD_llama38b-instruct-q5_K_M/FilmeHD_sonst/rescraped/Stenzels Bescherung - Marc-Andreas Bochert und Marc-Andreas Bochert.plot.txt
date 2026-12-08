@@ -1,0 +1,22 @@
+Datum: 2026-10-13 23:32:50 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Volkmar Stenzel ist ein Filialleiter, wie er im Buche steht: korrekt, verantwortungsbewusst und immer für die Kunden da. Typen wie der 57-Jährige werden in der globalen Finanzwelt aber genauso wenig gebraucht wie Zweigstellen auf dem Land. Als ihm der chinesische Konzern, der seine in Frankfurt ansässige Bank gerade geschluckt hat, den jungen Karrieristen Tutz zur Abwicklung seiner Filiale schickt, fühlt sich Stenzel wertlos. Er begehrt gegen die Ungerechtigkeit auf und zeigt endlich Mut.
+______
+
+TXT:
+zu einem befreiungsschlag gegen die kalte finanzwelt in zeiten der globalisierung holt herbert knaup in "stenzels bescherung" aus. als leiter einer unbedeutenden bankfiliale, die abgewickelt werden soll, wird der preisgekrönte darsteller zum "robin hood" seines städtchens und tut heimlich, was eine bank eigentlich immer tun sollte: den kleinen leuten "unbürokratisch" mit krediten helfen!||mit feinem humor erzählt marc-andreas bochert in dem weihnachtsfilm eine augenzwinkernde parabel auf die modernen zeiten.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:13.0000
+txt_year:None
+nfo_year: 2019
+file_type: txt
+recognized_meta_line: Marc-Andreas Bochert und Marc-Andreas Bochert
+meta_line_present: True
+meta_line_contains_year: False
+recognized_txt_countries_canonical:None

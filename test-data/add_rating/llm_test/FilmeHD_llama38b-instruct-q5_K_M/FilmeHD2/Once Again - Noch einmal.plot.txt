@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:43 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Restaurantbesitzerin Tara liefert täglich Mahlzeiten an den Filmstar Amar. Obwohl sie sich nie persönlich treffen, sondern nur telefonieren, fühlen sie sich zueinander hingezogen. Doch wie sollen sie den Mut für ein Treffen im wahren Leben aufbringen, wo sie so viel trennt? Während Tara ihr Leben weiterhin wie gehabt lebt, beschließt Amar, sich aufzumachen, um Tara endlich persönlich kennenzulernen.
+______
+
+TXT:
+tara ist eine wunderbare köchin. sie führt ein kleines restaurant in mumbai und seit einiger zeit liefert sie auch das essen für den bollywood-filmstar amar. die beiden haben sich nie persönlich kennengelernt, telefonieren inzwischen aber jeden tag miteinander. beide sind nicht mehr ganz jung, beide sind einsam und beiden bedeutet dieses tägliche ritual sehr viel. bis amar eines tages tara ein persönliches treffen vorschlägt. die köchin und der filmstar ... plötzlich wird das zu einer frage der moral, der unterschiedlichen kastenzugehörigkeit und des vertrauens.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:14.5000
+txt_year: 2017
+nfo_year: 2019
+year_diff: 2.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2017
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

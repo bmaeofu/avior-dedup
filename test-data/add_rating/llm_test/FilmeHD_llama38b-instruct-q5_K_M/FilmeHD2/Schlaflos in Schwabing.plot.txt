@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:59 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Fanny Burkhard is a woman in her prime: attractive, fit and successful at work. Together with Roland Beck, she runs a management consultancy whose specialty is threading hostile company takeovers: large corporations that want to swallow small companies find cunning helpers in the duo. But the collaboration with her ex-boyfriend Roland, who once left her for a younger woman, is noticeably troubling Fanny - she has been suffering from insomnia for three years. She urgently needs distance and a change of scenery.
+______
+
+TXT:
+die unternehmensberaterin fanny ist 50, sieht gut aus und steht beruflich fest auf eigenen füßen. aber die private einsamkeit setzt ihr zu. gern würde sie in hongkong ein neues firmenbüro eröffnen, um auf andere gedanken zu kommen. zuvor aber soll sie für ihren agenturpartner und exfreund noch einen letzten auftrag abwickeln: ein chinesischer konzern will die kleine firma eines spieleerfinders kaufen. als sich herausstellt, dass der firmeninhaber christian ein alter bekannter von fanny ist, gerät die abgebrühte geschäftsfrau in eine moralische zwickmühle.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.5000
+txt_year: 2012
+nfo_year: 2012
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2012
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

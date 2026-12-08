@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Storm Rider</title>
+  <originaltitle>Storm Rider</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.400000</value>
+      <votes>928</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.700000</value>
+      <votes>13</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline>When her father is put into jail, the spoiled teenager Dani loses everything. Forced to live with her uncle Sam on a farm without horses to ride and to train a sad Dani takes care of a young mule and learns what really counts.</outline>
+  <plot>When her father is put into jail, the spoiled teenager Dani loses everything. Forced to live with her uncle Sam on a farm without horses to ride and to train a sad Dani takes care of a young mule and learns what really counts.</plot>
+  <tagline />
+  <runtime>95</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/iwP6iL54hvOfSweTMX2Twzbnk2w.jpg">http://image.tmdb.org/t/p/original/iwP6iL54hvOfSweTMX2Twzbnk2w.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/aRPMpmskfvHAVd7nird1vxJOHqJ.jpg">http://image.tmdb.org/t/p/original/aRPMpmskfvHAVd7nird1vxJOHqJ.jpg</thumb>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/nS6Sq4mRhSPEEPtVLvgWmWw8Xjl.jpg">http://image.tmdb.org/t/p/original/nS6Sq4mRhSPEEPtVLvgWmWw8Xjl.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/zyT8A0tZOyOlizq8HkDvbIEPj0U.jpg">http://image.tmdb.org/t/p/original/zyT8A0tZOyOlizq8HkDvbIEPj0U.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/eVnOuB3X3zqYpOoCClxAYVZkGoz.jpg">http://image.tmdb.org/t/p/original/eVnOuB3X3zqYpOoCClxAYVZkGoz.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/81EEuAbex2r77snLPntgcoQnuaR.jpg">http://image.tmdb.org/t/p/original/81EEuAbex2r77snLPntgcoQnuaR.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/nRV0Onp48XweV17GG0Vnj68eDIu.jpg">http://image.tmdb.org/t/p/original/nRV0Onp48XweV17GG0Vnj68eDIu.jpg</thumb>
+    <thumb preview="http://image.tmdb.org/t/p/w780/dWr5n4OZjRJfSAegjOZotNIUD8P.jpg">http://image.tmdb.org/t/p/original/dWr5n4OZjRJfSAegjOZotNIUD8P.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt3020226</id>
+  <uniqueid type="imdb" default="true">tt3020226</uniqueid>
+  <genre>Drama</genre>
+  <genre>Family</genre>
+  <country>USA</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Craig Clyde</credits>
+  <credits>Bryce W. Fillmore</credits>
+  <director>Craig Clyde</director>
+  <premiered>2013-10-22</premiered>
+  <year>2013</year>
+  <uniqueid type="tmdb">232898</uniqueid>
+  <status />
+  <code />
+  <aired />
+  <studio>Stone Five Studios</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=KsimF_fwPbQ</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5754</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Kevin Sorbo</name>
+    <role />
+    <order>0</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjA2OTQ5MzY1N15BMl5BanBnXkFtZTcwNTgyMzc1OQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kristy Swanson</name>
+    <role />
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BNzk5NTE4YWUtYzA4NS00N2E2LThhMDAtYjBjODFiM2M1Y2M1XkEyXkFqcGdeQXVyMTkzMDczNzA@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Danielle C. Ryan</name>
+    <role />
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BOTU2ZDgzYmQtMDU2MS00NDYzLWE1N2YtYWUwOTJlNjg1YmNlXkEyXkFqcGdeQXVyNjk1NTk4OQ@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jacob Buster</name>
+    <role />
+    <order>3</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BN2VlNjgyZGQtOWUxMC00N2VkLTkwNTgtYTFiYjk0ODRmMzBiXkEyXkFqcGdeQXVyMTAzOTgyNTI@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sam Sorbo</name>
+    <role />
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMjAwMDUwMTE3NF5BMl5BanBnXkFtZTcwOTIxNTg2OA@@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>C. Thomas Howell</name>
+    <role />
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/8PFMkxOnn1JEKwd0nlbBuZfS7Sf.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jacque Gray</name>
+    <role />
+    <order>6</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BN2ZhZTA1YjEtNjMxYy00YjQ3LWE2ZTMtMmQ4YzI5ZTExOWE1XkEyXkFqcGdeQXVyNTA0Mjk0ODM@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Darien Willardson</name>
+    <role />
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Terence Goodman</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sarah Bernstein</name>
+    <role />
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Amanda Swanson</name>
+    <role />
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Joey Miyashima</name>
+    <role />
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/fTEpfX8jaThOwHA2RyGkNTibCUM.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2018-10-25 21:22:32</dateadded>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

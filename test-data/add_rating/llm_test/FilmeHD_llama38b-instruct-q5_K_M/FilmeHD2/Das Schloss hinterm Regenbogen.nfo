@@ -1,0 +1,165 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Das Schloß hinter dem Regenbogen</title>
+  <originaltitle>Tinerețe fără bătrânețe</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.800000</value>
+      <votes>127</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.500000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>"Eine Jugend ohne Alter, ein Leben ohne Tod" – mit diesem Segensspruch des Vaters macht sich ein Bauernsohn auf den Weg, das Reich der ewigen Jugend zu suchen. Das märchenhafte Schloss hinter dem Regenbogen, das mitten in diesem Land liegt, darf er aber erst betreten, wenn er drei Aufgaben gelöst hat. Auf der gefahrvollen Suche nach der "goldenen Ähre der Güte", dem "goldenen Apfel der Wahrheit" und dem "goldenen Schlüssel" für das Buch des ewigen Lebens stehen ihm der Herr der Zeit, die Königin der Vögel und eine verzauberte Prinzessin bei. Sein Widersacher, der böse Lügenprinz, droht alles zunichte zu machen - doch am Ende erweist sich die Sehnsucht als der schwierigste Gegner.</plot>
+  <tagline>Follow the rainbow to the magic feather, the fire-breathing witch, the army of liars and the three hardest riddles in the world.</tagline>
+  <runtime>90</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/lpN0NC2TnHZl5jNoKIRDgDta7rG.jpg">https://image.tmdb.org/t/p/original/lpN0NC2TnHZl5jNoKIRDgDta7rG.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/xiy7kUd2ugqpWUZCGBUKcmYsO3f.jpg">https://image.tmdb.org/t/p/original/xiy7kUd2ugqpWUZCGBUKcmYsO3f.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/39wtaQJ03jVaVIIhGUnx96K9sHZ.jpg">https://image.tmdb.org/t/p/original/39wtaQJ03jVaVIIhGUnx96K9sHZ.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/mtAY1uW2wjbRgDKsyDitQVwS4I2.jpg">https://image.tmdb.org/t/p/original/mtAY1uW2wjbRgDKsyDitQVwS4I2.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/hIDD0825INxgbfUniS9HZLdnrW0.jpg">https://image.tmdb.org/t/p/original/hIDD0825INxgbfUniS9HZLdnrW0.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 6</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0063699</id>
+  <uniqueid type="imdb" default="true">tt0063699</uniqueid>
+  <uniqueid type="tmdb">206669</uniqueid>
+  <genre>Familie</genre>
+  <genre>Fantasy</genre>
+  <country>Romania</country>
+  <credits>Elisabeta Bostan</credits>
+  <credits>Ion Creangă</credits>
+  <director>Elisabeta Bostan</director>
+  <director>Nicolae Codrescu</director>
+  <premiered>1968-06-06</premiered>
+  <year>1968</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Filmstudio București</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5459</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Mircea Breazu</name>
+    <role>Young Man</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/wz5bkmxTcbns94uJauraBQg70Mp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anna Szeleș</name>
+    <role>Princess</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/tbZ0OFUbdc3KMOelQgN4PMNtGv9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ion Tugearu</name>
+    <role>Prince of Liars</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Mihai Pălădescu</name>
+    <role />
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/8Cfnc8hlZqFYmRPbfgPF8DIRuOo.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Emanoil Petruţ</name>
+    <role />
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/qZ7Y3XKjnoglRhS6bF6y2pN0572.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nicolae Secăreanu</name>
+    <role />
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/pIf9JPbiLUEQIDsbPaCgqCKyZMX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Carmen Stănescu</name>
+    <role />
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/qIqqISS9AIaFFOIcajs7knYNKAI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nicolae Brancomir</name>
+    <role />
+    <order>7</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Margareta Pogonat</name>
+    <role />
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/vjhCDjXDEg7WjZfGXKARK1MVBJu.jpg</thumb>
+  </actor>
+  <actor>
+    <name>George Motoi</name>
+    <role />
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/15zgWITD6GYDEvnW8XSTm5jQSow.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Corina Constantinescu</name>
+    <role />
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/mPZxLkQedLOoWg0qdGrMkhhNtwG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Eugenia Bosânceanu</name>
+    <role />
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Zoe Anghel Stanca</name>
+    <role />
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Simona Manda</name>
+    <role />
+    <order>13</order>
+    <thumb />
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2020-12-13 20:58:19</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>17.35</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,355 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Sch'tis in Paris</title>
+  <originaltitle>La Ch'tite Famille</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>5.800000</value>
+      <votes>3617</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.900000</value>
+      <votes>559</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Valentin ist aktuell der größte Star der Pariser Architektur- und Kunstszene. Mit seiner Frau Constance verkehrt er in der High Society der französischen Hauptstadt. Doch in Wahrheit macht Valentin seinen Bewunderern und Freunden schon seit langem etwas vor: Er behauptet, vom iranischen Schah abzustammen, doch tatsächlich kommt er aus dem Arbeitermilieu des ärmlichen Norden Frankreichs – er ist, mit anderen Worten, ein Sch’ti. Valentins Bruder Gustave lebt mit seiner Frau Louloute und der gemeinsamen Tochter in einem Wohnwagen zwischen dem Haus der Mutter und dem Autoschrottplatz des Vaters. Als Gustave in Geldsorgen gerät, soll Valentin ihm aushelfen und so lotst er die ganze Familie unter einem Vorwand nach Paris. Da ist das Chaos natürlich vorprogrammiert...</plot>
+  <tagline>Eine Famile auf Abwegen</tagline>
+  <runtime>97</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/gGCLD59Ou0l6eeEdua3ijWK8Lhe.jpg">https://image.tmdb.org/t/p/original/gGCLD59Ou0l6eeEdua3ijWK8Lhe.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/dy3lg7AEe24JjuVqsiaM8Yeopbm.jpg">https://image.tmdb.org/t/p/original/dy3lg7AEe24JjuVqsiaM8Yeopbm.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/aKCJEQ71WiEbnA9nosO7djTwA1.jpg">https://image.tmdb.org/t/p/original/aKCJEQ71WiEbnA9nosO7djTwA1.jpg</thumb>
+  <thumb aspect="landscape" preview="https://image.tmdb.org/t/p/w780/71zAm0Q72Ixye54u3yTYZdnKDaW.jpg">https://image.tmdb.org/t/p/original/71zAm0Q72Ixye54u3yTYZdnKDaW.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/xicaqxnaf8jSsnUaU1yXukftTRK.jpg">https://image.tmdb.org/t/p/original/xicaqxnaf8jSsnUaU1yXukftTRK.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/xRvmrE5R7WzQ8R4KHMLfaP0elYL.jpg">https://image.tmdb.org/t/p/original/xRvmrE5R7WzQ8R4KHMLfaP0elYL.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/zyWN30O1itnbOwjkmHT72NMUm0m.jpg">https://image.tmdb.org/t/p/original/zyWN30O1itnbOwjkmHT72NMUm0m.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/d0gGmcmjUNtWcaZcO9gepbaN5mg.jpg">https://image.tmdb.org/t/p/original/d0gGmcmjUNtWcaZcO9gepbaN5mg.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/qBlVZ68us98vndz1LAzAum2lnf4.jpg">https://image.tmdb.org/t/p/original/qBlVZ68us98vndz1LAzAum2lnf4.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/t6AOBTOzNkL2ZEQLaHiYV2R2wPs.jpg">https://image.tmdb.org/t/p/original/t6AOBTOzNkL2ZEQLaHiYV2R2wPs.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/vG6H0I0nn0s5p5EUWfhWh8UilWC.jpg">https://image.tmdb.org/t/p/original/vG6H0I0nn0s5p5EUWfhWh8UilWC.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/vZFDDvffwakG6Qm0dCvVGo1f1ww.jpg">https://image.tmdb.org/t/p/original/vZFDDvffwakG6Qm0dCvVGo1f1ww.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/iBBS378X0E0DmtZjXOORWWYmZlH.jpg">https://image.tmdb.org/t/p/original/iBBS378X0E0DmtZjXOORWWYmZlH.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/5OHROISOShBBtl9gRI6rBoDQRTs.jpg">https://image.tmdb.org/t/p/original/5OHROISOShBBtl9gRI6rBoDQRTs.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 0</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt6859418</id>
+  <uniqueid type="imdb" default="true">tt6859418</uniqueid>
+  <uniqueid type="tmdb">456165</uniqueid>
+  <genre>Komödie</genre>
+  <country>France</country>
+  <credits>Dany Boon</credits>
+  <credits>Sarah Kaminsky</credits>
+  <director>Dany Boon</director>
+  <premiered>2018-02-28</premiered>
+  <year>2018</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Pathé!</studio>
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=vfWNhQBtPk8</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5850</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>6</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Dany Boon</name>
+    <role>Valentin Duquesne, aka Valentin D.</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/6jMvseHpFra7tkfDIg64u5pJcI2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Line Renaud</name>
+    <role>Suzanne Duquesne, Valentin's mother</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/iQhoonlbQCLF9gci8ULFPSPxwkM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Laurence Arné</name>
+    <role>Constance Brandt, wife of Valentin</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/guOZu05KRqXXA8qmZbEpo63q7wg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Valérie Bonneton</name>
+    <role>Louloute, Valentin's ex-fiancée</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/sgCXut1t8MEI00sx699TdiLTAwt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Guy Lecluyse</name>
+    <role>Gustave, Valentin's brother</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/98Q2dBIfWcfUS2Z4MelzH2eUXjk.jpg</thumb>
+  </actor>
+  <actor>
+    <name>François Berléand</name>
+    <role>Alexander, Constance's father</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/tqQIMOiTB6dxM76pYOs3Sn1mDUj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pierre Richard</name>
+    <role>Joseph Duquesne, Valentine's father</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/s3P7GFbSU60YDwogCgPH8p9hDfj.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Juliane Lepoureau</name>
+    <role>Britney</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/tVmxTT0Ou10XfVIo8F1tL4iYhP2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stéphane Pézérat</name>
+    <role>Speech therapist</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/rDPj61mS6c71l6oBMCPM0sOkQd9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Aladin Reibel</name>
+    <role>Professor Rosenberg</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/bn2VnQ2EwDQctHgBPXFIevB7RhV.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thomas Vandenberghe</name>
+    <role>Paparazzi</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/9qXwxUceO7kOQwNOle5CheH575X.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Dan Cohen</name>
+    <role>Fernando Alvarez</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Judi Beecher</name>
+    <role>Kate Fischer</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/z3WxRC6f9rDSf2rGfBRrhd7k5LI.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Antonia de Rendinger</name>
+    <role>Madame de Cléry</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/szQ4VlFPNDXWWgAagksw72D1Due.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ludovic Pinette</name>
+    <role>Alexander's lawyer</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/wmme5xCTAbRXGLElgW3TlBL3pEA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ludmila Mikhailova</name>
+    <role>Olga</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/oS3fMThkYPy6b4u8iBUprouzmQ7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Slimane Majdi</name>
+    <role>Receptionist</role>
+    <order>16</order>
+    <thumb>https://image.tmdb.org/t/p/original/2CZb73qSSabEOyA9ASWpcfgvhiA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Clémence Beauxis</name>
+    <role>Receptionist</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/BZVF1cxCNAOMV4kHqUV8ga5D6N.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Silvie Laguna</name>
+    <role>Baroness</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/qDRqkAVWYhUN6P3flH5VuKKVcM8.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yan Tual</name>
+    <role>Security agent</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/znQALzXKje5aRUiZXEYfAaW8jKP.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Claudia Tagbo</name>
+    <role>Minister of Culture</role>
+    <order>20</order>
+    <thumb>https://image.tmdb.org/t/p/original/qS4LMUCqsF6YGz4rNfyVnOFgsjt.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nathalie Blanc</name>
+    <role>Journalist Palais de Tokyo</role>
+    <order>21</order>
+    <thumb>https://image.tmdb.org/t/p/original/wVHwWaMcOBA6oq3tqyHVgaG3Pmi.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pierre Buf</name>
+    <role>Cashier Station A1</role>
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jean-Pascal Abribat</name>
+    <role>Accounting</role>
+    <order>23</order>
+    <thumb>https://image.tmdb.org/t/p/original/zZns6nOmZ157pttuYefOx9XBL8e.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Gaetano Laury</name>
+    <role>Cashier Station A1</role>
+    <order>24</order>
+    <thumb>https://image.tmdb.org/t/p/original/7HvpOr7M1OfUeNsRa8v8vij2vwU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Karina Beuthe</name>
+    <role>Galerist</role>
+    <order>25</order>
+    <thumb>https://image.tmdb.org/t/p/original/ueZiwR5UOriJJBEa2Rcw3DHvSe4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nicolas White</name>
+    <role>Vassili</role>
+    <order>26</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Vincent Primault</name>
+    <role>Professor Legard</role>
+    <order>27</order>
+    <thumb>https://image.tmdb.org/t/p/original/147GUrvX0N10PFRioFS8X6ruHUi.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jeanfi Janssens</name>
+    <role>Tony</role>
+    <order>28</order>
+    <thumb>https://image.tmdb.org/t/p/original/aVvCPRA9rDGYUN0zavDQMSn51vG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Hugues Boucher</name>
+    <role>Staid guest</role>
+    <order>29</order>
+    <thumb>https://image.tmdb.org/t/p/original/fITX6DZfEwpFmnu8wZJfdjKLyL4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Françoise Thuries</name>
+    <role>Lady</role>
+    <order>30</order>
+    <thumb>https://image.tmdb.org/t/p/original/4SzbC0JFGnqmakKhFCbT3jCpu4H.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Véronique Gallet</name>
+    <role>Lady</role>
+    <order>31</order>
+    <thumb>https://image.tmdb.org/t/p/original/kLnyWaR3JwkSvZWmOp0BYaWNK87.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jean-Noël Martin</name>
+    <role>Guest</role>
+    <order>32</order>
+    <thumb>https://image.tmdb.org/t/p/original/s4LsqkJDLcDubwkl4TvOCymPbuH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Patrick Brossard</name>
+    <role>Staid guest</role>
+    <order>33</order>
+    <thumb>https://image.tmdb.org/t/p/original/azgeWFw280zxyboS8GNx6FszClN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Julie Schotsmans</name>
+    <role>Employee</role>
+    <order>34</order>
+    <thumb>https://image.tmdb.org/t/p/original/spueZRKTYmHGCR2buL3t2jBnk3.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kad Merad</name>
+    <role>Kad Merad</role>
+    <order>35</order>
+    <thumb>https://image.tmdb.org/t/p/original/2hgcdLF0GqtzUGUFATH9AwLfS7J.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Julia Vignali</name>
+    <role>Julia Vignali</role>
+    <order>36</order>
+    <thumb>https://image.tmdb.org/t/p/original/svYfsEHw7cFuitJQhKn1NQDiHMw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Arthur</name>
+    <role>Arthur</role>
+    <order>37</order>
+    <thumb>https://image.tmdb.org/t/p/original/xr1UTCydXGAHB2A8ynE0Q8vas9r.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Pascal Obispo</name>
+    <role>Pascal Obispo</role>
+    <order>38</order>
+    <thumb>https://image.tmdb.org/t/p/original/r0DIrmHC9y6lIh3fwXoMO8Cn4Ff.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Claire Chazal</name>
+    <role>Claire Chazal</role>
+    <order>39</order>
+    <thumb>https://image.tmdb.org/t/p/original/pLPbJSPFbhoDz2Gi2ZwbgY1nUFv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Mathieu Cayrou</name>
+    <role>Self</role>
+    <order>40</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anaelle Delouya</name>
+    <role>Sofitel employee</role>
+    <order>41</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Claire Guillon</name>
+    <role />
+    <order>42</order>
+    <thumb>https://image.tmdb.org/t/p/original/bpNFRcGsV7mDHV6r4PE5IfomJTS.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Oleg Eyben</name>
+    <role>Guest (uncredited)</role>
+    <order>43</order>
+    <thumb>https://image.tmdb.org/t/p/original/omtZOHAGe1ru79n1jpNnzO58DAr.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Sandy Lobry</name>
+    <role>Employee (uncredited)</role>
+    <order>44</order>
+    <thumb>https://image.tmdb.org/t/p/original/5SO9ga2qPupYdhFQxXX7dsohYwW.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-03-22 23:10:37</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>18.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

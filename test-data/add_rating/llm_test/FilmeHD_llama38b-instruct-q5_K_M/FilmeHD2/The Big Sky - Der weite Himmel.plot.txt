@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:51 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Amerika Mitte des 19. Jahrhunderts, die Zeit der Abenteurer und Glücksjäger. Alles macht sich auf den Weg nach Westen, als eine Handvoll Männer das Abenteuer ihres Lebens eingehen: Pelzhändler Jourdonnais und ein paar unerschrockene Draufgänger, darunter der junge Heißsporn Boone und Haudegen Deakins, wollen Handel mit den Schwarzfuß-Indianern betreiben. Dazu setzen sie sich mit ihrem Boot nicht nur den Gefahren des bis dahin unerforschten Missouri aus, sondern müssen auch feindliches Indianergebiet durchqueren. Die Ankunft der wunderschönen, helläugigen Indianer-Prinzessin Vogelauge droht zudem einen Keil zwischen die Männer zu treiben, denn sowohl Deakins, als auch Boone haben ein Auge auf das Mädchen geworfen...
+______
+
+TXT:
+der einfühlsame film "the big sky - der weite himmel" wurde von der kritik als großer western über kameradschaft und gegenseitigen respekt gefeiert. vor dem hintergrund der grandiosen naturkulisse des us-nationalparks grand teton erzählt der film auf humorvolle und zugleich komplexe weise die geschichte einer unerschütterlichen männerfreundschaft. die story ist inspiriert von der historisch verbürgten lewis-und-clark-expedition und dem schicksal von sacajawea, einer häuptlingstochter, die einen französischen pelzhändler heiratete, der sie zuvor von einem feindlichen stamm gekauft hatte.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:16.5000
+txt_year: 1952
+nfo_year: 1952
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm USA 1952 (The Big Sky)
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united states of america

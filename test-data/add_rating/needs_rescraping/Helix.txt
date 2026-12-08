@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=08.01.2025 20:15:51
+Channel=Das Erste HD (AC3,deu)
+
+[0]
+Id=56083
+Date=08.01.2025
+Time=20:15:00
+Duration=01:30:00
+Title=Helix
+Info=Spielfilm Deutschland 2025
+Description=Als Personenschützerin beim BKA ist Helen Schilling für die Sicherheit des umstrittenen Wirtschafts- und Umweltministers Richard Bauer bei einem Pressetermin verantwortlich. Als Bauer vor den Augen der Journalisten einen Anfall erleidet und stirbt, ist schnell klar: Der Minister ist keines natürlichen Todes gestorben. Im Laufe der Ermittlungen gerät Helen in ein hochbrisantes Komplott, hinter dem sich ein Krieg um die Vorherrschaft der zukünftigen Gen-Forschung und ihrer ethischen Grenzen auftut.||[16:9] [SUB] [AD]   [PDC 08.01. 20:15]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={66DA1846-1EFC-4633-B4F2-9FCE0785E743}
+
+[Stats]
+Errors=0
+Size=7,29 GB (7832135648 bytes)
+Avr. Datarate=1,398 MB/s
+Device=Tvheadend:9983 20d48b009f 7
+

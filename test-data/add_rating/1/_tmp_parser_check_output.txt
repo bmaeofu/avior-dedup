@@ -1,0 +1,12 @@
+Datum: 2026-04-11 14:46:53
+SCORE:	Test\1\... und dann kam Polly.nfo	nfo_score=40.00
+CHANGED DEFAULT:	Test\1\... und dann kam Polly.nfo	new default:	themoviedb=6.023000	votes=2988
+ERROR writing Test\1\... und dann kam Polly.nfo: [Errno 13] Permission denied: 'Test\\1\\... und dann kam Polly.nfo'
+SCORE:	Test\1\... und dann kam Wanda.nfo	nfo_score=15.50
+RATINGS:	Test\1\... und dann kam Wanda.nfo	imdb	value=6.0	votes=49 (default)
+RATINGS:	Test\1\... und dann kam Wanda.nfo	themoviedb	value=4.5	votes=4
+SCORE:	Test\1\Tsunami - Das Leben danach.nfo	nfo_score=16.50
+RATINGS:	Test\1\Tsunami - Das Leben danach.nfo	imdb	value=5.4	votes=90 (default)
+RATINGS:	Test\1\Tsunami - Das Leben danach.nfo	themoviedb	value=5.6	votes=6
+
+Processed 5 .nfo files

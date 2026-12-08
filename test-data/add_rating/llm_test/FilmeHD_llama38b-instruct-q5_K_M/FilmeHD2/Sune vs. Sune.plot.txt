@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:33:32 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+"Sune, lass uns das Hovercraft nehmen." - "Du weißt, dass das nicht wirklich fliegt?" - "Ja klar. Ich bin ein Kind, ich bin nicht irre." Mit gezogenen Schwertern und mächtigen Laser-Kanonen zieht Sune mit seinem jüngeren Bruder und seiner besten Freundin Sophie in epische Fantasieschlachten. Doch am Ende der Sommerferien erwarten den Zehnjährigen neue Realitäten. Ein neuer Mitschüler fordert ihn heraus - sein Name ist ebenfalls Sune. Mit Erschrecken muss der erste Sune feststellen, dass der Neue äußerst gut bei seinen Klassenkamerad*innen ankommt. Aus Angst, Sophie an ihn zu verlieren, versucht Sune, sich neu zu erfinden, und bringt damit sein ganzes Umfeld durcheinander. Voller Humor und fantasievoller Einfälle erzählt der Regisseur Jon Holmberg von der Angst, nicht zu genügen, und von den schrägen, doch menschlichen Verhaltensweisen, die sich daraus ergeben.
+______
+
+TXT:
+am ersten tag nach den sommerferien gibt es für sune in der vierten klasse eine unerwartete überraschung: ein neuer mitschüler sitzt auf seinem platz und sein name ist ebenfalls sune. mit erschrecken muss er feststellen, dass der neue äußerst gut bei seinen klassenkameraden und klassenkameradinnen ankommt. sune muss alles daran setzen, seine freundin sophie nicht an seinen namensvetter zu verlieren. er versucht, sich neu zu erfinden, und bringt damit sein ganzes umfeld durcheinander.||
+#####
+
+End of Plot
+
+similarity_score:0.9000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.6053
+txt_year: 2018
+nfo_year: 2018
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm SE Dänemark 2018
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:denmark, se

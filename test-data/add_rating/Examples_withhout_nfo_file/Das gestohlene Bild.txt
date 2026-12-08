@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=08.04.2026 20:15:06
+Channel=arte HD (deu)
+
+[0]
+Id=59669
+Date=08.04.2026
+Time=20:15:00
+Duration=01:30:00
+Title=Das gestohlene Bild
+Info=(Le Tableau volé) Spielfilm Frankreich 2023
+Description=Auktionator André Masson erhält einen Hinweis zu einem verschollenen Gemälde von Egon Schiele im elsässischen Mulhouse. Vor Ort findet er bei einem jungen Fabrikarbeiter tatsächlich das Original: ein 1939 verschwundenes, von den Nazis geraubtes Werk. Mit Unterstützung seiner Ex-Frau Bertina und seiner Praktikantin Aurore könnte der Fund zum Höhepunkt von Andrés Karriere werden.||[16:9] [SUB] [AD]   [PDC 08.04. 20:15]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={67887A5F-1C6F-4844-A7DB-52D8037DC186}
+
+[Stats]
+Errors=0
+Size=7,49 GB (8045938836 bytes)
+Avr. Datarate=1,421 MB/s
+Device=Tvheadend:9983 20d48b009f 8
+

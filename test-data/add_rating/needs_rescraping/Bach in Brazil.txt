@@ -1,0 +1,28 @@
+[General]
+Version=1.1
+
+[Media]
+Created=24.12.2017 23:18:27
+Channel=ZDF HD (AC3,ger)
+
+[0]
+Id=32777
+Date=24.12.2017
+Time=23:20:00
+Duration=01:25:00
+Title=Bach in Brazil
+Info=Tragikomödie
+Series=
+Description=Tragikomödie, Brasilien / Deutschland 2016|Völlig unerwartet erfährt der ehemalige Musiklehrer Marten Brückling von einer Erbschaft, die ihm ein einst nach Brasilien ausgewanderter Jugendfreund hinterlassen hat.|Der kleine Haken dabei: Marten muss die Erbschaft, die Original-Abschrift eines Blattes von Johann Sebastian Bach, angefertigt von dessen jüngstem Sohn, Johann Christian Bach, persönlich antreten. Er zögert, doch seine Ex-Kollegin Marianne überredet ihn zu der Reise.|Darsteller:|Marten Brückling - Edgar Selge|Candido - Aldri Anunciação|Marianne Grunert - Franziska Walser|Fernando - Pablo Vinicius|Heitor - Dhonata Augusto|Paulo - Gean Carlos Vieira|Regie: Ansgar Ahlers|Buch/Autor: Ansgar Ahlers|Kamera: Jörg Widmer|Schnitt: Barbara Hennings|Musik: Jan Doddema|HD-Produktion|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 2.0] [deu]|[DVB subtitles] [deu]|PDC: 24.12. 23:20 (812500)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={6FE960A4-C776-48E9-8EC1-391A20E26430}
+
+[Stats]
+Errors=0
+Size=8,65 GB (9287811940 bytes)
+Avr. Datarate=1,712 MB/s
+Device=TeVii DVB-S/S2 Receiver (3)
+
+ 

@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Die Geschichte des Richard O.</title>
+  <originaltitle>L'histoire de Richard O</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.600000</value>
+      <votes>684</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Richard, unbefriedigt in seiner Beziehung mit Emma, steckt in einer Krise. Eine kaum zu beherrschende Unruhe drängt den Fotografen dazu, dem Wesen und den Widersprüchen von Liebe, Erotik und animalischem Sex nachzuspüren. Dabei bleibt es nicht nur bei distanzierten Videoaufnahmen, in denen er Frauen nackt über ihre geheimen sexuellen Begierden erzählen lässt. Schutzlos stürzt sich Richard auch mit vollem Körpereinsatz in seine "Studien". Dazu lässt er sich mit unterschiedlichsten Frauen ein, die er in Paris trifft und deren Fantasien er Realität werden lässt.</plot>
+  <tagline>Is Sex Addiction bad for your health?</tagline>
+  <runtime>84</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/2RV7fuWTx76YbjK0US4hYgEPYwv.jpg">https://image.tmdb.org/t/p/original/2RV7fuWTx76YbjK0US4hYgEPYwv.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/hbqsGcBzGlC6EZ0oQXYuEKTTDZi.jpg">https://image.tmdb.org/t/p/original/hbqsGcBzGlC6EZ0oQXYuEKTTDZi.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 16</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt1051905</id>
+  <uniqueid type="imdb" default="true">tt1051905</uniqueid>
+  <uniqueid type="tmdb">72286</uniqueid>
+  <genre>Drama</genre>
+  <country>France</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Damien Odoul</credits>
+  <director>Damien Odoul</director>
+  <premiered>2007-09-19</premiered>
+  <year>2007</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Damien Odoul Films</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.733330</aspect>
+        <width>1248</width>
+        <height>720</height>
+        <durationinseconds>5066</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>ger</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Mathieu Amalric</name>
+    <role>Richard O.</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/o0e7xzyObiaSY2B0L0KtNucqTED.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Rhizlaine El Cohen</name>
+    <role>The one who kills Richard</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Stéphane Terpereau</name>
+    <role>'Le Grand'</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Alexandra Sollogoub</name>
+    <role>The girl from the restaurant</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Caroline Demangel</name>
+    <role>The young woman with ribons</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Ludmila Ruoso</name>
+    <role>Richard's girlfriend</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/kGX5nNeMZHmjSlHz3SmUs7xRh9h.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marianne Costa</name>
+    <role>The tarot reader</role>
+    <order>6</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Lucie Borleteau</name>
+    <role>The fake geisha</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/341oz0pZaiG2GFJHwvJa0YVjHJ0.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Valerie Bert</name>
+    <role>Richard's neighbor</role>
+    <order>8</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Elise Receveur</name>
+    <role>The model</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anissa Fériani</name>
+    <role>The masseuse</role>
+    <order>10</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Maï Anh Le</name>
+    <role>The hysterical Vietnamese woman</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/4vZH5hfzY7CZ0Jj0rI6x5vyZZjM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Tiara Comte</name>
+    <role>The lover of 'Le Grand'</role>
+    <order>12</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Christiane</name>
+    <role>Customer of the rade</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jose</name>
+    <role>Customer of the rade</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Sylvia Eland</name>
+    <role>The prostitute</role>
+    <order>15</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Roger Decater</name>
+    <role>Boss of the Vietnamese restaurant</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Thierry Poicin</name>
+    <role>Natural wine seller</role>
+    <order>17</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Gwenaëlle Vaultier</name>
+    <role>The dancer of the dream</role>
+    <order>18</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Damien Odoul</name>
+    <role>Wrestling coach</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/qvraZVYYbiJZKnIJX49RI4wZuLO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Larbi Gherbi</name>
+    <role />
+    <order>20</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jean-Louis Faure</name>
+    <role />
+    <order>21</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Bernard Payen</name>
+    <role />
+    <order>22</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jean-Paul Boiron</name>
+    <role />
+    <order>23</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Michel Duplaix</name>
+    <role />
+    <order>24</order>
+    <thumb>https://image.tmdb.org/t/p/original/hICWKxr6tXwPifNHa8AkKNlXQDf.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-06-24 14:31:39</dateadded>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>14.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:35 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Der Frankfurter Vertriebsprofi Jonas findet beruflich bei allen Problemlagen die beste Lösung. Im Privatleben gibt es jedoch etwas, was sich noch deutlich optimieren lässt: das Vatersein! Als seine Tochter Laila, die bei ihrer Mutter Shari in Hamburg aufwächst, von ihm ultimativ mehr Zeit und Nähe einfordert, muss er sein Leben zum Leidwesen seiner Freundin Kim neu justieren. Eine ungewöhnliche Erwachsenen-WG entdeckt Jonas als feste Anlaufstelle in Hamburg: „Ein Bett für Papa e. V.“ bietet getrennten Elternteilen einen familiären Wohlfühlort, damit auch Pendler ihre Kinder zu sich holen können. Durch die Begegnung mit der Betreiberin Elke und den anderen Vätern lernt Jonas viel über sich und seine Versäumnisse. Während Laila ihren Papa auch nach Fehlern in Schutz nimmt, tut sich Shari schwer ihrem bislang wenig präsenten One-Night-Stand Vertrauen zu schenken. Um einen echten Neuanfang zu machen, müssen sich auch die Erwachsenen wichtigen Themen stellen, die sie seit langem verdrängen.
+______
+
+TXT:
+der frankfurter vertriebsprofi jonas findet beruflich bei allen problemlagen die beste lösung. im privatleben gibt es jedoch etwas, was sich noch deutlich optimieren lässt: das vatersein! als seine tochter laila, die bei ihrer mutter shari in hamburg aufwächst, von ihm ultimativ mehr zeit und nähe einfordert, muss er sein leben zum leidwesen seiner freundin kim neu justieren. |eine ungewöhnliche erwachsenen-wg entdeckt jonas in hamburg: "ein bett für papa e. v." bietet getrennten elternteilen einen familiären wohlfühlort, damit auch pendler ihre kinder zu sich holen können. hier lernt jonas viel über sich und seine versäumnisse.||
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:19.0000
+txt_year: 2023
+nfo_year: 2024
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2023
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

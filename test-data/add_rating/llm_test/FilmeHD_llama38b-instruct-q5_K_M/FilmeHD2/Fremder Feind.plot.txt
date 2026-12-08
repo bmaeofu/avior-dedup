@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:41 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+"Fremder Feind" erzählt die Geschichte von Arnold Stein - einem Mann, der alles verloren hat. Arnold lässt sein altes Leben zurück und zieht sich mit seinem Hund in die Einsamkeit einer abgelegenen Berghütte zurück. Doch in der Bergidylle findet Arnold keinen Frieden. Ein Fremder beginnt ihn zu terrorisieren und zum ersten Mal in seinem Leben nimmt Arnold den Kampf auf.
+______
+
+TXT:
+arnold und seine frau karen sind schockiert, als ihr sohn chris ihnen mitteilt, dass er sich für einen auslandseinsatz verpflichtet hat. eines tages ereilt die eltern die ebenso gefürchtete wie fürchterliche nachricht, dass ihr sohn gefallen ist. karen zerbricht an dem tod von chris. arnold will alles hinter sich lassen und zieht sich mit seinem letzten gebliebenen gefährten, seinem hund, auf eine einsame berghütte zurück. doch kaum in den bergen angekommen, wird er mit einem unbekannten feind konfrontiert.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.5000
+txt_year: 2018
+nfo_year: 2017
+year_diff: 1.0
+file_type: txt
+recognized_meta_line: Fernsehfilm Deutschland 2018
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

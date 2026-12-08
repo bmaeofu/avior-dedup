@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Der Paradschanow-Skandal</title>
+  <originaltitle>Փարաջանով</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.700000</value>
+      <votes>321</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.400000</value>
+      <votes>11</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Paradschanow führt ein ausschweifendes Künstlerleben. Sein internationaler Film „Feuerpferde“ stößt den sowjetischen Zensoren auf. Zu sehr weicht der Regisseur vom Ideal des sowjetischen Realismus ab und noch dazu weigert er sich, den Film auf Russisch zu synchronisieren.</plot>
+  <tagline />
+  <runtime>87</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/wDjND7RZD1rx8Q34nQr7h4Qs71.jpg">https://image.tmdb.org/t/p/original/wDjND7RZD1rx8Q34nQr7h4Qs71.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/wDnjVn8wfbXdxpNd8XK51fx2IjI.jpg">https://image.tmdb.org/t/p/original/wDnjVn8wfbXdxpNd8XK51fx2IjI.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/hVX0fC0eqjKnefWNjsGwjH9taDj.jpg">https://image.tmdb.org/t/p/original/hVX0fC0eqjKnefWNjsGwjH9taDj.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt2671390</id>
+  <uniqueid type="imdb" default="true">tt2671390</uniqueid>
+  <uniqueid type="tmdb">205114</uniqueid>
+  <genre>Drama</genre>
+  <genre>Liebesfilm</genre>
+  <country>Armenia</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <director>Serge Avédikian</director>
+  <director>Olena Fetisova</director>
+  <premiered>2013-10-03</premiered>
+  <year>2013</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Interfilm Production Studio</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5253</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>6</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Serge Avedikian</name>
+    <role>Parajanov</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/4gKqSYgU7MH3Gpr14ifjDA7IwaG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Yulia Peresild</name>
+    <role>Svetlana</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/j9Bhi9divIWvDrwpfJH67lEvj90.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Karen Badalov</name>
+    <role>Laert</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/ukGnRusUDygxQqZkuBwlgtqUWFO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zaza Kashibadze</name>
+    <role>Dodo</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Napo Elbano</name>
+    <role>Interpreter</role>
+    <order>4</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Andriy Haddad</name>
+    <role>Andrusk</role>
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Roman Lutskyi</name>
+    <role>Yurii Illienko</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/5BCrlruiKy1PlJ7GqUOpdn1Onyy.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vladimir Kuznetsov</name>
+    <role />
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/bR91jVrx78aEFcaMGW3U9suWxWv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Darejan Khachidze</name>
+    <role>Manana</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/xmltVCMMVP0JA2Twx82cXMHWORU.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-06-29 20:42:53</dateadded>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <videostatus>shorter:00:07:26</videostatus>
+  <nfo_score>15.47</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

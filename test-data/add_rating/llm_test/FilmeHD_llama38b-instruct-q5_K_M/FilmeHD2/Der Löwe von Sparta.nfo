@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Der Löwe von Sparta</title>
+  <originaltitle>The 300 Spartans</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.600000</value>
+      <votes>6620</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.200000</value>
+      <votes>83</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Perserkönig Xerxes fällt in Griechenland ein. Er will das gesamte Land erobern um damit die Niederlage in der Schlacht von Marathon zu rächen. Der griechische Feldherr Themistokles bildet eine Allianz gegen die Perser und gibt Leonidas dem König von Sparta, das Kommando über die Streitkräfte. Der zieht mit seiner Leibgarde von nur 300 Mann in den Kampf.</plot>
+  <tagline />
+  <runtime>108</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/zHiZrkCBEQwMOKdUqU9tZV45hhM.jpg">https://image.tmdb.org/t/p/original/zHiZrkCBEQwMOKdUqU9tZV45hhM.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/8VpEjt2QIlvJ9lC06vvYPdaiqm.jpg">https://image.tmdb.org/t/p/original/8VpEjt2QIlvJ9lC06vvYPdaiqm.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/eCe3gUKPxZHVSjVd1dWtBOdqozG.jpg">https://image.tmdb.org/t/p/original/eCe3gUKPxZHVSjVd1dWtBOdqozG.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/k0qzXe6XkCzFTUrTd0F0Bjv5mAr.jpg">https://image.tmdb.org/t/p/original/k0qzXe6XkCzFTUrTd0F0Bjv5mAr.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/56iJMC7x5tLGLu5webnyMqrJJ5t.jpg">https://image.tmdb.org/t/p/original/56iJMC7x5tLGLu5webnyMqrJJ5t.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/1PQPIqjvJBCGMPcIcjjhyttWHkW.jpg">https://image.tmdb.org/t/p/original/1PQPIqjvJBCGMPcIcjjhyttWHkW.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/tX0gKCamLTczIjdrS6l4hT3owos.jpg">https://image.tmdb.org/t/p/original/tX0gKCamLTczIjdrS6l4hT3owos.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/fDds27MdmDY9ErX3kcuz7dYHedP.jpg">https://image.tmdb.org/t/p/original/fDds27MdmDY9ErX3kcuz7dYHedP.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/vsuuaBzGWRKFoRwJuBPCwM0ugea.jpg">https://image.tmdb.org/t/p/original/vsuuaBzGWRKFoRwJuBPCwM0ugea.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/j98tuT4oUq1CrQFnG8c6G7xR4b2.jpg">https://image.tmdb.org/t/p/original/j98tuT4oUq1CrQFnG8c6G7xR4b2.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/ledmFN5wQymsYb1RZ7BJajvqEHs.jpg">https://image.tmdb.org/t/p/original/ledmFN5wQymsYb1RZ7BJajvqEHs.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/kU1I4iE45Q5YAzZrk4o6C3nnSAe.jpg">https://image.tmdb.org/t/p/original/kU1I4iE45Q5YAzZrk4o6C3nnSAe.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/96iHEQd4ZeibtvZwsut92x69TgP.jpg">https://image.tmdb.org/t/p/original/96iHEQd4ZeibtvZwsut92x69TgP.jpg</thumb>
+  </fanart>
+  <mpaa>Rated 12</mpaa>
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0055719</id>
+  <uniqueid type="imdb" default="true">tt0055719</uniqueid>
+  <uniqueid type="tmdb">19972</uniqueid>
+  <genre>Action</genre>
+  <genre>Drama</genre>
+  <genre>Historie</genre>
+  <country>United States of America</country>
+  <credits>Remigio Del Grosso</credits>
+  <credits>Gian Paolo Callegari</credits>
+  <director>Rudolph Maté</director>
+  <premiered>1962-08-01</premiered>
+  <year>1962</year>
+  <status />
+  <code />
+  <aired />
+  <trailer>plugin://plugin.video.youtube/?action=play_video&amp;videoid=oRVE6o5Yz9Y</trailer>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>6530</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Richard Egan</name>
+    <role>King Leonidas</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/gGFqcXl4lSjnX1KsmzjInFEv5Eg.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ralph Richardson</name>
+    <role>Themistocles of Athens</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/rPGUnz38kKtFfYmmEqVAjqZPA10.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Diane Baker</name>
+    <role>Ellas</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/604pSqQ2EuieEv1P2BErJoCE5hJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Barry Coe</name>
+    <role>Phylon</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/uGJpcRxCWmx1WkngkBU5o1wBxOH.jpg</thumb>
+  </actor>
+  <actor>
+    <name>David Farrar</name>
+    <role>Xerxes</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/aVfrNDb7DKLGmYF01l6dHaPCdYw.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Donald Houston</name>
+    <role>Hydarnes</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/yKFK8f6BaewAWF5NuMwC8SPD0bl.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Anna Synodinou</name>
+    <role>Gorgo</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/ypZVbM67M7sK4j90UxtEaZGJlJF.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robert Brown</name>
+    <role>Pentheus</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/yord2Zv8DS5Ux2Hz1J5Rmm9rtoZ.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2021-01-31 12:22:10</dateadded>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

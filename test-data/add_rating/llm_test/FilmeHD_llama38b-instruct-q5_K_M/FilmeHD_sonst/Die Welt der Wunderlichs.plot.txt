@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:32:13 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Mimi has her hands full. Her son Felix is hyperactive, her ex-husband Johnny is a mess, her father is a chronic gambler. Then Felix signs her up for a Swiss casting show, because Mimi wanted to be a musician originally. So Mimi decides to head for Switzerland, since it could pay all their debts. But then the whole family wants to come...
+______
+
+TXT:
+für mimi, 34, läuft im moment alles schief: ihr achtjähriger, hyperaktiver sohn felix terrorisiert seine lehrerin und ihr manisch-depressiver vater walter tut alles, um aus der klinik geworfen zu werden, in der er untergebracht ist. ex-mann johnny vergnügt sich hingegen mit seinen weiblichen fans und will von seinen väterlichen pflichten nichts wissen. und dann ist da noch ihre schwester manuela, die vor lauter ehrgeiz nichts und niemanden außer sich selbst wahrnimmt. aber dann erhält mimi eine einladung zu einer castingshow. sie macht sich auf den weg nach zürich, wird jedoch von ihrer großfamilie begleitet.||
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.5000
+txt_year: 2016
+nfo_year: 2016
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland/Schweiz 2016
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany, switzerland

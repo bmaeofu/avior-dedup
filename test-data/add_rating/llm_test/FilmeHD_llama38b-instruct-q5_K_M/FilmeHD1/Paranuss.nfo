@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Paranuss</title>
+  <originaltitle>Paranuss</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>8.200000</value>
+      <votes>5</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>4.000000</value>
+      <votes>1</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Married for years, Sven has recently become distant in his relationship. Thomas knows the reason: his husband is having an affair. After all the recent sacrifices he has made for him, the betrayal is too great for Thomas. He wants to punish Sven as much as he cheats him, and he has a terrible weapon for that: the Brazil nut</plot>
+  <tagline />
+  <runtime>8</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="https://image.tmdb.org/t/p/w500/a8u8mMNO8H6FXGA0IaOjnBoVkql.jpg">https://image.tmdb.org/t/p/original/a8u8mMNO8H6FXGA0IaOjnBoVkql.jpg</thumb>
+  <fanart>
+    <thumb colors="" preview="https://image.tmdb.org/t/p/w780/1gbg4IxMao0NeFQV5IyC7CvhutE.jpg">https://image.tmdb.org/t/p/original/1gbg4IxMao0NeFQV5IyC7CvhutE.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>1274524</id>
+  <uniqueid type="imdb">tt28555761</uniqueid>
+  <uniqueid type="tmdb" default="true">1274524</uniqueid>
+  <genre>Drama</genre>
+  <genre>Komödie</genre>
+  <country>Germany</country>
+  <country>France</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Gabriel Kowak</credits>
+  <director>Lena Strohmaier</director>
+  <premiered>2024-04-14</premiered>
+  <year>2024</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Filmakademie Baden-Württemberg</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>510</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language>deu</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Andreas Nickl</name>
+    <role />
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/lv3Ckc7oImiYdigrg7Fv0Y0aK9s.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Stefan Mehren</name>
+    <role />
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/b8HbCD8GMQ4z7SLdXyi4DDqUhfo.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2024-04-17 18:31:02</dateadded>
+  <nfo_score>16.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+</movie>

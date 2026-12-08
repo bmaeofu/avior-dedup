@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Rosen und Reis</title>
+  <originaltitle>Rosen und Reis</originaltitle>
+  <ratings>
+    <rating name="themoviedb" max="10">
+      <value>5.500000</value>
+      <votes>2</votes>
+    </rating>
+    <rating name="imdb" max="10" default="true">
+      <value>5.600000</value>
+      <votes>15</votes>
+    </rating>
+  </ratings>
+  <userrating />
+  <top250 />
+  <outline />
+  <plot>Drei Paare. Zwei Hochzeiten. Zu viele Lügen. Einmal ist Maike  fremdgegangen, aber ihr Mann Sören kommt nicht darüber hinweg. Vielleicht hilft es, wenn er ebenso seitenspringt, schlägt Maike scheinbar großzügig vor. Sören kann sich fixer mit diesem Gedanken anfreunden, als ihr lieb ist, setzt ein Profil in einer Dating-App auf und versucht sich all seiner Verführerqualitäten zu entsinnen - ist schließlich schon eine Weile her. Doch das erste Rendezvous scheitert – dank Maikes ungefragter „Hilfe“. Aber Sören gibt nicht auf …</plot>
+  <tagline />
+  <runtime>90</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/fDVNL0ISNw4RFmXVNejFoxqOEK.jpg">https://image.tmdb.org/t/p/original/fDVNL0ISNw4RFmXVNejFoxqOEK.jpg</thumb>
+  <mpaa />
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/1EKv2LXejsLeHSw8XBhbe93d3Bd.jpg">https://image.tmdb.org/t/p/original/1EKv2LXejsLeHSw8XBhbe93d3Bd.jpg</thumb>
+  </fanart>
+  <playcount />
+  <lastplayed />
+  <id />
+  <uniqueid type="tmdb" default="true">1259114</uniqueid>
+  <uniqueid type="imdb">tt32485131</uniqueid>
+  <premiered>2026-05-20</premiered>
+  <year>2026</year>
+  <genre>Komödie</genre>
+  <genre>TV-Film</genre>
+  <country>Germany</country>
+  <credits>Robert Löhr</credits>
+  <director>Christine Rogoll</director>
+  <status />
+  <code />
+  <aired />
+  <studio>Polyphon</studio>
+  <trailer />
+  <fileinfo />
+  <actor>
+    <name>Anneke Kim Sarnau</name>
+    <role>Maike</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/oSn2pw3FFuBhI3twxJQ78aT19pR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Oliver Wnuk</name>
+    <role>Sören</role>
+    <order>1</order>
+    <thumb>http://image.tmdb.org/t/p/original/iwF8982OYywtcq7cIAMGEHmp1ka.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nikola Kastner</name>
+    <role>Inka</role>
+    <order>2</order>
+    <thumb>http://image.tmdb.org/t/p/original/dCr83Vi1QO5uezYlfmdlXkObY3b.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Marlene Morreis</name>
+    <role>Doris</role>
+    <order>3</order>
+    <thumb>http://image.tmdb.org/t/p/original/aiB6s9dVnfTPVas4fIt3nLyhht6.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Holger Stockhaus</name>
+    <role>Dirk</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/jccmWA9wUxpbohxUoIlJMKUkaE7.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Johannes Kienast</name>
+    <role>Nils</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/voQvuNxmjwYycdWn8yLwHTFoYIN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Victoria Trauttmansdorff</name>
+    <role>Renate</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/ouciPPM1VlqXJdpOZkx7cISmftp.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Omar El-Saeidi</name>
+    <role />
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/pS0rvIXRjXAISRBAvCORl2NuoAM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Kristina Pauls</name>
+    <role />
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/4JeXXEYk7XkliFXU4AjQcQcmbtv.jpg</thumb>
+  </actor>
+  <resume />
+  <dateadded />
+  <plot_sim_score>1.0000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <nfo_score>16.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>2</year_diff>
+  <nfo_score_plot_comp>1.0000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

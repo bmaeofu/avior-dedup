@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Lovers</title>
+  <originaltitle>Lovers</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.400000</value>
+      <votes>13</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>1.000000</value>
+      <votes>2</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Lavinia entdeckt, dass eine von Jakobs Dienstreisen so dienstlich nicht ist - ihr Ehemann betrügt sie. Als er nach Hause kommt, ist die Wohnung leer: Lavinia ist mit ihren beiden Töchtern ausgezogen und hat die Scheidung eingereicht.</plot>
+  <tagline />
+  <runtime>130</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/nF1OXfkCX3spTQuaZLGmSuWNMgt.jpg">http://image.tmdb.org/t/p/original/nF1OXfkCX3spTQuaZLGmSuWNMgt.jpg</thumb>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <genre>Drama</genre>
+  <uniqueid type="tmdb" default="true">150481</uniqueid>
+  <uniqueid type="imdb">tt0113713</uniqueid>
+  <country>Austria</country>
+  <credits>Ulrike Schwarzenberger</credits>
+  <director>Xaver Schwarzenberger</director>
+  <year>1995</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>h264</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>7859</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Michaela May</name>
+    <role>Lavinia Thurnau</role>
+    <order>0</order>
+    <thumb>http://image.tmdb.org/t/p/original/dFCn6vA0eNQ8b5y3fceS1k4gsnm.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Erwin Steinhauer</name>
+    <role>Jakob Thurnau</role>
+    <order>1</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Katrin Grumeth</name>
+    <role>Theres Thurnau</role>
+    <order>2</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Katharina Kantner</name>
+    <role>Kati Thurnau</role>
+    <order>3</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Judith Holzmeister</name>
+    <role>Lydika</role>
+    <order>4</order>
+    <thumb>http://image.tmdb.org/t/p/original/d6fChGZ0PHoubezxaL0yE435eUn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Wolfgang Gasser</name>
+    <role />
+    <order>5</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Bruno Maccallini</name>
+    <role />
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/nvr82TgOYkXTSSSsdr7XoJTcqE2.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Diego Wallraff</name>
+    <role>Diego Reintaler</role>
+    <order>7</order>
+    <thumb>http://image.tmdb.org/t/p/original/oI4G5rSSMuDExR7e2delUh8w5Ng.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Wolfgang Böck</name>
+    <role>Wirt</role>
+    <order>8</order>
+    <thumb>http://image.tmdb.org/t/p/original/ApTYucdkXbreSxoWGsHwesLlFK9.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nina Proll</name>
+    <role />
+    <order>9</order>
+    <thumb>http://image.tmdb.org/t/p/original/eQP4vr0Okc7EIK55iF1ACeMA3sD.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2013-04-05 18:37:03</dateadded>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <premiered>1995-01-01</premiered>
+  <plot_sim_score>0.9000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_score>15.50</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <nfo_score_plot_comp>0.9000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

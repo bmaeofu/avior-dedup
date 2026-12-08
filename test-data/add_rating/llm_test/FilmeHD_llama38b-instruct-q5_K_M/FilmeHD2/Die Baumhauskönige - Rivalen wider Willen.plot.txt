@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:00 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Kurz vor den Sommerferien: Ziggy und Bas sind beste Freunde. Ein letztes Mal wollen die beiden beim großen Abenteuercamp „Bouwdorp“ teilnehmen. Aus altem Holz, Paletten und Türen sollen hohe Türme gebaut werden und Ziggy und Bas sind die amtierenden Meister. Kein Wunder, dass sie auch dieses Jahr wieder auf den Titel der Baumhauskönige hoffen. Besonders weil sie nach den Ferien auf getrennte Schulen gehen werden, wollen sie in diesem Sommer gemeinsam den höchsten Turm von allen bauen. Aber im Camp läuft alles anders als geplant. Bas fängt an mit den coolen Jungs der Cola-Gang rumzuhängen und Ziggy muss mit seinem kleinen Bruder in die Mannschaft. Der gemeinsame Traum verwandelt sich schnell in eine ungeahnte Rivalität, an der ihre Freundschaft zu zerbrechen droht.
+______
+
+TXT:
+die sommerferien stehen vor der tür. ziggy und bas sind beste freunde und haben sich etwas ganz großes vorgenommen: bevor sie nach den ferien auf unterschiedliche schulen gehen, wollen sie noch ein letztes mal am großartigen abenteuercamp teilnehmen. ziel ist es, den höchsten turm aus altem holz, paletten und türen zu bauen. |die beiden sind die amtierenden meister, haben ihre konkurrenz bisher immer leicht abhängen können. kein wunder also, dass sie auch diesmal wieder auf den begehrten titel der baumhauskönige hoffen. |doch dann läuft im camp alles anders als geplant.|
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:17.0000
+txt_year: 2014
+nfo_year: 2014
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Rivalen wider Willen Kinderfilm Niederlande 2014
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:netherlands

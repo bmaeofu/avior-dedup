@@ -1,0 +1,23 @@
+Datum: 2026-10-13 23:34:43 Requested Deep Model: llama3:8b-instruct-q5_K_M Used Model: llama3:8b-instruct-q5_K_M
+#####
+NFO:
+Stan und Ollie verursachen in einem Hotel der gehobenen Klasse in ihrem Job als Diener (Hardy) und Portier (Laurel) eine Verwüstung. Sie entkleiden teilweise die blonde Sexbombe Jean Harlow und begleiten immer wieder einen gestopften Adligen in den leeren Aufzugschacht
+______
+
+TXT:
+mit einer unverkennbaren referenz an erich von stroheim treten hier stan und ollie als portiers in einem luxushotel auf. hier jedoch landen aristokraten unfreiwillig im fahrstuhlschacht.
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-10-13
+Score:15.6647
+txt_year: 1929
+nfo_year: 1929
+year_diff: 0.0
+file_type: log
+recognized_meta_line: Laurel & Hardy - Double Whoopee
+meta_line_present: True
+meta_line_contains_year: False
+recognized_txt_countries_canonical:united states of america

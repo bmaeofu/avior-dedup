@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Tag ohne Ende</title>
+  <originaltitle>Men in War</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>7.200000</value>
+      <votes>2806</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>6.800000</value>
+      <votes>45</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>Leutnant Benson führt eine kleine Patrouille in Korea. Benson ist menschlich, intelligent, mutig, ein wirklich guter Offizier. Dann taucht ein Jeep auf, mit dem brutalen, grinsenden Sergeant Montana als Fahrer; neben ihm sitzt ein schweigsamer, völlig weggetretener Oberst, den der Sergeant anzubeten scheint: Er steckt ihm die Zigaretten an, kümmert sich um sein Äußeres, verwöhnt ihn, passt auf ihn auf. Der Oberst verharrt den ganzen Film hindurch in seiner Lethargie, und so dreht sich der Film um die beiden anderen Charaktere, die beiden Soldatentypen, den intelligenten, gesetzten, logischen Leutnant und den instinktiveren, aber auch überlegeneren, weil mit der Gegend besser vertrauten Sergeant, der losballert, wenn sich nur ein Grashalm bewegt. Gefangene machen, davon will er nichts hören. Der Film endet nüchtern: Drei Überlebende, ringsherum Leichen und ein paar nutzlose Tapferkeitsorden.</plot>
+  <tagline>"One more step and I'll fill your guts with lead!"</tagline>
+  <runtime>101</runtime>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/vpnO7sveIKwFj2n7euuh4Nzlzwe.jpg">https://image.tmdb.org/t/p/original/vpnO7sveIKwFj2n7euuh4Nzlzwe.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/dvhuQmsl5RclJhiiVoYFPj6e3wX.jpg">https://image.tmdb.org/t/p/original/dvhuQmsl5RclJhiiVoYFPj6e3wX.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/ze3bdNQVVYtxCjqGgcFFzGqDugG.jpg">https://image.tmdb.org/t/p/original/ze3bdNQVVYtxCjqGgcFFzGqDugG.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/dG8H6scibRC67ylkgINQP8P6HJR.jpg">https://image.tmdb.org/t/p/original/dG8H6scibRC67ylkgINQP8P6HJR.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/k0R2KNdy22Ip1ynAOhLtFQixjzH.jpg">https://image.tmdb.org/t/p/original/k0R2KNdy22Ip1ynAOhLtFQixjzH.jpg</thumb>
+  <thumb aspect="poster" preview="https://image.tmdb.org/t/p/w500/xujSNuN89ERFEbezmXwvAAfo4mh.jpg">https://image.tmdb.org/t/p/original/xujSNuN89ERFEbezmXwvAAfo4mh.jpg</thumb>
+  <fanart>
+    <thumb preview="https://image.tmdb.org/t/p/w780/AmGOzezCk4mhnpdxxVhTQ7t1FNR.jpg">https://image.tmdb.org/t/p/original/AmGOzezCk4mhnpdxxVhTQ7t1FNR.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/3hEwqtqiXRkJnmHYIFEkADOM2b.jpg">https://image.tmdb.org/t/p/original/3hEwqtqiXRkJnmHYIFEkADOM2b.jpg</thumb>
+    <thumb preview="https://image.tmdb.org/t/p/w780/hfSTJTJTj6uYtECQTCOsNI0AMtx.jpg">https://image.tmdb.org/t/p/original/hfSTJTJTj6uYtECQTCOsNI0AMtx.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt0050699</id>
+  <uniqueid type="imdb" default="true">tt0050699</uniqueid>
+  <uniqueid type="tmdb">61370</uniqueid>
+  <genre>Action</genre>
+  <genre>Drama</genre>
+  <genre>Kriegsfilm</genre>
+  <country>United States of America</country>
+  <credits>Ben Maddow</credits>
+  <credits>Philip Yordan</credits>
+  <credits>Van Van Praag</credits>
+  <director>Anthony Mann</director>
+  <premiered>1957-06-07</premiered>
+  <year>1957</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Security Pictures</studio>
+  <trailer />
+  <actor>
+    <name>Robert Ryan</name>
+    <role>Lt. Benson</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/hQslaHI5bSdUHMnauG8JeiIPluz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Aldo Ray</name>
+    <role>Sgt. Montana</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/o6RY8jTW1ZQMkBP8WUCcHMfdNRc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robert Keith</name>
+    <role>The Colonel</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/2E4Ujpec5xMHetkfjErfuBvzJfO.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Phillip Pine</name>
+    <role>Sgt. Riordan</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/cka1xgxdjoe2Sd5wtdUyg9IxrDc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Nehemiah Persoff</name>
+    <role>Sfc. Lewis</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/k32WMgl0GncvKOwnVTEB6LIfmEv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vic Morrow</name>
+    <role>Cpl. Zwickley</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/duaATq73iRIdLrbE80fnAHPISsA.jpg</thumb>
+  </actor>
+  <actor>
+    <name>James Edwards</name>
+    <role>Sgt. Killian</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/dvCg5IIjWQpIFMY9l1KmsiLeoIx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>L.Q. Jones</name>
+    <role>Sgt. Davis</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/6zbn0kTkTGZ9aQLuHlnUGWJCSdq.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Scott Marlowe</name>
+    <role>Pvt. Meredith</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/bItG6NNOL8o4lXUDGzDXXZP95WR.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Adam Kennedy</name>
+    <role>Pvt. Maslow</role>
+    <order>9</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Race Gentry</name>
+    <role>Pvt. Haines</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/8DM7KGAHWm2lK79PoOU9tWskosc.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Walter Kelley</name>
+    <role>Pvt. Ackerman</role>
+    <order>11</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Anthony Ray</name>
+    <role>Pvt. Penelli</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/lkDo4vZJ5xsqfWMDVNkp369en1D.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Robert Normand</name>
+    <role>Pvt. Christensen</role>
+    <order>13</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Michael Miller</name>
+    <role>Pvt. Lynch</role>
+    <order>14</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Victor Sen Yung</name>
+    <role>North Korean Sniper Prisoner</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/cd5fo4S3orETgxDOIEXOTJARdN9.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2022-10-23 01:15:53</dateadded>
+  <nfo_updated>2026-10-13</nfo_updated>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-10-13</plot_sim_score_date>
+  <nfo_score>18.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>1</year_diff>
+  <nfo_score_plot_comp>0.8000</nfo_score_plot_comp>
+  <plot_sim_score_model>llama3:8b-instruct-q5_K_M</plot_sim_score_model>
+</movie>

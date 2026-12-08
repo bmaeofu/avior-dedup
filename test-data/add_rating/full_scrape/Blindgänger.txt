@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=03.06.2026 20:15:06
+Channel=arte HD (deu)
+
+[0]
+Id=61398
+Date=03.06.2026
+Time=20:15:00
+Duration=01:30:00
+Title=Blindgänger
+Info=Spielfilm Deutschland 2024
+Description=Der Fund einer Fliegerbombe aus dem Zweiten Weltkrieg im Hamburger Schanzenviertel führt nicht nur zu einer weitreichenden Evakuierung, sondern auch zu einem zwischenmenschlichen Ausnahmezustand. Während die einen mit lange verdrängten Ängsten konfrontiert werden, entwickeln sich inmitten des Chaos auch zarte Begegnungen und Nähe.|Tiefgründiges Drama von Kerstin Polte (2025).||[16:9] [SUB]   [PDC 03.06. 20:15]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={4978107A-FD7C-458E-A347-F0FBE09BE928}
+
+[Stats]
+Errors=0
+Size=6,20 GB (6653213216 bytes)
+Avr. Datarate=1,175 MB/s
+Device=Tvheadend:9983 20d48b009f 7
+
