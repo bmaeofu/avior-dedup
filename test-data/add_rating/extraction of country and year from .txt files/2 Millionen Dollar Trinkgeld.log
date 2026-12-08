@@ -1,0 +1,45 @@
+ServusTV HD Deutschland (AC3) 09.10.2018
+I:\Recording\2 Millionen Dollar Trinkgeld_2018-10-09-23-50-00-ServusTV HD Deutschland (AC3).ts
+Device: Digital Devices DVB-S/S2 Tuner 2 (2)
+EventID: 9173, PDC: 0x4D5FB
+Timer Name: 2 Millionen Dollar Trinkgeld
+Timer Start: 09.10.2018 23:50:00
+Timer Duration: 01:55:00 (115 min. incl. 10 min. lead time, 10 min. follow-up time)
+Timer Options: Teletext=0, DVB Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: None
+
+23:50:00 / 00:00:00 (~ 0,00 MB) Start Recording
+23:50:01 / 00:00:01 (~ 0,00 MB) All Beauty Must Die running | EventID: 9172 PDC: 0x4D58B
+23:50:02 / 00:00:01 (~ 0,24 MB) PID 4924: AC3 Audio 5.1, 48 khz, 384 kbps
+23:50:02 / 00:00:02 (~ 0,24 MB) 2 Millionen Dollar Trinkgeld not running | EventID: 9173 PDC: 0x4D5FB
+23:50:03 / 00:00:02 (~ 1,32 MB) PID 4920: H.264 Video, 16:9, 1920x1088, 25 fps
+23:59:38 / 00:09:38 (~ 536,26 MB) All Beauty Must Die running | EventID: 9172 PDC: 0x4D58B
+23:59:39 / 00:09:39 (~ 537,40 MB) 2 Millionen Dollar Trinkgeld starts in a few seconds | EventID: 9173 PDC: 0x4D5FB
+23:59:53 / 00:09:53 (~ 550,45 MB) 2 Millionen Dollar Trinkgeld running | EventID: 9173 PDC: 0x4D5FB
+23:59:54 / 00:09:54 (~ 550,86 MB) All Beauty Must Die not running | EventID: 9174 PDC: 0x55062
+01:08:43 / 01:18:43 (~ 5057,32 MB) Errors: 2
+01:25:00 / 01:35:00 (~ 6115,75 MB) 2 Millionen Dollar Trinkgeld running | EventID: 9173 PDC: 0x4D5FB
+01:25:01 / 01:35:01 (~ 6116,59 MB) All Beauty Must Die not running | EventID: 9174 PDC: 0x55062
+01:34:17 / 01:44:17 (~ 6688,45 MB) 2 Millionen Dollar Trinkgeld running | EventID: 9173 PDC: 0x4D5FB
+01:34:18 / 01:44:18 (~ 6689,15 MB) All Beauty Must Die starts in a few seconds | EventID: 9174 PDC: 0x55062
+01:34:34 / 01:44:34 (~ 6699,09 MB) All Beauty Must Die running | EventID: 9174 PDC: 0x55062
+01:34:35 / 01:44:34 (~ 6699,20 MB) Mare TV not running | EventID: 9175 PDC: 0x550C7
+01:45:01 / 01:55:00 (~ 7343,64 MB) Stop
+
+Average Data Rate: 1,064 MB/s
+Total Size: 7343,6 MB (7700359868 Bytes)
+Removed Filler Data: 423,1 MB (5,7%)
+
+
+Information from VDRAvior:
+Computer Name: VAVA
+
+Encoding Duration: 2h 57m 21s
+
+Start at: Sun Oct 14 19:36:46 CEST 2018
+End at: Sun Oct 14 22:34:08 CEST 2018
+
+Calling parameters were: 
+--format mkv --crop 0:0:0:0 --encoder x265 --encoder-profile main10 --encoder-preset medium --quality 20 --rate 25 --cfr --decomb --no-nlmeans --hqdn3d=ultralight --encopts rd=4:psy-rd=1.0:psy-rdoq=1.0::aq-mode=1:aq-strength=2 --aencoder copy:ac3 --audio-copy-mask ac3 --audio-fallback faac --ab 192 --arate Auto --verbose=1 
+No duration found with ffprobe!

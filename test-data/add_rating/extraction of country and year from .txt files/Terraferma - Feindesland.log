@@ -1,0 +1,32 @@
+BR Süd HD (AC3,deu) 04.09.2013
+
+H:\Recording\Terraferma - Feindesland - Terraferma FSK 12 Spielfilm Spielfilm Italien Fran_2013-09-04-23-25-51-BR Süd HD (AC3,deu).ts
+
+Device: Digital Devices DVB-S/S2 Tuner 1 (1)
+
+23:25:51 / 00:00:00 (~ 0,00 MB) Start
+23:25:52 / 00:00:01 (~ 0,04 MB) PID 5206: AC3 Audio Stereo, 48 khz, 448 kbps
+23:25:53 / 00:00:02 (~ 0,18 MB) PID 5201: H.264 Video, 16:9, 1280x720, 50 fps
+00:52:38 / 01:26:47 (~ 6733,91 MB) Stop
+
+Average Data Rate: 1,293 MB/s
+Total Size: 6733,9 MB (7061019244 Bytes)
+Removed Filler Data: 1138,4 MB (15,1%)
+
+avior-go info
+VDR-U - Saturday 2023-07-15 08:04:23 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Terraferma - Feindesland.mkv
+Recorded/Length: 86m/85m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\Terraferma - Feindesland.mkv
+Duration: 4m19.3326759s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\Terraferma - Feindesland.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD7\Terraferma - Feindesland.mkv

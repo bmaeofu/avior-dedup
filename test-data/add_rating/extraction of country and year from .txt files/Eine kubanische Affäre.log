@@ -1,0 +1,39 @@
+ZDF HD 16.12.2010
+
+Eine kubanische Affäre
+01:20..02:45
+
+Erotikkomödie BRA/2003
+
+Eine turbulente erotische Komödie über die schöne kubanische Varietétänzerin Dolores, die sich durch einen Besuch bei ihrer Tante in Brasilien dazu inspirieren lässt, ihren drögen Ehemann zu verlassen, um mit den Ersparnissen ihrer Tante ein Strandrestaurant in Kuba zu eröffnen. 
+Als sie aus Brasilien jedoch nur ein paar Damenschuhe erhält, erfährt Dolores viel zu spät, welches Vermögen in den Absätzen der guten Stücke versteckt war: Die Schuhe sind bereits weiterverkauft. 
+Brasilien, 2000
+
+01:15:02 Start
+01:15:04 Video: 16:9 / 1280x720 @0,5 MB
+01:15:04 Audio: AC3 2/0 / 448 kbps / 48 khz @0,5 MB
+02:54:59 Stop
+
+Total Size 9005,7 MB (9443162254 Bytes)
+
+avior-go info
+VDR-U - Monday 2023-07-10 00:09:18 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Eine kubanische AffÃ¤re.mkv
+Recorded/Length: -1m/-1m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\Eine kubanische AffÃ¤re.mkv
+Duration: 3m35.5950995s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\Eine kubanische AffÃ¤re.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD7\Eine kubanische AffÃ¤re.mkv
+Durations inconsistent!
+Audio: 5100.823
+Video: 5100.76
+Reclength: 5997

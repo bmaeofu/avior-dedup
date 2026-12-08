@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=09.12.2014 22:03:55
+Channel=ServusTV HD Deutschland (AC3)
+
+[0]
+Id=15901
+Date=09.12.2014
+Time=22:04:00
+Duration=02:21:00
+Title=Jenseits der Stille
+Info=
+Series=
+Description=Wie klingt Schnee, wenn er auf die Wiese fällt? Das Erraten von Geräuschen ist das Lieblingsspiel von Lara (als Kind Tatjana Trieb, später Sylvie Testud) und ihrem gehörlosen Vater Martin (Howie Seago). Lara ist die Einzige in ihrer Familie, die hören und sprechen kann. Schon von klein auf unterhält sie sich mit ihren Eltern in der Gebärdensprache und hilft ihnen als Übersetzerin in allen Lebenslagen. An einem Weihnachtsabend begegnet sie ihrer Tante Clarissa (Sibylle Canonica), die eine erfolgreiche Jazz-Musikerin ist. Von da an ist Lara Feuer und Flamme für die Musik, wodurch sie sich von ihrer Familie immer weiter distanziert...||Berührendes Drama der deutschen Regisseurin Caroline Link (Nirgendwo in Afrika), das durch seine behutsame Inszenierung und das zurückhaltende Spiel seiner Akteure besticht. Der Film wurde mehrfach mit dem Deutschen sowie Bayrischen Filmpreis ausgezeichnet und 1998 sogar für den Oscar nominiert!|Spielfilm, Deutschland 1996, R: Caroline Link D: Sylvie Testud, Tatjana Trieb, Sibylle Canonica, Howie Seago|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [eng]|[dolby digital 5.1] [deu]|[eAC-3] [deu]
+Charset=255
+Content=0
+MinimumAge=0
+TimerID={82AD88BF-EDE1-46E8-B140-4A60B072E304}
+
+[Stats]
+Errors=0
+Size=9,39 GB (10077581140 bytes)
+Avr. Datarate=1,060 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 2 (2)
+

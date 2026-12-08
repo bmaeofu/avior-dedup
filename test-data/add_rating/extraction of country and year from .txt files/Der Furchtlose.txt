@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=31.10.2023 16:40:50
+Channel=MDR Sachsen HD (AC3,deu)
+
+[0]
+Id=2603
+Date=31.10.2023
+Time=16:40:00
+Duration=01:20:00
+Title=Der Furchtlose
+Info=Spielfilm Tschechische Republik/Slowakei 1988
+Description=Der Holzfäller Ondra lebt mit seiner Familie in ärmlichen Verhältnissen. Eines Tages schickt ihn der Vater in die Welt, wo er das Fürchten lernen soll. Doch stattdessen findet er seine wunderschöne Prinzessin.||Eine Neuverfilmung des Märchens "Von einem, der auszog, das Fürchten zu lernen" mit opulenten Bildern und viel Atmosphäre.||[16:9] [SUB]   [PDC 31.10. 16:40]
+Charset=255
+Content=0
+MinimumAge=0
+TimerID={B207B484-09D5-40A6-8D40-8536760B8FF1}
+
+[Stats]
+Errors=0
+Size=6,64 GB (7125926056 bytes)
+Avr. Datarate=1,437 MB/s
+Device=Tvheadend:9983 20d48b009f 8
+

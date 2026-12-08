@@ -1,0 +1,23 @@
+Datum: 2026-05-30 23:38:12 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+Nach seiner Entlassung aus der Navy reist der junge Elvis (Gael Garcia Bernal) nach Corpus Christi, wo er dem ansässigen Pfarrer David Sandow (William Hurt) offenbart, er sei sein unehelicher Sohn aus einer Kurzbeziehung vor 20 Jahren. Doch in das Leben seines Vaters mit Ehefrau und zwei Bilderbuchkindern passt kein unehelicher Sohn. Sandows Angebot, sich zu einem Gespräch zu treffen, ignoriert Elvis. Stattdessen macht er dessen streng religiös erzogener 16-jähriger Tochter Twyla (Laura Harring) hinter seinem Rücken den Hof und entjungfert sie. Kurz wird Twylas Bruder ermordet und "The King" schafft sich als trauernder Freund Zugang zum Sandow-Haushalt. Sein Rachedurst ist noch nicht gestillt und ein Massaker biblischen Ausmaßes beginnt...
+______
+
+TXT:
+auf der suche nach zuwendung drängt sich ein junger latino in das leben seines ihm bisher unbekannten vaters und dessen mustergültiger familie. als sein vater, das geistliche oberhaupt einer frommen baptistengemeinde in texas, ablehnend auf die annäherungsversuche des verdrängten sprösslings reagiert, bereitet er die bühne für eine tragödie biblischen ausmaßes. prominent besetztes generationendrama über schuld und sühne, gewalt und leidenschaft.
+#####
+
+End of Plot
+
+similarity_score:
+explanation:LLM skipped: nfo_score 5.5 < llm_candidate_min_score 6.0
+Score:5.5000
+txt_year: 2005
+nfo_year: 2006
+year_diff: 1.0
+file_type: log
+recognized_meta_line: GB / USA, 2005
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:united kingdom, united states of america

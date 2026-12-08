@@ -1,0 +1,49 @@
+Einsfestival HD (AC3,deu) 09.04.2018
+I:\Recording\Insider_2018-04-09-01-13-00-Einsfestival HD (AC3,deu).ts
+Device: Digital Devices DVB-S/S2 Tuner 2 (2)
+EventID: 40712, PDC: 0x4A04F
+Timer Name: Insider - (The Insider) - Spielfilm USA 1999
+Timer Start: 09.04.2018 01:13:00
+Timer Duration: 02:32:00 (152 min. incl. 2 min. lead time, 0 min. follow-up time)
+Timer Options: Teletext=0, DVB Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Webinterface
+Monitoring Mode: Start/stop by running status
+
+01:13:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+01:13:02 / 00:00:01 (~ 0,00 MB) Tatort: Unter Kriegern running | EventID: 40704 PDC: 0x425ED
+01:13:02 / 00:00:01 (~ 0,00 MB) Insider not running | EventID: 40712 PDC: 0x4A04F
+01:13:28 / 00:00:27 (~ 0,00 MB) Tatort: Unter Kriegern not running | EventID: 40704 PDC: 0x425ED
+01:13:28 / 00:00:27 (~ 0,00 MB) Insider starts in a few seconds | EventID: 40712 PDC: 0x4A04F
+01:14:47 / 00:01:46 (~ 0,00 MB) Insider running | EventID: 40712 PDC: 0x4A04F
+
+01:14:47 / 00:00:00 (~ 0,00 MB) Start Recording
+01:14:47 / 00:00:00 (~ 0,00 MB) Zimmer frei! - Jan Böhmermann not running | EventID: 40713 PDC: 0x4A0ED
+01:14:48 / 00:00:00 (~ 0,08 MB) PID 5411: H.264 Video, 16:9, 1280x720, 50 fps
+01:14:48 / 00:00:00 (~ 0,08 MB) PID 5416: AC3 Audio Stereo, 48 khz, 448 kbps
+01:14:51 / 00:00:04 (~ 0,51 MB) PID 5416: AC3 Audio 5.1, 48 khz, 448 kbps
+03:43:15 / 02:28:28 (~ 6334,29 MB) Insider not running | EventID: 40712 PDC: 0x4A04F
+03:43:16 / 02:28:28 (~ 6334,29 MB) Zimmer frei! - Jan Böhmermann starts in a few seconds | EventID: 40713 PDC: 0x4A0ED
+03:43:16 / 02:28:29 (~ 6334,41 MB) Stop
+
+Average Data Rate: 0,711 MB/s
+Total Size: 6334,4 MB (6642111252 Bytes)
+Removed Filler Data: 6186,3 MB (51,6%)
+
+
+avior-go info
+VDR-U - Friday 2023-06-23 01:24:35 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD_sonst\Insider - (The Insider) -.mkv
+Recorded/Length: 148m/150m
+Audio: MULTI_PROBABLY
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD_sonst\Insider - (The Insider).mkv
+Duration: 6m39.0831339s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD_sonst\Insider - (The Insider) -.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=5.1 -b:a 320k \\UMS\media\re_encode\FilmeHD_sonst\Insider - (The Insider).mkv

@@ -1,0 +1,52 @@
+ServusTV HD Deutschland (AC3) 25.11.2020
+\\UMS\wd_usb_8tb\Recording\Alles muss raus_2020-11-25-00-39-01-ServusTV HD Deutschland (AC3).ts
+Device: DVBViewer Media Server (VDR-M) 2
+EventID: 33043, PDC: 0xCD82C
+Timer Name: Alles muss raus
+Timer Start: 25.11.2020 00:39:00
+Timer Duration: 01:44:00 (104 min. incl. 5 min. lead time, 10 min. follow-up time)
+Timer Options: Teletext=0, DVB Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+00:39:01 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+00:39:02 / 00:00:01 (~ 0,00 MB) Alles muss raus not running | EventID: 33043 PDC: 0xCD82C
+00:39:02 / 00:00:01 (~ 0,00 MB) Der Gefangene von Alcatraz running | EventID: 33042 PDC: 0xC5D85
+00:43:51 / 00:04:49 (~ 0,00 MB) Der Gefangene von Alcatraz running | EventID: 33042 PDC: 0xC5D85
+00:43:51 / 00:04:50 (~ 0,00 MB) Alles muss raus starts in a few seconds | EventID: 33043 PDC: 0xCD82C
+00:44:06 / 00:05:05 (~ 0,00 MB) Alles muss raus running | EventID: 33043 PDC: 0xCD82C
+
+00:44:06 / 00:00:00 (~ 0,00 MB) Start Recording
+00:44:07 / 00:00:01 (~ 0,00 MB) Der Gefangene von Alcatraz not running | EventID: 33044 PDC: 0xCD88D
+00:44:08 / 00:00:02 (~ 0,06 MB) PID 4920: H.264 Video, 16:9, 1920x1080, 25 fps
+00:44:08 / 00:00:02 (~ 0,06 MB) PID 4924: AC3 Audio 5.1, 48 khz, 384 kbps
+02:08:00 / 01:23:54 (~ 4280,57 MB) Der Gefangene von Alcatraz not running | EventID: 33044 PDC: 0xCD88D
+02:08:01 / 01:23:55 (~ 4280,57 MB) Alles muss raus running | EventID: 33043 PDC: 0xCD82C
+02:10:01 / 01:25:55 (~ 4387,75 MB) Alles muss raus running | EventID: 33043 PDC: 0xCD82C
+02:10:02 / 01:25:56 (~ 4388,52 MB) Der Gefangene von Alcatraz not running | EventID: 33044 PDC: 0xCD88D
+02:13:13 / 01:29:07 (~ 4542,33 MB) Alles muss raus running | EventID: 33043 PDC: 0xCD82C
+02:13:14 / 01:29:08 (~ 4542,33 MB) Der Gefangene von Alcatraz starts in a few seconds | EventID: 33044 PDC: 0xCD88D
+02:13:27 / 01:29:21 (~ 4551,61 MB) Der Gefangene von Alcatraz running | EventID: 33044 PDC: 0xCD88D
+02:13:28 / 01:29:22 (~ 4551,61 MB) BilderWelten not running | EventID: 33045 PDC: 0xCD923
+02:13:29 / 01:29:23 (~ 4552,96 MB) Stop
+
+Average Data Rate: 0,849 MB/s
+Total Size: 4553,0 MB (4774129340 Bytes)
+Removed Filler Data: 1482,9 MB (25,7%)
+
+Phoenix - Wednesday 2020-11-25 02:39:27 +0100 CET 
+
+OriginalPath: \\UMS\wd_usb_8tb\Recording\Alles muss raus_2020-11-25-00-39-01-ServusTV HD Deutschland (AC3).ts
+Recorded/Length: 89m/89m
+Audio: MULTI
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:89m / l:89m (d:0% / t:25%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Encoder Info:
+OutputPath: \\UMS\media\transcoded\HD1080\Alles muss raus.mkv
+Duration: 17m40.5627691s
+Parameters: -n -i \\UMS\wd_usb_8tb\Recording\Alles muss raus_2020-11-25-00-39-01-ServusTV HD Deutschland (AC3).ts -c:v hevc_nvenc -vf yadif=0:-1:0 -level 4.1 -rc vbr_hq -qmin 16 -qmax 23 -rc-lookahead 32 -tier main -acodec copy \\UMS\media\transcoded\HD1080\Alles muss raus.mkv

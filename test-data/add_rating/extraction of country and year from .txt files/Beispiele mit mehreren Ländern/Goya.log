@@ -1,0 +1,49 @@
+rbb Berlin HD (AC3,deu) 18.12.2020
+\\UMS\wd_usb_8tb\Recording\Goya_2020-12-18-03-05-01-rbb Berlin HD (AC3,deu).ts
+Device: DVBViewer Media Server (VDR-M) 5
+EventID: 1362, PDC: 0x960CA
+Timer Name: Goya - Spielfilm DDR/UdSSR 1971
+Timer Start: 18.12.2020 03:05:00
+Timer Duration: 02:13:00 (133 min. incl. 5 min. lead time, 0 min. follow-up time)
+Timer Options: Teletext=0, DVB Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+03:05:01 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+03:05:01 / 00:00:00 (~ 0,00 MB) Geschlossene Gesellschaft running | EventID: 1361 PDC: 0x96059
+03:05:01 / 00:00:00 (~ 0,00 MB) Goya not running | EventID: 1362 PDC: 0x960CA
+03:12:55 / 00:07:54 (~ 0,00 MB) Geschlossene Gesellschaft not running | EventID: 1361 PDC: 0x96059
+03:12:55 / 00:07:54 (~ 0,00 MB) Goya starts in a few seconds | EventID: 1362 PDC: 0x960CA
+03:13:01 / 00:07:59 (~ 0,00 MB) Goya running | EventID: 1362 PDC: 0x960CA
+
+03:13:01 / 00:00:00 (~ 0,00 MB) Start Recording
+03:13:01 / 00:00:00 (~ 0,00 MB) Berlin erwacht - Winter not running | EventID: 1363 PDC: 0x96152
+03:13:03 / 00:00:02 (~ 0,40 MB) PID 5311: H.264 Video, 16:9, 1280x720, 50 fps
+03:13:03 / 00:00:02 (~ 0,40 MB) PID 5316: AC3 Audio Stereo, 48 khz, 384 kbps
+04:09:46 / 00:56:45 (~ 5063,75 MB) Errors: 2
+05:21:34 / 02:08:33 (~ 12195,08 MB) Goya not running | EventID: 1362 PDC: 0x960CA
+05:21:34 / 02:08:33 (~ 12195,08 MB) Berlin erwacht - Winter starts in a few seconds | EventID: 1363 PDC: 0x96152
+05:21:35 / 02:08:34 (~ 12195,39 MB) Stop
+
+Average Data Rate: 1,581 MB/s
+Total Size: 12195,4 MB (12787792336 Bytes)
+Removed Filler Data: 23,5 MB (0,2%)
+
+
+avior-go info
+VDR-U - Thursday 2023-07-06 11:09:14 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD2\Goya.mkv
+Recorded/Length: 128m/128m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD2\Goya.mkv
+Duration: 5m33.4856059s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD2\Goya.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD2\Goya.mkv

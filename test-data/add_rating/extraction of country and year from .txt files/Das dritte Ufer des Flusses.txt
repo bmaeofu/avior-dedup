@@ -1,0 +1,28 @@
+[General]
+Version=1.1
+
+[Media]
+Created=19.04.2016 00:34:14
+Channel=ZDF HD (AC3,ger)
+
+[0]
+Id=9800
+Date=19.04.2016
+Time=00:35:00
+Duration=01:25:00
+Title=Das dritte Ufer des Flusses
+Info=In der Reihe "Die Welt aus erster Hand - Vier internationale
+Series=
+Description=Familiendrama, Argentinien 2014|Nicolas ist 17 und lebt in einer Kleinstadt in der argentinischen Provinz Entre Rios. Sein Vater Jorge, ein anerkannter Arzt in der Stadt, führt ein Doppelleben.|Eines mit seiner offiziellen Familie und eines mit einer anderen Frau, mit der er drei Kinder hat, die er nicht anerkennt. Nicolas ist der Älteste der drei. Nur sechs Häuserblocks trennen die Familien, aber Nicolas hat zur offiziellen Familie keinen Zutritt.|Darsteller:|Nicolas - Alian Devetac|Jorge - Daniel Veronese|Nilda - Gaby Ferrero|Andrea - Irina Wetzel|Esteban - Tomas Omacini|und andere|Regie: Celina Murga|Buch/Autor: Celina Murga, Gabriel Medina|Kamera: Diego Poleri|HD-Produktion|Altersfreigabe: 12|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 2.0] [deu]|[DVB subtitles] [deu]|PDC: 19.04. 00:30 (630814)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={DC1FA67C-4309-44E8-82D7-D0D32986ADEC}
+
+[Stats]
+Errors=0
+Size=7,50 GB (8054546040 bytes)
+Avr. Datarate=1,532 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+
+ 

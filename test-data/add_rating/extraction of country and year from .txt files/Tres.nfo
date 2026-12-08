@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>3</title>
+    <originaltitle>3</originaltitle>
+    <ratings>
+        <rating name="themoviedb" max="10">
+            <value>5.100000</value>
+            <votes>16</votes>
+        </rating>
+        <rating name="imdb" max="10" default="true">
+            <value>6.000000</value>
+            <votes>129</votes>
+        </rating>
+    </ratings>
+    <userrating />
+    <top250 />
+    <outline />
+    <plot>Dissatisfied with his new life (and wife), a man tries to insinuate himself back into the home of the ex-wife and daughter he left ten years before.</plot>
+    <tagline />
+    <runtime>119</runtime>
+    <thumb />
+    <mpaa />
+    <playcount />
+    <lastplayed />
+    <id />
+    <uniqueid type="tmdb" default="true">126267</uniqueid>
+    <uniqueid type="imdb">tt2379653</uniqueid>
+    <premiered>2012-04-20</premiered>
+    <year>2012</year>
+    <genre>Komödie</genre>
+    <genre>Drama</genre>
+    <country>Argentina</country>
+    <country>Chile</country>
+    <country>Germany</country>
+    <country>Uruguay</country>
+    <credits>Gonzalo Delgado</credits>
+    <credits>Pablo Stoll</credits>
+    <director>Pablo Stoll</director>
+    <status />
+    <code />
+    <aired />
+    <studio>Control Z Films</studio>
+    <trailer />
+    <fileinfo />
+    <actor>
+        <name>Sara Bessio</name>
+        <role>Graciela</role>
+        <order>0</order>
+        <thumb>http://image.tmdb.org/t/p/original/s2VCJwMqLthPg0BkOHtWf5PfGle.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Humberto De Vargas</name>
+        <role>Rodolfo</role>
+        <order>1</order>
+        <thumb>http://image.tmdb.org/t/p/original/8J6lSswjk53cDFyM0LBQv5GIKAd.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Anaclara Ferreyra Palfy</name>
+        <role>Ana</role>
+        <order>2</order>
+        <thumb>http://image.tmdb.org/t/p/original/wqcXz7KPNyLzWKayFSdN4R02sNM.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Néstor Guzzini</name>
+        <role>Dustin</role>
+        <order>3</order>
+        <thumb>http://image.tmdb.org/t/p/original/sIxuUnMnHGG0Z0ohQYfF3AmI7nw.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Matías Ganz</name>
+        <role>Matías</role>
+        <order>4</order>
+    </actor>
+    <actor>
+        <name>Carolina Centurión</name>
+        <role>Mica</role>
+        <order>5</order>
+    </actor>
+    <actor>
+        <name>Inés Bortagaray</name>
+        <role>Profesora</role>
+        <order>6</order>
+        <thumb>http://image.tmdb.org/t/p/original/uubBUOQK4HFUtiDsCPUkeOATEdZ.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Santiago Pedrero</name>
+        <role>Víctor</role>
+        <order>7</order>
+        <thumb>http://image.tmdb.org/t/p/original/iHgwHfuW0ohrxn8k5ZD9zG2vLL0.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Fabián Arenillas</name>
+        <role>Médico</role>
+        <order>8</order>
+        <thumb>http://image.tmdb.org/t/p/original/cc4sLjGi1gCp5uhJjtiPpNYXBtr.jpg</thumb>
+    </actor>
+    <resume />
+    <dateadded />
+    <plot_sim_score />
+    <plot_sim_score_date />
+    <nfo_updated>2026-05-31</nfo_updated>
+</movie>

@@ -1,0 +1,28 @@
+[General]
+Version=1.1
+
+[Media]
+Created=03.05.2018 23:45:19
+Channel=3sat HD (AC3,ger)
+
+[0]
+Id=40752
+Date=03.05.2018
+Time=23:44:00
+Duration=01:31:00
+Title=Requiem für Frau J.
+Info=Spielfilm, Serbien/Bulgarien/Mazedonien/Russland/
+Series=
+Description=Gesellschaftsdrama, Bulgarien / Mazedonien / Frankreich / Russland 2017|Jelena plant, sich am Todestag ihres Mannes zu erschießen. Ohne Wissen ihrer Großfamilie trifft sie die letzten Vorbereitungen. Doch ihr Vorhaben wird von vielen Seiten behindert.|Dazu gehören gleichgültige Mitmenschen, faule Bürokraten und ein schlitzohriger Grabsteinverkäufer. - Die serbische Tragikomödie voller Empathie und schwarzem Humor gewann beim Wiesbadener "goEast"-Festival 2017 den Hauptpreis für den besten Film.|Darsteller:|Gospodja J. - Mirjana Karanovic|Ana - Jovana Gavrilovic|Koviljka - Danica Nedeljkovic|Milance - Vucic Perovic|Desanka - Mira Banjac|u. a.|Regie: Bojan Vuletic|HD-Produktion|Altersfreigabe: 12|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 2.0] [deu]|PDC: 03.05. 23:45 (110061)
+Charset=255
+Content=32
+MinimumAge=0
+TimerID={0386ADE8-1FEF-40D0-9188-B16D2B6E7D15}
+
+[Stats]
+Errors=0
+Size=7,59 GB (8147625028 bytes)
+Avr. Datarate=1,436 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 2 (2)
+
+ 

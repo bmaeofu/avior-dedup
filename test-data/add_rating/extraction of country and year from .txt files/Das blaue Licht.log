@@ -1,0 +1,56 @@
+MDR Sachsen HD (AC3,deu) 30/06/2024
+\\192.168.178.75\recording_pool\recording\Das blaue Licht_2024-06-30-13-48-00-MDR Sachsen HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 6
+EventID: 15173, PDC: 0xF3372
+Timer Name: Das blaue Licht - Spielfilm /DDR 1976
+Timer Start: 30/06/2024 13:48:00
+Timer Duration: 01:24:00 (84 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Search:Regex Fernsehfilm|Spielfilm|Liebesfilm|Thriller|Liebes
+Monitoring Mode: Start/stop by running status
+
+13:48:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+13:48:00 / 00:00:00 (~ 0,00 MB) MDR aktuell not running | EventID: 15172 PDC: 0xF3370
+13:48:00 / 00:00:00 (~ 0,00 MB) Riverboat - Klassiker running | EventID: 15778 PDC: 0xF32F2
+13:49:33 / 00:01:33 (~ 0,00 MB) MDR aktuell running | EventID: 15172 PDC: 0xF3370
+13:49:34 / 00:01:33 (~ 0,00 MB) Das blaue Licht not running | EventID: 15173 PDC: 0xF3372
+13:51:09 / 00:03:09 (~ 0,00 MB) MDR aktuell not running | EventID: 15172 PDC: 0xF3370
+13:51:09 / 00:03:09 (~ 0,00 MB) Das blaue Licht starts in a few seconds | EventID: 15173 PDC: 0xF3372
+13:51:45 / 00:03:44 (~ 0,00 MB) Das blaue Licht running | EventID: 15173 PDC: 0xF3372
+
+13:51:45 / 00:00:00 (~ 0,00 MB) Start Recording
+13:51:45 / 00:00:00 (~ 0,00 MB) Sport im Osten not running | EventID: 15174 PDC: 0xF33CA
+13:51:46 / 00:00:01 (~ 1,46 MB) PID 5331: H.264 Video, 16:9, 1280x720, 50 fps
+13:51:46 / 00:00:01 (~ 1,46 MB) PID 5336: AC3 Audio Stereo, 48 khz, 448 kbps
+15:09:47 / 01:18:01 (~ 7160,59 MB) Das blaue Licht not running | EventID: 15173 PDC: 0xF3372
+15:09:47 / 01:18:02 (~ 7160,59 MB) Sport im Osten starts in a few seconds | EventID: 15174 PDC: 0xF33CA
+15:09:47 / 01:18:02 (~ 7161,67 MB) Stop
+
+Average Data Rate: 1,530 MB/s
+Total Size: 7161,7 MB (7509554156 Bytes)
+
+avior-go info
+VDR-U - Sunday 2024-06-30 15:21:26 +0200 CEST 
+
+OriginalPath: \\192.168.178.75\recording_pool\recording\Das blaue Licht_2024-06-30-13-48-00-MDR Sachsen HD (AC3,deu).ts
+Recorded/Length: 78m/80m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+ErrorSkipModule: noch nicht - ok
+MaxSizeModule: noch nicht - ok
+LengthModule: noch nicht - ok: r:78m / l:80m (d:3% / t:20%)
+
+Dupe Module Results:
+DupPath: \\192.168.178.75\media\transcoded\HD720\Das blaue Licht.mkv
+DuplicateLengthCheckModule: noch nicht - ok (n:78m/d:59m) with diff: -32%, t:3%
+AudioModule: noch nicht - no action: n:STEREO vs n:MULTI_MAYBE
+ResolutionModule: noch nicht - resolution is the same
+LogMatchModule: allow replacement - include match (mode include): -af aformat=channel_layouts=5.1
+
+Encoder Info:
+OutputPath: \\192.168.178.75\media\transcoded\HD720\Das blaue Licht.mkv
+Duration: 6m49.9493623s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\192.168.178.75\recording_pool\recording\Das blaue Licht_2024-06-30-13-48-00-MDR Sachsen HD (AC3,deu).ts -map 0 -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\192.168.178.75\media\transcoded\HD720\Das blaue Licht.mkv

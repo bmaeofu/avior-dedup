@@ -1,0 +1,37 @@
+ZDF HD 12.08.2011
+
+High Heels - Die Waffen einer Frau Drama E/F 1991
+00:15..02:00
+
+Die Sängerin Becky kehrt nach fünfzehn Jahren nach Madrid zu ihrer Tochter Rebeca zurück, die mittlerweile deren ehemaligen Liebhaber geheiratet hat. Als dieser ermordet wird, fällt der Verdacht auf Rebeca. Doch Untersuchungsrichter Domínguez, der an Rebeca mehr als berufliches Interesse hat, verdächtigt die Mutter. 
+Grelle Mischung aus Familiendrama, Kriminalfilm und Satire von Regie-Exzentriker Pedro Almodovar mit Seitenhieben auf das Showbusiness, die Medien und die Psychoanalyse. 
+E / F, 1991
+
+00:10:00 Start
+00:10:03 Video: 16:9 / 1280x720 @0,5 MB
+00:10:03 Audio: AC3 2/0 / 448 kbps / 48 khz @0,5 MB
+02:09:59 Stop
+
+Total Size 10809,1 MB (11334134910 Bytes)
+
+avior-go info
+VDR-U - Monday 2023-07-10 09:02:31 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\High Heels - Die Waffen einer Frau Drama EF.mkv
+Recorded/Length: -1m/-1m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\High Heels - Die Waffen einer Frau.mkv
+Duration: 7m30.56122s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\High Heels - Die Waffen einer Frau Drama EF.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD7\High Heels - Die Waffen einer Frau.mkv
+Durations inconsistent!
+Audio: 6387.212
+Video: 6387.0
+Reclength: 7199

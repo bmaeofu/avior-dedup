@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=17.12.2014 23:21:31
+Channel=BR Süd HD (AC3,deu)
+
+[0]
+Id=24672
+Date=17.12.2014
+Time=23:15:00
+Duration=01:25:00
+Title=Requiem für Dominic
+Info=25 JAHRE FALL DES EISERNEN VORHANGS - Spielfilm Österreich 1990
+Series=
+Description=Als er erfährt, dass sein Jugendfreund Dominic während der Revolutionswirren verletzt wurde, kehrt Paul zurück in seine rumänische Heimat. Vor Ort erzählt man ihm, dass sein Freund als Kriegsverbrecher gilt und angeblich 80 Unschuldige getötet hat. Doch Paul glaubt an eine andere Wahrheit.|[16:9] [H.264] [HD]|[stereo] [deu]|[Dolby Digital 2.0] [deu]|[stereo] [deu]|[DVB subtitles] [deu]|PDC: 17.12. 23:14 (583118)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={A8CBD92C-005B-40A5-94F8-875BC7F96128}
+
+[Stats]
+Errors=0
+Size=6,98 GB (7491013220 bytes)
+Avr. Datarate=1,393 MB/s
+Device=TeVii DVB-S/S2 Receiver (3)
+

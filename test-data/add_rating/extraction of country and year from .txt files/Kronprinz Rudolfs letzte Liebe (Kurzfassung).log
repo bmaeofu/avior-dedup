@@ -1,0 +1,32 @@
+BR Süd HD (AC3,deu) 23.06.2013
+
+I:\Recording\Kronprinz Rudolfs letzte Liebe - Kronprinz Rudolfs letzte Liebe Spielfilm Österreic_2013-06-23-01-50-12-BR Süd HD (AC3,deu).ts
+
+Device: Digital Devices DVB-S/S2 Tuner 1 (1)
+
+01:50:12 / 00:00:00 (~ 0,00 MB) Start
+01:50:14 / 00:00:01 (~ 1,82 MB) PID 5201: H.264 Video, 16:9, 1280x720, 50 fps
+01:50:14 / 00:00:01 (~ 1,82 MB) PID 5206: AC3 Audio Stereo, 48 khz, 448 kbps
+03:33:34 / 01:43:22 (~ 9521,25 MB) Stop
+
+Average Data Rate: 1,535 MB/s
+Total Size: 9521,2 MB (9983750528 Bytes)
+Removed Filler Data: 43,3 MB (0,5%)
+
+avior-go info
+VDR-U - Thursday 2023-07-13 19:40:53 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Kronprinz Rudolfs letzte Liebe - Kronprinz Rudolfs letzte Liebe.mkv
+Recorded/Length: 103m/105m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\Kronprinz Rudolfs letzte Liebe - Kronprinz Rudolfs letzte Liebe.mkv
+Duration: 7m2.5770609s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\Kronprinz Rudolfs letzte Liebe - Kronprinz Rudolfs letzte Liebe.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD7\Kronprinz Rudolfs letzte Liebe - Kronprinz Rudolfs letzte Liebe.mkv

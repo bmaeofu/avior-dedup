@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=24.01.2016 01:05:29
+Channel=BR Süd HD (AC3,deu)
+
+[0]
+Id=39148
+Date=24.01.2016
+Time=01:05:00
+Duration=01:25:00
+Title=Das große Geheimnis
+Info=Spielfilm NL/B/LUX 2014 (Secrets of War) - ZUM HOLOCAUST-GEDENKTAG
+Series=
+Description=Die Niederlande, 1943: Tuur und Lambert sind beste Freunde. Daran ändert sich zunächst wenig, als ihr Heimatdorf während des Zweiten Weltkriegs von den Deutschen besetzt wird. Eines Tages kommt die junge Maartje in die Schulklasse der beiden. Tuur und Maartje freunden sich an, und das Mädchen vertraut dem Jungen ein großes Geheimnis an. Der eifersüchtige Lambert, dessen Familie mit den Nazis zusammenarbeitet, trifft eine folgenschwere Entscheidung.|[16:9] [H.264] [HD]|[stereo] [deu]|[Dolby Digital 2.0] [deu]|[stereo] [deu]|[Teletext subtitles] [deu]|[DVB subtitles] [deu]|PDC: 24.01. 01:10 (788554)
+Charset=255
+Content=0
+MinimumAge=0
+TimerID={30BC083C-B3B1-44EE-81BB-E848B35CB404}
+
+[Stats]
+Errors=0
+Size=3,82 GB (4096693900 bytes)
+Avr. Datarate=0,736 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 2 (2)
+

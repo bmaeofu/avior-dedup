@@ -1,0 +1,42 @@
+ZDF HD (AC3,ger) 01.06.2014
+
+I:\Recording\Fast & Furious - Neues Modell. Originalteile. - Actionfilm USA 2009_2014-06-01-00-41-40-ZDF HD (AC3,ger).ts
+
+Device: Digital Devices DVB-S/S2 Tuner 1 (1)
+
+00:41:40 / 00:00:00 (~ 0,00 MB) Start
+00:41:41 / 00:00:00 (~ 1,07 MB) PID 6110: H.264 Video, 16:9, 1280x720, 50 fps
+00:41:41 / 00:00:00 (~ 1,07 MB) PID 6122: AC3 Audio Stereo, 48 khz, 448 kbps
+00:41:49 / 00:00:08 (~ 12,75 MB) Errors: 1
+00:41:49 / 00:00:08 (~ 12,75 MB) PID 6122: AC3 Audio 5.1, 48 khz, 448 kbps
+01:17:22 / 00:35:41 (~ 3380,34 MB) Errors: 1
+02:17:07 / 01:35:26 (~ 9047,00 MB) PID 6122: AC3 Audio Stereo, 48 khz, 448 kbps
+02:17:37 / 01:35:57 (~ 9094,32 MB) Stop
+
+Average Data Rate: 1,580 MB/s
+Total Size: 9094,3 MB (9536089628 Bytes)
+Removed Filler Data: 117,3 MB (1,3%)
+ 
+Coded by: VDR - VDR$ 
+Denoise:--denoise="1:3:2:4" 
+HD CRF:23 
+Coded from:01.06.2014 -  4:27:02 
+Coded To:01.06.2014 -  5:32:55 
+
+avior-go info
+VDR-U - Sunday 2023-07-16 22:51:15 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Fast & Furious - Neues Modell. Originalteile.mkv
+Recorded/Length: 95m/95m
+Audio: MULTI_PROBABLY
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\Fast & Furious - Neues Modell. Originalteile..mkv
+Duration: 6m52.6549539s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\Fast & Furious - Neues Modell. Originalteile.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=5.1 -b:a 320k \\UMS\media\re_encode\FilmeHD7\Fast & Furious - Neues Modell. Originalteile..mkv

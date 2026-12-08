@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=24.06.2022 02:02:01
+Channel=ServusTV HD Deutschland (AC3)
+
+[0]
+Id=51066
+Date=24.06.2022
+Time=02:04:00
+Duration=01:57:00
+Title=Match Point
+Info=
+Description=Der aus einfachen Verhältnissen stammende Chris Wilton (Jonathan Rhys Meyers) kommt nach London, um in einem exklusiven Club als Tennislehrer zu arbeiten. Dort freundet er sich mit dem reichen Playboy Tom Hewett (Matthew Goode) an. Als ihn dieser seiner wohlhabenden Familie vorstellt, verliebt sich Toms Schwester Chloe (Emily Mortimer) in den gutaussehenden Tennislehrer. Schon bald heiratet das Paar und Chris winkt ein lukrativer Job in der Firma des Schwiegervaters. Doch dann begeht Chris einen fatalen Fehler: Er beginnt eine Affäre mit Toms ehemaliger Verlobten Nola (Scarlett Johansson). Als diese schwanger wird, sieht Chris nur einen Ausweg...||||Oscar-Preisträger Woody Allen, bekannt für seine tiefsinnigen Komödien, inszenierte mit Match Point ein brillantes Drama über Schuld und Sühne, das von Kritikern als Meisterwerk und als einer seiner besten Filme bezeichnet wird. Der Film ist zudem das erste Werk des Regie-Altmeisters, das komplett außerhalb seiner Lieblingsstadt New York entstand.|Drama, Vereinigtes Königreich 2005, R: Woody Allen||[16:9] [5.1]   [PDC 24.06. 02:05]
+Charset=255
+Content=0
+MinimumAge=0
+TimerID={D3E14084-A15E-4A8C-8732-17C5C658A6F9}
+
+[Stats]
+Errors=0
+Size=8,21 GB (8815251192 bytes)
+Avr. Datarate=1,046 MB/s
+Device=DVBViewer Media Server (VDR-M) 7
+

@@ -1,0 +1,51 @@
+KiKA HD (AC3,ger) 12.04.2020
+\\UMS\wd_usb_8tb\Recording\Ernest & Célestine_2020-04-12-14-18-01-KiKA HD (AC3,ger).ts
+Device: Tvheadend:9983 20d48b009f 3
+EventID: 42323, PDC: 0x62394
+Timer Name: Ernest & Célestine
+Timer Start: 12.04.2020 14:18:00
+Timer Duration: 01:12:00 (72 min. incl. 2 min. lead time, 0 min. follow-up time)
+Timer Options: Teletext=0, DVB Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+14:18:01 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+14:18:03 / 00:00:01 (~ 0,00 MB) Ernest & Célestine not running | EventID: 42323 PDC: 0x62394
+14:18:03 / 00:00:01 (~ 0,00 MB) Die Biene Maja - Der Kinofilm running | EventID: 42322 PDC: 0x62340
+14:18:28 / 00:00:26 (~ 0,00 MB) Die Biene Maja - Der Kinofilm not running | EventID: 42322 PDC: 0x62340
+14:18:28 / 00:00:26 (~ 0,00 MB) Ernest & Célestine starts in a few seconds | EventID: 42323 PDC: 0x62394
+14:19:17 / 00:01:16 (~ 0,00 MB) Ernest & Célestine running | EventID: 42323 PDC: 0x62394
+14:19:17 / 00:01:16 (~ 0,00 MB) Shoooms abenteuerliche Reise not running | EventID: 42324 PDC: 0x623DE
+
+14:19:17 / 00:00:00 (~ 0,00 MB) Start Recording
+14:19:19 / 00:00:01 (~ 1,40 MB) PID 6610: H.264 Video, 16:9, 1280x720, 50 fps
+14:19:19 / 00:00:01 (~ 1,40 MB) PID 6622: AC3 Audio Stereo, 48 khz, 448 kbps
+14:27:00 / 00:07:42 (~ 489,83 MB) Ernest & Célestine running | EventID: 42323 PDC: 0x62394
+14:27:00 / 00:07:42 (~ 489,83 MB) Shoooms abenteuerliche Reise not running | EventID: 42324 PDC: 0x623DE
+14:33:38 / 00:14:20 (~ 947,92 MB) Errors: 2
+15:31:03 / 01:11:45 (~ 5002,60 MB) Ernest & Célestine not running | EventID: 42323 PDC: 0x62394
+15:31:03 / 01:11:45 (~ 5002,60 MB) Shoooms abenteuerliche Reise starts in a few seconds | EventID: 42324 PDC: 0x623DE
+15:31:04 / 01:11:46 (~ 5002,73 MB) Stop
+
+Average Data Rate: 1,162 MB/s
+Total Size: 5002,7 MB (5245740124 Bytes)
+Removed Filler Data: 1120,3 MB (19,1%)
+
+
+avior-go info
+VDR-U - Sunday 2023-07-02 22:39:07 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD2\Ernest & Célestine.mkv
+Recorded/Length: 71m/70m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD2\Ernest & Célestine.mkv
+Duration: 5m27.1231964s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD2\Ernest & Célestine.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD2\Ernest & Célestine.mkv

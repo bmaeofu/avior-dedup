@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=24.12.2023 12:26:30
+Channel=zdf_neo HD (AC3,deu)
+
+[0]
+Id=38640
+Date=24.12.2023
+Time=12:25:00
+Duration=01:30:00
+Title=Der treue Johannes
+Info=Frei nach einem Märchen der Brüder Grimm
+Description=Märchenfilm, BRD / Tschechoslowakei / Österreich / Italien 1987|Kurz vor seinem Tod übergibt der alte König seinem treuen Diener Johannes die Krone. Der Prinz soll sie bekommen, sobald er zum Mann herangereift ist. Die Krone aber besitzt magische Kräfte.||Als der Prinz sich aufmacht, um die Goldene Jungfrau zu befreien, gelingt es Johannes dank der Krone, alle Gefahren abzuwehren. Doch so hilfreich die Kräfte der Krone demjenigen sind, der ihr Geheimnis kennt, wehe dem, der ihr Geheimnis verrät.|Darsteller:|Johannes - Vladimir Hajdu|Prinz Martin - Remi Martin|Diva - Maru Valdivielso|König - Heinz Moog|Stotterer - Jan Kozuch|Bärtiger - Miroslav Noga|Regie: Miroslav Luther||HD-Produktion||[16:9]   [PDC 24.12. 12:25]
+Charset=255
+Content=80
+MinimumAge=0
+TimerID={D89422E4-1B4E-4F2D-8DBE-E4F1CA061A61}
+
+[Stats]
+Errors=0
+Size=8,89 GB (9547894712 bytes)
+Avr. Datarate=1,731 MB/s
+Device=Tvheadend:9983 20d48b009f 6
+

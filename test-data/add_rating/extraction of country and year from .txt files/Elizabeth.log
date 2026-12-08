@@ -1,0 +1,37 @@
+ZDF HD (AC3,ger) 20.11.2013
+
+I:\Recording\Elizabeth - Historienfilm GB 1998_2013-11-20-01-15-02-ZDF HD (AC3,ger).ts
+
+Device: Digital Devices DVB-S/S2 Tuner 1 (1)
+
+01:15:02 / 00:00:00 (~ 0,00 MB) Start
+01:15:03 / 00:00:00 (~ 1,48 MB) PID 6110: H.264 Video, 16:9, 1280x720, 50 fps
+01:15:03 / 00:00:00 (~ 1,48 MB) PID 6122: AC3 Audio Stereo, 48 khz, 448 kbps
+01:15:09 / 00:00:07 (~ 9,38 MB) PID 6122: AC3 Audio 5.1, 48 khz, 448 kbps
+03:09:32 / 01:54:30 (~ 10740,63 MB) PID 6122: AC3 Audio Stereo, 48 khz, 448 kbps
+03:09:59 / 01:54:57 (~ 10779,49 MB) Stop
+
+Average Data Rate: 1,563 MB/s
+Total Size: 10779,5 MB (11303118736 Bytes)
+Removed Filler Data: 131,7 MB (1,3%)
+ 
+Coded by: VDR - VDR$ 
+Coded on: 20.11.2013 -  5:15:07 
+
+avior-go info
+VDR-U - Thursday 2023-07-13 07:50:38 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Elizabeth - Historien.mkv
+Recorded/Length: 114m/115m
+Audio: MULTI_PROBABLY
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\Elizabeth.mkv
+Duration: 9m49.0862686s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\Elizabeth - Historien.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=5.1 -b:a 320k \\UMS\media\re_encode\FilmeHD7\Elizabeth.mkv

@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=08.06.2025 17:03:13
+Channel=3sat HD (AC3,deu)
+
+[0]
+Id=35841
+Date=08.06.2025
+Time=17:03:00
+Duration=01:30:00
+Title=Old Surehand
+Info=Spielfilm, Deutschland/Jugoslawien 1965
+Description=Western, Deutschland / Jugoslawien 1965|Old Surehand ist noch immer auf der Suche nach dem Mörder seines Bruders. Doch zunächst versucht er mit aller Macht, einen drohenden Krieg zwischen Komantschen und Siedlern zu verhindern.||Dabei bekommt er Unterstützung von seinem Freund Winnetou. Gemeinsam müssen sie einer Bande von Verbrechern das Handwerk legen. Deren mysteriöser Anführer, der "General", will die Auseinandersetzungen offensichtlich zum eigenen Vorteil nutzen.|Darsteller:|Old Surehand - Stewart Granger|Winnetou - Pierre Brice|Der General - Larry Pennell|Judith - Letitia Roman|Toby - Mario Girotti|Captain Miller - Erik Schumann|Regie: Alfred Vohrer||HD-Produktion||[16:9] [5.1] [SUB] [AD]   [PDC 08.06. 17:00]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={45118FC0-9081-43B1-9E97-D87EBA1D95E6}
+
+[Stats]
+Errors=0
+Size=7,78 GB (8350481164 bytes)
+Avr. Datarate=1,486 MB/s
+Device=Tvheadend:9983 20d48b009f 3
+

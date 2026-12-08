@@ -1,0 +1,48 @@
+arte HD (deu) 18.08.2022
+\\UMS\recording_pool\recording\Paris, oder fast_2022-08-18-02-38-00-arte HD (deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Digital Devices DVB-S2X Tuner 3 (3)
+EventID: 19405, PDC: 0x940A8
+Timer Name: Paris, oder fast - Spielfilm Frankreich 2020
+Timer Start: 18.08.2022 02:38:00
+Timer Duration: 00:24:00 (24 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+02:38:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+02:38:00 / 00:00:00 (~ 0,00 MB) Paris, oder fast not running | EventID: 19405 PDC: 0x940A8
+02:38:01 / 00:00:00 (~ 0,00 MB) Eva im August running | EventID: 19404 PDC: 0x94023
+02:41:23 / 00:03:22 (~ 0,00 MB) Eva im August not running | EventID: 19404 PDC: 0x94023
+02:41:24 / 00:03:23 (~ 0,00 MB) Paris, oder fast starts in a few seconds | EventID: 19405 PDC: 0x940A8
+02:42:53 / 00:04:52 (~ 0,00 MB) Paris, oder fast running | EventID: 19405 PDC: 0x940A8
+
+02:42:53 / 00:00:00 (~ 0,00 MB) Start Recording
+02:42:53 / 00:00:00 (~ 0,00 MB) Prinzessin für einen Tag not running | EventID: 19406 PDC: 0x940C5
+02:42:54 / 00:00:01 (~ 0,09 MB) PID 5111: H.264 Video, 16:9, 1280x720, 50 fps
+02:42:54 / 00:00:01 (~ 0,09 MB) PID 5112: MPEG Audio Stereo, 48 khz, 192 kbps
+03:01:14 / 00:18:21 (~ 1743,31 MB) Paris, oder fast not running | EventID: 19405 PDC: 0x940A8
+03:01:15 / 00:18:22 (~ 1743,31 MB) Prinzessin für einen Tag starts in a few seconds | EventID: 19406 PDC: 0x940C5
+03:01:16 / 00:18:22 (~ 1745,71 MB) Stop
+
+Average Data Rate: 1,584 MB/s
+Total Size: 1745,7 MB (1830506556 Bytes)
+Removed Filler Data: 27,1 MB (1,6%)
+
+avior-go info
+VDR-U - Wednesday 2023-07-05 18:35:16 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD2\Paris, oder fast.mkv
+Recorded/Length: 18m/20m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD2\Paris, oder fast.mkv
+Duration: 1m23.6494525s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD2\Paris, oder fast.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD2\Paris, oder fast.mkv

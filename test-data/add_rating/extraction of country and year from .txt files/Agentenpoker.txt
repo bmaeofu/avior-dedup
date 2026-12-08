@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=25.02.2020 22:33:13
+Channel=ServusTV HD Deutschland (AC3)
+
+[0]
+Id=24543
+Date=25.02.2020
+Time=22:33:00
+Duration=01:51:00
+Title=Agentenpoker
+Info=comedy, vereinigte staaten von amerika 1980
+Description=So leicht lässt sich der alte Haudegen Miles Kendig (Walter Matthau) nicht abfertigen. 20 Jahre lang hat er für die CIA gearbeitet, Spione gejagt und sich mit brutalen Killern auseinandergesetzt, und nun soll er im Archiv seine glorreiche Agentenkarriere beenden. Miles ist dermaßen empört über diese Entscheidung seines Chefs Meyerson, dass er beschließt, seine Memoiren zu verfassen und dabei auch die dubiosen Machenschaften des amerikanischen Geheimdienstes zu erwähnen. Miles beginnt mit dem Buch in Salzburg, bei seiner Verlobten Isobel (Glenda Jackson). Als die ersten Kapitel fertig sind, schickt er sie an die CIA und den KGB. Sein ehemaliger Boss Meyerson ist außer sich. Die Agenten Cutter und Ross sollen Miles schnellstmöglich zum Schweigen bringen. Eine wilde Verfolgungsjagd rund um den Erdball beginnt, von Europa über die USA und den Bermudas bis nach London. Miles ist einfach nicht zu fassen. In London wäre ein Verleger bereit, das Skandalbuch zu veröffentlichen. Die CIA-Agenten setzen nun alles auf eine Karte, um Miles zu erledigen.    ||||Agent Miles Kendig schmiert nicht nur seine Gegner reihenweise aus, der Verräter aus Rache ist zudem schreibgewandt, heimisch in den besten Gesellschaftskreisen und vor allem Opern-Liebhaber. Eine Paraderolle für Oscarpreisträger Walter Matthau, der übrigens die Stücke von Mozart und Rossini für die Filmmusik selbst auswählte. Die schwungvolle Agentenkomödie "Agentenpoker" wurde von Regie-Veteran Ronald Neame ("Scrooge", "Akte Odessa") inszeniert. Dreharbeiten fanden unter anderem in Salzburg und München statt. Glenda Jackson spielt Miles Freundin Isobel.|Comedy, Vereinigte Staaten Von Amerika 1980, R: Ronald Neame|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [eng]|[Dolby Digital 5.1] [deu]|PDC: 25.02. 22:32 (824736)
+Charset=255
+Content=0
+MinimumAge=0
+TimerID={44002724-C045-4062-A981-5810E19F0DB7}
+
+[Stats]
+Errors=0
+Size=7,06 GB (7585075072 bytes)
+Avr. Datarate=1,083 MB/s
+Device=Tvheadend:9983 20d48b009f 3
+
+ 

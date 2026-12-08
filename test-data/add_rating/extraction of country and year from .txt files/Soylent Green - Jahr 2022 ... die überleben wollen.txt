@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=10.10.2022 20:15:14
+Channel=arte HD (deu)
+
+[0]
+Id=21004
+Date=10.10.2022
+Time=20:15:00
+Duration=01:35:00
+Title=Soylent Green
+Info=Jahr 2022 ... die überleben wollen
+Description=Das Jahr 2022, der Zustand der Erde ist bedenklich: Die New Yorker Bevölkerung ernährt sich nur noch von synthetisch hergestellten Nahrungsmitteln der Firma Soylent. Polizist Thorn recherchiert gemeinsam mit seinem Zimmergenossen über den Tod von Simonson, einem leitenden Angestellten von Soylent. Sie machen eine grausame Entdeckung ...||[16:9] [OA] [SUB] [AD] [16+]   [PDC 10.10. 20:15]
+Charset=255
+Content=16
+MinimumAge=16
+TimerID={857CF410-0406-419D-8D71-B00D373152DF}
+
+[Stats]
+Errors=0
+Size=9,03 GB (9700514992 bytes)
+Avr. Datarate=1,662 MB/s
+Device=Digital Devices DVB-S2X Tuner 3 (3)
+

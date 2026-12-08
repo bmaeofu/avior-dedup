@@ -1,0 +1,49 @@
+3sat HD (AC3,deu) 10/07/2024
+\\192.168.178.75\recording_pool\recording\Jenseits der Angst_2024-07-10-23-10-00-3sat HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 4
+EventID: 22412, PDC: 0x53DCA
+Timer Name: Jenseits der Angst - Psychothriller, Deutschland 2019
+Timer Start: 10/07/2024 23:10:00
+Timer Duration: 01:33:00 (93 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Search:*
+Monitoring Mode: Start/stop by running status
+
+23:10:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+23:10:01 / 00:00:01 (~ 0,00 MB) SCHULD nach Ferdinand von Schirach (6/6) running | EventID: 22411 PDC: 0x53D99
+23:10:01 / 00:00:01 (~ 0,00 MB) Jenseits der Angst not running | EventID: 22412 PDC: 0x53DCA
+23:11:27 / 00:01:27 (~ 0,00 MB) SCHULD nach Ferdinand von Schirach (6/6) not running | EventID: 22411 PDC: 0x53D99
+23:11:27 / 00:01:27 (~ 0,00 MB) Jenseits der Angst starts in a few seconds | EventID: 22412 PDC: 0x53DCA
+23:12:22 / 00:02:22 (~ 0,00 MB) Jenseits der Angst running | EventID: 22412 PDC: 0x53DCA
+
+23:12:22 / 00:00:00 (~ 0,00 MB) Start Recording
+23:12:22 / 00:00:00 (~ 0,00 MB) Traumhafte Bahnstrecken der Schweiz II: not running | EventID: 23955 PDC: 0x5B828
+23:12:23 / 00:00:01 (~ 1,41 MB) PID 6510: H.264 Video, 16:9, 1280x720, 50 fps
+23:12:23 / 00:00:01 (~ 1,41 MB) PID 6522: AC3 Audio Stereo, 48 khz, 448 kbps
+00:00:44 / 00:48:21 (~ 4132,35 MB) Jenseits der Angst running | EventID: 22412 PDC: 0x53DCA
+00:00:44 / 00:48:21 (~ 4132,35 MB) Traumhafte Bahnstrecken der Schweiz II: not running | EventID: 23955 PDC: 0x5B828
+00:40:52 / 01:28:29 (~ 7509,86 MB) Jenseits der Angst not running | EventID: 22412 PDC: 0x53DCA
+00:40:52 / 01:28:29 (~ 7509,86 MB) Traumhafte Bahnstrecken der Schweiz II: starts in a few seconds | EventID: 23955 PDC: 0x5B828
+00:40:52 / 01:28:30 (~ 7511,36 MB) Stop
+
+Average Data Rate: 1,415 MB/s
+Total Size: 7511,4 MB (7876231800 Bytes)
+
+avior-go info
+VDR-U - Thursday 2024-07-11 00:55:35 +0200 CEST 
+
+OriginalPath: \\192.168.178.75\recording_pool\recording\Jenseits der Angst_2024-07-10-23-10-00-3sat HD (AC3,deu).ts
+Recorded/Length: 88m/89m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+ErrorSkipModule: noch nicht - ok
+MaxSizeModule: noch nicht - ok
+LengthModule: noch nicht - ok: r:88m / l:89m (d:1% / t:20%)
+
+Encoder Info:
+OutputPath: \\192.168.178.75\media\transcoded\HD720\Jenseits der Angst.mkv
+Duration: 7m36.3079286s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\192.168.178.75\recording_pool\recording\Jenseits der Angst_2024-07-10-23-10-00-3sat HD (AC3,deu).ts -map 0 -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\192.168.178.75\media\transcoded\HD720\Jenseits der Angst.mkv

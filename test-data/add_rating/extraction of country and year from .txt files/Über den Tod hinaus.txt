@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=06.05.2014 20:15:52
+Channel=3sat HD (AC3,ger)
+
+[0]
+Id=19892
+Date=06.05.2014
+Time=20:15:00
+Duration=01:30:00
+Title=Über den Tod hinaus
+Info=
+Series=
+Description=Für alle unerklärlich begeht die sonst so lebensfrohe Krankenschwester Christa Wagner Selbstmord. Ihre Familie kann sich diese Tat zunächst nicht erklären. Dann erfährt Christas jüngere Schwester Elke von deren Kauf einer baufälligen Eigentumswohnung, die sie in den Ruin getrieben hat. Sie schwört, alles daran zu setzen, das Unrecht, das ihrer Schwester widerfahren ist, aufzuklären. Nach und nach gelingt es ihr, die Spur bis zur Immobilienfirma von Karl Pagenburg zurückzuverfolgen. ...|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 2.0] [deu]|[DVB subtitles] [deu]|PDC: 06.05. 20:15 (208143)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={E2F2FAC4-09A1-4E25-8962-4967811B1B42}
+
+[Stats]
+Errors=2
+Size=8,38 GB (8992803468 bytes)
+Avr. Datarate=1,597 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+

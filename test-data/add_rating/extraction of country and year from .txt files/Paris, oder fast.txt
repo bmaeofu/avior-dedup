@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=18.08.2022 02:42:53
+Channel=arte HD (deu)
+
+[0]
+Id=19405
+Date=18.08.2022
+Time=02:40:00
+Duration=00:20:00
+Title=Paris, oder fast
+Info=Spielfilm Frankreich 2020
+Description=Ein Student aus Nordafrika kommt nach Paris und wird von seinem Cousin nach Clichy-sous-Bois mitgenommen. Der Film lief 2021 im Wettbewerb des Kurzfilmfestivals von Clermont-Ferrand.||[16:9] [OA] [SUB]   [PDC 18.08. 02:40]
+Charset=255
+Content=112
+MinimumAge=0
+TimerID={27F2099F-9251-42A5-8C86-48CDA4837E0A}
+
+[Stats]
+Errors=0
+Size=1,70 GB (1830506556 bytes)
+Avr. Datarate=1,584 MB/s
+Device=Digital Devices DVB-S2X Tuner 3 (3)
+

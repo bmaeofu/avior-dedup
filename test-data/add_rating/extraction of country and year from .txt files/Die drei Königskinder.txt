@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=16.06.2024 11:59:40
+Channel=KiKA HD (AC3,deu)
+
+[0]
+Id=26040
+Date=16.06.2024
+Time=12:00:00
+Duration=01:00:00
+Title=Die drei Königskinder
+Info=
+Description=Lotte, Fritz und Theo sind Königskinder, doch sie wissen es nicht. Schließlich wurden sie einst - im regelmäßigen Abstand von zwei Jahren - von ihren liebevollen Pflegeeltern aus einem Fluss gerettet. Die Kinder verleben eine glückliche Kindheit in der bodenständigen Gärtnersfamilie. Doch Lotte, die Jüngste, lässt eine Frage keine Ruhe: Weshalb haben ihre Eltern sie wohl ausgesetzt? Aus Not oder weil sie unerwünscht waren? Dass ihre eigene Großmutter dahintersteckt und die beiden Jungs ihre leiblichen Brüder sind, ahnt sie nicht.||Ein Kräuterweib erzählt Lotte, dass nur der Vogel der Wahrheit ihre Frage beantworten könne. Dafür müsse sie es allerdings mit dem Zauberberg aufnehmen. Die beiden großen Brüder versuchen, für Lotte den Zauberberg zu bezwingen, doch sie werden versteinert. Wird es Lotte gelingen, ihre Brüder zu erlösen und der Wahrheit auf die Spur zu kommen?||Info: Gedreht wurde im Mai 2019 an märchenhaften Schauplätzen im Schwäbischen. ...|HD-Produktion||[16:9] [SUB] [AD]   [PDC 16.06. 12:00]
+Charset=255
+Content=80
+MinimumAge=0
+TimerID={D02AAC8C-109E-43FF-89B1-A84B3EF674DE}
+
+[Stats]
+Errors=0
+Size=5,15 GB (5532683772 bytes)
+Avr. Datarate=1,502 MB/s
+Device=Tvheadend:9983 20d48b009f 4
+

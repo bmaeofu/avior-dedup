@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=26.07.2013 22:37:58
+Channel=3sat HD (AC3,ger)
+
+[0]
+Id=10359
+Date=26.07.2013
+Time=22:35:00
+Duration=02:20:00
+Title=Brotherhood - Wenn Brüder aufeinander schießen
+Info=
+Series=
+Description=Korea, 1950: Der junge Draufgängertyp Jin-tae ist nach dem Tod des Vaters das Oberhaupt der Familie, die sich mit einer kleinen Garküche über Wasser hält. Die Familie ist arm, macht aber das Beste aus der Situation. Um seinem begabten und sensiblen kleinen Bruder Jin-seok das Studium zu ermöglichen, hat Jin-tae die Schule aufgegeben und arbeitet als Schuhputzer. Jin-tae will demnächst seine Verlobte Young-shin heiraten, doch mit dem Ausbruch des Koreakriegs werden die beiden Brüder zwangsrekrutiert ...|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 2.0] [deu]|PDC: 26.07. 22:35 (867747)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={B4E80180-CB35-4028-AA55-D79145A85FF5}
+
+[Stats]
+Errors=0
+Size=12,49 GB (13412509944 bytes)
+Avr. Datarate=1,534 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 2 (2)
+

@@ -1,0 +1,28 @@
+[General]
+Version=1.1
+
+[Media]
+Created=07.05.2019 23:56:20
+Channel=3sat HD (AC3,ger)
+
+[0]
+Id=38
+Date=07.05.2019
+Time=23:56:00
+Duration=00:30:00
+Title=Bigger Than Life
+Info=Kurzfilm, Deutschland/Italien/Mazedonien 2018
+Series=
+Description=Essayfilm, Deutschland / Italien / Mazedonien 2018|Die Regierung Mazedoniens möchte ihrer Hauptstadt größere Strahlkraft verleihen und inszeniert sie unter dem Motto "Skopje 2014" als Wiege der antiken Hochzivilisation und Ursprung Europas.|Der Regisseur zerlegt die Hybris des monumentalen Konstruktionsplans "Skopje 2014" auf selbstironische Weise: Angesichts des architektonischen und ideologischen Übermaßes entwickelt sich der 30-minütige Kurzfilm zu einer (komischen) Oper in vier Akten.|Regie: Adnan Softic|Buch/Autor: Adnan Softic|HD-Produktion|Altersfreigabe: 12|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 2.0] [deu]|PDC: 07.05. 23:50 (241138)
+Charset=255
+Content=32
+MinimumAge=0
+TimerID={05AF4219-0C2C-4357-AFC2-5A3151D443FB}
+
+[Stats]
+Errors=0
+Size=2,17 GB (2332723176 bytes)
+Avr. Datarate=1,236 MB/s
+Device=TeVii DVB-S/S2 Receiver (3)
+
+ 

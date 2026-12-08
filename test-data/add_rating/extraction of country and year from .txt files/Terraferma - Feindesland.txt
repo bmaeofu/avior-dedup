@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=04.09.2013 23:25:51
+Channel=BR Süd HD (AC3,deu)
+
+[0]
+Id=4353
+Date=04.09.2013
+Time=23:10:00
+Duration=01:25:00
+Title=Terraferma - Feindesland
+Info=Spielfilm Spielfilm Italien / Frankreich 2011
+Series=
+Description=Eine Insel im Süden Italiens: Fischer Ernesto und sein 20-jähriger Enkel Filippo haben schon genug Probleme, ihr eigenes Leben zu meistern, als sie auf See auf ein Flüchtlingsboot aus Afrika treffen. Dennoch nehmen sie einige der Flüchtlinge an Bord, darunter eine Schwangere und ihren Sohn, die sie bei sich zu Hause unterbringen. Doch weder die Touristen, die Mutter Giulietta ebenfalls im Haus einquartiert hat, noch die Nachbarn dürfen hiervon erfahren - denn wer "Illegalen" hilft, macht sich strafbar.|[16:9] [H.264] [HD]|[stereo] [deu]|[Dolby Digital 2.0] [deu]|[stereo] [deu]|[DVB subtitles] [deu]|PDC: 04.09. 23:10 (150986)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={7D8B7A7B-429E-4A22-BD0B-747C51E7DE41}
+
+[Stats]
+Errors=0
+Size=6,58 GB (7061019244 bytes)
+Avr. Datarate=1,293 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+

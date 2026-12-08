@@ -1,0 +1,58 @@
+ServusTV HD Deutschland (AC3) 24.06.2022
+\\UMS\recording_pool\recording\Match Point_2022-06-24-02-02-01-ServusTV HD Deutschland (AC3).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: DVBViewer Media Server (VDR-M) 7
+EventID: 51066, PDC: 0xC3083
+Timer Name: Match Point
+Timer Start: 24.06.2022 02:02:00
+Timer Duration: 02:14:00 (134 min. incl. 2 min. lead time, 15 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: None
+
+02:02:01 / 00:00:00 (~ 0,00 MB) Start Recording
+02:02:02 / 00:00:00 (~ 0,00 MB) Match Point not running | EventID: 51066 PDC: 0xC3083
+02:02:03 / 00:00:01 (~ 0,00 MB) Talk im Hangar-7 running | EventID: 51065 PDC: 0xC3035
+02:02:03 / 00:00:01 (~ 0,61 MB) PID 4924: AC3 Audio 5.1, 48 khz, 384 kbps
+02:02:04 / 00:00:02 (~ 1,70 MB) PID 4920: H.264 Video, 16:9, 1920x1080, 25 fps
+02:03:18 / 00:01:16 (~ 83,17 MB) Talk im Hangar-7 running | EventID: 51065 PDC: 0xC3035
+02:03:19 / 00:01:17 (~ 84,29 MB) Match Point starts in a few seconds | EventID: 51066 PDC: 0xC3083
+02:03:34 / 00:01:32 (~ 100,86 MB) Match Point running | EventID: 51066 PDC: 0xC3083
+02:03:35 / 00:01:34 (~ 101,99 MB) BilderWelten not running | EventID: 51067 PDC: 0xC3100
+04:05:04 / 02:03:03 (~ 7746,69 MB) BilderWelten running | EventID: 51067 PDC: 0xC3100
+04:05:04 / 02:03:03 (~ 7746,69 MB) Auf legendären Routen not running | EventID: 51068 PDC: 0xC3115
+04:16:01 / 02:13:58 (~ 8406,88 MB) Stop
+
+Average Data Rate: 1,046 MB/s
+Total Size: 8406,9 MB (8815251192 Bytes)
+Removed Filler Data: 642,1 MB (7,4%)
+
+VAVA - Sunday 2022-06-26 21:45:08 +0200 CEST 
+
+OriginalPath: \\UMS\recording_pool\recording\Match Point_2022-06-24-02-02-01-ServusTV HD Deutschland (AC3).ts
+Recorded/Length: 133m/117m
+Audio: MULTI
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:133m / l:117m (d:-14% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Dupe Module Results:
+DupPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Match Point.mkv
+DuplicateLengthCheckModule: noch nicht - ok
+ErrorReplaceModule: noch nicht - ok
+LegacyModule: noch nicht - ok
+AgeModule: noch nicht - ok
+AudioModule: noch nicht - no action: n:MULTI vs n:MULTI
+ResolutionModule: allow replacement - new file better: 1920x1080 vs 1280x720
+
+Encoder Info:
+OutputPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Match Point.mkv
+Duration: 32m23.8526754s
+Parameters: -n -i \\UMS\recording_pool\recording\Match Point_2022-06-24-02-02-01-ServusTV HD Deutschland (AC3).ts -c:v hevc_nvenc -vf yadif=0:-1:0 -preset p7 -tune hq -rc vbr -rc-lookahead 32 -cq 28 -multipass fullres -r 25 -acodec copy \\UMS\media\tv\FilmeHD\FilmeHD7\Match Point.mkv
+Durations inconsistent!
+Audio: 7011.024
+Video: 7011.0
+Reclength: 8038

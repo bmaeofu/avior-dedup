@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=12.04.2020 14:19:17
+Channel=KiKA HD (AC3,ger)
+
+[0]
+Id=42323
+Date=12.04.2020
+Time=14:20:00
+Duration=01:10:00
+Title=Ernest & Célestine
+Info=
+Description=Die junge Maus Celestine lebt verborgen in einer unterirdischen Stadt, die von allen möglichen Nagetieren bewohnt wird. Die Erzieherin des Waisenhauses, in dem sie aufwächst, erzählt jede Nacht schreckliche Geschichten über die Bären, die in der weitestgehend unbekannten Welt über der Stadt leben. Obwohl sie das Zeichnen liebt, muss sie bald damit beginnen, Zahnheilkunde zu studieren, den Beruf den alle Mäuse eines Tages ausüben. Als Vorbereitung wird ihr die Aufgabe gestellt, an der Oberfläche die ausgefallenen Zähne junger Bären zu sammeln. Als sie bei einem ihrer Raubzüge von einer wütenden Bären-Familie auf frischer Tat ertappt wird, kann sie sich gerade noch in einen alten Abfalleimer retten, in dem sie vor lauter Furcht die ganze Nacht verbringt. Als sie am nächsten Morgen von einem hungrigen Bären namens Ernest gefunden wird, kann sie ihn gerade noch davon abhalten, sie auf der Stelle zu fressen. Aus dem zufälligen Aufeinandertreffen entwickelt sich eine innige Freundschaft, die jedoch nicht bei allen auf Akzeptanz stößt.||Festivalteilnahmen und Auszeichnungen: Auf den Internationalen Filmfestspielen von Cannes 2012 gewann Ernest & Célestine den SACD Prize. Der Film erhielt 2013 einen César in der Kategorie Bester Animationsfilm sowie ebenfalls 2013 den Los Angeles Film Critics Association Award für die Beste Animation. Auf dem Seattle International Film Festival wurde Ernest & Célestine mit dem Films4Families Youth Jury Award ausgezeichnet und wurde im selben Jahr für einen Satellite Award als Bester Animationsfilm nominiert. Die Filmbewertungsstelle vergab für Ernst & Célestine das Prädikat "besonders wertvoll".||Im Jahr 2014 erhielt der Film sechs Nominierungen für einen Annie Award. Er wurde für einen Oscar in der Kategorie Bester Animationsfilm nominiert und wurde von den Motion Picture Sound Editors für einen Golden Reel Award für den Besten Tonschnitt nominiert. Er gewann zudem drei Magritte du Cinéma: in den Kategorien Bester Film, Beste Regie und Bester Ton.|Darsteller:|Ernest - Hartmut Neugebauer|Célestine - Paulina Rümmelein|die Graue - Eva-Maria Bayerwaltes|Georges - Ekkehardt Belle|Lucienne - Bettina Redlich|Regie: Stéphane Aubier, Vincent Patar, Benjamin Renner|Buch/Autor: Daniel Pennac|Musik: Vincent Courtois|HD-Produktion|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 2.0] [deu]|PDC: 12.04. 14:20 (402324)
+Charset=255
+Content=80
+MinimumAge=0
+TimerID={B1579AD5-F8D4-48B7-845D-6346163A0B1B}
+
+[Stats]
+Errors=2
+Size=4,89 GB (5245740124 bytes)
+Avr. Datarate=1,162 MB/s
+Device=Tvheadend:9983 20d48b009f 3
+
+ 

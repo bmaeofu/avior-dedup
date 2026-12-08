@@ -1,0 +1,62 @@
+3sat HD (AC3,deu) 08/06/2025
+\\192.168.178.75\recording_pool\recording\Old Surehand_2025-06-08-17-01-01-3sat HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 3
+EventID: 35841, PDC: 0x43440
+Timer Name: Old Surehand - Spielfilm, Deutschland/Jugoslawien 1965
+Timer Start: 08/06/2025 17:01:00
+Timer Duration: 01:34:00 (94 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Search:*
+Monitoring Mode: Start/stop by running status
+
+17:01:01 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+17:01:01 / 00:00:00 (~ 0,00 MB) Old Surehand not running | EventID: 35841 PDC: 0x43440
+17:01:01 / 00:00:00 (~ 0,00 MB) Der Ölprinz running | EventID: 35840 PDC: 0x433E3
+17:02:24 / 00:01:23 (~ 0,00 MB) Der Ölprinz not running | EventID: 35840 PDC: 0x433E3
+17:02:24 / 00:01:23 (~ 0,00 MB) Old Surehand starts in a few seconds | EventID: 35841 PDC: 0x43440
+17:03:13 / 00:02:12 (~ 0,00 MB) Old Surehand running | EventID: 35841 PDC: 0x43440
+
+17:03:13 / 00:00:00 (~ 0,00 MB) Start Recording
+17:03:13 / 00:00:00 (~ 0,00 MB) Der Schatz im Silbersee not running | EventID: 35842 PDC: 0x4349E
+17:03:15 / 00:00:01 (~ 0,95 MB) PID 6510: H.264 Video, 16:9, 1280x720, 50 fps
+17:03:15 / 00:00:01 (~ 0,95 MB) PID 6522: AC3 Audio 5.1, 48 khz, 448 kbps
+17:22:10 / 00:18:56 (~ 1677,04 MB) Old Surehand running | EventID: 35841 PDC: 0x43440
+17:22:10 / 00:18:56 (~ 1677,04 MB) Der Schatz im Silbersee not running | EventID: 35842 PDC: 0x4349E
+18:31:00 / 01:27:46 (~ 7837,53 MB) Der Schatz im Silbersee not running | EventID: 35842 PDC: 0x4349E
+18:31:00 / 01:27:46 (~ 7837,53 MB) Old Surehand running | EventID: 35841 PDC: 0x43440
+18:32:33 / 01:29:19 (~ 7961,98 MB) Old Surehand not running | EventID: 35841 PDC: 0x43440
+18:32:33 / 01:29:19 (~ 7961,98 MB) Der Schatz im Silbersee starts in a few seconds | EventID: 35842 PDC: 0x4349E
+18:32:34 / 01:29:20 (~ 7963,64 MB) PID 6522: AC3 Audio Stereo, 48 khz, 448 kbps
+18:32:34 / 01:29:20 (~ 7963,64 MB) Stop
+
+Average Data Rate: 1,486 MB/s
+Total Size: 7963,6 MB (8350481164 Bytes)
+Removed Filler Data: 9,6 MB (0,1%)
+
+avior-go info
+VDR-U - Monday 2025-06-09 01:00:50 +0200 CEST 
+
+OriginalPath: \\192.168.178.75\recording_pool\recording\Old Surehand_2025-06-08-17-01-01-3sat HD (AC3,deu).ts
+Recorded/Length: 89m/90m
+Audio: MULTI_MAYBE
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:89m / l:90m (d:1% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Dupe Module Results:
+DupPath: \\192.168.178.75\media\tv\FilmeHD\FilmeHD7\Old Surehand.mkv
+DuplicateLengthCheckModule: noch nicht - ok (n:89m/d:89m) with diff: 0%, t:3%
+ErrorReplaceModule: noch nicht - ok
+LegacyModule: noch nicht - ok
+AudioModule: noch nicht - no action: n:MULTI_MAYBE vs n:MULTI
+ResolutionModule: noch nicht - resolution is the same
+LogMatchModule: allow replacement - include match (mode include): -af aformat=channel_layouts=5.1
+
+Encoder Info:
+OutputPath: \\192.168.178.75\media\tv\FilmeHD\FilmeHD7\Old Surehand.mkv
+Duration: 11m11.7283357s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\192.168.178.75\recording_pool\recording\Old Surehand_2025-06-08-17-01-01-3sat HD (AC3,deu).ts -map 0 -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af pan=7.1|FL=c0|FR=c1|FC=c2|LFE=c3|SL=c4|SR=c5 -b:a 320k \\192.168.178.75\media\tv\FilmeHD\FilmeHD7\Old Surehand.mkv

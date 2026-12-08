@@ -1,0 +1,47 @@
+MDR Sachsen HD (AC3,deu) 12/11/2023
+\\UMS\recording_pool\recording\Die goldene Gans_2023-11-12-15-18-00-MDR Sachsen HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 2
+EventID: 3231, PDC: 0x65BB2
+Timer Name: Die goldene Gans - Spielfilm DDR 1964
+Timer Start: 12/11/2023 15:18:00
+Timer Duration: 01:09:00 (69 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Search:Regex Fernsehfilm|Spielfilm|Liebesfilm|Thriller|Liebes
+Monitoring Mode: Start/stop by running status
+
+15:18:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+15:18:00 / 00:00:00 (~ 0,00 MB) Märchenhaftes Deutschland running | EventID: 3848 PDC: 0x65BB1
+15:18:01 / 00:00:00 (~ 0,00 MB) Die goldene Gans not running | EventID: 3231 PDC: 0x65BB2
+15:21:32 / 00:03:32 (~ 0,00 MB) Märchenhaftes Deutschland not running | EventID: 3848 PDC: 0x65BB1
+15:21:33 / 00:03:32 (~ 0,00 MB) Die goldene Gans starts in a few seconds | EventID: 3231 PDC: 0x65BB2
+15:22:08 / 00:04:08 (~ 0,00 MB) Die goldene Gans running | EventID: 3231 PDC: 0x65BB2
+
+15:22:08 / 00:00:00 (~ 0,00 MB) Start Recording
+15:22:09 / 00:00:00 (~ 0,00 MB) MDR aktuell not running | EventID: 3232 PDC: 0x65BF7
+15:22:10 / 00:00:01 (~ 1,14 MB) PID 5331: H.264 Video, 16:9, 1280x720, 50 fps
+15:22:10 / 00:00:01 (~ 1,14 MB) PID 5336: AC3 Audio Stereo, 48 khz, 448 kbps
+16:26:25 / 01:04:16 (~ 6328,00 MB) Die goldene Gans not running | EventID: 3231 PDC: 0x65BB2
+16:26:25 / 01:04:17 (~ 6328,00 MB) MDR aktuell starts in a few seconds | EventID: 3232 PDC: 0x65BF7
+16:26:26 / 01:04:17 (~ 6329,66 MB) Stop
+
+Average Data Rate: 1,641 MB/s
+Total Size: 6329,7 MB (6637125492 Bytes)
+
+avior-go info
+VDR-U - Sunday 2023-11-12 16:36:21 +0100 CET 
+
+OriginalPath: \\UMS\recording_pool\recording\Die goldene Gans_2023-11-12-15-18-00-MDR Sachsen HD (AC3,deu).ts
+Recorded/Length: 64m/65m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:64m / l:65m (d:2% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Encoder Info:
+OutputPath: \\UMS\media\transcoded\HD720\Die goldene Gans.mkv
+Duration: 5m35.9284414s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\recording_pool\recording\Die goldene Gans_2023-11-12-15-18-00-MDR Sachsen HD (AC3,deu).ts -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\transcoded\HD720\Die goldene Gans.mkv

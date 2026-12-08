@@ -1,0 +1,49 @@
+arte HD (AC3,deu) 20.05.2019
+I:\Recording\Rosita_2019-05-20-23-53-00-arte HD (AC3,deu).ts
+Device: Digital Devices DVB-S/S2 Tuner 1 (1)
+EventID: 50734, PDC: 0xA2DF7
+Timer Name: Rosita - Stummfilm USA 1923
+Timer Start: 20.05.2019 23:53:00
+Timer Duration: 01:32:00 (92 min. incl. 2 min. lead time, 0 min. follow-up time)
+Timer Options: Teletext=0, DVB Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+23:53:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+23:53:00 / 00:00:00 (~ 0,00 MB) Rosita starts in a few seconds | EventID: 50734 PDC: 0xA2DF7
+23:53:01 / 00:00:00 (~ 0,00 MB) Haltung bewahren! not running | EventID: 50727 PDC: 0xA2D8F
+23:53:25 / 00:00:24 (~ 0,00 MB) Haltung bewahren! running | EventID: 50727 PDC: 0xA2D8F
+23:53:26 / 00:00:25 (~ 0,00 MB) Rosita not running | EventID: 50734 PDC: 0xA2DF7
+23:54:48 / 00:01:48 (~ 0,00 MB) Haltung bewahren! running | EventID: 50727 PDC: 0xA2D8F
+23:54:49 / 00:01:49 (~ 0,00 MB) Rosita starts in a few seconds | EventID: 50734 PDC: 0xA2DF7
+23:55:04 / 00:02:03 (~ 0,00 MB) Rosita running | EventID: 50734 PDC: 0xA2DF7
+
+23:55:04 / 00:00:00 (~ 0,00 MB) Start Recording
+23:55:05 / 00:00:00 (~ 0,00 MB) ARTE Journal not running | EventID: 51371 PDC: 0xAA859
+23:55:05 / 00:00:01 (~ 0,28 MB) PID 5111: H.264 Video, 16:9, 1280x720, 50 fps
+23:55:05 / 00:00:01 (~ 0,28 MB) PID 5116: AC3 Audio 5.1, 48 khz, 448 kbps
+01:24:42 / 01:29:38 (~ 6495,87 MB) Rosita not running | EventID: 50734 PDC: 0xA2DF7
+01:24:43 / 01:29:38 (~ 6497,11 MB) Stop
+
+Average Data Rate: 1,208 MB/s
+Total Size: 6497,1 MB (6812713168 Bytes)
+Removed Filler Data: 1753,8 MB (22,1%)
+
+
+avior-go info
+VDR-U - Wednesday 2023-06-28 10:37:49 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD2\Rosita.mkv
+Recorded/Length: 89m/90m
+Audio: MULTI
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD2\Rosita.mkv
+Duration: 7m19.0492895s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD2\Rosita.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=5.1 -b:a 320k \\UMS\media\re_encode\FilmeHD2\Rosita.mkv

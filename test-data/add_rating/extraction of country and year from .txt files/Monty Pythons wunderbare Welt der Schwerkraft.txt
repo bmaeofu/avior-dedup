@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=07.06.2022 00:45:00
+Channel=ServusTV HD Deutschland (AC3)
+
+[0]
+Id=50514
+Date=07.06.2022
+Time=00:50:00
+Duration=01:24:00
+Title=Monty Pythons wunderbare Welt der Schwerkraft
+Info=
+Description=Die britische Comedy-Gang Monty Python treibt mal wieder ihr Unwesen. In einer Vielzahl absurd-komischer Sketches interpretieren die Komiker Graham Chapman, John Cleese, Terry Gilliam, Eric Idle, Terry Jones und Michael Palin an die 100 Figuren. Während eines Eheberatungsgesprächs macht sich der Berater in Anwesenheit des Ehemannes an die Gattin heran. Wie man sich gegen so gefährliche Waffen wie frisches Obst verteidigt, steht im Mittelpunkt einer Soldatenausbildung. Noch bedrohlicher wird es allerdings, wenn randalierende Seniorinnen, gewaltbereite Babys und angriffslustige Linksabbiegeschilder in Aktion treten. Die neueste Wunderwaffe der britischen Armee während des Zweiten Weltkriegs ist der tödlichste Witz der Welt. Statt eine Bank auszurauben, landet ein Räuber aus Versehen im Miederwarengeschäft. Eine Frauengruppe stellt die Seeschlacht von Pearl Harbour nach, doch das Ganze endet als Handtaschen-Gefecht. Schließlich wird bei der Weltmeisterschaft der Oberschichttrottel der Champion in Kategorien ermittelt wie "Den Nachbarn aufwecken", "Die alte Frau umfahren" und "Auf sich selbst schießen".||Noch bevor die Monty Pythons mit Filmen wie "Das Leben des Brian" in den Kinos Erfolge feierten, präsentierte die Comedy-Truppe unter dem Namen "Monty Python's Flying Circus" eine Reihe von Shows im britischen Fernsehen. Die besten Sketche daraus hat der schottische Regisseur Ian MacNaughton in seinem Film "Monty Pythons wunderbare Welt der Schwerkraft" noch einmal aufgenommen und zusammengestellt. Das Ergebnis ist ein Feuerwerk an intelligentem Witz, bissigem Humor und hintersinnigem Klamauk. Die Trickfilmsequenzen stammen von dem späteren Regisseur Terry Gilliam ("Brazil").|Comedy, Vereinigtes Königreich 1971, R: Ian MacNaughton||[16:9] [5.1]   [PDC 07.06. 00:55]
+Charset=255
+Content=0
+MinimumAge=0
+TimerID={79001459-9DEE-4DAD-A8FD-8B8B9D49C73C}
+
+[Stats]
+Errors=0
+Size=6,59 GB (7074918272 bytes)
+Avr. Datarate=1,081 MB/s
+Device=DVBViewer Media Server (VDR-M) 7
+

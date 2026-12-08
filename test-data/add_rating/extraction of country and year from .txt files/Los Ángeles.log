@@ -1,0 +1,49 @@
+ZDF HD (AC3,ger) 02.05.2016
+
+I:\Recording\Los ﾁngeles_2016-05-02-23-56-03-ZDF HD (AC3,ger).ts
+
+Device: Digital Devices DVB-S/S2 Tuner 1 (1)
+
+23:56:03 / 00:00:00 (~ 0,00 MB) Start
+23:56:04 / 00:00:01 (~ 1,43 MB) PID 6110: H.264 Video, 16:9, 1280x720, 50 fps
+23:56:04 / 00:00:01 (~ 1,43 MB) PID 6122: AC3 Audio Stereo, 48 khz, 448 kbps
+01:28:09 / 01:32:06 (~ 8372,88 MB) Stop
+
+Average Data Rate: 1,515 MB/s
+Total Size: 8372,9 MB (8779601316 Bytes)
+Removed Filler Data: 149,9 MB (1,8%)
+
+
+Information from VDRAutoEncode:
+Computer Name: VDR
+
+Encoding Duration: 1 hours 48 minutes 58 seconds
+Start at: Tue May 03 10:08:28 CEST 2016
+End at: Tue May 03 11:57:26 CEST 2016
+
+Calling parameters were: 
+--denoise=1:2:1:2 --format mkv --encoder x265 --encoder-profile main10 --preset medium --quality 20 --rate 25 --cfr --aencoder copy:ac3 --audio-copy-mask ac3 --audio-fallback faac --ab 192 --arate Auto --verbose=1 
+
+Detected Audioformat: unknown
+Accuracy: -3
+
+This file has been re-encoded due to the IREM mechanism
+Reason: unknown
+
+avior-go info
+VDR-U - Tuesday 2023-07-04 14:21:42 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD1\Los ﾃ］geles.mkv
+Recorded/Length: 92m/95m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD1\Los ﾃ］geles.mkv
+Duration: 6m41.1537366s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD1\Los ﾃ］geles.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD1\Los ﾃ］geles.mkv

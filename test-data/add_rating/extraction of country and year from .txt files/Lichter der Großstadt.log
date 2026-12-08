@@ -1,0 +1,48 @@
+arte HD (AC3,deu) 02.01.2020
+\\UMS\wd_usb_8tb\Recording\Lichter der Großstadt_2020-01-02-21-23-01-arte HD (AC3,deu).ts
+Device: Tvheadend:9983 20d48b009f 4
+EventID: 59012, PDC: 0x10D59
+Timer Name: Lichter der Großstadt - Stummfilm USA 1931
+Timer Start: 02.01.2020 21:23:00
+Timer Duration: 01:27:00 (87 min. incl. 2 min. lead time, 0 min. follow-up time)
+Timer Options: Teletext=0, DVB Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+21:23:01 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+21:23:02 / 00:00:01 (~ 0,00 MB) Lichter der Großstadt not running | EventID: 59012 PDC: 0x10D59
+21:23:03 / 00:00:01 (~ 0,00 MB) Der Zirkus running | EventID: 59011 PDC: 0x10D0F
+21:24:33 / 00:01:32 (~ 0,00 MB) Der Zirkus not running | EventID: 59011 PDC: 0x10D0F
+21:24:34 / 00:01:33 (~ 0,00 MB) Lichter der Großstadt starts in a few seconds | EventID: 59012 PDC: 0x10D59
+21:26:59 / 00:03:58 (~ 0,00 MB) Lichter der Großstadt running | EventID: 59012 PDC: 0x10D59
+
+21:26:59 / 00:00:00 (~ 0,00 MB) Start Recording
+21:26:59 / 00:00:00 (~ 0,00 MB) Charlie Chaplin - Der Komponist not running | EventID: 59013 PDC: 0x10DB2
+21:27:00 / 00:00:01 (~ 0,22 MB) PID 5111: H.264 Video, 16:9, 1280x720, 50 fps
+21:27:00 / 00:00:01 (~ 0,22 MB) PID 5116: MPEG Audio Stereo, 48 khz, 192 kbps
+22:49:48 / 01:22:48 (~ 5041,68 MB) Lichter der Großstadt not running | EventID: 59012 PDC: 0x10D59
+22:49:48 / 01:22:49 (~ 5041,68 MB) Charlie Chaplin - Der Komponist starts in a few seconds | EventID: 59013 PDC: 0x10DB2
+22:49:49 / 01:22:49 (~ 5042,51 MB) Stop
+
+Average Data Rate: 1,015 MB/s
+Total Size: 5042,5 MB (5287451872 Bytes)
+Removed Filler Data: 2113,1 MB (30,1%)
+
+
+avior-go info
+VDR-U - Sunday 2023-07-02 20:20:20 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD2\Lichter der Großstadt.mkv
+Recorded/Length: 82m/85m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD2\Lichter der Großstadt.mkv
+Duration: 5m55.9747305s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD2\Lichter der Großstadt.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD2\Lichter der Großstadt.mkv

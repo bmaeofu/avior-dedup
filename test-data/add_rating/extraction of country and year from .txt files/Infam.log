@@ -1,0 +1,47 @@
+arte HD (deu) 24.07.2023
+\\UMS\recording_pool\recording\Infam_2023-07-24-21-48-00-arte HD (deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Digital Devices DVB-S2X Tuner 5 (5)
+EventID: 29337, PDC: 0xC3D72
+Timer Name: Infam - Spielfilm USA 1961
+Timer Start: 24.07.2023 21:48:00
+Timer Duration: 01:54:00 (114 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+21:48:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+21:48:00 / 00:00:00 (~ 0,00 MB) Christine running | EventID: 29336 PDC: 0xC3D0F
+21:48:01 / 00:00:00 (~ 0,00 MB) Infam not running | EventID: 29337 PDC: 0xC3D72
+21:51:09 / 00:03:08 (~ 0,00 MB) Christine not running | EventID: 29336 PDC: 0xC3D0F
+21:51:09 / 00:03:09 (~ 0,00 MB) Infam starts in a few seconds | EventID: 29337 PDC: 0xC3D72
+21:53:17 / 00:05:16 (~ 0,00 MB) Infam running | EventID: 29337 PDC: 0xC3D72
+
+21:53:17 / 00:00:00 (~ 0,00 MB) Start Recording
+21:53:17 / 00:00:00 (~ 0,00 MB) Malikas Königreich not running | EventID: 29338 PDC: 0xC3DE8
+21:53:18 / 00:00:01 (~ 0,56 MB) PID 5111: H.264 Video, 16:9, 1280x720, 50 fps
+21:53:18 / 00:00:01 (~ 0,56 MB) PID 5112: MPEG Audio Stereo, 48 khz, 192 kbps
+23:36:52 / 01:43:35 (~ 10560,57 MB) Infam not running | EventID: 29337 PDC: 0xC3D72
+23:36:53 / 01:43:35 (~ 10562,43 MB) Stop
+
+Average Data Rate: 1,699 MB/s
+Total Size: 10562,4 MB (11075515408 Bytes)
+Removed Filler Data: 21,5 MB (0,2%)
+
+avior-go info
+VDR-U - Monday 2023-07-24 23:49:49 +0200 CEST 
+
+OriginalPath: \\UMS\recording_pool\recording\Infam_2023-07-24-21-48-00-arte HD (deu).ts
+Recorded/Length: 103m/110m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:103m / l:110m (d:6% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Encoder Info:
+OutputPath: \\UMS\media\transcoded\HD720\Infam - (The Children's Hour) - Zauberhafte Audrey - Berlinale 2011.mkv
+Duration: 8m46.4923058s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\recording_pool\recording\Infam_2023-07-24-21-48-00-arte HD (deu).ts -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\transcoded\HD720\Infam - (The Children's Hour) - Zauberhafte Audrey - Berlinale 2011.mkv

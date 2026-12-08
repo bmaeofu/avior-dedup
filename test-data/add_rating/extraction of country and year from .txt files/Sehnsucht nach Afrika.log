@@ -1,0 +1,39 @@
+ZDF HD 20.02.2011
+
+Sehnsucht nach Afrika
+04:05..05:35
+
+Komödie F/CI 1977
+
+Afrika zur Zeit des 1. Weltkrieges: Eine Gruppe französischer Siedler lebt in Harmonie mit den jenseits der Grenze wohnenden Deutschen. Sie alle genießen die Vorzüge des Kolonialismus. Durch eine alte Zeitung erfahren sie vom Krieg in Europa. Fanatischer Nationalismus und wilde Aggressionen brechen aus. 
+Die ahnungslosen Schwarzen werden von beiden Seiten als Soldaten in eine absurde Schlacht geschickt. Eine unterhaltsame, intelligente und böse Satire auf den Kolonialismus. 
+F / CI, 1977
+
+03:55:00 Start
+03:55:03 Video: 16:9 / 1280x720 @0,8 MB
+03:55:03 Audio: AC3 2/0 / 448 kbps / 48 khz @0,8 MB
+05:39:59 Stop
+
+Total Size 9457,8 MB (9917186454 Bytes)
+
+avior-go info
+VDR-U - Sunday 2023-07-02 15:33:10 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD1\Sehnsucht nach Afrika.mkv
+Recorded/Length: -1m/-1m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD1\Sehnsucht nach Afrika.mkv
+Duration: 4m42.1481276s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD1\Sehnsucht nach Afrika.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD1\Sehnsucht nach Afrika.mkv
+Durations inconsistent!
+Audio: 5142.135
+Video: 5143.48
+Reclength: 6299

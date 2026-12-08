@@ -1,0 +1,36 @@
+3sat HD (AC3,ger) 13.02.2014
+
+I:\Recording\Das Haus der Lerchen_2014-02-13-22-23-05-3sat HD (AC3,ger).ts
+
+Device: Digital Devices DVB-S/S2 Tuner 1 (1)
+
+22:23:05 / 00:00:00 (~ 0,00 MB) Start
+22:23:06 / 00:00:00 (~ 0,27 MB) PID 6510: H.264 Video, 16:9, 1280x720, 50 fps
+22:23:06 / 00:00:00 (~ 0,27 MB) PID 6522: AC3 Audio Stereo, 48 khz, 448 kbps
+22:23:33 / 00:00:28 (~ 32,29 MB) PID 6522: AC3 Audio 5.1, 48 khz, 448 kbps
+00:16:13 / 01:53:08 (~ 9667,19 MB) Stop
+
+Average Data Rate: 1,424 MB/s
+Total Size: 9667,2 MB (10136780272 Bytes)
+Removed Filler Data: 19,2 MB (0,2%)
+ 
+Coded by: VDR - VDR$ 
+Coded on: 14.02.2014 -  1:38:52 
+
+avior-go info
+VDR-U - Tuesday 2023-07-11 18:50:09 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Das Haus der Lerchen.mkv
+Recorded/Length: 113m/115m
+Audio: MULTI_PROBABLY
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\Das Haus der Lerchen.mkv
+Duration: 8m30.8315384s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\Das Haus der Lerchen.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=5.1 -b:a 320k \\UMS\media\re_encode\FilmeHD7\Das Haus der Lerchen.mkv

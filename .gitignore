@@ -208,3 +208,6 @@ tmp_out/
 !test-data/scraper/tobescraped/**/*.mkv
 !test-data/scraper/tobescraped/**/*.mp4
 !test-data/scraper/tobescraped/**/*.log
+# Recorder logs of the Add Rating origin fixtures are test data as well.
+!test-data/add_rating/extraction of country and year from .txt files/*.log
+!test-data/add_rating/extraction of country and year from .txt files/**/*.log

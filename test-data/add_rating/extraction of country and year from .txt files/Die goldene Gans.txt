@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=12.11.2023 15:22:08
+Channel=MDR Sachsen HD (AC3,deu)
+
+[0]
+Id=3231
+Date=12.11.2023
+Time=15:20:00
+Duration=01:05:00
+Title=Die goldene Gans
+Info=Spielfilm /DDR 1964
+Description=Zum Lohn für eine gute Tat findet der Schusterjunge Klaus beim Holzhacken im Wald eine goldene Gans. Sie hat eine merkwürdige Eigenschaft: Jeder, der sie berührt, bleibt an ihr hängen. Als nun Klaus mit seinem prächtigen Vogel des Weges kommt, wollen Neugierige ihn anfassen und habgierige Menschen sich eigenhändig von der Echtheit des goldenen Gefieders überzeugen. Aber o weh, sie kommen nicht mehr los! Unserem Klaus macht das natürlich viel Spaß, und er beschließt, mit diesem komischen Aufzug aufs Schloss zu ziehen. Dort lebt eine traurige Prinzessin, die bisher zu allen Späßen nicht einmal gelächelt hat.||[16:9] [SUB] [AD]   [PDC 12.11. 14:50]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={6ABCCCB4-B67A-4B3E-AE7D-F39A818FEE17}
+
+[Stats]
+Errors=0
+Size=6,18 GB (6637125492 bytes)
+Avr. Datarate=1,641 MB/s
+Device=Tvheadend:9983 20d48b009f 2
+

@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=21.08.2015 01:54:18
+Channel=Das Erste HD (AC3,deu)
+
+[0]
+Id=38701
+Date=21.08.2015
+Time=01:50:00
+Duration=00:15:00
+Title=Charlie & Carl
+Info=Kurzfilm Deutschland 2011 - Kurzfilmnacht im Ersten
+Series=
+Description="Charlie & Carl" ist eine kleine, charmante Geschichte über die Freundschaft zwischen zwei Männern und die gesellschaftlichen Normen und Grenzen zwischen "normal" und "abnorm", mit Frank-Markus Barwasser.|Produziert in HD|[16:9] [H.264] [HD]|[stereo] [deu]|[Dolby Digital 2.0] [deu]|[stereo] [deu]|[Teletext subtitles] [deu]|[DVB subtitles] [deu]|PDC: 21.08. 01:20 (704596)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={001DD28E-7797-484A-A632-9A1F06756C0D}
+
+[Stats]
+Errors=0
+Size=707,54 MB (741911168 bytes)
+Avr. Datarate=0,785 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+

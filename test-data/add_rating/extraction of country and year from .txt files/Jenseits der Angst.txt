@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=10.07.2024 23:12:22
+Channel=3sat HD (AC3,deu)
+
+[0]
+Id=22412
+Date=10.07.2024
+Time=23:12:00
+Duration=01:29:00
+Title=Jenseits der Angst
+Info=Psychothriller, Deutschland 2019
+Description=Psychothriller, Deutschland 2019|Die renommierte Modedesignerin Lisa Hembach irritiert ihre Umgebung durch ihr Verhalten. Sie wirkt fahrig, unkonzentriert und fühlt sich verfolgt.||Albträume, Panikattacken und Angstzustände quälen die eigentlich selbstbewusste, attraktive Frau. Ihr unterlaufen beruflich schwere Fehler, die die neue Kollektion und damit die Zukunft der Firma gefährden.|Darsteller:|Lisa Hembach - Anja Kling|Ronald Kärger - Benjamin Sadler|Stefan Welsner - Moritz Grove|Susanne Burghardt - Milena Dreißig|Karin Korschak - Svenja Jung|Björn Ritter - Dirk Borchardt|Regie: Thorsten Näter|Buch/Autor: Thorsten Näter||HD-Produktion||[16:9] [SUB] [AD]   [PDC 10.07. 23:10]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={77EB83D6-D5EA-4E3E-BE02-87E0AFF410FA}
+
+[Stats]
+Errors=0
+Size=7,34 GB (7876231800 bytes)
+Avr. Datarate=1,415 MB/s
+Device=Tvheadend:9983 20d48b009f 4
+

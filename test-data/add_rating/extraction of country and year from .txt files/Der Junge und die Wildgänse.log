@@ -1,0 +1,61 @@
+KiKA HD (AC3,deu) 03.06.2023
+\\UMS\recording_pool\recording\Der Junge und die Wildgänse_2023-06-03-13-28-00-KiKA HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Digital Devices DVB-S2X Tuner 2 (2)
+EventID: 43289, PDC: 0x1B35E
+Timer Name: Der Junge und die Wildgänse
+Timer Start: 03.06.2023 13:28:00
+Timer Duration: 01:49:00 (109 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+13:28:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+13:28:01 / 00:00:00 (~ 0,00 MB) Der Junge und die Wildgänse not running | EventID: 43289 PDC: 0x1B35E
+13:28:01 / 00:00:01 (~ 0,00 MB) Lassie running | EventID: 44692 PDC: 0x1B34A
+13:28:59 / 00:00:59 (~ 0,00 MB) Lassie not running | EventID: 44692 PDC: 0x1B34A
+13:28:59 / 00:00:59 (~ 0,00 MB) Der Junge und die Wildgänse starts in a few seconds | EventID: 43289 PDC: 0x1B35E
+13:29:38 / 00:01:37 (~ 0,00 MB) Der Junge und die Wildgänse running | EventID: 43289 PDC: 0x1B35E
+
+13:29:38 / 00:00:00 (~ 0,00 MB) Start Recording
+13:29:38 / 00:00:00 (~ 0,00 MB) MOOOMENT! not running | EventID: 43290 PDC: 0x1B3CF
+13:29:38 / 00:00:00 (~ 0,16 MB) PID 6610: H.264 Video, 16:9, 1280x720, 50 fps
+13:29:39 / 00:00:01 (~ 1,69 MB) PID 6622: AC3 Audio Stereo, 48 khz, 448 kbps
+14:22:47 / 00:53:09 (~ 4727,23 MB) Der Junge und die Wildgänse running | EventID: 43289 PDC: 0x1B35E
+14:22:47 / 00:53:09 (~ 4727,23 MB) MOOOMENT! not running | EventID: 43290 PDC: 0x1B3CF
+15:12:43 / 01:43:04 (~ 9213,17 MB) Der Junge und die Wildgänse not running | EventID: 43289 PDC: 0x1B35E
+15:12:43 / 01:43:04 (~ 9213,17 MB) MOOOMENT! starts in a few seconds | EventID: 43290 PDC: 0x1B3CF
+15:12:43 / 01:43:05 (~ 9214,27 MB) Stop
+
+Average Data Rate: 1,490 MB/s
+Total Size: 9214,3 MB (9661867080 Bytes)
+Removed Filler Data: 47,2 MB (0,5%)
+
+avior-go info
+VDR-U - Sunday 2023-06-04 00:49:49 +0200 CEST 
+
+OriginalPath: \\UMS\recording_pool\recording\Der Junge und die Wildgänse_2023-06-03-13-28-00-KiKA HD (AC3,deu).ts
+Recorded/Length: 103m/105m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:103m / l:105m (d:2% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Dupe Module Results:
+DupPath: \\UMS\media\tv\FilmeHD\FilmeHD2\Der Junge und die Wildgänse.mkv
+AgeModule: noch nicht - disabled
+SizeApproxModule: noch nicht - disabled
+LegacyModule: noch nicht - ok
+ResolutionModule: noch nicht - resolution is the same
+DuplicateLengthCheckModule: noch nicht - ok (n:103m/d:103m) with diff: 0%, t:3%
+ErrorReplaceModule: noch nicht - ok
+AudioModule: noch nicht - no action: n:STEREO vs n:STEREO
+LogMatchModule: allow replacement - include match (mode include): -tune hq
+
+Encoder Info:
+OutputPath: \\UMS\media\tv\FilmeHD\FilmeHD2\Der Junge und die Wildgänse.mkv
+Duration: 17m14.2679589s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\recording_pool\recording\Der Junge und die Wildgänse_2023-06-03-13-28-00-KiKA HD (AC3,deu).ts -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af aformat=channel_layouts=stereo -b:a 128k \\UMS\media\tv\FilmeHD\FilmeHD2\Der Junge und die Wildgänse.mkv

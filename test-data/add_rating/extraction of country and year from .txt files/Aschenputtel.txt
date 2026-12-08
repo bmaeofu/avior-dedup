@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=04.12.2023 00:38:07
+Channel=ZDF HD (AC3,deu)
+
+[0]
+Id=3040
+Date=04.12.2023
+Time=00:35:00
+Duration=01:25:00
+Title=Aschenputtel
+Info=Frei nach dem Märchen der Brüder Grimm
+Description=Märchenfilm, Deutschland / Österreich 2010|Marie wird von der bösen Stiefmutter gezwungen, wie eine Dienstmagd in der Asche zu schlafen. Doch das Mädchen ist von Zaubermächten zu ganz anderem bestimmt.||Nicht nur die Tauben, sondern auch der magische Baum auf dem Grab der leiblichen Mutter stehen ihr zur Seite. Nur so gelingt es Aschenputtel, am Ball im Schloss teilzunehmen. Was dort alle sehen, sieht auch Prinz Leonhard sofort: dass sie die Schöne ist.|Darsteller:|Aschenputtel - Emilia Schüle|Prinz Leonhard - Max Felder|Therese - Simone Thomalla|Clothilde - Johanna Paliege|Graf Peter - Sebastian Wendelin|Vater - Gabriel Barylli|Regie: Susanne Zanke|Buch/Autor: Bettina Janis|Kamera: Makus Selikovsky|Schnitt: Charlotte Müllner, Michaela Müllner|Musik: Hannes M. Schalle|HD-Produktion||[16:9] [SUB]   [PDC 04.12. 00:35]
+Charset=255
+Content=80
+MinimumAge=0
+TimerID={61DA46DE-2EAE-41C6-8BD8-CBF1015FFF3F}
+
+[Stats]
+Errors=0
+Size=8,65 GB (9291526820 bytes)
+Avr. Datarate=1,731 MB/s
+Device=Tvheadend:9983 20d48b009f 8
+

@@ -1,0 +1,193 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Viva Sapato!</title>
+  <originaltitle>Viva Sapato!</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>4.700000</value>
+      <votes>126</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>A light-hearted and high-spirited story, full of spice, sensuality and romance, Viva Zapato tells the tale of Dolores, a beautiful Cuban dancer who decides to leave her failing marriage and open a restaurant by the beach with her aunt from Brazil. When her aunt sends her a pair of shoes instead of the money to start up the restaurant, she angrily sells the useless gift for spare change. Her dream fades away - until she discovers that the money was hidden in the heel. The zany search for the shoes begins, as she follows the footsteps through the lively streets of Havana, running into the quirky, colorful characters that bring Viva Zapato and Dolores' dream.</plot>
+  <tagline>Sometimes it's really hard finding the right pair of shoes</tagline>
+  <runtime>85</runtime>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/lipffQJ5tYWZHHLV4Mot518h1Xx.jpg</thumb>
+  <thumb spoof="" cache="" aspect="poster" preview="">https://image.tmdb.org/t/p/original/cG4nAakcJ2wtbcozhvCs0RzQafE.jpg</thumb>
+  <thumb spoof="" cache="" aspect="keyart" preview="">https://image.tmdb.org/t/p/original/lipffQJ5tYWZHHLV4Mot518h1Xx.jpg</thumb>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>147386</id>
+  <uniqueid type="imdb">tt0304906</uniqueid>
+  <uniqueid type="tmdb" default="true">147386</uniqueid>
+  <genre>Comedy</genre>
+  <country>Brazil</country>
+  <videoassettitle>Standard Edition</videoassettitle>
+  <videoassetid>40400</videoassetid>
+  <videoassettype>0</videoassettype>
+  <hasvideoversions>false</hasvideoversions>
+  <hasvideoextras>false</hasvideoextras>
+  <isdefaultvideoversion>true</isdefaultvideoversion>
+  <credits>Luiz Carlos Lacerda</credits>
+  <director>Luiz Carlos Lacerda</director>
+  <premiered>2003-05-17</premiered>
+  <year>2003</year>
+  <status />
+  <code />
+  <aired />
+  <studio>Euroficción S.L.</studio>
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5100</durationinseconds>
+        <stereomode />
+        <hdrtype />
+      </video>
+      <audio>
+        <codec>opus</codec>
+        <language />
+        <channels>2</channels>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Marcello Antony</name>
+    <role>Fifi Capote</role>
+    <order>0</order>
+    <thumb>https://image.tmdb.org/t/p/original/4tywFxaAP8TnhC41l2jAS1DRhyN.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Paula Burlamaqui</name>
+    <role>Trini</role>
+    <order>1</order>
+    <thumb>https://image.tmdb.org/t/p/original/6OjSOyv9Iw4toZ0nO88VN1nlLWG.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Louise Cardoso</name>
+    <role>D. Magalys</role>
+    <order>2</order>
+    <thumb>https://image.tmdb.org/t/p/original/fxRHXPSnfvefSGCasWbfGunjGwb.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Vladimir Cruz</name>
+    <role>Carlos</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/pF1E0awlVoJHtzAx0ZL6HLCGqEZ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>María Galiana</name>
+    <role>Mercedez</role>
+    <order>4</order>
+    <thumb>https://image.tmdb.org/t/p/original/A2uYbs3J0pLOExhyo4GDrAt2Ck4.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Caio Junqueira</name>
+    <role>Jobson</role>
+    <order>5</order>
+    <thumb>https://image.tmdb.org/t/p/original/oO2ncA8EDcszRl4T3d82rPVRQ4w.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Léa Garcia</name>
+    <role>Mãe de santo</role>
+    <order>6</order>
+    <thumb>https://image.tmdb.org/t/p/original/zNVk9FWikhnGiKZnsmyk2k2oThX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Irene Ravache</name>
+    <role>Isolda</role>
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/3uh9EbhuWUULtsbSxcxCiyDNGsX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ney Latorraca</name>
+    <role>Claudionor</role>
+    <order>8</order>
+    <thumb>https://image.tmdb.org/t/p/original/25yf8rSe5QMlvU6ZszRoefSAXAJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Zezé Motta</name>
+    <role>Mulher do avião</role>
+    <order>9</order>
+    <thumb>https://image.tmdb.org/t/p/original/zj4Lry4VxYdxCBkhQyd4BF5qEUx.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Maitê Proença</name>
+    <role>Caroline</role>
+    <order>10</order>
+    <thumb>https://image.tmdb.org/t/p/original/4IQ4abY8UMAW5npb9DtZu8tXE0D.jpg</thumb>
+  </actor>
+  <actor>
+    <name>José Wilker</name>
+    <role>Fernando</role>
+    <order>11</order>
+    <thumb>https://image.tmdb.org/t/p/original/3FwZb9fKvd01zpfscDNa0o2CwWM.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ângela Vieira</name>
+    <role>Dra. Máxima</role>
+    <order>12</order>
+    <thumb>https://image.tmdb.org/t/p/original/z6OAGsrVr2ra5gd9tqJiCweSJUv.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Isadora Ribeiro</name>
+    <role>Eugenia Maria</role>
+    <order>13</order>
+    <thumb>https://image.tmdb.org/t/p/original/4hJ7ECTcnH0vXEXwPb1twFIa1wU.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Cláudia Mauro</name>
+    <role>Conchita</role>
+    <order>14</order>
+    <thumb>https://image.tmdb.org/t/p/original/a8WO0nh9xdR3JLxLsoBsXuYp2MQ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Paulo César Grande</name>
+    <role>Marido de Dra. Máxima</role>
+    <order>15</order>
+    <thumb>https://image.tmdb.org/t/p/original/kWI7FfAFyGkZrVd55rpFD98d4qJ.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Laura Ramos</name>
+    <role>Dolores</role>
+    <order>16</order>
+    <thumb />
+  </actor>
+  <actor>
+    <name>Jorge Sanz</name>
+    <role>José</role>
+    <order>17</order>
+    <thumb>https://image.tmdb.org/t/p/original/8MmH5A2zDHCdFyA691nn6xJY49I.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Buza Ferraz</name>
+    <role>Agente 1</role>
+    <order>18</order>
+    <thumb>https://image.tmdb.org/t/p/original/vDaEeeS8CVEY3CASmzdjTqVoDCX.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Ernesto Piccolo</name>
+    <role>Agente 2</role>
+    <order>19</order>
+    <thumb>https://image.tmdb.org/t/p/original/7QLOWbm1cZ5pQITJSoOrn0iG5hB.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2023-07-10 00:09:18</dateadded>
+  <nfo_score>11.00</nfo_score>
+  <nfo_score_type>base</nfo_score_type>
+  <year_diff>3</year_diff>
+  <plot_sim_score>0.8000</plot_sim_score>
+  <plot_sim_score_date>2026-09-05</plot_sim_score_date>
+  <nfo_updated>2026-09-05</nfo_updated>
+  <nfostatus>Check nfo file (year_difference=3 plot_sim=0.8000; score=11.00 Threshold 12.0 plot_sim=0.8000)</nfostatus>
+</movie>

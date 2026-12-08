@@ -1,0 +1,41 @@
+ZDF HD 15.07.2011
+
+Das 11. Gebot
+00:40..02:20
+
+Drama GB/USA 2005
+
+Auf der Suche nach Zuwendung drängt sich ein junger Latino in das Leben seines ihm bisher unbekannten Vaters und dessen mustergültiger Familie. Als sein Vater, das geistliche Oberhaupt einer frommen Baptistengemeinde in Texas, ablehnend auf die Annäherungsversuche des verdrängten Sprösslings reagiert, bereitet er die Bühne für eine Tragödie biblischen Ausmaßes. 
+Prominent besetztes Generationendrama über Schuld und Sühne, Gewalt und Leidenschaft. 
+GB / USA, 2005
+
+00:30:00 Start
+00:30:02 Video: 16:9 / 1280x720 @0,8 MB
+00:30:02 Audio: AC3 2/0 / 448 kbps / 48 khz @0,8 MB
+00:41:55 Audio: AC3 3/2 + SW / 448 kbps / 48 khz @1071,4 MB
+02:16:38 Audio: AC3 2/0 / 448 kbps / 48 khz @9606,7 MB
+02:24:59 Stop
+
+Total Size 10359,0 MB (10862214140 Bytes)
+
+avior-go info
+VDR-U - Sunday 2023-07-09 15:37:45 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Das 11. Gebot.mkv
+Recorded/Length: -1m/-1m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\Das 11. Gebot.mkv
+Duration: 7m36.2068326s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\Das 11. Gebot.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD7\Das 11. Gebot.mkv
+Durations inconsistent!
+Audio: 5688.478
+Video: 5688.28
+Reclength: 6899

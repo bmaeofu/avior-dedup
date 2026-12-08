@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=19.01.2014 00:22:17
+Channel=ZDF HD (AC3,ger)
+
+[0]
+Id=19860
+Date=19.01.2014
+Time=00:20:00
+Duration=01:45:00
+Title=Die totale Erinnerung - Total Recall
+Info=Science Fiction USA/1989
+Series=
+Description=Es ist das Jahr 2075. Der Bauarbeiter Doug Quaid hat eigentlich alles, was zu einem bescheidenen Glück gehört: einen sicheren Job, eine schöne Wohnung und eine liebevolle Ehefrau namens Lori. |Alles wäre bestens, wenn Quaid nicht dauernd von Träumen gequält würde, in denen er ein ganz anderes Leben führt: ein Leben auf dem kolonialisierten Planeten Mars. Bald wird klar: Quaid ist in Wirklichkeit ein Agent - und so gerät der vermeintlich harmlose Mann in eine tödliche Auseinandersetzung um die Macht auf dem Mars. |USA, 1989|HD-Produktion|Altersfreigabe: 16|[16:9] [H.264] [HD]|[surround sound] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 2.0] [deu]|[DVB subtitles] [deu]|PDC: 19.01. 00:05 (624645)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={E1835154-A3F6-4828-878C-5F66BA48C316}
+
+[Stats]
+Errors=0
+Size=9,76 GB (10476084364 bytes)
+Avr. Datarate=1,574 MB/s
+Device=TeVii DVB-S/S2 Receiver (3)
+

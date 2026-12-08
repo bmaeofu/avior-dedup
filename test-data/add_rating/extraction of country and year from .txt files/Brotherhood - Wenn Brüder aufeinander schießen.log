@@ -1,0 +1,32 @@
+3sat HD (AC3,ger) 26.07.2013
+
+I:\Recording\Brotherhood - Wenn Br�der aufeinander schie�en_2013-07-26-22-37-58-3sat HD (AC3,ger).ts
+
+Device: Digital Devices DVB-S/S2 Tuner 2 (2)
+
+22:37:58 / 00:00:00 (~ 0,00 MB) Start
+22:37:58 / 00:00:00 (~ 1,34 MB) PID 6510: H.264 Video, 16:9, 1280x720, 50 fps
+22:37:58 / 00:00:00 (~ 1,34 MB) PID 6522: AC3 Audio Stereo, 48 khz, 448 kbps
+00:56:54 / 02:18:56 (~ 12791,17 MB) Stop
+
+Average Data Rate: 1,534 MB/s
+Total Size: 12791,2 MB (13412509944 Bytes)
+Removed Filler Data: 66,6 MB (0,5%)
+
+avior-go info
+VDR-U - Saturday 2023-07-15 14:27:29 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Brotherhood - Wenn Brüder aufeinander schießen.mkv
+Recorded/Length: 138m/140m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\Brotherhood - Wenn Brüder aufeinander schießen.mkv
+Duration: 6m49.4117786s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\Brotherhood - Wenn Brüder aufeinander schießen.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD7\Brotherhood - Wenn Brüder aufeinander schießen.mkv

@@ -1,0 +1,28 @@
+[General]
+Version=1.1
+
+[Media]
+Created=09.10.2018 23:50:01
+Channel=ServusTV HD Deutschland (AC3)
+
+[0]
+Id=9173
+Date=10.10.2018
+Time=00:00:00
+Duration=01:35:00
+Title=2 Millionen Dollar Trinkgeld
+Info=
+Series=
+Description=Eigentlich ist es nicht mehr als eine nette Geste, die der verheiratete Charlie (Nicolas Cage) der Kellnerin Yvonne (Bridget Fonda) erweisen möchte. Der New Yorker Polizist hat kein Kleingeld in der Tasche, und um die hübsche Bedienung nicht leer ausgehen zu lassen, verspricht er ihr die Hälfte eines eventuellen Lottogewinns. Zur Überraschung gewinnt Charlie mit seinem Los, das er für seine Frau Muriel gekauft hat, den Hauptpreis. Charlie gelingt es, seine Gattin zu überzeugen, die Hälfte der 4 Millionen Dollar-Prämie an Yvonne abzugeben. Die arme Yvonne kann das Geld gut gebrauchen, plant sie doch seit längerem die Scheidung. Im Gegensatz zu Yvonne, die sozial sehr aktiv ist, will Muriel mit dem Gewinn endlich das Leben genießen. Das führt zu Streitigkeiten mit Charlie, der sich zunehmend zu Yvonne hingezogen fühlt. Muriel, beraten von dem skrupellosen Investor Gross, will den gesamten Lottogewinn. Sie reicht die Scheidung ein und verlangt nicht nur die 1 Million Dollar Charlies, sondern auch die an Yvonne gezahlten 2 Millionen Dollar. Und Muriels Chancen stehen nicht schlecht.||||Die romantische Komödie "2 Millionen Dollar Trinkgeld" beruht zum Teil auf einer wahren Begebenheit, die sich in New York Mitte der 1980er-Jahre auf ähnliche Weise ereignete. Der US-Regisseur Andrew Bergman ("Honeymoon in Vegas") hat das Geschehen kinogemäß dramatisiert und mit einer herzerwärmenden Liebesgeschichte angereichert. Hollywood-Star Nicolas Cage spielt perfekt den ehrlichen Polizeibeamten Charlie, der sich unsterblich in die gutmütige Kellnerin Yvonne (Bridget Fonda) verliebt. (OT: It Could Happen to You)|Romanze, Vereinigte Staaten Von Amerika 1994, R: Andrew Bergman|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [eng]|[Dolby Digital 5.1] [deu]|PDC: 09.10. 23:59 (316923)
+Charset=255
+Content=0
+MinimumAge=0
+TimerID={4E4B56D5-00E5-4D86-AF61-BB0ED62962A8}
+
+[Stats]
+Errors=2
+Size=7,17 GB (7700359868 bytes)
+Avr. Datarate=1,064 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 2 (2)
+
+ 

@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=03.03.2014 23:48:01
+Channel=ZDF HD (AC3,ger)
+
+[0]
+Id=21312
+Date=03.03.2014
+Time=23:50:00
+Duration=01:05:00
+Title=Kleines Fernsehspiel Der zweite Mann
+Info=Mysterythriller D/2013
+Series=
+Description=Der zurückhaltende Wirtschaftsprüfer Adrian wird aufgrund der Kündigung seines Vorgängers befördert und übernimmt die jährliche Buchprüfung einer Investmentbank. Doch die Freude über den beruflichen Aufstieg währt nur kurz. |Die Geschäftsfrau Rebecca stößt ihn auf das dunkle Geheimnis der Bank: Die Bücher sind manipuliert und die Finanzen bis zum Kern verrottet. Adrian begreift, dass er die Stellung nur bekommen hat, weil man ihn für schwach und beeinflussbar hielt.|HD-Produktion|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 2.0] [deu]|[DVB subtitles] [deu]|PDC: 03.03. 23:50 (105970)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={3B3B56C5-EA8C-450C-A3EB-2AD4878D12C1}
+
+[Stats]
+Errors=0
+Size=5,59 GB (6000631564 bytes)
+Avr. Datarate=1,475 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+

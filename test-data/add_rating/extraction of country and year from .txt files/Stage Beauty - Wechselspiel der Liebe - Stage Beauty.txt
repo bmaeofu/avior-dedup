@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=16.10.2013 23:02:14
+Channel=BR Süd HD (AC3,deu)
+
+[0]
+Id=6081
+Date=16.10.2013
+Time=23:00:00
+Duration=01:45:00
+Title=Stage Beauty - Wechselspiel der Liebe
+Info=Stage Beauty FSK 12 Spielfilm Spielfilm Großbritannien/Deutschland/USA, 2004
+Series=
+Description=London, 1660: An Englands Theatern dürfen von Rechts wegen ausschließlich Männer auftreten - weshalb sämtliche Frauenrollen traditionell von Männern gespielt werden. Edward "Ned" Kynaston ist der populärste unter den Frauendarstellern und war während seiner ganzen Karriere noch nie als Mann auf der Bühne zu sehen. Durch seine Theaterauftritte ist der Schauspieler in der ganzen Stadt berühmt. Selbst König Charles II. gehört zu seinen Verehrern, mit dem Duke of Buckingham hat Kynaston gar eine Affäre.|[16:9] [H.264] [HD]|[stereo] [deu]|[Dolby Digital 2.0] [deu]|[stereo] [deu]|[Teletext subtitles] [deu]|[DVB subtitles] [deu]|PDC: 16.10. 23:00 (546240)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={9DBE27A7-AD4D-4708-9E70-E4B815C63B4A}
+
+[Stats]
+Errors=0
+Size=8,25 GB (8859271392 bytes)
+Avr. Datarate=1,371 MB/s
+Device=Professional DVB Digital TV DVBS2 (1)
+

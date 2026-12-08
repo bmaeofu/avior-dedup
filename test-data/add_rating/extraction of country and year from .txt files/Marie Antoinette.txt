@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=04.06.2023 00:30:00
+Channel=ServusTV HD Deutschland (AC3,ger)
+
+[0]
+Id=2855
+Date=04.06.2023
+Time=00:39:00
+Duration=01:51:00
+Title=Marie Antoinette
+Info=
+Description=Es ist nur auf den ersten Blick eine Traum-Ehe zwischen der 14-Jährigen Erzherzogin Marie Antoinette (Kirsten Dunst) aus Österreich, und Ludwig XIV. (Jason Schwartzman), dem französischen Thronfolger. Die Heirat hatte vor allem politische Gründe. Bald merkt die hübsche Marie Antoinette, dass ihr Gemahl an einem erfüllten Liebesleben kein Interesse zeigt. Ihre Mutter Maria Theresia, Kaiserin in Wien, fordert dagegen schnell eine Schwangerschaft, um die Stellung ihrer Tochter an Ludwigs Hof zu festigen. Aber alle Bemühungen von Marie Antoinette sind vergeblich. Die junge Österreicherin fühlt sich zunehmend als Fremdkörper unter dem strengen französischem Adel. Das Luxusleben in prächtigen Gewändern, der teure Schmuck, die prunkvollen Feste und Veranstaltungen sind nur flüchtiger Trost. Nachdem sie sich auch noch mit Ludwig XV., dem Vater ihres Gatten, verkracht hat, wird ihre Position am Hof immer kritischer. Doch dann erhält Marie Antoinette von ihrem Bruder einen wertvollen Tipp, um ihre Ehe zu retten.   ||||Obwohl "Marie Antoinette" an Originalschauplätzen in Frankreich gedreht wurde, ging es Regisseurin Sofia Coppola nicht um historische Genauigkeit. So ist Coppolas Marie Antoinette auch keine politische Intrigantin und verhasste Königin, sondern nur ein Teenager, der zur falschen Zeit am falschen Ort lebt. Coppolas Drama funktioniert als zeitgemäße Version des klassischen Historienfilms, mit modern agierenden Schauspielern in dekadentem kaiserlichen Ambiente, und einer Filmmusik, die sowohl Rokoko-Stücke als auch Pop-Songs von Air und New Order umfasst. Kirsten Dunst spielt facettenreich die tragische Hauptfigur Marie Antoinette, ihr schüchterner Ehemann und späterer König Ludwig XIV. wird von Jason Schwartzman dargestellt.|Vereinigte Staaten Von Amerika 2006, R: Sofia Coppola|[16:9] [5.1]   [PDC 04.06. 00:35]
+Charset=255
+Content=0
+MinimumAge=0
+TimerID={52BA4906-9121-434D-9E2A-86785CEAF1E4}
+
+[Stats]
+Errors=0
+Size=7,72 GB (8287026276 bytes)
+Avr. Datarate=1,054 MB/s
+Device=Digital Devices DVB-S2X Tuner 3 (3)
+

@@ -1,0 +1,83 @@
+ServusTV HD Deutschland (AC3) 07.06.2022
+\\UMS\recording_pool\recording\Monty Pythons wunderbare Welt der Schwerkraft_2022-06-07-00-45-00-ServusTV HD Deutschland (AC3).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: DVBViewer Media Server (VDR-M) 7
+EventID: 50514, PDC: 0x3B032
+Timer Name: Monty Pythons wunderbare Welt der Schwerkraft
+Timer Start: 07.06.2022 00:45:00
+Timer Duration: 01:44:00 (104 min. incl. 5 min. lead time, 15 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/end update by EPG
+
+00:45:00 / 00:00:00 (~ 0,00 MB) Start Recording
+00:45:01 / 00:00:00 (~ 0,00 MB) Martina Schwarzmann - genau Richtig! running | EventID: 50513 PDC: 0x335DF
+00:45:01 / 00:00:01 (~ 0,00 MB) Monty Pythons wunderbare Welt der Schwerkraft not running | EventID: 50514 PDC: 0x3B032
+00:45:02 / 00:00:01 (~ 0,87 MB) PID 4920: H.264 Video, 16:9, 1920x1080, 25 fps
+00:45:02 / 00:00:01 (~ 0,87 MB) PID 4924: AC3 Audio 5.1, 48 khz, 384 kbps
+00:50:02 / 00:05:02 (~ 332,35 MB) Martina Schwarzmann - genau Richtig! running | EventID: 50513 PDC: 0x335DF
+00:50:03 / 00:05:03 (~ 332,35 MB) Monty Pythons wunderbare Welt der Schwerkraft starts in a few seconds | EventID: 50514 PDC: 0x3B032
+00:50:17 / 00:05:17 (~ 347,95 MB) Monty Pythons wunderbare Welt der Schwerkraft running | EventID: 50514 PDC: 0x3B032
+00:50:18 / 00:05:17 (~ 347,95 MB) Terra Mater not running | EventID: 50515 PDC: 0x3B08D
+02:13:45 / 01:28:44 (~ 5764,73 MB) Monty Pythons wunderbare Welt der Schwerkraft running | EventID: 50514 PDC: 0x3B032
+02:13:46 / 01:28:45 (~ 5765,87 MB) Terra Mater starts in a few seconds | EventID: 50515 PDC: 0x3B08D
+02:14:00 / 01:28:59 (~ 5781,58 MB) Terra Mater running | EventID: 50515 PDC: 0x3B08D
+02:14:01 / 01:29:00 (~ 5782,70 MB) Mega-Bauten not running | EventID: 50516 PDC: 0x3B0C0
+02:29:00 / 01:43:59 (~ 6747,17 MB) Stop
+
+Average Data Rate: 1,081 MB/s
+Total Size: 6747,2 MB (7074918272 Bytes)
+Removed Filler Data: 276,7 MB (4,1%)
+
+VDR-U - Tuesday 2022-06-07 03:01:59 +0200 CEST 
+
+OriginalPath: \\UMS\recording_pool\recording\Monty Pythons wunderbare Welt der Schwerkraft_2022-06-07-00-45-00-ServusTV HD Deutschland (AC3).ts
+Recorded/Length: 103m/84m
+Audio: MULTI
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:103m / l:84m (d:-23% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Dupe Module Results:
+DupPath: \\UMS\media\tv\FilmeHD\FilmeHD1\Monty Pythons wunderbare Welt der Schwerkraft.mkv
+DuplicateLengthCheckModule: noch nicht - ok
+ErrorReplaceModule: noch nicht - ok
+LegacyModule: noch nicht - ok
+AgeModule: noch nicht - ok
+AudioModule: allow replacement - new file better: n:MULTI vs o:STEREO
+
+Encoder Info:
+OutputPath: \\UMS\media\tv\FilmeHD\FilmeHD1\Monty Pythons wunderbare Welt der Schwerkraft.mkv
+Duration: 29m53.528577s
+Parameters: -n -init_hw_device qsv=hw -filter_hw_device hw -i \\UMS\recording_pool\recording\Monty Pythons wunderbare Welt der Schwerkraft_2022-06-07-00-45-00-ServusTV HD Deutschland (AC3).ts -vf hwupload=extra_hw_frames=64,format=qsv -c:v hevc_qsv -vf yadif=0:-1:0 -r 25 -qscale 18 -preset slow -profile:v main -acodec copy \\UMS\media\tv\FilmeHD\FilmeHD1\Monty Pythons wunderbare Welt der Schwerkraft.mkv
+
+VAVA - Tuesday 2022-06-28 19:32:21 +0200 CEST 
+
+OriginalPath: \\UMS\recording_pool\recording\Monty Pythons wunderbare Welt der Schwerkraft_2022-06-07-00-45-00-ServusTV HD Deutschland (AC3).ts
+Recorded/Length: 103m/84m
+Audio: MULTI
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:103m / l:84m (d:-23% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Dupe Module Results:
+DupPath: \\UMS\media\tv\FilmeHD\FilmeHD1\Monty Pythons wunderbare Welt der Schwerkraft.mkv
+DuplicateLengthCheckModule: noch nicht - ok (n:103m/d:103m) with diff: 0%, t:3%
+ErrorReplaceModule: noch nicht - ok
+LegacyModule: noch nicht - ok
+AgeModule: noch nicht - ok
+AudioModule: noch nicht - no action: n:MULTI vs n:MULTI
+ResolutionModule: noch nicht - resolution is the same
+LogMatchModule: noch nicht - no matches
+SizeApproxModule: allow replacement - new/old: ratio: 3.66 GB/5.53 GB: 33
+
+Encoder Info:
+OutputPath: \\UMS\media\tv\FilmeHD\FilmeHD1\Monty Pythons wunderbare Welt der Schwerkraft.mkv
+Duration: 24m46.2229367s
+Parameters: -n -i \\UMS\recording_pool\recording\Monty Pythons wunderbare Welt der Schwerkraft_2022-06-07-00-45-00-ServusTV HD Deutschland (AC3).ts -c:v hevc_nvenc -vf yadif=0:-1:0 -preset p7 -tune hq -rc vbr -rc-lookahead 32 -cq 28 -multipass fullres -r 25 -acodec copy \\UMS\media\tv\FilmeHD\FilmeHD1\Monty Pythons wunderbare Welt der Schwerkraft.mkv

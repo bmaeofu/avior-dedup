@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=18.09.2013 23:30:01
+Channel=BR Süd HD (AC3,deu)
+
+[0]
+Id=5003
+Date=18.09.2013
+Time=23:30:00
+Duration=01:25:00
+Title=The Baxter - Geheiratet wird später
+Info=The Baxter Spielfilm Spielfilm USA, 2005
+Series=
+Description=Elliot Sherman hat einfach kein Glück mit den Frauen. Dementsprechend fragt sich Elliot immer noch, wie es dazu kommen konnte, dass eine Frau wie die glamouröse Caroline ihn heiraten möchte. Denn tatsächlich ist der altmodische Buchhalter alles andere als ein Frauenschwarm - ist er doch nicht besonders attraktiv, eher antriebslos und immer ein Quäntchen neben der Spur. Doch dann wirft der überraschende Auftritt von Carolines Exfreund Bradley bei der Verlobungsfeier einen dunklen Schatten auf Elliots und Carolines gemeinsame Zukunft. Zumal Bradley das absolute Gegenteil von Elliot ist: Er sieht nicht nur gut aus, sondern ist obendrein geistreich, wohlhabend, sportlich und sensibel.|[16:9] [H.264] [HD]|[stereo] [deu]|[Dolby Digital 2.0] [deu]|[stereo] [deu]|[DVB subtitles] [deu]|PDC: 18.09. 23:00 (609728)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={B35F5F46-3C0B-4CBD-8D49-7DB820103D00}
+
+[Stats]
+Errors=0
+Size=7,34 GB (7878855528 bytes)
+Avr. Datarate=1,499 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+

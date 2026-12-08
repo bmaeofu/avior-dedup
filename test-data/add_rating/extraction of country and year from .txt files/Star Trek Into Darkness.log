@@ -1,0 +1,67 @@
+ZDF HD (AC3,deu) 18/08/2024
+\\192.168.178.75\recording_pool\recording\Star Trek  Into Darkness_2024-08-18-00-18-00-ZDF HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 7
+EventID: 12062, PDC: 0x94014
+Timer Name: Star Trek: Into Darkness
+Timer Start: 18/08/2024 00:18:00
+Timer Duration: 02:04:00 (124 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Search:*
+Monitoring Mode: Start/stop by running status
+
+00:18:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+00:18:01 / 00:00:00 (~ 0,00 MB) das aktuelle sportstudio running | EventID: 12060 PDC: 0x8C5C0
+00:18:01 / 00:00:01 (~ 0,00 MB) heute Xpress not running | EventID: 12061 PDC: 0x9400F
+00:21:34 / 00:03:34 (~ 0,00 MB) das aktuelle sportstudio not running | EventID: 12060 PDC: 0x8C5C0
+00:21:34 / 00:03:34 (~ 0,00 MB) heute Xpress starts in a few seconds | EventID: 12061 PDC: 0x9400F
+00:22:23 / 00:04:22 (~ 0,00 MB) heute Xpress running | EventID: 12061 PDC: 0x9400F
+00:22:23 / 00:04:22 (~ 0,00 MB) Star Trek: Into Darkness not running | EventID: 12062 PDC: 0x94014
+00:23:20 / 00:05:19 (~ 0,00 MB) heute Xpress running | EventID: 12061 PDC: 0x9400F
+00:23:20 / 00:05:19 (~ 0,00 MB) Star Trek: Into Darkness not running | EventID: 12062 PDC: 0x94014
+00:23:20 / 00:05:19 (~ 0,00 MB) End time change 02:20:00 to 02:25:00
+00:24:14 / 00:06:13 (~ 0,00 MB) heute Xpress running | EventID: 12061 PDC: 0x9400F
+00:24:14 / 00:06:13 (~ 0,00 MB) Star Trek: Into Darkness not running | EventID: 12062 PDC: 0x94014
+00:24:14 / 00:06:13 (~ 0,00 MB) End time change 02:25:00 to 02:30:00
+00:25:09 / 00:07:09 (~ 0,00 MB) heute Xpress running | EventID: 12061 PDC: 0x9400F
+00:25:09 / 00:07:09 (~ 0,00 MB) Star Trek: Into Darkness not running | EventID: 12062 PDC: 0x94014
+00:27:59 / 00:09:58 (~ 0,00 MB) heute Xpress not running | EventID: 12061 PDC: 0x9400F
+00:27:59 / 00:09:58 (~ 0,00 MB) Star Trek: Into Darkness starts in a few seconds | EventID: 12062 PDC: 0x94014
+00:28:48 / 00:10:47 (~ 0,00 MB) Star Trek: Into Darkness running | EventID: 12062 PDC: 0x94014
+
+00:28:48 / 00:00:00 (~ 0,00 MB) Start Recording
+00:28:48 / 00:00:00 (~ 0,00 MB) Das Tal der vergessenen Kinder not running | EventID: 12063 PDC: 0x94094
+00:28:49 / 00:00:00 (~ 0,90 MB) PID 6122: AC3 Audio 5.1, 48 khz, 448 kbps
+00:28:50 / 00:00:01 (~ 2,66 MB) PID 6110: H.264 Video, 16:9, 1280x720, 50 fps
+02:25:31 / 01:56:42 (~ 12122,21 MB) Star Trek: Into Darkness running | EventID: 12062 PDC: 0x94014
+02:25:31 / 01:56:42 (~ 12122,21 MB) Das Tal der vergessenen Kinder not running | EventID: 12063 PDC: 0x94094
+02:27:14 / 01:58:25 (~ 12299,78 MB) PID 6122: AC3 Audio Stereo, 48 khz, 448 kbps
+02:27:44 / 01:58:56 (~ 12352,52 MB) Star Trek: Into Darkness not running | EventID: 12062 PDC: 0x94014
+02:27:44 / 01:58:56 (~ 12352,52 MB) Das Tal der vergessenen Kinder starts in a few seconds | EventID: 12063 PDC: 0x94094
+02:27:45 / 01:58:56 (~ 12354,29 MB) Stop
+
+Average Data Rate: 1,731 MB/s
+Total Size: 12354,3 MB (12954416360 Bytes)
+
+avior-go info
+VDR-U - Tuesday 2024-08-27 20:18:52 +0200 CEST 
+
+OriginalPath: \\192.168.178.75\recording_pool\re_encode\Star Trek  Into Darkness_2024-08-18-00-18-00-ZDF HD (AC3,deu).ts
+Recorded/Length: 118m/120m
+Audio: MULTI_MAYBE
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:118m / l:120m (d:2% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Dupe Module Results:
+DupPath: \\192.168.178.75\media\tv\FilmeHD\FilmeHD2\Star Trek Into Darkness.mkv
+DuplicateLengthCheckModule: noch nicht - ok (n:118m/d:118m) with diff: 0%, t:3%
+ErrorReplaceModule: allow replacement - new file better, less errors (new/old): 0/1
+
+Encoder Info:
+OutputPath: \\192.168.178.75\media\tv\FilmeHD\FilmeHD2\Star Trek Into Darkness.mkv
+Duration: 14m28.3689643s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\192.168.178.75\recording_pool\re_encode\Star Trek  Into Darkness_2024-08-18-00-18-00-ZDF HD (AC3,deu).ts -map 0 -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af pan=7.1|FL=c0|FR=c1|FC=c2|LFE=c3|SL=c4|SR=c5 -b:a 320k \\192.168.178.75\media\tv\FilmeHD\FilmeHD2\Star Trek Into Darkness.mkv

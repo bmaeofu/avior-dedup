@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=25.08.2022 20:15:03
+Channel=ServusTV HD Deutschland (AC3,ger)
+
+[0]
+Id=53044
+Date=25.08.2022
+Time=20:15:00
+Duration=01:41:00
+Title=Greenfingers - Harte Jungs und zarte Triebe
+Info=
+Description=Dank einer Ausnahmegenehmigung dürfen die Häftlinge einer britischen Strafanstalt einen Gefängnisgarten gestalten. Angeführt von dem ehrgeizigen Colin (Clive Owen) finden die Insassen immer größeren Gefallen am Gärtnern. Nachdem die renommierte Botanikerin Georgina Woodhouse (Helen Mirren) auf die Aktivitäten der Häftlinge aufmerksam wird, können sie auch außerhalb der Anstalt arbeiten. Die Truppe hätte sogar die Möglichkeit, bei der bedeutendsten Gartenschau Englands mitzuwirken. Doch dann geraten die Sträflinge in Verdacht, an einem Diebstahl beteiligt zu sein, und müssen wieder ins Gefängnis zurück. Ihrem Gefängnisgarten bleiben sie dennoch treu. Selbst Colin, der auf Bewährung entlassen wurde, lässt sich erneut verhaften, um wieder als Gärtner zu arbeiten. Als der Minister vorschlägt, trotz aller Vorkommnisse die Teilnahme an der Gartenschau zu gestatten, ist der Ehrgeiz der Häftlinge erneut geweckt. Nur diesmal wollen sie sich nichts zu schulden kommen lassen.  ||||Wie man auf der Erfolgsleiter nach oben klettern kann, trotz einer Vielzahl schier unüberwindbarer Hindernisse, das zeigt "Greenfingers - Harte Jungs und zarte Triebe". Die originelle Filmkomödie des US-Regisseurs Joel Hershman, von dem auch das Drehbuch stammt, bricht dabei bewusst mit Klischees und Stereotypen. Gleich zwei Topstars stehen auf der Besetzungsliste: Clive Owen spielt den kämpferischen Sträflingsgärtner Colin, während Helen Mirren die Blumenexpertin Georgina Woodhouse verkörpert.|Comedy, Vereinigtes Königreich 2000, R: Joel Hershman||[16:9] [5.1]   [PDC 25.08. 20:15]
+Charset=255
+Content=0
+MinimumAge=0
+TimerID={C8A09878-5B05-42EC-A5A0-BE0C16BAFA74}
+
+[Stats]
+Errors=0
+Size=6,32 GB (6785472720 bytes)
+Avr. Datarate=1,067 MB/s
+Device=Digital Devices DVB-S2X Tuner 4 (4)
+

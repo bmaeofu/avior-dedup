@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=18.08.2024 00:28:48
+Channel=ZDF HD (AC3,deu)
+
+[0]
+Id=12062
+Date=18.08.2024
+Time=00:20:00
+Duration=02:00:00
+Title=Star Trek: Into Darkness
+Info=
+Description=Science-Fiction-Film, USA 2013|Nachdem er aufgrund eines Regelverstoßes degradiert wurde, erhält James T. Kirk die Chance zur Rehabilitation. Die Föderation wurde von zwei Terroranschlägen heimgesucht.||Der Captain wird beauftragt, den Drahtzieher zur Rechenschaft zu ziehen. Es handelt sich um John Harrison, einen ehemaligen Agenten der Sternenflotte. Doch die Jagd ist gefährlich und hält einige unliebsame Überraschungen für die Crew der "Enterprise" bereit.|Darsteller:|Captain James T. Kirk - Chris Pine|Commander Spock - Zachary Quinto|Spock Prime - Leonard Nimoy|Lieutenant Nyota Uhura - Zoë Saldaña|Dr. Leonard McCoy - Karl Urban|Lieutenant Commander Montgomery Scott - Simon Pegg|Regie: J.J. Abrams||HD-Produktion||[16:9] [5.1] [SUB]   [PDC 18.08. 00:20]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={93E51DA7-8071-48AC-A268-BDAA7F5EE036}
+
+[Stats]
+Errors=0
+Size=12,06 GB (12954416360 bytes)
+Avr. Datarate=1,731 MB/s
+Device=Tvheadend:9983 20d48b009f 7
+

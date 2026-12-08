@@ -1,0 +1,33 @@
+BR Süd HD (AC3,deu) 16.10.2013
+
+E:\Recording\Stage Beauty - Wechselspiel der Liebe - Stage Beauty FSK 12 Spielfilm Spielfilm Großbritan_2013-10-16-23-02-14.ts
+
+Device: Professional DVB Digital TV DVBS2 (1)
+
+23:02:14 / 00:00:00 (~ 0,00 MB) Start
+23:02:15 / 00:00:00 (~ 0,97 MB) PID 5201: H.264 Video, 16:9, 1280x720, 50 fps
+23:02:15 / 00:00:00 (~ 0,97 MB) PID 5206: AC3 Audio 5.1, 48 khz, 448 kbps
+00:44:56 / 01:42:42 (~ 8448,86 MB) PID 5206: AC3 Audio Stereo, 48 khz, 448 kbps
+00:44:56 / 01:42:42 (~ 8448,86 MB) Stop
+
+Average Data Rate: 1,371 MB/s
+Total Size: 8448,9 MB (8859271392 Bytes)
+Removed Filler Data: 468,3 MB (5,5%)
+
+avior-go info
+VDR-U - Saturday 2023-07-15 02:45:36 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Stage Beauty - Wechselspiel der Liebe - Stage Beauty.mkv
+Recorded/Length: 102m/105m
+Audio: STEREO_PROBABLY
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\Stage Beauty - Wechselspiel der Liebe - Stage Beauty.mkv
+Duration: 7m22.5464896s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\Stage Beauty - Wechselspiel der Liebe - Stage Beauty.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD7\Stage Beauty - Wechselspiel der Liebe - Stage Beauty.mkv

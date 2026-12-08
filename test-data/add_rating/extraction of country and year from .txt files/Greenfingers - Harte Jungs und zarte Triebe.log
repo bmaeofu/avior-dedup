@@ -1,0 +1,49 @@
+ServusTV HD Deutschland (AC3,ger) 25.08.2022
+\\UMS\recording_pool\recording\Greenfingers - Harte Jungs und zarte Triebe_2022-08-25-20-13-02-ServusTV HD Deutschland (AC3,ger).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Digital Devices DVB-S2X Tuner 4 (4)
+EventID: 53044, PDC: 0xCC50F
+Timer Name: Greenfingers - Harte Jungs und zarte Triebe
+Timer Start: 25.08.2022 20:13:00
+Timer Duration: 01:45:00 (105 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+20:13:02 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+20:13:03 / 00:00:01 (~ 0,00 MB) Servus Wetter running | EventID: 53043 PDC: 0xCC50B
+20:13:04 / 00:00:01 (~ 0,00 MB) Greenfingers - Harte Jungs und zarte Triebe not running | EventID: 53044 PDC: 0xCC50F
+20:14:48 / 00:01:46 (~ 0,00 MB) Servus Wetter running | EventID: 53043 PDC: 0xCC50B
+20:14:49 / 00:01:46 (~ 0,00 MB) Greenfingers - Harte Jungs und zarte Triebe starts in a few seconds | EventID: 53044 PDC: 0xCC50F
+20:15:03 / 00:02:00 (~ 0,00 MB) Greenfingers - Harte Jungs und zarte Triebe running | EventID: 53044 PDC: 0xCC50F
+
+20:15:03 / 00:00:00 (~ 0,00 MB) Start Recording
+20:15:04 / 00:00:00 (~ 0,00 MB) Into the Wild not running | EventID: 53045 PDC: 0xCC578
+20:15:05 / 00:00:02 (~ 0,20 MB) PID 4920: H.264 Video, 16:9, 1920x1080, 25 fps
+20:15:05 / 00:00:02 (~ 0,20 MB) PID 4924: AC3 Audio 5.1, 48 khz, 384 kbps
+21:55:56 / 01:40:52 (~ 6455,40 MB) Greenfingers - Harte Jungs und zarte Triebe running | EventID: 53044 PDC: 0xCC50F
+21:55:57 / 01:40:53 (~ 6456,56 MB) Into the Wild starts in a few seconds | EventID: 53045 PDC: 0xCC578
+21:56:09 / 01:41:06 (~ 6470,01 MB) Into the Wild running | EventID: 53045 PDC: 0xCC578
+21:56:10 / 01:41:06 (~ 6471,13 MB) Stop
+
+Average Data Rate: 1,067 MB/s
+Total Size: 6471,1 MB (6785472720 Bytes)
+Removed Filler Data: 366,5 MB (5,6%)
+
+avior-go info
+PHOENIX - Monday 2022-08-29 21:25:08 +0200 CEST 
+
+OriginalPath: \\UMS\recording_pool\recording\Greenfingers - Harte Jungs und zarte Triebe_2022-08-25-20-13-02-ServusTV HD Deutschland (AC3,ger).ts
+Recorded/Length: 101m/101m
+Audio: MULTI
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:101m / l:101m (d:0% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Encoder Info:
+OutputPath: \\UMS\media\transcoded\HD1080\Greenfingers - Harte Jungs und zarte Triebe.mkv
+Duration: 18m40.4304947s
+Parameters: -n -i \\UMS\recording_pool\recording\Greenfingers - Harte Jungs und zarte Triebe_2022-08-25-20-13-02-ServusTV HD Deutschland (AC3,ger).ts -c:v hevc_nvenc -vf yadif=0:-1:0 -preset p7 -tune hq -rc vbr -rc-lookahead 32 -cq 28 -multipass fullres -r 25 -acodec copy \\UMS\media\transcoded\HD1080\Greenfingers - Harte Jungs und zarte Triebe.mkv

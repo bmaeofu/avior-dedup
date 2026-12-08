@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=13.10.2013 04:21:24
+Channel=ZDF HD (AC3,ger)
+
+[0]
+Id=16528
+Date=13.10.2013
+Time=04:20:00
+Duration=01:25:00
+Title=Bis dass der Mord uns scheidet
+Info=Thriller F/2003
+Series=
+Description=Lisa und Gilles - frisch verheiratet - wollen bald in die Flitterwochen starten. Doch während eines Dienstfluges nach La Rochelle erlebt Stewardess Lisa eine böse Überraschung: In einem Fotoshop entdeckt sie ein Hochzeitsfoto ihres eigenen Mannes - mit einer fremden Frau. Bei ihren Nachforschungen erfährt Lisa, dass die Braut inzwischen eines unnatürlichen Todes gestorben ist. |Schockiert stellt sie ihren Ehemann Gilles zur Rede, der sich zunächst ahnungslos stellt. |Frankreich, 2003|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 2.0] [deu]|PDC: 13.10. 04:20 (446740)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={AB5F6F93-8333-4C59-80A1-C14758283EB8}
+
+[Stats]
+Errors=0
+Size=8,10 GB (8699383220 bytes)
+Avr. Datarate=1,615 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 2 (2)
+

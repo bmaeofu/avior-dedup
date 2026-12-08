@@ -1,0 +1,30 @@
+Datum: 2026-05-31 11:13:37 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+Ein Student aus Nordafrika kommt nach Paris und wird von seinem Cousin nach Clichy-sous-Bois mitgenommen. Der Film lief im Wettbewerb des Kurzfilmfestivals von Clermont-Ferrand 2021.
+______
+______
+
+TXT:
+ein student aus nordafrika kommt nach paris und wird von seinem cousin nach clichy-sous-bois mitgenommen. der film lief 2021 im wettbewerb des kurzfilmfestivals von clermont-ferrand.||
+#####
+
+End of Plot
+
+similarity_score:0.5000
+explanation:Deep model used: llama3:8b-instruct-q4_K_S
+Deep model tokens_passed: 100
+Deep model explanation: 
+Deep model finish reason: stop
+Deep model tokens_used: 361
+Time deepcompare: 14.536s
+
+Score:8.0000
+txt_year: 2020
+nfo_year: 2021
+year_diff: 1.0
+file_type: txt
+recognized_meta_line:None
+meta_line_present: False
+meta_line_contains_year: False
+recognized_txt_countries_canonical:None

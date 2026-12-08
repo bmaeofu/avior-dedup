@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=30.06.2024 13:51:45
+Channel=MDR Sachsen HD (AC3,deu)
+
+[0]
+Id=15173
+Date=30.06.2024
+Time=13:50:00
+Duration=01:20:00
+Title=Das blaue Licht
+Info=Spielfilm /DDR 1976
+Description=Der Bauer Hans musste als Soldat in den Krieg ziehen, doch um seinen Sold hat der König ihn schlichtweg betrogen. Auf dem Nachhauseweg begegnet er einer Hexe. Sie bittet ihn, ein Licht aus dem Brunnen zu holen, welches ihr versehentlich hineingefallen sei. Als Hans merkt, dass sie ihn hintergehen will, verweigert er die Herausgabe und sitzt prompt im Brunnen fest. Beim Entzünden des Lichts entdeckt er dessen Zauberkraft. Ein Männlein erscheint, das dem Besitzer des Lichts dienen muss, aber es vermag nur soviel, wie dieser sich selbst zutraut. Mutig geworden, geht Hans noch einmal zum König, um seinen Sold zu verlangen.||[16:9] [SUB] [AD]   [PDC 30.06. 13:50]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={412BBDC2-DF87-428A-97C7-CA52318D9495}
+
+[Stats]
+Errors=0
+Size=6,99 GB (7509554156 bytes)
+Avr. Datarate=1,530 MB/s
+Device=Tvheadend:9983 20d48b009f 6
+

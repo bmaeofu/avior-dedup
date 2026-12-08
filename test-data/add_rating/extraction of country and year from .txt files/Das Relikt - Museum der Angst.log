@@ -1,0 +1,35 @@
+ZDF HD (AC3,ger) 05.08.2013
+
+H:\Recording\Das Relikt - Museum der Angst - Horrorfilm USA 1997_2013-08-05-22-14-23-ZDF HD (AC3,ger).ts
+
+Device: Digital Devices DVB-S/S2 Tuner 2 (2)
+
+22:14:23 / 00:00:00 (~ 0,00 MB) Start
+22:14:24 / 00:00:00 (~ 1,21 MB) PID 6110: H.264 Video, 16:9, 1280x720, 50 fps
+22:14:24 / 00:00:00 (~ 1,21 MB) PID 6122: AC3 Audio Stereo, 48 khz, 448 kbps
+22:14:42 / 00:00:19 (~ 32,64 MB) PID 6122: AC3 Audio 5.0, 48 khz, 448 kbps
+22:14:43 / 00:00:20 (~ 34,42 MB) PID 6122: AC3 Audio 5.1, 48 khz, 448 kbps
+23:55:07 / 01:40:43 (~ 9324,23 MB) PID 6122: AC3 Audio Stereo, 48 khz, 448 kbps
+23:55:33 / 01:41:10 (~ 9367,57 MB) Stop
+
+Average Data Rate: 1,543 MB/s
+Total Size: 9367,6 MB (9822611780 Bytes)
+Removed Filler Data: 78,7 MB (0,9%)
+
+avior-go info
+VDR-U - Saturday 2023-07-15 21:00:40 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Das Relikt - Museum der Angst.mkv
+Recorded/Length: 101m/100m
+Audio: MULTI_PROBABLY
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\Das Relikt - Museum der Angst.mkv
+Duration: 5m19.3287062s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\Das Relikt - Museum der Angst.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=5.1 -b:a 320k \\UMS\media\re_encode\FilmeHD7\Das Relikt - Museum der Angst.mkv

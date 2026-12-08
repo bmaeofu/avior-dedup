@@ -1,0 +1,40 @@
+arte HD (AC3,deu) 30.09.2015
+
+I:\Recording\Ipu - A Farewell to Fools_2015-09-30-23-03-50-arte HD (AC3,deu).ts
+
+Device: Digital Devices DVB-S/S2 Tuner 1 (1)
+
+23:03:50 / 00:00:00 (~ 0,00 MB) Start
+23:03:51 / 00:00:00 (~ 0,55 MB) PID 5111: H.264 Video, 16:9, 1280x720, 50 fps
+23:03:51 / 00:00:00 (~ 0,55 MB) PID 5116: AC3 Audio 5.1, 48 khz, 448 kbps
+00:24:46 / 01:20:55 (~ 3015,08 MB) Stop
+
+Average Data Rate: 0,621 MB/s
+Total Size: 3015,1 MB (3161542044 Bytes)
+Removed Filler Data: 2597,6 MB (50,2%)
+
+
+Encoding Duration: 1 hours 28 minutes 12 seconds
+Start at: Thu Oct 01 00:27:08 CEST 2015
+End at: Thu Oct 01 01:55:21 CEST 2015
+
+Calling parameters were: 
+--denoise=1:2:1:2 --format mkv --encoder x265 --encoder-profile main10 --preset medium --quality 21 --rate 25 --cfr --aencoder copy:ac3 --audio-copy-mask ac3 --audio-fallback faac --ab 192 --arate Auto --verbose=1 
+
+avior-go info
+VDR-U - Friday 2023-06-23 01:31:48 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD_sonst\Ipu - A Farewell to Fools.mkv
+Recorded/Length: 80m/80m
+Audio: MULTI
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD_sonst\Ipu - A Farewell to Fools.mkv
+Duration: 3m42.1033943s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD_sonst\Ipu - A Farewell to Fools.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=5.1 -b:a 320k \\UMS\media\re_encode\FilmeHD_sonst\Ipu - A Farewell to Fools.mkv

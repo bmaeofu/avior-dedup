@@ -1,0 +1,46 @@
+rbb Berlin HD (AC3,deu) 18/07/2024
+\\192.168.178.75\recording_pool\recording\Blue Jean_2024-07-18-23-33-00-rbb Berlin HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 7
+EventID: 56199, PDC: 0x93DE3
+Timer Name: Blue Jean - Spielfilm Großbritannien 2022
+Timer Start: 18/07/2024 23:33:00
+Timer Duration: 01:39:00 (99 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Search:Regex Fernsehfilm|Spielfilm|Liebesfilm|Thriller|Liebes
+Monitoring Mode: Start/stop by running status
+
+23:33:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+23:33:01 / 00:00:00 (~ 0,00 MB) Die Heiland - Wir sind Anwalt (4) running | EventID: 56197 PDC: 0x93DAD
+23:33:01 / 00:00:00 (~ 0,00 MB) Blue Jean not running | EventID: 56199 PDC: 0x93DE3
+23:35:55 / 00:02:54 (~ 0,00 MB) Die Heiland - Wir sind Anwalt (4) not running | EventID: 56197 PDC: 0x93DAD
+23:35:55 / 00:02:54 (~ 0,00 MB) Blue Jean starts in a few seconds | EventID: 56199 PDC: 0x93DE3
+23:36:32 / 00:03:32 (~ 0,00 MB) Blue Jean running | EventID: 56199 PDC: 0x93DE3
+
+23:36:32 / 00:00:00 (~ 0,00 MB) Start Recording
+23:36:33 / 00:00:00 (~ 0,00 MB) Raus aufs Land (1/4) not running | EventID: 56200 PDC: 0x9B84A
+23:36:34 / 00:00:01 (~ 0,51 MB) PID 5311: H.264 Video, 16:9, 1280x720, 50 fps
+23:36:34 / 00:00:01 (~ 0,51 MB) PID 5316: AC3 Audio Stereo, 48 khz, 384 kbps
+01:11:56 / 01:35:23 (~ 6534,35 MB) Blue Jean not running | EventID: 56199 PDC: 0x93DE3
+01:11:56 / 01:35:23 (~ 6535,18 MB) Stop
+
+Average Data Rate: 1,142 MB/s
+Total Size: 6535,2 MB (6852630268 Bytes)
+
+avior-go info
+VDR-U - Friday 2024-07-19 01:21:09 +0200 CEST 
+
+OriginalPath: \\192.168.178.75\recording_pool\recording\Blue Jean_2024-07-18-23-33-00-rbb Berlin HD (AC3,deu).ts
+Recorded/Length: 95m/95m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:95m / l:95m (d:0% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Encoder Info:
+OutputPath: \\192.168.178.75\media\transcoded\HD720\Blue Jean.mkv
+Duration: 7m47.4896148s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\192.168.178.75\recording_pool\recording\Blue Jean_2024-07-18-23-33-00-rbb Berlin HD (AC3,deu).ts -map 0 -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\192.168.178.75\media\transcoded\HD720\Blue Jean.mkv

@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=11.08.2013 05:00:02
+Channel=arte HD (AC3,deu)
+
+[0]
+Id=563
+Date=11.08.2013
+Time=05:00:00
+Duration=00:45:00
+Title=Kingston Avenue
+Info=Kurzfilm Frankreich 2012
+Series=
+Description=Vincent ist Franzose und in die Amerikanerin Barbara verliebt. Er folgt ihr nach New York, wo sie ihm ziemlich schnell klarmacht, dass ihre Beziehung keine Zukunft hat. Vincent kann und möchte diese Niederlage nicht akzeptieren. Selbst als Barbara einen neuen Freund hat, lässt Vincent nicht locker und versucht, sie "zurückzugewinnen". Nach einer weiteren klaren Abfuhr betrinkt er sich in einer Bar, wo ihn eine junge Frau aufgabelt. Fortan begleitet sie Vincent bei seinen verzweifelten Versuchen, Barbara doch noch davon zu überzeugen, dass er der Richtige für sie ist.|Produziert in HD|[16:9] [H.264] [HD]|[Dolby Digital 5.1] [mul]|[stereo] [fra]|[stereo] [deu]|[DVB subtitles] [deu]|[DVB subtitles] [fra]|PDC: 11.08. 05:00 (377152)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={197E7E4D-10CF-498C-A367-AC0B02212008}
+
+[Stats]
+Errors=0
+Size=2,59 GB (2781232520 bytes)
+Avr. Datarate=1,084 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+

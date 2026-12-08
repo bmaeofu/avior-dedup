@@ -1,0 +1,51 @@
+ZDF HD (AC3,ger) 27.08.2018
+I:\Recording\Unter Beobachtung_2018-08-27-22-13-00-ZDF HD (AC3,ger).ts
+Device: Digital Devices DVB-S/S2 Tuner 1 (1)
+EventID: 41757, PDC: 0xDC58F
+Timer Name: Unter Beobachtung
+Timer Start: 27.08.2018 22:13:00
+Timer Duration: 01:27:00 (87 min. incl. 2 min. lead time, 0 min. follow-up time)
+Timer Options: Teletext=0, DVB Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+22:13:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+22:13:01 / 00:00:00 (~ 0,00 MB) heute journal running | EventID: 41755 PDC: 0xDC56D
+22:13:02 / 00:00:01 (~ 0,00 MB) Unter Beobachtung not running | EventID: 41757 PDC: 0xDC58F
+22:15:43 / 00:02:43 (~ 0,00 MB) heute journal not running | EventID: 41755 PDC: 0xDC56D
+22:15:43 / 00:02:43 (~ 0,00 MB) Unter Beobachtung starts in a few seconds | EventID: 41757 PDC: 0xDC58F
+22:16:23 / 00:03:22 (~ 0,00 MB) Unter Beobachtung running | EventID: 41757 PDC: 0xDC58F
+
+22:16:23 / 00:00:00 (~ 0,00 MB) Start Recording
+22:16:23 / 00:00:00 (~ 0,00 MB) heute+ not running | EventID: 41758 PDC: 0xDC5ED
+22:16:23 / 00:00:00 (~ 0,67 MB) PID 6122: AC3 Audio Stereo, 48 khz, 448 kbps
+22:16:24 / 00:00:01 (~ 2,42 MB) PID 6110: H.264 Video, 16:9, 1280x720, 50 fps
+22:16:34 / 00:00:10 (~ 17,15 MB) Errors: 1
+22:16:34 / 00:00:10 (~ 17,15 MB) PID 6122: AC3 Audio 5.1, 48 khz, 448 kbps
+23:44:39 / 01:28:15 (~ 9069,92 MB) PID 6122: AC3 Audio Stereo, 48 khz, 448 kbps
+23:45:08 / 01:28:45 (~ 9120,66 MB) Unter Beobachtung not running | EventID: 41757 PDC: 0xDC58F
+23:45:08 / 01:28:45 (~ 9120,66 MB) heute+ starts in a few seconds | EventID: 41758 PDC: 0xDC5ED
+23:45:10 / 01:28:46 (~ 9122,42 MB) Stop
+
+Average Data Rate: 1,713 MB/s
+Total Size: 9122,4 MB (9565547724 Bytes)
+Removed Filler Data: 97,9 MB (1,1%)
+
+
+avior-go info
+VDR-U - Tuesday 2023-06-27 10:10:47 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD1\Unter Beobachtung.mkv
+Recorded/Length: 88m/85m
+Audio: MULTI_PROBABLY
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD1\Unter Beobachtung.mkv
+Duration: 6m51.3637612s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD1\Unter Beobachtung.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=5.1 -b:a 320k \\UMS\media\re_encode\FilmeHD1\Unter Beobachtung.mkv

@@ -1,0 +1,61 @@
+ServusTV HD Deutschland (AC3,ger) 07.06.2023
+\\UMS\recording_pool\recording\Viva Zapata_2023-06-07-01-45-00-ServusTV HD Deutschland (AC3,ger).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Digital Devices DVB-S2X Tuner 3 (3)
+EventID: 2956, PDC: 0x3B072
+Timer Name: Viva Zapata
+Timer Start: 07.06.2023 01:45:00
+Timer Duration: 02:03:00 (123 min. incl. 5 min. lead time, 10 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/end update by EPG
+
+01:45:01 / 00:00:00 (~ 0,00 MB) Start Recording
+01:45:01 / 00:00:00 (~ 0,00 MB) Hubert und Staller running | EventID: 2955 PDC: 0x3B046
+01:45:02 / 00:00:00 (~ 0,03 MB) Viva Zapata not running | EventID: 2956 PDC: 0x3B075
+01:45:02 / 00:00:01 (~ 1,17 MB) PID 4920: H.264 Video, 16:9, 1920x1080, 25 fps
+01:45:02 / 00:00:01 (~ 1,17 MB) PID 4924: AC3 Audio 5.1, 48 khz, 384 kbps
+01:49:00 / 00:03:59 (~ 238,09 MB) Hubert und Staller running | EventID: 2955 PDC: 0x3B046
+01:49:01 / 00:04:00 (~ 239,25 MB) Viva Zapata not running | EventID: 2956 PDC: 0x3B075
+01:53:40 / 00:08:39 (~ 523,16 MB) Hubert und Staller running | EventID: 2955 PDC: 0x3B046
+01:53:41 / 00:08:40 (~ 524,17 MB) Viva Zapata starts in a few seconds | EventID: 2956 PDC: 0x3B075
+01:53:55 / 00:08:54 (~ 538,52 MB) Viva Zapata running | EventID: 2956 PDC: 0x3B075
+01:53:56 / 00:08:55 (~ 538,70 MB) BilderWelten not running | EventID: 2957 PDC: 0x3B0EA
+03:42:11 / 01:57:10 (~ 7599,85 MB) Viva Zapata running | EventID: 2956 PDC: 0x3B075
+03:42:12 / 01:57:11 (~ 7600,27 MB) BilderWelten starts in a few seconds | EventID: 2957 PDC: 0x3B0EA
+03:42:26 / 01:57:25 (~ 7614,71 MB) BilderWelten running | EventID: 2957 PDC: 0x3B0EA
+03:42:27 / 01:57:26 (~ 7615,78 MB) Auf legendären Routen not running | EventID: 2958 PDC: 0x3B11B
+03:48:00 / 02:02:59 (~ 7959,58 MB) Stop
+
+Average Data Rate: 1,079 MB/s
+Total Size: 7959,6 MB (8346224656 Bytes)
+Removed Filler Data: 358,0 MB (4,5%)
+
+avior-go info
+VDR-U - Thursday 2023-06-08 03:16:11 +0200 CEST 
+
+OriginalPath: \\UMS\recording_pool\recording\Viva Zapata_2023-06-07-01-45-00-ServusTV HD Deutschland (AC3,ger).ts
+Recorded/Length: 122m/109m
+Audio: MULTI
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:122m / l:109m (d:-12% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Dupe Module Results:
+DupPath: \\UMS\media\tv\FilmeHD\FilmeHD2\Viva Zapata.mkv
+AgeModule: noch nicht - disabled
+SizeApproxModule: noch nicht - disabled
+LegacyModule: noch nicht - ok
+ResolutionModule: allow replacement - new file better: 1920x1080 vs 1280x720
+
+Encoder Info:
+OutputPath: \\UMS\media\tv\FilmeHD\FilmeHD2\Viva Zapata.mkv
+Duration: 16m38.8448017s
+Parameters: -n -init_hw_device qsv=qsv -filter_hw_device qsv -i \\UMS\recording_pool\recording\Viva Zapata_2023-06-07-01-45-00-ServusTV HD Deutschland (AC3,ger).ts -c:v av1_qsv -preset veryslow -profile:v main -vf yadif=0:-1:0 -global_quality:v 27 -c:a libopus -af aformat=channel_layouts=5.1 -b:a 320k \\UMS\media\tv\FilmeHD\FilmeHD2\Viva Zapata.mkv
+Durations inconsistent!
+Audio: 6497.602
+Video: 6497.6
+Reclength: 7379

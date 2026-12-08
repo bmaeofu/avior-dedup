@@ -1,0 +1,261 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+    <title>Anastasia - Die letzte Zarentochter</title>
+    <originaltitle>Anastasia - Die letzte Zarentochter</originaltitle>
+    <ratings>
+        <rating name="imdb" max="10" default="true">
+            <value>6.000000</value>
+            <votes>63</votes>
+        </rating>
+        <rating name="themoviedb" max="10">
+            <value>5.000000</value>
+            <votes>1</votes>
+        </rating>
+    </ratings>
+    <userrating>0</userrating>
+    <top250>0</top250>
+    <outline />
+    <plot>Anastasia, die letzte Zarentochter ist ein deutscher Spielfilm aus dem Jahr 1956. Regisseur war Falk Harnack und der Film  handelt von einer Unbekannten, die im Jahr 1920 in Berlin aus dem Landwehrkanal gezogen wurde und für die russische Zarentochter Anastasia  gehalten wurde.</plot>
+    <tagline />
+    <runtime>99</runtime>
+    <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/v2DPJpSE1vmFznPycIVDA0Kmt1u.jpg">http://image.tmdb.org/t/p/original/v2DPJpSE1vmFznPycIVDA0Kmt1u.jpg</thumb>
+    <mpaa />
+    <playcount>0</playcount>
+    <lastplayed />
+    <id>tt0048948</id>
+    <uniqueid type="imdb" default="true">tt0048948</uniqueid>
+    <uniqueid type="tmdb">205996</uniqueid>
+    <genre>Drama</genre>
+    <country>Germany</country>
+    <credits>Herbert Reinecker</credits>
+    <director>Falk Harnack</director>
+    <premiered>1956-09-26</premiered>
+    <year>1956</year>
+    <status />
+    <code />
+    <aired />
+    <studio>Corona Filmproduktion</studio>
+    <trailer />
+    <fileinfo>
+        <streamdetails>
+            <video>
+                <codec>hevc</codec>
+                <aspect>1.290500</aspect>
+                <width>924</width>
+                <height>716</height>
+                <durationinseconds>5949</durationinseconds>
+                <stereomode />
+            </video>
+            <audio>
+                <codec>ac3</codec>
+                <language>ger</language>
+                <channels>2</channels>
+            </audio>
+        </streamdetails>
+    </fileinfo>
+    <actor>
+        <name>Lilli Palmer</name>
+        <role>Anna Anderson</role>
+        <order>0</order>
+        <thumb>http://image.tmdb.org/t/p/original/9nEJhELLIkkdlhYwnhGuLYnihbE.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Ivan Desny</name>
+        <role>Cleb Botkin</role>
+        <order>1</order>
+        <thumb>http://image.tmdb.org/t/p/original/s1UPN4N3CiIsfyiPU2VV3ynpInS.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Ellen Schwiers</name>
+        <role>Prinzessin Katharina</role>
+        <order>2</order>
+        <thumb>https://image.tmdb.org/t/p/original/e4YN7EaLGzISKbhpLqHJxfYedpw.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Berta Drews</name>
+        <role>Fräulein Peuthert</role>
+        <order>3</order>
+        <thumb>http://image.tmdb.org/t/p/original/cZfdTTEeT8UhwPOVoV57tEBh1eG.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Margot Hielscher</name>
+        <role>Kronprinzessin Cäcilie</role>
+        <order>4</order>
+        <thumb>http://image.tmdb.org/t/p/original/5oKWbDjRj8f8GYlJ3V7HhYfzPTw.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Werner Peters</name>
+        <role />
+        <order>5</order>
+        <thumb>https://image.tmdb.org/t/p/original/acex0Akhekn894bVhyUqHDkHyXz.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Siegfried Schürenberg</name>
+        <role />
+        <order>6</order>
+        <thumb>https://image.tmdb.org/t/p/original/rY6k0hsHxd6spzWOCcTUihLNuYj.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Wolfgang Preiss</name>
+        <role />
+        <order>7</order>
+        <thumb>https://m.media-amazon.com/images/M/MV5BMTYzMTIyNzU1MV5BMl5BanBnXkFtZTcwMTgxNTUxOA@@._V1_SX1024_SY1024_.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Rudolf Fernau</name>
+        <role>Serge Botkin</role>
+        <order>8</order>
+        <thumb>https://m.media-amazon.com/images/M/MV5BYzhkMGNmOTUtMjZhOS00ZjljLWJmOTAtMmQ0ODY1OTJiYzZkXkEyXkFqcGdeQXVyNTM3MDMyMDQ@._V1_SX1024_SY1024_.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Tilla Durieux</name>
+        <role>Zarenmutter</role>
+        <order>9</order>
+        <thumb>https://image.tmdb.org/t/p/original/f2lfTQA8c9qW5Qp7v2LYRBIMkGG.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Dorothea Wieck</name>
+        <role>Großfürstin Olga Romanow</role>
+        <order>10</order>
+        <thumb>https://image.tmdb.org/t/p/original/vZWJvCE8u49BKpLwo8XJyVxCg3M.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Käthe Braun</name>
+        <role>Frau von Rathleff-Keilmann</role>
+        <order>11</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Otto Graf</name>
+        <role>Herzog von Leuchtenberg</role>
+        <order>12</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Franziska Kinz</name>
+        <role>Herzogin von Leuchtenberg</role>
+        <order>13</order>
+        <thumb>http://image.tmdb.org/t/p/original/gTI49nG82KN21mug9ckeYlquf7I.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Hans Krull</name>
+        <role>Friedrich Ernst, Prinz von Sachsen-Altenburg</role>
+        <order>14</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Adelheid Seeck</name>
+        <role>Prinzessin Irene von Preußen</role>
+        <order>15</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Fritz Tillmann</name>
+        <role>Baron von Pleskau</role>
+        <order>16</order>
+        <thumb>https://image.tmdb.org/t/p/original/hXMS5cEKRCT174gmzt8sjDt7vkG.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Alice Treff</name>
+        <role>Baronesse von Seekendorf</role>
+        <order>17</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Erik von Loewis</name>
+        <role>Baron Valepp</role>
+        <order>18</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Susanne von Almassy</name>
+        <role>Frau Stevens</role>
+        <order>19</order>
+        <thumb>http://image.tmdb.org/t/p/original/wzajx8Ef5Ndcin1fffZrtG3mAbp.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Maria Sebaldt</name>
+        <role>Leichtes Mädchen</role>
+        <order>20</order>
+        <thumb>http://image.tmdb.org/t/p/original/z1P07IJOml1BZmBCP5erTNLK0MC.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Reinhold Bernt</name>
+        <role>Landpolizist</role>
+        <order>21</order>
+        <thumb>https://image.tmdb.org/t/p/original/wXzLxaPuwz3iydULeO3XjSxKqfl.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Paul Bildt</name>
+        <role>Wolkow</role>
+        <order>22</order>
+        <thumb>http://image.tmdb.org/t/p/original/rfJty8eLplfZ7oVKL2iwfAon9Q3.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Emmy Burg</name>
+        <role>Pflegerin Schwarzkopf</role>
+        <order>23</order>
+        <thumb>https://image.tmdb.org/t/p/original/r61pgIQ1VF3EtlE7XqlQFGyFiNg.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Peter Carsten</name>
+        <role>Soldat Tschaikowski</role>
+        <order>24</order>
+        <thumb>https://m.media-amazon.com/images/M/MV5BMWRlNDA3MTktZTk1Ny00MDBmLWEzMzMtNjg3OGViMzAzMzZmXkEyXkFqcGdeQXVyMDMxMjQwMw@@._V1_SX1024_SY1024_.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Erika Dannhoff</name>
+        <role>Frau von Pleskau</role>
+        <order>25</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Kurt Heintel</name>
+        <role>Kotow</role>
+        <order>26</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Lucie Höflich</name>
+        <role>Frau Bäumle</role>
+        <order>27</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Reinhard Kolldehoff</name>
+        <role>Fichte</role>
+        <order>28</order>
+        <thumb>https://m.media-amazon.com/images/M/MV5BYWY0MzEzNDYtOThkNS00NjkxLTk5MGUtNGEzMTI4ZjY4ZmFkL2ltYWdlL2ltYWdlXkEyXkFqcGdeQXVyNTk5NzQ5Ng@@._V1_SX1024_SY1024_.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Stanislav Ledinek</name>
+        <role>Woroneff</role>
+        <order>29</order>
+        <thumb>https://image.tmdb.org/t/p/original/2nHLdnybVzwaRGqSflwKihZM3kv.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Robert Meyn</name>
+        <role>Deutscher Rechtsanwalt</role>
+        <order>30</order>
+        <thumb />
+    </actor>
+    <actor>
+        <name>Marina Ried</name>
+        <role>Doris Wingender</role>
+        <order>31</order>
+        <thumb>http://image.tmdb.org/t/p/original/2mODZbzCpcMDVsp08FUNoDtRVt.jpg</thumb>
+    </actor>
+    <actor>
+        <name>Paul Wagner</name>
+        <role />
+        <order>32</order>
+        <thumb />
+    </actor>
+    <resume>
+        <position>0.000000</position>
+        <total>0.000000</total>
+    </resume>
+    <dateadded>2015-11-28 20:40:18</dateadded>
+    <nfo_updated>2026-05-29</nfo_updated>
+    <nfostatus>Check nfo file (year_difference=38)</nfostatus>
+</movie>

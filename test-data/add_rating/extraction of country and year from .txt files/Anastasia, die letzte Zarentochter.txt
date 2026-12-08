@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=28.11.2015 16:20:02
+Channel=3sat HD (AC3,ger)
+
+[0]
+Id=4814
+Date=28.11.2015
+Time=16:20:00
+Duration=01:40:00
+Title=Anastasia, die letzte Zarentochter
+Info=Spielfilm, BRD 1956
+Series=
+Description=Nach einem Selbstmordversuch wird eine unbekannte 24-Jährige aus dem Berliner Landwehrkanal gefischt. Da sie keine Papiere hat und nicht redet, weist man sie in die Irrenanstalt Dallendorf ein.|Eine Mitpatientin glaubt, in ihr die Zarentochter Anastasia Romanowa zu erkennen, die offenbar als einzige die Ermordung der Zarenfamilie 1918 überlebte. Tatsächlich kann sie über intime Details des Hoflebens berichten, aber stand das nicht auch in der Presse?|Darsteller:|Anna Anderson - Lilli Palmer|Cleb Botkin - Ivan Desny|Prinzessin Katharina - Ellen Schwiers|Mrs. Stevens - Susanne von Almassy|Frau von Rathleff-Keilmann - Käthe Braun|Maria Feodorowna - Tilla Durieux|Großfürstin Olga Romanow - Dorothea Wieck|Prinz Friedrich Ernst - Hans Krull|Herzog von Leuchtenberg - Otto Graf|u. a.|Regie: Falk Harnack|HD-Produktion|Altersfreigabe: 6|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 2.0] [deu]|PDC: 28.11. 16:20 (941076)
+Charset=255
+Content=32
+MinimumAge=0
+TimerID={EA86A688-C717-4FE5-BFFE-575526AC4E01}
+
+[Stats]
+Errors=0
+Size=8,24 GB (8844408488 bytes)
+Avr. Datarate=1,418 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+

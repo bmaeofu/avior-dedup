@@ -1,0 +1,28 @@
+[General]
+Version=1.1
+
+[Media]
+Created=27.08.2018 22:16:23
+Channel=ZDF HD (AC3,ger)
+
+[0]
+Id=41757
+Date=27.08.2018
+Time=22:15:00
+Duration=01:25:00
+Title=Unter Beobachtung
+Info=
+Series=
+Description=Politthriller, USA 2013|Die beiden Anwälte Martin Rose und Claudia Simmons-Howe schweben in großer Gefahr, als sie in einem Terrorprozess eigene Ermittlungen anstellen.|Ein verheerender Bombenanschlag hat London erschüttert. Und obwohl die Behörden schnell einen Tatverdächtigen präsentieren, bleiben doch Zweifel an dessen Schuld. Seine beiden Verteidiger wollen Licht ins Dunkel bringen und decken eine Verschwörung auf.|Darsteller:|Martin Rose - Eric Bana|Claudia Simmons-Howe - Rebecca Hall|Generalstaatsanwalt - Jim Broadbent|Farroukh Erdogan - Denis Moschitto|Joanna Reece - Julia Stiles|Devlin - Ciarán Hinds|Regie: John Crowley|HD-Produktion|Altersfreigabe: 12|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 5.1] [deu]|[DVB subtitles] [deu]|PDC: 27.08. 22:15 (902543)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={C6DE643F-2F31-4736-BAB6-550B6D243FD9}
+
+[Stats]
+Errors=1
+Size=8,91 GB (9565547724 bytes)
+Avr. Datarate=1,713 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+
+ 

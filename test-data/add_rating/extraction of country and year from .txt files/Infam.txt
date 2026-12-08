@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=24.07.2023 21:53:17
+Channel=arte HD (deu)
+
+[0]
+Id=29337
+Date=24.07.2023
+Time=21:50:00
+Duration=01:50:00
+Title=Infam
+Info=(The Children's Hour) - Zauberhafte Audrey - Berlinale 2011
+Description=Karen und Martha führen ein Mädchenpensionat. Als die kleine Mary sich wegen einer Bestrafung ungerecht behandelt fühlt, erfindet sie ein Gerücht und bringt damit einen Stein ins Rollen, der das Leben der beiden Frauen zerstören soll.||[16:9] [OA] [SUB]   [PDC 24.07. 21:50]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={ECE9F6DB-DBF0-493C-8ACE-21AAD961106A}
+
+[Stats]
+Errors=0
+Size=10,31 GB (11075515408 bytes)
+Avr. Datarate=1,699 MB/s
+Device=Digital Devices DVB-S2X Tuner 5 (5)
+

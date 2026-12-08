@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=01.06.2014 00:41:40
+Channel=ZDF HD (AC3,ger)
+
+[0]
+Id=24548
+Date=01.06.2014
+Time=00:35:00
+Duration=01:35:00
+Title=Fast & Furious - Neues Modell. Originalteile.
+Info=Actionfilm USA/2009
+Series=
+Description=Undercover-Cop Brian O'Connor soll mit seinen Kollegen einem berüchtigten Drogendealer das Handwerk legen. Dieser organisiert illegale Autorennen in und um Los Angeles und nutzt die präparierten Schlitten als Versteck für Drogen, die er aus Mexiko einschleust. Wenn die Fahrer ihren Job erledigt haben, werden die unbequemen Mitwisser entsorgt. |Dieses Schicksal ereilt auch die leidenschaftliche Fahrerin Letty, deren Freund nun einen Rachefeldzug gegen den Drogenboss beginnt. |USA, 2009|HD-Produktion|Altersfreigabe: 16|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 5.1] [deu]|[DVB subtitles] [deu]|PDC: 01.06. 00:05 (45061)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={8B9B6BD8-019F-4952-BCF5-530F71989BA4}
+
+[Stats]
+Errors=2
+Size=8,88 GB (9536089628 bytes)
+Avr. Datarate=1,580 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+

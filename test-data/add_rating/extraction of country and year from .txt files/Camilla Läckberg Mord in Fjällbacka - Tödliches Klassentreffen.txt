@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=11.08.2023 00:44:21
+Channel=ZDF HD (AC3,deu)
+
+[0]
+Id=53841
+Date=11.08.2023
+Time=00:45:00
+Duration=01:30:00
+Title=Camilla Läckberg: Mord in Fjällbacka
+Info=Tödliches Klassentreffen
+Description=Krimireihe, Schweden 2013|Erica stellt Nachforschungen zum Verbleib ihres Jugendfreundes Peter Sackrén an. Kurz darauf wird Peters jüngerer Bruder Ivan erstochen aufgefunden.||Bei einem Fernsehauftritt anlässlich der Erscheinung ihres neuesten Kriminalromans lässt sich Erica Falck zu der Aussage hinreißen, das Buch ihrem Jugendfreund Peter Sackrén zu widmen. Ihm verdanke sie schließlich, dass sie Schriftstellerin geworden sei.|Darsteller:|Erica Falck - Claudia Galli Concha|Patrik Hedström - Richard Ulfsäter|Paula - Pamela Cortes Bruna|Mellberg - Lennart Jähkel|Annika - Ann Westin|Anders - Måns Nathanaelson|Regie: Richard Holm|Buch/Autor: Charlotte Lesche|Kamera: Jens Jansson|Schnitt: Sofia Lindgren|Musik: Johan Nilsson|HD-Produktion||[16:9] [5.1] [SUB]   [PDC 11.08. 00:45]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={A4E586C8-743D-4AE5-B48D-034664B18C92}
+
+[Stats]
+Errors=1
+Size=9,07 GB (9737782984 bytes)
+Avr. Datarate=1,721 MB/s
+Device=Digital Devices DVB-S2X Tuner 6 (6)
+

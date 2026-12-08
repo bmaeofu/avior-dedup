@@ -1,0 +1,50 @@
+3sat HD (AC3,ger) 07.05.2019
+I:\Recording\Bigger Than Life_2019-05-07-23-54-00-3sat HD (AC3,ger).ts
+Device: TeVii DVB-S/S2 Receiver (3)
+EventID: 38, PDC: 0x3ADF2
+Timer Name: Bigger Than Life - Kurzfilm, Deutschland/Italien/Mazedonien 2018
+Timer Start: 07.05.2019 23:54:00
+Timer Duration: 00:32:00 (32 min. incl. 2 min. lead time, 0 min. follow-up time)
+Timer Options: Teletext=0, DVB Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+23:54:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+23:54:01 / 00:00:00 (~ 0,00 MB) Bigger Than Life not running | EventID: 38 PDC: 0x3ADF2
+23:54:01 / 00:00:00 (~ 0,00 MB) Neun Leben hat die Katze running | EventID: 36 PDC: 0x3AD99
+23:55:45 / 00:01:44 (~ 0,00 MB) Neun Leben hat die Katze not running | EventID: 36 PDC: 0x3AD99
+23:55:45 / 00:01:45 (~ 0,00 MB) Bigger Than Life starts in a few seconds | EventID: 38 PDC: 0x3ADF2
+23:56:20 / 00:02:19 (~ 0,00 MB) Bigger Than Life running | EventID: 38 PDC: 0x3ADF2
+
+23:56:20 / 00:00:00 (~ 0,00 MB) Start Recording
+23:56:20 / 00:00:00 (~ 0,00 MB) Die Hymnen Moskaus not running | EventID: 40 PDC: 0x42814
+23:56:21 / 00:00:00 (~ 0,06 MB) PID 6510: H.264 Video, 16:9, 1280x720, 50 fps
+23:56:21 / 00:00:00 (~ 0,06 MB) PID 6522: AC3 Audio Stereo, 48 khz, 448 kbps
+00:01:23 / 00:05:02 (~ 393,27 MB) Bigger Than Life running | EventID: 38 PDC: 0x3ADF2
+00:01:23 / 00:05:02 (~ 393,27 MB) Die Hymnen Moskaus not running | EventID: 40 PDC: 0x42814
+00:26:19 / 00:29:59 (~ 2223,70 MB) Bigger Than Life not running | EventID: 38 PDC: 0x3ADF2
+00:26:19 / 00:29:59 (~ 2223,70 MB) Die Hymnen Moskaus starts in a few seconds | EventID: 40 PDC: 0x42814
+00:26:19 / 00:29:59 (~ 2224,66 MB) Stop
+
+Average Data Rate: 1,236 MB/s
+Total Size: 2224,7 MB (2332723176 Bytes)
+Removed Filler Data: 308,2 MB (12,7%)
+
+
+avior-go info
+VDR-U - Sunday 2023-06-25 16:10:55 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD1\Bigger Than Life.mkv
+Recorded/Length: 29m/30m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD1\Bigger Than Life.mkv
+Duration: 2m19.1402918s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD1\Bigger Than Life.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD1\Bigger Than Life.mkv

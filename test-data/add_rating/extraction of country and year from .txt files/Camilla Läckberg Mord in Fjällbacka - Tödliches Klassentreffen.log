@@ -1,0 +1,64 @@
+ZDF HD (AC3,deu) 11.08.2023
+\\UMS\recording_pool\recording\Camilla Läckberg  Mord in Fjällbacka_2023-08-11-00-43-01-ZDF HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Digital Devices DVB-S2X Tuner 6 (6)
+EventID: 53841, PDC: 0x5C02D
+Timer Name: Camilla Läckberg: Mord in Fjällbacka - Tödliches Klassentreffen
+Timer Start: 11.08.2023 00:43:00
+Timer Duration: 01:34:00 (94 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+00:43:01 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+00:43:01 / 00:00:00 (~ 0,00 MB) Camilla Läckberg: Mord in Fjällbacka not running | EventID: 53841 PDC: 0x5C02D
+00:43:02 / 00:00:00 (~ 0,00 MB) heute journal update running | EventID: 53840 PDC: 0x5C01E
+00:43:52 / 00:00:50 (~ 0,00 MB) heute journal update not running | EventID: 53840 PDC: 0x5C01E
+00:43:52 / 00:00:50 (~ 0,00 MB) Camilla Läckberg: Mord in Fjällbacka starts in a few seconds | EventID: 53841 PDC: 0x5C02D
+00:44:21 / 00:01:19 (~ 0,00 MB) Camilla Läckberg: Mord in Fjällbacka running | EventID: 53841 PDC: 0x5C02D
+
+00:44:21 / 00:00:00 (~ 0,00 MB) Start Recording
+00:44:21 / 00:00:00 (~ 0,00 MB) Camilla Läckberg: Mord in Fjällbacka not running | EventID: 53842 PDC: 0x5C08F
+00:44:23 / 00:00:01 (~ 1,82 MB) Errors: 1
+00:44:23 / 00:00:01 (~ 1,82 MB) PID 6110: H.264 Video, 16:9, 1280x720, 50 fps
+00:44:23 / 00:00:01 (~ 1,82 MB) PID 6122: AC3 Audio 5.1, 48 khz, 448 kbps
+02:02:49 / 01:18:28 (~ 8125,23 MB) Camilla Läckberg: Mord in Fjällbacka running | EventID: 53841 PDC: 0x5C02D
+02:02:49 / 01:18:28 (~ 8125,23 MB) Camilla Läckberg: Mord in Fjällbacka not running | EventID: 53842 PDC: 0x5C08F
+02:13:00 / 01:28:38 (~ 9182,68 MB) Camilla Läckberg: Mord in Fjällbacka not running | EventID: 53842 PDC: 0x5C08F
+02:13:00 / 01:28:38 (~ 9182,68 MB) Camilla Läckberg: Mord in Fjällbacka running | EventID: 53841 PDC: 0x5C02D
+02:14:18 / 01:29:56 (~ 9285,62 MB) Camilla Läckberg: Mord in Fjällbacka running | EventID: 53842 PDC: 0x5C08F
+02:14:18 / 01:29:56 (~ 9285,62 MB) Die Rosenheim-Cops not running | EventID: 53843 PDC: 0x5C0ED
+02:14:18 / 01:29:56 (~ 9286,67 MB) Stop
+
+Average Data Rate: 1,721 MB/s
+Total Size: 9286,7 MB (9737782984 Bytes)
+Removed Filler Data: 55,6 MB (0,6%)
+
+avior-go info
+VDR-U - Friday 2023-08-11 23:46:58 +0200 CEST 
+
+OriginalPath: \\UMS\recording_pool\recording\Camilla Läckberg  Mord in Fjällbacka_2023-08-11-00-43-01-ZDF HD (AC3,deu).ts
+Recorded/Length: 89m/90m
+Audio: MULTI
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:89m / l:90m (d:1% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Dupe Module Results:
+DupPath: \\UMS\media\tv\FilmeHD\FilmeHD1\Camilla Läckberg Mord in Fjällbacka - Tödliches Klassentreffen.mkv
+AgeModule: noch nicht - disabled
+SizeApproxModule: noch nicht - disabled
+LegacyModule: noch nicht - ok
+ResolutionModule: noch nicht - resolution is the same
+DuplicateLengthCheckModule: noch nicht - ok (n:89m/d:89m) with diff: 0%, t:3%
+ErrorReplaceModule: noch nicht - ok
+AudioModule: noch nicht - no action: n:MULTI vs n:MULTI_PROBABLY
+LogMatchModule: allow replacement - include match (mode include): Device: Digital Devices DVB-S/S2 Tuner
+
+Encoder Info:
+OutputPath: \\UMS\media\tv\FilmeHD\FilmeHD1\Camilla Läckberg Mord in Fjällbacka - Tödliches Klassentreffen.mkv
+Duration: 21m32.0180291s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\recording_pool\recording\Camilla Läckberg  Mord in Fjällbacka_2023-08-11-00-43-01-ZDF HD (AC3,deu).ts -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af aformat=channel_layouts=5.1 -b:a 320k \\UMS\media\tv\FilmeHD\FilmeHD1\Camilla Läckberg Mord in Fjällbacka - Tödliches Klassentreffen.mkv

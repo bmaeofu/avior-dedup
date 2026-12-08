@@ -1,0 +1,23 @@
+Datum: 2026-05-31 10:30:02 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+Dissatisfied with his new life (and wife), a man tries to insinuate himself back into the home of the ex-wife and daughter he left ten years before.
+______
+
+TXT:
+familiendrama, uruguay / deutschland / argentinien 2009|zehn jahre nach der scheidung merkt rodolfo, dass er sich mehr um seine pubertierende tochter kümmern sollte. doch das hat weniger mit ihr zu tun als mit seinen eigenen lebenskrisen.|nach seinen filmen "whisky" und "25 watts" erzählt regisseur pablo stoll in "tres" mit feinem, melancholischem humor von der unmöglichkeit, zerbrochenes wieder zu kitten.|darsteller:|rodolfo - humberto de vargas|graciela - sara bessio|ana - ana clara ferreira|dustin - néstor guzzini|matías - matías ganz|mica - carolina centurión|regie: pablo stoll ward|hd-produktion|altersfreigabe: 12|
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:26.0000
+txt_year: 2012
+nfo_year: 2012
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Familiendrama, Uruguay / Deutschland / Argentinien 2009
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:uruguay

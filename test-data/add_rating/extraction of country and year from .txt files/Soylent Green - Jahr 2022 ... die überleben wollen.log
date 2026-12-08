@@ -1,0 +1,47 @@
+arte HD (deu) 10.10.2022
+\\UMS\recording_pool\recording\Soylent Green_2022-10-10-20-13-05-arte HD (deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Digital Devices DVB-S2X Tuner 3 (3)
+EventID: 21004, PDC: 0x5550F
+Timer Name: Soylent Green - Jahr 2022 ... die überleben wollen
+Timer Start: 10.10.2022 20:13:00
+Timer Duration: 01:39:00 (99 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+20:13:05 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+20:13:05 / 00:00:00 (~ 0,00 MB) Soylent Green not running | EventID: 21004 PDC: 0x5550F
+20:13:06 / 00:00:01 (~ 0,00 MB) Re: Nachhaltige Mode aus Seide running | EventID: 21003 PDC: 0x554E8
+20:13:24 / 00:00:18 (~ 0,00 MB) Re: Nachhaltige Mode aus Seide not running | EventID: 21003 PDC: 0x554E8
+20:13:24 / 00:00:19 (~ 0,00 MB) Soylent Green starts in a few seconds | EventID: 21004 PDC: 0x5550F
+20:15:14 / 00:02:09 (~ 0,00 MB) Soylent Green running | EventID: 21004 PDC: 0x5550F
+
+20:15:14 / 00:00:00 (~ 0,00 MB) Start Recording
+20:15:15 / 00:00:00 (~ 0,00 MB) Der Ökothriller Soylent green - Alarmstufe rot aus Hollywood not running | EventID: 21005 PDC: 0x55572
+20:15:15 / 00:00:00 (~ 0,70 MB) PID 5111: H.264 Video, 16:9, 1280x720, 50 fps
+20:15:15 / 00:00:00 (~ 0,70 MB) PID 5112: MPEG Audio Stereo, 48 khz, 192 kbps
+21:48:01 / 01:32:46 (~ 9250,61 MB) Soylent Green not running | EventID: 21004 PDC: 0x5550F
+21:48:01 / 01:32:46 (~ 9251,13 MB) Stop
+
+Average Data Rate: 1,662 MB/s
+Total Size: 9251,1 MB (9700514992 Bytes)
+Removed Filler Data: 38,9 MB (0,4%)
+
+avior-go info
+VDR-U - Friday 2023-06-30 12:56:27 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD2\Soylent Green - Jahr 2022 ... die überleben wollen.mkv
+Recorded/Length: 92m/95m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD2\Soylent Green - Jahr 2022 ... die überleben wollen.mkv
+Duration: 4m51.2657168s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD2\Soylent Green - Jahr 2022 ... die überleben wollen.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD2\Soylent Green - Jahr 2022 ... die überleben wollen.mkv

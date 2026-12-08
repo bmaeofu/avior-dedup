@@ -1,0 +1,28 @@
+[General]
+Version=1.1
+
+[Media]
+Created=21.09.2018 00:01:08
+Channel=3sat HD (AC3,ger)
+
+[0]
+Id=46670
+Date=21.09.2018
+Time=00:01:00
+Duration=01:57:00
+Title=3 (Tres)
+Info=Spielfilm, Uruguay 2012
+Series=
+Description=Familiendrama, Uruguay / Deutschland / Argentinien 2009|Zehn Jahre nach der Scheidung merkt Rodolfo, dass er sich mehr um seine pubertierende Tochter kümmern sollte. Doch das hat weniger mit ihr zu tun als mit seinen eigenen Lebenskrisen.|Nach seinen Filmen "Whisky" und "25 Watts" erzählt Regisseur Pablo Stoll in "Tres" mit feinem, melancholischem Humor von der Unmöglichkeit, Zerbrochenes wieder zu kitten.|Darsteller:|Rodolfo - Humberto de Vargas|Graciela - Sara Bessio|Ana - Ana Clara Ferreira|Dustin - Néstor Guzzini|Matías - Matías Ganz|Mica - Carolina Centurión|Regie: Pablo Stoll Ward|HD-Produktion|Altersfreigabe: 12|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 2.0] [deu]|PDC: 21.09. 00:00 (706560)
+Charset=255
+Content=32
+MinimumAge=0
+TimerID={35EC6F4D-F675-4135-9B56-EE2FEFCF8321}
+
+[Stats]
+Errors=0
+Size=10,02 GB (10757606280 bytes)
+Avr. Datarate=1,463 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+
+ 

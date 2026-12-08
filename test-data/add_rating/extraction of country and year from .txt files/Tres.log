@@ -1,0 +1,52 @@
+3sat HD (AC3,ger) 20.09.2018
+I:\Recording\Tres_2018-09-20-23-59-00-3sat HD (AC3,ger).ts
+Device: Digital Devices DVB-S/S2 Tuner 1 (1)
+EventID: 46670, PDC: 0xAC800
+Timer Name: Tres - Spielfilm, Uruguay 2010
+Timer Start: 20.09.2018 23:59:00
+Timer Duration: 01:59:00 (119 min. incl. 2 min. lead time, 0 min. follow-up time)
+Timer Options: Teletext=0, DVB Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+23:59:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+23:59:02 / 00:00:01 (~ 0,00 MB) Haftbefehl running | EventID: 46669 PDC: 0xA4D99
+23:59:02 / 00:00:02 (~ 0,00 MB) Tres not running | EventID: 46670 PDC: 0xAC800
+00:00:38 / 00:01:38 (~ 0,00 MB) Haftbefehl not running | EventID: 46669 PDC: 0xA4D99
+00:00:38 / 00:01:38 (~ 0,00 MB) Tres starts in a few seconds | EventID: 46670 PDC: 0xAC800
+00:01:07 / 00:02:06 (~ 0,00 MB) Haftbefehl not running | EventID: 46669 PDC: 0xA4D99
+00:01:07 / 00:02:06 (~ 0,00 MB) Tres starts in a few seconds | EventID: 46670 PDC: 0xAC800
+00:01:08 / 00:02:07 (~ 0,00 MB) Tres running | EventID: 46670 PDC: 0xAC800
+
+00:01:08 / 00:00:00 (~ 0,00 MB) Start Recording
+00:01:08 / 00:00:00 (~ 0,00 MB) 10 vor 10 not running | EventID: 46671 PDC: 0xA4D72
+00:01:09 / 00:00:00 (~ 0,06 MB) PID 6510: H.264 Video, 16:9, 1280x720, 50 fps
+00:01:09 / 00:00:00 (~ 0,06 MB) PID 6522: AC3 Audio Stereo, 48 khz, 448 kbps
+00:20:37 / 00:19:28 (~ 1637,22 MB) Tres running | EventID: 46670 PDC: 0xAC800
+00:20:37 / 00:19:28 (~ 1637,22 MB) 10 vor 10 not running | EventID: 46671 PDC: 0xA4D72
+01:58:00 / 01:56:51 (~ 10259,11 MB) Tres not running | EventID: 46670 PDC: 0xAC800
+01:58:00 / 01:56:51 (~ 10259,11 MB) 10 vor 10 starts in a few seconds | EventID: 46671 PDC: 0xA4D72
+01:58:01 / 01:56:52 (~ 10259,25 MB) Stop
+
+Average Data Rate: 1,463 MB/s
+Total Size: 10259,3 MB (10757606280 Bytes)
+Removed Filler Data: 245,3 MB (2,4%)
+
+
+avior-go info
+VDR-U - Wednesday 2023-06-21 07:44:17 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD_sonst\Tres.mkv
+Recorded/Length: 116m/117m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD_sonst\Tres.mkv
+Duration: 6m27.6157623s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD_sonst\Tres.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD_sonst\Tres.mkv

@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=13.02.2014 22:23:05
+Channel=3sat HD (AC3,ger)
+
+[0]
+Id=17154
+Date=13.02.2014
+Time=22:25:00
+Duration=01:55:00
+Title=Das Haus der Lerchen
+Info=
+Series=
+Description=Die Avakians sind eine reiche armenische Familie. Während Aram, ein alteingesessener Großgrundbesitzer, in einer türkischen Kleinstadt lebt, hat sich sein Bruder Assadour als erfolgreicher Arzt in Venedig niedergelassen. Die Brüder haben sich seit der Kindheit nicht gesehen, und so plant Assadour eine Reise in die türkische Heimat. Doch dazu kommt es nicht mehr, denn die politische Lage spitzt sich dramatisch zu. Seit die Jungtürken 1913 die Macht übernommen haben, müssen die Armenier als Sündenböcke für die Niederlage der türkischen Truppen gegen die russische Armee herhalten. ...|Altersfreigabe: 16|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 5.1] [deu]|PDC: 13.02. 22:25 (431513)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={BE22E4E6-5DB1-4727-99D7-36124C49CB14}
+
+[Stats]
+Errors=0
+Size=9,44 GB (10136780272 bytes)
+Avr. Datarate=1,424 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+

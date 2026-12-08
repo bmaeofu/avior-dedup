@@ -1,0 +1,58 @@
+ZDF HD (AC3,deu) 12/12/2023
+\\UMS\recording_pool\recording\Frau Holle_2023-12-12-03-18-00-ZDF HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 6
+EventID: 3324, PDC: 0x660C0
+Timer Name: Frau Holle - Frei nach dem Märchen der Brüder Grimm
+Timer Start: 12/12/2023 03:18:00
+Timer Duration: 01:39:00 (99 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+03:18:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+03:18:01 / 00:00:00 (~ 0,00 MB) König Drosselbart running | EventID: 3323 PDC: 0x6605E
+03:18:01 / 00:00:00 (~ 0,00 MB) Frau Holle not running | EventID: 3324 PDC: 0x660C0
+03:22:57 / 00:04:56 (~ 0,00 MB) König Drosselbart not running | EventID: 3323 PDC: 0x6605E
+03:22:57 / 00:04:56 (~ 0,00 MB) Frau Holle starts in a few seconds | EventID: 3324 PDC: 0x660C0
+03:23:56 / 00:05:55 (~ 0,00 MB) Frau Holle running | EventID: 3324 PDC: 0x660C0
+
+03:23:56 / 00:00:00 (~ 0,00 MB) Start Recording
+03:23:56 / 00:00:00 (~ 0,00 MB) Terra Xplore not running | EventID: 4359 PDC: 0x6611D
+03:23:58 / 00:00:01 (~ 1,80 MB) PID 6110: H.264 Video, 16:9, 1280x720, 50 fps
+03:23:58 / 00:00:01 (~ 1,80 MB) PID 6122: AC3 Audio Stereo, 48 khz, 448 kbps
+04:05:14 / 00:41:17 (~ 4287,31 MB) Frau Holle running | EventID: 3324 PDC: 0x660C0
+04:05:14 / 00:41:17 (~ 4289,07 MB) Terra Xplore not running | EventID: 4359 PDC: 0x6611D
+04:52:52 / 01:28:55 (~ 9235,00 MB) Frau Holle not running | EventID: 3324 PDC: 0x660C0
+04:52:52 / 01:28:55 (~ 9235,00 MB) Terra Xplore starts in a few seconds | EventID: 4359 PDC: 0x6611D
+04:52:53 / 01:28:55 (~ 9236,81 MB) Stop
+
+Average Data Rate: 1,731 MB/s
+Total Size: 9236,8 MB (9685495860 Bytes)
+
+avior-go info
+VDR-U - Tuesday 2023-12-12 08:59:18 +0100 CET 
+
+OriginalPath: \\UMS\recording_pool\recording\Frau Holle_2023-12-12-03-18-00-ZDF HD (AC3,deu).ts
+Recorded/Length: 88m/95m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:88m / l:95m (d:7% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Dupe Module Results:
+DupPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Frau Holle.mkv
+AgeModule: noch nicht - disabled
+SizeApproxModule: noch nicht - disabled
+LegacyModule: noch nicht - ok
+ResolutionModule: noch nicht - resolution is the same
+DuplicateLengthCheckModule: noch nicht - ok (n:88m/d:70m) with diff: -25%, t:3%
+ErrorReplaceModule: allow replacement - new file better, less errors (new/old): 0/4
+
+Encoder Info:
+OutputPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Frau Holle.mkv
+Duration: 10m9.7798999s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\recording_pool\recording\Frau Holle_2023-12-12-03-18-00-ZDF HD (AC3,deu).ts -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\tv\FilmeHD\FilmeHD7\Frau Holle.mkv

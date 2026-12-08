@@ -1,0 +1,23 @@
+Datum: 2026-09-05 16:00:03 Deep Model: llama3:8b-instruct-q5_K_M Used Instance: ollama_instance
+#####
+NFO:
+A light-hearted and high-spirited story, full of spice, sensuality and romance, Viva Zapato tells the tale of Dolores, a beautiful Cuban dancer who decides to leave her failing marriage and open a restaurant by the beach with her aunt from Brazil. When her aunt sends her a pair of shoes instead of the money to start up the restaurant, she angrily sells the useless gift for spare change. Her dream fades away - until she discovers that the money was hidden in the heel. The zany search for the shoes begins, as she follows the footsteps through the lively streets of Havana, running into the quirky, colorful characters that bring Viva Zapato and Dolores' dream.
+______
+
+TXT:
+erotikkomödie bra/2003 eine turbulente erotische komödie über die schöne kubanische varietétänzerin dolores, die sich durch einen besuch bei ihrer tante in brasilien dazu inspirieren lässt, ihren drögen ehemann zu verlassen, um mit den ersparnissen ihrer tante ein strandrestaurant in kuba zu eröffnen. als sie aus brasilien jedoch nur ein paar damenschuhe erhält, erfährt dolores viel zu spät, welches vermögen in den absätzen der guten stücke versteckt war: die schuhe sind bereits weiterverkauft.
+#####
+
+End of Plot
+
+similarity_score:0.8000
+explanation:Plot similarity comparison not executed dated 2026-09-05
+Score:11.0000
+txt_year: 2000
+nfo_year: 2003
+year_diff: 3.0
+file_type: log
+recognized_meta_line: Brasilien, 2000
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:brazil

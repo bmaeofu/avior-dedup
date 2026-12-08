@@ -1,0 +1,49 @@
+KiKA HD (AC3,deu) 17/11/2023
+\\UMS\recording_pool\recording\Träume sind wie wilde Tiger_2023-11-17-19-28-00-KiKA HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 7
+EventID: 37497, PDC: 0x8DCDE
+Timer Name: Träume sind wie wilde Tiger
+Timer Start: 17/11/2023 19:28:00
+Timer Duration: 01:34:00 (94 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+19:28:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+19:28:01 / 00:00:00 (~ 0,00 MB) logo! running | EventID: 32970 PDC: 0x8DCD9
+19:28:01 / 00:00:01 (~ 0,00 MB) Träume sind wie wilde Tiger not running | EventID: 37497 PDC: 0x8DCDE
+19:31:15 / 00:03:14 (~ 0,00 MB) logo! not running | EventID: 32970 PDC: 0x8DCD9
+19:31:15 / 00:03:14 (~ 0,00 MB) Träume sind wie wilde Tiger starts in a few seconds | EventID: 37497 PDC: 0x8DCDE
+19:32:05 / 00:04:04 (~ 0,00 MB) Träume sind wie wilde Tiger running | EventID: 37497 PDC: 0x8DCDE
+
+19:32:05 / 00:00:00 (~ 0,00 MB) Start Recording
+19:32:05 / 00:00:00 (~ 0,00 MB) Sendeschluss not running | EventID: 34599 PDC: 0x8DD40
+19:32:06 / 00:00:01 (~ 1,02 MB) PID 6610: H.264 Video, 16:9, 1280x720, 50 fps
+19:32:06 / 00:00:01 (~ 1,02 MB) PID 6622: AC3 Audio Stereo, 48 khz, 448 kbps
+20:38:34 / 01:06:30 (~ 5658,55 MB) Träume sind wie wilde Tiger running | EventID: 37497 PDC: 0x8DCDE
+20:38:34 / 01:06:30 (~ 5658,55 MB) Sendeschluss not running | EventID: 34599 PDC: 0x8DD40
+20:58:27 / 01:26:22 (~ 7500,69 MB) Träume sind wie wilde Tiger not running | EventID: 37497 PDC: 0x8DCDE
+20:58:27 / 01:26:22 (~ 7500,69 MB) Sendeschluss starts in a few seconds | EventID: 34599 PDC: 0x8DD40
+20:58:28 / 01:26:23 (~ 7502,02 MB) Stop
+
+Average Data Rate: 1,447 MB/s
+Total Size: 7502,0 MB (7866439820 Bytes)
+
+avior-go info
+VDR-U - Friday 2023-11-17 21:10:05 +0100 CET 
+
+OriginalPath: \\UMS\recording_pool\recording\Träume sind wie wilde Tiger_2023-11-17-19-28-00-KiKA HD (AC3,deu).ts
+Recorded/Length: 86m/90m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:86m / l:90m (d:4% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Encoder Info:
+OutputPath: \\UMS\media\transcoded\HD720\Träume sind wie wilde Tiger.mkv
+Duration: 8m41.4987166s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\recording_pool\recording\Träume sind wie wilde Tiger_2023-11-17-19-28-00-KiKA HD (AC3,deu).ts -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\transcoded\HD720\Träume sind wie wilde Tiger.mkv

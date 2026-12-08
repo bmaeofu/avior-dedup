@@ -1,0 +1,33 @@
+arte HD 10.12.2011
+
+Der Fang
+22:40..00:10
+
+Fernsehfilm Kambodscha 2011
+
+Rithy Panhs Film "Der Fang" nach dem gleichnamigen Roman von Literaturnobelpreisträger Kenzaburô Ôe, macht auf zurückhaltende aber dafür umso eindrücklichere Art und Weise deutlich, wie das Rekrutierungssystem der Roten Khmer funktionierte.
+
+22:35:01 Start
+22:35:03 Video: 16:9 / 1280x720 @0,9 MB
+22:35:03 Audio: AC3 2/0 / 256 kbps / 48 khz @0,9 MB
+00:19:59 Stop
+
+Total Size 8935,2 MB (9369277602 Bytes)
+
+avior-go info
+VDR-U - Thursday 2023-06-29 15:47:55 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD1\Der Fang.mkv
+Recorded/Length: -1m/-1m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD1\Der Fang.mkv
+Duration: 8m12.3175054s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD1\Der Fang.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD1\Der Fang.mkv

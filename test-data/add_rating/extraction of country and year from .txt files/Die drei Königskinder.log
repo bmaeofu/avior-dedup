@@ -1,0 +1,55 @@
+KiKA HD (AC3,deu) 16/06/2024
+\\192.168.178.75\recording_pool\recording\Die drei Königskinder_2024-06-16-11-58-01-KiKA HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 4
+EventID: 26040, PDC: 0x83300
+Timer Name: Die drei Königskinder
+Timer Start: 16/06/2024 11:58:00
+Timer Duration: 01:04:00 (64 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+11:58:01 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+11:58:01 / 00:00:00 (~ 0,00 MB) Die drei Königskinder not running | EventID: 26040 PDC: 0x83300
+11:58:02 / 00:00:01 (~ 0,00 MB) Die Sendung mit der Maus running | EventID: 33061 PDC: 0x832DE
+11:59:18 / 00:01:17 (~ 0,00 MB) Die Sendung mit der Maus not running | EventID: 33061 PDC: 0x832DE
+11:59:18 / 00:01:17 (~ 0,00 MB) Die drei Königskinder starts in a few seconds | EventID: 26040 PDC: 0x83300
+11:59:40 / 00:01:39 (~ 0,00 MB) Die drei Königskinder running | EventID: 26040 PDC: 0x83300
+
+11:59:40 / 00:00:00 (~ 0,00 MB) Start Recording
+11:59:40 / 00:00:00 (~ 0,00 MB) Das Geheimnis der versunkenen Yacht not running | EventID: 26041 PDC: 0x83340
+11:59:41 / 00:00:01 (~ 1,46 MB) PID 6610: H.264 Video, 16:9, 1280x720, 50 fps
+11:59:41 / 00:00:01 (~ 1,46 MB) PID 6622: AC3 Audio Stereo, 48 khz, 448 kbps
+12:32:38 / 00:32:57 (~ 2996,99 MB) Die drei Königskinder running | EventID: 26040 PDC: 0x83300
+12:32:38 / 00:32:57 (~ 2996,99 MB) Das Geheimnis der versunkenen Yacht not running | EventID: 26041 PDC: 0x83340
+12:58:01 / 00:58:20 (~ 5254,01 MB) Die drei Königskinder running | EventID: 26040 PDC: 0x83300
+12:58:01 / 00:58:20 (~ 5255,74 MB) Das Geheimnis der versunkenen Yacht not running | EventID: 26041 PDC: 0x83340
+12:58:13 / 00:58:32 (~ 5275,05 MB) Die drei Königskinder not running | EventID: 26040 PDC: 0x83300
+12:58:13 / 00:58:32 (~ 5275,05 MB) Das Geheimnis der versunkenen Yacht starts in a few seconds | EventID: 26041 PDC: 0x83340
+12:58:13 / 00:58:32 (~ 5276,38 MB) Stop
+
+Average Data Rate: 1,502 MB/s
+Total Size: 5276,4 MB (5532683772 Bytes)
+
+avior-go info
+VDR-U - Sunday 2024-06-16 13:06:02 +0200 CEST 
+
+OriginalPath: \\192.168.178.75\recording_pool\recording\Die drei Königskinder_2024-06-16-11-58-01-KiKA HD (AC3,deu).ts
+Recorded/Length: 58m/60m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+LengthModule: noch nicht - ok: r:58m / l:60m (d:3% / t:20%)
+
+Dupe Module Results:
+DupPath: \\192.168.178.75\media\tv\FilmeHD\FilmeHD2\Die drei Königskinder.mkv
+LogMatchModule: allow replacement - include match (mode include): -af aformat=channel_layouts=5.1
+
+Encoder Info:
+OutputPath: \\192.168.178.75\media\tv\FilmeHD\FilmeHD2\Die drei Königskinder.mkv
+Duration: 5m23.0316022s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\192.168.178.75\recording_pool\recording\Die drei Königskinder_2024-06-16-11-58-01-KiKA HD (AC3,deu).ts -map 0 -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\192.168.178.75\media\tv\FilmeHD\FilmeHD2\Die drei Königskinder.mkv

@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=07.06.2023 01:45:01
+Channel=ServusTV HD Deutschland (AC3,ger)
+
+[0]
+Id=2956
+Date=07.06.2023
+Time=01:54:00
+Duration=01:49:00
+Title=Viva Zapata
+Info=
+Description=Die Bauern, Indianer und Landarbeiter Mexikos leben 1909 in großer Armut. Präsident Porfirio Diaz lässt die Ländereien beschlagnahmen und die Bauern von ihren Feldern vertreiben. Unter den Geflüchteten befinden sich Emiliano Zapata (Marlon Brando) und sein Bruder Eufemio (Anthony Quinn). Emiliano plant mit Freiheitskämpfer Pancho Villa, den verhassten Diktator zu stürzen. Der Reformator Francisco Madero soll das Präsidentenamt übernehmen. Emiliano wird verhaftet, kann aber mit Hilfe der Aufständischen wieder freikommen. Wenig später dankt Diaz ab, an seiner Stelle wird Madero neuer Präsident Mexikos. An der brutalen Unterdrückung der Bauern ändert sich dadurch nichts. Emiliano Zapata, vom Volk kurz Zapata genannt, ist entschlossen, die Revolution voranzutreiben. General Victoriano Huerta entwickelt sich zu Zapatas härtestem Widersacher. Ohne Gnade jagt er mit der Armee die Rebellen, insbesondere seinen Erzfeind Zapata. ||Besetzt mit den beiden Leinwand-Superstars und Oscargewinnern Marlon Brando (Emiliano Zapata) und Anthony Quinn (Eufemio Zapata), genießt der historische Abenteuerfilm "Viva Zapata!" bis heute Kultstatus. Der Kino-Klassiker basiert auf einem Drehbuch von Literatur-Nobelpreisträger John Steinbeck und rekonstruiert die Lebensgeschichte Emiliano Zapatas vom Bauern zum mexikanischen Volkshelden. Regisseur Elia Kazan, bekannt für seine Filmdramen "Die Faust im Nacken" und "Jenseits von Eden", zeigt vor dem Hintergrund der mexikanischen Revolution anschaulich, wie der Besitz von Macht die Menschen korrumpiert.|Abenteuer, Vereinigte Staaten Von Amerika 1952, R: Elia Kazan||[16:9] [5.1]   [PDC 07.06. 01:50]
+Charset=255
+Content=0
+MinimumAge=0
+TimerID={2B83D8E6-3400-4B5D-BC7A-517F18D8AD7B}
+
+[Stats]
+Errors=0
+Size=7,77 GB (8346224656 bytes)
+Avr. Datarate=1,079 MB/s
+Device=Digital Devices DVB-S2X Tuner 3 (3)
+

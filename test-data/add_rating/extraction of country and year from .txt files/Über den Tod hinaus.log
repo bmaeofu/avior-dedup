@@ -1,0 +1,36 @@
+3sat HD (AC3,ger) 06.05.2014
+
+H:\Recording\�ber den Tod hinaus_2014-05-06-20-15-52-3sat HD (AC3,ger).ts
+
+Device: Digital Devices DVB-S/S2 Tuner 1 (1)
+
+20:15:52 / 00:00:00 (~ 0,00 MB) Start
+20:15:53 / 00:00:00 (~ 0,73 MB) PID 6510: H.264 Video, 16:9, 1280x720, 50 fps
+20:15:53 / 00:00:00 (~ 0,73 MB) PID 6522: AC3 Audio Stereo, 48 khz, 448 kbps
+21:08:42 / 00:52:49 (~ 5063,91 MB) Errors: 2
+21:45:21 / 01:29:28 (~ 8576,21 MB) Stop
+
+Average Data Rate: 1,597 MB/s
+Total Size: 8576,2 MB (8992803468 Bytes)
+Removed Filler Data: 13,9 MB (0,2%)
+ 
+Coded by: VDR - VDR$ 
+Coded on: 07.05.2014 -  0:25:34 
+
+avior-go info
+VDR-U - Monday 2023-07-17 04:11:19 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Über den Tod hinaus.mkv
+Recorded/Length: 89m/90m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\Über den Tod hinaus.mkv
+Duration: 4m41.2089368s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\Über den Tod hinaus.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD7\Über den Tod hinaus.mkv

@@ -1,0 +1,50 @@
+3sat HD (AC3,ger) 03.05.2018
+I:\Recording\Requiem für Frau J._2018-05-03-23-42-00-3sat HD (AC3,ger).ts
+Device: Digital Devices DVB-S/S2 Tuner 2 (2)
+EventID: 40752, PDC: 0x1ADED
+Timer Name: Requiem für Frau J. - Spielfilm, Serbien/Bulgarien/Mazedonien/Russland/
+Timer Start: 03.05.2018 23:42:00
+Timer Duration: 01:33:00 (93 min. incl. 2 min. lead time, 0 min. follow-up time)
+Timer Options: Teletext=0, DVB Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Webinterface
+Monitoring Mode: Start/stop by running status
+
+23:42:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+23:42:00 / 00:00:00 (~ 0,00 MB) Fieber running | EventID: 40751 PDC: 0x1AD99
+23:42:00 / 00:00:00 (~ 0,00 MB) Requiem für Frau J. not running | EventID: 40752 PDC: 0x1ADED
+23:44:23 / 00:02:22 (~ 0,00 MB) Fieber not running | EventID: 40751 PDC: 0x1AD99
+23:44:23 / 00:02:22 (~ 0,00 MB) Requiem für Frau J. starts in a few seconds | EventID: 40752 PDC: 0x1ADED
+23:45:19 / 00:03:19 (~ 0,00 MB) Requiem für Frau J. running | EventID: 40752 PDC: 0x1ADED
+
+23:45:19 / 00:00:00 (~ 0,00 MB) Start Recording
+23:45:19 / 00:00:00 (~ 0,00 MB) 10 vor 10 not running | EventID: 40753 PDC: 0x1AD72
+23:45:20 / 00:00:00 (~ 0,04 MB) PID 6510: H.264 Video, 16:9, 1280x720, 50 fps
+23:45:20 / 00:00:00 (~ 0,04 MB) PID 6522: AC3 Audio Stereo, 48 khz, 448 kbps
+00:00:58 / 00:15:39 (~ 1419,08 MB) Requiem für Frau J. running | EventID: 40752 PDC: 0x1ADED
+00:00:58 / 00:15:39 (~ 1419,08 MB) 10 vor 10 not running | EventID: 40753 PDC: 0x1AD72
+01:15:29 / 01:30:09 (~ 7768,48 MB) Requiem für Frau J. not running | EventID: 40752 PDC: 0x1ADED
+01:15:29 / 01:30:09 (~ 7768,48 MB) 10 vor 10 starts in a few seconds | EventID: 40753 PDC: 0x1AD72
+01:15:31 / 01:30:11 (~ 7770,18 MB) Stop
+
+Average Data Rate: 1,436 MB/s
+Total Size: 7770,2 MB (8147625028 Bytes)
+Removed Filler Data: 345,7 MB (4,4%)
+
+
+avior-go info
+VDR-U - Tuesday 2023-07-04 01:26:39 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD1\Requiem fÃ¼r Frau J..mkv
+Recorded/Length: 90m/91m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD1\Requiem fÃ¼r Frau J..mkv
+Duration: 4m14.9127466s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD1\Requiem fÃ¼r Frau J..mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD1\Requiem fÃ¼r Frau J..mkv

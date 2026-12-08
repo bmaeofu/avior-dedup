@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=03.06.2023 13:29:38
+Channel=KiKA HD (AC3,deu)
+
+[0]
+Id=43289
+Date=03.06.2023
+Time=13:30:00
+Duration=01:45:00
+Title=Der Junge und die Wildgänse
+Info=
+Description=Der vierzehnjährige Thomas verbringt seine Sommer in den südfranzösischen Sümpfen in der Camargue bei seinem geschiedenen Vater. Dieser zieht nicht gänzlich befugt Wildgänse, die er als Eier erhielt, auf. Er hat eine neue Route entworfen, auf denen die vor dem Aussterben bedrohten Wildgänse sicher vom Norden Norwegens bis zum Süden Frankreichs fliegen können. Als sie in Norwegen mit dem Auto ankommen, dürfen die Gänse von behördlicher Seite nicht in die Natur freigelassen werden. Thomas setzt sich ungeplant in das kleine Flugzeug mit den Wildgänsen, die hinter ihm herfliegen, auf der geplanten Route zurück in die Sümpfe vor dem Haus des Vaters. Somit haben Vater und Sohn für die Erhöhung ...|HD-Produktion||[16:9] [SUB]   [PDC 03.06. 13:30]
+Charset=255
+Content=80
+MinimumAge=0
+TimerID={209A1415-4D69-43DB-8331-684589B374CB}
+
+[Stats]
+Errors=0
+Size=9,00 GB (9661867080 bytes)
+Avr. Datarate=1,490 MB/s
+Device=Digital Devices DVB-S2X Tuner 2 (2)
+

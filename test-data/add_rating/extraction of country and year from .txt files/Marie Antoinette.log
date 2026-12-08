@@ -1,0 +1,60 @@
+ServusTV HD Deutschland (AC3,ger) 04.06.2023
+\\UMS\recording_pool\recording\Marie Antoinette_2023-06-04-00-30-00-ServusTV HD Deutschland (AC3,ger).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Digital Devices DVB-S2X Tuner 3 (3)
+EventID: 2855, PDC: 0x23023
+Timer Name: Marie Antoinette
+Timer Start: 04.06.2023 00:30:00
+Timer Duration: 02:05:00 (125 min. incl. 5 min. lead time, 10 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/end update by EPG
+
+00:30:00 / 00:00:00 (~ 0,00 MB) Start Recording
+00:30:01 / 00:00:00 (~ 0,00 MB) Marie Antoinette not running | EventID: 2855 PDC: 0x23026
+00:30:02 / 00:00:01 (~ 0,00 MB) Three Burials - Die drei Begräbnisse des Melquiades Estrada running | EventID: 2854 PDC: 0x1B5A1
+00:30:07 / 00:00:06 (~ 4,92 MB) PID 4920: H.264 Video, 16:9, 1920x1080, 25 fps
+00:30:07 / 00:00:06 (~ 4,92 MB) PID 4924: AC3 Audio 5.1, 48 khz, 384 kbps
+00:38:30 / 00:08:29 (~ 543,22 MB) Three Burials - Die drei Begräbnisse des Melquiades Estrada running | EventID: 2854 PDC: 0x1B5A1
+00:38:31 / 00:08:30 (~ 543,22 MB) Marie Antoinette starts in a few seconds | EventID: 2855 PDC: 0x23026
+00:38:46 / 00:08:45 (~ 552,57 MB) Marie Antoinette running | EventID: 2855 PDC: 0x23026
+00:38:47 / 00:08:46 (~ 561,72 MB) Three Burials - Die drei Begräbnisse des Melquiades Estrada not running | EventID: 2856 PDC: 0x2309E
+02:20:01 / 01:50:01 (~ 7040,09 MB) Marie Antoinette running | EventID: 2855 PDC: 0x23026
+02:20:02 / 01:50:01 (~ 7041,40 MB) Three Burials - Die drei Begräbnisse des Melquiades Estrada not running | EventID: 2856 PDC: 0x2309E
+02:30:00 / 01:59:59 (~ 7622,20 MB) Marie Antoinette running | EventID: 2855 PDC: 0x23026
+02:30:01 / 02:00:00 (~ 7622,30 MB) Three Burials - Die drei Begräbnisse des Melquiades Estrada starts in a few seconds | EventID: 2856 PDC: 0x2309E
+02:30:16 / 02:00:15 (~ 7623,74 MB) Three Burials - Die drei Begräbnisse des Melquiades Estrada running | EventID: 2856 PDC: 0x2309E
+02:30:17 / 02:00:16 (~ 7623,95 MB) BilderWelten not running | EventID: 2857 PDC: 0x23116
+02:35:00 / 02:04:59 (~ 7903,12 MB) Stop
+
+Average Data Rate: 1,054 MB/s
+Total Size: 7903,1 MB (8287026276 Bytes)
+Removed Filler Data: 548,1 MB (6,8%)
+
+avior-go info
+VDR-U - Sunday 2023-06-04 06:35:18 +0200 CEST 
+
+OriginalPath: \\UMS\recording_pool\recording\Marie Antoinette_2023-06-04-00-30-00-ServusTV HD Deutschland (AC3,ger).ts
+Recorded/Length: 124m/111m
+Audio: MULTI
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:124m / l:111m (d:-12% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Dupe Module Results:
+DupPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Marie Antoinette.mkv
+AgeModule: noch nicht - disabled
+SizeApproxModule: noch nicht - disabled
+LegacyModule: allow replacement - "Marie Antoinette" is legacy
+
+Encoder Info:
+OutputPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Marie Antoinette.mkv
+Duration: 21m27.8992704s
+Parameters: -n -init_hw_device qsv=qsv -filter_hw_device qsv -i \\UMS\recording_pool\recording\Marie Antoinette_2023-06-04-00-30-00-ServusTV HD Deutschland (AC3,ger).ts -c:v av1_qsv -preset veryslow -profile:v main -vf yadif=0:-1:0 -global_quality:v 27 -c:a libopus -af aformat=channel_layouts=5.1 -b:a 256k \\UMS\media\tv\FilmeHD\FilmeHD7\Marie Antoinette.mkv
+Durations inconsistent!
+Audio: 6676.162
+Video: 6676.16
+Reclength: 7499

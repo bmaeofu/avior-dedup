@@ -1,0 +1,59 @@
+ZDF HD (AC3,deu) 04/12/2023
+\\UMS\recording_pool\recording\Aschenputtel_2023-12-04-00-33-00-ZDF HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 8
+EventID: 3040, PDC: 0x26023
+Timer Name: Aschenputtel - Frei nach dem Märchen der Brüder Grimm
+Timer Start: 04/12/2023 00:33:00
+Timer Duration: 01:29:00 (89 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+00:33:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+00:33:01 / 00:00:01 (~ 0,00 MB) heute Xpress running | EventID: 3039 PDC: 0x2601E
+00:33:01 / 00:00:01 (~ 0,00 MB) Aschenputtel not running | EventID: 3040 PDC: 0x26023
+00:37:28 / 00:04:27 (~ 0,00 MB) heute Xpress not running | EventID: 3039 PDC: 0x2601E
+00:37:28 / 00:04:27 (~ 0,00 MB) Aschenputtel starts in a few seconds | EventID: 3040 PDC: 0x26023
+00:38:07 / 00:05:06 (~ 0,00 MB) Aschenputtel running | EventID: 3040 PDC: 0x26023
+
+00:38:07 / 00:00:00 (~ 0,00 MB) Start Recording
+00:38:07 / 00:00:00 (~ 0,00 MB) Die Teufelsfeder not running | EventID: 3041 PDC: 0x26080
+00:38:08 / 00:00:00 (~ 0,56 MB) PID 6110: H.264 Video, 16:9, 1280x720, 50 fps
+00:38:08 / 00:00:00 (~ 0,56 MB) PID 6122: AC3 Audio Stereo, 48 khz, 448 kbps
+01:58:02 / 01:19:55 (~ 8300,08 MB) Die Teufelsfeder not running | EventID: 3041 PDC: 0x26080
+01:58:02 / 01:19:55 (~ 8300,08 MB) Aschenputtel running | EventID: 3040 PDC: 0x26023
+02:03:26 / 01:25:18 (~ 8859,33 MB) Aschenputtel not running | EventID: 3040 PDC: 0x26023
+02:03:26 / 01:25:18 (~ 8861,09 MB) Stop
+
+Average Data Rate: 1,731 MB/s
+Total Size: 8861,1 MB (9291526820 Bytes)
+
+avior-go info
+VDR-U - Monday 2023-12-04 18:16:13 +0100 CET 
+
+OriginalPath: \\UMS\recording_pool\recording\Aschenputtel_2023-12-04-00-33-00-ZDF HD (AC3,deu).ts
+Recorded/Length: 85m/85m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:85m / l:85m (d:0% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Dupe Module Results:
+DupPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Aschenputtel.mkv
+AgeModule: noch nicht - disabled
+SizeApproxModule: noch nicht - disabled
+LegacyModule: noch nicht - ok
+ResolutionModule: noch nicht - resolution is the same
+DuplicateLengthCheckModule: noch nicht - ok (n:85m/d:85m) with diff: 0%, t:3%
+ErrorReplaceModule: noch nicht - ok
+AudioModule: noch nicht - no action: n:STEREO vs n:STEREO
+LogMatchModule: allow replacement - include match (mode include): -c:v av1_qsv -global_quality:v
+
+Encoder Info:
+OutputPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Aschenputtel.mkv
+Duration: 9m36.1272445s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\recording_pool\recording\Aschenputtel_2023-12-04-00-33-00-ZDF HD (AC3,deu).ts -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\tv\FilmeHD\FilmeHD7\Aschenputtel.mkv

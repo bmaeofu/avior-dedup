@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=19.07.2015 00:07:27
+Channel=ZDF HD (AC3,ger)
+
+[0]
+Id=39352
+Date=19.07.2015
+Time=00:05:00
+Duration=01:30:00
+Title=Das Dorf der Verdammten
+Info=Horrorfilm USA/1995
+Series=
+Description=Horrorfilm, USA 1995 |Eines Tages fallen alle Bewohner des kleinen Dorfes Midwich für einige Stunden in einen ohnmachtsähnlichen Schlaf. Als sie wieder aufwachen, scheint sich nichts verändert zu haben - vorerst. |Neun Monate später bringen die Frauen des Dorfes zur gleichen Zeit zehn Kinder zur Welt. Doch etwas stimmt nicht mit ihnen: Alle sind einander ähnlich, sie sind überdurchschnittlich intelligent und gefühlskalt. Was ist ihr Geheimnis? |Darsteller: |Dr. Alan Chaffee - Christopher Reeve |Dr. Susan Verner - Kirstie Alley |Jill McGowan - Linda Kozlowski |Frank McGowan - Michael Paré |Reverend George - Mark Hamill |u.a. |Regie: John Carpenter |Buch/Autor: David Himmelstein, |Stirling Silliphant |Kamera: Gary B. Kibbe |Musik: John Carpenter, Dave Davies|HD-Produktion|Altersfreigabe: 16|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 2.0] [deu]|[DVB subtitles] [deu]|PDC: 19.07. 00:05 (636933)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={CC31D00C-D3EA-4B8E-AC23-4808CB3CC127}
+
+[Stats]
+Errors=0
+Size=7,96 GB (8550304108 bytes)
+Avr. Datarate=1,524 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 2 (2)
+

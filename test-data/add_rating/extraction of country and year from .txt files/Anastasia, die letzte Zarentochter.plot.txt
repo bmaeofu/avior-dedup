@@ -1,0 +1,23 @@
+Datum: 2026-05-29 16:27:53 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+Anastasia, die letzte Zarentochter ist ein deutscher Spielfilm aus dem Jahr 1956. Regisseur war Falk Harnack und der Film  handelt von einer Unbekannten, die im Jahr 1920 in Berlin aus dem Landwehrkanal gezogen wurde und für die russische Zarentochter Anastasia  gehalten wurde.
+______
+
+TXT:
+nach einem selbstmordversuch wird eine unbekannte 24-jährige aus dem berliner landwehrkanal gefischt. da sie keine papiere hat und nicht redet, weist man sie in die irrenanstalt dallendorf ein.|eine mitpatientin glaubt, in ihr die zarentochter anastasia romanowa zu erkennen, die offenbar als einzige die ermordung der zarenfamilie 1918 überlebte. tatsächlich kann sie über intime details des hoflebens berichten, aber stand das nicht auch in der presse?|darsteller:|anna anderson - lilli palmer|cleb botkin - ivan desny|prinzessin katharina - ellen schwiers|mrs. stevens - susanne von almassy|frau von rathleff-keilmann - käthe braun|maria feodorowna - tilla durieux|großfürstin olga romanow - dorothea wieck|prinz friedrich ernst - hans krull|herzog von leuchtenberg - otto graf|u. a.|regie: falk harnack|hd-produktion|altersfreigabe: 6|
+#####
+
+End of Plot
+
+similarity_score:
+explanation:Plot similarity comparison not executed
+Score:40.5000
+txt_year: 1918
+nfo_year: 1956
+year_diff: 38.0
+file_type: txt
+recognized_meta_line: Eine Mitpatientin glaubt, in ihr die Zarentochter Anastasia Romanowa zu erkennen, die offenbar als einzige die Ermordung der Zarenfamilie 1918 überlebte. Tatsächlich kann sie über intime Details des Hoflebens berichten, aber stand das nicht auch in der Presse?
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:als, anastasia, der, die, eine, einzige, erkennen, ermordung, glaubt, ihr, in, mitpatientin, offenbar, romanowa, zarenfamilie, zarentochter, zu

@@ -1,0 +1,35 @@
+ZDF HD (AC3,ger) 15.03.2014
+
+H:\Recording\Der sechste Kontinent_2014-03-15-02-29-57-ZDF HD (AC3,ger).ts
+
+Device: TeVii DVB-S/S2 Receiver (3)
+
+02:29:57 / 00:00:00 (~ 0,00 MB) Start
+02:29:58 / 00:00:00 (~ 0,69 MB) PID 6122: AC3 Audio Stereo, 48 khz, 448 kbps
+02:29:59 / 00:00:01 (~ 2,44 MB) PID 6110: H.264 Video, 16:9, 1280x720, 50 fps
+03:56:28 / 01:26:31 (~ 8462,44 MB) Stop
+
+Average Data Rate: 1,630 MB/s
+Total Size: 8462,4 MB (8873509948 Bytes)
+Removed Filler Data: 38,6 MB (0,5%)
+ 
+Coded by: VDR - VDR$ 
+Coded on: 15.03.2014 -  4:52:17 
+
+avior-go info
+VDR-U - Sunday 2023-07-16 02:16:27 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Der sechste Kontinent.mkv
+Recorded/Length: 86m/90m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\Der sechste Kontinent.mkv
+Duration: 5m12.7213306s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\Der sechste Kontinent.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD7\Der sechste Kontinent.mkv

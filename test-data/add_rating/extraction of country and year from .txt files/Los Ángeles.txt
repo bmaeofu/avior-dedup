@@ -1,0 +1,28 @@
+[General]
+Version=1.1
+
+[Media]
+Created=02.05.2016 23:56:03
+Channel=ZDF HD (AC3,ger)
+
+[0]
+Id=10326
+Date=02.05.2016
+Time=23:55:00
+Duration=01:35:00
+Title=Los Ángeles
+Info=In der Reihe "Die Welt aus erster Hand -
+Series=
+Description=Familiendrama, Deutschland / Mexiko 2014|Mateo, 17, lebt in einem kleinen zapotekischen Dorf im Süden Mexikos. Sein Traum ist es, in Los Ángeles zu arbeiten, um seine Mutter und seinen kleinen Bruder zu unterstützen.|Er versucht, genug Geld aufzutreiben, um den Coyote zu bezahlen, der ihn nach der Fiesta des Dorfes über die U.S.-mexikanische Grenze schmuggeln soll. Auf der Suche nach Schutz und Zugehörigkeit auf der anderen Seite der Grenze tritt er vor der Abreise in eine Gang ein.|Darsteller:|Mateo - Mateo Bautista Matías|Marcos - Marcos Rodríguez Ruíz|Lidia - Lidia García|Danny - Daniel Bautista|Donaciano - Donaciano Bautista Matías|Valentina - Valentina Ojeda|und andere|Regie: Damian John Harper|Buch/Autor: Damian John Harper|Kamera: Friede Clausz|Musik: Gregor Bonse|HD-Produktion|Altersfreigabe: 12|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [mul]|[stereo] [mis]|[Dolby Digital 2.0] [deu]|PDC: 02.05. 23:55 (77303)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={365AB9F1-9CE5-43BE-B532-C8C27FC0A264}
+
+[Stats]
+Errors=0
+Size=8,18 GB (8779601316 bytes)
+Avr. Datarate=1,515 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+
+ 

@@ -1,0 +1,52 @@
+arte HD (deu) 14/06/2024
+\\192.168.178.75\recording_pool\recording\Die Odyssee_2024-06-14-23-13-00-arte HD (deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 7
+EventID: 39333, PDC: 0x735CF
+Timer Name: Die Odyssee - Spielfilm Frankreich/Tschechische Republik/Deutsch
+Timer Start: 14/06/2024 23:13:00
+Timer Duration: 01:24:00 (84 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Search:Regex Fernsehfilm|Spielfilm|Liebesfilm|Thriller|Liebes
+Monitoring Mode: Start/stop by running status
+
+23:13:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+23:13:01 / 00:00:00 (~ 0,00 MB) Die Odyssee not running | EventID: 39333 PDC: 0x735CF
+23:13:02 / 00:00:01 (~ 0,00 MB) Alles auf Rot running | EventID: 39332 PDC: 0x7356D
+23:16:24 / 00:03:24 (~ 0,00 MB) Alles auf Rot not running | EventID: 39332 PDC: 0x7356D
+23:16:25 / 00:03:24 (~ 0,00 MB) Die Odyssee starts in a few seconds | EventID: 39333 PDC: 0x735CF
+23:18:33 / 00:05:32 (~ 0,00 MB) Die Odyssee running | EventID: 39333 PDC: 0x735CF
+
+23:18:33 / 00:00:00 (~ 0,00 MB) Start Recording
+23:18:33 / 00:00:00 (~ 0,00 MB) El Hierro - Mord auf den Kanarischen Inseln (3/6) not running | EventID: 39334 PDC: 0x7B023
+23:18:34 / 00:00:01 (~ 0,57 MB) PID 5111: H.264 Video, 16:9, 1280x720, 50 fps
+23:18:34 / 00:00:01 (~ 0,57 MB) PID 5112: MPEG Audio Stereo, 48 khz, 192 kbps
+00:33:01 / 01:14:28 (~ 5535,87 MB) El Hierro - Mord auf den Kanarischen Inseln (3/6) not running | EventID: 39334 PDC: 0x7B023
+00:33:02 / 01:14:29 (~ 5535,87 MB) Die Odyssee running | EventID: 39333 PDC: 0x735CF
+00:35:17 / 01:16:44 (~ 5740,40 MB) Die Odyssee not running | EventID: 39333 PDC: 0x735CF
+00:35:18 / 01:16:45 (~ 5741,62 MB) Stop
+
+Average Data Rate: 1,247 MB/s
+Total Size: 5741,6 MB (6020520460 Bytes)
+
+avior-go info
+VDR-U - Saturday 2024-06-15 00:42:22 +0200 CEST 
+
+OriginalPath: \\192.168.178.75\recording_pool\recording\Die Odyssee_2024-06-14-23-13-00-arte HD (deu).ts
+Recorded/Length: 76m/80m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+LengthModule: noch nicht - ok: r:76m / l:80m (d:5% / t:20%)
+
+Dupe Module Results:
+DupPath: \\192.168.178.75\media\transcoded\HD720\Die Odyssee.mkv
+LogMatchModule: allow replacement - include match (mode include): -af aformat=channel_layouts=5.1
+
+Encoder Info:
+OutputPath: \\192.168.178.75\media\transcoded\HD720\Die Odyssee.mkv
+Duration: 6m46.5915201s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\192.168.178.75\recording_pool\recording\Die Odyssee_2024-06-14-23-13-00-arte HD (deu).ts -map 0 -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\192.168.178.75\media\transcoded\HD720\Die Odyssee.mkv

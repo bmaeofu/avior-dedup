@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=03.12.2023 06:53:01
+Channel=rbb Berlin HD (AC3,deu)
+
+[0]
+Id=47378
+Date=03.12.2023
+Time=06:55:00
+Duration=01:05:00
+Title=Rotkäppchen
+Info=Spielfilm DEFA 1962
+Description=Es war einmal ein Mädchen, das nannten alle wegen ihrer roten Mütze das Rotkäppchen. Rotkäppchen lebt mit ihren Eltern mitten im Wald. Ihre Freunde sind das Häschen und der Bär. Als die Großmutter erkrankt, macht sich Rotkäppchen auf den Weg zu ihr. In ihrem Körbchen hat sie Milch, Honig, Wein und Kuchen. Bevor sie sich auf den Weg macht, verspricht sie ihrer Mutter, immer auf dem Weg zu bleiben und nach dem Besuch gleich nach Hause zu kommen. Doch unterwegs lauern der gefräßige Wolf und der listige Fuchs. Beide führen Böses im Schilde.||[16:9] [SUB] [AD]   [PDC 03.12. 06:55]
+Charset=255
+Content=0
+MinimumAge=0
+TimerID={AA541F12-03BD-45B0-B4E6-D006FF80426E}
+
+[Stats]
+Errors=0
+Size=5,78 GB (6207767144 bytes)
+Avr. Datarate=1,488 MB/s
+Device=Tvheadend:9983 20d48b009f 5
+

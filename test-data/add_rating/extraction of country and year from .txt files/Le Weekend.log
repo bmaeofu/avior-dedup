@@ -1,0 +1,41 @@
+BR Süd HD (AC3,deu) 18.07.2015
+
+H:\Recording\Le Weekend_2015-07-18-21-55-31-BR Süd HD (AC3,deu).ts
+
+Device: TeVii DVB-S/S2 Receiver (3)
+
+21:55:31 / 00:00:00 (~ 0,00 MB) Start
+21:55:32 / 00:00:01 (~ 0,40 MB) PID 5201: H.264 Video, 16:9, 1280x720, 50 fps
+21:55:32 / 00:00:01 (~ 0,40 MB) PID 5206: AC3 Audio Stereo, 48 khz, 448 kbps
+21:55:38 / 00:00:07 (~ 3,15 MB) PID 5206: AC3 Audio 5.1, 48 khz, 448 kbps
+23:21:21 / 01:25:49 (~ 2843,04 MB) Stop
+
+Average Data Rate: 0,552 MB/s
+Total Size: 2843,0 MB (2981142508 Bytes)
+Removed Filler Data: 3942,7 MB (64,6%)
+
+
+Encoding Duration: 1 hours 44 minutes 40 seconds
+Start at: Sun Jul 19 17:43:19 CEST 2015
+End at: Sun Jul 19 19:28:00 CEST 2015
+
+Calling parameters were: 
+--denoise=1:2:1:2 --format mkv --encoder x265 --encoder-profile main10 --preset medium --quality 21 --rate 25 --cfr --aencoder copy:ac3 --audio-copy-mask ac3 --audio-fallback faac --ab 192 --arate Auto --verbose=1 
+
+avior-go info
+VDR-U - Monday 2023-07-10 18:10:27 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Le Weekend.mkv
+Recorded/Length: 85m/85m
+Audio: MULTI_PROBABLY
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\Le Weekend.mkv
+Duration: 4m12.5508971s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\Le Weekend.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=5.1 -b:a 320k \\UMS\media\re_encode\FilmeHD7\Le Weekend.mkv

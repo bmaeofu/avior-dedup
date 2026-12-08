@@ -1,0 +1,49 @@
+KiKA HD (AC3,deu) 16/03/2024
+\\192.168.178.75\recording_pool\recording\LOS BANDO - Die beste Band der Welt_2024-03-16-13-23-01-KiKA HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 4
+EventID: 8898, PDC: 0x81B59
+Timer Name: LOS BANDO - Die beste Band der Welt - Thilda & die beste Band der Welt
+Timer Start: 16/03/2024 13:23:00
+Timer Duration: 01:34:00 (94 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+13:23:01 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+13:23:02 / 00:00:01 (~ 0,00 MB) Lenas Ranch running | EventID: 6986 PDC: 0x81B45
+13:23:02 / 00:00:01 (~ 0,00 MB) LOS BANDO - Die beste Band der Welt not running | EventID: 8898 PDC: 0x81B59
+13:25:15 / 00:02:14 (~ 0,00 MB) Lenas Ranch not running | EventID: 6986 PDC: 0x81B45
+13:25:15 / 00:02:14 (~ 0,00 MB) LOS BANDO - Die beste Band der Welt starts in a few seconds | EventID: 8898 PDC: 0x81B59
+13:26:00 / 00:02:59 (~ 0,00 MB) LOS BANDO - Die beste Band der Welt running | EventID: 8898 PDC: 0x81B59
+
+13:26:00 / 00:00:00 (~ 0,00 MB) Start Recording
+13:26:00 / 00:00:00 (~ 0,00 MB) CheXperiment not running | EventID: 8899 PDC: 0x81BB7
+13:26:01 / 00:00:01 (~ 1,49 MB) PID 6610: H.264 Video, 16:9, 1280x720, 50 fps
+13:26:01 / 00:00:01 (~ 1,49 MB) PID 6622: AC3 Audio Stereo, 48 khz, 448 kbps
+14:38:07 / 01:12:06 (~ 5878,02 MB) LOS BANDO - Die beste Band der Welt running | EventID: 8898 PDC: 0x81B59
+14:38:07 / 01:12:07 (~ 5878,02 MB) CheXperiment not running | EventID: 8899 PDC: 0x81BB7
+14:52:51 / 01:26:51 (~ 7077,20 MB) LOS BANDO - Die beste Band der Welt not running | EventID: 8898 PDC: 0x81B59
+14:52:51 / 01:26:51 (~ 7077,20 MB) CheXperiment starts in a few seconds | EventID: 8899 PDC: 0x81BB7
+14:52:52 / 01:26:52 (~ 7078,51 MB) Stop
+
+Average Data Rate: 1,358 MB/s
+Total Size: 7078,5 MB (7422351108 Bytes)
+
+avior-go info
+VDR-U - Saturday 2024-03-16 15:04:57 +0100 CET 
+
+OriginalPath: \\192.168.178.75\recording_pool\recording\LOS BANDO - Die beste Band der Welt_2024-03-16-13-23-01-KiKA HD (AC3,deu).ts
+Recorded/Length: 86m/90m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:86m / l:90m (d:4% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Encoder Info:
+OutputPath: \\192.168.178.75\media\transcoded\HD720\LOS BANDO - Die beste Band der Welt - Thilda & die beste Band der Welt.mkv
+Duration: 6m54.789533s
+Parameters: -y -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\192.168.178.75\recording_pool\recording\LOS BANDO - Die beste Band der Welt_2024-03-16-13-23-01-KiKA HD (AC3,deu).ts -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\192.168.178.75\media\transcoded\HD720\LOS BANDO - Die beste Band der Welt - Thilda & die beste Band der Welt.mkv

@@ -1,0 +1,54 @@
+zdf_neo HD (AC3,deu) 24/12/2023
+\\UMS\recording_pool\recording\Der treue Johannes_2023-12-24-12-25-20-zdf_neo HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 6
+EventID: 38640, PDC: 0xC6319
+Timer Name: Der treue Johannes - Frei nach einem Märchen der Brüder Grimm
+Timer Start: 24/12/2023 12:23:00
+Timer Duration: 01:34:00 (94 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+12:25:20 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+12:25:21 / 00:00:00 (~ 0,00 MB) Der treue Johannes running | EventID: 38640 PDC: 0xC6319
+12:25:21 / 00:00:01 (~ 0,00 MB) Toys not running | EventID: 38641 PDC: 0xC6377
+
+12:26:30 / 00:00:00 (~ 0,00 MB) Start Recording
+12:26:31 / 00:00:01 (~ 1,32 MB) PID 6310: H.264 Video, 16:9, 1280x720, 50 fps
+12:26:31 / 00:00:01 (~ 1,32 MB) PID 6322: AC3 Audio Stereo, 48 khz, 448 kbps
+13:53:19 / 01:26:48 (~ 8984,22 MB) Der treue Johannes not running | EventID: 38640 PDC: 0xC6319
+13:53:19 / 01:26:48 (~ 8984,22 MB) Toys starts in a few seconds | EventID: 38641 PDC: 0xC6377
+13:54:11 / 01:27:40 (~ 9105,58 MB) Stop
+
+Average Data Rate: 1,731 MB/s
+Total Size: 9105,6 MB (9547894712 Bytes)
+
+avior-go info
+VDR-U - Sunday 2023-12-24 16:47:36 +0100 CET 
+
+OriginalPath: \\UMS\recording_pool\recording\Der treue Johannes_2023-12-24-12-25-20-zdf_neo HD (AC3,deu).ts
+Recorded/Length: 87m/90m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:87m / l:90m (d:3% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Dupe Module Results:
+DupPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Der treue Johannes.mkv
+AgeModule: noch nicht - disabled
+SizeApproxModule: noch nicht - disabled
+LegacyModule: noch nicht - ok
+ResolutionModule: noch nicht - resolution is the same
+DuplicateLengthCheckModule: noch nicht - ok (n:87m/d:89m) with diff: 2%, t:3%
+ErrorReplaceModule: noch nicht - ok
+AudioModule: noch nicht - no action: n:STEREO vs n:STEREO
+LogMatchModule: allow replacement - include match (mode include): Device: Digital Devices DVB-S/S2 Tuner
+
+Encoder Info:
+OutputPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Der treue Johannes.mkv
+Duration: 10m19.0813099s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\recording_pool\recording\Der treue Johannes_2023-12-24-12-25-20-zdf_neo HD (AC3,deu).ts -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\tv\FilmeHD\FilmeHD7\Der treue Johannes.mkv

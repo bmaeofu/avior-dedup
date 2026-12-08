@@ -1,0 +1,32 @@
+BR Süd HD (AC3,deu) 18.09.2013
+
+I:\Recording\The Baxter - Geheiratet wird später - The Baxter Spielfilm Spielfilm USA, 2005_2013-09-18-23-30-01-BR Süd HD (AC3,deu).ts
+
+Device: Digital Devices DVB-S/S2 Tuner 1 (1)
+
+23:30:01 / 00:00:00 (~ 0,00 MB) Start
+23:30:08 / 00:00:07 (~ 4,52 MB) PID 5201: H.264 Video, 16:9, 1280x720, 50 fps
+23:30:08 / 00:00:07 (~ 4,52 MB) PID 5206: AC3 Audio Stereo, 48 khz, 448 kbps
+00:53:32 / 01:23:31 (~ 7513,86 MB) Stop
+
+Average Data Rate: 1,499 MB/s
+Total Size: 7513,9 MB (7878855528 Bytes)
+Removed Filler Data: 151,4 MB (2,1%)
+
+avior-go info
+VDR-U - Saturday 2023-07-15 08:22:32 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\The Baxter - Geheiratet wird spÃ¤ter - The Baxter.mkv
+Recorded/Length: 83m/85m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\The Baxter - Geheiratet wird spÃ¤ter - The Baxter.mkv
+Duration: 4m24.0150393s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\The Baxter - Geheiratet wird spÃ¤ter - The Baxter.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD7\The Baxter - Geheiratet wird spÃ¤ter - The Baxter.mkv

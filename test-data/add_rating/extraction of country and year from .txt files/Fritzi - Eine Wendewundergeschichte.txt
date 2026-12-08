@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=09.11.2024 14:56:05
+Channel=KiKA HD (AC3,deu)
+
+[0]
+Id=6174
+Date=09.11.2024
+Time=14:55:00
+Duration=01:20:00
+Title=Fritzi - Eine Wendewundergeschichte
+Info=
+Description=Leipzig, Sommer 1989: Die 12-jährige Fritzi freut sich auf die Sommerferien. Auch wenn ihre beste Freundin Sophie mit ihrer Mutter nach Ungarn fährt. Aber wenigstens kann Fritzi auf Sophies Hund Sputnik aufpassen und ein paar Wochen gehen ja schnell vorbei. Doch als die Schule wieder beginnt, kommt Sophie nicht wieder. Sie ist mit ihrer Mutter über die ungarische Grenze in den Westen geflohen. Fritzi will einfach nicht verstehen, dass sie ihre beste Freundin nun nicht mehr wiedersehen soll und außerdem muss sie Sophie doch ihren Hund zurückbringen. Und so macht sie sich auf, um Sputnik über die deutsch-deutsche Grenze zu schmuggeln. Die friedliche Revolution, die dazu führte, dass die Mauer zwischen der DDR und der BRD fiel, feiert in diesem Jahr ihren dreißigsten Jahrestag. Grund genug, die Geschichte aus der Perspektive eines Mädchens zu erzählen, das mit unschuldigem Blick auf all das schaute, was in der Welt vor ihrer Haustür vor sich ging. ...|HD-Produktion||[16:9] [SUB] [AD]   [PDC 09.11. 14:55]
+Charset=255
+Content=80
+MinimumAge=0
+TimerID={745C33D1-0AED-41A4-8F2F-DA6A7D1E2360}
+
+[Stats]
+Errors=0
+Size=5,95 GB (6391010368 bytes)
+Avr. Datarate=1,298 MB/s
+Device=Tvheadend:9983 20d48b009f 4
+

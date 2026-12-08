@@ -1,0 +1,28 @@
+[General]
+Version=1.1
+
+[Media]
+Created=20.05.2019 23:55:04
+Channel=arte HD (AC3,deu)
+
+[0]
+Id=50734
+Date=20.05.2019
+Time=23:55:00
+Duration=01:30:00
+Title=Rosita
+Info=Stummfilm USA 1923
+Series=
+Description=Als der spanische König die Straßensängerin Rosita singen hört, ist er ihr sofort verfallen. Doch diese liebt den adligen Don Diego. Als die beiden inhaftiert und ihr Liebhaber zum Tode verurteilt wird, setzt Rosita alles daran, Don Diegos Hinrichtung zu verhindern und bittet den König um einen letzten Willen. |[16:9] [H.264] [HD]|[stereo] [fra]|[stereo] [deu]|[stereo] [deu]|[stereo] [fra]|[AC-3] [mul]|[DVB subtitles] [deu]|[DVB subtitles] [fra]|[DVB subtitles] [deu]|PDC: 20.05. 23:55 (667127)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={E088913A-361D-4C03-A9CC-0C8F7DD1CD8D}
+
+[Stats]
+Errors=0
+Size=6,34 GB (6812713168 bytes)
+Avr. Datarate=1,208 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+
+ 

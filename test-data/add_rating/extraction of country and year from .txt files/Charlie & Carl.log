@@ -1,0 +1,40 @@
+Das Erste HD (AC3,deu) 21.08.2015
+
+I:\Recording\Charlie & Carl_2015-08-21-01-54-18-Das Erste HD (AC3,deu).ts
+
+Device: Digital Devices DVB-S/S2 Tuner 1 (1)
+
+01:54:18 / 00:00:00 (~ 0,00 MB) Start
+01:54:19 / 00:00:01 (~ 0,24 MB) PID 5101: H.264 Video, 16:9, 1280x720, 50 fps
+01:54:19 / 00:00:01 (~ 0,24 MB) PID 5106: AC3 Audio Stereo, 48 khz, 448 kbps
+02:09:19 / 00:15:01 (~ 707,54 MB) Stop
+
+Average Data Rate: 0,785 MB/s
+Total Size: 707,5 MB (741911168 Bytes)
+Removed Filler Data: 484,9 MB (44,1%)
+
+
+Encoding Duration: 0 hours 27 minutes 24 seconds
+Start at: Fri Aug 21 04:06:05 CEST 2015
+End at: Fri Aug 21 04:33:30 CEST 2015
+
+Calling parameters were: 
+--denoise=1:2:1:2 --format mkv --encoder x265 --encoder-profile main10 --preset medium --quality 21 --rate 25 --cfr --aencoder copy:ac3 --audio-copy-mask ac3 --audio-fallback faac --ab 192 --arate Auto --verbose=1 
+
+avior-go info
+VDR-U - Saturday 2023-07-15 16:12:41 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Charlie & Carl.mkv
+Recorded/Length: 15m/15m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\Charlie & Carl.mkv
+Duration: 1m12.9848296s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\Charlie & Carl.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD7\Charlie & Carl.mkv

@@ -1,0 +1,57 @@
+KiKA HD (AC3,deu) 09/11/2024
+\\192.168.178.75\recording_pool\recording\Fritzi - Eine Wendewundergeschichte_2024-11-09-14-53-02-KiKA HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 4
+EventID: 6174, PDC: 0x4DBB7
+Timer Name: Fritzi - Eine Wendewundergeschichte
+Timer Start: 09/11/2024 14:53:00
+Timer Duration: 01:24:00 (84 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+14:53:02 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+14:53:02 / 00:00:00 (~ 0,00 MB) Fannys Reise running | EventID: 9897 PDC: 0x4DB5E
+14:53:03 / 00:00:00 (~ 0,00 MB) Fritzi - Eine Wendewundergeschichte not running | EventID: 6174 PDC: 0x4DBB7
+14:55:30 / 00:02:27 (~ 0,00 MB) Fannys Reise not running | EventID: 9897 PDC: 0x4DB5E
+14:55:30 / 00:02:27 (~ 0,00 MB) Fritzi - Eine Wendewundergeschichte starts in a few seconds | EventID: 6174 PDC: 0x4DBB7
+14:56:05 / 00:03:02 (~ 0,00 MB) Fritzi - Eine Wendewundergeschichte running | EventID: 6174 PDC: 0x4DBB7
+
+14:56:05 / 00:00:00 (~ 0,00 MB) Start Recording
+14:56:05 / 00:00:00 (~ 0,00 MB) Arthur und die Freunde der Tafelrunde not running | EventID: 6175 PDC: 0x4DC0F
+14:56:05 / 00:00:00 (~ 0,33 MB) PID 6610: H.264 Video, 16:9, 1280x720, 50 fps
+14:56:05 / 00:00:00 (~ 0,33 MB) PID 6622: AC3 Audio Stereo, 48 khz, 448 kbps
+16:14:20 / 01:18:14 (~ 6094,78 MB) Fritzi - Eine Wendewundergeschichte not running | EventID: 6174 PDC: 0x4DBB7
+16:14:20 / 01:18:14 (~ 6094,78 MB) Arthur und die Freunde der Tafelrunde starts in a few seconds | EventID: 6175 PDC: 0x4DC0F
+16:14:20 / 01:18:15 (~ 6094,94 MB) Stop
+
+Average Data Rate: 1,298 MB/s
+Total Size: 6094,9 MB (6391010368 Bytes)
+Removed Filler Data: 234,3 MB (3,9%)
+
+avior-go info
+VDR-U - Sunday 2024-11-10 01:11:19 +0100 CET 
+
+OriginalPath: \\192.168.178.75\recording_pool\recording\Fritzi - Eine Wendewundergeschichte_2024-11-09-14-53-02-KiKA HD (AC3,deu).ts
+Recorded/Length: 78m/80m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:78m / l:80m (d:3% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Dupe Module Results:
+DupPath: \\192.168.178.75\media\tv\FilmeHD\FilmeHD2\Fritzi - Eine Wendewundergeschichte.mkv
+DuplicateLengthCheckModule: noch nicht - ok (n:78m/d:78m) with diff: 0%, t:3%
+ErrorReplaceModule: noch nicht - ok
+LegacyModule: noch nicht - ok
+AudioModule: noch nicht - no action: n:STEREO vs n:MULTI_MAYBE
+ResolutionModule: noch nicht - resolution is the same
+LogMatchModule: allow replacement - include match (mode include): -af aformat=channel_layouts=5.1
+
+Encoder Info:
+OutputPath: \\192.168.178.75\media\tv\FilmeHD\FilmeHD2\Fritzi - Eine Wendewundergeschichte.mkv
+Duration: 8m42.4100538s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\192.168.178.75\recording_pool\recording\Fritzi - Eine Wendewundergeschichte_2024-11-09-14-53-02-KiKA HD (AC3,deu).ts -map 0 -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\192.168.178.75\media\tv\FilmeHD\FilmeHD2\Fritzi - Eine Wendewundergeschichte.mkv

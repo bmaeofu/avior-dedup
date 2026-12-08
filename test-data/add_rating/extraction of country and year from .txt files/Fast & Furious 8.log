@@ -1,0 +1,54 @@
+ZDF HD (AC3,deu) 12/01/2025
+\\192.168.178.75\recording_pool\recording\Fast & Furious 8_2025-01-12-02-28-00-ZDF HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 3
+EventID: 17179, PDC: 0x6089E
+Timer Name: Fast & Furious 8
+Timer Start: 12/01/2025 02:28:00
+Timer Duration: 02:04:00 (124 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Search:*
+Monitoring Mode: Start/stop by running status
+
+02:28:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+02:28:01 / 00:00:00 (~ 0,00 MB) Fast & Furious 8 running | EventID: 17179 PDC: 0x6089E
+
+02:28:01 / 00:00:00 (~ 0,00 MB) Start Recording
+02:28:01 / 00:00:00 (~ 0,00 MB) SOKO Kitzbühel not running | EventID: 17180 PDC: 0x6091E
+02:28:02 / 00:00:01 (~ 1,38 MB) PID 6110: H.264 Video, 16:9, 1280x720, 50 fps
+02:28:02 / 00:00:01 (~ 1,38 MB) PID 6122: AC3 Audio 5.1, 48 khz, 448 kbps
+04:25:36 / 01:57:34 (~ 11977,43 MB) Fast & Furious 8 running | EventID: 17179 PDC: 0x6089E
+04:25:36 / 01:57:35 (~ 11977,43 MB) SOKO Kitzbühel not running | EventID: 17180 PDC: 0x6091E
+04:28:01 / 01:59:59 (~ 12227,25 MB) Fast & Furious 8 running | EventID: 17179 PDC: 0x6089E
+04:28:01 / 02:00:00 (~ 12227,25 MB) SOKO Kitzbühel not running | EventID: 17180 PDC: 0x6091E
+04:29:16 / 02:01:15 (~ 12358,70 MB) PID 6122: AC3 Audio Stereo, 48 khz, 448 kbps
+04:29:36 / 02:01:35 (~ 12386,04 MB) Fast & Furious 8 not running | EventID: 17179 PDC: 0x6089E
+04:29:36 / 02:01:35 (~ 12386,04 MB) SOKO Kitzbühel starts in a few seconds | EventID: 17180 PDC: 0x6091E
+04:29:37 / 02:01:36 (~ 12387,82 MB) Stop
+
+Average Data Rate: 1,698 MB/s
+Total Size: 12387,8 MB (12989570292 Bytes)
+Removed Filler Data: 242,0 MB (2,0%)
+
+avior-go info
+VDR-U - Sunday 2025-01-12 04:41:12 +0100 CET 
+
+OriginalPath: \\192.168.178.75\recording_pool\recording\Fast & Furious 8_2025-01-12-02-28-00-ZDF HD (AC3,deu).ts
+Recorded/Length: 121m/120m
+Audio: MULTI_MAYBE
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:121m / l:120m (d:-1% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Dupe Module Results:
+DupPath: \\192.168.178.75\media\tv\FilmeHD\FilmeHD2\Fast & Furious 8.mkv
+DuplicateLengthCheckModule: noch nicht - ok (n:121m/d:122m) with diff: 0%, t:3%
+ErrorReplaceModule: allow replacement - new file better, less errors (new/old): 0/1
+
+Encoder Info:
+OutputPath: \\192.168.178.75\media\tv\FilmeHD\FilmeHD2\Fast & Furious 8.mkv
+Duration: 10m16.4398143s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\192.168.178.75\recording_pool\recording\Fast & Furious 8_2025-01-12-02-28-00-ZDF HD (AC3,deu).ts -map 0 -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af pan=7.1|FL=c0|FR=c1|FC=c2|LFE=c3|SL=c4|SR=c5 -b:a 320k \\192.168.178.75\media\tv\FilmeHD\FilmeHD2\Fast & Furious 8.mkv

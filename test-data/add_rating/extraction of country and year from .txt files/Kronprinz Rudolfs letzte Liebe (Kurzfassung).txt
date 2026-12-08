@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=23.06.2013 01:50:12
+Channel=BR Süd HD (AC3,deu)
+
+[0]
+Id=1586
+Date=23.06.2013
+Time=01:50:00
+Duration=01:45:00
+Title=Kronprinz Rudolfs letzte Liebe
+Info=Kronprinz Rudolfs letzte Liebe Spielfilm Österreich/Deutschland/Italien, 2006
+Series=
+Description=Österreich, 1879. Mit seinen liberalen politischen Visionen von einem geeinten Europa ist der junge Kronprinz Rudolf ein Außenseiter am Hof von Kaiser Franz Joseph. Auch privat ringt der Thronfolger vergebens um die Zuneigung seines Vaters. Um seine Position zu stärken, lässt Rudolf sich auf eine Vernunftehe mit Stephanie von Belgien ein. Seine wahre Liebe aber gehört einer anderen Frau.|[16:9] [H.264] [HD]|[stereo] [deu]|[Dolby Digital 2.0] [deu]|[stereo] [deu]|[Teletext subtitles] [deu]|[DVB subtitles] [deu]|PDC: 23.06. 01:50 (766066)
+Charset=255
+Content=0
+MinimumAge=0
+TimerID={7502FF11-745F-4651-8A61-150578D62775}
+
+[Stats]
+Errors=0
+Size=9,30 GB (9983750528 bytes)
+Avr. Datarate=1,535 MB/s
+Device=Digital Devices DVB-S/S2 Tuner 1 (1)
+

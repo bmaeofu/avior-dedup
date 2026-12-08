@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=21.12.2025 02:55:30
+Channel=ZDF HD (AC3,deu)
+
+[0]
+Id=29570
+Date=21.12.2025
+Time=02:55:00
+Duration=01:25:00
+Title=Next
+Info=
+Description=Actionfilm, USA 2007|Magier Cris Johnson unterhält sein Publikum in Las Vegas mit billigen Zaubertricks. Doch seine wirkliche Fähigkeit kennt niemand: Er kann für zwei Minuten in die Zukunft sehen.||FBI-Agentin Ferris will sich seine Gabe zunutze machen, da Terroristen eine Atombombe nach Amerika geschmuggelt haben und in Los Angeles in die Luft sprengen wollen. Doch auch die Terroristen haben von Johnson erfahren und jagen ihn nun ihrerseits.|Darsteller:|Cris Johnson - Nicolas Cage|Liz Cooper - Jessica Biel|Callie Ferris - Julianne Moore|Irv - Peter Falk|Mr. Smith - Thomas Kretschmann|Regie: Lee Tamahori||HD-Produktion||[16:9] [5.1] [SUB]   [PDC 21.12. 02:45]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={24799329-DC71-458A-8682-277B012C8646}
+
+[Stats]
+Errors=3
+Size=7,17 GB (7700800540 bytes)
+Avr. Datarate=1,399 MB/s
+Device=Tvheadend:9983 20d48b009f 3
+

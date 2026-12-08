@@ -1,0 +1,23 @@
+Datum: 2026-05-07 17:17:57 Deep Model: llama3:8b-instruct-q4_K_S
+#####
+NFO:
+Die junge Maus Celestine lebt verborgen in einer unterirdischen Stadt, die von allen möglichen Nagetieren bewohnt wird. Obwohl sie das Zeichnen liebt, muss sie bald damit beginnen, Zahnheilkunde zu studieren, den Beruf den alle Mäuse eines Tages ausüben. Als Vorbereitung wird ihr die Aufgabe gestellt, an der Oberfläche die ausgefallenen Zähne junger Bären zu sammeln. Als sie bei einem ihrer Raubzüge von einer wütenden Bären-Familie auf frischer Tat ertappt wird, kann sie sich gerade noch in einen alten Abfalleimer retten, in dem sie vor lauter Furcht die ganze Nacht verbringt. Als sie am nächsten Morgen von einem hungrigen Bären namens Ernest gefunden wird, kann sie ihn gerade noch davon abhalten, sie auf der Stelle zu fressen. Aus dem zufälligen Aufeinandertreffen entwickelt sich eine innige Freundschaft, die jedoch nicht bei allen auf Akzeptanz stößt.
+______
+
+TXT:
+die junge maus celestine lebt verborgen in einer unterirdischen stadt, die von allen möglichen nagetieren bewohnt wird. die erzieherin des waisenhauses, in dem sie aufwächst, erzählt jede nacht schreckliche geschichten über die bären, die in der weitestgehend unbekannten welt über der stadt leben. obwohl sie das zeichnen liebt, muss sie bald damit beginnen, zahnheilkunde zu studieren, den beruf den alle mäuse eines tages ausüben. als vorbereitung wird ihr die aufgabe gestellt, an der oberfläche die ausgefallenen zähne junger bären zu sammeln. als sie bei einem ihrer raubzüge von einer wütenden bären-familie auf frischer tat ertappt wird, kann sie sich gerade noch in einen alten abfalleimer retten, in dem sie vor lauter furcht die ganze nacht verbringt. als sie am nächsten morgen von einem hungrigen bären namens ernest gefunden wird, kann sie ihn gerade noch davon abhalten, sie auf der stelle zu fressen. aus dem zufälligen aufeinandertreffen entwickelt sich eine innige freundschaft, die jedoch nicht bei allen auf akzeptanz stößt.||festivalteilnahmen und auszeichnungen: auf den internationalen filmfestspielen von cannes 2012 gewann ernest & célestine den sacd prize. der film erhielt 2013 einen césar in der kategorie bester animationsfilm sowie ebenfalls 2013 den los angeles film critics association award für die beste animation. auf dem seattle international film festival wurde ernest & célestine mit dem films4families youth jury award ausgezeichnet und wurde im selben jahr für einen satellite award als bester animationsfilm nominiert. die filmbewertungsstelle vergab für ernst & célestine das prädikat "besonders wertvoll".||im jahr 2014 erhielt der film sechs nominierungen für einen annie award. er wurde für einen oscar in der kategorie bester animationsfilm nominiert und wurde von den motion picture sound editors für einen golden reel award für den besten tonschnitt nominiert. er gewann zudem drei magritte du cinéma: in den kategorien bester film, beste regie und bester ton.|darsteller:|ernest - hartmut neugebauer|célestine - paulina rümmelein|die graue - eva-maria bayerwaltes|georges - ekkehardt belle|lucienne - bettina redlich|regie: stéphane aubier, vincent patar, benjamin renner|buch/autor: daniel pennac|musik: vincent courtois|hd-produktion|
+#####
+
+End of Plot
+
+similarity_score:1.0000
+explanation:Using plot similarity score stored in .nfo file from previous comparison dated 2026-05-01
+Score:21.8714
+txt_year: 2012
+nfo_year: 2012
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: es 2012
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:spain

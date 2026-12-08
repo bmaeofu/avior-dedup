@@ -1,0 +1,40 @@
+BR S¸d HD (AC3,deu) 24.01.2016
+
+I:\Recording\Das groﬂe Geheimnis_2016-01-24-01-05-29-BR S¸d HD (AC3,deu).ts
+
+Device: Digital Devices DVB-S/S2 Tuner 2 (2)
+
+01:05:29 / 00:00:00 (~ 0,00 MB) Start
+01:05:30 / 00:00:00 (~ 0,13 MB) PID 5201: H.264 Video, 16:9, 1280x720, 50 fps
+01:05:30 / 00:00:00 (~ 0,13 MB) PID 5206: AC3 Audio Stereo, 48 khz, 448 kbps
+02:33:55 / 01:28:25 (~ 3906,91 MB) Stop
+
+Average Data Rate: 0,736 MB/s
+Total Size: 3906,9 MB (4096693900 Bytes)
+Removed Filler Data: 3582,0 MB (52,7%)
+
+
+Encoding Duration: 1 hours 49 minutes 58 seconds
+Start at: Sun Jan 24 13:10:49 CET 2016
+End at: Sun Jan 24 15:00:47 CET 2016
+
+Calling parameters were: 
+--denoise=1:2:1:2 --format mkv --encoder x265 --encoder-profile main10 --preset medium --quality 20 --rate 25 --cfr --aencoder copy:ac3 --audio-copy-mask ac3 --audio-fallback faac --ab 192 --arate Auto --verbose=1 
+
+avior-go info
+VDR-U - Tuesday 2023-07-18 08:39:31 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Das gro√üe Geheimnis.mkv
+Recorded/Length: 88m/85m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\Das gro√üe Geheimnis.mkv
+Duration: 5m48.0331631s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\Das gro√üe Geheimnis.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD7\Das gro√üe Geheimnis.mkv

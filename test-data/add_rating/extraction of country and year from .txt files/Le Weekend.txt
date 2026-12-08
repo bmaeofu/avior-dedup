@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=18.07.2015 21:55:31
+Channel=BR Süd HD (AC3,deu)
+
+[0]
+Id=31809
+Date=18.07.2015
+Time=21:55:00
+Duration=01:25:00
+Title=Le Weekend
+Info=Spielfilm Großbritannien Frankreich 2013 - Spätes Glück
+Series=
+Description=Nick und Meg, ein englisches Paar im besten Alter, fahren anlässlich ihres 30. Hochzeitstags übers Wochenende nach Paris. Nachdem die Kinder längst aus dem Haus sind, müssen sich beide neu erfinden und auch ihre Ehe könnte wieder etwas Schwung vertragen. Die Erwartungen an das Wochenende sind dementsprechend hoch. Doch die Reise in die Stadt der Liebe verläuft anders als geplant. Und zu allem Überfluss treffen beide einen alten Bekannten, der ihr Leben bald völlig auf den Kopf stellt. Nick und Meg, ein Ehepaar Ende fünfzig, leben in Birmingham.|[16:9] [H.264] [HD]|[stereo] [deu]|[Dolby Digital 5.1] [deu]|[stereo] [deu]|[Teletext subtitles] [deu]|[DVB subtitles] [deu]|PDC: 18.07. 21:55 (605559)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={2B9B72D2-2DC4-46CA-A55A-48D64096EDDC}
+
+[Stats]
+Errors=0
+Size=2,78 GB (2981142508 bytes)
+Avr. Datarate=0,552 MB/s
+Device=TeVii DVB-S/S2 Receiver (3)
+

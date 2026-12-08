@@ -1,0 +1,32 @@
+ZDF HD (AC3,ger) 13.10.2013
+
+I:\Recording\Bis dass der Mord uns scheidet - Thriller F 2003_2013-10-13-04-21-24-ZDF HD (AC3,ger).ts
+
+Device: Digital Devices DVB-S/S2 Tuner 2 (2)
+
+04:21:24 / 00:00:00 (~ 0,00 MB) Start
+04:21:25 / 00:00:00 (~ 0,45 MB) PID 6110: H.264 Video, 16:9, 1280x720, 50 fps
+04:21:25 / 00:00:00 (~ 0,45 MB) PID 6122: AC3 Audio Stereo, 48 khz, 448 kbps
+05:47:02 / 01:25:37 (~ 8296,38 MB) Stop
+
+Average Data Rate: 1,615 MB/s
+Total Size: 8296,4 MB (8699383220 Bytes)
+Removed Filler Data: 15,9 MB (0,2%)
+
+avior-go info
+VDR-U - Sunday 2023-06-25 17:07:13 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD1\Bis dass der Mord uns scheidet.mkv
+Recorded/Length: 85m/85m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD1\Bis dass der Mord uns scheidet.mkv
+Duration: 4m41.8776167s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD1\Bis dass der Mord uns scheidet.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD1\Bis dass der Mord uns scheidet.mkv

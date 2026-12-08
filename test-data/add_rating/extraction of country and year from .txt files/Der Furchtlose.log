@@ -1,0 +1,58 @@
+MDR Sachsen HD (AC3,deu) 31/10/2023
+\\UMS\recording_pool\recording\Der Furchtlose_2023-10-31-16-38-00-MDR Sachsen HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 8
+EventID: 2603, PDC: 0xFD428
+Timer Name: Der Furchtlose - Spielfilm Tschechoslowakei 1988 (Nebosja)
+Timer Start: 31/10/2023 16:38:00
+Timer Duration: 01:24:00 (84 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Search:Regex Fernsehfilm|Spielfilm|Liebesfilm|Thriller|Liebes
+Monitoring Mode: Start/stop by running status
+
+16:38:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+16:38:01 / 00:00:00 (~ 0,00 MB) MDR aktuell running | EventID: 2602 PDC: 0xFD423
+16:38:01 / 00:00:00 (~ 0,00 MB) Der Furchtlose not running | EventID: 2603 PDC: 0xFD428
+16:40:14 / 00:02:13 (~ 0,00 MB) MDR aktuell not running | EventID: 2602 PDC: 0xFD423
+16:40:14 / 00:02:13 (~ 0,00 MB) Der Furchtlose starts in a few seconds | EventID: 2603 PDC: 0xFD428
+16:40:50 / 00:02:50 (~ 0,00 MB) Der Furchtlose running | EventID: 2603 PDC: 0xFD428
+
+16:40:50 / 00:00:00 (~ 0,00 MB) Start Recording
+16:40:51 / 00:00:00 (~ 0,00 MB) MDR aktuell not running | EventID: 2604 PDC: 0xFD480
+16:40:52 / 00:00:01 (~ 1,33 MB) PID 5331: H.264 Video, 16:9, 1280x720, 50 fps
+16:40:52 / 00:00:01 (~ 1,33 MB) PID 5336: AC3 Audio Stereo, 48 khz, 448 kbps
+17:59:40 / 01:18:49 (~ 6793,95 MB) Der Furchtlose not running | EventID: 2603 PDC: 0xFD428
+17:59:40 / 01:18:49 (~ 6793,95 MB) MDR aktuell starts in a few seconds | EventID: 2604 PDC: 0xFD480
+17:59:41 / 01:18:50 (~ 6795,81 MB) Stop
+
+Average Data Rate: 1,437 MB/s
+Total Size: 6795,8 MB (7125926056 Bytes)
+
+avior-go info
+VDR-U - Tuesday 2023-10-31 18:12:08 +0100 CET 
+
+OriginalPath: \\UMS\recording_pool\recording\Der Furchtlose_2023-10-31-16-38-00-MDR Sachsen HD (AC3,deu).ts
+Recorded/Length: 78m/80m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:78m / l:80m (d:3% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Dupe Module Results:
+DupPath: \\UMS\media\transcoded\HD720\Highrated\Der Furchtlose.mkv
+AgeModule: noch nicht - disabled
+SizeApproxModule: noch nicht - disabled
+LegacyModule: noch nicht - ok
+ResolutionModule: noch nicht - resolution is the same
+DuplicateLengthCheckModule: noch nicht - ok (n:78m/d:78m) with diff: 0%, t:3%
+ErrorReplaceModule: noch nicht - ok
+AudioModule: noch nicht - no action: n:STEREO vs n:STEREO
+LogMatchModule: allow replacement - include match (mode include): -tune hq
+
+Encoder Info:
+OutputPath: \\UMS\media\transcoded\HD720\Highrated\Der Furchtlose.mkv
+Duration: 7m7.8131569s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\recording_pool\recording\Der Furchtlose_2023-10-31-16-38-00-MDR Sachsen HD (AC3,deu).ts -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\transcoded\HD720\Highrated\Der Furchtlose.mkv

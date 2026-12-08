@@ -1,0 +1,46 @@
+ServusTV HD Deutschland (AC3) 25.02.2020
+\\UMS\wd_usb_8tb\Recording\Agentenpoker_2020-02-25-22-31-00-ServusTV HD Deutschland (AC3).ts
+Device: Tvheadend:9983 20d48b009f 3
+EventID: 24543, PDC: 0xC95A0
+Timer Name: Agentenpoker
+Timer Start: 25.02.2020 22:31:00
+Timer Duration: 01:53:00 (113 min. incl. 2 min. lead time, 0 min. follow-up time)
+Timer Options: Teletext=0, DVB Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+22:31:00 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+22:31:12 / 00:00:11 (~ 0,00 MB) The Dressmaker - Die Schneiderin running | EventID: 24542 PDC: 0xC950F
+22:31:13 / 00:00:12 (~ 0,00 MB) Agentenpoker not running | EventID: 24543 PDC: 0xC95A0
+22:32:58 / 00:01:58 (~ 0,00 MB) The Dressmaker - Die Schneiderin running | EventID: 24542 PDC: 0xC950F
+22:32:59 / 00:01:58 (~ 0,00 MB) Agentenpoker starts in a few seconds | EventID: 24543 PDC: 0xC95A0
+22:33:13 / 00:02:12 (~ 0,00 MB) Agentenpoker running | EventID: 24543 PDC: 0xC95A0
+
+22:33:13 / 00:00:00 (~ 0,00 MB) Start Recording
+22:33:14 / 00:00:00 (~ 0,00 MB) The Dressmaker - Die Schneiderin not running | EventID: 24544 PDC: 0xD1018
+22:33:15 / 00:00:02 (~ 0,88 MB) PID 4920: H.264 Video, 16:9, 1920x1080, 25 fps
+22:33:15 / 00:00:02 (~ 0,88 MB) PID 4924: AC3 Audio 5.1, 48 khz, 384 kbps
+00:22:00 / 01:48:47 (~ 7068,11 MB) The Dressmaker - Die Schneiderin not running | EventID: 24544 PDC: 0xD1018
+00:22:01 / 01:48:48 (~ 7069,26 MB) Agentenpoker running | EventID: 24543 PDC: 0xC95A0
+00:22:02 / 01:48:49 (~ 7070,41 MB) The Dressmaker - Die Schneiderin not running | EventID: 24544 PDC: 0xD1018
+00:24:17 / 01:51:03 (~ 7218,47 MB) Agentenpoker running | EventID: 24543 PDC: 0xC95A0
+00:24:18 / 01:51:04 (~ 7219,59 MB) The Dressmaker - Die Schneiderin starts in a few seconds | EventID: 24544 PDC: 0xD1018
+00:24:32 / 01:51:18 (~ 7232,62 MB) The Dressmaker - Die Schneiderin running | EventID: 24544 PDC: 0xD1018
+00:24:32 / 01:51:19 (~ 7233,67 MB) Agentenpoker not running | EventID: 24545 PDC: 0xD108D
+00:24:33 / 01:51:19 (~ 7233,69 MB) Stop
+
+Average Data Rate: 1,083 MB/s
+Total Size: 7233,7 MB (7585075072 Bytes)
+Removed Filler Data: 284,8 MB (4,0%)
+
+
+Information from VDRAvior:
+Computer Name: Phoenix
+
+Encoding Duration: 0h 20m 53s
+
+Start at: Thu Feb 27 01:56:54 CET 2020
+End at: Thu Feb 27 02:17:47 CET 2020
+
+Calling parameters were: 
+-c:v hevc_nvenc -vf yadif=0:-1:0 -level 4.1 -rc vbr_hq -qmin 16 -qmax 23 -rc-lookahead 32 -tier main -acodec copy 

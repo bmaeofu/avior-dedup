@@ -1,0 +1,27 @@
+[General]
+Version=1.1
+
+[Media]
+Created=02.01.2020 21:26:59
+Channel=arte HD (AC3,deu)
+
+[0]
+Id=59012
+Date=02.01.2020
+Time=21:25:00
+Duration=01:25:00
+Title=Lichter der Großstadt
+Info=Stummfilm USA 1931
+Description=Ein Tramp rettet einem Millionär das Leben. Mit dem Geld, das er zum Dank erhält, ermöglicht er einem blinden Blumenmädchen, in das er verliebt ist, eine Augenoperation. Doch bevor sie ihm danken kann, gerät der Tramp ins Gefängnis. Erst Monate später begegnen sie sich wieder.|[16:9] [H.264] [HD]|[stereo] [fra]|[stereo] [deu]|[stereo] [deu]|[stereo] [fra]|[stereo] [mul]|[DVB subtitles] [deu]|[DVB subtitles] [fra]|[DVB subtitles] [deu]|PDC: 02.01. 21:25 (68953)
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={0A2FF441-C14F-458E-938B-782B9796970A}
+
+[Stats]
+Errors=0
+Size=4,92 GB (5287451872 bytes)
+Avr. Datarate=1,015 MB/s
+Device=Tvheadend:9983 20d48b009f 4
+
+ 

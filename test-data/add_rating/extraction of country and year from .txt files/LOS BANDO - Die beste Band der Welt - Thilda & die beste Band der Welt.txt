@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=16.03.2024 13:26:00
+Channel=KiKA HD (AC3,deu)
+
+[0]
+Id=8898
+Date=16.03.2024
+Time=13:25:00
+Duration=01:30:00
+Title=LOS BANDO - Die beste Band der Welt
+Info=Thilda & die beste Band der Welt
+Description=Die zwei Freunde Grim und Axel hatten schon immer den Traum, am jährlichen nationalen Bandwettbewerb in Norwegen teilzunehmen. Doch ihrer Band fehlt ein Bass-Spieler und das Hauptproblem ist: Axel, der Sänger und Gitarrist, kann überhaupt nicht singen. Doch sein Kumpel Grim hat nicht den Mut, ihn ehrlich darauf anzusprechen. Als sie plötzlich die Zusage zum Bandwettbewerb in der Hand halten, muss Grim schnell eine Lösung für ihre Probleme finden. Sie organisieren ein Vorspiel, um einen Bass-Spieler zu finden. Doch die einzige, die dort erscheint, ist die neunjährige Tilda mit ihrem Cello. Die rockt so wild ab, dass die beiden Jungs sie in ihre Band aufnehmen. Als Fahrer für die lange Fahrt nach Tromsø engagieren sie den Hobby-Rallyefahrer Martin, dessen Vater eine Autowerkstatt im Ort betreibt. Was sie nicht wissen: Martin hat gar keinen Führerschein. Und Tilda keine Erlaubnis von ihren Eltern. ...|HD-Produktion||[16:9] [SUB]   [PDC 16.03. 13:25]
+Charset=255
+Content=80
+MinimumAge=0
+TimerID={A28AF8BD-EC71-4220-A7F6-D8792B41FA72}
+
+[Stats]
+Errors=0
+Size=6,91 GB (7422351108 bytes)
+Avr. Datarate=1,358 MB/s
+Device=Tvheadend:9983 20d48b009f 4
+

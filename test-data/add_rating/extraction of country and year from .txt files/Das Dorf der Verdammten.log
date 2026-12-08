@@ -1,0 +1,40 @@
+ZDF HD (AC3,ger) 19.07.2015
+
+H:\Recording\Das Dorf der Verdammten_2015-07-19-00-07-27-ZDF HD (AC3,ger).ts
+
+Device: Digital Devices DVB-S/S2 Tuner 2 (2)
+
+00:07:27 / 00:00:00 (~ 0,00 MB) Start
+00:07:28 / 00:00:01 (~ 1,68 MB) PID 6110: H.264 Video, 16:9, 1280x720, 50 fps
+00:07:28 / 00:00:01 (~ 1,68 MB) PID 6122: AC3 Audio Stereo, 48 khz, 448 kbps
+01:36:38 / 01:29:11 (~ 8154,21 MB) Stop
+
+Average Data Rate: 1,524 MB/s
+Total Size: 8154,2 MB (8550304108 Bytes)
+Removed Filler Data: 33,2 MB (0,4%)
+
+
+Encoding Duration: 1 hours 56 minutes 23 seconds
+Start at: Sun Jul 19 19:33:09 CEST 2015
+End at: Sun Jul 19 21:29:33 CEST 2015
+
+Calling parameters were: 
+--denoise=1:2:1:2 --format mkv --encoder x265 --encoder-profile main10 --preset medium --quality 21 --rate 25 --cfr --aencoder copy:ac3 --audio-copy-mask ac3 --audio-fallback faac --ab 192 --arate Auto --verbose=1 
+
+avior-go info
+VDR-U - Tuesday 2023-07-18 08:33:42 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD7\Das Dorf der Verdammten.mkv
+Recorded/Length: 89m/90m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD7\Das Dorf der Verdammten.mkv
+Duration: 5m37.4797469s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD7\Das Dorf der Verdammten.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD7\Das Dorf der Verdammten.mkv

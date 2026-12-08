@@ -1,0 +1,55 @@
+ZDF HD (AC3,deu) 21/12/2025
+\\192.168.178.75\recording_pool\recording\Next_2025-12-21-02-53-03-ZDF HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Tvheadend:9983 20d48b009f 3
+EventID: 29570, PDC: 0xAE0AD
+Timer Name: Next
+Timer Start: 21/12/2025 02:53:00
+Timer Duration: 01:29:00 (89 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Search:*
+Monitoring Mode: Start/stop by running status
+
+02:53:03 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+02:53:04 / 00:00:01 (~ 0,00 MB) Hard Powder - Rache auf Eis running | EventID: 29569 PDC: 0xAE040
+02:53:05 / 00:00:01 (~ 0,00 MB) Next not running | EventID: 29570 PDC: 0xAE0AD
+02:54:59 / 00:01:55 (~ 0,00 MB) Hard Powder - Rache auf Eis not running | EventID: 29569 PDC: 0xAE040
+02:54:59 / 00:01:55 (~ 0,00 MB) Next starts in a few seconds | EventID: 29570 PDC: 0xAE0AD
+02:55:30 / 00:02:26 (~ 0,00 MB) Next running | EventID: 29570 PDC: 0xAE0AD
+02:55:30 / 00:02:26 (~ 0,00 MB) SOKO München not running | EventID: 29571 PDC: 0xAE10A
+
+02:55:30 / 00:00:00 (~ 0,00 MB) Start Recording
+02:55:31 / 00:00:01 (~ 1,49 MB) PID 6110: H.264 Video, 16:9, 1280x720, 50 fps
+02:55:31 / 00:00:01 (~ 1,49 MB) PID 6122: AC3 Audio Stereo, 48 khz, 448 kbps
+02:55:35 / 00:00:05 (~ 6,48 MB) Errors: 1
+02:55:35 / 00:00:05 (~ 6,48 MB) PID 6122: AC3 Audio 5.1, 48 khz, 448 kbps
+04:06:12 / 01:10:42 (~ 5902,92 MB) Errors: 2
+04:18:01 / 01:22:31 (~ 6946,96 MB) SOKO München not running | EventID: 29571 PDC: 0xAE10A
+04:18:02 / 01:22:31 (~ 6946,96 MB) Next running | EventID: 29570 PDC: 0xAE0AD
+04:22:02 / 01:26:32 (~ 7289,30 MB) Next running | EventID: 29570 PDC: 0xAE0AD
+04:22:02 / 01:26:32 (~ 7289,30 MB) SOKO München not running | EventID: 29571 PDC: 0xAE10A
+04:22:59 / 01:27:28 (~ 7342,76 MB) Next not running | EventID: 29570 PDC: 0xAE0AD
+04:22:59 / 01:27:28 (~ 7342,76 MB) SOKO München starts in a few seconds | EventID: 29571 PDC: 0xAE10A
+04:22:59 / 01:27:28 (~ 7344,06 MB) Stop
+
+Average Data Rate: 1,399 MB/s
+Total Size: 7344,1 MB (7700800540 Bytes)
+Removed Filler Data: 104,1 MB (1,5%)
+
+avior-go info
+VDR-U - Sunday 2025-12-21 04:30:39 +0100 CET 
+
+OriginalPath: \\192.168.178.75\recording_pool\recording\Next_2025-12-21-02-53-03-ZDF HD (AC3,deu).ts
+Recorded/Length: 87m/85m
+Audio: MULTI_MAYBE
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:87m / l:85m (d:-2% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Encoder Info:
+OutputPath: \\192.168.178.75\media\transcoded\HD720\Next.mkv
+Duration: 6m47.5726837s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\192.168.178.75\recording_pool\recording\Next_2025-12-21-02-53-03-ZDF HD (AC3,deu).ts -map 0 -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af pan=7.1|FL=c0|FR=c1|FC=c2|LFE=c3|SL=c4|SR=c5 -b:a 320k \\192.168.178.75\media\transcoded\HD720\Next.mkv

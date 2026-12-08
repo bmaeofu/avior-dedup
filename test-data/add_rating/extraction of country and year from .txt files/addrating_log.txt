@@ -1,0 +1,8 @@
+Datum: 2026-05-31 10:30:02
+IGNORED DIRECTORIES CONFIG: c:\avior-go\python\add_rating\ignored_dirs.yaml (2 entries)
+Test\Land und Jahr\Tres - final score: 26.0000 (sehr sicher)
+UPDATED: Test\Land und Jahr\Tres.nfo - 
+RATINGS:	Test\Land und Jahr\Tres.nfo	themoviedb	value=5.1	votes=16
+RATINGS:	Test\Land und Jahr\Tres.nfo	imdb	value=6.0	votes=129 (default)
+
+Processed 2 .nfo files

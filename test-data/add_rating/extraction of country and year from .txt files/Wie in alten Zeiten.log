@@ -1,0 +1,64 @@
+zdf_neo HD (AC3,deu) 12.05.2023
+\\UMS\recording_pool\recording\Wie in alten Zeiten_2023-05-12-21-43-01-zdf_neo HD (AC3,deu).ts
+Naming Scheme: %event_%year-%date-%time-%station
+Device: Digital Devices DVB-S2X Tuner 5 (5)
+EventID: 31266, PDC: 0x62D6D
+Timer Name: Wie in alten Zeiten
+Timer Start: 12.05.2023 21:43:00
+Timer Duration: 01:29:00 (89 min. incl. 2 min. lead time, 2 min. follow-up time)
+Timer Options: Teletext=0, Subtitles=0, All Audio Tracks=0, Adjust PAT/PMT=1, EIT EPG Data=0, Transponder Dump=0
+Timer Source: Web
+Monitoring Mode: Start/stop by running status
+
+21:43:01 / 00:00:00 (~ 0,00 MB) Start EPG Monitoring
+21:43:01 / 00:00:00 (~ 0,00 MB) Wie in alten Zeiten not running | EventID: 31266 PDC: 0x62D6D
+21:43:03 / 00:00:01 (~ 0,00 MB) Death in Paradise running | EventID: 31265 PDC: 0x62D40
+21:44:20 / 00:01:19 (~ 0,00 MB) Death in Paradise not running | EventID: 31265 PDC: 0x62D40
+21:44:20 / 00:01:19 (~ 0,00 MB) Wie in alten Zeiten starts in a few seconds | EventID: 31266 PDC: 0x62D6D
+21:45:05 / 00:02:03 (~ 0,00 MB) Wie in alten Zeiten running | EventID: 31266 PDC: 0x62D6D
+
+21:45:05 / 00:00:00 (~ 0,00 MB) Start Recording
+21:45:05 / 00:00:00 (~ 0,00 MB) Killing Eve not running | EventID: 31267 PDC: 0x62DCA
+21:45:07 / 00:00:01 (~ 0,74 MB) Errors: 1
+21:45:07 / 00:00:01 (~ 0,74 MB) PID 6310: H.264 Video, 16:9, 1280x720, 50 fps
+21:45:07 / 00:00:01 (~ 0,74 MB) PID 6322: AC3 Audio 5.1, 48 khz, 448 kbps
+21:47:31 / 00:02:26 (~ 236,20 MB) Wie in alten Zeiten running | EventID: 31266 PDC: 0x62D6D
+21:47:32 / 00:02:26 (~ 236,20 MB) Killing Eve not running | EventID: 31267 PDC: 0x62DCA
+23:08:00 / 01:22:55 (~ 8412,17 MB) Killing Eve not running | EventID: 31267 PDC: 0x62DCA
+23:08:00 / 01:22:55 (~ 8412,17 MB) Wie in alten Zeiten running | EventID: 31266 PDC: 0x62D6D
+23:09:59 / 01:24:53 (~ 8603,42 MB) Wie in alten Zeiten not running | EventID: 31266 PDC: 0x62D6D
+23:09:59 / 01:24:53 (~ 8603,42 MB) Killing Eve starts in a few seconds | EventID: 31267 PDC: 0x62DCA
+23:10:00 / 01:24:54 (~ 8605,23 MB) PID 6322: AC3 Audio Stereo, 48 khz, 448 kbps
+23:10:00 / 01:24:54 (~ 8605,23 MB) Stop
+
+Average Data Rate: 1,689 MB/s
+Total Size: 8605,2 MB (9023240292 Bytes)
+Removed Filler Data: 213,8 MB (2,5%)
+
+avior-go info
+VDR-U - Saturday 2023-05-13 14:49:27 +0200 CEST 
+
+OriginalPath: \\UMS\recording_pool\recording\Wie in alten Zeiten_2023-05-12-21-43-01-zdf_neo HD (AC3,deu).ts
+Recorded/Length: 84m/85m
+Audio: MULTI_MAYBE
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - ok: r:84m / l:85m (d:1% / t:20%)
+MaxSizeModule: noch nicht - ok
+ErrorSkipModule: noch nicht - ok
+
+Dupe Module Results:
+DupPath: \\UMS\media\tv\FilmeHD\FilmeHD2\Wie in alten Zeiten.mkv
+DuplicateLengthCheckModule: noch nicht - ok (n:84m/d:84m) with diff: 0%, t:3%
+ErrorReplaceModule: noch nicht - ok
+LegacyModule: noch nicht - ok
+AgeModule: noch nicht - ok
+AudioModule: noch nicht - no action: n:MULTI_MAYBE vs n:MULTI_MAYBE
+ResolutionModule: noch nicht - resolution is the same
+LogMatchModule: allow replacement - include match (mode include): -tune hq
+
+Encoder Info:
+OutputPath: \\UMS\media\tv\FilmeHD\FilmeHD2\Wie in alten Zeiten.mkv
+Duration: 9m20.0400488s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\recording_pool\recording\Wie in alten Zeiten_2023-05-12-21-43-01-zdf_neo HD (AC3,deu).ts -c:v av1_qsv -preset veryslow -profile:v main -global_quality:v 26 -c:a libopus -af aformat=channel_layouts=5.1 -b:a 256k \\UMS\media\tv\FilmeHD\FilmeHD2\Wie in alten Zeiten.mkv

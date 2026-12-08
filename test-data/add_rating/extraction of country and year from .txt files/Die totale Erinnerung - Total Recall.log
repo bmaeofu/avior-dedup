@@ -1,0 +1,35 @@
+ZDF HD (AC3,ger) 19.01.2014
+
+I:\Recording\Die totale Erinnerung - Total Recall - Science Fiction USA 1989_2014-01-19-00-22-17-ZDF HD (AC3,ger).ts
+
+Device: TeVii DVB-S/S2 Receiver (3)
+
+00:22:17 / 00:00:00 (~ 0,00 MB) Start
+00:22:18 / 00:00:00 (~ 0,39 MB) PID 6110: H.264 Video, 16:9, 1280x720, 50 fps
+00:22:18 / 00:00:00 (~ 0,39 MB) PID 6122: AC3 Audio Stereo, 48 khz, 448 kbps
+02:08:07 / 01:45:49 (~ 9990,77 MB) Stop
+
+Average Data Rate: 1,574 MB/s
+Total Size: 9990,8 MB (10476084364 Bytes)
+Removed Filler Data: 39,3 MB (0,4%)
+ 
+Coded by: VDR - VDR$ 
+Coded on: 19.01.2014 -  4:39:38 
+
+avior-go info
+VDR-U - Friday 2023-06-30 15:53:30 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD2\Die totale Erinnerung - Total Recall.mkv
+Recorded/Length: 105m/105m
+Audio: STEREO
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD2\Die totale Erinnerung - Total Recall.mkv
+Duration: 4m16.5558979s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD2\Die totale Erinnerung - Total Recall.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD2\Die totale Erinnerung - Total Recall.mkv

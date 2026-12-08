@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=25.11.2020 00:44:06
+Channel=ServusTV HD Deutschland (AC3)
+
+[0]
+Id=33043
+Date=25.11.2020
+Time=00:44:00
+Duration=01:29:00
+Title=Alles muss raus
+Info=
+Description=Nick Halsey (Will Ferrell) ist am Boden zerstört: Zunächst verliert er nach 17 Jahren seinen Job, dann setzt ihn auch noch seine Frau vor die Tür. Verzweifelt beschließt er, vor seinem ehemaligen Haus zu campieren. Als die Nachbarn die Polizei einschalten, bleibt Nick nichts Anderes übrig, als einen Flohmarkt zu veranstalten...||Erfrischend optimistisches Feel-Good-Movie von US-Regisseur Dan Rush, dem es auch an schwarzem Humor und Gesellschaftskritik nicht mangelt. Comedy-Star Will Ferrell agiert in der Hauptrolle ungewohnt vielseitig und zeigt neben seinem humoristischen Gespür auch sein Talent für ernstere Töne.|Tragikomödie, Vereinigte Staaten Von Amerika 2010, R: Dan Rush|[16:9] [H.264] [HD]|[stereo] [deu]|[stereo] [eng]|[Dolby Digital 5.1] [deu]|PDC: 25.11. 00:44 (841772)
+Charset=255
+Content=0
+MinimumAge=0
+TimerID={0F15E508-C4BD-4321-AC06-CBC8DA11E06F}
+
+[Stats]
+Errors=0
+Size=4,45 GB (4774129340 bytes)
+Avr. Datarate=0,849 MB/s
+Device=DVBViewer Media Server (VDR-M) 2
+

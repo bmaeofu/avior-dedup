@@ -1,0 +1,36 @@
+ZDF HD (AC3,ger) 30.10.2017
+
+I:\Recording\Zwischen Himmel und H�lle_2017-10-30-20-14-23-ZDF HD (AC3,ger).ts
+
+Device: Digital Devices DVB-S/S2 Tuner 1 (1)
+
+20:14:23 / 00:00:00 (~ 0,00 MB) Start
+20:14:23 / 00:00:00 (~ 0,99 MB) PID 6110: H.264 Video, 16:9, 1280x720, 50 fps
+20:14:23 / 00:00:00 (~ 0,99 MB) PID 6122: AC3 Audio Stereo, 48 khz, 448 kbps
+20:14:29 / 00:00:06 (~ 11,21 MB) PID 6122: AC3 Audio 5.1, 48 khz, 448 kbps
+20:14:30 / 00:00:07 (~ 11,35 MB) Errors: 1
+22:58:37 / 02:44:14 (~ 16728,27 MB) PID 6122: AC3 Audio Stereo, 48 khz, 448 kbps
+22:59:07 / 02:44:44 (~ 16779,17 MB) Stop
+
+Average Data Rate: 1,698 MB/s
+Total Size: 16779,2 MB (17594232672 Bytes)
+Removed Filler Data: 331,7 MB (2,0%)
+
+
+avior-go info
+VDR-U - Tuesday 2023-06-27 05:39:55 +0200 CEST 
+
+OriginalPath: \\UMS\media\tv\FilmeHD\FilmeHD2\Zwischen Himmel und Hölle.mkv
+Recorded/Length: 164m/165m
+Audio: STEREO_PROBABLY
+EncodeParams: []
+
+Module Results:
+LengthModule: noch nicht - disabled
+MaxSizeModule: noch nicht - disabled
+ErrorSkipModule: noch nicht - disabled
+
+Encoder Info:
+OutputPath: \\UMS\media\re_encode\FilmeHD2\Zwischen Himmel und Hölle - Historische Verfilmung.mkv
+Duration: 6m38.7111249s
+Parameters: -n -init_hw_device d3d11va=qsv:MFX_IMPL_hw_any -hwaccel qsv -filter_hw_device qsv -hwaccel_output_format qsv -i \\UMS\media\tv\FilmeHD\FilmeHD2\Zwischen Himmel und Hölle.mkv -c:v av1_qsv -global_quality:v 27 -preset veryslow -profile:v main -c:a libopus -af aformat=channel_layouts=stereo -b:a 160k \\UMS\media\re_encode\FilmeHD2\Zwischen Himmel und Hölle - Historische Verfilmung.mkv

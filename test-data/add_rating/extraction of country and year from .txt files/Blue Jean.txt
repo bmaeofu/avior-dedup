@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=18.07.2024 23:36:32
+Channel=rbb Berlin HD (AC3,deu)
+
+[0]
+Id=56199
+Date=18.07.2024
+Time=23:35:00
+Duration=01:35:00
+Title=Blue Jean
+Info=Spielfilm Großbritannien 2022
+Description=Regisseurin Georgia Oakley erzählt packend und authentisch vom komplizierten Coming-out einer jungen Lehrerin im England der späten 1980er-Jahre. |"Blue Jean" ist der Eröffnungsfilm der siebten Ausgabe von "rbb QUEER". Die nicht-heterosexuelle Filmreihe wird vom 18.07.2024 bis 29.08.2024 immer am späten Donnerstagabend gesendet und zusätzlich in der ARD Mediathek angeboten.||[16:9] [SUB] [16+]   [PDC 18.07. 23:35]
+Charset=255
+Content=112
+MinimumAge=16
+TimerID={A23ACF20-E0CC-40C1-B99C-1E0AFF5F42AE}
+
+[Stats]
+Errors=0
+Size=6,38 GB (6852630268 bytes)
+Avr. Datarate=1,142 MB/s
+Device=Tvheadend:9983 20d48b009f 7
+

@@ -1,0 +1,26 @@
+[General]
+Version=1.1
+
+[Media]
+Created=12.05.2023 21:45:05
+Channel=zdf_neo HD (AC3,deu)
+
+[0]
+Id=31266
+Date=12.05.2023
+Time=21:45:00
+Duration=01:25:00
+Title=Wie in alten Zeiten
+Info=
+Description=Krimikomödie, Frankreich / Großbritannien / USA 2013|Ein geschiedenes Ehepaar, das von einem französischen Finanzhai um seine Pension geprellt wurde, beschließt, den Betrüger zum Ausgleich um einen wertvollen Diamanten zu erleichtern.||Ihr kühner Plan hat nur einen Haken: Sie müssen allen alten Groll vergessen und reibungslos zusammenarbeiten. Mit Unterstützung guter Freunde stürzen sie sich in ein verwegenes Abenteuer an der Côte d'Azur. Nicht unbedingt legal, aber mit den ehrenwertesten Absichten.|Darsteller:|Richard - Pierce Brosnan|Kate - Emma Thompson|Jerry - Timothy Spall|Pen - Celia Imrie|Manon - Louise Bourgoin|Vincent - Laurent Lafitte|Regie: Joel Hopkins||HD-Produktion||[16:9] [5.1] [SUB]   [PDC 12.05. 21:45]
+Charset=255
+Content=16
+MinimumAge=0
+TimerID={B11A56E1-B0BA-4DE1-AE77-D8A9EE19C9C4}
+
+[Stats]
+Errors=1
+Size=8,40 GB (9023240292 bytes)
+Avr. Datarate=1,689 MB/s
+Device=Digital Devices DVB-S2X Tuner 5 (5)
+
