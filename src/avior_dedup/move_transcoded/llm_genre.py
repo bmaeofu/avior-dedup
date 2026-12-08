@@ -456,7 +456,12 @@ def suggest_genres(
                     ],
                 )
                 if len(answer) > settings.result_chars:
-                    answer = answer[: settings.result_chars]
+                    # Never cut the JSON in the middle: at chunk_size=40 a
+                    # normal answer is ~5-6k characters and slicing at 4000
+                    # cost the whole chunk (measured: char 3998, 40 items
+                    # dropped). The threshold is informational now.
+                    log(f"LLM GENRE LONG ANSWER: {len(answer)} chars > "
+                        f"{settings.result_chars} (parsed in full)")
                 assignments = _parse_assignments(answer, len(chunk))
                 break
             except RequestError as exc:

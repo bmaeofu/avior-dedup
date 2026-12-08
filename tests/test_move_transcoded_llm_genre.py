@@ -91,6 +91,7 @@ class SuggestGenresTests(unittest.TestCase):
                 "AVIOR_DEDUP_CONFIG_DIR": self.tmp.name, **ENV, **env,
             })
             self.env.start()
+            self.addCleanup(self.env.stop)
         posts = posts if posts is not None else [CHAT_ANSWER]
         calls: list[dict] = []
 
@@ -316,6 +317,28 @@ class SuggestGenresTests(unittest.TestCase):
         )
         self.assertEqual(len(calls), 2)
         self.assertEqual(len(verdicts), 1)
+
+    def test_long_answer_is_parsed_instead_of_truncated(self):
+        # 40 assignments with reasons exceed the old 4000-char cap; cutting
+        # the JSON there lost the whole chunk in the deployed scan.
+        assignments = [
+            {"index": i + 1, "genre": "dok",
+             "grund": "Dokumentation laut EPG-Beschreibung mit ausfuehrlichem Text"}
+            for i in range(40)
+        ]
+        answer = {"choices": [{"message": {"content": json.dumps(
+            {"assignments": assignments})}}]}
+        clean = llm_genre.Settings.from_env({**ENV, "LLM_CHAT_RESULT_CHARS": "4000"})
+        verdicts, calls = self._run(
+            [(f"Sendung {i}", "") for i in range(1, 41)],
+            posts=[answer], env={"LLM_CHAT_RESULT_CHARS": "4000",
+                                 "LLM_CHAT_CHUNK_SIZE": "40"},
+        )
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(len(verdicts), 40)
+        self.assertTrue(any(line.startswith("LLM GENRE LONG ANSWER:")
+                            for line in self.lines))
+        self.assertTrue(clean.result_chars == 4000)
 
     def test_disabled_feature_makes_no_request(self):
         with patch.dict(os.environ, {"LLM_CHAT_MODEL": ""}):
