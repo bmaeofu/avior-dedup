@@ -615,8 +615,9 @@ Measured on the live pool (2026-11-01): 212 candidate groups (34 `-Folge`, 178 d
 
 ##### Merging single-movie directories (Duplikate tab)
 
-`--single-movie-dirs` finds directories that contain exactly one movie plus its
-sidecar files (no subdirectories, no second video) and groups them under a
+`--single-movie-dirs` finds directories that contain recordings of a single
+episode plus their sidecar files (no subdirectories; multiple recordings only
+when their stems differ solely by copy/part markers such as `(2_3)`) and groups them under a
 proposed common target directory. The proposal is shortened compared with the
 episode directory name and is derived from an existing sibling series directory,
 the sidecar `Title=` line, or the common name shared by several single-movie
@@ -624,7 +625,7 @@ directories (for example `Darauf baut die Welt - Keramik` /
 `Darauf baut die Welt - Metall` → `Darauf baut die Welt`, or
 `Ein Hauch von Amerika-Folge 3_ …` → the existing `Ein Hauch von Amerika`).
 Groups of at least two directories — or one directory with an existing shorter
-target — are reported; multi-movie and nested directories are left alone.
+target — are reported; multi-episode and nested directories are left alone.
 
 ```bash
 python -m move_transcoded --single-movie-dirs            # dry-run report with proposals

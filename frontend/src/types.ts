@@ -170,6 +170,8 @@ export interface MoveTranscodedJobRequest {
 export interface MoveTranscodedSingleMovieDir {
   name: string
   movie: string
+  movies?: string[]
+  movie_count?: number
   siblings: number
 }
 

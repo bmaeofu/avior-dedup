@@ -297,6 +297,26 @@ def _is_video_name(name: str) -> bool:
     return name.casefold().endswith(VIDEO_ENDS)
 
 
+_EPISODE_MARKER_SUFFIX_RE = re.compile(
+    r"\s*\(\s*(?:s\d+_e\d+|\d+(?:_\d+)?)\s*\)\s*$", re.IGNORECASE
+)
+_COPY_SUFFIX_RE = re.compile(r"_\d+\s*$")
+_PART_SUFFIX_RE = re.compile(r"\s+teil\s+\d+\s*$", re.IGNORECASE)
+
+
+def _episode_stem_key(video_name: str) -> str:
+    """Episode stem without copy/part markers, for same-episode recordings."""
+    stem = video_name.rsplit(".", 1)[0] if "." in video_name else video_name
+    for _ in range(2):
+        cleaned = _COPY_SUFFIX_RE.sub("", stem.strip())
+        cleaned = _EPISODE_MARKER_SUFFIX_RE.sub("", cleaned).strip()
+        cleaned = _PART_SUFFIX_RE.sub("", cleaned).strip()
+        if cleaned == stem:
+            break
+        stem = cleaned
+    return " ".join(stem.casefold().split())
+
+
 def _boundary_after(text: str, length: int) -> bool:
     return length >= len(text) or not text[length].isalnum()
 
@@ -322,7 +342,12 @@ def _sidecar_title(fs: Any, root_dir: str, dir_name: str, movie: str) -> str:
 
 
 def _single_movie_info(fs: Any, root_dir: str, dir_name: str) -> dict[str, Any] | None:
-    """Directory with exactly one video plus any sidecar siblings."""
+    """Directory holding recordings of one episode plus sidecar siblings.
+
+    Usually that is exactly one video; multiple recordings are accepted only
+    when their stems differ solely by copy/part markers, e.g. ``… Schwan.mkv``
+    and ``… Schwan (2_3).mkv`` in a per-episode directory.
+    """
     dir_path = fs.join(root_dir, dir_name)
     try:
         entries = fs.scandir(dir_path)
@@ -331,10 +356,16 @@ def _single_movie_info(fs: Any, root_dir: str, dir_name: str) -> dict[str, Any] 
     if any(is_dir for _name, is_dir in entries):
         return None
     files = [name for name, is_dir in entries if not is_dir]
-    videos = [name for name in files if _is_video_name(name)]
-    if len(videos) != 1:
+    videos = sorted(name for name in files if _is_video_name(name))
+    if not videos or len({_episode_stem_key(name) for name in videos}) != 1:
         return None
-    return {"name": dir_name, "movie": videos[0], "siblings": len(files) - 1}
+    return {
+        "name": dir_name,
+        "movie": videos[0],
+        "movies": videos,
+        "movie_count": len(videos),
+        "siblings": len(files) - len(videos),
+    }
 
 
 def _trim_common_prefix(common: str) -> str:
@@ -544,6 +575,8 @@ def _single_movie_groups_for_root(
                 {
                     "name": item["name"],
                     "movie": item["movie"],
+                    "movies": item["movies"],
+                    "movie_count": item["movie_count"],
                     "siblings": item["siblings"],
                 }
                 for item in directories
@@ -555,11 +588,12 @@ def _single_movie_groups_for_root(
 def single_movie_dir_groups(cfg: Config, fs: Any = FS) -> list[dict[str, Any]]:
     """Single-movie directories grouped under a proposed common target name.
 
-    A candidate directory contains exactly one video plus its sibling files;
-    nested directories and multi-movie directories are ignored. Targets can be
-    an existing shorter sibling directory or a proposed new name derived from
-    the directory names and their EPG ``Title=`` sidecars. Dry-run helper: it
-    never changes the filesystem.
+    A candidate directory contains recordings of a single episode plus their
+    sibling files (multiple recordings only when they differ solely by
+    copy/part markers); nested directories and multi-episode directories are
+    ignored. Targets can be an existing shorter sibling directory or a
+    proposed new name derived from the directory names and their EPG
+    ``Title=`` sidecars. Dry-run helper: it never changes the filesystem.
     """
     groups: list[dict[str, Any]] = []
     for root_name in cfg.organize_dirs:

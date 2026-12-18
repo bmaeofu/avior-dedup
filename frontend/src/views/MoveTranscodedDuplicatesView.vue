@@ -225,7 +225,8 @@ onMounted(() => {
           />
           <ul class="text-body-2 mb-0">
             <li v-for="dir in group.directories" :key="dir.name">
-              {{ dir.name }} — Film: {{ dir.movie }} ({{ dir.siblings }} Siblings)
+              {{ dir.name }} — Film: {{ (dir.movies && dir.movies.length > 1) ? dir.movies.join(', ') : dir.movie }}
+              ({{ dir.siblings }} Siblings)
             </li>
           </ul>
         </v-sheet>

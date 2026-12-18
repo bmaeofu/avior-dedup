@@ -644,6 +644,44 @@ class SingleMovieDirTests(unittest.TestCase):
         self.assertIn("Der Fluch der Chippendales", groups)
         self.assertIn("Der Kontinent", groups)
 
+    def test_includes_multiple_recordings_of_same_episode(self):
+        series = "Der Pathologe - Mörderisches Dublin"
+        add_series_dir(
+            self.fs, self.root, series,
+            ["s01e01.mkv", "s01e02.mkv", "s01e03.mkv"],
+        )
+        add_series_dir(
+            self.fs, self.root, f"{series} Nicht frei von Sünde",
+            [f"{series} Nicht frei von Sünde (1_3).mkv"],
+        )
+        add_series_dir(
+            self.fs, self.root, f"{series} Der silberne Schwan",
+            [
+                f"{series} Der silberne Schwan (2_3).mkv",
+                f"{series} Der silberne Schwan (2_3).txt",
+                f"{series} Der silberne Schwan (2_3).log",
+                f"{series} Der silberne Schwan.mkv",
+                f"{series} Der silberne Schwan.txt",
+                f"{series} Der silberne Schwan.log",
+            ],
+        )
+        add_series_dir(
+            self.fs, self.root, f"{series} Eine Frau verschwindet",
+            [f"{series} Eine Frau verschwindet (3_3).mkv"],
+        )
+        groups = single_movie_dir_groups(self.cfg, fs=self.fs)
+        self.assertEqual(len(groups), 1)
+        group = groups[0]
+        self.assertEqual(group["proposed_target"], series)
+        self.assertTrue(group["target_exists"])
+        self.assertEqual(len(group["directories"]), 3)
+        silver = next(
+            item for item in group["directories"] if "silberne" in item["name"]
+        )
+        self.assertEqual(silver["movie_count"], 2)
+        self.assertEqual(len(silver["movies"]), 2)
+        self.assertEqual(silver["siblings"], 4)
+
     def test_ignores_dirs_with_multiple_movies_or_nested_dirs(self):
         add_series_dir(self.fs, self.root, "Ein Film", ["a.mkv"])
         add_series_dir(self.fs, self.root, "Zwei Filme", ["a.mkv", "b.mkv"])
