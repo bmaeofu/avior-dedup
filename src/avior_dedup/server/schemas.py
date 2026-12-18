@@ -123,6 +123,7 @@ class MoveTranscodedRequest(BaseModel):
     kind: str
     only: str | None = None
     undo_file: str | None = None
+    targets: dict[str, str] | None = None
 
 
 class ScraperRequest(BaseModel):

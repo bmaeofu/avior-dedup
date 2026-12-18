@@ -38,6 +38,8 @@ KINDS = (
     "merge_apply",
     "collapse_check",
     "collapse_apply",
+    "single_movie_check",
+    "single_movie_apply",
 )
 
 PLAN_FILE_NAMES = (
@@ -143,7 +145,11 @@ def _job_flags(kind: str, only: str | None, undo_file: str | None) -> list[str]:
         return flags
     if kind == "collapse_check":
         return ["--collapse-episode-dirs"]
-    return ["--collapse-episode-dirs", "--apply"]
+    if kind == "collapse_apply":
+        return ["--collapse-episode-dirs", "--apply"]
+    if kind == "single_movie_check":
+        return ["--single-movie-dirs"]
+    return ["--single-movie-dirs", "--apply"]
 
 
 def _broadcast(run: _MtRun, message: dict[str, Any]) -> None:
@@ -255,6 +261,8 @@ def start_move_transcoded_job(req: MoveTranscodedRequest) -> int:
         raise HTTPException(status_code=404, detail="undo history file not found")
 
     flags = _job_flags(req.kind, req.only, req.undo_file)
+    if req.kind == "single_movie_apply" and req.targets is not None:
+        flags.extend(["--single-movie-targets", json.dumps(req.targets, ensure_ascii=False)])
 
     with _start_lock:
         if _active_run_id is not None:
@@ -266,6 +274,7 @@ def start_move_transcoded_job(req: MoveTranscodedRequest) -> int:
             "kind": req.kind,
             "only": req.only,
             "undo_file": req.undo_file,
+            "targets": req.targets,
             "flags": list(flags),
         }
         run_id = history.record_run("move_transcoded", req.kind, params)
@@ -452,6 +461,22 @@ async def get_move_transcoded_merge_report() -> dict[str, Any]:
 async def get_move_transcoded_collapse_report() -> dict[str, Any]:
     """The last episode-dir collapse run's report and summary table."""
     return _report("collapse", "collapse_undo.txt")
+
+
+@router.get("/single-movie-report")
+async def get_move_transcoded_single_movie_report() -> dict[str, Any]:
+    """The last single-movie directory consolidation report and summary."""
+    return _report("single_movie", "single_movie_undo.txt")
+
+
+@router.get("/single-movie-dirs")
+async def get_move_transcoded_single_movie_dirs() -> dict[str, Any]:
+    """Single-movie directories with proposed common target names."""
+    from avior_dedup.move_transcoded.cleanup import single_movie_dir_groups
+
+    cfg = _load_config()
+    groups = await asyncio.to_thread(single_movie_dir_groups, cfg)
+    return {"groups": groups}
 
 
 # ---------------------------------------------------------------------------

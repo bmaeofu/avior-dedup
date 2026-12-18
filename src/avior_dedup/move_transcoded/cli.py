@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 from pathlib import Path
@@ -16,7 +17,7 @@ from avior_dedup.permissions import apply_runtime_umask
 
 from .config import default_config_path, load_config, module_data_dir, version_label
 from .state_archive import archive_state_before_scan
-from .cleanup import collapse_episode_dirs, merge_duplicates, report_paths, sibling_path
+from .cleanup import collapse_episode_dirs, consolidate_single_movie_dirs, merge_duplicates, report_paths, sibling_path
 from .transfer import apply_plan, build_pool, make_logger, next_undo_archive_path, publish_to_be_moved, run_organize, run_transfer, write_split_plans
 
 # Selectable genre types for --genres (Dokumentationen ist der dritte Typ).
@@ -39,6 +40,33 @@ def _genres_arg(value: str) -> str:
     return ",".join(dict.fromkeys(tokens))
 
 
+def _parse_single_movie_targets(value: str | None) -> dict[str, str] | None:
+    """Parse a JSON object or a file with ``<group-id> = <target>`` lines."""
+    if value is None:
+        return None
+    raw = value.strip()
+    if not raw.startswith("{"):
+        path = Path(value)
+        if path.is_file():
+            raw = path.read_text(encoding="utf-8").strip()
+    if raw.startswith("{"):
+        data = json.loads(raw)
+        if not isinstance(data, dict):
+            raise ValueError("targets JSON must be an object")
+        return {str(key): str(target) for key, target in data.items()}
+    result: dict[str, str] = {}
+    for line in raw.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if "=" not in line:
+            raise ValueError(f"expected '<group-id> = <target>': {line}")
+        key, target = line.split("=", 1)
+        if key.strip():
+            result[key.strip()] = target.strip()
+    return result
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="move_transcoded",
@@ -58,6 +86,17 @@ def build_parser() -> argparse.ArgumentParser:
         "--collapse-skips", default=None, metavar="PATH",
         help="file with directory names never to collapse "
              "(default: collapse_skips.txt next to the config)",
+    )
+    parser.add_argument(
+        "--single-movie-dirs", action="store_true",
+        help="find directories holding only one movie plus its sibling files, "
+             "group them under a proposed common target directory and consolidate "
+             "the selected groups (combine with --apply; default dry-run)",
+    )
+    parser.add_argument(
+        "--single-movie-targets", default=None, metavar="JSON_OR_PATH",
+        help="JSON object or file with '<group-id> = <target>' lines selecting "
+             "groups and their common target directory; omitted groups are left alone",
     )
     parser.add_argument(
         "--merge-duplicates", action="store_true",
@@ -149,6 +188,27 @@ def main(argv: list[str] | None = None) -> int:
                 file=sys.stderr,
             )
             return 1
+        return 1 if summary["errors"] > 0 else 0
+    if args.single_movie_dirs:
+        if args.undo:
+            print("ERROR: --single-movie-dirs cannot be combined with --undo", file=sys.stderr)
+            return 2
+        try:
+            single_targets = _parse_single_movie_targets(args.single_movie_targets)
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            print(f"ERROR: invalid --single-movie-targets: {exc}", file=sys.stderr)
+            return 2
+        single_undo = sibling_path(undo_path, "single_movie_undo.txt")
+        single_report, single_summary = report_paths(single_undo, "single_movie")
+        log("")
+        log(f"NEUER VORGANG: single-movie-dirs ({'apply' if args.apply else 'dry run'}) "
+            f"— roots={cfg.organize_dirs}"
+            + (f"; groups={len(single_targets)}" if single_targets is not None else ""))
+        summary = consolidate_single_movie_dirs(
+            cfg, log, apply=args.apply, undo_path=single_undo,
+            report_path=single_report, summary_path=single_summary,
+            targets=single_targets,
+        )
         return 1 if summary["errors"] > 0 else 0
     if args.merge_duplicates:
         if args.undo:

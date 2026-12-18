@@ -3,6 +3,7 @@ import type {
   MoveTranscodedJobRequest,
   MoveTranscodedPlan,
   MoveTranscodedReport,
+  MoveTranscodedSingleMovieGroup,
   MoveTranscodedStatus,
   RunHistoryEntry,
 } from '../types'
@@ -36,7 +37,10 @@ function jsonBody(body: unknown): RequestInit {
 }
 
 export function useMoveTranscoded() {
-  async function start(kind: string, payload?: { only?: string | null; undo_file?: string | null }): Promise<string> {
+  async function start(
+    kind: string,
+    payload?: { only?: string | null; undo_file?: string | null; targets?: Record<string, string> | null },
+  ): Promise<string> {
     const req: MoveTranscodedJobRequest = { kind: kind as MoveTranscodedJobRequest['kind'], ...payload }
     const res = await fetch('/api/movetranscoded/jobs', { method: 'POST', ...jsonBody(req) })
     const data = await readJson<{ job_id: string }>(res)
@@ -97,6 +101,17 @@ export function useMoveTranscoded() {
     return readJson<MoveTranscodedReport>(res)
   }
 
+  async function loadSingleMovieReport(): Promise<MoveTranscodedReport> {
+    const res = await fetch('/api/movetranscoded/single-movie-report')
+    return readJson<MoveTranscodedReport>(res)
+  }
+
+  async function loadSingleMovieGroups(): Promise<MoveTranscodedSingleMovieGroup[]> {
+    const res = await fetch('/api/movetranscoded/single-movie-dirs')
+    const data = await readJson<{ groups: MoveTranscodedSingleMovieGroup[] }>(res)
+    return data.groups
+  }
+
   async function loadConfig(): Promise<MoveTranscodedConfig> {
     const res = await fetch('/api/movetranscoded/config')
     return readJson<MoveTranscodedConfig>(res)
@@ -146,6 +161,8 @@ export function useMoveTranscoded() {
     loadUndoHistory,
     loadMergeReport,
     loadCollapseReport,
+    loadSingleMovieReport,
+    loadSingleMovieGroups,
     loadConfig,
     validateConfig,
     saveConfig,

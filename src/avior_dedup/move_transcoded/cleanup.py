@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import os
 import re
+from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
@@ -91,7 +92,9 @@ def _unique_dest(fs: Any, dest: str) -> str:
 
 
 def _write_reports(report_path: str | None, summary_path: str | None,
-                   meta: list[str], rows: list[dict], recorded: list[str]) -> None:
+                   meta: list[str], rows: list[dict], recorded: list[str],
+                   title: str = "merge duplicate series dirs (case variants)",
+                   summary_title: str = "MERGE-DUPLICATES — summary (target spelling per group)") -> None:
     """Write the detailed run report and the per-group summary table.
 
     ``meta`` are header lines (mode, config, roots, overrides); ``rows`` holds
@@ -101,7 +104,7 @@ def _write_reports(report_path: str | None, summary_path: str | None,
     if report_path:
         try:
             with open(report_path, "w", encoding="utf-8", newline="\n") as fh:
-                fh.write("# move_transcoded — merge duplicate series dirs (case variants)\n")
+                fh.write(f"# move_transcoded — {title}\n")
                 fh.writelines(f"# {line}\n" for line in meta)
                 fh.write("#\n")
                 fh.writelines(line + "\n" for line in recorded)
@@ -111,7 +114,7 @@ def _write_reports(report_path: str | None, summary_path: str | None,
         line = "-" * 84
         try:
             with open(summary_path, "w", encoding="utf-8", newline="\n") as fh:
-                fh.write("# MERGE-DUPLICATES — summary (target spelling per group)\n")
+                fh.write(f"# {summary_title}\n")
                 fh.writelines(f"# {m}\n" for m in meta)
                 fh.write("# conflicts are moved to <tv>/.merge_conflicts/<root>/<src-dir>/<file>\n#\n")
                 fh.write(f"{'Root':10} {'Target':58} {'Moves':>6} {'Conf':>5}\n{line}\n")
@@ -205,6 +208,15 @@ class _RealFs:
         except OSError:
             return None
 
+    @staticmethod
+    def read_text(path):
+        """First 3000 characters of a sidecar, or \"\" when unreadable."""
+        try:
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                return fh.read(3000)
+        except OSError:
+            return ""
+
 
 FS = _RealFs()
 
@@ -273,6 +285,483 @@ def _collapse_target(name: str, by_key: dict[str, str], skips: set[str]) -> str 
         if target and target != name:
             return target
     return None
+
+
+VIDEO_ENDS = (".mkv", ".mp4")
+_TITLE_LINE_RE = re.compile(r"^Title=(.*)$", re.MULTILINE | re.IGNORECASE)
+_TITLE_PART_SUFFIX_RE = re.compile(r"\s*\(\s*\d+\s*[/_]\s*\d+\s*\)\s*$")
+_TITLE_MARKER_SUFFIX_RE = re.compile(r"\s*\(\s*\d{1,4}\s*\)\s*$")
+
+
+def _is_video_name(name: str) -> bool:
+    return name.casefold().endswith(VIDEO_ENDS)
+
+
+def _boundary_after(text: str, length: int) -> bool:
+    return length >= len(text) or not text[length].isalnum()
+
+
+def _fs_read_text(fs: Any, path: str) -> str:
+    reader = getattr(fs, "read_text", None)
+    if reader is None:
+        return ""
+    try:
+        return reader(path)
+    except OSError:
+        return ""
+
+
+def _sidecar_title(fs: Any, root_dir: str, dir_name: str, movie: str) -> str:
+    stem = movie.rsplit(".", 1)[0]
+    for ext in (".txt", ".log", ".nfo"):
+        text = _fs_read_text(fs, fs.join(root_dir, dir_name, stem + ext))
+        match = _TITLE_LINE_RE.search(text)
+        if match and match.group(1).strip():
+            return match.group(1).strip()
+    return ""
+
+
+def _single_movie_info(fs: Any, root_dir: str, dir_name: str) -> dict[str, Any] | None:
+    """Directory with exactly one video plus any sidecar siblings."""
+    dir_path = fs.join(root_dir, dir_name)
+    try:
+        entries = fs.scandir(dir_path)
+    except OSError:
+        return None
+    if any(is_dir for _name, is_dir in entries):
+        return None
+    files = [name for name, is_dir in entries if not is_dir]
+    videos = [name for name in files if _is_video_name(name)]
+    if len(videos) != 1:
+        return None
+    return {"name": dir_name, "movie": videos[0], "siblings": len(files) - 1}
+
+
+def _trim_common_prefix(common: str) -> str:
+    cut = max(common.rfind(" "), common.rfind("-"), common.rfind("_"))
+    if cut <= 0:
+        return ""
+    base = common[:cut].rstrip(" -_.,;:")
+    return base if len(base) >= 4 else ""
+
+
+def _common_base_candidates(names: list[str]) -> list[tuple[str, int]]:
+    buckets: dict[str, list[str]] = defaultdict(list)
+    for name in names:
+        tokens = name.casefold().split()
+        if not tokens:
+            continue
+        key = " ".join(tokens[:2]) if len(tokens) >= 2 else tokens[0]
+        buckets[key].append(name)
+    bases: set[str] = set()
+    for bucket in buckets.values():
+        if len(bucket) < 2:
+            continue
+        for index, first in enumerate(bucket):
+            for second in bucket[index + 1:]:
+                limit = min(len(first), len(second))
+                pos = 0
+                while pos < limit and first[pos].casefold() == second[pos].casefold():
+                    pos += 1
+                base = _trim_common_prefix(first[:pos])
+                if base:
+                    bases.add(base)
+    result: list[tuple[str, int]] = []
+    for base in sorted(bases):
+        support = sum(
+            1 for name in names
+            if _matches_base(name, base)
+        )
+        if support >= 2:
+            result.append((base, 0))
+    return result
+
+
+def _dir_base_candidates(name: str, title: str) -> list[tuple[str, int]]:
+    base_name = name.casefold()
+    found: list[tuple[str, int]] = []
+
+    def add(base: str, priority: int) -> None:
+        base = base.strip()
+        if base and len(base) < len(name) and base_name.startswith(base.casefold()) \
+                and _boundary_after(name, len(base)):
+            found.append((base, priority))
+
+    match = FOLGE_DIR_RE.match(name)
+    if match:
+        add(match.group("series"), 1)
+    if title:
+        clean = title.strip()
+        if ":" in clean:
+            add(clean.split(":", 1)[0], 2)
+        stripped = _TITLE_MARKER_SUFFIX_RE.sub(
+            "", _TITLE_PART_SUFFIX_RE.sub("", clean)
+        ).strip()
+        if stripped:
+            add(stripped, 2)
+            if " - " in stripped:
+                add(stripped.split(" - ", 1)[0], 1)
+    if " - " in name:
+        add(name.split(" - ", 1)[0], 1)
+    return found
+
+
+def _matches_base(name: str, base: str) -> bool:
+    return (len(base) < len(name)
+            and name.casefold().startswith(base.casefold())
+            and _boundary_after(name, len(base)))
+
+
+def _single_movie_groups_for_root(
+    root_name: str, root_dir: str, fs: Any
+) -> list[dict[str, Any]]:
+    try:
+        entries = fs.scandir(root_dir)
+    except OSError:
+        return []
+    all_dirs = sorted(
+        name for name, is_dir in entries
+        if is_dir and not name.startswith((".", "_"))
+    )
+    candidates: list[dict[str, Any]] = []
+    for name in all_dirs:
+        info = _single_movie_info(fs, root_dir, name)
+        if info is not None:
+            info["title"] = _sidecar_title(fs, root_dir, name, info["movie"])
+            candidates.append(info)
+    if not candidates:
+        return []
+    candidate_names = [item["name"] for item in candidates]
+
+    bases: dict[str, tuple[str, int]] = {}
+
+    def register(base: str, priority: int) -> None:
+        key = normalize_name(base)
+        if not key:
+            return
+        previous = bases.get(key)
+        if previous is None or priority > previous[1]:
+            bases[key] = (base, priority)
+
+    for item in candidates:
+        for base, priority in _dir_base_candidates(item["name"], item["title"]):
+            register(base, priority)
+    for base, priority in _common_base_candidates(candidate_names):
+        register(base, priority)
+
+    token_buckets: dict[str, list[str]] = defaultdict(list)
+    for name in candidate_names:
+        tokens = name.split()
+        if tokens:
+            token_buckets[tokens[0].casefold()].append(name)
+    supports: dict[str, int] = {}
+    for key, (base, _priority) in bases.items():
+        first = base.split()[0].casefold() if base.split() else ""
+        supports[key] = sum(
+            1 for name in token_buckets.get(first, ())
+            if _matches_base(name, base)
+        )
+
+    by_casefold = {name.casefold(): name for name in all_dirs}
+    assigned: dict[str, dict[str, Any]] = {}
+    for item in candidates:
+        name = item["name"]
+        existing_prefix = None
+        for candidate in all_dirs:
+            if candidate == name or len(candidate) >= len(name):
+                continue
+            if name.casefold().startswith(candidate.casefold()) \
+                    and _boundary_after(name, len(candidate)):
+                if existing_prefix is None or len(candidate) > len(existing_prefix):
+                    existing_prefix = candidate
+        if existing_prefix:
+            proposed = existing_prefix
+            target_exists = True
+        else:
+            eligible = []
+            for key, (base, priority) in bases.items():
+                if supports.get(key, 0) < 2 or not _matches_base(name, base):
+                    continue
+                eligible.append((supports[key], priority, len(base), base))
+            if not eligible:
+                continue
+            proposed = max(eligible)[3]
+            existing = by_casefold.get(proposed.casefold())
+            if existing is not None:
+                proposed = existing
+                target_exists = True
+            else:
+                target_exists = False
+        if normalize_name(proposed) == normalize_name(name):
+            continue
+        key = normalize_name(proposed)
+        bucket = assigned.setdefault(
+            key,
+            {"root": root_name, "proposed_target": proposed,
+             "target_exists": target_exists, "directories": []},
+        )
+        if target_exists:
+            bucket["target_exists"] = True
+        bucket["directories"].append(item)
+
+    groups = []
+    for bucket in assigned.values():
+        directories = sorted(bucket["directories"], key=lambda item: item["name"])
+        source_names = [item["name"] for item in directories]
+        if not bucket["target_exists"] and len(directories) < 2:
+            continue
+        target = bucket["proposed_target"]
+        options: list[str] = []
+        seen_options: set[str] = set()
+
+        def add_option(value: str) -> None:
+            key = normalize_name(value)
+            if key and key not in seen_options:
+                seen_options.add(key)
+                options.append(value)
+
+        add_option(target)
+        for existing in all_dirs:
+            if existing in source_names:
+                continue
+            if existing.casefold() == target.casefold():
+                add_option(existing)
+                continue
+            if any(
+                len(existing) < len(src)
+                and src.casefold().startswith(existing.casefold())
+                and _boundary_after(src, len(existing))
+                for src in source_names
+            ):
+                add_option(existing)
+        groups.append({
+            "id": f"{root_name}|{target}",
+            "root": root_name,
+            "proposed_target": target,
+            "target_exists": bool(bucket["target_exists"]),
+            "target_options": options,
+            "directories": [
+                {
+                    "name": item["name"],
+                    "movie": item["movie"],
+                    "siblings": item["siblings"],
+                }
+                for item in directories
+            ],
+        })
+    return groups
+
+
+def single_movie_dir_groups(cfg: Config, fs: Any = FS) -> list[dict[str, Any]]:
+    """Single-movie directories grouped under a proposed common target name.
+
+    A candidate directory contains exactly one video plus its sibling files;
+    nested directories and multi-movie directories are ignored. Targets can be
+    an existing shorter sibling directory or a proposed new name derived from
+    the directory names and their EPG ``Title=`` sidecars. Dry-run helper: it
+    never changes the filesystem.
+    """
+    groups: list[dict[str, Any]] = []
+    for root_name in cfg.organize_dirs:
+        root_dir = fs.join(cfg.tv_dir, root_name)
+        groups.extend(_single_movie_groups_for_root(root_name, root_dir, fs))
+    return groups
+
+
+def _valid_target_name(name: str) -> bool:
+    return bool(name) and name not in (".", "..") and "/" not in name and "\\" not in name
+
+
+def consolidate_single_movie_dirs(
+    cfg: Config,
+    log: Callable[[str], None],
+    apply: bool = False,
+    fs: Any = FS,
+    targets: dict[str, str] | None = None,
+    undo_path: str | None = None,
+    report_path: str | None = None,
+    summary_path: str | None = None,
+) -> dict:
+    """Move files from single-movie directories into chosen common directories.
+
+    ``targets`` maps group ids to the desired common target name; omitted groups
+    are not touched. Without ``targets`` every proposed group is selected using
+    its suggested target. New target directories are created only in apply
+    mode. Moves never overwrite, size-verify every file, remove a source dir
+    only when emptied, and record undo lines in ``<dest>|<source-dir>`` form.
+    """
+    recorded: list[str] = []
+    _sink = log
+
+    def log(message: str) -> None:          # noqa: F811
+        recorded.append(message)
+        _sink(message)
+
+    groups = single_movie_dir_groups(cfg, fs=fs)
+    by_id = {group["id"]: group for group in groups}
+    selected: list[tuple[dict[str, Any], str]] = []
+    summary = {"groups": 0, "entries_seen": 0, "moved": 0, "conflicts": 0,
+               "skipped_existing": 0, "removed_dirs": 0, "new_dirs": 0,
+               "errors": 0, "verified": True}
+    if targets is None:
+        selected = [(group, group["proposed_target"]) for group in groups]
+    else:
+        for group_id, target in sorted(targets.items()):
+            group = by_id.get(group_id)
+            if group is None:
+                log(f"SINGLE MOVIE SKIP: unknown group '{group_id}'")
+                summary["errors"] += 1
+                continue
+            selected.append((
+                group,
+                target if isinstance(target, str) and target.strip()
+                else group["proposed_target"],
+            ))
+
+    undo_lines: list[str] = []
+    rows: list[dict] = []
+    meta = [
+        f"generated : {datetime.now():%Y-%m-%d %H:%M:%S}",
+        f"version   : {version_label()}",
+        f"mode      : {'apply' if apply else 'dry run'}",
+        f"roots     : {cfg.organize_dirs}",
+        f"tv        : {cfg.tv_dir}",
+        "action    : merge single-movie directories into chosen common target dirs",
+    ]
+    for group, target_name in selected:
+        target_name = target_name.strip()
+        if not _valid_target_name(target_name):
+            log(f"SINGLE MOVIE SKIP: invalid target '{target_name}' for {group['id']}")
+            summary["errors"] += 1
+            continue
+        root_dir = fs.join(cfg.tv_dir, group["root"])
+        source_names = [item["name"] for item in group["directories"]]
+        try:
+            root_entries = fs.listdir(root_dir)
+        except OSError:
+            root_entries = []
+        actual_target = target_name
+        for entry in root_entries:
+            if entry.casefold() == target_name.casefold():
+                actual_target = entry
+                break
+        target_dir = fs.join(root_dir, actual_target)
+        if fs.lexists(target_dir) and not fs.isdir(target_dir):
+            log(f"SINGLE MOVIE SKIP: target is not a directory {target_dir}")
+            summary["errors"] += 1
+            continue
+        target_exists = fs.isdir(target_dir)
+        if actual_target in source_names:
+            source_names = [name for name in source_names if name != actual_target]
+        if not target_exists and apply:
+            fs.makedirs(target_dir)
+            summary["new_dirs"] += 1
+            log(f"SINGLE MOVIE TARGET: created {target_dir}")
+        if target_exists:
+            try:
+                target_names = {name.casefold() for name in fs.listdir(target_dir)}
+            except OSError:
+                target_names = set()
+        else:
+            target_names = set()
+        summary["groups"] += 1
+        row = {"root": root_dir, "target": actual_target,
+               "variants": [item["name"] for item in group["directories"]],
+               "moves": 0, "conflicts": 0}
+        rows.append(row)
+        log(f"SINGLE MOVIE GROUP: {group['id']} -> {target_dir} "
+            f"(dirs={[item['name'] for item in group['directories']]})")
+        for source in source_names:
+            source_dir = fs.join(root_dir, source)
+            try:
+                entries_to_move = sorted(fs.listdir(source_dir))
+            except OSError as exc:
+                log(f"SINGLE MOVIE ERROR: cannot list {source_dir} ({exc})")
+                summary["errors"] += 1
+                continue
+            for entry in entries_to_move:
+                src = fs.join(source_dir, entry)
+                summary["entries_seen"] += 1
+                if entry.casefold() in target_names:
+                    log(f"SINGLE MOVIE SKIP: {src} (already in {target_dir} — left in place)")
+                    summary["skipped_existing"] += 1
+                    summary["errors"] += 1
+                    summary["verified"] = False
+                    continue
+                dest = fs.join(target_dir, entry)
+                log(f"SINGLE MOVIE MOVE: {src} -> {dest}")
+                if not apply:
+                    summary["moved"] += 1
+                    row["moves"] += 1
+                    target_names.add(entry.casefold())
+                    continue
+                if fs.lexists(dest):
+                    log(f"SINGLE MOVIE SKIP: {src} -> {dest} (destination exists — left in place)")
+                    summary["skipped_existing"] += 1
+                    summary["errors"] += 1
+                    summary["verified"] = False
+                    continue
+                if fs.isdir(src):
+                    log(f"SINGLE MOVIE SKIP: {src} (subdirectory — left in place)")
+                    summary["errors"] += 1
+                    summary["verified"] = False
+                    continue
+                expected = fs.size(src)
+                try:
+                    fs.rename(src, dest)
+                except OSError as exc:
+                    log(f"SINGLE MOVIE ERROR: {src} -> {dest} ({exc}) — source left untouched")
+                    summary["errors"] += 1
+                    summary["verified"] = False
+                    continue
+                actual = fs.size(dest)
+                if expected is not None and actual != expected:
+                    log(f"SINGLE MOVIE VERIFY ERROR: {dest} has {actual} bytes, "
+                        f"expected {expected} (source {src})")
+                    summary["errors"] += 1
+                    summary["verified"] = False
+                    continue
+                summary["moved"] += 1
+                row["moves"] += 1
+                target_names.add(entry.casefold())
+                undo_lines.append(f"{dest}|{source_dir}")
+            if apply:
+                try:
+                    if fs.listdir(source_dir):
+                        log(f"SINGLE MOVIE KEEP: {source_dir} (not empty)")
+                    else:
+                        fs.rmdir(source_dir)
+                        summary["removed_dirs"] += 1
+                        log(f"SINGLE MOVIE RMDIR: {source_dir} (empty)")
+                except OSError as exc:
+                    log(f"SINGLE MOVIE ERROR: cannot remove {source_dir} ({exc})")
+                    summary["errors"] += 1
+    if apply:
+        accounted = summary["moved"] + summary["skipped_existing"]
+        unaccounted = summary["entries_seen"] - accounted - summary["errors"]
+        if unaccounted != 0:
+            summary["verified"] = False
+            log(f"SINGLE MOVIE VERIFY ERROR: {summary['entries_seen']} entries seen but "
+                f"{accounted} accounted for (+{summary['errors']} errors)")
+        else:
+            log(f"SINGLE MOVIE VERIFY: all {summary['entries_seen']} entries accounted for")
+        if undo_path and undo_lines:
+            try:
+                with open(undo_path, "w", encoding="utf-8", newline="\n") as fh:
+                    fh.write("# move_transcoded single-movie-dir undo log — one moved entry per line: "
+                             "<current-path>|<original-dir>\n")
+                    fh.writelines(line + "\n" for line in undo_lines)
+                log(f"SINGLE MOVIE UNDO: wrote {len(undo_lines)} entries to {undo_path}")
+            except OSError as exc:
+                log(f"SINGLE MOVIE ERROR: cannot write undo log {undo_path} ({exc})")
+                summary["errors"] += 1
+    log(f"SINGLE MOVIE SUMMARY: {summary}")
+    _write_reports(
+        report_path, summary_path, meta, rows, recorded,
+        title="merge single-movie directories into common target dirs",
+        summary_title="SINGLE-MOVIE-DIRS — summary (target per group)",
+    )
+    return summary
 
 
 def collapse_episode_dirs(

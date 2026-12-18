@@ -157,11 +157,29 @@ export type MoveTranscodedKind =
   | 'merge_apply'
   | 'collapse_check'
   | 'collapse_apply'
+  | 'single_movie_check'
+  | 'single_movie_apply'
 
 export interface MoveTranscodedJobRequest {
   kind: MoveTranscodedKind
   only?: string | null
   undo_file?: string | null
+  targets?: Record<string, string> | null
+}
+
+export interface MoveTranscodedSingleMovieDir {
+  name: string
+  movie: string
+  siblings: number
+}
+
+export interface MoveTranscodedSingleMovieGroup {
+  id: string
+  root: string
+  proposed_target: string
+  target_exists: boolean
+  target_options: string[]
+  directories: MoveTranscodedSingleMovieDir[]
 }
 
 export interface MoveTranscodedStatus {

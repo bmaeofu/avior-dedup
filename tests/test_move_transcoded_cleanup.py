@@ -9,8 +9,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from avior_dedup.move_transcoded.cleanup import (CONFLICT_DIR, collapse_episode_dirs, duplicate_groups,
-                                     merge_duplicates)
+from avior_dedup.move_transcoded.cleanup import (CONFLICT_DIR, collapse_episode_dirs,
+                                     consolidate_single_movie_dirs, duplicate_groups,
+                                     merge_duplicates, single_movie_dir_groups)
 from avior_dedup.move_transcoded.config import Config
 
 
@@ -21,6 +22,7 @@ class MemFs:
         self.dirs: set[str] = set()
         self.files: set[str] = set()
         self.sizes: dict[str, int] = {}
+        self.texts: dict[str, str] = {}
 
     def join(self, *parts):
         return "/".join(p.strip("/") for p in parts if p)
@@ -50,6 +52,9 @@ class MemFs:
 
     def size(self, path):
         return self.sizes.get(path, 0) if path in self.files else None
+
+    def read_text(self, path):
+        return self.texts.get(path, "")
 
     def scandir(self, path):
         if path not in self.dirs:
@@ -572,6 +577,144 @@ class CollapseEpisodeDirTests(unittest.TestCase):
         s = collapse_episode_dirs(self.cfg, self.lines.append, apply=False, fs=self.fs)
         self.assertEqual(s["moved"], 1)
         self.assertEqual((set(self.fs.dirs), set(self.fs.files)), before)
+
+
+class SingleMovieDirTests(unittest.TestCase):
+    def setUp(self):
+        self.fs = MemFs()
+        self.cfg = make_cfg(self.fs, roots=("DokHD",))
+        self.root = self.fs.join(self.cfg.tv_dir, "DokHD")
+        self.fs.makedirs(self.root)
+        self.lines = []
+
+    def test_identifies_one_movie_with_siblings_and_proposes_short_name(self):
+        for name in (
+            "Darauf baut die Welt - Keramik",
+            "Darauf baut die Welt - Metall",
+            "Darauf baut die Welt - Plastik",
+        ):
+            add_series_dir(self.fs, self.root, name, ["film.mkv", "film.txt", "film.log"])
+        groups = single_movie_dir_groups(self.cfg, fs=self.fs)
+        self.assertEqual(len(groups), 1)
+        group = groups[0]
+        self.assertEqual(group["root"], "DokHD")
+        self.assertEqual(group["proposed_target"], "Darauf baut die Welt")
+        self.assertFalse(group["target_exists"])
+        self.assertEqual(
+            [item["name"] for item in group["directories"]],
+            [
+                "Darauf baut die Welt - Keramik",
+                "Darauf baut die Welt - Metall",
+                "Darauf baut die Welt - Plastik",
+            ],
+        )
+        self.assertEqual(group["directories"][0]["movie"], "film.mkv")
+        self.assertEqual(group["directories"][0]["siblings"], 2)
+
+    def test_uses_existing_shorter_directory_as_target(self):
+        add_series_dir(self.fs, self.root, "Ein Hauch von Amerika",
+                       ["e1.mkv", "e2.mkv"])
+        for number, title in ((3, "Schulter an Schulter"), (4, "Vergiss die Amis")):
+            add_series_dir(
+                self.fs, self.root,
+                f"Ein Hauch von Amerika-Folge {number}_ {title}",
+                [f"e{number}.mp4"],
+            )
+        groups = single_movie_dir_groups(self.cfg, fs=self.fs)
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(groups[0]["proposed_target"], "Ein Hauch von Amerika")
+        self.assertTrue(groups[0]["target_exists"])
+        self.assertIn("Ein Hauch von Amerika", groups[0]["target_options"])
+
+    def test_proposes_common_target_for_hyphenated_and_dash_groups(self):
+        for name in (
+            "Der Fluch der Chippendales-Showtime",
+            "Der Fluch der Chippendales-Geldregen",
+            "Der Fluch der Chippendales-Manneskraft",
+        ):
+            add_series_dir(self.fs, self.root, name, ["film.mp4"])
+        for name in (
+            "Der Kontinent - Die Zukunft Europas",
+            "Der Kontinent - Europa unter dem Eis",
+            "Der Kontinent - Die Geburt Europas",
+            "Der Kontinent - Die Zähmung Europas",
+        ):
+            add_series_dir(self.fs, self.root, name, ["film.mkv"])
+        groups = {g["proposed_target"]: g for g in single_movie_dir_groups(self.cfg, fs=self.fs)}
+        self.assertIn("Der Fluch der Chippendales", groups)
+        self.assertIn("Der Kontinent", groups)
+
+    def test_ignores_dirs_with_multiple_movies_or_nested_dirs(self):
+        add_series_dir(self.fs, self.root, "Ein Film", ["a.mkv"])
+        add_series_dir(self.fs, self.root, "Zwei Filme", ["a.mkv", "b.mkv"])
+        add_series_dir(self.fs, self.root, "Nested", ["a.mkv"])
+        self.fs.makedirs(self.fs.join(self.root, "Nested", "extra"))
+        groups = single_movie_dir_groups(self.cfg, fs=self.fs)
+        self.assertEqual(groups, [])
+
+    def test_title_colon_prefix_proposes_full_series_name(self):
+        for name, animal, number in (
+            ("Der Bauernhof - Die faszinierende Welt der Tiere Schweine", "Schafe", "1_3"),
+            ("Der Bauernhof - Die faszinierende Welt der Tiere Kühe", "Kühe", "2_3"),
+        ):
+            add_series_dir(self.fs, self.root, name, ["film.mkv"])
+        # EPG titles carry the full series before ':' and the episode after it.
+        for name, animal in (
+            ("Der Bauernhof - Die faszinierende Welt der Tiere Schweine", "Schweine"),
+            ("Der Bauernhof - Die faszinierende Welt der Tiere Kühe", "Kühe"),
+        ):
+            path = self.fs.join(
+                self.root, name, "film.txt"
+            )
+            self.fs.texts[path] = (
+                f"Title=Der Bauernhof - Die faszinierende Welt der Tiere: {animal} (1/3)\n"
+            )
+        groups = single_movie_dir_groups(self.cfg, fs=self.fs)
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(
+            groups[0]["proposed_target"],
+            "Der Bauernhof - Die faszinierende Welt der Tiere",
+        )
+
+    def test_consolidate_applies_chosen_target_and_records_undo(self):
+        add_series_dir(
+            self.fs, self.root, "Darauf baut die Welt - Keramik",
+            ["keramik.mkv", "keramik.txt"],
+        )
+        add_series_dir(
+            self.fs, self.root, "Darauf baut die Welt - Metall",
+            ["metall.mkv", "metall.txt"],
+        )
+        groups = single_movie_dir_groups(self.cfg, fs=self.fs)
+        group = groups[0]
+        target = "Darauf baut die Welt"
+        with tempfile.TemporaryDirectory() as tmp:
+            undo = os.path.join(tmp, "single_undo.txt")
+            summary = consolidate_single_movie_dirs(
+                self.cfg, self.lines.append, apply=True, fs=self.fs,
+                targets={group["id"]: target}, undo_path=undo,
+            )
+            undo_text = Path(undo).read_text(encoding="utf-8")
+        self.assertEqual(summary["moved"], 4)
+        self.assertEqual(summary["removed_dirs"], 2)
+        self.assertEqual(summary["new_dirs"], 1)
+        moved = sorted(self.fs.listdir(self.fs.join(self.root, target)))
+        self.assertEqual(moved, ["keramik.mkv", "keramik.txt", "metall.mkv", "metall.txt"])
+        self.assertIn("|", undo_text)
+        self.assertIn(target, undo_text)
+
+    def test_consolidate_selection_ignores_unchosen_groups(self):
+        for name in ("Alpha - Eins", "Alpha - Zwei", "Beta - Eins", "Beta - Zwei"):
+            add_series_dir(self.fs, self.root, name, ["film.mkv"])
+        groups = {g["proposed_target"]: g for g in single_movie_dir_groups(self.cfg, fs=self.fs)}
+        summary = consolidate_single_movie_dirs(
+            self.cfg, self.lines.append, apply=True, fs=self.fs,
+            targets={groups["Alpha"]["id"]: "Alpha Ziel"},
+        )
+        self.assertEqual(summary["groups"], 1)
+        self.assertTrue(self.fs.isdir(self.fs.join(self.root, "Alpha Ziel")))
+        self.assertTrue(self.fs.isdir(self.fs.join(self.root, "Beta - Eins")))
+        self.assertTrue(self.fs.isdir(self.fs.join(self.root, "Beta - Zwei")))
 
 
 if __name__ == "__main__":

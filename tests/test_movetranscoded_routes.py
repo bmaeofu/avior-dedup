@@ -267,6 +267,42 @@ def test_undo_history_and_reports_are_empty_without_files(routes_env):
         assert body["report_path"]
 
 
+def test_single_movie_dirs_preview_and_job_kinds(routes_env, tmp_path):
+    client, _tmp, _release, _started, _history, _cfg = routes_env
+    root = tmp_path / "media" / "tv" / "SerienHD"
+    for name in (
+        "Darauf baut die Welt - Keramik",
+        "Darauf baut die Welt - Metall",
+    ):
+        folder = root / name
+        folder.mkdir(parents=True)
+        (folder / "film.mkv").write_bytes(b"x")
+        (folder / "film.txt").write_text("Title=Darauf baut die Welt\n", encoding="utf-8")
+
+    response = client.get("/api/movetranscoded/single-movie-dirs")
+    assert response.status_code == 200, response.text
+    groups = response.json()["groups"]
+    assert len(groups) == 1
+    group = groups[0]
+    assert group["proposed_target"] == "Darauf baut die Welt"
+    assert [item["name"] for item in group["directories"]] == [
+        "Darauf baut die Welt - Keramik",
+        "Darauf baut die Welt - Metall",
+    ]
+
+    from avior_dedup.server import movetranscoded_routes as routes
+    assert routes._job_flags("single_movie_check", None, None) == ["--single-movie-dirs"]
+    assert routes._job_flags("single_movie_apply", None, None) == [
+        "--single-movie-dirs", "--apply"
+    ]
+    run_id = _start(
+        client, kind="single_movie_apply",
+        targets={group["id"]: "Darauf baut die Welt"},
+    )
+    _release.set()
+    assert _wait_finished(_history, run_id) == "completed"
+
+
 def test_scan_runs_the_real_cli_end_to_end(tmp_path, monkeypatch):
     media = tmp_path / "media"
     (media / "transcoded" / "HD720").mkdir(parents=True)

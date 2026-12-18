@@ -613,6 +613,34 @@ In the UI: **Duplikate** tab → *Episode-Ordner prüfen (Dry-Run)* / *Episode-O
 
 Measured on the live pool (2026-11-01): 212 candidate groups (34 `-Folge`, 178 dash) / 2237 files — always review the plan before applying.
 
+##### Merging single-movie directories (Duplikate tab)
+
+`--single-movie-dirs` finds directories that contain exactly one movie plus its
+sidecar files (no subdirectories, no second video) and groups them under a
+proposed common target directory. The proposal is shortened compared with the
+episode directory name and is derived from an existing sibling series directory,
+the sidecar `Title=` line, or the common name shared by several single-movie
+directories (for example `Darauf baut die Welt - Keramik` /
+`Darauf baut die Welt - Metall` → `Darauf baut die Welt`, or
+`Ein Hauch von Amerika-Folge 3_ …` → the existing `Ein Hauch von Amerika`).
+Groups of at least two directories — or one directory with an existing shorter
+target — are reported; multi-movie and nested directories are left alone.
+
+```bash
+python -m move_transcoded --single-movie-dirs            # dry-run report with proposals
+python -m move_transcoded --single-movie-dirs --apply    # apply every proposed target
+```
+
+The target can be changed per group with `--single-movie-targets`: pass a JSON
+object or a file with `<group-id> = <target>` lines; groups missing from the
+mapping are left untouched. Group ids look like `DokHD|Darauf baut die Welt`.
+Files are moved with their siblings, never overwritten, size-verified, and
+emptied source directories are removed; reports and the undo log land in
+`<state>/single_movie_report.txt`, `<state>/single_movie_summary.txt` and
+`<state>/single_movie_undo.txt`. In the UI (**Duplikate** tab, section
+“Einzel-Film-Ordner zusammenfassen”) the preview groups can be selected and the
+common target directory chosen per group before applying.
+
 ##### Merging case-variant duplicates
 
 Historic runs created directories that differ only in case (`ROTE ROSEN` / `Rote Rosen` / `rote rosen`) under the organize roots `KrimiHD` / `SerienHD` / `DokHD`. `--merge-duplicates` consolidates them.
