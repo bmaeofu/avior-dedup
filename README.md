@@ -624,6 +624,10 @@ the sidecar `Title=` line, or the common name shared by several single-movie
 directories (for example `Darauf baut die Welt - Keramik` /
 `Darauf baut die Welt - Metall` → `Darauf baut die Welt`, or
 `Ein Hauch von Amerika-Folge 3_ …` → the existing `Ein Hauch von Amerika`).
+Following the organization rules, a repeated EPG `Title=` prefix before `:`
+(at least two directories) wins over a shorter existing/dash prefix: e.g.
+`Title=Über Österreich - Die vierte Erkundung: Der Süden` proposes the target
+directory `Über Österreich - Die vierte Erkundung`.
 Groups of at least two directories — or one directory with an existing shorter
 target — are reported; multi-episode and nested directories are left alone.
 

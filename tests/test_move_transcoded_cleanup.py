@@ -682,6 +682,31 @@ class SingleMovieDirTests(unittest.TestCase):
         self.assertEqual(len(silver["movies"]), 2)
         self.assertEqual(silver["siblings"], 4)
 
+    def test_colon_title_prefix_beats_shorter_existing_dir(self):
+        series = "Über Österreich"
+        expedition = "Über Österreich - Die vierte Erkundung"
+        add_series_dir(self.fs, self.root, series, ["base1.mkv", "base2.mkv"])
+        for direction, part in (("Der Süden", 3), ("Der Norden", 4)):
+            dir_name = f"{expedition} {direction}"
+            movie = f"{dir_name} ({part}_4).mkv"
+            add_series_dir(self.fs, self.root, dir_name, [movie])
+            txt_path = self.fs.join(self.root, dir_name, movie[:-4] + ".txt")
+            self.fs.texts[txt_path] = f"Title={expedition}: {direction} ({part}/4)\n"
+        for direction, part in (("Der Norden", 4), ("Der Osten", 1)):
+            dir_name = f"Über Österreich - Die dritte Erkundung - {direction}"
+            movie = f"{dir_name} ({part}_4).mkv"
+            add_series_dir(self.fs, self.root, dir_name, [movie])
+            txt_path = self.fs.join(self.root, dir_name, movie[:-4] + ".txt")
+            self.fs.texts[txt_path] = f"Title={dir_name} ({part}/4)\n"
+        groups = {g["proposed_target"]: g for g in single_movie_dir_groups(self.cfg, fs=self.fs)}
+        self.assertIn(expedition, groups)
+        self.assertFalse(groups[expedition]["target_exists"])
+        self.assertEqual(len(groups[expedition]["directories"]), 2)
+        self.assertIn(series, groups)
+        self.assertTrue(groups[series]["target_exists"])
+        self.assertEqual(len(groups[series]["directories"]), 2)
+        self.assertIn(series, groups[expedition]["target_options"])
+
     def test_ignores_dirs_with_multiple_movies_or_nested_dirs(self):
         add_series_dir(self.fs, self.root, "Ein Film", ["a.mkv"])
         add_series_dir(self.fs, self.root, "Zwei Filme", ["a.mkv", "b.mkv"])

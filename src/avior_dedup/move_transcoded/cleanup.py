@@ -437,6 +437,17 @@ def _dir_base_candidates(name: str, title: str) -> list[tuple[str, int]]:
     return found
 
 
+def _title_colon_prefix(title: str) -> str:
+    """Series prefix before ':' in an EPG title (org repeated-prefix rule)."""
+    if ":" not in title:
+        return ""
+    clean = title.split(":", 1)[0].strip()
+    clean = _TITLE_MARKER_SUFFIX_RE.sub(
+        "", _TITLE_PART_SUFFIX_RE.sub("", clean)
+    ).strip()
+    return clean
+
+
 def _matches_base(name: str, base: str) -> bool:
     return (len(base) < len(name)
             and name.casefold().startswith(base.casefold())
@@ -493,10 +504,32 @@ def _single_movie_groups_for_root(
             if _matches_base(name, base)
         )
 
+    colon_support: dict[str, int] = defaultdict(int)
+    for item in candidates:
+        prefix = _title_colon_prefix(item.get("title", ""))
+        if prefix:
+            colon_support[normalize_name(prefix)] += 1
+
     by_casefold = {name.casefold(): name for name in all_dirs}
     assigned: dict[str, dict[str, Any]] = {}
     for item in candidates:
         name = item["name"]
+        colon_prefix = _title_colon_prefix(item.get("title", ""))
+        if colon_prefix and colon_support.get(normalize_name(colon_prefix), 0) >= 2 \
+                and _matches_base(name, colon_prefix):
+            existing = by_casefold.get(colon_prefix.casefold())
+            proposed = existing or colon_prefix
+            target_exists = existing is not None
+            key = normalize_name(proposed)
+            bucket = assigned.setdefault(
+                key,
+                {"root": root_name, "proposed_target": proposed,
+                 "target_exists": target_exists, "directories": []},
+            )
+            if target_exists:
+                bucket["target_exists"] = True
+            bucket["directories"].append(item)
+            continue
         existing_prefix = None
         for candidate in all_dirs:
             if candidate == name or len(candidate) >= len(name):
