@@ -106,8 +106,8 @@ export function useMoveTranscoded() {
     return readJson<MoveTranscodedReport>(res)
   }
 
-  async function loadSingleMovieGroups(): Promise<MoveTranscodedSingleMovieGroup[]> {
-    const res = await fetch('/api/movetranscoded/single-movie-dirs')
+  async function loadSingleMovieGroups(useLlm = false): Promise<MoveTranscodedSingleMovieGroup[]> {
+    const res = await fetch(`/api/movetranscoded/single-movie-dirs${useLlm ? '?llm=1' : ''}`)
     const data = await readJson<{ groups: MoveTranscodedSingleMovieGroup[] }>(res)
     return data.groups
   }

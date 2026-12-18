@@ -4,15 +4,19 @@ Uses an in-memory FS because Windows cannot hold 'ROTE ROSEN' and 'Rote
 Rosen' as two directories — the very reason the bug only shows on Linux.
 """
 
+import json
 import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
+from avior_dedup.move_transcoded import cleanup as cleanup_module
 from avior_dedup.move_transcoded.cleanup import (CONFLICT_DIR, collapse_episode_dirs,
                                      consolidate_single_movie_dirs, duplicate_groups,
                                      merge_duplicates, single_movie_dir_groups)
 from avior_dedup.move_transcoded.config import Config
+from avior_dedup.move_transcoded.llm_genre import Settings as LlmSettings
 
 
 class MemFs:
@@ -706,6 +710,67 @@ class SingleMovieDirTests(unittest.TestCase):
         self.assertTrue(groups[series]["target_exists"])
         self.assertEqual(len(groups[series]["directories"]), 2)
         self.assertIn(series, groups[expedition]["target_options"])
+
+    def test_generic_function_word_prefix_is_not_a_group(self):
+        add_series_dir(self.fs, self.root, "Mit dem Rad auf Irland", ["film.mkv"])
+        add_series_dir(
+            self.fs, self.root, "Mit dem Zug von Berlin nach Peking",
+            [
+                "Mit dem Zug von Berlin nach Peking (1_2).mkv",
+                "Mit dem Zug von Berlin nach Peking (2_2).mkv",
+            ],
+        )
+        self.assertEqual(single_movie_dir_groups(self.cfg, fs=self.fs), [])
+
+    def test_llm_optimizer_changes_drops_and_rejects_ungrounded(self):
+        add_series_dir(self.fs, self.root, "Mit dem Zug durch", ["a.mkv", "b.mkv"])
+        add_series_dir(
+            self.fs, self.root, "Mit dem Zug durch die Mongolei", ["film.mkv"]
+        )
+        for name in ("Darauf baut die Welt - Keramik", "Darauf baut die Welt - Metall"):
+            add_series_dir(self.fs, self.root, name, ["film.mkv"])
+        for name in ("Alpha - Eins", "Alpha - Zwei"):
+            add_series_dir(self.fs, self.root, name, ["film.mkv"])
+        groups = single_movie_dir_groups(self.cfg, fs=self.fs)
+        self.assertEqual(len(groups), 3)
+
+        def fake_ask(_settings, messages):
+            content = messages[1]["content"]
+            payload = json.loads(content.split("Gruppen:\n", 1)[1].split("\n\nAntworte", 1)[0])
+            reviews = []
+            for item in payload:
+                proposal = item["vorschlag"]
+                if proposal == "Mit dem Zug durch":
+                    reviews.append({
+                        "index": item["index"], "action": "change",
+                        "target": "Mit dem Zug", "grund": "kürzerer Reihenname",
+                    })
+                elif proposal == "Darauf baut die Welt":
+                    reviews.append({
+                        "index": item["index"], "action": "drop",
+                        "target": "", "grund": "keine gemeinsame Serie",
+                    })
+                elif proposal == "Alpha":
+                    reviews.append({
+                        "index": item["index"], "action": "change",
+                        "target": "Erfinden", "grund": "frei erfunden",
+                    })
+                else:
+                    reviews.append({"index": item["index"], "action": "keep", "target": "", "grund": ""})
+            return json.dumps({"reviews": reviews}, ensure_ascii=False)
+
+        settings = LlmSettings(base_url="https://example.test/v1", model="test-model", rpm=0)
+        with patch.object(cleanup_module, "_ask", fake_ask):
+            optimized = cleanup_module.optimize_single_movie_groups_with_llm(
+                groups, self.cfg, self.lines.append, fs=self.fs, settings=settings
+            )
+        by_target = {group["proposed_target"]: group for group in optimized}
+        self.assertIn("Mit dem Zug", by_target)
+        self.assertEqual(by_target["Mit dem Zug"]["llm_action"], "change")
+        self.assertEqual(by_target["Mit dem Zug"]["id"], "DokHD|Mit dem Zug")
+        self.assertNotIn("Darauf baut die Welt", by_target)
+        self.assertIn("Alpha", by_target)
+        self.assertEqual(by_target["Alpha"]["llm_action"], "keep")
 
     def test_ignores_dirs_with_multiple_movies_or_nested_dirs(self):
         add_series_dir(self.fs, self.root, "Ein Film", ["a.mkv"])

@@ -470,12 +470,16 @@ async def get_move_transcoded_single_movie_report() -> dict[str, Any]:
 
 
 @router.get("/single-movie-dirs")
-async def get_move_transcoded_single_movie_dirs() -> dict[str, Any]:
-    """Single-movie directories with proposed common target names."""
+async def get_move_transcoded_single_movie_dirs(llm: bool = False) -> dict[str, Any]:
+    """Single-movie directories with proposed common target names.
+
+    With ``?llm=1`` the algorithmic proposals are additionally reviewed by the
+    configured ``LLM_CHAT_MODEL`` (opt-in; see cleanup.py).
+    """
     from avior_dedup.move_transcoded.cleanup import single_movie_dir_groups
 
     cfg = _load_config()
-    groups = await asyncio.to_thread(single_movie_dir_groups, cfg)
+    groups = await asyncio.to_thread(single_movie_dir_groups, cfg, llm_optimize=llm)
     return {"groups": groups}
 
 

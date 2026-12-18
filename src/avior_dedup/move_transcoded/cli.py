@@ -99,6 +99,11 @@ def build_parser() -> argparse.ArgumentParser:
              "groups and their common target directory; omitted groups are left alone",
     )
     parser.add_argument(
+        "--single-movie-llm", action="store_true",
+        help="review single-movie directory proposals with LLM_CHAT_MODEL "
+             "(opt-in; algorithmic proposals are kept when no model is configured)",
+    )
+    parser.add_argument(
         "--merge-duplicates", action="store_true",
         help="merge case-variant duplicate series dirs under the organize roots "
              "(combine with --apply to execute; default is a dry-run report)",
@@ -202,12 +207,12 @@ def main(argv: list[str] | None = None) -> int:
         single_report, single_summary = report_paths(single_undo, "single_movie")
         log("")
         log(f"NEUER VORGANG: single-movie-dirs ({'apply' if args.apply else 'dry run'}) "
-            f"— roots={cfg.organize_dirs}"
+            f"— roots={cfg.organize_dirs}; llm={'on' if args.single_movie_llm else 'off'}"
             + (f"; groups={len(single_targets)}" if single_targets is not None else ""))
         summary = consolidate_single_movie_dirs(
             cfg, log, apply=args.apply, undo_path=single_undo,
             report_path=single_report, summary_path=single_summary,
-            targets=single_targets,
+            targets=single_targets, llm_optimize=args.single_movie_llm,
         )
         return 1 if summary["errors"] > 0 else 0
     if args.merge_duplicates:

@@ -47,15 +47,15 @@ async function refreshReports() {
   }
 }
 
-async function refreshSingleGroups() {
+async function refreshSingleGroups(useLlm = false) {
   loadingSingle.value = true
   error.value = null
   try {
-    const groups = await loadSingleMovieGroups()
+    const groups = await loadSingleMovieGroups(useLlm)
     singleGroups.value = groups
     for (const group of groups) {
       if (!(group.id in selectedGroups)) selectedGroups[group.id] = false
-      if (!selectedTargets[group.id]) selectedTargets[group.id] = group.proposed_target
+      if (useLlm || !selectedTargets[group.id]) selectedTargets[group.id] = group.proposed_target
     }
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Die Einzel-Film-Ordner konnten nicht geladen werden.'
@@ -187,8 +187,11 @@ onMounted(() => {
         Zielverzeichnis fest (Vorschlag übernehmen oder ein anderes Verzeichnis wählen).
       </p>
       <div class="d-flex flex-wrap ga-2 mb-4">
-        <v-btn variant="tonal" :loading="loadingSingle" :disabled="busy" @click="refreshSingleGroups">
+        <v-btn variant="tonal" :loading="loadingSingle" :disabled="busy" @click="refreshSingleGroups(false)">
           Vorschläge neu laden
+        </v-btn>
+        <v-btn variant="tonal" color="primary" :loading="loadingSingle" :disabled="busy" @click="refreshSingleGroups(true)">
+          LLM-Vorschläge prüfen
         </v-btn>
         <v-btn color="warning" variant="tonal" :disabled="busy" @click="applySingleMovieDirs">
           Ausgewählte zusammenfassen
@@ -213,6 +216,9 @@ onMounted(() => {
           </div>
           <div class="text-body-2 mb-2">
             Vorschlag: <strong>{{ group.proposed_target }}</strong>
+            <span v-if="group.llm_reason" class="text-medium-emphasis">
+              &nbsp;— LLM: {{ group.llm_reason }}
+            </span>
           </div>
           <v-combobox
             v-model="selectedTargets[group.id]"

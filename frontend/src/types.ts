@@ -173,6 +173,7 @@ export interface MoveTranscodedSingleMovieDir {
   movies?: string[]
   movie_count?: number
   siblings: number
+  title?: string
 }
 
 export interface MoveTranscodedSingleMovieGroup {
@@ -182,6 +183,8 @@ export interface MoveTranscodedSingleMovieGroup {
   target_exists: boolean
   target_options: string[]
   directories: MoveTranscodedSingleMovieDir[]
+  llm_action?: string
+  llm_reason?: string
 }
 
 export interface MoveTranscodedStatus {

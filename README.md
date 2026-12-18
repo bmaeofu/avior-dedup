@@ -630,11 +630,24 @@ Following the organization rules, a repeated EPG `Title=` prefix before `:`
 directory `Über Österreich - Die vierte Erkundung`.
 Groups of at least two directories — or one directory with an existing shorter
 target — are reported; multi-episode and nested directories are left alone.
+Proposals consisting only of function words (`Mit dem`, `Von der`, …) are
+rejected so unrelated titles such as `Mit dem Rad auf Irland` and
+`Mit dem Zug von Berlin nach Peking` are not grouped under a generic prefix.
 
 ```bash
 python -m move_transcoded --single-movie-dirs            # dry-run report with proposals
 python -m move_transcoded --single-movie-dirs --apply    # apply every proposed target
+python -m move_transcoded --single-movie-dirs --single-movie-llm  # + LLM review (LLM_CHAT_*)
 ```
+
+With `--single-movie-llm` (or the UI button “LLM-Vorschläge prüfen” /
+`GET /api/movetranscoded/single-movie-dirs?llm=1`) the algorithmic proposals
+are additionally reviewed by the configured `LLM_CHAT_MODEL`: the model sees
+the group directories, films, EPG titles, target options and a sample of
+existing movies in candidate target directories, and may keep, change or drop
+a group. Changes are accepted only when the new target contains a substantive
+word and is grounded in the group's options/directories/films or an existing
+directory; plan failures or a missing model keep the algorithmic proposals.
 
 The target can be changed per group with `--single-movie-targets`: pass a JSON
 object or a file with `<group-id> = <target>` lines; groups missing from the

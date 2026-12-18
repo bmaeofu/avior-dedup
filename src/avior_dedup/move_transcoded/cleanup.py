@@ -35,14 +35,17 @@ The filesystem operations are injectable for tests (``fs``).
 """
 from __future__ import annotations
 
+import json
 import os
 import re
+import time
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
 
 from .config import Config, version_label
+from .llm_genre import TRANSIENT_STATUS, RequestError, Settings as LlmSettings, _ask, _pace, _request_interval
 from .series import known_series_index, normalize_name, pick_canonical_spelling
 
 CONFLICT_DIR = ".merge_conflicts"
@@ -368,6 +371,25 @@ def _single_movie_info(fs: Any, root_dir: str, dir_name: str) -> dict[str, Any] 
     }
 
 
+_GENERIC_TOKENS = frozenset({
+    "mit", "dem", "der", "die", "das", "den", "des", "ein", "eine", "einen",
+    "einem", "einer", "eines", "und", "oder", "von", "vom", "zu", "zum", "zur",
+    "in", "im", "auf", "aus", "durch", "für", "fuer", "über", "ueber", "unter",
+    "vor", "nach", "an", "am", "ans", "ins", "beim", "ohne", "gegen", "zwischen",
+    "entlang", "rund",
+})
+
+
+def _has_content_token(name: str) -> bool:
+    """True when a proposed directory name contains a substantive word.
+
+    Common prefixes such as ``Mit dem`` (Rad/Zug) are only function words and
+    must never become a series directory or group unrelated titles.
+    """
+    tokens = re.findall(r"[a-zäöüß]+", name.casefold())
+    return any(token not in _GENERIC_TOKENS and len(token) >= 3 for token in tokens)
+
+
 def _trim_common_prefix(common: str) -> str:
     cut = max(common.rfind(" "), common.rfind("-"), common.rfind("_"))
     if cut <= 0:
@@ -479,7 +501,7 @@ def _single_movie_groups_for_root(
 
     def register(base: str, priority: int) -> None:
         key = normalize_name(base)
-        if not key:
+        if not key or not _has_content_token(base):
             return
         previous = bases.get(key)
         if previous is None or priority > previous[1]:
@@ -611,6 +633,7 @@ def _single_movie_groups_for_root(
                     "movies": item["movies"],
                     "movie_count": item["movie_count"],
                     "siblings": item["siblings"],
+                    "title": item.get("title", ""),
                 }
                 for item in directories
             ],
@@ -618,7 +641,12 @@ def _single_movie_groups_for_root(
     return groups
 
 
-def single_movie_dir_groups(cfg: Config, fs: Any = FS) -> list[dict[str, Any]]:
+def single_movie_dir_groups(
+    cfg: Config,
+    fs: Any = FS,
+    llm_optimize: bool = False,
+    log: Callable[[str], None] | None = None,
+) -> list[dict[str, Any]]:
     """Single-movie directories grouped under a proposed common target name.
 
     A candidate directory contains recordings of a single episode plus their
@@ -626,13 +654,233 @@ def single_movie_dir_groups(cfg: Config, fs: Any = FS) -> list[dict[str, Any]]:
     copy/part markers); nested directories and multi-episode directories are
     ignored. Targets can be an existing shorter sibling directory or a
     proposed new name derived from the directory names and their EPG
-    ``Title=`` sidecars. Dry-run helper: it never changes the filesystem.
+    ``Title=`` sidecars. With ``llm_optimize=True`` the algorithmic proposals
+    are additionally reviewed by the configured ``LLM_CHAT_MODEL`` (opt-in;
+    failures keep the algorithmic result). Dry-run helper: it never changes
+    the filesystem.
     """
     groups: list[dict[str, Any]] = []
     for root_name in cfg.organize_dirs:
         root_dir = fs.join(cfg.tv_dir, root_name)
         groups.extend(_single_movie_groups_for_root(root_name, root_dir, fs))
+    if llm_optimize:
+        return optimize_single_movie_groups_with_llm(
+            groups, cfg, log or (lambda _message: None), fs=fs
+        )
     return groups
+
+
+_SINGLE_MOVIE_LLM_SYSTEM = """\
+Du prüfst Vorschläge zum Zusammenfassen von Einzel-Film-Verzeichnissen in einer \
+Mediathek. Pro Gruppe bekommst du Verzeichnisnamen, Filme, EPG-Titel, den \
+algorithmischen Zielvorschlag, vorhandene Optionen und Beispiele vorhandener \
+Filme in bestehenden Zielverzeichnissen.
+
+Aufgabe pro Gruppe:
+- "keep": Der Vorschlag ist ein sinnvoller gemeinsamer Serien-/Reihenname. \
+Ein Vorschlag nur aus Füllwörtern (z. B. "Mit dem") ist nie sinnvoll.
+- "change": Besserer gemeinsamer Name. Er muss ein echter Serien-/Reihentitel \
+oder ein existierendes Zielverzeichnis sein, kurz und ohne Episodentitel. \
+Bevorzuge existierende Verzeichnisse, wenn ihre vorhandenen Filme zur Gruppe \
+passen. Ein EPG-Titel vor ":" ist ein starker Hinweis auf den Seriennamen.
+- "drop": Die Verzeichnisse gehören nicht zusammen (z. B. "Mit dem Rad auf \
+Irland" und "Mit dem Zug von Berlin nach Peking" haben keine gemeinsame Serie) \
+oder kein sinnvoller gemeinsamer Name existiert. Nichts raten.
+
+Erfinde keine Verzeichnisse, die nicht als Option, Präfix eines Verzeichnis-/
+Filmnamens oder vorhandenes Verzeichnis in der Gruppe vorkommen.
+
+Antworte AUSSCHLIESSLICH mit JSON:
+{"reviews": [{"index": 1, "action": "keep|change|drop", "target": "", "grund": "kurz"}]}
+Genau ein Eintrag pro Gruppe. "grund" höchstens 12 Wörter auf Deutsch."""
+
+
+def _sample_movies(fs: Any, dir_path: str, limit: int = 12) -> list[str]:
+    try:
+        names = fs.listdir(dir_path)
+    except OSError:
+        return []
+    return sorted(name for name in names if _is_video_name(name))[:limit]
+
+
+def _target_dir_exists(fs: Any, cfg: Config, root: str, target: str) -> bool:
+    try:
+        return bool(fs.isdir(fs.join(cfg.tv_dir, root, target)))
+    except OSError:
+        return False
+
+
+def _valid_llm_target(cfg: Config, fs: Any, group: dict[str, Any], target: str) -> bool:
+    """Accept an LLM target only when it is grounded in this group's data."""
+    target = target.strip()
+    if not _valid_target_name(target) or not _has_content_token(target) or len(target) > 120:
+        return False
+    key = normalize_name(target)
+    if any(normalize_name(option) == key for option in group.get("target_options", [])):
+        return True
+    for item in group.get("directories", []):
+        if normalize_name(item.get("name", "")) == key:
+            return True
+        if _matches_base(item.get("name", ""), target):
+            return True
+        for movie in item.get("movies") or ([item.get("movie")] if item.get("movie") else []):
+            stem = str(movie).rsplit(".", 1)[0]
+            if normalize_name(stem) == key or _episode_stem_key(str(movie)) == key:
+                return True
+    return _target_dir_exists(fs, cfg, str(group.get("root", "")), target)
+
+
+def _parse_single_movie_reviews(text: str, count: int) -> dict[int, tuple[str, str, str]]:
+    """Lenient parsing of the LLM review JSON into ``{index: (action, target, reason)}``."""
+    cleaned = text.strip()
+    if cleaned.startswith("```"):
+        cleaned = cleaned.strip("`")
+        cleaned = cleaned.split("\n", 1)[1] if "\n" in cleaned else cleaned
+    start, end = cleaned.find("{"), cleaned.rfind("}")
+    if start < 0 or end <= start:
+        raise ValueError("no JSON object in the answer")
+    data = json.loads(cleaned[start:end + 1])
+    items = data.get("reviews") if isinstance(data, dict) else None
+    if not isinstance(items, list):
+        items = data.get("assignments") if isinstance(data, dict) else None
+    if not isinstance(items, list):
+        items = []
+    result: dict[int, tuple[str, str, str]] = {}
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        index = item.get("index")
+        if not isinstance(index, int) or not 1 <= index <= count:
+            continue
+        raw_action = str(item.get("action") or item.get("status") or item.get("verdict") or "").casefold()
+        target = str(item.get("target") or item.get("ziel") or item.get("vorschlag") or "").strip()
+        reason = ""
+        for key in ("grund", "reason", "begruendung", "begründung", "rationale"):
+            value = item.get(key)
+            if isinstance(value, str) and value.strip():
+                reason = " ".join(value.split())[:200]
+                break
+        if any(word in raw_action for word in ("drop", "split", "trenn", "keine", "no_merge", "no-merge")):
+            action = "drop"
+        elif any(word in raw_action for word in ("change", "änder", "aender", "rename", "neu")):
+            action = "change"
+        elif raw_action:
+            action = "keep"
+        elif target:
+            action = "change"
+        else:
+            action = "keep"
+        result[index] = (action, target, reason)
+    return result
+
+
+def optimize_single_movie_groups_with_llm(
+    groups: list[dict[str, Any]],
+    cfg: Config,
+    log: Callable[[str], None],
+    fs: Any = FS,
+    settings: LlmSettings | None = None,
+) -> list[dict[str, Any]]:
+    """Review algorithmic single-movie proposals with ``LLM_CHAT_MODEL``.
+
+    Opt-in only: returns the input unchanged when no chat model is configured
+    or the request fails. ``drop`` verdicts remove a group (the directories
+    are left alone); ``change`` verdicts are accepted only when the target is
+    grounded in the group's directories, titles, options or existing dirs.
+    """
+    if not groups:
+        return groups
+    settings = settings or LlmSettings.from_env()
+    if not settings.enabled():
+        log("SINGLE MOVIE LLM: disabled (LLM_CHAT_BASE_URL/LLM_CHAT_MODEL not set) — keeping algorithmic proposals")
+        return groups
+    chunk_size = max(1, min(10, int(settings.chunk_size or 10)))
+    interval = _request_interval(settings)
+    last_request = 0.0
+    log(f"SINGLE MOVIE LLM REQUEST: groups={len(groups)} chunk_size={chunk_size} model={settings.model}")
+    optimized: list[dict[str, Any]] = []
+    for chunk_start in range(0, len(groups), chunk_size):
+        chunk = groups[chunk_start:chunk_start + chunk_size]
+        payload = []
+        for index, group in enumerate(chunk, start=1):
+            root_dir = fs.join(cfg.tv_dir, str(group.get("root", "")))
+            existing: dict[str, list[str]] = {}
+            for option in list(group.get("target_options", []))[:4]:
+                sample = _sample_movies(fs, fs.join(root_dir, str(option)))
+                if sample:
+                    existing[str(option)] = sample
+            payload.append({
+                "index": index,
+                "id": group.get("id"),
+                "root": group.get("root"),
+                "vorschlag": group.get("proposed_target"),
+                "ziel_existiert": bool(group.get("target_exists")),
+                "optionen": group.get("target_options", []),
+                "verzeichnisse": [
+                    {
+                        "name": item.get("name"),
+                        "filme": item.get("movies") or ([item.get("movie")] if item.get("movie") else []),
+                        "epg_titel": item.get("title", ""),
+                    }
+                    for item in group.get("directories", [])
+                ],
+                "vorhandene_filme": existing,
+            })
+        user = (
+            "Gruppen:\n" + json.dumps(payload, ensure_ascii=False, indent=1)
+            + "\n\nAntworte mit dem JSON-Objekt aus der Anweisung."
+        )
+        reviews: dict[int, tuple[str, str, str]] = {}
+        for attempt in (1, 2):
+            last_request = _pace(interval, last_request)
+            try:
+                answer = _ask(settings, [
+                    {"role": "system", "content": _SINGLE_MOVIE_LLM_SYSTEM},
+                    {"role": "user", "content": user},
+                ])
+                reviews = _parse_single_movie_reviews(answer, len(chunk))
+                break
+            except RequestError as exc:
+                if exc.status in TRANSIENT_STATUS and attempt == 1:
+                    log(f"SINGLE MOVIE LLM RETRY: {exc}")
+                    time.sleep(max(2.0, interval))
+                    continue
+                log(f"SINGLE MOVIE LLM ERROR: {exc} — keeping algorithmic proposals")
+                break
+            except Exception as exc:  # noqa: BLE001 - proposals stay algorithmic
+                log(f"SINGLE MOVIE LLM ERROR: {exc} — keeping algorithmic proposals")
+                break
+        for index, group in enumerate(chunk, start=1):
+            action, target, reason = reviews.get(index, ("keep", "", ""))
+            if action == "drop":
+                log(f"SINGLE MOVIE LLM DROP: {group.get('id')} — {reason or 'keine gemeinsame Serie'}")
+                continue
+            reviewed = dict(group)
+            if action == "change" and target and normalize_name(target) != normalize_name(str(group.get("proposed_target", ""))):
+                if _valid_llm_target(cfg, fs, group, target):
+                    reviewed["proposed_target"] = target.strip()
+                    reviewed["id"] = f"{group.get('root')}|{target.strip()}"
+                    options = [target.strip()]
+                    for option in group.get("target_options", []):
+                        if normalize_name(str(option)) != normalize_name(target.strip()):
+                            options.append(option)
+                    reviewed["target_options"] = options
+                    reviewed["target_exists"] = _target_dir_exists(fs, cfg, str(group.get("root", "")), target.strip())
+                    reviewed["llm_action"] = "change"
+                    reviewed["llm_reason"] = reason
+                    log(f"SINGLE MOVIE LLM CHANGE: {group.get('id')} -> {target.strip()} — {reason}")
+                else:
+                    reviewed["llm_action"] = "keep"
+                    reviewed["llm_reason"] = reason
+                    log(f"SINGLE MOVIE LLM REJECTED: {group.get('id')} -> {target!r} is not grounded — keeping proposal")
+            else:
+                reviewed["llm_action"] = "keep"
+                reviewed["llm_reason"] = reason
+                if reason:
+                    log(f"SINGLE MOVIE LLM KEEP: {group.get('id')} — {reason}")
+            optimized.append(reviewed)
+    log(f"SINGLE MOVIE LLM SUMMARY: groups_in={len(groups)} groups_out={len(optimized)} model={settings.model}")
+    return optimized
 
 
 def _valid_target_name(name: str) -> bool:
@@ -648,6 +896,7 @@ def consolidate_single_movie_dirs(
     undo_path: str | None = None,
     report_path: str | None = None,
     summary_path: str | None = None,
+    llm_optimize: bool = False,
 ) -> dict:
     """Move files from single-movie directories into chosen common directories.
 
@@ -664,7 +913,7 @@ def consolidate_single_movie_dirs(
         recorded.append(message)
         _sink(message)
 
-    groups = single_movie_dir_groups(cfg, fs=fs)
+    groups = single_movie_dir_groups(cfg, fs=fs, llm_optimize=llm_optimize, log=log)
     by_id = {group["id"]: group for group in groups}
     selected: list[tuple[dict[str, Any], str]] = []
     summary = {"groups": 0, "entries_seen": 0, "moved": 0, "conflicts": 0,
@@ -694,6 +943,7 @@ def consolidate_single_movie_dirs(
         f"roots     : {cfg.organize_dirs}",
         f"tv        : {cfg.tv_dir}",
         "action    : merge single-movie directories into chosen common target dirs",
+        f"llm_review: {'on' if llm_optimize else 'off'}",
     ]
     for group, target_name in selected:
         target_name = target_name.strip()
