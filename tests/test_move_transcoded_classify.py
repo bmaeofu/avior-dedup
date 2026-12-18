@@ -614,6 +614,17 @@ class TestClassifyOrganize(unittest.TestCase):
         self.assertEqual(t.kind, "series")
         self.assertTrue(t.dst_dir.endswith(os.path.join("SerienHD", "Tatort")), t.dst_dir)
 
+    def test_wild_bill_does_not_group_into_wilder(self):
+        t = classify_organize(
+            "Wild Bill - Alte und Einsame", "KrimiHD", self.tv,
+            {"wilder": "wilder"}, self.cfg,
+            title="wild bill", repeated_titles={"wild bill"},
+        )
+        self.assertIsNotNone(t)
+        self.assertTrue(
+            t.dst_dir.endswith(os.path.join("KrimiHD", "Wild Bill")), t.dst_dir
+        )
+
     def test_scratch_skips(self):
         t = self.organize("Grantchester (S07_E01)-failed-2026-04-30 002801")
         self.assertIsNotNone(t)

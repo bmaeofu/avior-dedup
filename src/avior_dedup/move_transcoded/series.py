@@ -62,17 +62,19 @@ def discover_series_dirs(
 
 
 def _token_compat(stem_tok: str, cand_tok: str) -> bool:
-    """One stem token matches one candidate token, tolerating a trailing
-    genitive/plural suffix of up to 2 chars on either side: 'christies' ->
-    'christie', 'cops' -> 'cop'. Tokens shorter than 4 chars must match
-    exactly (noise guard)."""
+    """One stem token matches one candidate token, tolerating only a trailing
+    genitive/plural ``s``/``es`` on either side: 'christies' -> 'christie',
+    'cops' -> 'cop'. Derivational suffixes are different words and must not
+    match: 'wild'/'wilde' must never prefix-match the series dir 'wilder'
+    (that grouped Wild Bill, Wild Christmas & friends into KrimiHD/wilder).
+    Tokens shorter than 4 chars must match exactly (noise guard)."""
     if stem_tok == cand_tok:
         return True
     shorter, longer = (stem_tok, cand_tok) if len(stem_tok) <= len(cand_tok) else (cand_tok, stem_tok)
     return (
         len(shorter) >= 4
         and longer.startswith(shorter)
-        and len(longer) - len(shorter) <= 2
+        and longer[len(shorter):] in ("s", "es")
     )
 
 

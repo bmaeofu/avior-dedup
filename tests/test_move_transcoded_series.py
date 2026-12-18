@@ -51,6 +51,14 @@ class TestLongestPrefixMatch(unittest.TestCase):
             ("agatha christie", 1),
         )
 
+    def test_derivational_suffix_does_not_match(self):
+        # 'wild'/'wilde' are different words from the series 'Wilder': the old
+        # <=2-char suffix tolerance grouped Wild Bill & Co. into KrimiHD/wilder.
+        self.assertFalse(tokens_prefix_match("wild bill - alte und einsame", "wilder"))
+        self.assertFalse(tokens_prefix_match("wilde wasser - unterwegs in der reißeckgruppe", "wilder"))
+        self.assertIsNone(longest_prefix_match("wild bill - alte und einsame", {"wilder": 1}))
+        self.assertTrue(tokens_prefix_match("wilder (1_6) - knochen", "wilder"))
+
     def test_boundary_match(self):
         self.assertEqual(
             longest_prefix_match("der alte - das perfekte opfer", {"der alte": 1}),
