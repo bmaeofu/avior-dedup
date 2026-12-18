@@ -640,7 +640,7 @@ python -m move_transcoded --single-movie-dirs --apply    # apply every proposed 
 python -m move_transcoded --single-movie-dirs --single-movie-llm  # + LLM review (LLM_CHAT_*)
 ```
 
-With `--single-movie-llm` (or the UI button “LLM-Vorschläge prüfen” /
+With `--single-movie-llm` (or the UI button “Vorschläge durch LLM prüfen” /
 `GET /api/movetranscoded/single-movie-dirs?llm=1`) the algorithmic proposals
 are additionally reviewed by the configured `LLM_CHAT_MODEL`: the model sees
 the group directories, films, EPG titles, target options and a sample of

@@ -191,7 +191,7 @@ onMounted(() => {
           Vorschläge neu laden
         </v-btn>
         <v-btn variant="tonal" color="primary" :loading="loadingSingle" :disabled="busy" @click="refreshSingleGroups(true)">
-          LLM-Vorschläge prüfen
+          Vorschläge durch LLM prüfen
         </v-btn>
         <v-btn color="warning" variant="tonal" :disabled="busy" @click="applySingleMovieDirs">
           Ausgewählte zusammenfassen
