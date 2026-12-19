@@ -28,8 +28,9 @@ directly on shfs, not over SMB from Windows.
 
 1. Mixed directories produce one row per representative movie (with its
    sibling set) so single files can be approved.
-2. Three GUI areas: unambiguous directories, mixed files, review list.
-   Bulk approval ("Alle freigeben") exists only for unambiguous directories.
+2. Three GUI areas: unambiguous directories, mixed files, review list. Each
+   area has its own "Alle freigeben", "Sichtbare markieren" and "Freigaben
+   speichern" controls; the saved approval file remains shared.
 3. Three job kinds: `reclassify_audit`, `reclassify_apply` and
    `reclassify_retry`.
 4. `reclassify_apply` builds its own plan and moves each sibling set atomically
@@ -106,8 +107,9 @@ the GUI can warn when the report has changed since approval.
 - Target must be one of `cfg.organize_dirs`, or the configured source
   directory for `filme`. `..` segments and paths outside `media_root` are
   rejected.
-- Bulk approval applies only to rows with `scope=directory` and
-  `category=correction`; mixed and review rows are never bulk-approved.
+- Bulk approval is available per section; mixed and review rows can also be
+  selected individually or in bulk. All selections are saved together in the
+  shared approval file.
 - `safe_move_file()` guarantees no overwrite; every successful set is recorded
   in `reclassify_undo.txt`. Failed sets are never recorded there.
 - Every apply run has a unique id (server history id via
@@ -129,9 +131,10 @@ the GUI can warn when the report has changed since approval.
 - Every data column is sortable by clicking its header; the active column and
   direction are visible in the header, and each table keeps its own sort
   state. Missing values sort last; text compares case-insensitively.
-- Buttons: "Audit starten", "Alle freigeben" and "Sichtbare markieren"
-  (first table only — the latter respects the active filters),
-  "Freigaben speichern", "Freigegebene Moves ausführen" (confirmation dialog).
+- Buttons: "Audit starten", "Freigaben speichern" and
+  "Freigegebene Moves ausführen" (confirmation dialog). Each of the three
+  tables additionally has "Alle freigeben", "Sichtbare markieren" (respecting
+  the active filters) and "Freigaben speichern".
 - Error-log list with run id, datetime and retry count; "Anzeigen" shows the
   log, "Erneut ausführen" starts a retry job for that run.
 - Starting a job navigates to `/movetranscoded/runs/:id` for the existing live

@@ -71,6 +71,9 @@ const mixed = computed(() => filtered.value.filter(
   (row) => row.category === 'mixed' && row.scope === 'file'))
 const review = computed(() => filtered.value.filter((row) => row.category === 'review'))
 const selectedCount = computed(() => rows.value.filter((row) => selected[row.id]).length)
+function selectedCountFor(items: ReclassifyRow[]): number {
+  return items.filter((row) => selected[row.id]).length
+}
 
 async function refresh() {
   error.value = null
@@ -125,22 +128,22 @@ function ariaSort(section: string, key: SortKey): 'none' | 'ascending' | 'descen
   return state.desc ? 'descending' : 'ascending'
 }
 
-function approveAll() {
-  for (const row of corrections.value) selected[row.id] = true
+function approveAll(items: ReclassifyRow[]) {
+  for (const row of items) selected[row.id] = true
 }
 
-function approveVisible() {
-  for (const row of sectionRows('Eindeutige Ordner', corrections.value)) selected[row.id] = true
+function approveVisible(section: string, items: ReclassifyRow[]) {
+  for (const row of sectionRows(section, items)) selected[row.id] = true
 }
 
-async function save() {
+async function save(section?: string) {
   busy.value = true
   error.value = null
   message.value = null
   try {
     const ids = rows.value.filter((row) => selected[row.id]).map((row) => row.id)
     await saveReclassifyApproval(ids)
-    message.value = `${ids.length} Freigabe(n) gespeichert.`
+    message.value = `${section ? `${section}: ` : ''}${ids.length} Freigabe(n) gespeichert.`
     await refresh()
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Freigaben konnten nicht gespeichert werden.'
@@ -244,17 +247,21 @@ onMounted(() => { void refresh() })
       </v-row>
 
       <template v-for="section in [
-        { title: 'Eindeutige Ordner', items: corrections, bulk: true },
-        { title: 'Gemischte Verzeichnisse (einzelne Movies)', items: mixed, bulk: false },
-        { title: 'Prüfliste', items: review, bulk: false },
+        { title: 'Eindeutige Ordner', items: corrections },
+        { title: 'Gemischte Verzeichnisse (einzelne Movies)', items: mixed },
+        { title: 'Prüfliste', items: review },
       ]" :key="section.title">
-        <div class="d-flex align-center ga-2 mb-2">
+        <div class="d-flex flex-wrap align-center ga-2 mb-2">
           <div class="text-subtitle-1">{{ section.title }} ({{ section.items.length }})</div>
-          <v-btn v-if="section.bulk" size="small" variant="tonal" :disabled="busy"
-                 @click="approveAll">Alle freigeben</v-btn>
-          <v-btn v-if="section.bulk" size="small" variant="outlined" :disabled="busy"
-                 @click="approveVisible">
+          <v-btn size="small" variant="tonal" :disabled="busy"
+                 @click="approveAll(section.items)">Alle freigeben</v-btn>
+          <v-btn size="small" variant="outlined" :disabled="busy"
+                 @click="approveVisible(section.title, section.items)">
             Sichtbare markieren ({{ section.items.length }})
+          </v-btn>
+          <v-btn size="small" color="primary" variant="text" :disabled="busy || !selectedCountFor(section.items)"
+                 @click="save(section.title)">
+            Freigaben speichern ({{ selectedCountFor(section.items) }})
           </v-btn>
         </div>
         <v-sheet border class="mb-6">
