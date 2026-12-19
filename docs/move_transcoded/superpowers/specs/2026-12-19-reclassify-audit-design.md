@@ -69,9 +69,12 @@ corrections for operator approval, never an automatic move.
 - `src/avior_dedup/move_transcoded/llm_genre.py`: add optional `cache_name`
   and `stats` parameters to `suggest_genres` (and `cache_name` to `_load_cache`
   / `_store_cache`). The default cache stays `llm_genre_cache.json`; the audit
-   uses `llm_genre_audit_cache.json` in `module_data_dir()` so generic recording
-   names cannot pollute the production cache. Paid fallback verdicts are kept
-  in a separate `_paid.json` cache. `stats` receives `failed_chunks` and
+  uses `llm_genre_audit_cache.json` in `module_data_dir()` so generic recording
+  names cannot pollute the production cache. Paid fallback verdicts are kept
+  in a separate `_paid.json` cache. At every run start the live Go catalog is
+  ranked by monthly allowance / token price and the winner is logged as
+  `LLM PAID SELECTION:`; stale `LLM_CHAT_PAID_MODEL` / `BASE_URL` values are
+  ignored. `stats` receives `failed_chunks` and
   `aborted`; a successful fallback clears those flags. When a report was
   written, failed chunks are a warning and the job exits 0 ("completed with
   warnings"); a quota abort still exits 1 because a re-run is required.

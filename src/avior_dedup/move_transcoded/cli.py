@@ -16,6 +16,7 @@ from pathlib import Path
 from avior_dedup.permissions import apply_runtime_umask
 
 from .config import default_config_path, load_config, module_data_dir, version_label
+from .llm_genre import Settings, describe_paid_fallback
 from .state_archive import archive_state_before_scan
 from .cleanup import collapse_episode_dirs, consolidate_single_movie_dirs, merge_duplicates, report_paths, sibling_path
 from .transfer import apply_plan, build_pool, make_logger, next_undo_archive_path, publish_to_be_moved, run_organize, run_transfer, write_split_plans
@@ -198,6 +199,10 @@ def main(argv: list[str] | None = None) -> int:
     if not state_dir.is_absolute():
         state_dir = data_dir / state_dir
     log(version_label())
+    if Settings.from_env().enabled():
+        # Re-rank the live Go catalog once per run. A stale env model or base
+        # URL must never pin an expensive/outdated fallback model.
+        describe_paid_fallback(log)
 
     if args.reclassify_audit:
         from .reclassify import REPORT_FILE, run_audit

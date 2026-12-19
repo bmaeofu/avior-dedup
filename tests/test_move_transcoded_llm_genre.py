@@ -18,6 +18,27 @@ CHAT_ANSWER = {
     ]
 }
 
+GO_CATALOG = {"data": [
+    {
+        "id": "expensive-go", "type": "chat", "name": "Expensive",
+        "api": {"chat-completions": {"base_url": "https://opencode.ai/inference/go/openai/v1"}},
+        "go": {"monthly_usage": {"go": 20}, "limited_regions": False, "training": False},
+        "cost": {"text": {"input": {"price": 1.0}, "output": {"price": 2.0}}},
+    },
+    {
+        "id": "cheap-go", "type": "chat", "name": "Cheap",
+        "api": {"chat-completions": {"base_url": "https://opencode.ai/inference/go/openai/v1"}},
+        "go": {"monthly_usage": {"go": 100}, "limited_regions": False, "training": False},
+        "cost": {"text": {"input": {"price": 0.1}, "output": {"price": 0.2}}},
+    },
+    {
+        "id": "no-allowance", "type": "chat", "name": "No allowance",
+        "api": {"chat-completions": {"base_url": "https://opencode.ai/inference/go/openai/v1"}},
+        "go": {"monthly_usage": {"go": 0}, "limited_regions": False, "training": False},
+        "cost": {"text": {"input": {"price": 0.01}, "output": {"price": 0.01}}},
+    },
+]}
+
 ENV = {
     "LLM_CHAT_API": "openai",
     "LLM_CHAT_BASE_URL": "https://example.test/v1beta/openai",
@@ -48,15 +69,47 @@ class SettingsTests(unittest.TestCase):
             llm_genre.Settings.from_env({"LLM_CHAT_CHUNK_SIZE": "500"}).chunk_size, 50
         )
 
-    def test_paid_defaults_use_the_cheapest_go_model(self):
-        paid = llm_genre.Settings.for_paid(ENV)
+    def test_paid_model_is_chosen_dynamically_from_the_go_catalog(self):
+        env = {**ENV, "LLM_CHAT_PAID_API_KEY": "paid",
+               "LLM_CHAT_PAID_BASE_URL": "https://wrong.example/v1"}
+        with patch.object(llm_genre, "_fetch_go_models", return_value=GO_CATALOG):
+            paid = llm_genre.Settings.for_paid(env)
         self.assertEqual(paid.api, "openai")
-        self.assertEqual(paid.base_url, "https://opencode.ai/inference/openai/v1")
-        self.assertEqual(paid.model, "deepseek-v4.1-flash-fast")
-        self.assertFalse(paid.fallback_ready())  # no paid key in ENV
-        with_key = llm_genre.Settings.for_paid({**ENV, "LLM_CHAT_PAID_API_KEY": "paid"})
-        self.assertTrue(with_key.fallback_ready())
-        self.assertNotEqual(with_key.api_key, ENV["LLM_CHAT_API_KEY"])
+        self.assertEqual(paid.model, "cheap-go")
+        self.assertEqual(paid.base_url, "https://opencode.ai/inference/go/openai/v1")
+        self.assertTrue(paid.fallback_ready())
+        self.assertNotEqual(paid.api_key, ENV["LLM_CHAT_API_KEY"])
+
+    def test_ineligible_explicit_paid_model_is_replaced(self):
+        env = {**ENV, "LLM_CHAT_PAID_API_KEY": "paid",
+               "LLM_CHAT_PAID_MODEL": "deepseek-v4.1-flash-fast"}
+        with patch.object(llm_genre, "_fetch_go_models", return_value=GO_CATALOG):
+            paid = llm_genre.Settings.for_paid(env)
+        self.assertEqual(paid.model, "cheap-go")
+
+    def test_explicit_paid_model_is_ignored_in_favour_of_cheapest(self):
+        env = {**ENV, "LLM_CHAT_PAID_API_KEY": "paid",
+               "LLM_CHAT_PAID_MODEL": "expensive-go"}
+        with patch.object(llm_genre, "_fetch_go_models", return_value=GO_CATALOG):
+            paid = llm_genre.Settings.for_paid(env)
+        self.assertEqual(paid.model, "cheap-go")
+        self.assertEqual(paid.base_url, "https://opencode.ai/inference/go/openai/v1")
+
+    def test_run_start_logs_the_selected_paid_model(self):
+        lines: list[str] = []
+        with patch.object(llm_genre, "_fetch_go_models", return_value=GO_CATALOG):
+            choice = llm_genre.describe_paid_fallback(lines.append, ENV)
+        self.assertEqual(choice["model"], "cheap-go")
+        self.assertTrue(any(line.startswith("LLM PAID SELECTION: cheap-go")
+                            for line in lines), lines)
+
+    def test_paid_settings_fall_back_when_catalog_is_unavailable(self):
+        env = {**ENV, "LLM_CHAT_PAID_API_KEY": "paid"}
+        with patch.object(llm_genre, "_fetch_go_models", return_value=None):
+            paid = llm_genre.Settings.for_paid(env)
+        self.assertEqual(paid.model, "hy4-flash")
+        self.assertEqual(paid.base_url, "https://opencode.ai/inference/go/openai/v1")
+        self.assertTrue(paid.fallback_ready())
 
     def test_defaults_and_overrides(self):
         settings = llm_genre.Settings.from_env(ENV)
@@ -113,7 +166,8 @@ class SuggestGenresTests(unittest.TestCase):
                 return answer
             return 200, json.dumps(answer)
 
-        with patch.object(llm_genre, "_http_post", fake_post):
+        with patch.object(llm_genre, "_http_post", fake_post), \
+                patch.object(llm_genre, "_fetch_go_models", return_value=GO_CATALOG):
             verdicts = llm_genre.suggest_genres(
                 items, self.cfg, set(self.cfg.genres), self.lines.append, stats=stats
             )
@@ -339,7 +393,7 @@ class SuggestGenresTests(unittest.TestCase):
         self.assertEqual(stats["failed_chunks"], 0)
         self.assertTrue(any(line.startswith("LLM GENRE FALLBACK:") for line in self.lines),
                         self.lines)
-        self.assertTrue(any("deepseek-v4.1-flash-fast" in line for line in self.lines),
+        self.assertTrue(any("cheap-go" in line for line in self.lines),
                         self.lines)
         self.assertTrue(any(line.startswith("LLM GENRE FALLBACK COMPLETE:")
                             for line in self.lines), self.lines)

@@ -32,12 +32,13 @@ _SETTING_ENV_NAMES = (
     "API", "BASE_URL", "MODEL", "API_KEY", "NUM_CTX", "REASONING_EFFORT",
     "RESULT_CHARS", "RPM", "CHUNK_SIZE", "TIMEOUT_SECONDS", "SLOW_TIMEOUT_SECONDS",
 )
-# Cheapest Go subscription model that speaks OpenAI Chat Completions. A paid
-# key is required, so the fallback stays off until one is configured.
+GO_MODELS_URL = "https://opencode.ai/inference/go/v1/models"
+# Used only when the live catalog is unreachable. The current best value there
+# is hy4-flash: a Go chat model with a high allowance and low token prices.
 _PAID_DEFAULTS = {
     "API": "openai",
-    "BASE_URL": "https://opencode.ai/inference/openai/v1",
-    "MODEL": "deepseek-v4.1-flash-fast",
+    "BASE_URL": "https://opencode.ai/inference/go/openai/v1",
+    "MODEL": "hy4-flash",
 }
 
 # What each genre means for the model. Only genres that may actually be planned
@@ -97,6 +98,87 @@ class Verdict:
         return f"{self.genre} — {self.reason}" if self.reason else self.genre
 
 
+def _fetch_go_models(timeout: float = 10.0) -> dict[str, Any] | None:
+    """Fetch OpenCode Go's public model catalog; None means 'use defaults'."""
+    try:
+        with urllib.request.urlopen(GO_MODELS_URL, timeout=timeout) as response:
+            data = json.loads(response.read().decode("utf-8", "replace"))
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _go_model_entries(catalog: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
+    """Eligible Go chat models: OpenAI Chat Completions, allowance, no region/training block."""
+    models = catalog.get("data", []) if isinstance(catalog, dict) else []
+    entries: dict[str, dict[str, Any]] = {}
+    for model in models:
+        if not isinstance(model, dict) or model.get("type") != "chat":
+            continue
+        base = ((model.get("api") or {}).get("chat-completions") or {}).get("base_url", "")
+        go = model.get("go") or {}
+        allowance = (go.get("monthly_usage") or {}).get("go", 0)
+        if not base or not isinstance(allowance, (int, float)) or allowance <= 0:
+            continue
+        if go.get("limited_regions") or go.get("training"):
+            continue
+        cost = ((model.get("cost") or {}).get("text") or {})
+        input_price = (cost.get("input") or {}).get("price")
+        output_price = (cost.get("output") or {}).get("price")
+        if not isinstance(input_price, (int, float)) or not isinstance(output_price, (int, float)):
+            continue
+        if input_price < 0 or output_price < 0:
+            continue
+        # Our prompts are long and the JSON answers short: input dominates.
+        score = allowance / (input_price + 0.25 * output_price)
+        entries[str(model.get("id", ""))] = {
+            "base_url": str(base), "allowance": allowance, "score": score,
+        }
+    return entries
+
+
+def choose_go_model(catalog: dict[str, Any] | None) -> tuple[str, str] | None:
+    """Return (base_url, model id) of the most allowance-efficient Go model."""
+    entries = _go_model_entries(catalog)
+    if not entries:
+        return None
+    model_id = min(entries, key=lambda key: (-entries[key]["score"],
+                                            -entries[key]["allowance"], key))
+    return entries[model_id]["base_url"], model_id
+
+
+def go_model_choice(env: dict[str, str] | None = None) -> dict[str, Any]:
+    """Resolve the cheapest Go model once; never trust a stale env model."""
+    source = os.environ if env is None else env
+    catalog = _fetch_go_models()
+    entries = _go_model_entries(catalog)
+    selected = choose_go_model(catalog)
+    if selected is not None:
+        base_url, model = selected
+        entry = entries[model]
+        return {
+            "base_url": base_url, "model": model,
+            "allowance": entry["allowance"], "score": entry["score"],
+            "source": "catalog",
+        }
+    configured = (source.get("LLM_CHAT_PAID_MODEL") or "").strip()
+    model = configured or _PAID_DEFAULTS["MODEL"]
+    return {
+        "base_url": _PAID_DEFAULTS["BASE_URL"], "model": model,
+        "allowance": 0, "score": 0, "source": "default",
+    }
+
+
+def describe_paid_fallback(log: Callable[[str], None],
+                           env: dict[str, str] | None = None) -> dict[str, Any]:
+    """Log the run's paid-model choice (called once at run start)."""
+    choice = go_model_choice(env)
+    log(f"LLM PAID SELECTION: {choice['model']} — {choice['source']} "
+        f"(allowance={choice['allowance']}, score={choice['score']:.1f}, "
+        f"base={choice['base_url']})")
+    return choice
+
+
 @dataclass
 class Settings:
     """``LLM_CHAT_*`` environment contract (shared with avior-mediamanagement)."""
@@ -125,9 +207,10 @@ class Settings:
     def for_paid(cls, env: dict[str, str] | None = None) -> "Settings":
         """OpenCode Go fallback settings from ``LLM_CHAT_PAID_*``.
 
-        Only pacing/timeouts inherit from ``LLM_CHAT_*``; endpoint, model and
-        key come from the paid variables (or the cheapest Go default). A free
-        key is never reused for the paid endpoint.
+        Only pacing/timeouts inherit from ``LLM_CHAT_*``. The model and its
+        base URL are resolved from the live Go catalog: an explicitly named
+        eligible Go model is kept, anything else is replaced by the most
+        allowance-efficient chat model. The free key is never reused here.
         """
         source = os.environ if env is None else env
         merged = dict(source)
@@ -137,6 +220,10 @@ class Settings:
             value = (source.get(f"LLM_CHAT_PAID_{name}") or "").strip()
             if value:
                 merged[f"LLM_CHAT_{name}"] = value
+
+        choice = go_model_choice(source)
+        merged["LLM_CHAT_BASE_URL"] = choice["base_url"]
+        merged["LLM_CHAT_MODEL"] = choice["model"]
         for name, default in _PAID_DEFAULTS.items():
             if not (merged.get(f"LLM_CHAT_{name}") or "").strip():
                 merged[f"LLM_CHAT_{name}"] = default

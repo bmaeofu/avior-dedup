@@ -471,8 +471,10 @@ never moves anything: it writes `reclassify_report.md` and
 cases in separate sections. LLM verdicts go into a separate
 `llm_genre_audit_cache.json`, so the production genre cache is untouched. The
 configured free model always runs first; on a quota stop the cheapest OpenCode
-Go model (`LLM_CHAT_PAID_*`) answers the remaining items into a separate
-`llm_genre_audit_cache_paid.json`. A re-run continues from both caches. A
+Go model answers the remaining items into a separate
+`llm_genre_audit_cache_paid.json`. The Go catalog is re-ranked at every LLM run
+start (`LLM PAID SELECTION:` in the log), so a stale env model or base URL is
+ignored. A re-run continues from both caches. A
 finished report with failed or rejected chunks is a successful job with
 `RECLASSIFY AUDIT: completed with warnings` in the log; a quota abort still
 fails so the next start resumes. The report also has a structured
@@ -829,8 +831,8 @@ docker compose up -d
 | `LLM_CHAT_RPM` | `15` | Requests per minute the host allows (Gemini free tier); the scan paces the chunks accordingly. `0` disables pacing |
 | `LLM_CHAT_CHUNK_SIZE` | `20` | Recordings per request; `40` halves the request count (and the daily quota use) at the cost of a larger prompt |
 | `LLM_CHAT_PAID_API_KEY` | – | Key of an OpenCode Go subscription; **without it no paid fallback is used** |
-| `LLM_CHAT_PAID_BASE_URL` | `https://opencode.ai/inference/openai/v1` | OpenAI-compatible Console inference endpoint |
-| `LLM_CHAT_PAID_MODEL` | `deepseek-v4.1-flash-fast` | Cheapest Go model that speaks Chat Completions; override only deliberately |
+| `LLM_CHAT_PAID_BASE_URL` | `auto` | Ignored: taken from the live Go catalog (`/inference/go/openai/v1`) |
+| `LLM_CHAT_PAID_MODEL` | `auto` | Ignored: the cheapest Go chat model by monthly allowance / token price is chosen at every run start |
 | `LLM_CHAT_PAID_API`, `LLM_CHAT_PAID_NUM_CTX`, `LLM_CHAT_PAID_REASONING_EFFORT`, `LLM_CHAT_PAID_RESULT_CHARS` | `openai`, – | API style and per-request overrides for the paid host |
 | `LLM_CHAT_PAID_RPM`, `LLM_CHAT_PAID_CHUNK_SIZE`, `LLM_CHAT_PAID_TIMEOUT_SECONDS`, `LLM_CHAT_PAID_SLOW_TIMEOUT_SECONDS` | `15`, `20`, `15`, `45` | Pacing/timeout for the paid host; empty values keep those defaults |
 
