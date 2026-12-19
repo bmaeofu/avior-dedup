@@ -37,6 +37,12 @@ class TestParser(unittest.TestCase):
         with self.assertRaises(SystemExit):
             build_parser().parse_args(["--reclassify-audit", "--apply"])
 
+    def test_reclassify_retry_flag(self):
+        args = build_parser().parse_args(["--reclassify-retry", "77", "--apply"])
+        self.assertEqual(args.reclassify_retry, "77")
+        self.assertTrue(args.apply)
+        self.assertEqual(args.reclassify_apply, False)
+
     def test_reclassify_apply_and_undo_flags(self):
         apply = build_parser().parse_args(["--reclassify-apply", "--apply"])
         self.assertTrue(apply.reclassify_apply)

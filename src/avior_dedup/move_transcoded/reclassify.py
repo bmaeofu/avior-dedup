@@ -24,7 +24,7 @@ from movie_metadata.metadata import epg_description
 from . import classify
 from .config import Config, module_data_dir, version_label
 from .llm_genre import Settings, Verdict, suggest_genres
-from .mover import VIDEO_SUFFIXES, move_set
+from .mover import VIDEO_SUFFIXES, move_set_atomic
 from .transfer import next_undo_archive_path
 from .series import normalize_name
 
@@ -41,6 +41,9 @@ APPROVAL_FILE = "reclassify_approved.json"
 PLAN_FILE = "reclassify_moveplan.txt"
 UNDO_FILE = "reclassify_undo.txt"
 UNDO_HEADER = "# reclassify undo: <new path>|<original parent>|<directory|file>\n"
+ERROR_LOG_PREFIX = "reclassify_errors_run_"
+RETRY_PREFIX = "# retry="
+_RUN_ID_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
 
 Suggester = Callable[
     [list[tuple[str, str, str]], Config, set[str], Callable[[str], None],
@@ -558,11 +561,13 @@ def _target_dir(genre: str, cfg: Config) -> str:
     if genre == "filme":
         source = cfg.active_sources[0] if cfg.active_sources else "hd720"
         path = cfg.source_dirs.get(source, source)
+        base = cfg.media_root
     else:
         path = cfg.genres.get(genre, "")
+        base = cfg.tv_dir
     if not path:
         raise ValueError(f"no target configured for genre {genre!r}")
-    return os.path.normpath(os.path.join(cfg.media_root, path.replace("\\", "/")))
+    return os.path.normpath(os.path.join(base, path.replace("\\", "/")))
 
 
 def build_approved_plan(cfg: Config, data_dir: str | Path,
@@ -573,7 +578,7 @@ def build_approved_plan(cfg: Config, data_dir: str | Path,
     if approval["rows"] and approval.get("report_generated") != report.get("generated"):
         raise ValueError("audit report changed since approval — approve again")
     by_id = {row["id"]: row for row in report["rows"]}
-    roots = {os.path.normcase(os.path.abspath(os.path.join(cfg.media_root, root)))
+    roots = {os.path.normcase(os.path.abspath(os.path.join(cfg.tv_dir, root)))
              for root in cfg.organize_dirs}
     lines: list[str] = []
     for item in approval["rows"]:
@@ -597,6 +602,16 @@ def build_approved_plan(cfg: Config, data_dir: str | Path,
         if not _inside(target, cfg.media_root):
             log(f"RECLASSIFY SKIP: target outside media root: {target}")
             continue
+        if os.path.isfile(source):
+            # A single movie from a mixed directory keeps its series subdir.
+            current_root = item.get("current_root") or (
+                item.get("directory", "").split("/", 1)[0])
+            if current_root:
+                root_path = os.path.normpath(
+                    os.path.join(cfg.tv_dir, current_root))
+                relative = os.path.relpath(os.path.dirname(source), root_path)
+                if relative not in ("", ".", os.curdir) and not relative.startswith(".."):
+                    target = os.path.normpath(os.path.join(target, relative))
         lines.append(f"{source}|{target}")
 
     path = _state_file(data_dir, PLAN_FILE)
@@ -621,56 +636,168 @@ def _read_plan(path: Path) -> list[tuple[str, str]]:
     return result
 
 
-def apply_approved_plan(cfg: Config, data_dir: str | Path,
-                        log: Callable[[str], None], apply: bool = False) -> dict[str, int]:
-    """Apply an approved plan with no-overwrite moves and an own undo file."""
-    plan_path = _state_file(data_dir, PLAN_FILE)
-    entries = _read_plan(plan_path)
-    summary = {"planned": len(entries), "moved": 0, "conflicts": 0,
-               "skipped": 0, "errors": 0}
+def _effective_run_id(run_id: str | int | None) -> str:
+    """Unique run id: server history id, or a generated CLI fallback."""
+    if run_id is not None and str(run_id).strip():
+        value = str(run_id).strip()
+    else:
+        value = os.getenv("AVIOR_DEDUP_RUN_ID", "").strip()
+    if not value:
+        value = f"{datetime.now():%Y%m%d%H%M%S%f}-{os.getpid()}"
+    if not _RUN_ID_RE.fullmatch(value):
+        raise ValueError(f"invalid run id: {run_id}")
+    return value
+
+
+def _error_log_path(data_dir: str | Path, run_id: str) -> Path:
+    return _state_file(
+        data_dir,
+        f"{ERROR_LOG_PREFIX}{run_id}_{datetime.now():%Y%m%d%H%M%S}.log",
+    )
+
+
+def error_log_path_for(data_dir: str | Path, run_id: str) -> Path:
+    """Find the error log of one run (the latest when several exist)."""
+    value = str(run_id).strip()
+    if not _RUN_ID_RE.fullmatch(value):
+        raise ValueError(f"invalid run id: {run_id}")
+    matches = sorted(
+        Path(data_dir).glob(f"{ERROR_LOG_PREFIX}{value}_*.log"),
+        key=lambda path: path.stat().st_mtime,
+        reverse=True,
+    )
+    if not matches:
+        raise ValueError(f"no error log for run {value}")
+    return matches[0]
+
+
+def retry_entries(error_log: Path) -> list[tuple[str, str]]:
+    """Read the retry lines written for failed sets of one run."""
+    entries: list[tuple[str, str]] = []
+    for raw in error_log.read_text(encoding="utf-8").splitlines():
+        if not raw.startswith(RETRY_PREFIX):
+            continue
+        pair = raw[len(RETRY_PREFIX):].strip()
+        if "|" in pair:
+            source, target = pair.split("|", 1)
+            entries.append((source, target))
+    return entries
+
+
+def list_error_logs(data_dir: str | Path) -> list[dict[str, Any]]:
+    """Summaries for the Audit page's error-log list."""
+    result: list[dict[str, Any]] = []
+    for path in sorted(Path(data_dir).glob(f"{ERROR_LOG_PREFIX}*.log"),
+                       key=lambda item: item.stat().st_mtime, reverse=True):
+        text = path.read_text(encoding="utf-8")
+        header = dict(
+            line[2:].split("=", 1)
+            for line in text.splitlines()
+            if line.startswith("# ") and "=" in line and not line.startswith(RETRY_PREFIX)
+        )
+        result.append({
+            "name": path.name,
+            "run_id": header.get("run_id", ""),
+            "datetime": header.get("datetime", ""),
+            "retries": sum(1 for line in text.splitlines()
+                           if line.startswith(RETRY_PREFIX)),
+        })
+    return result
+
+
+def _write_error_log(path: Path, run_id: str, plan_path: str,
+                     summary: dict[str, Any],
+                     failures: list[tuple[str, str, str]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("# RECLASSIFY ERROR LOG\n")
+        fh.write(f"# datetime={datetime.now().isoformat(timespec='seconds')}\n")
+        fh.write(f"# run_id={run_id}\n")
+        fh.write(f"# plan={plan_path}\n")
+        fh.write("# summary: planned={planned} sets_ok={sets_ok} "
+                 "sets_failed={sets_failed} files_moved={files_moved} "
+                 "files_rolled_back={files_rolled_back} conflicts={conflicts} "
+                 "errors={errors}\n".format(**summary))
+        for source, target, reason in failures:
+            fh.write(f"# ERROR SET: {source} -> {target}\n")
+            fh.write(f"# reason={reason}\n")
+            fh.write(f"{RETRY_PREFIX}{source}|{target}\n")
+
+
+def _apply_entries(cfg: Config, data_dir: str | Path, plan_path: str,
+                   entries: list[tuple[str, str]], log: Callable[[str], None],
+                   apply: bool, run_id: str) -> dict[str, Any]:
+    summary: dict[str, Any] = {
+        "planned": len(entries), "moved": 0, "conflicts": 0, "skipped": 0,
+        "errors": 0, "sets_ok": 0, "sets_failed": 0, "files_moved": 0,
+        "files_rolled_back": 0, "error_log": "",
+    }
     if not apply:
         for source, target in entries:
             log(f"WOULD RECLASSIFY: {source} -> {target}")
         log(f"RECLASSIFY APPLY SUMMARY (dry run): {summary}")
         return summary
 
+    log(f"RECLASSIFY APPLY RUN: run_id={run_id} "
+        f"datetime={datetime.now().isoformat(timespec='seconds')}")
+    failure_log = _error_log_path(data_dir, run_id)
+    summary["error_log"] = str(failure_log)
     undo_path = _state_file(data_dir, UNDO_FILE)
     undo_lines: list[str] = []
     if undo_path.exists() and undo_path.stat().st_size > 0:
         archive = next_undo_archive_path(str(undo_path))
         os.replace(undo_path, archive)
         log(f"RECLASSIFY UNDO ARCHIVE: {undo_path} -> {archive}")
+    failures: list[tuple[str, str, str]] = []
 
     for source, target in entries:
         if not os.path.exists(source):
-            log(f"RECLASSIFY SKIP: source missing: {source}")
+            reason = "source missing"
+            log(f"RECLASSIFY SKIP: {reason}: {source}")
             summary["skipped"] += 1
+            summary["sets_failed"] += 1
+            failures.append((source, target, reason))
             continue
         if os.path.isdir(source):
             destination = os.path.join(target, os.path.basename(source))
             if os.path.lexists(destination):
-                log(f"CONFLICT: {source} -> {destination} (destination exists)")
+                reason = "destination exists"
+                log(f"CONFLICT: {source} -> {destination} ({reason})")
                 summary["conflicts"] += 1
+                summary["sets_failed"] += 1
+                failures.append((source, destination, reason))
                 continue
             try:
                 os.rename(source, destination)
             except OSError as exc:
                 log(f"RECLASSIFY ERROR: {source} -> {destination}: {exc}")
                 summary["errors"] += 1
+                summary["sets_failed"] += 1
+                failures.append((source, destination, str(exc)))
                 continue
             summary["moved"] += 1
+            summary["sets_ok"] += 1
             undo_lines.append(f"{destination}|{os.path.dirname(source)}|{DIRECTORY}")
             log(f"RECLASSIFY MOVED DIR: {source} -> {destination}")
             continue
-        moved, conflicts, errors = move_set(source, target, dry_run=False, log=log)
-        summary["moved"] += moved
-        summary["conflicts"] += conflicts
-        summary["errors"] += errors
-        if moved:
+
+        result = move_set_atomic(source, target, dry_run=False, log=log)
+        if result.ok:
+            summary["moved"] += 1
+            summary["sets_ok"] += 1
+            summary["files_moved"] += result.files_moved
             undo_lines.append(
                 f"{os.path.join(target, os.path.basename(source))}|"
                 f"{os.path.dirname(source)}|{FILE}"
             )
+            log(f"RECLASSIFY MOVED SET: {source} -> {target} "
+                f"({result.files_moved} file(s))")
+            continue
+        summary["conflicts"] += result.conflicts
+        summary["errors"] += result.errors
+        summary["sets_failed"] += 1
+        summary["files_rolled_back"] += result.files_rolled_back
+        failures.append((source, target, "; ".join(result.reasons)))
 
     if undo_lines:
         undo_path.parent.mkdir(parents=True, exist_ok=True)
@@ -678,8 +805,33 @@ def apply_approved_plan(cfg: Config, data_dir: str | Path,
             fh.write(UNDO_HEADER)
             fh.writelines(line + "\n" for line in reversed(undo_lines))
         log(f"RECLASSIFY UNDO: {len(undo_lines)} set(s) recorded in {undo_path}")
+    _write_error_log(failure_log, run_id, plan_path, summary, failures)
+    log(f"RECLASSIFY ERROR LOG: {failure_log} — "
+        f"{summary['sets_failed']} failed set(s)")
     log(f"RECLASSIFY APPLY SUMMARY: {summary}")
     return summary
+
+
+def apply_approved_plan(cfg: Config, data_dir: str | Path,
+                        log: Callable[[str], None], apply: bool = False,
+                        run_id: str | int | None = None) -> dict[str, Any]:
+    """Apply approved rows; every set succeeds completely or not at all."""
+    plan_path = _state_file(data_dir, PLAN_FILE)
+    entries = _read_plan(plan_path)
+    return _apply_entries(cfg, data_dir, str(plan_path), entries, log, apply,
+                          _effective_run_id(run_id))
+
+
+def apply_retry_plan(cfg: Config, data_dir: str | Path,
+                     log: Callable[[str], None], run_id: str,
+                     apply: bool = False) -> dict[str, Any]:
+    """Re-run the retry lines recorded in one run's error log."""
+    error_log = error_log_path_for(data_dir, run_id)
+    entries = retry_entries(error_log)
+    log(f"RECLASSIFY RETRY: run={run_id} — {len(entries)} failed set(s) "
+        f"from {error_log}")
+    return _apply_entries(cfg, data_dir, str(error_log), entries, log, apply,
+                          f"{run_id}-retry")
 
 
 def undo_approved_plan(data_dir: str | Path,
@@ -712,11 +864,11 @@ def undo_approved_plan(data_dir: str | Path,
                 summary["errors"] += 1
                 continue
         else:
-            moved, conflicts, errors = move_set(path, parent, dry_run=False, log=log)
-            summary["conflicts"] += conflicts
-            summary["errors"] += errors
-            if not moved and not conflicts and not errors:
-                summary["skipped"] += 1
+            result = move_set_atomic(path, parent, dry_run=False, log=log)
+            summary["conflicts"] += result.conflicts
+            summary["errors"] += result.errors
+            if not result.ok:
+                log(f"RECLASSIFY UNDO FAILED SET: {path} -> {parent}")
                 continue
         summary["restored"] += 1
         log(f"RECLASSIFY RESTORED: {path} -> {destination}")

@@ -34,6 +34,7 @@ router = APIRouter(prefix="/api/movetranscoded", tags=["movetranscoded"])
 KINDS = (
     "reclassify_audit",
     "reclassify_apply",
+    "reclassify_retry",
     "reclassify_undo",
     "scan",
     "apply",
@@ -134,12 +135,15 @@ def _undo_path() -> str:
     return _configured_path(cfg.undo_file)
 
 
-def _job_flags(kind: str, only: str | None, undo_file: str | None) -> list[str]:
+def _job_flags(kind: str, only: str | None, undo_file: str | None,
+               retry_run: str | None = None) -> list[str]:
     """Translate a job kind into the CLI flags it runs with."""
     if kind == "reclassify_audit":
         return ["--reclassify-audit"]
     if kind == "reclassify_apply":
         return ["--reclassify-apply", "--apply"]
+    if kind == "reclassify_retry":
+        return ["--reclassify-retry", retry_run or "", "--apply"]
     if kind == "reclassify_undo":
         return ["--reclassify-undo"]
     if kind == "scan":
@@ -204,6 +208,7 @@ def _run(run_id: int, config_path: str, kind: str, flags: list[str]) -> None:
                 "PYTHONUNBUFFERED": "1",
                 "PYTHONIOENCODING": "utf-8",
                 "APP_COMMIT": os.getenv("GIT_HASH", ""),
+                "AVIOR_DEDUP_RUN_ID": str(run_id),
             }
             try:
                 proc = subprocess.Popen(
@@ -278,7 +283,16 @@ def start_move_transcoded_job(req: MoveTranscodedRequest) -> int:
     if req.undo_file and not os.path.isfile(req.undo_file):
         raise HTTPException(status_code=404, detail="undo history file not found")
 
-    flags = _job_flags(req.kind, req.only, req.undo_file)
+    if req.kind == "reclassify_retry":
+        if not req.retry_run:
+            raise HTTPException(status_code=400, detail="retry_run is required")
+        from avior_dedup.move_transcoded import reclassify
+
+        try:
+            reclassify.error_log_path_for(_state_dir(), req.retry_run)
+        except ValueError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+    flags = _job_flags(req.kind, req.only, req.undo_file, req.retry_run)
     if req.kind == "single_movie_apply" and req.targets is not None:
         flags.extend(["--single-movie-targets", json.dumps(req.targets, ensure_ascii=False)])
 
@@ -293,6 +307,7 @@ def start_move_transcoded_job(req: MoveTranscodedRequest) -> int:
             "only": req.only,
             "undo_file": req.undo_file,
             "targets": req.targets,
+            "retry_run": req.retry_run,
             "flags": list(flags),
         }
         run_id = history.record_run("move_transcoded", req.kind, params)
@@ -477,6 +492,32 @@ async def put_reclassify_approval(payload: dict[str, Any]) -> dict[str, Any]:
     except (OSError, ValueError, TypeError) as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     return {"status": "saved", "rows": len(approval["rows"])}
+
+
+@router.get("/reclassify-error-logs")
+async def get_reclassify_error_logs() -> dict[str, list[dict[str, Any]]]:
+    """Run-tagged error logs that can be inspected and retried."""
+    from avior_dedup.move_transcoded import reclassify
+
+    return {"logs": reclassify.list_error_logs(_state_dir())}
+
+
+@router.get("/reclassify-error-log")
+async def get_reclassify_error_log(name: str) -> dict[str, str]:
+    """Return one run's error log by its file name (no path traversal)."""
+    from avior_dedup.move_transcoded import reclassify
+
+    if not re.fullmatch(
+            rf"{re.escape(reclassify.ERROR_LOG_PREFIX)}[A-Za-z0-9_.-]+\.log", name):
+        raise HTTPException(status_code=400, detail="invalid error log name")
+    path = _state_dir() / name
+    try:
+        content = path.read_text(encoding="utf-8")
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail="error log not found") from exc
+    except OSError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return {"name": name, "content": content}
 
 
 @router.get("/reclassify-undo")

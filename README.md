@@ -447,6 +447,7 @@ uv run avior-move-transcoded --reclassify-audit        # read-only genre audit
 uv run avior-move-transcoded --reclassify-apply        # dry run from saved approvals
 uv run avior-move-transcoded --reclassify-apply --apply
 uv run avior-move-transcoded --reclassify-undo
+uv run avior-move-transcoded --reclassify-retry 138   # retry failed sets from one run
 ```
 
 Other flags: `--merge-only NAMES` (restrict a merge run to specific groups),
@@ -454,6 +455,14 @@ Other flags: `--merge-only NAMES` (restrict a merge run to specific groups),
 `--merge-overrides PATH`, `--collapse-skips PATH`, `--config PATH`,
 `--reclassify-only NAMES` (limit the audit to comma-separated directory labels,
 e.g. `KrimiHD/SOKO,SerienHD/Babylon`).
+
+A reclassify apply moves a video and all of its existing siblings as one set:
+if any source is missing, any destination is occupied or a move fails, nothing
+is moved and already moved siblings are rolled back. Each apply run writes
+`/state/reclassify_errors_run_<id>_<datetime>.log` with a run-id/datetime header
+and a `retry=<source>|<target>` line per failed set. The Audit page lists these
+logs and can start a `reclassify_retry` job; CLI equivalent is
+`--reclassify-retry <run-id> [--apply]`.
 
 `--reclassify-audit` checks existing directories in KrimiHD, SerienHD and
 DokHD against file names, EPG data and the configured `LLM_CHAT_*` model. It

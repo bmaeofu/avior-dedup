@@ -22,11 +22,11 @@ class ApplyApprovalTests(unittest.TestCase):
             media_root=str(self.root),
             organize_dirs=["KrimiHD", "SerienHD", "DokHD"],
         )
-        self.source_dir = self.root / "KrimiHD" / "Der Fall"
+        self.source_dir = self.root / "tv" / "KrimiHD" / "Der Fall"
         self.source_dir.mkdir(parents=True)
         (self.source_dir / "film.mkv").write_text("video", encoding="utf-8")
         (self.source_dir / "film.txt").write_text("Title=Film", encoding="utf-8")
-        (self.root / "SerienHD").mkdir()
+        (self.root / "tv" / "SerienHD").mkdir()
         self.row = {
             "id": "abc123",
             "directory": "KrimiHD/Der Fall",
@@ -71,7 +71,7 @@ class ApplyApprovalTests(unittest.TestCase):
         self.approve()
         reclassify.build_approved_plan(self.cfg, self.state, self.log)
         summary = reclassify.apply_approved_plan(self.cfg, self.state, self.log, apply=True)
-        target = self.root / "SerienHD" / "Der Fall"
+        target = self.root / "tv" / "SerienHD" / "Der Fall"
         self.assertEqual(summary["moved"], 1)
         self.assertFalse(self.source_dir.exists())
         self.assertTrue((target / "film.mkv").exists())
@@ -86,7 +86,7 @@ class ApplyApprovalTests(unittest.TestCase):
         self.assertFalse(target.exists())
 
     def test_conflict_leaves_source_untouched(self) -> None:
-        target = self.root / "SerienHD" / "Der Fall"
+        target = self.root / "tv" / "SerienHD" / "Der Fall"
         target.mkdir()
         (target / "film.mkv").write_text("other", encoding="utf-8")
         self.approve()
@@ -108,6 +108,68 @@ class ApplyApprovalTests(unittest.TestCase):
         self.assertEqual(summary["planned"], 0)
         self.assertTrue(Path(outside).exists())
         self.assertTrue(any("outside media root" in line for line in self.lines))
+
+    def _file_row(self) -> dict:
+        return dict(
+            self.row,
+            id="file123",
+            scope="file",
+            directory="KrimiHD/Der Fall/film",
+            source_path=str(self.source_dir / "film.mkv"),
+        )
+
+    def test_file_set_moves_all_siblings_and_writes_run_error_log(self) -> None:
+        row = self._file_row()
+        with open(self.state / reclassify.REPORT_FILE, "w", encoding="utf-8") as fh:
+            json.dump(dict(self.report, rows=[row]), fh)
+        self.approve(row)
+        reclassify.build_approved_plan(self.cfg, self.state, self.log)
+        summary = reclassify.apply_approved_plan(
+            self.cfg, self.state, self.log, apply=True, run_id="4711")
+        target = self.root / "tv" / "SerienHD" / "Der Fall"
+        self.assertEqual(summary["moved"], 1)
+        self.assertEqual(summary["files_moved"], 2)
+        self.assertTrue((target / "film.mkv").exists())
+        self.assertTrue((target / "film.txt").exists())
+        log_path = Path(summary["error_log"])
+        self.assertTrue(log_path.exists())
+        log_text = log_path.read_text(encoding="utf-8")
+        self.assertIn("run_id=4711", log_text)
+        self.assertIn("datetime=", log_text)
+        self.assertIn("files_moved=2", log_text)
+
+        self.lines.clear()
+        restored = reclassify.undo_approved_plan(self.state, self.log)
+        self.assertEqual(restored["restored"], 1)
+        self.assertTrue((self.source_dir / "film.mkv").exists())
+        self.assertTrue((self.source_dir / "film.txt").exists())
+
+    def test_conflicting_sibling_is_logged_with_retry_line_and_nothing_moves(self) -> None:
+        target = self.root / "tv" / "SerienHD" / "Der Fall"
+        target.mkdir()
+        (target / "film.txt").write_text("occupied", encoding="utf-8")
+        row = self._file_row()
+        with open(self.state / reclassify.REPORT_FILE, "w", encoding="utf-8") as fh:
+            json.dump(dict(self.report, rows=[row]), fh)
+        self.approve(row)
+        reclassify.build_approved_plan(self.cfg, self.state, self.log)
+        summary = reclassify.apply_approved_plan(
+            self.cfg, self.state, self.log, apply=True, run_id="4712")
+        self.assertEqual(summary["moved"], 0)
+        self.assertEqual(summary["sets_failed"], 1)
+        self.assertEqual(summary["conflicts"], 1)
+        self.assertTrue((self.source_dir / "film.mkv").exists())
+        text = Path(summary["error_log"]).read_text(encoding="utf-8")
+        self.assertIn("run_id=4712", text)
+        self.assertIn(f"retry={self.source_dir / 'film.mkv'}|{target}", text)
+
+        (target / "film.txt").unlink()
+        self.lines.clear()
+        retry = reclassify.apply_retry_plan(
+            self.cfg, self.state, self.log, run_id="4712", apply=True)
+        self.assertEqual(retry["moved"], 1)
+        self.assertTrue((target / "film.mkv").exists())
+        self.assertTrue((target / "film.txt").exists())
 
     def test_stale_approval_is_rejected(self) -> None:
         self.approve()

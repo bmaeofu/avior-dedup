@@ -11,6 +11,7 @@ from __future__ import annotations
 import os
 import shutil
 import uuid
+from dataclasses import dataclass
 from typing import Callable
 
 from avior_dedup.permissions import copy_dir_permissions
@@ -202,3 +203,97 @@ def move_set(
             errors += 1
 
     return moved, conflicts, errors
+
+
+@dataclass(frozen=True)
+class AtomicMoveResult:
+    """Outcome of an all-or-nothing sibling-set move."""
+
+    ok: bool
+    conflicts: int = 0
+    errors: int = 0
+    files_moved: int = 0
+    files_rolled_back: int = 0
+    reasons: tuple[str, ...] = ()
+
+
+def move_set_atomic(
+    video_path: str,
+    dst_dir: str,
+    dry_run: bool,
+    log: Callable[[str], None],
+    directory_file_index: dict[str, dict[str, str]] | None = None,
+) -> AtomicMoveResult:
+    """Move a video and every sibling, or move nothing at all.
+
+    Preflight checks every source and destination. If any file fails during
+    the move, already moved files are rolled back to their original directory.
+    A set counts as successful only when every file arrived.
+    """
+    names = find_related_files(video_path, directory_file_index)
+    source_dir = os.path.dirname(video_path) or "."
+    sources = [os.path.join(source_dir, name) for name in names]
+    reasons: list[str] = []
+    conflicts = 0
+    errors = 0
+
+    if not os.path.isfile(video_path):
+        errors += 1
+        reasons.append(f"video missing: {video_path}")
+    for source in sources:
+        if not os.path.isfile(source):
+            errors += 1
+            reasons.append(f"source missing: {source}")
+            continue
+        destination = os.path.join(dst_dir, os.path.basename(source))
+        if os.path.lexists(destination):
+            conflicts += 1
+            reasons.append(f"destination exists: {destination}")
+
+    if reasons:
+        log(f"RECLASSIFY SET ABORTED: {video_path} -> {dst_dir}: "
+            + "; ".join(reasons))
+        return AtomicMoveResult(False, conflicts, errors, 0, 0, tuple(reasons))
+
+    if dry_run:
+        for source in sources:
+            log(f"WOULD MOVE: {source} -> "
+                f"{os.path.join(dst_dir, os.path.basename(source))}")
+        return AtomicMoveResult(True, 0, 0, len(sources), 0)
+
+    created_dir = not os.path.isdir(dst_dir)
+    if created_dir:
+        try:
+            os.makedirs(dst_dir, exist_ok=True)
+            copy_dir_permissions(os.path.dirname(video_path) or ".", dst_dir)
+        except OSError as exc:
+            log(f"RECLASSIFY SET ERROR: cannot create {dst_dir}: {exc}")
+            return AtomicMoveResult(False, 0, 1, 0, 0, (str(exc),))
+
+    moved: list[tuple[str, str]] = []
+    for source in sources:
+        destination = os.path.join(dst_dir, os.path.basename(source))
+        ok, kind = safe_move_file(source, destination, log)
+        if ok:
+            moved.append((source, destination))
+            continue
+        errors += 1
+        reasons.append(f"{kind}: {source} -> {destination}")
+        rolled_back = 0
+        for original, current in reversed(moved):
+            restored, _ = safe_move_file(current, original, log)
+            if restored:
+                rolled_back += 1
+            else:
+                reasons.append(f"rollback failed: {current} -> {original}")
+        if created_dir:
+            try:
+                os.rmdir(dst_dir)
+            except OSError:
+                pass
+        log(f"RECLASSIFY SET ROLLBACK: {video_path} -> {dst_dir}: "
+            f"{rolled_back}/{len(moved)} file(s) restored")
+        return AtomicMoveResult(False, conflicts, errors, len(moved),
+                                rolled_back, tuple(reasons))
+
+    return AtomicMoveResult(True, 0, 0, len(moved), 0)

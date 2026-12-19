@@ -91,6 +91,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="restore the last --reclassify-apply using reclassify_undo.txt",
     )
     parser.add_argument(
+        "--reclassify-retry", default=None, metavar="RUN_ID",
+        help="re-run the retry lines from one run's reclassify error log "
+             "(combine with --apply; default dry-run)",
+    )
+    parser.add_argument(
         "--reclassify-only", default=None, metavar="NAMES",
         help="comma-separated directory labels to restrict --reclassify-audit to "
              "(e.g. 'KrimiHD/SOKO,SerienHD/Babylon')",
@@ -181,7 +186,7 @@ def main(argv: list[str] | None = None) -> int:
     log = make_logger(log_path)
     actions = (
         args.undo, args.reclassify_audit, args.reclassify_apply,
-        args.reclassify_undo, args.collapse_episode_dirs,
+        args.reclassify_undo, bool(args.reclassify_retry), args.collapse_episode_dirs,
         args.single_movie_dirs, args.merge_duplicates,
     )
     if sum(bool(action) for action in actions) > 1:
@@ -227,9 +232,26 @@ def main(argv: list[str] | None = None) -> int:
         log(f"NEUER VORGANG: reclassify-apply ({'apply' if args.apply else 'dry run'})")
         try:
             build_approved_plan(cfg, state_dir, log)
-            summary = apply_approved_plan(cfg, state_dir, log, apply=args.apply)
+            summary = apply_approved_plan(
+                cfg, state_dir, log, apply=args.apply,
+                run_id=os.getenv("AVIOR_DEDUP_RUN_ID"),
+            )
         except (OSError, ValueError) as exc:
             print(f"ERROR: reclassify apply failed: {exc}", file=sys.stderr)
+            return 1
+        return 1 if summary["errors"] > 0 else 0
+
+    if args.reclassify_retry:
+        from .reclassify import apply_retry_plan
+
+        log("")
+        log(f"NEUER VORGANG: reclassify-retry run={args.reclassify_retry} "
+            f"({'apply' if args.apply else 'dry run'})")
+        try:
+            summary = apply_retry_plan(
+                cfg, state_dir, log, args.reclassify_retry, apply=args.apply)
+        except (OSError, ValueError) as exc:
+            print(f"ERROR: reclassify retry failed: {exc}", file=sys.stderr)
             return 1
         return 1 if summary["errors"] > 0 else 0
 

@@ -6,7 +6,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from avior_dedup.move_transcoded.mover import find_related_files, move_set, safe_move_file, strip_to_stem
+from avior_dedup.move_transcoded.mover import (
+    find_related_files, move_set, move_set_atomic, safe_move_file, strip_to_stem,
+)
 
 
 class TestStripToStem(unittest.TestCase):
@@ -212,6 +214,53 @@ class TestSafeMoveFile(unittest.TestCase):
             self.assertFalse(os.path.exists(src))
             # no leftovers of the temporary copy
             self.assertEqual([n for n in os.listdir(tmp) if n.startswith("dest.mkv.partial-")], [])
+
+
+class TestAtomicMoveSet(unittest.TestCase):
+    def test_conflict_on_any_sibling_leaves_the_whole_set_untouched(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = os.path.join(tmp, "src")
+            dst = os.path.join(tmp, "dst")
+            os.makedirs(src)
+            os.makedirs(dst)
+            for name in ("A.mkv", "A.txt", "A.nfo"):
+                open(os.path.join(src, name), "w").close()
+            open(os.path.join(dst, "A.txt"), "w").close()
+            lines: list[str] = []
+            result = move_set_atomic(os.path.join(src, "A.mkv"), dst,
+                                     dry_run=False, log=lines.append)
+            self.assertFalse(result.ok)
+            self.assertEqual(result.conflicts, 1)
+            self.assertEqual(result.files_moved, 0)
+            self.assertEqual(sorted(os.listdir(src)), ["A.mkv", "A.nfo", "A.txt"])
+            self.assertTrue(any("SET ABORTED" in line for line in lines), lines)
+
+    def test_mid_move_failure_rolls_back_all_siblings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = os.path.join(tmp, "src")
+            dst = os.path.join(tmp, "dst")
+            os.makedirs(src)
+            for name in ("A.mkv", "A.txt"):
+                open(os.path.join(src, name), "w").close()
+            real_move = safe_move_file
+            lines: list[str] = []
+            calls = {"n": 0}
+
+            def fail_second(source, destination, log):
+                calls["n"] += 1
+                if calls["n"] == 2:
+                    return False, "error"
+                return real_move(source, destination, log)
+
+            with patch("avior_dedup.move_transcoded.mover.safe_move_file",
+                       side_effect=fail_second):
+                result = move_set_atomic(os.path.join(src, "A.mkv"), dst,
+                                         dry_run=False, log=lines.append)
+            self.assertFalse(result.ok)
+            self.assertEqual(result.files_rolled_back, 1)
+            self.assertEqual(sorted(os.listdir(src)), ["A.mkv", "A.txt"])
+            self.assertFalse(os.path.isdir(dst))
+            self.assertTrue(any("ROLLBACK" in line for line in lines), lines)
 
 
 if __name__ == "__main__":

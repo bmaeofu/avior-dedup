@@ -1,4 +1,5 @@
 import type {
+  ReclassifyErrorLog,
   ReclassifyReportResponse,
   MoveTranscodedConfig,
   MoveTranscodedJobRequest,
@@ -40,7 +41,12 @@ function jsonBody(body: unknown): RequestInit {
 export function useMoveTranscoded() {
   async function start(
     kind: string,
-    payload?: { only?: string | null; undo_file?: string | null; targets?: Record<string, string> | null },
+    payload?: {
+      only?: string | null
+      undo_file?: string | null
+      targets?: Record<string, string> | null
+      retry_run?: string | null
+    },
   ): Promise<string> {
     const req: MoveTranscodedJobRequest = { kind: kind as MoveTranscodedJobRequest['kind'], ...payload }
     const res = await fetch('/api/movetranscoded/jobs', { method: 'POST', ...jsonBody(req) })
@@ -97,6 +103,19 @@ export function useMoveTranscoded() {
     })
     const data = await readJson<{ rows: number }>(res)
     return data.rows
+  }
+
+  async function loadReclassifyErrorLogs(): Promise<ReclassifyErrorLog[]> {
+    const res = await fetch('/api/movetranscoded/reclassify-error-logs')
+    const data = await readJson<{ logs: ReclassifyErrorLog[] }>(res)
+    return data.logs
+  }
+
+  async function loadReclassifyErrorLog(name: string): Promise<string> {
+    const res = await fetch(
+      `/api/movetranscoded/reclassify-error-log?name=${encodeURIComponent(name)}`)
+    const data = await readJson<{ content: string }>(res)
+    return data.content
   }
 
   async function loadReclassifyUndo(): Promise<string[]> {
@@ -180,6 +199,8 @@ export function useMoveTranscoded() {
     savePlanFile,
     loadReclassifyReport,
     saveReclassifyApproval,
+    loadReclassifyErrorLogs,
+    loadReclassifyErrorLog,
     loadReclassifyUndo,
     loadUndoHistory,
     loadMergeReport,

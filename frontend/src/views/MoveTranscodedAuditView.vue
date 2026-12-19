@@ -2,7 +2,9 @@
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useMoveTranscoded } from '../composables/useMoveTranscoded'
-import type { MoveTranscodedKind, ReclassifyRow } from '../types'
+import type {
+  MoveTranscodedKind, ReclassifyErrorLog, ReclassifyRow,
+} from '../types'
 
 type SortKey = 'directory' | 'current' | 'target' | 'genre' | 'reason' | 'evidence'
 type SortState = { key: SortKey; desc: boolean }
@@ -21,6 +23,8 @@ const {
   start,
   loadReclassifyReport,
   saveReclassifyApproval,
+  loadReclassifyErrorLogs,
+  loadReclassifyErrorLog,
   loadReclassifyUndo,
 } = useMoveTranscoded()
 
@@ -34,6 +38,9 @@ const currentFilter = ref('')
 const targetFilter = ref('')
 const sorts = reactive<Record<string, SortState>>({})
 const undoFiles = ref<string[]>([])
+const errorLogs = ref<ReclassifyErrorLog[]>([])
+const openErrorLog = ref<ReclassifyErrorLog | null>(null)
+const errorLogContent = ref('')
 const busy = ref(false)
 const error = ref<string | null>(null)
 const message = ref<string | null>(null)
@@ -77,6 +84,7 @@ async function refresh() {
       if (!(row.id in selected)) selected[row.id] = data.approval.rows.some((item) => item.id === row.id)
     }
     undoFiles.value = await loadReclassifyUndo()
+    errorLogs.value = await loadReclassifyErrorLogs()
   } catch (e) {
     error.value = e instanceof Error
       ? `${e.message} — bitte zuerst einen Audit-Lauf starten.`
@@ -141,13 +149,30 @@ async function save() {
   }
 }
 
-async function run(kind: MoveTranscodedKind, label: string) {
+async function showErrorLog(entry: ReclassifyErrorLog) {
+  busy.value = true
+  error.value = null
+  try {
+    openErrorLog.value = entry
+    errorLogContent.value = await loadReclassifyErrorLog(entry.name)
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : 'Fehlerprotokoll konnte nicht geladen werden.'
+  } finally {
+    busy.value = false
+  }
+}
+
+async function run(
+  kind: MoveTranscodedKind,
+  label: string,
+  payload?: { retry_run?: string | null },
+) {
   if (!window.confirm(`Soll die Aktion „${label}“ tatsächlich ausgeführt werden?`)) return
   busy.value = true
   error.value = null
   message.value = null
   try {
-    const jobId = await start(kind)
+    const jobId = await start(kind, payload)
     message.value = `${label} gestartet`
     await router.push(`/movetranscoded/runs/${jobId}`)
   } catch (e) {
@@ -270,6 +295,39 @@ onMounted(() => { void refresh() })
         </v-sheet>
       </template>
 
+      <v-divider class="my-4" />
+      <div class="text-subtitle-1 mb-2">Fehlerprotokolle</div>
+      <div v-if="!errorLogs.length" class="text-caption text-medium-emphasis">
+        Keine Fehlerprotokolle vorhanden.
+      </div>
+      <v-table v-else density="compact" class="audit-table">
+        <thead>
+          <tr>
+            <th>Lauf</th>
+            <th>Datetime</th>
+            <th>Wiederholbar</th>
+            <th>Aktion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="entry in errorLogs" :key="entry.name">
+            <td>{{ entry.run_id }}</td>
+            <td>{{ entry.datetime }}</td>
+            <td>{{ entry.retries }}</td>
+            <td>
+              <v-btn size="small" variant="text" :disabled="busy"
+                     @click="showErrorLog(entry)">Anzeigen</v-btn>
+              <v-btn v-if="entry.retries" size="small" color="warning" variant="tonal"
+                     :disabled="busy"
+                     @click="run('reclassify_retry', `Fehler von Lauf ${entry.run_id} erneut ausführen`, { retry_run: entry.run_id })">
+                Erneut ausführen
+              </v-btn>
+            </td>
+          </tr>
+        </tbody>
+      </v-table>
+      <pre v-if="openErrorLog" class="error-log">{{ errorLogContent }}</pre>
+
       <div v-if="undoFiles.length" class="text-caption text-medium-emphasis">
         Undo-Dateien: <span v-for="file in undoFiles" :key="file" class="path-cell">{{ file }} </span>
       </div>
@@ -281,4 +339,12 @@ onMounted(() => { void refresh() })
 .audit-table td { vertical-align: top; }
 .audit-table th.sortable { cursor: pointer; user-select: none; }
 .path-cell { word-break: break-all; }
+.error-log {
+  max-height: 320px;
+  overflow: auto;
+  padding: 8px;
+  background: rgb(var(--v-theme-surface));
+  white-space: pre-wrap;
+  font-size: 12px;
+}
 </style>

@@ -152,6 +152,7 @@ export interface ScraperInfo {
 export type MoveTranscodedKind =
   | 'reclassify_audit'
   | 'reclassify_apply'
+  | 'reclassify_retry'
   | 'reclassify_undo'
   | 'scan'
   | 'apply'
@@ -168,6 +169,7 @@ export interface MoveTranscodedJobRequest {
   only?: string | null
   undo_file?: string | null
   targets?: Record<string, string> | null
+  retry_run?: string | null
 }
 
 export interface MoveTranscodedSingleMovieDir {
@@ -230,6 +232,13 @@ export interface ReclassifyReport {
   model: string
   counts: Record<string, number>
   rows: ReclassifyRow[]
+}
+
+export interface ReclassifyErrorLog {
+  name: string
+  run_id: string
+  datetime: string
+  retries: number
 }
 
 export interface ReclassifyApproval {

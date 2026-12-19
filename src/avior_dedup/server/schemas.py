@@ -124,6 +124,7 @@ class MoveTranscodedRequest(BaseModel):
     only: str | None = None
     undo_file: str | None = None
     targets: dict[str, str] | None = None
+    retry_run: str | None = None
 
 
 class ScraperRequest(BaseModel):

@@ -30,9 +30,10 @@ directly on shfs, not over SMB from Windows.
    sibling set) so single files can be approved.
 2. Three GUI areas: unambiguous directories, mixed files, review list.
    Bulk approval ("Alle freigeben") exists only for unambiguous directories.
-3. Two new job kinds: `reclassify_audit` and `reclassify_apply`.
-4. `reclassify_apply` builds its own plan and uses `apply_plan()` /
-   `safe_move_file()` with a separate undo file.
+3. Three job kinds: `reclassify_audit`, `reclassify_apply` and
+   `reclassify_retry`.
+4. `reclassify_apply` builds its own plan and moves each sibling set atomically
+   with a separate undo file.
 5. CLI apply is a dry run unless `--apply` is passed; the GUI button passes it
    after a confirmation dialog.
 
@@ -91,10 +92,12 @@ the GUI can warn when the report has changed since approval.
   `media_root` are logged and skipped, never guessed.
 - Because `apply_plan()` operates on a video's sibling set, `reclassify.py`
   implements its own apply for this plan: directory rows use a verified
-  `os.rename` of the whole directory (no overwrite, no cross-device copy),
-  file rows use `move_set()` / `safe_move_file()`. Both write
-  `<data_dir>/reclassify_undo.txt` with scope-tagged undo lines and a matching
-  `--reclassify-undo` reverses them.
+  `os.rename` of the whole directory (no overwrite, no cross-device copy);
+  file rows use `move_set_atomic()` — a preflight covers the video and every
+  existing sibling, and already moved files are rolled back if any move fails.
+  A set counts as moved only when all its files arrived. Both write
+  `<data_dir>/reclassify_undo.txt` with scope-tagged undo lines; undo also uses
+  `move_set_atomic()` and is reversed with `--reclassify-undo`.
 
 ## Safety rules
 
@@ -105,8 +108,14 @@ the GUI can warn when the report has changed since approval.
   rejected.
 - Bulk approval applies only to rows with `scope=directory` and
   `category=correction`; mixed and review rows are never bulk-approved.
-- `safe_move_file()`-based `apply_plan()` guarantees no overwrite; every
-  applied set is recorded in `reclassify_undo.txt`.
+- `safe_move_file()` guarantees no overwrite; every successful set is recorded
+  in `reclassify_undo.txt`. Failed sets are never recorded there.
+- Every apply run has a unique id (server history id via
+  `AVIOR_DEDUP_RUN_ID`, otherwise timestamp + PID). Errors go into
+  `/state/reclassify_errors_run_<id>_<datetime>.log` with a datetime and run-id
+  header, a reason per failed set, and a `# retry=<source>|<target>` line.
+  `--reclassify-retry <id>` re-runs exactly those lines; the GUI lists the logs
+  and offers "Erneut ausführen" as a `reclassify_retry` job.
 - One active module job at a time (existing 409 lock).
 
 ## Frontend
@@ -123,6 +132,8 @@ the GUI can warn when the report has changed since approval.
 - Buttons: "Audit starten", "Alle freigeben" and "Sichtbare markieren"
   (first table only — the latter respects the active filters),
   "Freigaben speichern", "Freigegebene Moves ausführen" (confirmation dialog).
+- Error-log list with run id, datetime and retry count; "Anzeigen" shows the
+  log, "Erneut ausführen" starts a retry job for that run.
 - Starting a job navigates to `/movetranscoded/runs/:id` for the existing live
   log; after apply, the audit page shows the run result and undo location.
 - `useMoveTranscoded.ts` gains report/approval/undo calls; `types.ts` gains

@@ -356,6 +356,48 @@ def test_reclassify_job_kinds_are_accepted(routes_env):
         assert routes._job_flags(kind, None, None) == flags
 
 
+def test_reclassify_error_log_endpoints_and_retry_job(routes_env):
+    from avior_dedup.move_transcoded import reclassify
+    from avior_dedup.server import movetranscoded_routes as routes
+
+    client, tmp_path, release, started, history, _config = routes_env
+    name = f"{reclassify.ERROR_LOG_PREFIX}77_20261219140000.log"
+    (tmp_path / name).write_text(
+        "# datetime=2026-12-19T14:00:00\n# run_id=77\n"
+        "# retry=/media/tv/KrimiHD/Foo/Film.mkv|/media/tv/SerienHD\n",
+        encoding="utf-8",
+    )
+
+    listed = client.get('/api/movetranscoded/reclassify-error-logs')
+    assert listed.status_code == 200
+    assert listed.json()['logs'][0]['run_id'] == '77'
+    assert listed.json()['logs'][0]['retries'] == 1
+
+    content = client.get('/api/movetranscoded/reclassify-error-log',
+                         params={'name': name})
+    assert content.status_code == 200
+    assert 'retry=/media/tv' in content.json()['content']
+    assert client.get('/api/movetranscoded/reclassify-error-log',
+                      params={'name': '../secret.log'}).status_code == 400
+
+    assert client.post('/api/movetranscoded/jobs',
+                       json={'kind': 'reclassify_retry'}).status_code == 400
+    assert client.post('/api/movetranscoded/jobs',
+                       json={'kind': 'reclassify_retry',
+                             'retry_run': '999'}).status_code == 404
+
+    response = client.post('/api/movetranscoded/jobs',
+                           json={'kind': 'reclassify_retry', 'retry_run': '77'})
+    assert response.status_code == 201, response.text
+    assert started.wait(5)
+    run_id = int(response.json()['job_id'])
+    release.set()
+    assert _wait_finished(history, run_id) == 'completed'
+    release.clear()
+    assert routes._job_flags('reclassify_retry', None, None, '77') == [
+        '--reclassify-retry', '77', '--apply']
+
+
 def test_scan_runs_the_real_cli_end_to_end(tmp_path, monkeypatch):
     media = tmp_path / "media"
     (media / "transcoded" / "HD720").mkdir(parents=True)
