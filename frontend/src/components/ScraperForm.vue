@@ -24,7 +24,7 @@ const NUMBER_FLAGS = [
   ['--exclude-failed', 'Fehlgeschlagene Dateien erneut versuchen nach (Tage)'],
   ['--runtime-upper-pct', 'Obergrenze Laufzeit (%)'],
   ['--runtime-lower-pct-short', 'Aufnahme ≤ 15 min: Kandidat darf bis zu {value} % kürzer sein'],
-  ['--runtime-lower-pct-mid', 'Aufnahme 15–60 min: Kandidat darf bis zu {value} % kürzer sein'],
+  ['--runtime-lower-pct-mid', 'Aufnahme > 15 bis 60 min: Kandidat darf bis zu {value} % kürzer sein'],
   ['--runtime-lower-pct-long', 'Aufnahme > 60 min: Kandidat darf bis zu {value} % kürzer sein'],
   ['--low-score-threshold', 'Schwellwert für niedrige Bewertung'],
 ] as const
