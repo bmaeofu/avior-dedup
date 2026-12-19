@@ -71,9 +71,18 @@ class ReclassifyTests(unittest.TestCase):
             only=only,
         )
 
+    def test_scans_genre_roots_below_media_root_tv(self) -> None:
+        write_recording(self.root / "tv" / "KrimiHD" / "SOKO", "Folge 1",
+                        "Info=Krimiserie 2020")
+        summary = self.audit({normalize_name("KrimiHD/SOKO/Folge 1"): "dok"})
+        self.assertEqual(summary["scanned"], 1)
+        with open(self.state / "reclassify_report.json", encoding="utf-8") as fh:
+            report = json.load(fh)
+        self.assertEqual(report["rows"][0]["directory"], "KrimiHD/SOKO")
+
     def test_strict_krimi_in_serien_root_is_a_correction(self) -> None:
         base = write_recording(
-            self.root / "SerienHD" / "SOKO", "SOKO - Folge 1",
+            self.root / "tv" / "SerienHD" / "SOKO", "SOKO - Folge 1",
             "Title=SOKO Leipzig\nInfo=Krimiserie Deutschland 2020\n"
             "Description=Die Ermittler klären einen Mord.",
         )
@@ -88,14 +97,14 @@ class ReclassifyTests(unittest.TestCase):
         self.assertTrue(base.with_suffix(".mkv").exists())
 
     def test_llm_only_verdict_stays_in_review_until_a_second_signal_agrees(self) -> None:
-        write_recording(self.root / "KrimiHD" / "Rätsel", "Folge 1",
+        write_recording(self.root / "tv" / "KrimiHD" / "Rätsel", "Folge 1",
                         "Title=Unklar\nInfo=Unbekannt 2020\nDescription=Etwas passiert.")
         self.audit({normalize_name("KrimiHD/Rätsel/Folge 1"): "dok"})
         with open(self.state / "reclassify_report.csv", encoding="utf-8") as fh:
             rows = list(csv.DictReader(fh))
         self.assertEqual(rows[0]["category"], "review")
 
-        write_recording(self.root / "KrimiHD" / "Wald", "Folge 1",
+        write_recording(self.root / "tv" / "KrimiHD" / "Wald", "Folge 1",
                         "Title=Wald\nInfo=Dokumentation Deutschland 2020\n"
                         "Description=Eine Dokumentation über den Wald.")
         self.audit({normalize_name("KrimiHD/Wald/Folge 1"): "dok"})
@@ -106,9 +115,9 @@ class ReclassifyTests(unittest.TestCase):
         self.assertEqual(by_dir["KrimiHD/Rätsel"]["category"], "review")
 
     def test_conflicting_samples_are_marked_mixed(self) -> None:
-        write_recording(self.root / "DokHD" / "Gemischt", "Teil 1",
+        write_recording(self.root / "tv" / "DokHD" / "Gemischt", "Teil 1",
                         "Title=A\nInfo=Dokumentation 2020")
-        write_recording(self.root / "DokHD" / "Gemischt", "Teil 2",
+        write_recording(self.root / "tv" / "DokHD" / "Gemischt", "Teil 2",
                         "Title=B\nInfo=Spielfilm 2020")
         self.audit({
             normalize_name("DokHD/Gemischt/Teil 1"): "dok",
@@ -128,7 +137,7 @@ class ReclassifyTests(unittest.TestCase):
         self.assertEqual(len(report["rows"]), 2)
 
     def test_unknown_verdict_is_reported_for_review(self) -> None:
-        write_recording(self.root / "SerienHD" / "Unklar", "Folge 1",
+        write_recording(self.root / "tv" / "SerienHD" / "Unklar", "Folge 1",
                         "Info=Unbekannt 2020")
         summary = self.audit({normalize_name("SerienHD/Unklar/Folge 1"): "unknown"})
         with open(self.state / "reclassify_report.csv", encoding="utf-8") as fh:
@@ -138,7 +147,7 @@ class ReclassifyTests(unittest.TestCase):
         self.assertEqual(summary["review"], 1)
 
     def test_feature_film_gets_the_source_directory_as_target(self) -> None:
-        write_recording(self.root / "DokHD" / "Film", "Der Film",
+        write_recording(self.root / "tv" / "DokHD" / "Film", "Der Film",
                         "Title=Der Film\nInfo=Spielfilm Frankreich 2005\n"
                         "Description=Ein Spielfilm aus Frankreich.")
         self.audit({normalize_name("DokHD/Film/Der Film"): "filme"})
@@ -148,7 +157,7 @@ class ReclassifyTests(unittest.TestCase):
         self.assertEqual(rows[0]["category"], "correction")
 
     def test_report_markdown_and_summary_are_written(self) -> None:
-        write_recording(self.root / "SerienHD" / "SOKO", "Folge 1",
+        write_recording(self.root / "tv" / "SerienHD" / "SOKO", "Folge 1",
                         "Info=Krimiserie 2020")
         summary = self.audit({normalize_name("SerienHD/SOKO/Folge 1"): "krimi"})
         report = (self.state / "reclassify_report.md").read_text(encoding="utf-8")
@@ -159,9 +168,9 @@ class ReclassifyTests(unittest.TestCase):
         self.assertIn("RECLASSIFY AUDIT SUMMARY", " ".join(self.lines))
 
     def test_only_filters_directories_for_calibration(self) -> None:
-        write_recording(self.root / "SerienHD" / "SOKO", "Folge 1",
+        write_recording(self.root / "tv" / "SerienHD" / "SOKO", "Folge 1",
                         "Info=Krimiserie 2020")
-        write_recording(self.root / "SerienHD" / "Babylon", "Folge 1",
+        write_recording(self.root / "tv" / "SerienHD" / "Babylon", "Folge 1",
                         "Info=Dokumentation 2020")
         mapping = {
             normalize_name("SerienHD/SOKO/Folge 1"): "krimi",
@@ -174,7 +183,7 @@ class ReclassifyTests(unittest.TestCase):
         self.assertEqual([row["directory"] for row in rows], ["SerienHD/Babylon"])
 
     def test_aborted_run_is_reported_as_failed(self) -> None:
-        write_recording(self.root / "SerienHD" / "SOKO", "Folge 1",
+        write_recording(self.root / "tv" / "SerienHD" / "SOKO", "Folge 1",
                         "Info=Krimiserie 2020")
         summary = self.audit(
             {normalize_name("SerienHD/SOKO/Folge 1"): "krimi"},

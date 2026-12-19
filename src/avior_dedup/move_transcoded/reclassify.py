@@ -219,8 +219,11 @@ def _scan(cfg: Config, media_root: str, roots: Sequence[str],
     """Directory label -> representative samples, hidden dirs excluded."""
     result: dict[str, list[Sample]] = {}
     prefixes = [name.strip().casefold() for name in only if name.strip()] if only else []
+    # The genre roots live under <media_root>/tv (see Config.tv_dir), not
+    # directly under media_root.
+    tv_root = os.path.join(media_root, "tv")
     for root in roots:
-        top = os.path.join(media_root, root)
+        top = os.path.join(tv_root, root)
         for dirpath, dirnames, filenames in os.walk(top):
             dirnames[:] = [name for name in dirnames if not name.startswith(".")]
             if prefixes and os.path.normpath(dirpath) == os.path.normpath(top):
@@ -228,7 +231,7 @@ def _scan(cfg: Config, media_root: str, roots: Sequence[str],
                     name for name in dirnames
                     if any(f"{root}/{name}".casefold().startswith(p) for p in prefixes)
                 ]
-            label = os.path.relpath(dirpath, media_root).replace(os.sep, "/")
+            label = os.path.relpath(dirpath, tv_root).replace(os.sep, "/")
             samples = _sample_dir(dirpath, label, cfg)
             if samples:
                 result[label] = samples
@@ -422,7 +425,7 @@ def run_audit(
     roots = list(roots if roots is not None else cfg.organize_dirs)
     stats: dict[str, int] = {"failed_chunks": 0, "aborted": 0}
 
-    log(f"RECLASSIFY AUDIT: roots={roots} media_root={media_root} "
+    log(f"RECLASSIFY AUDIT: roots={roots} tv_root={os.path.join(media_root, 'tv')} "
         f"model={settings.model or '(not configured)'} "
         "fallback=LLM_CHAT_PAID_* on quota")
     samples_by_dir = _scan(cfg, media_root, roots, only)
@@ -456,7 +459,7 @@ def run_audit(
     for label, samples in samples_by_dir.items():
         rows = _judge(label, label.split("/", 1)[0], samples, verdicts, cfg)
         if rows:
-            directory_path = os.path.join(media_root, *label.split("/"))
+            directory_path = os.path.join(media_root, "tv", *label.split("/"))
             summary.rows.extend(
                 replace(row, source_path=directory_path)
                 if row.scope == DIRECTORY and not row.source_path else row
