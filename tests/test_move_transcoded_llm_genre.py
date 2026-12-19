@@ -6,7 +6,7 @@ import json
 import os
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from avior_dedup.move_transcoded import llm_genre
 from avior_dedup.move_transcoded.config import Config
@@ -94,6 +94,32 @@ class SettingsTests(unittest.TestCase):
             paid = llm_genre.Settings.for_paid(env)
         self.assertEqual(paid.model, "cheap-go")
         self.assertEqual(paid.base_url, "https://opencode.ai/inference/go/openai/v1")
+
+    def test_catalog_request_identifies_the_client(self):
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = json.dumps(
+            GO_CATALOG).encode("utf-8")
+        with patch.object(llm_genre.urllib.request, "urlopen",
+                          return_value=response) as urlopen:
+            catalog = llm_genre._fetch_go_models()
+        self.assertEqual(catalog, GO_CATALOG)
+        request = urlopen.call_args.args[0]
+        self.assertEqual(request.get_header("User-agent"), llm_genre.USER_AGENT)
+
+    def test_go_chat_request_sends_user_agent_and_session(self):
+        settings = llm_genre.Settings.from_env({
+            **ENV,
+            "LLM_CHAT_BASE_URL": "https://opencode.ai/inference/go/openai/v1",
+            "LLM_CHAT_MODEL": "hy4-flash",
+            "LLM_CHAT_API_KEY": "paid-key",
+        })
+        answer = json.dumps({"choices": [{"message": {"content": "{}"}}]})
+        with patch.object(llm_genre, "_post_with_timeouts",
+                          return_value=(200, answer)) as post:
+            llm_genre._ask(settings, [{"role": "user", "content": "hi"}])
+        headers = post.call_args.args[2]
+        self.assertEqual(headers["User-Agent"], llm_genre.USER_AGENT)
+        self.assertEqual(headers["x-opencode-session"], llm_genre.GO_SESSION)
 
     def test_run_start_logs_the_selected_paid_model(self):
         lines: list[str] = []

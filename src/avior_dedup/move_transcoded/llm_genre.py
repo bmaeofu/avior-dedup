@@ -20,6 +20,7 @@ import socket
 import time
 import urllib.error
 import urllib.request
+import uuid
 from dataclasses import dataclass
 from typing import Any, Callable, Sequence
 
@@ -33,6 +34,8 @@ _SETTING_ENV_NAMES = (
     "RESULT_CHARS", "RPM", "CHUNK_SIZE", "TIMEOUT_SECONDS", "SLOW_TIMEOUT_SECONDS",
 )
 GO_MODELS_URL = "https://opencode.ai/inference/go/v1/models"
+USER_AGENT = "avior-dedup/0.1 (+move_transcoded)"
+GO_SESSION = os.getenv("AVIOR_DEDUP_RUN_ID") or str(uuid.uuid4())
 # Used only when the live catalog is unreachable. The current best value there
 # is hy4-flash: a Go chat model with a high allowance and low token prices.
 _PAID_DEFAULTS = {
@@ -101,7 +104,9 @@ class Verdict:
 def _fetch_go_models(timeout: float = 10.0) -> dict[str, Any] | None:
     """Fetch OpenCode Go's public model catalog; None means 'use defaults'."""
     try:
-        with urllib.request.urlopen(GO_MODELS_URL, timeout=timeout) as response:
+        request = urllib.request.Request(
+            GO_MODELS_URL, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(request, timeout=timeout) as response:
             data = json.loads(response.read().decode("utf-8", "replace"))
     except (OSError, ValueError):
         return None
@@ -374,7 +379,8 @@ def _http_post(url: str, payload: dict[str, Any], headers: dict[str, str],
     data = json.dumps(payload).encode("utf-8")
     request = urllib.request.Request(
         url, data=data, method="POST",
-        headers={"Content-Type": "application/json", **headers},
+        headers={"Content-Type": "application/json",
+                 "User-Agent": USER_AGENT, **headers},
     )
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
@@ -417,6 +423,11 @@ QUOTA_HINTS = ("quota", "billing", "rate-limits")
 def _ask(settings: Settings, messages: Sequence[dict[str, str]]) -> str:
     """One chat turn; returns the assistant text (or raises)."""
     headers = {"Authorization": f"Bearer {settings.api_key}"} if settings.api_key else {}
+    headers["User-Agent"] = USER_AGENT
+    if "/inference/go/" in _endpoint_base(settings):
+        # Go requires a stable session id per conversation for routing and
+        # prompt caching; the run id is stable for the whole CLI process.
+        headers["x-opencode-session"] = GO_SESSION
     if settings.api == "ollama":
         options: dict[str, Any] = {"temperature": 0}
         if settings.num_ctx:
