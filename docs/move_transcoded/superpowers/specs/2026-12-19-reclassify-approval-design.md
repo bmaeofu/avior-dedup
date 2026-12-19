@@ -92,13 +92,15 @@ the GUI can warn when the report has changed since approval.
   `<source_path>|<target_dir>` lines. Missing sources and paths outside
   `media_root` are logged and skipped, never guessed.
 - Because `apply_plan()` operates on a video's sibling set, `reclassify.py`
-  implements its own apply for this plan: directory rows use a verified
-  `os.rename` of the whole directory (no overwrite, no cross-device copy);
-  file rows use `move_set_atomic()` — a preflight covers the video and every
-  existing sibling, and already moved files are rolled back if any move fails.
-  A set counts as moved only when all its files arrived. Both write
-  `<data_dir>/reclassify_undo.txt` with scope-tagged undo lines; undo also uses
-  `move_set_atomic()` and is reversed with `--reclassify-undo`.
+  implements its own apply for this plan. Directory rows move the whole
+  directory with a no-overwrite `os.rename` when the target is absent. If the
+  target directory already exists, each sibling set is merged into it with
+  `move_set_atomic()`; a real filename conflict rolls back **all** sets of
+  that directory, so it is never left half-moved. File rows use
+  `move_set_atomic()` directly. A set counts as moved only when all its files
+  arrived. Both write `<data_dir>/reclassify_undo.txt` with scope-tagged undo
+  lines (merged directories get one file-scope line per episode); undo also
+  uses `move_set_atomic()` and is reversed with `--reclassify-undo`.
 
 ## Safety rules
 

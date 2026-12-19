@@ -490,8 +490,10 @@ approval file is shared across the three tables. Buttons start the audit or
 apply approved moves. Approvals
 are saved as `reclassify_approved.json` in `/state`; the apply job builds
 `reclassify_moveplan.txt` and moves only approved rows using the container's
-safe mover, recording `reclassify_undo.txt`. A changed report invalidates
-saved approvals. Design:
+safe mover, recording `reclassify_undo.txt`. When a target directory already
+exists, individual sibling sets are merged into it; a real filename conflict
+rolls back all sets of that directory. A changed report invalidates saved
+approvals. Design:
 `docs/move_transcoded/superpowers/specs/2026-12-19-reclassify-approval-design.md`.
 
 In the web UI, **Move Transcoded → New run** starts Scan/Apply/Undo (Undo takes

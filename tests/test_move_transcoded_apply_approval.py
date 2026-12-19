@@ -85,6 +85,51 @@ class ApplyApprovalTests(unittest.TestCase):
         self.assertTrue((self.source_dir / "film.txt").exists())
         self.assertFalse(target.exists())
 
+    def test_existing_target_directory_merges_different_episodes(self) -> None:
+        target = self.root / "tv" / "SerienHD" / "Der Fall"
+        target.mkdir()
+        (target / "other.mkv").write_text("other", encoding="utf-8")
+        (target / "other.txt").write_text("Title=Other", encoding="utf-8")
+        (self.source_dir / "ep2.mkv").write_text("video2", encoding="utf-8")
+        (self.source_dir / "ep2.txt").write_text("Title=Ep2", encoding="utf-8")
+        self.approve()
+        reclassify.build_approved_plan(self.cfg, self.state, self.log)
+        summary = reclassify.apply_approved_plan(
+            self.cfg, self.state, self.log, apply=True)
+        self.assertEqual(summary["sets_ok"], 1)
+        self.assertEqual(summary["conflicts"], 0)
+        for name in ("other.mkv", "film.mkv", "film.txt", "ep2.mkv", "ep2.txt"):
+            self.assertTrue((target / name).exists(), name)
+        self.assertTrue(any("RECLASSIFY MERGED DIR" in line for line in self.lines))
+
+        self.lines.clear()
+        restored = reclassify.undo_approved_plan(self.state, self.log)
+        self.assertEqual(restored["restored"], 2)
+        for name in ("film.mkv", "film.txt", "ep2.mkv", "ep2.txt"):
+            self.assertTrue((self.source_dir / name).exists(), name)
+        self.assertTrue((target / "other.mkv").exists())
+        self.assertFalse((target / "film.mkv").exists())
+        self.assertFalse((target / "ep2.mkv").exists())
+
+    def test_conflicting_episode_in_existing_target_rolls_back_whole_directory(self) -> None:
+        target = self.root / "tv" / "SerienHD" / "Der Fall"
+        target.mkdir()
+        (target / "other.mkv").write_text("other", encoding="utf-8")
+        (target / "film.mkv").write_text("existing", encoding="utf-8")
+        (self.source_dir / "ep2.mkv").write_text("video2", encoding="utf-8")
+        (self.source_dir / "ep2.txt").write_text("Title=Ep2", encoding="utf-8")
+        self.approve()
+        reclassify.build_approved_plan(self.cfg, self.state, self.log)
+        summary = reclassify.apply_approved_plan(
+            self.cfg, self.state, self.log, apply=True)
+        self.assertEqual(summary["sets_failed"], 1)
+        self.assertEqual(summary["files_moved"], 0)
+        self.assertTrue((self.source_dir / "film.mkv").exists())
+        self.assertTrue((self.source_dir / "ep2.mkv").exists())
+        self.assertFalse((target / "ep2.mkv").exists())
+        self.assertEqual((target / "film.mkv").read_text(encoding="utf-8"), "existing")
+        self.assertTrue(any("RECLASSIFY SET ROLLBACK" in line for line in self.lines))
+
     def test_conflict_leaves_source_untouched(self) -> None:
         target = self.root / "tv" / "SerienHD" / "Der Fall"
         target.mkdir()

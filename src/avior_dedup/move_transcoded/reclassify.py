@@ -724,6 +724,73 @@ def _write_error_log(path: Path, run_id: str, plan_path: str,
             fh.write(f"{RETRY_PREFIX}{source}|{target}\n")
 
 
+def _merge_directory(
+    source: str, destination: str, log: Callable[[str], None],
+) -> tuple[list[tuple[str, str]], int, int, int, int, tuple[str, ...]]:
+    """Merge one source directory into an existing target directory.
+
+    Every sibling set is atomic. If one set fails, all sets already moved for
+    this directory are rolled back so the directory is never left half-moved.
+    Returns ``(undo_entries, files_moved, files_rolled_back, conflicts,
+    errors, reasons)``.
+    """
+    videos: list[str] = []
+    for dirpath, dirnames, filenames in os.walk(source):
+        dirnames[:] = [name for name in dirnames if not name.startswith(".")]
+        videos.extend(
+            os.path.join(dirpath, name) for name in filenames
+            if os.path.splitext(name)[1].casefold() in VIDEO_SUFFIXES
+        )
+    videos.sort(key=lambda path: os.path.relpath(path, source).casefold())
+    if not videos:
+        return [], 0, 0, 0, 1, ("no video files in source directory",)
+
+    moved: list[tuple[str, str, str, int]] = []
+    conflicts = errors = rolled_back = 0
+    reasons: list[str] = []
+    for video in videos:
+        relative = os.path.relpath(os.path.dirname(video), source)
+        target_dir = os.path.normpath(
+            destination if relative in ("", ".", os.curdir)
+            else os.path.join(destination, relative))
+        result = move_set_atomic(video, target_dir, dry_run=False, log=log)
+        if result.ok:
+            moved.append((os.path.join(target_dir, os.path.basename(video)),
+                          os.path.dirname(video), target_dir,
+                          result.files_moved))
+            continue
+        conflicts += result.conflicts
+        errors += result.errors
+        reasons.extend(result.reasons)
+        for current, original_parent, _, _ in reversed(moved):
+            rollback = move_set_atomic(
+                current, original_parent, dry_run=False, log=log)
+            if rollback.ok:
+                rolled_back += rollback.files_moved
+                log(f"RECLASSIFY SET ROLLBACK: {current} -> {original_parent}")
+            else:
+                errors += rollback.errors
+                reasons.extend(f"rollback failed: {current}"
+                               for _ in rollback.reasons)
+        break
+
+    if reasons:
+        return [], 0, rolled_back, conflicts, errors, tuple(reasons)
+
+    # Only remove directories that became empty; never touch the genre root.
+    for dirpath, _, _ in os.walk(source, topdown=False):
+        try:
+            os.rmdir(dirpath)
+        except OSError:
+            pass
+    undo_entries = [
+        (os.path.join(target_dir, os.path.basename(video)), original_parent)
+        for video, original_parent, target_dir, _ in moved
+    ]
+    files_moved = sum(item[3] for item in moved)
+    return undo_entries, files_moved, 0, 0, 0, ()
+
+
 def _apply_entries(cfg: Config, data_dir: str | Path, plan_path: str,
                    entries: list[tuple[str, str]], log: Callable[[str], None],
                    apply: bool, run_id: str) -> dict[str, Any]:
@@ -761,6 +828,26 @@ def _apply_entries(cfg: Config, data_dir: str | Path, plan_path: str,
         if os.path.isdir(source):
             destination = os.path.join(target, os.path.basename(source))
             if os.path.lexists(destination):
+                if os.path.isdir(destination):
+                    (undo, files_moved, rolled_back, conflicts, errors,
+                     reasons) = _merge_directory(source, destination, log)
+                    if not reasons:
+                        summary["moved"] += 1
+                        summary["sets_ok"] += 1
+                        summary["files_moved"] += files_moved
+                        undo_lines.extend(
+                            f"{path}|{parent}|{FILE}"
+                            for path, parent in undo)
+                        log(f"RECLASSIFY MERGED DIR: {source} -> {destination} "
+                            f"({len(undo)} set(s), {files_moved} file(s))")
+                        continue
+                    summary["conflicts"] += conflicts
+                    summary["errors"] += errors
+                    summary["files_rolled_back"] += rolled_back
+                    summary["sets_failed"] += 1
+                    reason = "; ".join(reasons)
+                    failures.append((source, destination, reason))
+                    continue
                 reason = "destination exists"
                 log(f"CONFLICT: {source} -> {destination} ({reason})")
                 summary["conflicts"] += 1
