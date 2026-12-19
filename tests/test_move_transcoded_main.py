@@ -125,6 +125,64 @@ class TestParser(unittest.TestCase):
         with self.assertRaises(SystemExit):
             build_parser().parse_args(["--dry-run", "--apply"])
 
+    def test_audit_with_failed_chunk_and_report_is_success_with_warning(self):
+        import contextlib
+        from unittest.mock import patch
+
+        from avior_dedup.move_transcoded import reclassify
+        from avior_dedup.move_transcoded.cli import main
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            state = root / "state"
+            state.mkdir()
+            config = root / "c.yaml"
+            config.write_text(
+                f"media_root: '{root.as_posix()}'\n"
+                f"log_file: '{state.as_posix()}/transfer.log'\n",
+                encoding="utf-8",
+            )
+            (state / reclassify.REPORT_FILE).write_text('{"rows": []}', encoding="utf-8")
+            summary = {"scanned": 1, "failed_chunks": 1, "aborted": 0, "unresolved": 1}
+            with patch.object(reclassify, "run_audit", return_value=summary), \
+                    patch("avior_dedup.move_transcoded.cli.module_data_dir",
+                          return_value=root):
+                with contextlib.redirect_stdout(io.StringIO()), \
+                        contextlib.redirect_stderr(io.StringIO()):
+                    code = main(["--config", str(config), "--reclassify-audit"])
+            log_text = (state / "transfer.log").read_text(encoding="utf-8")
+
+        self.assertEqual(code, 0)
+        self.assertIn("RECLASSIFY AUDIT: completed with warnings", log_text)
+
+    def test_audit_quota_abort_still_fails(self):
+        import contextlib
+        from unittest.mock import patch
+
+        from avior_dedup.move_transcoded import reclassify
+        from avior_dedup.move_transcoded.cli import main
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            state = root / "state"
+            state.mkdir()
+            config = root / "c.yaml"
+            config.write_text(
+                f"media_root: '{root.as_posix()}'\n"
+                f"log_file: '{state.as_posix()}/transfer.log'\n",
+                encoding="utf-8",
+            )
+            (state / reclassify.REPORT_FILE).write_text('{"rows": []}', encoding="utf-8")
+            summary = {"scanned": 1, "failed_chunks": 0, "aborted": 1}
+            with patch.object(reclassify, "run_audit", return_value=summary), \
+                    patch("avior_dedup.move_transcoded.cli.module_data_dir",
+                          return_value=root):
+                with contextlib.redirect_stdout(io.StringIO()), \
+                        contextlib.redirect_stderr(io.StringIO()):
+                    code = main(["--config", str(config), "--reclassify-audit"])
+
+        self.assertEqual(code, 1)
+
     def test_unwritable_log_path_fails_with_a_message(self):
         # a state dir that cannot be created (here: a FILE in the way) must not
         # end in a traceback on the first log line

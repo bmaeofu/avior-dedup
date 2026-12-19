@@ -463,8 +463,11 @@ cases in separate sections. LLM verdicts go into a separate
 `llm_genre_audit_cache.json`, so the production genre cache is untouched. The
 configured free model always runs first; on a quota stop the cheapest OpenCode
 Go model (`LLM_CHAT_PAID_*`) answers the remaining items into a separate
-`llm_genre_audit_cache_paid.json`. A re-run continues from both caches. The
-report also has a structured `reclassify_report.json` with stable row IDs. The
+`llm_genre_audit_cache_paid.json`. A re-run continues from both caches. A
+finished report with failed or rejected chunks is a successful job with
+`RECLASSIFY AUDIT: completed with warnings` in the log; a quota abort still
+fails so the next start resumes. The report also has a structured
+`reclassify_report.json` with stable row IDs. The
 design is in `docs/move_transcoded/superpowers/specs/2026-12-19-reclassify-audit-design.md`.
 
 Review and execution happen in the web UI under **Move Transcoded → Audit**:

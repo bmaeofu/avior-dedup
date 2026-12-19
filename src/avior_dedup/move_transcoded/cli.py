@@ -195,7 +195,7 @@ def main(argv: list[str] | None = None) -> int:
     log(version_label())
 
     if args.reclassify_audit:
-        from .reclassify import run_audit
+        from .reclassify import REPORT_FILE, run_audit
 
         log("")
         log("NEUER VORGANG: reclassify-audit (read-only)")
@@ -207,7 +207,18 @@ def main(argv: list[str] | None = None) -> int:
         except (OSError, ValueError) as exc:
             print(f"ERROR: reclassification audit failed: {exc}", file=sys.stderr)
             return 1
-        return 1 if summary.get("aborted") or summary.get("failed_chunks") else 0
+        report_path = state_dir / REPORT_FILE
+        if not report_path.exists():
+            print(f"ERROR: no audit report was written: {report_path}", file=sys.stderr)
+            return 1
+        if summary.get("aborted"):
+            # A quota stop needs a re-run; the partial report is not the result.
+            return 1
+        if summary.get("failed_chunks"):
+            log(f"RECLASSIFY AUDIT: completed with warnings — "
+                f"{summary['failed_chunks']} failed chunk(s), "
+                f"{summary.get('unresolved', '?')} unresolved; report: {report_path}")
+        return 0
 
     if args.reclassify_apply:
         from .reclassify import apply_approved_plan, build_approved_plan

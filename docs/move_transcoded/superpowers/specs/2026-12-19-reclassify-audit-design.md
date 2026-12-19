@@ -71,9 +71,10 @@ corrections for operator approval, never an automatic move.
   / `_store_cache`). The default cache stays `llm_genre_cache.json`; the audit
    uses `llm_genre_audit_cache.json` in `module_data_dir()` so generic recording
    names cannot pollute the production cache. Paid fallback verdicts are kept
-   in a separate `_paid.json` cache. `stats` receives `failed_chunks` and
-   `aborted` so a partial run can exit non-zero; a successful fallback clears
-   those flags.
+  in a separate `_paid.json` cache. `stats` receives `failed_chunks` and
+  `aborted`; a successful fallback clears those flags. When a report was
+  written, failed chunks are a warning and the job exits 0 ("completed with
+  warnings"); a quota abort still exits 1 because a re-run is required.
 - Reuse `movie_metadata.text_utils.read_text_raw` and
   `movie_metadata.metadata.epg_description` for sidecar parsing. No new parser.
 - Reuse `Config.organize_dirs`, `Config.genres` and `Config.source_dirs` for
