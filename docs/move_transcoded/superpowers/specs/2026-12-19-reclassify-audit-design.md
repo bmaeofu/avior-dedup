@@ -43,7 +43,10 @@ corrections for operator approval, never an automatic move.
 4. **Execution**: the container owns the `LLM_CHAT_*` credentials. The operator
    starts one `docker exec` run; the resulting report is read from the shared
    appdata directory. This machine has neither a container connection nor the
-   API key.
+   API key. The free model always runs first; after a quota stop or failed
+   chunk, the cheapest OpenCode Go subscription model from `LLM_CHAT_PAID_*`
+   answers the remaining items. The same fallback applies to normal genre
+   classification and the single-movie LLM review.
 5. **Targets**: all categories are proposed. `dok -> DokHD`,
    `krimi -> KrimiHD`, `serien -> SerienHD`, `musik -> MusikvideosHD`,
    `unterhaltung -> Unterhaltung, Kabarret & Comedy`, and `filme ->` back to
@@ -66,9 +69,11 @@ corrections for operator approval, never an automatic move.
 - `src/avior_dedup/move_transcoded/llm_genre.py`: add optional `cache_name`
   and `stats` parameters to `suggest_genres` (and `cache_name` to `_load_cache`
   / `_store_cache`). The default cache stays `llm_genre_cache.json`; the audit
-  uses `llm_genre_audit_cache.json` in `module_data_dir()` so generic recording
-  names cannot pollute the production cache. `stats` receives `failed_chunks`
-  and `aborted` so a partial run can exit non-zero.
+   uses `llm_genre_audit_cache.json` in `module_data_dir()` so generic recording
+   names cannot pollute the production cache. Paid fallback verdicts are kept
+   in a separate `_paid.json` cache. `stats` receives `failed_chunks` and
+   `aborted` so a partial run can exit non-zero; a successful fallback clears
+   those flags.
 - Reuse `movie_metadata.text_utils.read_text_raw` and
   `movie_metadata.metadata.epg_description` for sidecar parsing. No new parser.
 - Reuse `Config.organize_dirs`, `Config.genres` and `Config.source_dirs` for

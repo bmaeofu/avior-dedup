@@ -359,7 +359,8 @@ def run_audit(
     stats: dict[str, int] = {"failed_chunks": 0, "aborted": 0}
 
     log(f"RECLASSIFY AUDIT: roots={roots} media_root={media_root} "
-        f"model={settings.model or '(not configured)'}")
+        f"model={settings.model or '(not configured)'} "
+        "fallback=LLM_CHAT_PAID_* on quota")
     samples_by_dir = _scan(cfg, media_root, roots, only)
     if only:
         names = [name.strip().casefold() for name in only if name.strip()]

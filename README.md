@@ -457,9 +457,11 @@ DokHD against file names, EPG data and the configured `LLM_CHAT_*` model. It
 never moves anything: it writes `reclassify_report.md` and
 `reclassify_report.csv` to `/state`, with confident mismatches and uncertain
 cases in separate sections. LLM verdicts go into a separate
-`llm_genre_audit_cache.json`, so the production genre cache is untouched. A
-quota stop keeps the verdicts already collected; a re-run continues. The design
-is in `docs/move_transcoded/superpowers/specs/2026-12-19-reclassify-audit-design.md`.
+`llm_genre_audit_cache.json`, so the production genre cache is untouched. The
+configured free model always runs first; on a quota stop the cheapest OpenCode
+Go model (`LLM_CHAT_PAID_*`) answers the remaining items into a separate
+`llm_genre_audit_cache_paid.json`. A re-run continues from both caches. The
+design is in `docs/move_transcoded/superpowers/specs/2026-12-19-reclassify-audit-design.md`.
 
 In the web UI, **Move Transcoded → New run** starts Scan/Apply/Undo (Undo takes
 an optional archive file), **Runs** lists every run with live output, **Plan**
@@ -796,6 +798,11 @@ docker compose up -d
 | `LLM_CHAT_TIMEOUT_SECONDS`, `LLM_CHAT_SLOW_TIMEOUT_SECONDS`, `LLM_CHAT_RESULT_CHARS` | `15`, `45`, `4000` | First attempt, one retry for a slow model, and a length warning threshold (the answer is never cut — 40 items produce ~5-6k chars) |
 | `LLM_CHAT_RPM` | `15` | Requests per minute the host allows (Gemini free tier); the scan paces the chunks accordingly. `0` disables pacing |
 | `LLM_CHAT_CHUNK_SIZE` | `20` | Recordings per request; `40` halves the request count (and the daily quota use) at the cost of a larger prompt |
+| `LLM_CHAT_PAID_API_KEY` | – | Key of an OpenCode Go subscription; **without it no paid fallback is used** |
+| `LLM_CHAT_PAID_BASE_URL` | `https://opencode.ai/inference/openai/v1` | OpenAI-compatible Console inference endpoint |
+| `LLM_CHAT_PAID_MODEL` | `deepseek-v4.1-flash-fast` | Cheapest Go model that speaks Chat Completions; override only deliberately |
+| `LLM_CHAT_PAID_API`, `LLM_CHAT_PAID_NUM_CTX`, `LLM_CHAT_PAID_REASONING_EFFORT`, `LLM_CHAT_PAID_RESULT_CHARS` | `openai`, – | API style and per-request overrides for the paid host |
+| `LLM_CHAT_PAID_RPM`, `LLM_CHAT_PAID_CHUNK_SIZE`, `LLM_CHAT_PAID_TIMEOUT_SECONDS`, `LLM_CHAT_PAID_SLOW_TIMEOUT_SECONDS` | `15`, `20`, `15`, `45` | Pacing/timeout for the paid host; empty values keep those defaults |
 
 Build-time only, set in the Komodo build configuration rather than the stack
 environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.2`, shown

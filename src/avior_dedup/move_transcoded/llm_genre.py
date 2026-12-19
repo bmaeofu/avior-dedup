@@ -28,6 +28,17 @@ from .series import normalize_name
 
 CACHE_NAME = "llm_genre_cache.json"
 UNKNOWN = "unknown"
+_SETTING_ENV_NAMES = (
+    "API", "BASE_URL", "MODEL", "API_KEY", "NUM_CTX", "REASONING_EFFORT",
+    "RESULT_CHARS", "RPM", "CHUNK_SIZE", "TIMEOUT_SECONDS", "SLOW_TIMEOUT_SECONDS",
+)
+# Cheapest Go subscription model that speaks OpenAI Chat Completions. A paid
+# key is required, so the fallback stays off until one is configured.
+_PAID_DEFAULTS = {
+    "API": "openai",
+    "BASE_URL": "https://opencode.ai/inference/openai/v1",
+    "MODEL": "deepseek-v4.1-flash-fast",
+}
 
 # What each genre means for the model. Only genres that may actually be planned
 # are offered (excluded genres such as films are handled manually after
@@ -111,11 +122,37 @@ class Settings:
         return bool(self.base_url.strip() and self.model.strip())
 
     @classmethod
-    def from_env(cls, env: dict[str, str] | None = None) -> "Settings":
+    def for_paid(cls, env: dict[str, str] | None = None) -> "Settings":
+        """OpenCode Go fallback settings from ``LLM_CHAT_PAID_*``.
+
+        Only pacing/timeouts inherit from ``LLM_CHAT_*``; endpoint, model and
+        key come from the paid variables (or the cheapest Go default). A free
+        key is never reused for the paid endpoint.
+        """
+        source = os.environ if env is None else env
+        merged = dict(source)
+        for name in ("API", "BASE_URL", "MODEL", "API_KEY"):
+            merged.pop(f"LLM_CHAT_{name}", None)
+        for name in _SETTING_ENV_NAMES:
+            value = (source.get(f"LLM_CHAT_PAID_{name}") or "").strip()
+            if value:
+                merged[f"LLM_CHAT_{name}"] = value
+        for name, default in _PAID_DEFAULTS.items():
+            if not (merged.get(f"LLM_CHAT_{name}") or "").strip():
+                merged[f"LLM_CHAT_{name}"] = default
+        return cls.from_env(merged)
+
+    def fallback_ready(self) -> bool:
+        """A paid fallback needs its own key; Go rejects unauthenticated calls."""
+        return self.enabled() and bool(self.api_key.strip())
+
+    @classmethod
+    def from_env(cls, env: dict[str, str] | None = None,
+                 prefix: str = "LLM_CHAT_") -> "Settings":
         source = os.environ if env is None else env
 
         def text(name: str) -> str:
-            return (source.get(f"LLM_CHAT_{name}") or "").strip()
+            return (source.get(f"{prefix}{name}") or "").strip()
 
         def number(name: str, default: float) -> float:
             raw = text(name)
@@ -144,6 +181,25 @@ class Settings:
             rpm=int(number("RPM", 15)),
             chunk_size=max(1, min(50, int(number("CHUNK_SIZE", 20)))),
         )
+
+
+def fallback_settings(settings: Settings,
+                      env: dict[str, str] | None = None) -> Settings | None:
+    """Cheapest configured paid model when it differs from the current model."""
+    paid = Settings.for_paid(env)
+    if paid.fallback_ready() and paid.model != settings.model:
+        return paid
+    return None
+
+
+def aborted_seen(stats: dict[str, int] | None) -> bool:
+    """Whether a previous chunk hit a quota abort."""
+    return bool(stats and stats.get("aborted"))
+
+
+def _fallback_cache_name(name: str) -> str:
+    """Keep the free and paid verdicts in separate cache files."""
+    return name[:-5] + "_paid.json" if name.endswith(".json") else name + "_paid"
 
 
 def _cache_path(cache_name: str = CACHE_NAME) -> str:
@@ -396,6 +452,8 @@ def suggest_genres(
     settings: Settings | None = None,
     cache_name: str = CACHE_NAME,
     stats: dict[str, int] | None = None,
+    fallback: Settings | None = None,
+    use_paid_fallback: bool = True,
 ) -> dict[str, Verdict]:
     """Genre per queued recording: ``{normalized stem: Verdict}``.
 
@@ -404,7 +462,9 @@ def suggest_genres(
     answer first, so a re-scan asks nothing new; only the unresolved remainder
     goes out as ONE request. Returns ``{}`` when the feature is off or fails.
     ``cache_name`` allows a separate cache (e.g. for a read-only audit);
-    ``stats`` receives ``failed_chunks`` and ``aborted`` when supplied.
+    ``stats`` receives ``failed_chunks`` and ``aborted`` when supplied. After a
+    quota stop or failed chunk, ``fallback`` (default: cheapest configured paid
+    model) answers the remaining items.
     """
     if not items:
         return {}
@@ -545,5 +605,33 @@ def suggest_genres(
 
     log(f"LLM GENRE SUMMARY: chunks={len(chunks)} failed_chunks={failed_chunks} "
         f"verdicts={len(verdicts)} unknown={unknown} rejected={rejected}")
+
+    if use_paid_fallback and (failed_chunks or aborted_seen(stats)):
+        paid = fallback or fallback_settings(settings)
+        remaining = [
+            item for item in items
+            if normalize_name(item[0]) not in verdicts
+        ]
+        if paid is not None and remaining:
+            log(f"LLM GENRE FALLBACK: {settings.model} -> {paid.model} — "
+                f"{len(remaining)} remaining item(s), cache "
+                f"{_fallback_cache_name(cache_name)}")
+            paid_stats: dict[str, int] = {}
+            more = suggest_genres(
+                remaining, cfg, allowed, log, settings=paid,
+                cache_name=_fallback_cache_name(cache_name), stats=paid_stats,
+                fallback=None, use_paid_fallback=False,
+            )
+            verdicts.update(more)
+            if stats is not None:
+                stats["fallback_failed_chunks"] = paid_stats.get("failed_chunks", 0)
+                stats["fallback_aborted"] = paid_stats.get("aborted", 0)
+                if all(normalize_name(item[0]) in verdicts for item in remaining):
+                    # The paid model finished the work; a caller must not treat
+                    # this as a failed run.
+                    stats["aborted"] = 0
+                    stats["failed_chunks"] = 0
+                    log(f"LLM GENRE FALLBACK COMPLETE: {len(more)} verdict(s) "
+                        f"recovered by {paid.model}")
     return verdicts
 

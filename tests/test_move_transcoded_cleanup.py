@@ -16,7 +16,7 @@ from avior_dedup.move_transcoded.cleanup import (CONFLICT_DIR, collapse_episode_
                                      consolidate_single_movie_dirs, duplicate_groups,
                                      merge_duplicates, single_movie_dir_groups)
 from avior_dedup.move_transcoded.config import Config
-from avior_dedup.move_transcoded.llm_genre import Settings as LlmSettings
+from avior_dedup.move_transcoded.llm_genre import RequestError, Settings as LlmSettings
 
 
 class MemFs:
@@ -771,6 +771,35 @@ class SingleMovieDirTests(unittest.TestCase):
         self.assertNotIn("Darauf baut die Welt", by_target)
         self.assertIn("Alpha", by_target)
         self.assertEqual(by_target["Alpha"]["llm_action"], "keep")
+
+    def test_llm_optimizer_falls_back_to_paid_after_quota(self):
+        add_series_dir(self.fs, self.root, "Mit dem Zug durch", ["a.mkv", "b.mkv"])
+        add_series_dir(
+            self.fs, self.root, "Mit dem Zug durch die Mongolei", ["film.mkv"]
+        )
+        groups = single_movie_dir_groups(self.cfg, fs=self.fs)
+        self.assertEqual(len(groups), 1)
+        seen: list[str] = []
+
+        def fake_ask(settings, messages):
+            seen.append(settings.model)
+            if settings.model == "free":
+                raise RequestError(429, "You exceeded your current quota")
+            return json.dumps({"reviews": [
+                {"index": 1, "action": "keep", "target": "", "grund": ""}
+            ]})
+
+        settings = LlmSettings(base_url="https://example.test/v1", model="free", rpm=0)
+        paid = LlmSettings(base_url="https://paid.test/v1", model="paid",
+                           api_key="paid-key", rpm=0)
+        with patch.object(cleanup_module, "_ask", fake_ask), \
+                patch.object(cleanup_module, "fallback_settings", return_value=paid):
+            optimized = cleanup_module.optimize_single_movie_groups_with_llm(
+                groups, self.cfg, self.lines.append, fs=self.fs, settings=settings
+            )
+        self.assertEqual(seen, ["free", "free", "paid"])  # one transient retry
+        self.assertEqual(len(optimized), 1)
+        self.assertTrue(any("SINGLE MOVIE LLM FALLBACK" in line for line in self.lines))
 
     def test_ignores_dirs_with_multiple_movies_or_nested_dirs(self):
         add_series_dir(self.fs, self.root, "Ein Film", ["a.mkv"])

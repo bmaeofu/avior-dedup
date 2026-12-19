@@ -48,6 +48,16 @@ class SettingsTests(unittest.TestCase):
             llm_genre.Settings.from_env({"LLM_CHAT_CHUNK_SIZE": "500"}).chunk_size, 50
         )
 
+    def test_paid_defaults_use_the_cheapest_go_model(self):
+        paid = llm_genre.Settings.for_paid(ENV)
+        self.assertEqual(paid.api, "openai")
+        self.assertEqual(paid.base_url, "https://opencode.ai/inference/openai/v1")
+        self.assertEqual(paid.model, "deepseek-v4.1-flash-fast")
+        self.assertFalse(paid.fallback_ready())  # no paid key in ENV
+        with_key = llm_genre.Settings.for_paid({**ENV, "LLM_CHAT_PAID_API_KEY": "paid"})
+        self.assertTrue(with_key.fallback_ready())
+        self.assertNotEqual(with_key.api_key, ENV["LLM_CHAT_API_KEY"])
+
     def test_defaults_and_overrides(self):
         settings = llm_genre.Settings.from_env(ENV)
         self.assertEqual(settings.api, "openai")
@@ -83,7 +93,7 @@ class SuggestGenresTests(unittest.TestCase):
         self.cfg = Config(media_root=os.path.join(self.tmp.name, "media"))
         self.lines: list[str] = []
 
-    def _run(self, items, posts=None, env=None):
+    def _run(self, items, posts=None, env=None, stats=None):
         llm_genre.RETRY_DELAY_SECONDS = 0
         if env:
             self.env.stop()
@@ -105,7 +115,7 @@ class SuggestGenresTests(unittest.TestCase):
 
         with patch.object(llm_genre, "_http_post", fake_post):
             verdicts = llm_genre.suggest_genres(
-                items, self.cfg, set(self.cfg.genres), self.lines.append
+                items, self.cfg, set(self.cfg.genres), self.lines.append, stats=stats
             )
         return verdicts, calls
 
@@ -306,6 +316,35 @@ class SuggestGenresTests(unittest.TestCase):
         self.assertTrue(any(line.startswith("LLM GENRE ABORT:") for line in self.lines),
                         self.lines)
         self.assertTrue(any("failed_chunks=2" in line for line in self.lines), self.lines)
+
+    def test_paid_model_finishes_when_the_free_model_hits_quota(self):
+        items = [(f"Sendung {i}", "") for i in range(1, 46)]
+        assignments = [
+            {"index": index, "genre": "dok", "grund": "Doku laut EPG"}
+            for index in range(1, 51)  # _parse_assignments drops unused indices
+        ]
+        answer = {"choices": [{"message": {"content": json.dumps(
+            {"assignments": assignments})}}]}
+        quota = (429, '{"error":{"message":"You exceeded your current quota"}}')
+        stats: dict[str, int] = {}
+        verdicts, calls = self._run(
+            items,
+            posts=[answer, quota, answer, answer],
+            env={"LLM_CHAT_PAID_API_KEY": "paid-key"},
+            stats=stats,
+        )
+        self.assertEqual(len(calls), 4)
+        self.assertEqual(len(verdicts), 45)
+        self.assertEqual(stats["aborted"], 0)
+        self.assertEqual(stats["failed_chunks"], 0)
+        self.assertTrue(any(line.startswith("LLM GENRE FALLBACK:") for line in self.lines),
+                        self.lines)
+        self.assertTrue(any("deepseek-v4.1-flash-fast" in line for line in self.lines),
+                        self.lines)
+        self.assertTrue(any(line.startswith("LLM GENRE FALLBACK COMPLETE:")
+                            for line in self.lines), self.lines)
+        self.assertTrue(os.path.exists(llm_genre._cache_path(
+            llm_genre._fallback_cache_name(llm_genre.CACHE_NAME))))
 
     def test_rate_limit_without_quota_is_retried(self):
         answer = {"choices": [{"message": {"content": json.dumps(

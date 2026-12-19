@@ -45,7 +45,10 @@ from pathlib import Path
 from typing import Any, Callable
 
 from .config import Config, version_label
-from .llm_genre import TRANSIENT_STATUS, RequestError, Settings as LlmSettings, _ask, _pace, _request_interval
+from .llm_genre import (
+    TRANSIENT_STATUS, RequestError, Settings as LlmSettings,
+    _ask, _pace, _request_interval, fallback_settings,
+)
 from .series import known_series_index, normalize_name, pick_canonical_spelling
 
 CONFLICT_DIR = ".merge_conflicts"
@@ -831,10 +834,11 @@ def optimize_single_movie_groups_with_llm(
             + "\n\nAntworte mit dem JSON-Objekt aus der Anweisung."
         )
         reviews: dict[int, tuple[str, str, str]] = {}
-        for attempt in (1, 2):
+        active = settings
+        for attempt in (1, 2, 3):
             last_request = _pace(interval, last_request)
             try:
-                answer = _ask(settings, [
+                answer = _ask(active, [
                     {"role": "system", "content": _SINGLE_MOVIE_LLM_SYSTEM},
                     {"role": "user", "content": user},
                 ])
@@ -845,9 +849,19 @@ def optimize_single_movie_groups_with_llm(
                     log(f"SINGLE MOVIE LLM RETRY: {exc}")
                     time.sleep(max(2.0, interval))
                     continue
+                paid = fallback_settings(settings) if attempt == 2 else None
+                if paid is not None:
+                    active = paid
+                    log(f"SINGLE MOVIE LLM FALLBACK: {paid.model} — {exc}")
+                    continue
                 log(f"SINGLE MOVIE LLM ERROR: {exc} — keeping algorithmic proposals")
                 break
             except Exception as exc:  # noqa: BLE001 - proposals stay algorithmic
+                paid = fallback_settings(settings) if attempt == 2 else None
+                if paid is not None:
+                    active = paid
+                    log(f"SINGLE MOVIE LLM FALLBACK: {paid.model} — {exc}")
+                    continue
                 log(f"SINGLE MOVIE LLM ERROR: {exc} — keeping algorithmic proposals")
                 break
         for index, group in enumerate(chunk, start=1):
@@ -879,7 +893,9 @@ def optimize_single_movie_groups_with_llm(
                 if reason:
                     log(f"SINGLE MOVIE LLM KEEP: {group.get('id')} — {reason}")
             optimized.append(reviewed)
-    log(f"SINGLE MOVIE LLM SUMMARY: groups_in={len(groups)} groups_out={len(optimized)} model={settings.model}")
+    log(f"SINGLE MOVIE LLM SUMMARY: groups_in={len(groups)} groups_out={len(optimized)} "
+        f"model={active.model}"
+        + (f" (fallback from {settings.model})" if active is not settings else ""))
     return optimized
 
 
