@@ -115,8 +115,13 @@ the GUI can warn when the report has changed since approval.
   nav item "Audit" in `frontend/src/moduleNav.ts`.
 - Three data tables: "Eindeutige Ordner", "Gemischte Verzeichnisse",
   "Prüfliste". Columns: current path/root, proposed target, genre, reason,
-  evidence/scope, checkbox. Search field per table.
-- Buttons: "Audit starten", "Alle freigeben" (first table only),
+  evidence/scope, checkbox. One shared text search and two dropdown filters
+  ("Aktuell", "Ziel") apply to all three tables.
+- Every data column is sortable by clicking its header; the active column and
+  direction are visible in the header, and each table keeps its own sort
+  state. Missing values sort last; text compares case-insensitively.
+- Buttons: "Audit starten", "Alle freigeben" and "Sichtbare markieren"
+  (first table only — the latter respects the active filters),
   "Freigaben speichern", "Freigegebene Moves ausführen" (confirmation dialog).
 - Starting a job navigates to `/movetranscoded/runs/:id` for the existing live
   log; after apply, the audit page shows the run result and undo location.

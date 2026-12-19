@@ -473,7 +473,9 @@ design is in `docs/move_transcoded/superpowers/specs/2026-12-19-reclassify-audit
 Review and execution happen in the web UI under **Move Transcoded → Audit**:
 three separate tables (unambiguous directories, mixed directories with one row
 per movie, review list), per-row approval, "Alle freigeben" only for unambiguous
-directories, and buttons to start the audit or apply approved moves. Approvals
+directories, plus header sorting, text search and "Aktuell"/"Ziel" filters with
+"Sichtbare markieren" for filtered bulk approval. Buttons start the audit or
+apply approved moves. Approvals
 are saved as `reclassify_approved.json` in `/state`; the apply job builds
 `reclassify_moveplan.txt` and moves only approved rows using the container's
 safe mover, recording `reclassify_undo.txt`. A changed report invalidates
