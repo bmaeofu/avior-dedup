@@ -89,9 +89,12 @@ the GUI can warn when the report has changed since approval.
   approved row, resolve target directories from `Config`, and emit
   `<source_path>|<target_dir>` lines. Missing sources and paths outside
   `media_root` are logged and skipped, never guessed.
-- `apply_plan()` is called with the generated plan and
-  `<data_dir>/reclassify_undo.txt`; scopes are unrestricted because approval
-  already happened per row.
+- Because `apply_plan()` operates on a video's sibling set, `reclassify.py`
+  implements its own apply for this plan: directory rows use a verified
+  `os.rename` of the whole directory (no overwrite, no cross-device copy),
+  file rows use `move_set()` / `safe_move_file()`. Both write
+  `<data_dir>/reclassify_undo.txt` with scope-tagged undo lines and a matching
+  `--reclassify-undo` reverses them.
 
 ## Safety rules
 

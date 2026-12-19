@@ -116,9 +116,16 @@ class ReclassifyTests(unittest.TestCase):
         })
         with open(self.state / "reclassify_report.csv", encoding="utf-8") as fh:
             rows = list(csv.DictReader(fh))
-        self.assertEqual(len(rows), 1)
-        self.assertEqual(rows[0]["category"], "mixed")
-        self.assertEqual(rows[0]["llm_genre"], "mixed")
+        self.assertEqual(len(rows), 2)
+        self.assertEqual({row["category"] for row in rows}, {"mixed"})
+        self.assertEqual({row["scope"] for row in rows}, {"file"})
+        self.assertEqual({row["llm_genre"] for row in rows}, {"dok", "filme"})
+        self.assertTrue(all(row["source_path"].endswith(".mkv") for row in rows))
+        self.assertEqual(len({row["id"] for row in rows}), 2)
+        with open(self.state / "reclassify_report.json", encoding="utf-8") as fh:
+            report = json.load(fh)
+        self.assertEqual(report["counts"]["mixed"], 2)
+        self.assertEqual(len(report["rows"]), 2)
 
     def test_unknown_verdict_is_reported_for_review(self) -> None:
         write_recording(self.root / "SerienHD" / "Unklar", "Folge 1",

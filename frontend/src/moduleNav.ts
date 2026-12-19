@@ -63,6 +63,7 @@ export const MODULES: Record<string, ModuleInfo> = {
       { title: 'Runs', to: '/movetranscoded/runs', icon: 'mdi-format-list-bulleted' },
       { title: 'Plan', to: '/movetranscoded/plan', icon: 'mdi-file-tree' },
       { title: 'Duplicates', to: '/movetranscoded/duplicates', icon: 'mdi-folder-multiple' },
+      { title: 'Audit', to: '/movetranscoded/audit', icon: 'mdi-clipboard-check' },
       { title: 'Config', to: '/movetranscoded/config', icon: 'mdi-cog' },
     ],
   },

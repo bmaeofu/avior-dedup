@@ -82,6 +82,15 @@ def build_parser() -> argparse.ArgumentParser:
         help="read-only audit of the existing genre directories; writes reports, moves nothing",
     )
     parser.add_argument(
+        "--reclassify-apply", action="store_true",
+        help="build a move plan from reclassify_approved.json and apply it "
+             "(combine with --apply; default dry-run)",
+    )
+    parser.add_argument(
+        "--reclassify-undo", action="store_true",
+        help="restore the last --reclassify-apply using reclassify_undo.txt",
+    )
+    parser.add_argument(
         "--reclassify-only", default=None, metavar="NAMES",
         help="comma-separated directory labels to restrict --reclassify-audit to "
              "(e.g. 'KrimiHD/SOKO,SerienHD/Babylon')",
@@ -170,8 +179,19 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 1
     log = make_logger(log_path)
+    actions = (
+        args.undo, args.reclassify_audit, args.reclassify_apply,
+        args.reclassify_undo, args.collapse_episode_dirs,
+        args.single_movie_dirs, args.merge_duplicates,
+    )
+    if sum(bool(action) for action in actions) > 1:
+        print("ERROR: only one action flag may be used at a time", file=sys.stderr)
+        return 2
     plan_path = str(data_dir / cfg.plan_file)
     undo_path = str(data_dir / cfg.undo_file)
+    state_dir = Path(cfg.log_file).parent
+    if not state_dir.is_absolute():
+        state_dir = data_dir / state_dir
     log(version_label())
 
     if args.reclassify_audit:
@@ -188,6 +208,31 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ERROR: reclassification audit failed: {exc}", file=sys.stderr)
             return 1
         return 1 if summary.get("aborted") or summary.get("failed_chunks") else 0
+
+    if args.reclassify_apply:
+        from .reclassify import apply_approved_plan, build_approved_plan
+
+        log("")
+        log(f"NEUER VORGANG: reclassify-apply ({'apply' if args.apply else 'dry run'})")
+        try:
+            build_approved_plan(cfg, state_dir, log)
+            summary = apply_approved_plan(cfg, state_dir, log, apply=args.apply)
+        except (OSError, ValueError) as exc:
+            print(f"ERROR: reclassify apply failed: {exc}", file=sys.stderr)
+            return 1
+        return 1 if summary["errors"] > 0 else 0
+
+    if args.reclassify_undo:
+        from .reclassify import undo_approved_plan
+
+        log("")
+        log("NEUER VORGANG: reclassify-undo")
+        try:
+            summary = undo_approved_plan(state_dir, log)
+        except OSError as exc:
+            print(f"ERROR: reclassify undo failed: {exc}", file=sys.stderr)
+            return 1
+        return 1 if summary["errors"] > 0 else 0
 
     if args.genres == "all":
         scope = set(cfg.genres)

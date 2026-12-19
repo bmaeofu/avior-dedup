@@ -1,4 +1,5 @@
 import type {
+  ReclassifyReportResponse,
   MoveTranscodedConfig,
   MoveTranscodedJobRequest,
   MoveTranscodedPlan,
@@ -85,6 +86,25 @@ export function useMoveTranscoded() {
     return data.lines
   }
 
+  async function loadReclassifyReport(): Promise<ReclassifyReportResponse> {
+    const res = await fetch('/api/movetranscoded/reclassify-report')
+    return readJson<ReclassifyReportResponse>(res)
+  }
+
+  async function saveReclassifyApproval(ids: string[]): Promise<number> {
+    const res = await fetch('/api/movetranscoded/reclassify-approval', {
+      method: 'PUT', ...jsonBody({ rows: ids.map((id) => ({ id })) }),
+    })
+    const data = await readJson<{ rows: number }>(res)
+    return data.rows
+  }
+
+  async function loadReclassifyUndo(): Promise<string[]> {
+    const res = await fetch('/api/movetranscoded/reclassify-undo')
+    const data = await readJson<{ files: string[] }>(res)
+    return data.files
+  }
+
   async function loadUndoHistory(): Promise<string[]> {
     const res = await fetch('/api/movetranscoded/undo-history')
     const data = await readJson<{ files: string[] }>(res)
@@ -158,6 +178,9 @@ export function useMoveTranscoded() {
     loadPlan,
     loadPlanFile,
     savePlanFile,
+    loadReclassifyReport,
+    saveReclassifyApproval,
+    loadReclassifyUndo,
     loadUndoHistory,
     loadMergeReport,
     loadCollapseReport,

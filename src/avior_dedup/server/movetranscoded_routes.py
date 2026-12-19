@@ -21,6 +21,7 @@ import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
@@ -31,6 +32,9 @@ from avior_dedup.server.schemas import MoveTranscodedRequest
 router = APIRouter(prefix="/api/movetranscoded", tags=["movetranscoded"])
 
 KINDS = (
+    "reclassify_audit",
+    "reclassify_apply",
+    "reclassify_undo",
     "scan",
     "apply",
     "undo",
@@ -112,6 +116,14 @@ def _load_config() -> Any:
         ) from exc
 
 
+def _state_dir() -> Any:
+    """Directory holding the module's state files (log, plans, audit reports)."""
+    configured = Path(_load_config().log_file).parent
+    if configured.is_absolute():
+        return configured
+    return _module_data_dir() / configured
+
+
 def _plan_path() -> str:
     cfg = _load_config()
     return _configured_path(cfg.plan_file)
@@ -124,6 +136,12 @@ def _undo_path() -> str:
 
 def _job_flags(kind: str, only: str | None, undo_file: str | None) -> list[str]:
     """Translate a job kind into the CLI flags it runs with."""
+    if kind == "reclassify_audit":
+        return ["--reclassify-audit"]
+    if kind == "reclassify_apply":
+        return ["--reclassify-apply", "--apply"]
+    if kind == "reclassify_undo":
+        return ["--reclassify-undo"]
     if kind == "scan":
         return []
     if kind == "apply":
@@ -423,6 +441,61 @@ async def get_move_transcoded_undo_history() -> dict[str, list[str]]:
         names = []
     files = [os.path.join(directory, n) for n in names]
     if os.path.exists(current):
+        files.insert(0, current)
+    return {"files": files}
+
+
+@router.get("/reclassify-report")
+async def get_reclassify_report() -> dict[str, Any]:
+    """Structured audit report, saved approvals and their staleness."""
+    from avior_dedup.move_transcoded import reclassify
+
+    data_dir = _state_dir()
+    try:
+        report = reclassify.read_report(data_dir)
+        approval = reclassify.read_approval(data_dir)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail="no audit report yet") from exc
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        raise HTTPException(status_code=422, detail=f"invalid audit data: {exc}") from exc
+    stale = bool(
+        approval["rows"] and approval.get("report_generated") != report.get("generated")
+    )
+    return {"report": report, "approval": approval, "stale": stale}
+
+
+@router.put("/reclassify-approval")
+async def put_reclassify_approval(payload: dict[str, Any]) -> dict[str, Any]:
+    """Atomically save the approved audit rows (unknown ids are rejected)."""
+    from avior_dedup.move_transcoded import reclassify
+
+    data_dir = _state_dir()
+    try:
+        approval = reclassify.save_approval(data_dir, payload)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail="no audit report yet") from exc
+    except (OSError, ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return {"status": "saved", "rows": len(approval["rows"])}
+
+
+@router.get("/reclassify-undo")
+async def get_reclassify_undo() -> dict[str, list[str]]:
+    """Undo history of reclassify applies, newest first."""
+    from avior_dedup.move_transcoded.reclassify import UNDO_FILE
+
+    current = str(_state_dir() / UNDO_FILE)
+    directory = os.path.dirname(current) or "."
+    try:
+        names = sorted(
+            (name for name in os.listdir(directory)
+             if re.fullmatch(r"reclassify_undo.*\.txt", name)),
+            reverse=True,
+        )
+    except OSError:
+        names = []
+    files = [os.path.join(directory, name) for name in names]
+    if os.path.exists(current) and current not in files:
         files.insert(0, current)
     return {"files": files}
 

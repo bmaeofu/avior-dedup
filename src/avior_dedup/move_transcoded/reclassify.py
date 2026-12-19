@@ -9,20 +9,23 @@ the media pool is changed.
 from __future__ import annotations
 
 import csv
+import hashlib
+import json
 import os
 import re
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime
 from pathlib import Path
-from typing import Callable, Sequence
+from typing import Any, Callable, Sequence
 
 from movie_metadata.metadata import epg_description
 
 from . import classify
 from .config import Config, module_data_dir, version_label
 from .llm_genre import Settings, Verdict, suggest_genres
-from .mover import VIDEO_SUFFIXES
+from .mover import VIDEO_SUFFIXES, move_set
+from .transfer import next_undo_archive_path
 from .series import normalize_name
 
 AUDIT_CACHE_NAME = "llm_genre_audit_cache.json"
@@ -30,6 +33,14 @@ SAMPLES_PER_DIR = 3
 CORRECTION = "correction"
 REVIEW = "review"
 MIXED = "mixed"
+DIRECTORY = "directory"
+FILE = "file"
+
+REPORT_FILE = "reclassify_report.json"
+APPROVAL_FILE = "reclassify_approved.json"
+PLAN_FILE = "reclassify_moveplan.txt"
+UNDO_FILE = "reclassify_undo.txt"
+UNDO_HEADER = "# reclassify undo: <new path>|<original parent>|<directory|file>\n"
 
 Suggester = Callable[
     [list[tuple[str, str, str]], Config, set[str], Callable[[str], None],
@@ -51,8 +62,9 @@ class Sample:
 
 @dataclass(frozen=True)
 class Row:
-    """One reported directory."""
+    """One reported directory or one file of a mixed directory."""
 
+    id: str
     directory: str
     current_root: str
     proposed_target: str
@@ -60,6 +72,34 @@ class Row:
     reason: str
     evidence: str
     category: str
+    scope: str
+    source_path: str
+
+
+def _row(
+    directory: str,
+    current_root: str,
+    proposed_target: str,
+    llm_genre: str,
+    reason: str,
+    evidence: str,
+    category: str,
+    source_path: str = "",
+) -> Row:
+    scope = FILE if source_path and os.path.isfile(source_path) else DIRECTORY
+    key = f"{directory}|{source_path}|{proposed_target}|{llm_genre}"
+    return Row(
+        id=hashlib.sha256(key.encode("utf-8")).hexdigest()[:16],
+        directory=directory,
+        current_root=current_root,
+        proposed_target=proposed_target,
+        llm_genre=llm_genre,
+        reason=reason,
+        evidence=evidence,
+        category=category,
+        scope=scope,
+        source_path=source_path,
+    )
 
 
 @dataclass
@@ -163,7 +203,7 @@ def _sample_dir(dir_path: str, label: str, cfg: Config) -> list[Sample]:
         epg = " ".join(f"{key}={value}" for key, value in
                        (("title", title), ("info", info)) if value)
         samples.append(Sample(
-            path=base_path,
+            path=os.path.join(dir_path, name),
             stem=f"{label}/{base}",
             epg=epg,
             plot=plot,
@@ -224,7 +264,7 @@ def _text(value: str) -> str:
 
 
 def _judge(label: str, current_root: str, samples: list[Sample],
-           verdicts: dict[str, Verdict], cfg: Config) -> Row | None:
+           verdicts: dict[str, Verdict], cfg: Config) -> list[Row]:
     current_genre = next(
         (genre for genre, root in _root_genres(cfg).items()
          if root == current_root.casefold()),
@@ -233,23 +273,33 @@ def _judge(label: str, current_root: str, samples: list[Sample],
     answers = [verdicts.get(normalize_name(sample.stem)) for sample in samples]
     answers = [answer for answer in answers if answer is not None]
     if not answers:
-        return None
+        return []
     if not current_genre:
-        return Row(label, current_root, "-", "unknown",
-                   "Genre-Verzeichnis nicht in der Config", "", REVIEW)
+        return [_row(label, current_root, "-", "unknown",
+                     "Genre-Verzeichnis nicht in der Config", "", REVIEW)]
     genres = {answer.genre for answer in answers}
     if len(genres) > 1:
-        return Row(label, current_root, "-", "mixed",
-                   "Proben widersprechen einander", "", MIXED)
+        rows = []
+        for sample in samples:
+            answer = verdicts.get(normalize_name(sample.stem))
+            if answer is None:
+                continue
+            rows.append(_row(
+                label, current_root, _target(answer.genre, cfg), answer.genre,
+                _text(answer.reason) or "Proben widersprechen einander",
+                "Probe aus gemischtem Verzeichnis", MIXED, sample.path,
+            ))
+        return rows or [_row(label, current_root, "-", "mixed",
+                             "Proben widersprechen einander", "", MIXED)]
 
     answer = answers[0]
     genre = answer.genre
     if genre == current_genre:
-        return None
+        return []
     if genre not in cfg.genres:
-        return Row(label, current_root, "-", genre,
-                   "; ".join(sorted({_text(item.reason) for item in answers if item.reason}))
-                   or "kein gültiges Genre", "", REVIEW)
+        return [_row(label, current_root, "-", genre,
+                     "; ".join(sorted({_text(item.reason) for item in answers if item.reason}))
+                     or "kein gültiges Genre", "", REVIEW)]
 
     reasons = {_text(item.reason) for item in answers if item.reason}
     matched = [
@@ -266,31 +316,33 @@ def _judge(label: str, current_root: str, samples: list[Sample],
         "film" in f"{sample.epg} {sample.plot}".casefold() for sample in samples
     )
     if not strong and not film_hint:
-        return Row(label, current_root, _target(genre, cfg), genre,
-                   "; ".join(sorted(reasons)) or "nur LLM-Evidenz",
-                   matched[0][1] if matched else "", REVIEW)
+        return [_row(label, current_root, _target(genre, cfg), genre,
+                     "; ".join(sorted(reasons)) or "nur LLM-Evidenz",
+                     matched[0][1] if matched else "", REVIEW)]
     if contradicting and not film_hint:
-        return Row(label, current_root, _target(genre, cfg), genre,
-                   "; ".join(sorted(reasons)) or "widersprüchliche Regeln",
-                   f"{strong[0] if strong else (matched[0][1] if matched else '')}"
-                   f" / {contradicting[0]}",
-                   REVIEW)
-    return Row(label, current_root, _target(genre, cfg), genre,
-               "; ".join(sorted(reasons)),
-               f"{strong[0] if strong else 'EPG/Plot: Spielfilm'}", CORRECTION)
+        return [_row(label, current_root, _target(genre, cfg), genre,
+                     "; ".join(sorted(reasons)) or "widersprüchliche Regeln",
+                     f"{strong[0] if strong else (matched[0][1] if matched else '')}"
+                     f" / {contradicting[0]}",
+                     REVIEW)]
+    return [_row(label, current_root, _target(genre, cfg), genre,
+                 "; ".join(sorted(reasons)),
+                 f"{strong[0] if strong else 'EPG/Plot: Spielfilm'}", CORRECTION)]
 
 
 def _write_reports(report_dir: Path, summary: Summary, cfg: Config,
-                   settings: Settings | None) -> tuple[str, str]:
+                   settings: Settings | None) -> tuple[str, str, str]:
     report_dir.mkdir(parents=True, exist_ok=True)
     markdown = report_dir / "reclassify_report.md"
     csv_path = report_dir / "reclassify_report.csv"
+    json_path = report_dir / REPORT_FILE
     counts = summary.counts()
     model = settings.model if settings else ""
+    generated = datetime.now().isoformat(timespec="seconds")
     lines = [
         "# Reclassification audit",
         "",
-        f"- Generated: {datetime.now().isoformat(timespec='seconds')}",
+        f"- Generated: {generated}",
         f"- Version: {version_label()}",
         f"- Roots: {', '.join(cfg.organize_dirs)}",
         f"- Model: {model or '(not configured)'}",
@@ -309,11 +361,11 @@ def _write_reports(report_dir: Path, summary: Summary, cfg: Config,
         if not rows:
             lines += ["(none)", ""]
             continue
-        lines += ["| Directory | Current | Proposed | Genre | Reason | Evidence |",
-                  "|---|---|---|---|---|---|"]
+        lines += ["| Directory | Source | Current | Proposed | Genre | Reason | Evidence |",
+                  "|---|---|---|---|---|---|---|"]
         for row in rows:
-            cells = (row.directory, row.current_root, row.proposed_target,
-                     row.llm_genre, row.reason, row.evidence)
+            cells = (row.directory, row.source_path or "-", row.current_root,
+                     row.proposed_target, row.llm_genre, row.reason, row.evidence)
             lines.append("| " + " | ".join(
                 f"`{_text(cell).replace('|', '\\|')}`" for cell in cells) + " |")
         lines.append("")
@@ -330,13 +382,25 @@ def _write_reports(report_dir: Path, summary: Summary, cfg: Config,
         fh.write("\n".join(lines))
     with open(csv_path, "w", encoding="utf-8", newline="") as fh:
         writer = csv.writer(fh)
-        writer.writerow(("directory", "current_root", "proposed_target",
-                         "llm_genre", "reason", "evidence", "category"))
+        writer.writerow(("id", "directory", "current_root", "proposed_target",
+                         "llm_genre", "reason", "evidence", "category",
+                         "scope", "source_path"))
         for row in summary.rows:
-            writer.writerow((row.directory, row.current_root,
+            writer.writerow((row.id, row.directory, row.current_root,
                              row.proposed_target, row.llm_genre,
-                             row.reason, row.evidence, row.category))
-    return str(markdown), str(csv_path)
+                             row.reason, row.evidence, row.category,
+                             row.scope, row.source_path))
+    with open(json_path, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump({
+            "generated": generated,
+            "version": version_label(),
+            "roots": cfg.organize_dirs,
+            "model": model,
+            "counts": counts,
+            "rows": [asdict(row) for row in summary.rows],
+        }, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+    return str(markdown), str(csv_path), str(json_path)
 
 
 def run_audit(
@@ -390,14 +454,268 @@ def run_audit(
 
     summary = Summary(scanned=len(samples_by_dir))
     for label, samples in samples_by_dir.items():
-        row = _judge(label, label.split("/", 1)[0], samples, verdicts, cfg)
-        if row is not None:
-            summary.rows.append(row)
+        rows = _judge(label, label.split("/", 1)[0], samples, verdicts, cfg)
+        if rows:
+            directory_path = os.path.join(media_root, *label.split("/"))
+            summary.rows.extend(
+                replace(row, source_path=directory_path)
+                if row.scope == DIRECTORY and not row.source_path else row
+                for row in rows
+            )
         elif not any(normalize_name(sample.stem) in verdicts for sample in samples):
             summary.unresolved += 1
     summary.failed_chunks = stats.get("failed_chunks", 0)
     summary.aborted = bool(stats.get("aborted", 0))
 
-    markdown, csv_path = _write_reports(target_dir, summary, cfg, settings)
-    log(f"RECLASSIFY AUDIT SUMMARY: {summary.counts()} — {markdown}, {csv_path}")
+    markdown, csv_path, json_path = _write_reports(target_dir, summary, cfg, settings)
+    log(f"RECLASSIFY AUDIT SUMMARY: {summary.counts()} — {json_path}")
     return summary.counts()
+
+
+# ---------------------------------------------------------------------------
+# Approval, plan and safe execution
+# ---------------------------------------------------------------------------
+
+APPROVED_FIELDS = ("id", "directory", "current_root", "proposed_target",
+                   "llm_genre", "reason", "evidence", "category", "scope",
+                   "source_path", "genre")
+
+
+def _state_file(data_dir: str | Path, name: str) -> Path:
+    path = Path(data_dir) / name
+    if not path.is_absolute():
+        path = module_data_dir() / path
+    return path
+
+
+def read_report(data_dir: str | Path) -> dict[str, Any]:
+    """Read the structured audit report; raise when no audit has completed."""
+    path = _state_file(data_dir, REPORT_FILE)
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    if not isinstance(data.get("rows"), list):
+        raise ValueError(f"invalid audit report: {path}")
+    return data
+
+
+def read_approval(data_dir: str | Path) -> dict[str, Any]:
+    """Return the approval document, or an empty one before the first save."""
+    path = _state_file(data_dir, APPROVAL_FILE)
+    if not path.exists():
+        return {"generated": "", "report_generated": "", "rows": []}
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    if not isinstance(data.get("rows"), list):
+        raise ValueError(f"invalid approval file: {path}")
+    return data
+
+
+def save_approval(data_dir: str | Path, payload: dict[str, Any],
+                  report: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Validate and atomically store approvals against the current report."""
+    report = report or read_report(data_dir)
+    by_id = {row["id"]: row for row in report["rows"]}
+    incoming = payload.get("rows") if isinstance(payload, dict) else None
+    if not isinstance(incoming, list):
+        raise ValueError("approval payload must contain a 'rows' list")
+    rows: list[dict[str, Any]] = []
+    for item in incoming:
+        if not isinstance(item, dict) or item.get("id") not in by_id:
+            raise ValueError(f"unknown approval id: {item}")
+        source = by_id[item["id"]]
+        approved = {key: source.get(key, "") for key in APPROVED_FIELDS}
+        approved["genre"] = source.get("genre") or source.get("llm_genre", "")
+        rows.append(approved)
+    data = {
+        "generated": datetime.now().isoformat(timespec="seconds"),
+        "report_generated": report.get("generated", ""),
+        "rows": rows,
+    }
+    path = _state_file(data_dir, APPROVAL_FILE)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".tmp")
+    with open(temporary, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+    os.replace(temporary, path)
+    return data
+
+
+def _inside(path: str, root: str) -> bool:
+    try:
+        return os.path.commonpath([
+            os.path.normcase(os.path.abspath(path)),
+            os.path.normcase(os.path.abspath(root)),
+        ]) == os.path.normcase(os.path.abspath(root))
+    except ValueError:
+        return False
+
+
+def _target_dir(genre: str, cfg: Config) -> str:
+    if genre == "filme":
+        source = cfg.active_sources[0] if cfg.active_sources else "hd720"
+        path = cfg.source_dirs.get(source, source)
+    else:
+        path = cfg.genres.get(genre, "")
+    if not path:
+        raise ValueError(f"no target configured for genre {genre!r}")
+    return os.path.normpath(os.path.join(cfg.media_root, path.replace("\\", "/")))
+
+
+def build_approved_plan(cfg: Config, data_dir: str | Path,
+                        log: Callable[[str], None]) -> str:
+    """Create a dedicated move plan from explicitly approved audit rows."""
+    report = read_report(data_dir)
+    approval = read_approval(data_dir)
+    if approval["rows"] and approval.get("report_generated") != report.get("generated"):
+        raise ValueError("audit report changed since approval — approve again")
+    by_id = {row["id"]: row for row in report["rows"]}
+    roots = {os.path.normcase(os.path.abspath(os.path.join(cfg.media_root, root)))
+             for root in cfg.organize_dirs}
+    lines: list[str] = []
+    for item in approval["rows"]:
+        source = item.get("source_path") or by_id.get(item.get("id"), {}).get("source_path", "")
+        if not source:
+            log(f"RECLASSIFY SKIP: approved row has no source: {item.get('id')}")
+            continue
+        source = os.path.normpath(source)
+        absolute = os.path.normcase(os.path.abspath(source))
+        if not _inside(source, cfg.media_root) or absolute in roots:
+            log(f"RECLASSIFY SKIP: source outside media root or genre root: {source}")
+            continue
+        if not os.path.exists(source):
+            log(f"RECLASSIFY SKIP: source missing: {source}")
+            continue
+        try:
+            target = _target_dir(item.get("genre", ""), cfg)
+        except ValueError as exc:
+            log(f"RECLASSIFY SKIP: {source}: {exc}")
+            continue
+        if not _inside(target, cfg.media_root):
+            log(f"RECLASSIFY SKIP: target outside media root: {target}")
+            continue
+        lines.append(f"{source}|{target}")
+
+    path = _state_file(data_dir, PLAN_FILE)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(f"# reclassify plan: {len(lines)} approved row(s)\n")
+        for line in lines:
+            fh.write(line + "\n")
+    log(f"RECLASSIFY PLAN: {path} — {len(lines)} approved row(s)")
+    return str(path)
+
+
+def _read_plan(path: Path) -> list[tuple[str, str]]:
+    result: list[tuple[str, str]] = []
+    with open(path, encoding="utf-8") as fh:
+        for raw in fh:
+            line = raw.strip()
+            if not line or line.startswith("#") or "|" not in line:
+                continue
+            source, target = line.split("|", 1)
+            result.append((source, target))
+    return result
+
+
+def apply_approved_plan(cfg: Config, data_dir: str | Path,
+                        log: Callable[[str], None], apply: bool = False) -> dict[str, int]:
+    """Apply an approved plan with no-overwrite moves and an own undo file."""
+    plan_path = _state_file(data_dir, PLAN_FILE)
+    entries = _read_plan(plan_path)
+    summary = {"planned": len(entries), "moved": 0, "conflicts": 0,
+               "skipped": 0, "errors": 0}
+    if not apply:
+        for source, target in entries:
+            log(f"WOULD RECLASSIFY: {source} -> {target}")
+        log(f"RECLASSIFY APPLY SUMMARY (dry run): {summary}")
+        return summary
+
+    undo_path = _state_file(data_dir, UNDO_FILE)
+    undo_lines: list[str] = []
+    if undo_path.exists() and undo_path.stat().st_size > 0:
+        archive = next_undo_archive_path(str(undo_path))
+        os.replace(undo_path, archive)
+        log(f"RECLASSIFY UNDO ARCHIVE: {undo_path} -> {archive}")
+
+    for source, target in entries:
+        if not os.path.exists(source):
+            log(f"RECLASSIFY SKIP: source missing: {source}")
+            summary["skipped"] += 1
+            continue
+        if os.path.isdir(source):
+            destination = os.path.join(target, os.path.basename(source))
+            if os.path.lexists(destination):
+                log(f"CONFLICT: {source} -> {destination} (destination exists)")
+                summary["conflicts"] += 1
+                continue
+            try:
+                os.rename(source, destination)
+            except OSError as exc:
+                log(f"RECLASSIFY ERROR: {source} -> {destination}: {exc}")
+                summary["errors"] += 1
+                continue
+            summary["moved"] += 1
+            undo_lines.append(f"{destination}|{os.path.dirname(source)}|{DIRECTORY}")
+            log(f"RECLASSIFY MOVED DIR: {source} -> {destination}")
+            continue
+        moved, conflicts, errors = move_set(source, target, dry_run=False, log=log)
+        summary["moved"] += moved
+        summary["conflicts"] += conflicts
+        summary["errors"] += errors
+        if moved:
+            undo_lines.append(
+                f"{os.path.join(target, os.path.basename(source))}|"
+                f"{os.path.dirname(source)}|{FILE}"
+            )
+
+    if undo_lines:
+        undo_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(undo_path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(UNDO_HEADER)
+            fh.writelines(line + "\n" for line in reversed(undo_lines))
+        log(f"RECLASSIFY UNDO: {len(undo_lines)} set(s) recorded in {undo_path}")
+    log(f"RECLASSIFY APPLY SUMMARY: {summary}")
+    return summary
+
+
+def undo_approved_plan(data_dir: str | Path,
+                       log: Callable[[str], None]) -> dict[str, int]:
+    """Reverse a reclassify apply from its own undo file."""
+    undo_path = _state_file(data_dir, UNDO_FILE)
+    summary = {"restored": 0, "conflicts": 0, "skipped": 0, "errors": 0}
+    with open(undo_path, encoding="utf-8") as fh:
+        entries = [raw.strip() for raw in fh
+                   if raw.strip() and not raw.strip().startswith("#")]
+    for line in entries:
+        parts = line.rsplit("|", 2)
+        if len(parts) != 3:
+            continue
+        path, parent, scope = parts
+        if not os.path.exists(path):
+            log(f"RECLASSIFY UNDO SKIP: missing: {path}")
+            summary["skipped"] += 1
+            continue
+        destination = os.path.join(parent, os.path.basename(path))
+        if os.path.lexists(destination):
+            log(f"CONFLICT: {path} -> {destination} (destination exists)")
+            summary["conflicts"] += 1
+            continue
+        if scope == DIRECTORY:
+            try:
+                os.rename(path, destination)
+            except OSError as exc:
+                log(f"RECLASSIFY UNDO ERROR: {path}: {exc}")
+                summary["errors"] += 1
+                continue
+        else:
+            moved, conflicts, errors = move_set(path, parent, dry_run=False, log=log)
+            summary["conflicts"] += conflicts
+            summary["errors"] += errors
+            if not moved and not conflicts and not errors:
+                summary["skipped"] += 1
+                continue
+        summary["restored"] += 1
+        log(f"RECLASSIFY RESTORED: {path} -> {destination}")
+    log(f"RECLASSIFY UNDO SUMMARY: {summary}")
+    return summary

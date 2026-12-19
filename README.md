@@ -443,7 +443,10 @@ uv run avior-move-transcoded --apply              # execute to_be_moved.txt
 uv run avior-move-transcoded --undo               # roll back the last apply
 uv run avior-move-transcoded --merge-duplicates   # dry-run duplicate report
 uv run avior-move-transcoded --collapse-episode-dirs --apply
-uv run avior-move-transcoded --reclassify-audit   # read-only genre audit
+uv run avior-move-transcoded --reclassify-audit        # read-only genre audit
+uv run avior-move-transcoded --reclassify-apply        # dry run from saved approvals
+uv run avior-move-transcoded --reclassify-apply --apply
+uv run avior-move-transcoded --reclassify-undo
 ```
 
 Other flags: `--merge-only NAMES` (restrict a merge run to specific groups),
@@ -461,12 +464,24 @@ cases in separate sections. LLM verdicts go into a separate
 configured free model always runs first; on a quota stop the cheapest OpenCode
 Go model (`LLM_CHAT_PAID_*`) answers the remaining items into a separate
 `llm_genre_audit_cache_paid.json`. A re-run continues from both caches. The
+report also has a structured `reclassify_report.json` with stable row IDs. The
 design is in `docs/move_transcoded/superpowers/specs/2026-12-19-reclassify-audit-design.md`.
+
+Review and execution happen in the web UI under **Move Transcoded → Audit**:
+three separate tables (unambiguous directories, mixed directories with one row
+per movie, review list), per-row approval, "Alle freigeben" only for unambiguous
+directories, and buttons to start the audit or apply approved moves. Approvals
+are saved as `reclassify_approved.json` in `/state`; the apply job builds
+`reclassify_moveplan.txt` and moves only approved rows using the container's
+safe mover, recording `reclassify_undo.txt`. A changed report invalidates
+saved approvals. Design:
+`docs/move_transcoded/superpowers/specs/2026-12-19-reclassify-approval-design.md`.
 
 In the web UI, **Move Transcoded → New run** starts Scan/Apply/Undo (Undo takes
 an optional archive file), **Runs** lists every run with live output, **Plan**
 edits `moveplan.txt` and `to_be_moved.txt`, **Duplicates** runs and reports
-merge/collapse, and **Config** edits the YAML file structurally or as raw YAML.
+merge/collapse, **Audit** reviews and applies reclassification results, and
+**Config** edits the YAML file structurally or as raw YAML.
 Only one move-transcoded job runs at a time; history is stored in the shared
 `run_history.sqlite` with `module='move_transcoded'`.
 

@@ -7,6 +7,7 @@ the real CLI subprocess end-to-end (scan only, no network, temp media tree).
 from __future__ import annotations
 
 import importlib
+import json
 import os
 import threading
 import time
@@ -301,6 +302,58 @@ def test_single_movie_dirs_preview_and_job_kinds(routes_env, tmp_path):
     )
     _release.set()
     assert _wait_finished(_history, run_id) == "completed"
+
+
+def test_reclassify_report_and_approval_endpoints(routes_env):
+    client, tmp_path, _release, _started, _history, _config = routes_env
+    assert client.get('/api/movetranscoded/reclassify-report').status_code == 404
+    row = {
+        'id': 'row-1', 'directory': 'KrimiHD/Foo', 'current_root': 'KrimiHD',
+        'proposed_target': 'SerienHD', 'llm_genre': 'serien', 'reason': 'EPG',
+        'evidence': 'Info=Krimiserie', 'category': 'correction',
+        'scope': 'directory', 'source_path': str(tmp_path / 'KrimiHD' / 'Foo'),
+    }
+    report = {
+        'generated': '2026-12-19T12:00:00', 'roots': ['KrimiHD'],
+        'model': 'test', 'counts': {'corrections': 1}, 'rows': [row],
+    }
+    (tmp_path / 'reclassify_report.json').write_text(json.dumps(report), encoding='utf-8')
+    response = client.get('/api/movetranscoded/reclassify-report')
+    assert response.status_code == 200
+    assert response.json()['report']['rows'][0]['id'] == 'row-1'
+    assert response.json()['stale'] is False
+
+    saved = client.put('/api/movetranscoded/reclassify-approval',
+                       json={'rows': [{'id': 'row-1'}]})
+    assert saved.status_code == 200
+    assert saved.json()['rows'] == 1
+    approval = client.get('/api/movetranscoded/reclassify-report').json()
+    assert approval['approval']['rows'][0]['genre'] == 'serien'
+
+    rejected = client.put('/api/movetranscoded/reclassify-approval',
+                          json={'rows': [{'id': 'nope'}]})
+    assert rejected.status_code == 422
+    assert client.get('/api/movetranscoded/reclassify-undo').json()['files'] == []
+
+
+def test_reclassify_job_kinds_are_accepted(routes_env):
+    from avior_dedup.server import movetranscoded_routes as routes
+
+    client, _tmp, release, started, history, _config = routes_env
+    for kind, flags in (
+        ('reclassify_audit', ['--reclassify-audit']),
+        ('reclassify_apply', ['--reclassify-apply', '--apply']),
+        ('reclassify_undo', ['--reclassify-undo']),
+    ):
+        response = client.post('/api/movetranscoded/jobs', json={'kind': kind})
+        assert response.status_code == 201, response.text
+        assert started.wait(5)
+        started.clear()
+        run_id = int(response.json()['job_id'])
+        release.set()
+        assert _wait_finished(history, run_id) == 'completed'
+        release.clear()
+        assert routes._job_flags(kind, None, None) == flags
 
 
 def test_scan_runs_the_real_cli_end_to_end(tmp_path, monkeypatch):

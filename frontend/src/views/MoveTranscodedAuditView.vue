@@ -1,0 +1,201 @@
+<script setup lang="ts">
+import { computed, onMounted, reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { useMoveTranscoded } from '../composables/useMoveTranscoded'
+import type { MoveTranscodedKind, ReclassifyRow } from '../types'
+
+const router = useRouter()
+const {
+  start,
+  loadReclassifyReport,
+  saveReclassifyApproval,
+  loadReclassifyUndo,
+} = useMoveTranscoded()
+
+const generated = ref<string>('')
+const counts = ref<Record<string, number>>({})
+const stale = ref(false)
+const rows = ref<ReclassifyRow[]>([])
+const selected = reactive<Record<string, boolean>>({})
+const search = ref('')
+const undoFiles = ref<string[]>([])
+const busy = ref(false)
+const error = ref<string | null>(null)
+const message = ref<string | null>(null)
+
+const filtered = computed(() => {
+  const term = search.value.trim().toLocaleLowerCase()
+  if (!term) return rows.value
+  return rows.value.filter((row) => [row.directory, row.source_path, row.reason, row.evidence]
+    .some((value) => value.toLocaleLowerCase().includes(term)))
+})
+const corrections = computed(() => filtered.value.filter(
+  (row) => row.category === 'correction' && row.scope === 'directory'))
+const mixed = computed(() => filtered.value.filter(
+  (row) => row.category === 'mixed' && row.scope === 'file'))
+const review = computed(() => filtered.value.filter((row) => row.category === 'review'))
+const selectedCount = computed(() => rows.value.filter((row) => selected[row.id]).length)
+
+async function refresh() {
+  error.value = null
+  try {
+    const data = await loadReclassifyReport()
+    rows.value = data.report.rows
+    generated.value = data.report.generated
+    counts.value = data.report.counts
+    stale.value = data.stale
+    for (const row of rows.value) {
+      if (!(row.id in selected)) selected[row.id] = data.approval.rows.some((item) => item.id === row.id)
+    }
+    undoFiles.value = await loadReclassifyUndo()
+  } catch (e) {
+    error.value = e instanceof Error
+      ? `${e.message} — bitte zuerst einen Audit-Lauf starten.`
+      : 'Bericht konnte nicht geladen werden.'
+  }
+}
+
+function approveAll() {
+  for (const row of corrections.value) selected[row.id] = true
+}
+
+async function save() {
+  busy.value = true
+  error.value = null
+  message.value = null
+  try {
+    const ids = rows.value.filter((row) => selected[row.id]).map((row) => row.id)
+    await saveReclassifyApproval(ids)
+    message.value = `${ids.length} Freigabe(n) gespeichert.`
+    await refresh()
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : 'Freigaben konnten nicht gespeichert werden.'
+  } finally {
+    busy.value = false
+  }
+}
+
+async function run(kind: MoveTranscodedKind, label: string) {
+  if (!window.confirm(`Soll die Aktion „${label}“ tatsächlich ausgeführt werden?`)) return
+  busy.value = true
+  error.value = null
+  message.value = null
+  try {
+    const jobId = await start(kind)
+    message.value = `${label} gestartet`
+    await router.push(`/movetranscoded/runs/${jobId}`)
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : 'Der Lauf konnte nicht gestartet werden.'
+  } finally {
+    busy.value = false
+  }
+}
+
+onMounted(() => { void refresh() })
+</script>
+
+<template>
+  <v-card>
+    <v-card-item>
+      <v-card-title class="text-none">Reclassify Audit</v-card-title>
+      <v-card-subtitle>
+        Bestehende Genre-Verzeichnisse prüfen, Ergebnisse freigeben und Moves im Container ausführen.
+      </v-card-subtitle>
+    </v-card-item>
+    <v-divider />
+
+    <v-card-text>
+      <v-alert type="info" variant="tonal" class="mb-3">
+        Der Audit verschiebt nichts. Erst nach gespeicherter Freigabe führt „Moves ausführen"
+        die Verschiebungen im Container über den sicheren Mover mit Undo aus.
+      </v-alert>
+      <v-alert v-if="error" type="error" variant="tonal" class="mb-3">{{ error }}</v-alert>
+      <v-alert v-if="message" type="success" variant="tonal" class="mb-3">{{ message }}</v-alert>
+      <v-alert v-if="stale" type="warning" variant="tonal" class="mb-3">
+        Der Bericht ist neuer als die gespeicherten Freigaben — bitte erneut prüfen und freigeben.
+      </v-alert>
+
+      <div class="d-flex flex-wrap ga-2 mb-4">
+        <v-btn variant="tonal" :disabled="busy" @click="run('reclassify_audit', 'Audit starten')">
+          Audit starten
+        </v-btn>
+        <v-btn variant="tonal" :disabled="busy" @click="refresh">Bericht neu laden</v-btn>
+        <v-btn color="primary" variant="tonal" :disabled="busy" @click="save">
+          Freigaben speichern ({{ selectedCount }})
+        </v-btn>
+        <v-btn color="warning" variant="tonal" :disabled="busy || !selectedCount"
+               @click="run('reclassify_apply', 'Freigegebene Moves ausführen')">
+          Moves ausführen
+        </v-btn>
+        <v-btn variant="tonal" :disabled="busy" @click="run('reclassify_undo', 'Undo ausführen')">
+          Undo
+        </v-btn>
+      </div>
+
+      <div v-if="generated" class="text-caption text-medium-emphasis mb-3">
+        Bericht: {{ generated }} · Korrekturen: {{ counts.corrections || 0 }} ·
+        Gemischt: {{ counts.mixed || 0 }} · Prüfung: {{ counts.review || 0 }}
+      </div>
+      <v-text-field v-model="search" label="Suche in Pfad, Grund und Beleg" density="compact"
+                    clearable class="mb-4" />
+
+      <template v-for="section in [
+        { title: 'Eindeutige Ordner', items: corrections, bulk: true },
+        { title: 'Gemischte Verzeichnisse (einzelne Movies)', items: mixed, bulk: false },
+        { title: 'Prüfliste', items: review, bulk: false },
+      ]" :key="section.title">
+        <div class="d-flex align-center ga-2 mb-2">
+          <div class="text-subtitle-1">{{ section.title }} ({{ section.items.length }})</div>
+          <v-btn v-if="section.bulk" size="small" variant="tonal" :disabled="busy"
+                 @click="approveAll">Alle freigeben</v-btn>
+        </div>
+        <v-sheet border class="mb-6">
+          <v-table density="compact" class="audit-table">
+            <thead>
+              <tr>
+                <th>Freigabe</th>
+                <th>Verzeichnis / Quelle</th>
+                <th>Aktuell</th>
+                <th>Ziel</th>
+                <th>Genre</th>
+                <th>Begründung</th>
+                <th>Beleg</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-if="!section.items.length">
+                <td colspan="7" class="text-medium-emphasis">Keine Einträge.</td>
+              </tr>
+              <tr v-for="row in section.items" :key="row.id">
+                <td>
+                  <v-checkbox v-model="selected[row.id]" density="compact" hide-details />
+                </td>
+                <td>
+                  <div class="path-cell">{{ row.directory }}</div>
+                  <div v-if="row.source_path && row.source_path !== row.directory"
+                       class="path-cell text-caption text-medium-emphasis">
+                    {{ row.source_path }}
+                  </div>
+                </td>
+                <td>{{ row.current_root }}</td>
+                <td class="path-cell">{{ row.proposed_target }}</td>
+                <td>{{ row.llm_genre }}</td>
+                <td>{{ row.reason }}</td>
+                <td>{{ row.evidence }}</td>
+              </tr>
+            </tbody>
+          </v-table>
+        </v-sheet>
+      </template>
+
+      <div v-if="undoFiles.length" class="text-caption text-medium-emphasis">
+        Undo-Dateien: <span v-for="file in undoFiles" :key="file" class="path-cell">{{ file }} </span>
+      </div>
+    </v-card-text>
+  </v-card>
+</template>
+
+<style scoped>
+.audit-table td { vertical-align: top; }
+.path-cell { word-break: break-all; }
+</style>

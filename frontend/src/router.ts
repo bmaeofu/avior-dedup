@@ -21,6 +21,7 @@ import MoveTranscodedRunDetailView from './views/MoveTranscodedRunDetailView.vue
 import MoveTranscodedPlanView from './views/MoveTranscodedPlanView.vue'
 import MoveTranscodedDuplicatesView from './views/MoveTranscodedDuplicatesView.vue'
 import MoveTranscodedConfigView from './views/MoveTranscodedConfigView.vue'
+import MoveTranscodedAuditView from './views/MoveTranscodedAuditView.vue'
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -87,6 +88,7 @@ const routes: RouteRecordRaw[] = [
       { path: 'runs/:id', name: 'movetranscoded-run', component: MoveTranscodedRunDetailView, meta: { page: 'Run detail' } },
       { path: 'plan', name: 'movetranscoded-plan', component: MoveTranscodedPlanView, meta: { page: 'Plan' } },
       { path: 'duplicates', name: 'movetranscoded-duplicates', component: MoveTranscodedDuplicatesView, meta: { page: 'Duplicates' } },
+      { path: 'audit', name: 'movetranscoded-audit', component: MoveTranscodedAuditView, meta: { page: 'Audit' } },
       { path: 'config', name: 'movetranscoded-config', component: MoveTranscodedConfigView, meta: { page: 'Config' } },
     ],
   },

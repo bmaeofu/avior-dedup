@@ -150,6 +150,9 @@ export interface ScraperInfo {
 // ---------------------------------------------------------------------------
 
 export type MoveTranscodedKind =
+  | 'reclassify_audit'
+  | 'reclassify_apply'
+  | 'reclassify_undo'
   | 'scan'
   | 'apply'
   | 'undo'
@@ -205,6 +208,40 @@ export interface MoveTranscodedPlan {
   entries: Array<Record<string, unknown>>
   transfer: number
   organize: number
+}
+
+export interface ReclassifyRow {
+  id: string
+  directory: string
+  current_root: string
+  proposed_target: string
+  llm_genre: string
+  reason: string
+  evidence: string
+  category: string
+  scope: 'directory' | 'file'
+  source_path: string
+}
+
+export interface ReclassifyReport {
+  generated: string
+  version: string
+  roots: string[]
+  model: string
+  counts: Record<string, number>
+  rows: ReclassifyRow[]
+}
+
+export interface ReclassifyApproval {
+  generated: string
+  report_generated: string
+  rows: ReclassifyRow[]
+}
+
+export interface ReclassifyReportResponse {
+  report: ReclassifyReport
+  approval: ReclassifyApproval
+  stale: boolean
 }
 
 export interface MoveTranscodedReport {
