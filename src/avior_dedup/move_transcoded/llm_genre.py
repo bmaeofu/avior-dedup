@@ -146,18 +146,18 @@ class Settings:
         )
 
 
-def _cache_path() -> str:
-    return str(module_data_dir() / CACHE_NAME)
+def _cache_path(cache_name: str = CACHE_NAME) -> str:
+    return str(module_data_dir() / cache_name)
 
 
-def _load_cache(model: str) -> dict[str, Verdict]:
+def _load_cache(model: str, cache_name: str = CACHE_NAME) -> dict[str, Verdict]:
     """Cached verdicts for THIS model; a model change invalidates them.
 
     Accepts the older shape (``{key: "dok"}`` without a reason) so an existing
     cache keeps working after the rationale was added.
     """
     try:
-        with open(_cache_path(), encoding="utf-8") as fh:
+        with open(_cache_path(cache_name), encoding="utf-8") as fh:
             data = json.load(fh)
     except (OSError, ValueError):
         return {}
@@ -177,8 +177,9 @@ def _load_cache(model: str) -> dict[str, Verdict]:
     return verdicts
 
 
-def _store_cache(model: str, entries: dict[str, Verdict]) -> None:
-    path = _cache_path()
+def _store_cache(model: str, entries: dict[str, Verdict],
+                 cache_name: str = CACHE_NAME) -> None:
+    path = _cache_path(cache_name)
     try:
         temporary = path + ".tmp"
         with open(temporary, "w", encoding="utf-8", newline="\n") as fh:
@@ -393,6 +394,8 @@ def suggest_genres(
     allowed: set[str],
     log: Callable[[str], None],
     settings: Settings | None = None,
+    cache_name: str = CACHE_NAME,
+    stats: dict[str, int] | None = None,
 ) -> dict[str, Verdict]:
     """Genre per queued recording: ``{normalized stem: Verdict}``.
 
@@ -400,10 +403,15 @@ def suggest_genres(
     so older callers keep working. Cached verdicts for the configured model
     answer first, so a re-scan asks nothing new; only the unresolved remainder
     goes out as ONE request. Returns ``{}`` when the feature is off or fails.
+    ``cache_name`` allows a separate cache (e.g. for a read-only audit);
+    ``stats`` receives ``failed_chunks`` and ``aborted`` when supplied.
     """
     if not items:
         return {}
     settings = settings or Settings.from_env()
+    if stats is not None:
+        stats["failed_chunks"] = 0
+        stats["aborted"] = 0
     if not settings.enabled():
         return {}
 
@@ -414,7 +422,7 @@ def suggest_genres(
     if not offered:
         return {}
 
-    cache = _load_cache(settings.model)
+    cache = _load_cache(settings.model, cache_name)
     verdicts: dict[str, Verdict] = {}
     pending: list[tuple[str, ...]] = []
     for item in items:
@@ -484,17 +492,23 @@ def suggest_genres(
                     continue
                 assignments = {}
                 failed_chunks += 1
+                if stats is not None:
+                    stats["failed_chunks"] += 1
                 log(f"LLM GENRE ERROR: chunk={number}/{len(chunks)} {exc} — "
                     f"{len(chunk)} recording(s) stay in the queue")
                 break
             except Exception as exc:  # noqa: BLE001 - the queue is the safe fallback
                 assignments = {}
                 failed_chunks += 1
+                if stats is not None:
+                    stats["failed_chunks"] += 1
                 log(f"LLM GENRE ERROR: chunk={number}/{len(chunks)} {exc} — "
                     f"{len(chunk)} recording(s) stay in the queue")
                 break
         elapsed = time.perf_counter() - started
         if quota_exhausted:
+            if stats is not None:
+                stats["aborted"] = 1
             remaining = len(chunks) - number + 1
             log(f"LLM GENRE ABORT: quota exhausted at chunk={number}/{len(chunks)} — "
                 f"{remaining} chunk(s) skipped, {len(verdicts)} verdict(s) cached, "
@@ -524,7 +538,7 @@ def suggest_genres(
             cache[key] = Verdict(genre, reason)
             log(f"LLM GENRE: {stem} -> {Verdict(genre, reason).label()} ({settings.model})")
         # Persist per chunk: a later failing chunk must not lose these verdicts.
-        _store_cache(settings.model, dict(cache))
+        _store_cache(settings.model, dict(cache), cache_name)
         log(f"LLM GENRE RESPONSE: chunk={number}/{len(chunks)} {elapsed:.2f}s "
             f"answers={len(assignments)} unknown={chunk_unknown} "
             f"rejected={chunk_rejected} model={settings.model}")

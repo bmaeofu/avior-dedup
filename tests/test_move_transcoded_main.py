@@ -27,6 +27,23 @@ class TestParser(unittest.TestCase):
         args = build_parser().parse_args(["--undo"])
         self.assertTrue(args.undo)
 
+    def test_reclassify_audit_flag(self):
+        self.assertFalse(build_parser().parse_args([]).reclassify_audit)
+        args = build_parser().parse_args(["--reclassify-audit"])
+        self.assertTrue(args.reclassify_audit)
+        self.assertFalse(args.apply)
+
+    def test_reclassify_audit_is_exclusive_with_apply(self):
+        with self.assertRaises(SystemExit):
+            build_parser().parse_args(["--reclassify-audit", "--apply"])
+
+    def test_reclassify_only(self):
+        self.assertIsNone(build_parser().parse_args([]).reclassify_only)
+        args = build_parser().parse_args(
+            ["--reclassify-audit", "--reclassify-only", "KrimiHD/SOKO,SerienHD/Babylon"]
+        )
+        self.assertEqual(args.reclassify_only, "KrimiHD/SOKO,SerienHD/Babylon")
+
     def test_apply_and_undo_are_exclusive(self):
         with self.assertRaises(SystemExit):
             build_parser().parse_args(["--apply", "--undo"])

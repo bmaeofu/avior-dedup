@@ -61,12 +61,14 @@ corrections for operator approval, never an automatic move.
   is an exclusive alternative to `--apply`, `--dry-run` and `--undo`; it loads
   the config, runs the audit and returns 0 on a completed report (also when
   some items were unresolved), 1 on a fatal setup error or a quota abort after
-  a partial report has been written.
-- `src/avior_dedup/move_transcoded/llm_genre.py`: add an optional
-  `cache_name` parameter to `suggest_genres`, `_load_cache` and `_store_cache`.
-  The default stays `llm_genre_cache.json`; the audit uses
-  `llm_genre_audit_cache.json` in `module_data_dir()` so generic recording
-  names cannot pollute the production cache.
+  a partial report has been written. `--reclassify-only NAMES` restricts a run
+  to comma-separated directory labels for the real-data calibration.
+- `src/avior_dedup/move_transcoded/llm_genre.py`: add optional `cache_name`
+  and `stats` parameters to `suggest_genres` (and `cache_name` to `_load_cache`
+  / `_store_cache`). The default cache stays `llm_genre_cache.json`; the audit
+  uses `llm_genre_audit_cache.json` in `module_data_dir()` so generic recording
+  names cannot pollute the production cache. `stats` receives `failed_chunks`
+  and `aborted` so a partial run can exit non-zero.
 - Reuse `movie_metadata.text_utils.read_text_raw` and
   `movie_metadata.metadata.epg_description` for sidecar parsing. No new parser.
 - Reuse `Config.organize_dirs`, `Config.genres` and `Config.source_dirs` for

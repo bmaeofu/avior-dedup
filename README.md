@@ -443,11 +443,23 @@ uv run avior-move-transcoded --apply              # execute to_be_moved.txt
 uv run avior-move-transcoded --undo               # roll back the last apply
 uv run avior-move-transcoded --merge-duplicates   # dry-run duplicate report
 uv run avior-move-transcoded --collapse-episode-dirs --apply
+uv run avior-move-transcoded --reclassify-audit   # read-only genre audit
 ```
 
 Other flags: `--merge-only NAMES` (restrict a merge run to specific groups),
 `--undo-file PATH` (undo from an archived `undo_NNN.txt`), `--genres all|serien,krimi,dok`,
-`--merge-overrides PATH`, `--collapse-skips PATH`, `--config PATH`.
+`--merge-overrides PATH`, `--collapse-skips PATH`, `--config PATH`,
+`--reclassify-only NAMES` (limit the audit to comma-separated directory labels,
+e.g. `KrimiHD/SOKO,SerienHD/Babylon`).
+
+`--reclassify-audit` checks existing directories in KrimiHD, SerienHD and
+DokHD against file names, EPG data and the configured `LLM_CHAT_*` model. It
+never moves anything: it writes `reclassify_report.md` and
+`reclassify_report.csv` to `/state`, with confident mismatches and uncertain
+cases in separate sections. LLM verdicts go into a separate
+`llm_genre_audit_cache.json`, so the production genre cache is untouched. A
+quota stop keeps the verdicts already collected; a re-run continues. The design
+is in `docs/move_transcoded/superpowers/specs/2026-12-19-reclassify-audit-design.md`.
 
 In the web UI, **Move Transcoded → New run** starts Scan/Apply/Undo (Undo takes
 an optional archive file), **Runs** lists every run with live output, **Plan**

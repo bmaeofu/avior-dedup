@@ -77,6 +77,15 @@ def build_parser() -> argparse.ArgumentParser:
     action.add_argument("--apply", action="store_true", help="actually move files (default is dry-run)")
     action.add_argument("--dry-run", action="store_true", help="plan only, change nothing (this is the default)")
     action.add_argument("--undo", action="store_true", help="restore the moves recorded in undo.txt")
+    action.add_argument(
+        "--reclassify-audit", action="store_true",
+        help="read-only audit of the existing genre directories; writes reports, moves nothing",
+    )
+    parser.add_argument(
+        "--reclassify-only", default=None, metavar="NAMES",
+        help="comma-separated directory labels to restrict --reclassify-audit to "
+             "(e.g. 'KrimiHD/SOKO,SerienHD/Babylon')",
+    )
     parser.add_argument(
         "--collapse-episode-dirs", action="store_true",
         help="merge per-episode dirs ('<Series>-Folge N…', '<Series> - <episode>') "
@@ -164,6 +173,21 @@ def main(argv: list[str] | None = None) -> int:
     plan_path = str(data_dir / cfg.plan_file)
     undo_path = str(data_dir / cfg.undo_file)
     log(version_label())
+
+    if args.reclassify_audit:
+        from .reclassify import run_audit
+
+        log("")
+        log("NEUER VORGANG: reclassify-audit (read-only)")
+        try:
+            summary = run_audit(
+                cfg, log,
+                only=args.reclassify_only.split(",") if args.reclassify_only else None,
+            )
+        except (OSError, ValueError) as exc:
+            print(f"ERROR: reclassification audit failed: {exc}", file=sys.stderr)
+            return 1
+        return 1 if summary.get("aborted") or summary.get("failed_chunks") else 0
 
     if args.genres == "all":
         scope = set(cfg.genres)
