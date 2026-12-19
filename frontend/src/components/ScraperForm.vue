@@ -23,9 +23,9 @@ const BOOLEAN_FLAGS = [
 const NUMBER_FLAGS = [
   ['--exclude-failed', 'Fehlgeschlagene Dateien erneut versuchen nach (Tage)'],
   ['--runtime-upper-pct', 'Obergrenze Laufzeit (%)'],
-  ['--runtime-lower-pct-short', 'Untergrenze kurze Filme (%)'],
-  ['--runtime-lower-pct-mid', 'Untergrenze mittlere Filme (%)'],
-  ['--runtime-lower-pct-long', 'Untergrenze lange Filme (%)'],
+  ['--runtime-lower-pct-short', 'Aufnahme ≤ 15 min: Kandidat darf bis zu {value} % kürzer sein'],
+  ['--runtime-lower-pct-mid', 'Aufnahme 15–60 min: Kandidat darf bis zu {value} % kürzer sein'],
+  ['--runtime-lower-pct-long', 'Aufnahme > 60 min: Kandidat darf bis zu {value} % kürzer sein'],
   ['--low-score-threshold', 'Schwellwert für niedrige Bewertung'],
 ] as const
 
@@ -52,6 +52,10 @@ const numberFlags = ref<Record<string, string>>({
   '--runtime-lower-pct-long': '15',
   '--low-score-threshold': '12',
 })
+
+function numberLabel(flag: string, label: string): string {
+  return label.replace('{value}', numberFlags.value[flag]?.trim() || '–')
+}
 
 const dirPaths = computed(() => dirs.value.map((dir) => dir.path))
 const canSave = computed(
@@ -210,7 +214,7 @@ function submit() {
         >
           <v-text-field
             v-model="numberFlags[flag]"
-            :label="label"
+            :label="numberLabel(flag, label)"
             type="number"
             density="compact"
             hide-details
