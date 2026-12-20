@@ -50,8 +50,10 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+# anchored: an unanchored `lib/` also ignored frontend/src/lib/ (source,
+# not packaging output) and silently dropped it from the repo
+/lib/
+/lib64/
 parts/
 sdist/
 var/

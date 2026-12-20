@@ -1,0 +1,53 @@
+// Shared fetch/WebSocket helpers used by every module composable.
+//
+// One implementation of error extraction, JSON reading and run streaming so
+// the modules cannot drift apart (they were three identical copies).
+
+export function errorMessage(data: unknown, status: number): string {
+  if (data && typeof data === 'object') {
+    if ('detail' in data && typeof data.detail === 'string') return data.detail
+    if ('error' in data && typeof data.error === 'string') return data.error
+  }
+  return `HTTP ${status}`
+}
+
+export async function readJson<T>(res: Response): Promise<T> {
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) {
+    throw new Error(errorMessage(data, res.status))
+  }
+  return data as T
+}
+
+export function jsonBody(body: unknown): RequestInit {
+  return {
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  }
+}
+
+/**
+ * Stream one CLI run over its WebSocket: log lines while it runs, the final
+ * status once it ends. Returns a close function.
+ */
+export function streamRun(
+  path: string,
+  onLine: (line: string) => void,
+  onStatus: (state: string, error: string | null) => void,
+): () => void {
+  const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:'
+  const ws = new WebSocket(`${protocol}//${location.host}${path}`)
+  ws.onmessage = (event) => {
+    const message = JSON.parse(event.data)
+    if (message.type === 'log' && typeof message.line === 'string') {
+      onLine(message.line)
+    } else if (message.type === 'status') {
+      onStatus(message.state, message.error ?? null)
+      ws.close()
+    }
+  }
+  ws.onerror = () => {
+    ws.close()
+  }
+  return () => ws.close()
+}
