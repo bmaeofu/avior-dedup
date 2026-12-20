@@ -220,7 +220,9 @@ def main() -> None:
     ) as log_file:
         result = run_create_missing_nfo_scan(source_dir, output_file, cfg, outfile, log_file)
 
-    sys.exit(0 if result.created > 0 or result.updated_artwork > 0 else 1)
+    # a completed scan is a success regardless of how many NFOs were created
+    # or updated; only exceptions or API-limit aborts exit non-zero
+    sys.exit(0)
 
 
 if __name__ == "__main__":

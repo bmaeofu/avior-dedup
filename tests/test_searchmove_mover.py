@@ -103,3 +103,46 @@ def test_execute_file_action_reports_missing_destination_dir(tmp_path: Path):
 
     assert record.status == "error: destination directory missing"
     assert lines[-1].endswith("destination directory missing")
+
+
+def test_move_mode_never_overwrites_an_existing_destination(tmp_path: Path):
+    src = tmp_path / "src" / "Movie.nfo"
+    (tmp_path / "src").mkdir()
+    src.write_text("NEW", encoding="utf-8")
+    dest = tmp_path / "dest" / "Movie.nfo"
+    (tmp_path / "dest").mkdir()
+    dest.write_text("EXISTING", encoding="utf-8")
+    lines: list[str] = []
+
+    record = mover.execute_file_action(
+        str(src), str(dest), ActivityMode.MOVE, lines.append
+    )
+
+    assert record.status == "already exists"
+    assert dest.read_text(encoding="utf-8") == "EXISTING"
+    assert src.read_text(encoding="utf-8") == "NEW"
+    assert any("Destination already exists" in line for line in lines)
+
+
+def test_copy_mode_never_overwrites_despite_stale_directory_cache(
+        tmp_path: Path):
+    # the destination appears AFTER the directory cache was populated — the
+    # old cache-based check would have clobbered it silently
+    src = tmp_path / "src" / "Movie.nfo"
+    (tmp_path / "src").mkdir()
+    src.write_text("NEW", encoding="utf-8")
+    dest_dir = tmp_path / "dest"
+    dest_dir.mkdir()
+
+    mover._DIRECTORY_FILE_INDEX_CACHE.clear()
+    mover.find_related_files(str(dest_dir / "unrelated.nfo"))  # cache dest listing
+    dest = dest_dir / "Movie.nfo"
+    dest.write_text("EXISTING", encoding="utf-8")
+
+    record = mover.execute_file_action(
+        str(src), str(dest), ActivityMode.COPY, lambda _msg: None
+    )
+
+    assert record.status == "already exists"
+    assert dest.read_text(encoding="utf-8") == "EXISTING"
+    assert src.exists()

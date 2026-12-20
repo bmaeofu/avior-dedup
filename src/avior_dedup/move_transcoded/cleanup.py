@@ -934,7 +934,7 @@ def consolidate_single_movie_dirs(
     selected: list[tuple[dict[str, Any], str]] = []
     summary = {"groups": 0, "entries_seen": 0, "moved": 0, "conflicts": 0,
                "skipped_existing": 0, "removed_dirs": 0, "new_dirs": 0,
-               "errors": 0, "verified": True}
+               "errors": 0, "rename_errors": 0, "verified": True}
     if targets is None:
         selected = [(group, group["proposed_target"]) for group in groups]
     else:
@@ -1018,7 +1018,11 @@ def consolidate_single_movie_dirs(
                 if entry.casefold() in target_names:
                     log(f"SINGLE MOVIE SKIP: {src} (already in {target_dir} — left in place)")
                     summary["skipped_existing"] += 1
-                    summary["errors"] += 1
+                    summary["verified"] = False
+                    continue
+                if fs.isdir(src):
+                    log(f"SINGLE MOVIE SKIP: {src} (subdirectory — left in place)")
+                    summary["skipped_existing"] += 1
                     summary["verified"] = False
                     continue
                 dest = fs.join(target_dir, entry)
@@ -1031,12 +1035,6 @@ def consolidate_single_movie_dirs(
                 if fs.lexists(dest):
                     log(f"SINGLE MOVIE SKIP: {src} -> {dest} (destination exists — left in place)")
                     summary["skipped_existing"] += 1
-                    summary["errors"] += 1
-                    summary["verified"] = False
-                    continue
-                if fs.isdir(src):
-                    log(f"SINGLE MOVIE SKIP: {src} (subdirectory — left in place)")
-                    summary["errors"] += 1
                     summary["verified"] = False
                     continue
                 expected = fs.size(src)
@@ -1044,20 +1042,22 @@ def consolidate_single_movie_dirs(
                     fs.rename(src, dest)
                 except OSError as exc:
                     log(f"SINGLE MOVIE ERROR: {src} -> {dest} ({exc}) — source left untouched")
-                    summary["errors"] += 1
+                    summary["rename_errors"] += 1
                     summary["verified"] = False
                     continue
+                # record the undo line the moment the rename committed — a
+                # later size mismatch must not lose the undo record
+                undo_lines.append(f"{dest}|{source_dir}")
                 actual = fs.size(dest)
                 if expected is not None and actual != expected:
                     log(f"SINGLE MOVIE VERIFY ERROR: {dest} has {actual} bytes, "
                         f"expected {expected} (source {src})")
-                    summary["errors"] += 1
+                    summary["rename_errors"] += 1
                     summary["verified"] = False
                     continue
                 summary["moved"] += 1
                 row["moves"] += 1
                 target_names.add(entry.casefold())
-                undo_lines.append(f"{dest}|{source_dir}")
             if apply:
                 try:
                     if fs.listdir(source_dir):
@@ -1070,12 +1070,15 @@ def consolidate_single_movie_dirs(
                     log(f"SINGLE MOVIE ERROR: cannot remove {source_dir} ({exc})")
                     summary["errors"] += 1
     if apply:
-        accounted = summary["moved"] + summary["skipped_existing"]
-        unaccounted = summary["entries_seen"] - accounted - summary["errors"]
+        # per-entry accounting uses only the per-entry counters; group-level
+        # errors (listing, rmdir, undo write) never inflate it
+        accounted = (summary["moved"] + summary["skipped_existing"]
+                     + summary["rename_errors"])
+        unaccounted = summary["entries_seen"] - accounted
         if unaccounted != 0:
             summary["verified"] = False
             log(f"SINGLE MOVIE VERIFY ERROR: {summary['entries_seen']} entries seen but "
-                f"{accounted} accounted for (+{summary['errors']} errors)")
+                f"{accounted} accounted for")
         else:
             log(f"SINGLE MOVIE VERIFY: all {summary['entries_seen']} entries accounted for")
         if undo_path and undo_lines:
@@ -1128,7 +1131,7 @@ def collapse_episode_dirs(
 
     summary = {"groups": 0, "entries_seen": 0, "moved": 0, "conflicts": 0,
                "skipped_existing": 0, "removed_dirs": 0, "errors": 0,
-               "verified": True}
+               "rename_errors": 0, "verified": True}
     undo_lines: list[str] = []
     rows: list[dict] = []
     meta = [
@@ -1188,7 +1191,6 @@ def collapse_episode_dirs(
                 if entry.casefold() in target_names:
                     log(f"COLLAPSE SKIP: {src} (already in {target} — left in place)")
                     summary["skipped_existing"] += 1
-                    summary["errors"] += 1
                     summary["verified"] = False
                     continue
                 dest = fs.join(target, entry)
@@ -1201,7 +1203,6 @@ def collapse_episode_dirs(
                 if fs.lexists(dest):
                     log(f"COLLAPSE SKIP: {src} -> {dest} (destination exists — left in place)")
                     summary["skipped_existing"] += 1
-                    summary["errors"] += 1
                     summary["verified"] = False
                     continue
                 expected = fs.size(src)
@@ -1209,20 +1210,22 @@ def collapse_episode_dirs(
                     fs.rename(src, dest)
                 except OSError as exc:
                     log(f"COLLAPSE ERROR: {src} -> {dest} ({exc}) — source left untouched")
-                    summary["errors"] += 1
+                    summary["rename_errors"] += 1
                     summary["verified"] = False
                     continue
+                # record the undo line the moment the rename committed — a
+                # later size mismatch must not lose the undo record
+                undo_lines.append(f"{dest}|{source_dir}")
                 actual = fs.size(dest)
                 if expected is not None and actual != expected:
                     log(f"COLLAPSE VERIFY ERROR: {dest} has {actual} bytes, "
                         f"expected {expected} (source {src})")
-                    summary["errors"] += 1
+                    summary["rename_errors"] += 1
                     summary["verified"] = False
                     continue
                 summary["moved"] += 1
                 row["moves"] += 1
                 target_names.add(entry.casefold())
-                undo_lines.append(f"{dest}|{source_dir}")
             if apply:
                 try:
                     if fs.listdir(source_dir):
@@ -1236,12 +1239,14 @@ def collapse_episode_dirs(
                     summary["errors"] += 1
 
     if apply:
-        accounted = summary["moved"] + summary["skipped_existing"]
-        unaccounted = summary["entries_seen"] - accounted - summary["errors"]
+        # per-entry accounting uses only the per-entry counters; group-level
+        # errors (listing, rmdir, undo write) never inflate it
+        accounted = summary["moved"] + summary["skipped_existing"] + summary["rename_errors"]
+        unaccounted = summary["entries_seen"] - accounted
         if unaccounted != 0:
             summary["verified"] = False
             log(f"COLLAPSE VERIFY ERROR: {summary['entries_seen']} entries seen but "
-                f"{accounted} accounted for (+{summary['errors']} errors)")
+                f"{accounted} accounted for")
         else:
             log(f"COLLAPSE VERIFY: all {summary['entries_seen']} entries accounted for")
         if undo_path and undo_lines:
@@ -1295,7 +1300,7 @@ def merge_duplicates(
     summary = {"groups": 0, "entries_seen": 0, "moved": 0, "conflicts": 0,
                "skipped_existing": 0, "removed_dirs": 0,
                "indistinct_groups": 0, "filtered_out": 0,
-               "errors": 0, "verified": True}
+               "errors": 0, "rename_errors": 0, "verified": True}
     undo_lines: list[str] = []
     rows: list[dict] = []
     # Optional restriction to specific groups (validate one group first). The
@@ -1412,7 +1417,6 @@ def merge_duplicates(
                 if fs.lexists(dest):
                     log(f"MERGE SKIP: {src} -> {dest} (destination exists — left in place)")
                     summary["skipped_existing"] += 1
-                    summary["errors"] += 1
                     summary["verified"] = False
                     continue
                 expected_size = fs.size(src)
@@ -1423,19 +1427,21 @@ def merge_duplicates(
                     # no copy/delete fallback: a failed move must leave the
                     # source untouched rather than risk a partial copy
                     log(f"MERGE ERROR: {src} -> {dest} ({exc}) — source left untouched")
-                    summary["errors"] += 1
+                    summary["rename_errors"] += 1
                     continue
+                # record the undo line the moment the rename committed — a
+                # later size mismatch must not lose the undo record
+                undo_lines.append(f"{dest}|{src_dir}")
                 actual_size = fs.size(dest)
                 if expected_size is not None and actual_size != expected_size:
                     log(f"MERGE VERIFY ERROR: {dest} has {actual_size} bytes, "
                         f"expected {expected_size} (source {src})")
-                    summary["errors"] += 1
+                    summary["rename_errors"] += 1
                     summary["verified"] = False
                     continue
                 summary[summary_key] += 1
                 if kind == "MOVE":
                     target_names.add(entry.casefold())
-                undo_lines.append(f"{dest}|{src_dir}")
             if apply:
                 try:
                     if fs.listdir(src_dir):
@@ -1468,16 +1474,19 @@ def merge_duplicates(
     # quarantined, skipped (existing destination) or failed. A mismatch means
     # the run did something it did not report — never silently accept that.
     if apply:
-        accounted = summary["moved"] + summary["conflicts"] + summary["skipped_existing"]
-        unaccounted = summary["entries_seen"] - accounted - summary["errors"]
+        # per-entry accounting uses only the per-entry counters; group-level
+        # errors (listing, rmdir, undo write) never inflate it
+        accounted = (summary["moved"] + summary["conflicts"]
+                     + summary["skipped_existing"] + summary["rename_errors"])
+        unaccounted = summary["entries_seen"] - accounted
         if unaccounted != 0:
             summary["verified"] = False
             log(f"MERGE VERIFY ERROR: {summary['entries_seen']} entries seen but "
-                f"{accounted} accounted for (+{summary['errors']} errors) — "
-                f"{unaccounted} unaccounted; inspect the source dirs")
+                f"{accounted} accounted for — {unaccounted} unaccounted; "
+                "inspect the source dirs")
         else:
             log(f"MERGE VERIFY: all {summary['entries_seen']} entries accounted for "
                 f"(moved={summary['moved']}, quarantined={summary['conflicts']}, "
-                f"skipped={summary['skipped_existing']}, errors={summary['errors']})")
+                f"skipped={summary['skipped_existing']}, rename_errors={summary['rename_errors']})")
     _write_reports(report_path, summary_path, meta, rows, recorded)
     return summary

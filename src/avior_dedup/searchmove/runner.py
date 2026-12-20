@@ -147,7 +147,7 @@ def run_search_move_job(
 
         for i, file_path in enumerate(files_to_search):
             if cancel_check():
-                raise _Cancelled
+                raise SearchMoveCancelled
 
             # Heartbeat before expensive matching (XML parse / SMB sibling checks)
             progress_cb(
@@ -186,65 +186,66 @@ def run_search_move_job(
                 dirs_total=total,
                 groups_found=len(matches),
             )
+        # Record search duration
+        search_seconds = monotonic() - search_started_at
+
+        # Execute phase — move/copy/delete matched file sets
+        action_counter: Counter[str] = Counter()
+        execute_started_at = monotonic()
+        total_actions = len(matches)
+        files_acted = 0
+        progress_cb(phase="executing", files_moved=0, total_files_to_move=total_actions)
+
+        for i, match in enumerate(matches):
+            if cancel_check():
+                raise SearchMoveCancelled
+
+            # Heartbeat before processing this match (video + its siblings = 1 unit).
+            progress_cb(
+                phase="executing",
+                current_file=match.file_path,
+                files_moved=files_acted,
+                total_files_to_move=total_actions,
+            )
+
+            # Pass preserve_dirs and source to mover so destination structure
+            # can mirror the source when requested.
+            records = process_match(match.file_path, dest, mode, log_fn, source, preserve_dirs)
+            for rec in records:
+                action_counter[rec.status] += 1
+
+            files_acted = i + 1
+            progress_cb(
+                phase="executing",
+                current_file=match.file_path,
+                files_moved=files_acted,
+                total_files_to_move=total_actions,
+            )
+
+        # Record execute and total durations
+        execute_seconds = monotonic() - execute_started_at
+        total_seconds = monotonic() - started_at
+
+        # Append summary statistics and timestamps to the results file if present
+        if out_handle:
+            try:
+                ended_dt = datetime.now()
+                out_handle.write("--- JOB SUMMARY ---\n")
+                out_handle.write(f"Job_End:\t{ended_dt.strftime('%Y-%m-%d %H:%M:%S')}\n")
+                out_handle.write(f"Duration_Seconds:\t{total_seconds:.3f}\n")
+                out_handle.write(f"Files_Scanned:\t{total}\n")
+                out_handle.write(f"Files_Matched:\t{len(matches)}\n")
+                out_handle.write(f"Action_Counts:\t{dict(action_counter)}\n")
+                for k, v in dict(action_counter).items():
+                    out_handle.write(f"Action_{k}:\t{v}\n")
+                out_handle.write("--- END JOB SUMMARY ---\n")
+            except Exception:
+                pass
     finally:
-        # keep output file open until after execution phase so we can append final stats
-        pass
-    # Record search duration
-    search_seconds = monotonic() - search_started_at
-
-    # Execute phase — move/copy/delete matched file sets
-    action_counter: Counter[str] = Counter()
-    execute_started_at = monotonic()
-    total_actions = len(matches)
-    files_acted = 0
-    progress_cb(phase="executing", files_moved=0, total_files_to_move=total_actions)
-
-    for i, match in enumerate(matches):
-        if cancel_check():
-            raise _Cancelled
-
-        # Heartbeat before processing this match (video + its siblings = 1 unit).
-        progress_cb(
-            phase="executing",
-            current_file=match.file_path,
-            files_moved=files_acted,
-            total_files_to_move=total_actions,
-        )
-
-        # Pass preserve_dirs and source to mover so destination structure
-        # can mirror the source when requested.
-        records = process_match(match.file_path, dest, mode, log_fn, source, preserve_dirs)
-        for rec in records:
-            action_counter[rec.status] += 1
-
-        files_acted = i + 1
-        progress_cb(
-            phase="executing",
-            current_file=match.file_path,
-            files_moved=files_acted,
-            total_files_to_move=total_actions,
-        )
-
-    # Record execute and total durations
-    execute_seconds = monotonic() - execute_started_at
-    total_seconds = monotonic() - started_at
-
-    # Append summary statistics and timestamps to the results file if present
-    if out_handle:
-        try:
-            ended_dt = datetime.now()
-            out_handle.write("--- JOB SUMMARY ---\n")
-            out_handle.write(f"Job_End:\t{ended_dt.strftime('%Y-%m-%d %H:%M:%S')}\n")
-            out_handle.write(f"Duration_Seconds:\t{total_seconds:.3f}\n")
-            out_handle.write(f"Files_Scanned:\t{total}\n")
-            out_handle.write(f"Files_Matched:\t{len(matches)}\n")
-            out_handle.write(f"Action_Counts:\t{dict(action_counter)}\n")
-            for k, v in dict(action_counter).items():
-                out_handle.write(f"Action_{k}:\t{v}\n")
-            out_handle.write("--- END JOB SUMMARY ---\n")
-        except Exception:
-            pass
-        finally:
+        # close the results file on EVERY exit path — a cancelled job raises
+        # SearchMoveCancelled mid-loop and must not leak the handle (which
+        # locks the file on Windows/SMB)
+        if out_handle:
             try:
                 out_handle.close()
             except Exception:
@@ -264,8 +265,16 @@ def run_search_move_job(
     )
 
 
-class _Cancelled(Exception):
-    """Internal signal for job cancellation."""
+class SearchMoveCancelled(Exception):
+    """Raised when ``cancel_check`` signals cancellation mid-job.
+
+    The server maps this to its ``JobCancelled`` so a cancelled run is
+    recorded as cancelled, not as failed.
+    """
+
+
+# keep the historical internal name working for existing imports
+_Cancelled = SearchMoveCancelled
 
 
 def _collect_files(
@@ -299,7 +308,7 @@ def _collect_files(
     if recursive:
         for dirpath, dirnames, filenames in os.walk(source):
             if cancel_check():
-                raise _Cancelled
+                raise SearchMoveCancelled
             dirnames[:] = [d for d in dirnames if not _is_ignored_dir(os.path.join(dirpath, d))]
             progress_cb(phase="scanning", current_dir=dirpath, files_scanned=scan_count)
             for fname in filenames:
@@ -316,7 +325,7 @@ def _collect_files(
             with os.scandir(source) as entries:
                 for entry in entries:
                     if cancel_check():
-                        raise _Cancelled
+                        raise SearchMoveCancelled
                     if entry.is_dir() and _is_ignored_dir(entry.path):
                         continue
                     if entry.is_file():

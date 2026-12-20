@@ -1,9 +1,9 @@
 """Sibling-set resolution and moves.
 
-The suffix lists are VERBATIM copies from
-`C:\\repos\\avior-dedup\\src\\avior_dedup\\searchmove\\models.py` (lines 53-77)
-— the user-defined contract for which files belong to one movie/episode set.
-`.batch.log` is intentionally NOT part of the set.
+The suffix tables live in ONE shared module
+(``avior_dedup.sibling_sets``) imported by searchmove, move_transcoded and
+add_rating alike — the contract for which files belong to one movie/episode
+set. `.batch.log` is intentionally NOT part of the set.
 """
 
 from __future__ import annotations
@@ -35,6 +35,12 @@ def safe_move_file(source: str, dest: str, log: Callable[[str], None]) -> tuple[
     * the destination size is verified against the source;
     * on the copy fallback the source is deleted only after a verified copy;
     * on any failure the source is left untouched.
+
+    Failure mode after a committed rename: if the destination size does not
+    match, the file is renamed back to ``source`` so nothing sits unverified at
+    the destination with the source gone. If that restore fails, the caller
+    gets ``(False, "error")`` with a CRITICAL log line — the file remains at
+    the destination, unverified, and must not be counted as a success.
     """
     if os.path.lexists(dest):
         return False, "conflict"
@@ -68,55 +74,63 @@ def safe_move_file(source: str, dest: str, log: Callable[[str], None]) -> tuple[
         log(f"MOVE COPY: {source} -> {dest} (rename failed: {rename_exc})")
         return True, "copy"
     if _size(dest) != src_size:
-        log(f"VERIFY ERROR: {dest} size mismatch after rename (source {source})")
+        # rename committed, but the file at dest does not match the source:
+        # put it back so the source is never gone with data unverified
+        try:
+            os.rename(dest, source)
+        except OSError as restore_exc:
+            log(f"VERIFY ERROR: {dest} size mismatch after rename; CRITICAL: "
+                f"restore to {source} failed ({restore_exc}) — file left at "
+                "the destination unverified")
+            return False, "error"
+        log(f"VERIFY ERROR: {dest} size mismatch after rename — "
+            f"source restored to {source}")
         return False, "error"
     log(f"MOVE RENAME: {source} -> {dest}")
     return True, "rename"
 
-# --- Verbatim from avior-dedup searchmove/models.py ---------------------------
-MD_CANDIDATES: list[str] = [
-    ".txt", ".log", ".mp2", ".mp4", ".mkv", ".ts", ".nfo",
-    ".mp2.log", ".mpg.log", ".mkv.log", ".plot.txt",
-    "-fanart.jpg", "-poster.jpg", "-landscape.jpg", "-thumb.jpg",
-    ".mp4.INFO.log", ".mp2.INFO.log", ".ts.INFO.log", ".mkv.INFO.log",
-    # subtitle sidecars — deliberate ADDITION to the avior-dedup table (see
-    # AGENTS.md §5.1): these must travel with their video, otherwise a moved
-    # recording loses its subtitles.
-    ".srt", ".ttml", ".ass",
-]
+def safe_move_dir(source: str, dest: str, log: Callable[[str], None]) -> tuple[bool, str]:
+    """Move one directory without ever overwriting or losing data.
 
-VIDEO_SUFFIXES: list[str] = [".mkv", ".ts", ".mpg", ".mp4"]
+    Same contract as ``safe_move_file`` for directories: an existing
+    destination is a conflict (POSIX ``os.rename`` would silently replace an
+    empty directory), the move is one atomic same-filesystem rename, and if
+    the destination does not verify as the moved directory afterwards, the
+    rename is rolled back.
+    """
+    if os.path.lexists(dest):
+        return False, "conflict"
+    try:
+        os.rename(source, dest)
+    except OSError as exc:
+        log(f"MOVE ERROR: {source} -> {dest} ({exc}) — source left untouched")
+        return False, "error"
+    if not os.path.isdir(dest):
+        # rename committed, but the destination is not the directory we
+        # moved: put it back so the source is never gone unverified
+        try:
+            os.rename(dest, source)
+        except OSError as restore_exc:
+            log(f"VERIFY ERROR: {dest} is not a directory; CRITICAL: "
+                f"restore to {source} failed ({restore_exc})")
+            return False, "error"
+        log(f"VERIFY ERROR: {dest} is not a directory — source restored to {source}")
+        return False, "error"
+    log(f"MOVE DIR: {source} -> {dest}")
+    return True, "rename"
 
-RELATED_SUFFIXES: list[str] = sorted(
-    set(MD_CANDIDATES + VIDEO_SUFFIXES), key=len, reverse=True
-)
 
-STRIP_EXTENSIONS: frozenset[str] = frozenset(
-    {".info", ".mkv", ".ts", ".mpg", ".mp2", ".nfo"}
+# --- ONE shared sibling table (see avior_dedup.sibling_sets) ------------------
+# Previously a verbatim copy of the searchmove table with local additions;
+# now imported so sibling detection cannot diverge between modules.
+from avior_dedup.sibling_sets import (  # noqa: F401 — re-exported contract
+    MD_CANDIDATES,
+    RELATED_SUFFIXES,
+    STRIP_EXTENSIONS,
+    VIDEO_SUFFIXES,
+    strip_to_stem,
 )
 # ------------------------------------------------------------------------------
-
-
-def strip_to_stem(filename: str) -> str:
-    """Strip the longest known suffix, then repeatedly known extensions.
-
-    Mirrors avior-dedup `_strip_to_stem`: ``X.mkv.INFO.log`` -> ``X``,
-    ``X.mkv`` -> ``X``, ``X.batch.log`` stays ``X.batch`` (no known suffix
-    matches `.batch.log`).
-    """
-    lower = filename.casefold()
-    stem = filename
-    for suffix in RELATED_SUFFIXES:
-        if lower.endswith(suffix):
-            stem = filename[: -len(suffix)]
-            break
-    while True:
-        ext = os.path.splitext(stem)[1].casefold()
-        if ext in STRIP_EXTENSIONS:
-            stem = os.path.splitext(stem)[0]
-        else:
-            break
-    return stem
 
 
 def find_related_files(

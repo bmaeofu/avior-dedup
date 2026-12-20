@@ -17,7 +17,7 @@ from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
 
 from avior_dedup.cli import get_numbered_log_file
 from avior_dedup.searchmove.models import ActivityMode
-from avior_dedup.searchmove.runner import run_search_move_job
+from avior_dedup.searchmove.runner import SearchMoveCancelled, run_search_move_job
 from avior_dedup.searchmove.mover import clear_directory_file_index_cache
 from avior_dedup.server.progress import JobCancelled, ProgressReporter
 from avior_dedup.permissions import ensure_output_permissions
@@ -132,21 +132,26 @@ def _run_searchmove_job(
         def cancel_check() -> bool:
             return reporter.cancelled
 
-        result = run_search_move_job(
-            source=source,
-            dest=dest,
-            mode=mode,
-            ignored_directories=req.ignored_directories,
-            extensions=req.extensions,
-            search_expressions=req.search_expressions,
-            recursive=req.recursive,
-            preserve_dirs=getattr(req, 'preserve_dirs', False),
-            progress_cb=progress_cb,
-            log_fn=log_fn,
-            cancel_check=cancel_check,
-            output_path=output_path,
-            log_path=log_path,
-        )
+        try:
+            result = run_search_move_job(
+                source=source,
+                dest=dest,
+                mode=mode,
+                ignored_directories=req.ignored_directories,
+                extensions=req.extensions,
+                search_expressions=req.search_expressions,
+                recursive=req.recursive,
+                preserve_dirs=getattr(req, 'preserve_dirs', False),
+                progress_cb=progress_cb,
+                log_fn=log_fn,
+                cancel_check=cancel_check,
+                output_path=output_path,
+                log_path=log_path,
+            )
+        except SearchMoveCancelled:
+            # the runner's internal cancel signal must be recorded as a
+            # cancellation, not a failure
+            raise JobCancelled from None
 
         sm_result = SearchMoveResult(
             files_scanned=result.files_scanned,

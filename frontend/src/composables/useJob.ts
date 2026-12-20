@@ -45,6 +45,11 @@ export function useJob() {
 
     ws.onerror = () => {
       error.value = 'WebSocket connection error'
+      // a broken stream must surface as a failed job, not a silent hang in
+      // 'running'
+      if (isRunning.value) {
+        state.value = 'failed'
+      }
       ws?.close()
     }
   }

@@ -20,6 +20,7 @@ from datetime import datetime
 
 from avior_dedup import config
 from avior_dedup.cli import get_numbered_log_file
+from avior_dedup.server.atomic import atomic_write_yaml
 from avior_dedup.dedup.planner import build_move_plan, execute_move_plan
 from avior_dedup.dedup.reporting import sort_and_finalize_log
 from avior_dedup.dedup.scanner import find_duplicates
@@ -472,9 +473,14 @@ async def put_config(name: str, body: ConfigUpdate) -> None:
     """Overwrite a YAML config file and reload the in-memory cache."""
     if name not in _VALID_CONFIG_NAMES:
         raise HTTPException(status_code=404, detail=f"Unknown config '{name}'")
+    if not isinstance(body.content, (dict, list)):
+        # a YAML root must be a mapping or a list — anything else (string,
+        # number, null) would corrupt the config for every reader
+        raise HTTPException(
+            status_code=422, detail="Config content must be a mapping or a list"
+        )
     path = config.config_path(name)
-    with open(path, "w", encoding="utf-8") as fh:
-        yaml.dump(body.content, fh, allow_unicode=True)
+    atomic_write_yaml(path, body.content)
     config.reload()
 
 
@@ -534,19 +540,31 @@ async def ws_job_progress(websocket: WebSocket, job_id: str) -> None:
 # Static file serving (production frontend build)
 # ---------------------------------------------------------------------------
 
-_FRONTEND_DIST = Path(os.getenv("AVIOR_DEDUP_FRONTEND_DIST", ""))
-if not _FRONTEND_DIST.is_dir():
-    _FRONTEND_DIST = Path(__file__).parent.parent.parent.parent / "frontend" / "dist"
+# Path("") resolves to "." and passes is_dir() — an unset env var must fall
+# back to the repo's built frontend, never serve from the process CWD
+_env_dist = os.getenv("AVIOR_DEDUP_FRONTEND_DIST", "").strip()
+_FRONTEND_DIST = (
+    Path(_env_dist) if _env_dist
+    else Path(__file__).parent.parent.parent.parent / "frontend" / "dist"
+)
 if _FRONTEND_DIST.is_dir():
     _INDEX_HTML = _FRONTEND_DIST / "index.html"
 
     # SPA catch-all: serve index.html for Vue Router history-mode routes
     @app.get("/{full_path:path}")
     async def spa_fallback(full_path: str) -> FileResponse:
-        # Serve actual static files if they exist
-        static_file = _FRONTEND_DIST / full_path
-        if full_path and static_file.is_file():
-            return FileResponse(static_file)
+        # unmatched API paths must return a real 404, not the SPA shell
+        if full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="Not found")
+        if full_path:
+            candidate = (_FRONTEND_DIST / full_path).resolve()
+            try:
+                # containment: never serve anything outside the frontend dist
+                candidate.relative_to(_FRONTEND_DIST.resolve())
+            except ValueError:
+                raise HTTPException(status_code=404, detail="Not found")
+            if candidate.is_file():
+                return FileResponse(candidate)
         return FileResponse(_INDEX_HTML)
 
 

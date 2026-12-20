@@ -22,6 +22,7 @@ import MoveTranscodedPlanView from './views/MoveTranscodedPlanView.vue'
 import MoveTranscodedDuplicatesView from './views/MoveTranscodedDuplicatesView.vue'
 import MoveTranscodedConfigView from './views/MoveTranscodedConfigView.vue'
 import MoveTranscodedAuditView from './views/MoveTranscodedAuditView.vue'
+import NotFoundView from './views/NotFoundView.vue'
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -92,6 +93,9 @@ const routes: RouteRecordRaw[] = [
       { path: 'config', name: 'movetranscoded-config', component: MoveTranscodedConfigView, meta: { page: 'Config' } },
     ],
   },
+  // real 404 for every unmatched path — the SPA fallback must not swallow
+  // typos into a blank page
+  { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView, meta: { page: 'Nicht gefunden' } },
 ]
 
 const router = createRouter({

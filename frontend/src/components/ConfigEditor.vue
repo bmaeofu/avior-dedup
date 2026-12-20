@@ -16,8 +16,11 @@ const dictKeys = computed(() => {
 const leftKeys = computed(() => dictKeys.value.filter((_, i) => i % 2 === 0))
 const rightKeys = computed(() => dictKeys.value.filter((_, i) => i % 2 === 1))
 
-const { data, loading, error, saved, load, save } = useConfig(props.configName)
+const { data, loading, saving, error, saved, load, save } = useConfig(props.configName)
 const localData = ref<any>(null)
+// original type per scalar dict key — a text field always yields strings,
+// but numbers and booleans must round-trip as numbers and booleans
+const originalTypes = ref<Record<string, string>>({})
 
 onMounted(() => {
   load()
@@ -26,6 +29,13 @@ onMounted(() => {
 watch(data, (val) => {
   if (val !== null) {
     localData.value = JSON.parse(JSON.stringify(val))
+    const types: Record<string, string> = {}
+    if (localData.value && typeof localData.value === 'object' && !Array.isArray(localData.value)) {
+      for (const [key, value] of Object.entries(localData.value)) {
+        types[key] = typeof value
+      }
+    }
+    originalTypes.value = types
   }
 })
 
@@ -41,6 +51,18 @@ function updateList(newVal: string[]) {
 
 function updateDictKey(key: string, newVal: string[]) {
   localData.value[key] = newVal
+}
+
+function setDictValue(key: string, raw: unknown): void {
+  const kind = originalTypes.value[key]
+  if (kind === 'number') {
+    const num = typeof raw === 'string' ? Number(raw) : Number(raw)
+    localData.value[key] = raw === '' || Number.isNaN(num) ? raw : num
+  } else if (kind === 'boolean') {
+    localData.value[key] = typeof raw === 'string' ? raw === 'true' : Boolean(raw)
+  } else {
+    localData.value[key] = raw
+  }
 }
 
 function handleSave() {
@@ -70,10 +92,11 @@ function handleSave() {
             />
             <v-text-field
               v-else
-              v-model="localData[key]"
+              :model-value="localData[key]"
               :label="key"
               density="compact"
               variant="outlined"
+              @update:model-value="(v: unknown) => setDictValue(String(key), v)"
             />
           </div>
         </div>
@@ -87,10 +110,11 @@ function handleSave() {
             />
             <v-text-field
               v-else
-              v-model="localData[key]"
+              :model-value="localData[key]"
               :label="key"
               density="compact"
               variant="outlined"
+              @update:model-value="(v: unknown) => setDictValue(String(key), v)"
             />
           </div>
         </div>
@@ -105,18 +129,19 @@ function handleSave() {
           @update:model-value="(v: string[]) => updateDictKey(String(key), v)"
           :label="String(key)"
         />
-        <v-text-field
-          v-else
-          v-model="localData[key]"
-          :label="String(key)"
-          density="compact"
-          variant="outlined"
-        />
+            <v-text-field
+              v-else
+              :model-value="localData[key]"
+              :label="String(key)"
+              density="compact"
+              variant="outlined"
+              @update:model-value="(v: unknown) => setDictValue(String(key), v)"
+            />
       </div>
     </template>
 
     <div class="d-flex align-center mt-4">
-      <v-btn color="primary" :loading="loading" prepend-icon="mdi-content-save" @click="handleSave">
+      <v-btn color="primary" :loading="saving" :disabled="loading" prepend-icon="mdi-content-save" @click="handleSave">
         Save
       </v-btn>
       <v-fade-transition>

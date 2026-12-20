@@ -44,9 +44,10 @@ _PAID_DEFAULTS = {
     "MODEL": "hy4-flash",
 }
 
-# What each genre means for the model. Only genres that may actually be planned
-# are offered (excluded genres such as films are handled manually after
-# scraping and never offered, so the model cannot route into them).
+# What each genre means for the model. Excluded genres (filme,
+# unterhaltung) are offered as well: naming them is the honest answer and the
+# log then shows the true content — the caller keeps those recordings in the
+# source (excluded_genres are never moved).
 GENRE_MEANINGS: dict[str, str] = {
     "krimi": "Krimi-/Thriller-/Ermittlerserie (Tatort, SOKO, Polizeiruf, Mord …)",
     "serien": "fiktionale Serie, die in keine andere Kategorie passt "
@@ -167,6 +168,9 @@ def go_model_choice(env: dict[str, str] | None = None) -> dict[str, Any]:
             "source": "catalog",
         }
     configured = (source.get("LLM_CHAT_PAID_MODEL") or "").strip()
+    if configured.lower() == "auto":
+        # compose's default sentinel: an unset value, never a real model id
+        configured = ""
     model = configured or _PAID_DEFAULTS["MODEL"]
     return {
         "base_url": _PAID_DEFAULTS["BASE_URL"], "model": model,
@@ -244,7 +248,11 @@ class Settings:
         source = os.environ if env is None else env
 
         def text(name: str) -> str:
-            return (source.get(f"{prefix}{name}") or "").strip()
+            value = (source.get(f"{prefix}{name}") or "").strip()
+            if name in ("BASE_URL", "MODEL") and value.lower() == "auto":
+                # compose's default sentinel: an unset value, not a real name
+                return ""
+            return value
 
         def number(name: str, default: float) -> float:
             raw = text(name)

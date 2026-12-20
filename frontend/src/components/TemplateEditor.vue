@@ -9,7 +9,7 @@ interface Template {
   search_expressions: string[]
 }
 
-const { data, loading, error, saved, load, save } = useConfig('searchmove_templates')
+const { data, loading, saving, error, saved, load, save } = useConfig('searchmove_templates')
 const templates = ref<Template[]>([])
 const expandedPanels = ref<number[]>([])
 
@@ -139,7 +139,8 @@ function handleSave() {
       </v-btn>
       <v-btn
         color="primary"
-        :loading="loading"
+        :loading="saving"
+        :disabled="loading"
         prepend-icon="mdi-content-save"
         class="text-none"
         @click="handleSave"

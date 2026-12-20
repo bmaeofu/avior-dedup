@@ -1,31 +1,14 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useScraper } from '../composables/useScraper'
+import { useRunHistoryList } from '../composables/useRunHistoryList'
 import type { RunHistoryEntry } from '../types'
 
 const router = useRouter()
 const { retry } = useScraper()
-
-const runs = ref<RunHistoryEntry[]>([])
-const loading = ref(true)
-const error = ref<string | null>(null)
+const { runs, loading, error, refresh } = useRunHistoryList('scraper')
 const busyId = ref<number | null>(null)
-let timer: number | null = null
-
-async function load() {
-  error.value = null
-  try {
-    const res = await fetch('/api/history?module=scraper')
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    const data: { runs: RunHistoryEntry[] } = await res.json()
-    runs.value = data.runs
-  } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Läufe konnten nicht geladen werden.'
-  } finally {
-    loading.value = false
-  }
-}
 
 function param(run: RunHistoryEntry, key: string): string {
   const value = run.params[key]
@@ -57,16 +40,6 @@ async function repeat(run: RunHistoryEntry) {
   }
 }
 
-onMounted(() => {
-  void load()
-  timer = window.setInterval(() => {
-    void load()
-  }, 5000)
-})
-
-onUnmounted(() => {
-  if (timer !== null) window.clearInterval(timer)
-})
 </script>
 
 <template>
@@ -81,7 +54,7 @@ onUnmounted(() => {
       <v-alert v-if="error" type="error" variant="tonal" class="mb-3">{{ error }}</v-alert>
 
       <div class="d-flex align-center mb-3">
-        <v-btn size="small" variant="tonal" prepend-icon="mdi-refresh" :loading="loading" @click="load">
+        <v-btn size="small" variant="tonal" prepend-icon="mdi-refresh" :loading="loading" @click="refresh">
           Aktualisieren
         </v-btn>
       </div>

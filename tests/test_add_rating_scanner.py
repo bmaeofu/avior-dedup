@@ -1,0 +1,160 @@
+"""Behavioral tests for the add_rating scanner's destructive options.
+
+``clean_nfo_filenames`` must rename the complete sibling set or nothing at
+all; ``remove_orphan_md`` must never delete the ``.nfo`` being processed and
+must probe video existence case-insensitively.
+"""
+
+from __future__ import annotations
+
+import os
+
+from movie_metadata.config import RunConfig
+
+from avior_dedup.add_rating import scanner as scanner_module
+from avior_dedup.add_rating.scanner import search_path
+
+
+def _run(source, tmp_path, monkeypatch, **flags) -> tuple[str, list[str]]:
+    """Run search_path over ``source`` with a no-op processing core.
+
+    Returns (output_text, nfo_paths_seen) — addrating2xmlfile is replaced by a
+    recorder so no network/API access happens.
+    """
+    output = tmp_path / "rating_output.txt"
+    log = tmp_path / "addrating_test.log"
+    seen: list[str] = []
+
+    def fake_processing(nfo_path, outfile, log_file, cfg):
+        seen.append(nfo_path)
+
+    monkeypatch.setattr(scanner_module, "addrating2xmlfile", fake_processing)
+
+    cfg = RunConfig()
+    cfg.use_plot_similarity = False
+    for key, value in flags.items():
+        setattr(cfg, key, value)
+
+    search_path(str(source), str(output), cfg, log_file=str(log))
+    return output.read_text(encoding="utf-8"), seen
+
+
+class TestCleanNfoFilenames:
+    def test_success_renames_the_whole_sibling_set(self, tmp_path, monkeypatch):
+        source = tmp_path / "films"
+        source.mkdir()
+        for name in ("- Film -.nfo", "- Film -.txt", "- Film -.log",
+                     "- Film -.batch.log"):
+            (source / name).write_text("x", encoding="utf-8")
+
+        text, seen = _run(source, tmp_path, monkeypatch, clean_nfo_filenames=True)
+
+        # every sibling carries the cleaned name; .batch.log stays behind
+        assert sorted(os.listdir(source)) == [
+            "- Film -.batch.log", "Film.log", "Film.nfo", "Film.txt",
+        ]
+        # the cleaned name is adopted only after the whole set was renamed
+        assert seen == [str(source / "Film.nfo")]
+        assert "RENAMED FILE:" in text
+
+    def test_conflicting_target_aborts_the_whole_set(self, tmp_path, monkeypatch):
+        source = tmp_path / "films"
+        source.mkdir()
+        for name in ("- Film -.nfo", "- Film -.txt", "- Film -.log"):
+            (source / name).write_text("x", encoding="utf-8")
+        (source / "Film.txt").write_text("existing", encoding="utf-8")
+
+        text, seen = _run(source, tmp_path, monkeypatch, clean_nfo_filenames=True)
+
+        # nothing renamed: the set keeps its original names
+        assert sorted(os.listdir(source)) == [
+            "- Film -.log", "- Film -.nfo", "- Film -.txt", "Film.txt",
+        ]
+        assert (source / "Film.txt").read_text(encoding="utf-8") == "existing"
+        # the OLD name is processed — the cleaned .nfo never existed
+        assert seen == [str(source / "- Film -.nfo")]
+        assert "SKIP RENAME FILE: target already exists" in text
+        assert "RENAME SET ABORTED" in text
+
+    def test_rename_failure_rolls_back_the_already_renamed_files(
+            self, tmp_path, monkeypatch):
+        source = tmp_path / "films"
+        source.mkdir()
+        for name in ("- Film -.nfo", "- Film -.txt", "- Film -.log"):
+            (source / name).write_text("x", encoding="utf-8")
+
+        real_rename = os.rename
+
+        def fail_on_log_rename(src, dst):
+            if os.path.basename(dst) == "Film.log":
+                raise OSError("simulated rename failure")
+            return real_rename(src, dst)
+
+        monkeypatch.setattr(scanner_module.os, "rename", fail_on_log_rename)
+
+        text, seen = _run(source, tmp_path, monkeypatch, clean_nfo_filenames=True)
+
+        # the set is fully rolled back: no half-renamed leftovers
+        assert sorted(os.listdir(source)) == [
+            "- Film -.log", "- Film -.nfo", "- Film -.txt",
+        ]
+        assert seen == [str(source / "- Film -.nfo")]
+        assert "ERROR renaming file" in text
+        assert "RENAME SET ABORTED" in text
+        assert "rollback" in text
+
+
+class TestRemoveOrphanMd:
+    def test_never_deletes_the_current_nfo(self, tmp_path, monkeypatch):
+        source = tmp_path / "films"
+        source.mkdir()
+        (source / "Movie.nfo").write_text("<movie/>", encoding="utf-8")
+
+        text, seen = _run(source, tmp_path, monkeypatch, remove_orphan_md=True)
+
+        # no video exists, but the .nfo being processed must survive
+        assert os.path.isfile(source / "Movie.nfo")
+        assert seen == [str(source / "Movie.nfo")]
+
+    def test_removes_genuine_orphans_but_keeps_the_nfo(
+            self, tmp_path, monkeypatch):
+        source = tmp_path / "films"
+        source.mkdir()
+        (source / "Movie.nfo").write_text("<movie/>", encoding="utf-8")
+        (source / "Movie.txt").write_text("Title=Movie\n", encoding="utf-8")
+        (source / "Movie.log").write_text("log\n", encoding="utf-8")
+
+        text, seen = _run(source, tmp_path, monkeypatch, remove_orphan_md=True)
+
+        assert sorted(os.listdir(source)) == ["Movie.nfo"]
+        assert "REMOVED ORPHAN MD" in text
+        assert seen == [str(source / "Movie.nfo")]
+
+    def test_video_probe_is_case_insensitive(self, tmp_path, monkeypatch):
+        # the video's stem casing differs from the .nfo stem: a case-sensitive
+        # probe would delete the live .txt/.log next to an existing video
+        source = tmp_path / "films"
+        source.mkdir()
+        (source / "movie.nfo").write_text("<movie/>", encoding="utf-8")
+        (source / "movie.txt").write_text("Title=Movie\n", encoding="utf-8")
+        (source / "Movie.MKV").write_bytes(b"video")
+
+        text, seen = _run(source, tmp_path, monkeypatch, remove_orphan_md=True)
+
+        assert os.path.isfile(source / "movie.txt")
+        assert "REMOVED ORPHAN MD" not in text
+
+    def test_raw_mp2_counts_as_the_recording(self, tmp_path, monkeypatch):
+        # a set with only a raw .mp2 stream is a real recording — its
+        # metadata is not orphaned
+        source = tmp_path / "films"
+        source.mkdir()
+        (source / "Movie.nfo").write_text("<movie/>", encoding="utf-8")
+        (source / "Movie.txt").write_text("Title=Movie\n", encoding="utf-8")
+        (source / "Movie.mp2").write_bytes(b"stream")
+
+        text, seen = _run(source, tmp_path, monkeypatch, remove_orphan_md=True)
+
+        assert os.path.isfile(source / "Movie.txt")
+        assert os.path.isfile(source / "Movie.mp2")
+        assert "REMOVED ORPHAN MD" not in text

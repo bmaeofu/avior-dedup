@@ -386,7 +386,11 @@ class DataLossGuardTests(unittest.TestCase):
         self.fs.lexists = original_lexists
         self.assertEqual(summary["skipped_existing"], 1)
         self.assertEqual(summary["moved"], 0)
-        self.assertGreater(summary["errors"], 0)
+        # a skip is not an operational error — the run is unclean
+        # (verified=False) but not failed
+        self.assertEqual(summary["errors"], 0)
+        self.assertEqual(summary["rename_errors"], 0)
+        self.assertFalse(summary["verified"])
         self.assertTrue(any("MERGE SKIP" in ln for ln in lines), lines)
         # the source file is still there (nothing was moved or lost)
         self.assertIn(self.fs.join(self.root, "Das Bayerische Jahrtausend", "a.mkv"), self.fs.files)
@@ -402,7 +406,8 @@ class DataLossGuardTests(unittest.TestCase):
         self.assertEqual(summary["entries_seen"], 2)
         self.assertEqual(summary["moved"], 2)
         self.assertEqual(summary["moved"] + summary["conflicts"]
-                         + summary["skipped_existing"] + summary["errors"], 2)
+                         + summary["skipped_existing"]
+                         + summary["rename_errors"], 2)
         self.assertTrue(any("MERGE VERIFY:" in ln for ln in lines), lines)
         # the target's own files are untouched
         for name in ("b.mkv", "b.txt", "b.log"):
@@ -423,7 +428,7 @@ class DataLossGuardTests(unittest.TestCase):
         lines = []
         summary = merge_duplicates(self.cfg, lines.append, apply=True, fs=self.fs)
         self.fs.rename = original_rename
-        self.assertGreater(summary["errors"], 0)
+        self.assertGreater(summary["rename_errors"], 0)
         self.assertIn(src, self.fs.files)          # source untouched
         self.assertTrue(any("left untouched" in ln for ln in lines), lines)
 
@@ -440,9 +445,58 @@ class DataLossGuardTests(unittest.TestCase):
         self.fs.rename = sneaky_rename
         summary = merge_duplicates(self.cfg, lines.append, apply=True, fs=self.fs)
         self.fs.rename = original_rename
-        self.assertGreater(summary["errors"], 0)
+        self.assertGreater(summary["rename_errors"], 0)
+        self.assertEqual(summary["errors"], 0)
         self.assertTrue(any("MERGE VERIFY ERROR" in ln for ln in lines), lines)
         self.assertFalse(summary["verified"])
+
+    def test_skips_and_conflicts_are_not_errors_and_accounting_stays_clean(self):
+        # a conflict (quarantined) and a moved entry must be accounted for
+        # without inflating the error counters
+        add_series_dir(self.fs, self.root, "Das bayerische Jahrtausend", ["same.mkv", "t.mkv"])
+        add_series_dir(self.fs, self.root, "DAS BAYERISCHE JAHRTAUSEND", ["same.mkv", "b.mkv"])
+        lines = []
+        with tempfile.TemporaryDirectory() as tmp:
+            undo = os.path.join(tmp, "merge_undo.txt")
+            summary = merge_duplicates(self.cfg, lines.append, apply=True,
+                                      fs=self.fs, undo_path=undo)
+            undo_text = Path(undo).read_text(encoding="utf-8")
+        self.assertEqual(summary["entries_seen"], 2)
+        self.assertEqual(summary["conflicts"], 1)
+        self.assertEqual(summary["moved"], 1)
+        self.assertEqual(summary["skipped_existing"], 0)
+        self.assertEqual(summary["errors"], 0)
+        self.assertEqual(summary["rename_errors"], 0)
+        # accounting must stay clean: no false VERIFY ERROR
+        self.assertTrue(any(ln.startswith("MERGE VERIFY: all 2 entries")
+                             for ln in lines), lines)
+        # both committed renames (quarantine + move) carry an undo line
+        self.assertIn(".merge_conflicts", undo_text)
+        self.assertIn("b.mkv", undo_text)
+
+    def test_size_mismatch_still_records_the_undo_line(self):
+        # the undo entry must be written the moment the rename commits — a
+        # later size mismatch must not leave the moved file unrestorable
+        add_series_dir(self.fs, self.root, "Das Bayerische Jahrtausend", ["a.mkv"])
+        add_series_dir(self.fs, self.root, "Das bayerische Jahrtausend", ["b.mkv"])
+        original_rename = self.fs.rename
+
+        def sneaky_rename(s, d):
+            original_rename(s, d)
+            self.fs.sizes[d] = 4242      # wrong size at the destination
+
+        self.fs.rename = sneaky_rename
+        with tempfile.TemporaryDirectory() as tmp:
+            undo = os.path.join(tmp, "merge_undo.txt")
+            summary = merge_duplicates(self.cfg, [].append, apply=True,
+                                      fs=self.fs, undo_path=undo)
+            undo_text = Path(undo).read_text(encoding="utf-8")
+        self.fs.rename = original_rename
+        self.assertEqual(summary["rename_errors"], 1)
+        # the canonical dir is 'Das bayerische Jahrtausend' (fewest capitals),
+        # so 'a.mkv' was renamed there — its undo line must exist
+        self.assertIn("a.mkv", undo_text)
+        self.assertIn("Das bayerische Jahrtausend", undo_text)
 
 
 class OnlyFilterTests(unittest.TestCase):
@@ -572,8 +626,54 @@ class CollapseEpisodeDirTests(unittest.TestCase):
         add_series_dir(self.fs, self.root, "Madita - Der Ausflug", ["same.mkv"])
         s = collapse_episode_dirs(self.cfg, self.lines.append, apply=True, fs=self.fs)
         self.assertEqual(s["skipped_existing"], 1)
-        self.assertGreater(s["errors"], 0)
+        self.assertEqual(s["errors"], 0)
+        self.assertEqual(s["rename_errors"], 0)
         self.assertFalse(s["verified"])
+        self.assertTrue(any(ln.startswith("COLLAPSE VERIFY: all 1 entries")
+                            for ln in self.lines), self.lines)
+
+    def test_skip_is_not_an_error_and_undo_covers_every_rename(self):
+        add_series_dir(self.fs, self.root, "Himmelstal",
+                       ["Himmelstal (1) - a.mkv", "same.mkv"])
+        add_series_dir(self.fs, self.root, "Himmelstal-Folge 1_ Die Besucherin",
+                       ["same.mkv", "f1.mkv"])
+        with tempfile.TemporaryDirectory() as tmp:
+            undo = os.path.join(tmp, "collapse_undo.txt")
+            s = collapse_episode_dirs(self.cfg, self.lines.append, apply=True,
+                                      fs=self.fs, undo_path=undo)
+            undo_text = Path(undo).read_text(encoding="utf-8")
+        self.assertEqual(s["entries_seen"], 2)
+        self.assertEqual(s["skipped_existing"], 1)
+        self.assertEqual(s["moved"], 1)
+        self.assertEqual(s["errors"], 0)
+        self.assertEqual(s["rename_errors"], 0)
+        self.assertTrue(any(ln.startswith("COLLAPSE VERIFY: all 2 entries")
+                            for ln in self.lines), self.lines)
+        self.assertIn("f1.mkv", undo_text)
+        self.assertNotIn("same.mkv", undo_text)
+
+    def test_size_mismatch_still_records_the_undo_line(self):
+        add_series_dir(self.fs, self.root, "Himmelstal", ["same.mkv"])
+        add_series_dir(self.fs, self.root, "Himmelstal-Folge 1_ Die Besucherin",
+                       ["same.mkv", "f1.mkv"])
+        original_rename = self.fs.rename
+
+        def sneaky_rename(s, d):
+            original_rename(s, d)
+            self.fs.sizes[d] = 4242      # wrong size at the destination
+
+        self.fs.rename = sneaky_rename
+        with tempfile.TemporaryDirectory() as tmp:
+            undo = os.path.join(tmp, "collapse_undo.txt")
+            s = collapse_episode_dirs(self.cfg, self.lines.append, apply=True,
+                                      fs=self.fs, undo_path=undo)
+            undo_text = Path(undo).read_text(encoding="utf-8")
+        self.fs.rename = original_rename
+        self.assertEqual(s["rename_errors"], 1)
+        self.assertFalse(s["verified"])
+        self.assertIn("f1.mkv", undo_text)
+        self.assertTrue(any(ln.startswith("COLLAPSE VERIFY: all 2 entries")
+                            for ln in self.lines), self.lines)
 
     def test_dry_run_changes_nothing(self):
         add_series_dir(self.fs, self.root, "Himmelstal-Folge 1_ Die Besucherin", ["f1.mkv"])
@@ -859,6 +959,92 @@ class SingleMovieDirTests(unittest.TestCase):
         self.assertEqual(moved, ["keramik.mkv", "keramik.txt", "metall.mkv", "metall.txt"])
         self.assertIn("|", undo_text)
         self.assertIn(target, undo_text)
+
+    def test_consolidate_skip_is_not_an_error_and_accounting_stays_clean(self):
+        # a same-named entry already in the target is a skip, not an error —
+        # the accounting must stay clean without a false VERIFY ERROR
+        add_series_dir(self.fs, self.root, "Ein Hauch von Amerika",
+                       ["same.mkv", "e1.mkv"])
+        add_series_dir(self.fs, self.root,
+                       "Ein Hauch von Amerika-Folge 3_ Schulter an Schulter",
+                       ["same.mkv"])
+        add_series_dir(self.fs, self.root,
+                       "Ein Hauch von Amerika-Folge 4_ Vergiss die Amis",
+                       ["e4.mkv"])
+        with tempfile.TemporaryDirectory() as tmp:
+            undo = os.path.join(tmp, "single_undo.txt")
+            summary = consolidate_single_movie_dirs(
+                self.cfg, self.lines.append, apply=True, fs=self.fs,
+                undo_path=undo,
+            )
+            undo_text = Path(undo).read_text(encoding="utf-8")
+        self.assertEqual(summary["entries_seen"], 2)
+        self.assertEqual(summary["skipped_existing"], 1)
+        self.assertEqual(summary["moved"], 1)
+        self.assertEqual(summary["errors"], 0)
+        self.assertEqual(summary["rename_errors"], 0)
+        self.assertTrue(any(ln.startswith("SINGLE MOVIE VERIFY: all 2 entries")
+                             for ln in self.lines), self.lines)
+        self.assertIn("e4.mkv", undo_text)
+        self.assertNotIn("same.mkv", undo_text)
+
+    def test_consolidate_size_mismatch_still_records_the_undo_line(self):
+        add_series_dir(self.fs, self.root, "Ein Hauch von Amerika",
+                       ["e1.mkv", "e2.mkv"])
+        add_series_dir(self.fs, self.root,
+                       "Ein Hauch von Amerika-Folge 3_ Schulter an Schulter",
+                       ["e3.mkv"])
+        original_rename = self.fs.rename
+
+        def sneaky_rename(s, d):
+            original_rename(s, d)
+            self.fs.sizes[d] = 4242      # wrong size at the destination
+
+        self.fs.rename = sneaky_rename
+        with tempfile.TemporaryDirectory() as tmp:
+            undo = os.path.join(tmp, "single_undo.txt")
+            summary = consolidate_single_movie_dirs(
+                self.cfg, self.lines.append, apply=True, fs=self.fs,
+                undo_path=undo,
+            )
+            undo_text = Path(undo).read_text(encoding="utf-8")
+        self.fs.rename = original_rename
+        self.assertEqual(summary["rename_errors"], 1)
+        self.assertFalse(summary["verified"])
+        self.assertIn("e3.mkv", undo_text)
+        self.assertTrue(any(ln.startswith("SINGLE MOVIE VERIFY: all 1 entries")
+                             for ln in self.lines), self.lines)
+
+    def test_consolidate_subdirectory_is_skipped_not_moved(self):
+        # a subdir appearing between scan and apply is left in place and
+        # counted as a skip — in apply AND in the dry run
+        add_series_dir(self.fs, self.root, "Ein Hauch von Amerika",
+                       ["e1.mkv", "e2.mkv"])
+        source = "Ein Hauch von Amerika-Folge 3_ Schulter an Schulter"
+        add_series_dir(self.fs, self.root, source, ["e3.mkv"])
+        self.fs.makedirs(self.fs.join(self.root, source, "extra"))
+        crafted = [{
+            "id": "DokHD|Ein Hauch von Amerika", "root": "DokHD",
+            "proposed_target": "Ein Hauch von Amerika",
+            "directories": [{"name": source, "movie": "e3.mkv",
+                             "movie_count": 1, "movies": ["e3.mkv"],
+                             "siblings": 0}],
+        }]
+        for apply in (False, True):
+            with patch.object(cleanup_module, "single_movie_dir_groups",
+                              return_value=crafted):
+                summary = consolidate_single_movie_dirs(
+                    self.cfg, self.lines.append, apply=apply, fs=self.fs,
+                )
+            self.assertEqual(summary["skipped_existing"], 1, (apply, summary))
+            self.assertEqual(summary["moved"], 1, (apply, summary))
+            self.assertEqual(summary["errors"], 0, (apply, summary))
+            self.assertEqual(summary["rename_errors"], 0, (apply, summary))
+        # the subdir still exists; e3.mkv moved into the target (apply ran last)
+        self.assertTrue(self.fs.isdir(self.fs.join(self.root, source, "extra")))
+        self.assertIn(self.fs.join(self.root, "Ein Hauch von Amerika", "e3.mkv"),
+                      self.fs.files)
+        self.assertTrue(self.fs.isdir(self.fs.join(self.root, "Ein Hauch von Amerika")))
 
     def test_consolidate_selection_ignores_unchosen_groups(self):
         for name in ("Alpha - Eins", "Alpha - Zwei", "Beta - Eins", "Beta - Zwei"):

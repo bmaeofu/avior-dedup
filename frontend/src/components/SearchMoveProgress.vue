@@ -37,20 +37,26 @@ const currentValue = computed(() => {
   return props.progress?.current_dir ?? '—'
 })
 
+function clampPercent(value: number): number {
+  return Math.max(0, Math.min(100, value))
+}
+
 const percent = computed(() => {
   const p = props.progress
   if (!p) return 0
 
   if (phase.value === 'scanning') return 10
   if (phase.value === 'searching') {
-    const total = p.dirs_total || 1
-    const done = p.files_scanned || 0
-    return 10 + (done / total) * 60
+    // the searching phase reports the file total in dirs_total (legacy
+    // field name); the percent comes from files scanned vs. files to scan
+    const total = p.dirs_total || p.files_scanned || 1
+    const done = Math.min(p.files_scanned || 0, total)
+    return clampPercent(10 + (done / total) * 60)
   }
   if (phase.value === 'executing') {
     const total = p.total_files_to_move || 1
-    const done = p.files_moved || 0
-    return 70 + (done / total) * 30
+    const done = Math.min(p.files_moved || 0, total)
+    return clampPercent(70 + (done / total) * 30)
   }
   return 0
 })

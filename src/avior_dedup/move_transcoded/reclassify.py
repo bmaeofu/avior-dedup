@@ -24,7 +24,7 @@ from movie_metadata.metadata import epg_description
 from . import classify
 from .config import Config, module_data_dir, version_label
 from .llm_genre import Settings, Verdict, suggest_genres
-from .mover import VIDEO_SUFFIXES, move_set_atomic
+from .mover import VIDEO_SUFFIXES, move_set_atomic, safe_move_dir
 from .transfer import next_undo_archive_path
 from .series import normalize_name
 
@@ -854,13 +854,17 @@ def _apply_entries(cfg: Config, data_dir: str | Path, plan_path: str,
                 summary["sets_failed"] += 1
                 failures.append((source, destination, reason))
                 continue
-            try:
-                os.rename(source, destination)
-            except OSError as exc:
-                log(f"RECLASSIFY ERROR: {source} -> {destination}: {exc}")
-                summary["errors"] += 1
+            moved, kind = safe_move_dir(source, destination, log)
+            if not moved:
+                if kind == "conflict":
+                    reason = "destination exists"
+                    log(f"CONFLICT: {source} -> {destination} ({reason})")
+                    summary["conflicts"] += 1
+                else:
+                    reason = "move failed"
+                    summary["errors"] += 1
                 summary["sets_failed"] += 1
-                failures.append((source, destination, str(exc)))
+                failures.append((source, destination, reason))
                 continue
             summary["moved"] += 1
             summary["sets_ok"] += 1
@@ -944,11 +948,14 @@ def undo_approved_plan(data_dir: str | Path,
             summary["conflicts"] += 1
             continue
         if scope == DIRECTORY:
-            try:
-                os.rename(path, destination)
-            except OSError as exc:
-                log(f"RECLASSIFY UNDO ERROR: {path}: {exc}")
-                summary["errors"] += 1
+            moved, kind = safe_move_dir(path, destination, log)
+            if not moved:
+                if kind == "conflict":
+                    log(f"CONFLICT: {path} -> {destination} (destination exists)")
+                    summary["conflicts"] += 1
+                else:
+                    log(f"RECLASSIFY UNDO ERROR: {path} -> {destination}")
+                    summary["errors"] += 1
                 continue
         else:
             result = move_set_atomic(path, parent, dry_run=False, log=log)

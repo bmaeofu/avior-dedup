@@ -12,7 +12,7 @@ from avior_dedup.searchmove.models import (
     ActivityMode,
     MoveRecord,
     RELATED_SUFFIXES,
-    STRIP_EXTENSIONS,
+    strip_to_stem,
 )
 
 
@@ -25,31 +25,10 @@ _DIRECTORY_FILE_INDEX_CACHE: dict[str, dict[str, str]] = {}
 _ENSURED_DEST_DIRS: set[str] = set()
 
 
-def _strip_to_stem(filename: str) -> str:
-    """Extract the base stem from a media filename.
-
-    Strips known compound suffixes (e.g. ``.mkv.INFO.log``) and then
-    repeatedly removes known extensions from the stem so that
-    ``movie.mkv.INFO`` becomes ``movie``.
-    """
-    lower = filename.lower()
-    stem = filename
-    for suffix in _KNOWN_RELATED_SUFFIXES:
-        if lower.endswith(suffix):
-            stem = filename[: -len(suffix)]
-            break
-    else:
-        stem = os.path.splitext(filename)[0]
-
-    # Strip repeated known extensions from the stem
-    while True:
-        ext = os.path.splitext(stem)[1].lower()
-        if ext in STRIP_EXTENSIONS:
-            stem = os.path.splitext(stem)[0]
-        else:
-            break
-
-    return stem
+# The stem helper is shared with every module (``avior_dedup.sibling_sets``)
+# so sibling detection cannot diverge between searchmove, move_transcoded
+# and add_rating.
+_strip_to_stem = strip_to_stem
 
 
 def _directory_cache_key(directory: str) -> str:
@@ -91,15 +70,6 @@ def _cache_remove_file(path: str) -> None:
     entries = _DIRECTORY_FILE_INDEX_CACHE.get(cache_key)
     if entries is not None:
         entries.pop(filename.lower(), None)
-
-
-def _path_exists_in_directory_cache(path: str) -> bool:
-    """Check file existence via the cached directory index when possible."""
-    directory, filename = os.path.split(path)
-    if not filename:
-        return False
-    entries = _get_directory_file_index(directory or ".")
-    return filename.lower() in entries
 
 
 def clear_directory_file_index_cache() -> None:
@@ -162,20 +132,13 @@ def execute_file_action(
         log_fn(f"{src}\t{dst}\ttest run")
         return MoveRecord(src=src, dst=dst, status="test run")
 
-    # If the directory-cache thinks the destination exists, double-check on-disk
-    # to avoid false positives from a stale cache (observed in Docker/SMB setups).
-    if mode != ActivityMode.DELETE and _path_exists_in_directory_cache(dst):
-        try:
-            if os.path.exists(dst):
-                log_fn(f"{src}\t{dst}\tDestination already exists")
-                return MoveRecord(src=src, dst=dst, status="already exists")
-            else:
-                # Cache was stale — remove the entry and proceed with the action.
-                _cache_remove_file(dst)
-        except OSError:
-            # If the stat fails for some reason, fall back to treating the
-            # destination as non-existent so we don't silently skip moves.
-            pass
+    # Never overwrite: ``os.rename``/``shutil.move``/``shutil.copy2`` all
+    # clobber an existing destination silently on POSIX. One lexists stat is
+    # authoritative on every filesystem — the directory cache can be stale
+    # when files appear mid-job (observed in Docker/SMB setups).
+    if mode != ActivityMode.DELETE and os.path.lexists(dst):
+        log_fn(f"{src}\t{dst}\tDestination already exists")
+        return MoveRecord(src=src, dst=dst, status="already exists")
 
     try:
         if mode == ActivityMode.COPY:

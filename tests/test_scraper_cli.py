@@ -1,0 +1,59 @@
+"""Scraper CLI exit codes.
+
+A completed scan is exit 0 — including a scan that creates or updates zero
+NFOs. Only a bad invocation or an exception/API-limit abort exits non-zero.
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pytest
+
+from avior_dedup.scraper.cli import _build_parser, main
+
+_REPO = Path(__file__).resolve().parents[1]
+
+
+def _invoke(monkeypatch, argv: list[str]) -> int:
+    monkeypatch.setattr("sys.argv", ["scraper", *argv])
+    with pytest.raises(SystemExit) as exc_info:
+        main()
+    return exc_info.value.code
+
+
+def test_completed_scan_with_zero_created_nfos_exits_zero(tmp_path, monkeypatch):
+    source = tmp_path / "empty"
+    source.mkdir()
+    output = tmp_path / "scraper_output.txt"
+
+    code = _invoke(monkeypatch, [str(source), str(output)])
+
+    assert code == 0
+    text = output.read_text(encoding="utf-8")
+    assert "SUMMARY:" in text
+
+
+def test_missing_source_directory_exits_one(tmp_path, monkeypatch):
+    code = _invoke(monkeypatch, [str(tmp_path / "does-not-exist"),
+                                 str(tmp_path / "out.txt")])
+    assert code == 1
+
+
+def test_form_numeric_defaults_match_cli_defaults():
+    # the web form's pre-filled numbers must be the CLI's argparse defaults —
+    # a silent drift changes what a UI run does versus the documented CLI
+    form = (_REPO / "frontend" / "src" / "components" / "ScraperForm.vue")
+    form_text = form.read_text(encoding="utf-8")
+    declared = re.findall(r"'(--[a-z-]+)':\s*'(\d+(?:\.\d+)?)'", form_text)
+    assert declared, "ScraperForm.vue must declare numeric flag defaults"
+
+    parser = _build_parser()
+    for flag, value in declared:
+        dest = flag.lstrip("-").replace("-", "_")
+        cli_default = parser.get_default(dest)
+        assert cli_default is not None, f"scraper CLI has no flag {flag}"
+        assert float(value) == float(cli_default), (
+            f"{flag}: form default {value} != CLI default {cli_default}"
+        )

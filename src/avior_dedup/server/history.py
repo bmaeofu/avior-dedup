@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import threading
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -45,20 +46,45 @@ def _now() -> str:
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 
+_schema_lock = threading.Lock()
+_schema_initialized = False
+
+
 def _connect() -> sqlite3.Connection:
-    conn = sqlite3.connect(str(_db_path()))
+    """Open a connection with a lock-wait budget; no schema work here.
+
+    The schema is created exactly once (``init_db`` at startup, or lazily on
+    first use) — running ``executescript`` on every call made each log append
+    re-execute DDL under the write lock.
+    """
+    global _schema_initialized
+    conn = sqlite3.connect(str(_db_path()), timeout=5.0)
     conn.row_factory = sqlite3.Row
-    conn.executescript(_SCHEMA)
+    # wait up to 5 s for a concurrent writer instead of failing immediately
+    conn.execute("PRAGMA busy_timeout = 5000")
+    if not _schema_initialized:
+        with _schema_lock:
+            if not _schema_initialized:
+                conn.executescript(_SCHEMA)
+                _schema_initialized = True
     return conn
 
 
 def init_db() -> None:
-    """Create the schema and mark orphaned 'running' runs as failed.
+    """Create the schema once at startup, enable WAL, and mark orphaned
+    'running' runs as failed.
 
     The runner state lives only in memory, so any run still marked 'running'
     at server start belongs to a process that is gone.
     """
+    global _schema_initialized
     with _connect() as conn:
+        try:
+            conn.execute("PRAGMA journal_mode = WAL")
+        except sqlite3.Error:
+            # WAL is unavailable on some filesystems; keep the default journal
+            pass
+        _schema_initialized = True
         conn.execute(
             "UPDATE runs SET status='failed', finished_at=? WHERE status='running'",
             (_now(),),

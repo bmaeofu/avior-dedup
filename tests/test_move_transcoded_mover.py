@@ -6,9 +6,12 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from avior_dedup.move_transcoded import mover as _mover_module
 from avior_dedup.move_transcoded.mover import (
     find_related_files, move_set, move_set_atomic, safe_move_file, strip_to_stem,
 )
+
+_real_size = _mover_module._size
 
 
 class TestStripToStem(unittest.TestCase):
@@ -214,6 +217,79 @@ class TestSafeMoveFile(unittest.TestCase):
             self.assertFalse(os.path.exists(src))
             # no leftovers of the temporary copy
             self.assertEqual([n for n in os.listdir(tmp) if n.startswith("dest.mkv.partial-")], [])
+
+    def test_rename_verify_mismatch_restores_source(self):
+        # a size mismatch after a committed rename must rename the file back:
+        # never leave data unverified at the destination with the source gone
+        with tempfile.TemporaryDirectory() as tmp:
+            src = self._write(os.path.join(tmp, "a.mkv"), b"payload")
+            dst = os.path.join(tmp, "dest.mkv")
+            real_size = _real_size
+
+            lines = []
+
+            def fake_size(path):
+                if os.path.basename(path) == "dest.mkv":
+                    return 99999  # simulates a truncated/corrupt file at dest
+                return real_size(path)
+
+            with patch("avior_dedup.move_transcoded.mover._size", side_effect=fake_size):
+                moved, kind = safe_move_file(src, dst, lines.append)
+            self.assertFalse(moved)
+            self.assertEqual(kind, "error")
+            # source restored byte-identical, destination empty again
+            self.assertTrue(os.path.isfile(src))
+            self.assertEqual(Path(src).read_bytes(), b"payload")
+            self.assertFalse(os.path.exists(dst))
+            self.assertTrue(any("VERIFY ERROR" in ln and "restored" in ln
+                                for ln in lines), lines)
+
+    def test_rename_verify_mismatch_restore_failure_is_critical(self):
+        # if the restore rename fails, the error must be CRITICAL and the
+        # move must not be counted as a success
+        with tempfile.TemporaryDirectory() as tmp:
+            src = self._write(os.path.join(tmp, "a.mkv"), b"payload")
+            dst = os.path.join(tmp, "dest.mkv")
+            real_size = _real_size
+            real_rename = os.rename
+            calls = {"n": 0}
+
+            def rename_first_commits(src_path, dst_path):
+                calls["n"] += 1
+                if calls["n"] == 1:
+                    return real_rename(src_path, dst_path)
+                raise OSError("restore failed")
+
+            def fake_size(path):
+                if os.path.basename(path) == "dest.mkv":
+                    return 99999
+                return real_size(path)
+
+            lines = []
+            with patch("avior_dedup.move_transcoded.mover._size", side_effect=fake_size), \
+                 patch("avior_dedup.move_transcoded.mover.os.rename",
+                       side_effect=rename_first_commits):
+                moved, kind = safe_move_file(src, dst, lines.append)
+            self.assertFalse(moved)
+            self.assertEqual(kind, "error")
+            self.assertTrue(os.path.isfile(dst))
+            self.assertFalse(os.path.exists(src))
+            self.assertTrue(any("VERIFY ERROR" in ln and "CRITICAL" in ln
+                                for ln in lines), lines)
+
+    def test_same_filesystem_move_stays_a_single_rename(self):
+        # performance invariant: a same-device move must never read/write-copy
+        with tempfile.TemporaryDirectory() as tmp:
+            src = self._write(os.path.join(tmp, "a.mkv"), b"payload")
+            dst = os.path.join(tmp, "dest.mkv")
+            lines = []
+            with patch("avior_dedup.move_transcoded.mover.shutil.copy2",
+                       side_effect=AssertionError("copy2 called on a same-device move")):
+                moved, kind = safe_move_file(src, dst, lines.append)
+            self.assertTrue(moved)
+            self.assertEqual(kind, "rename")
+            self.assertEqual(Path(dst).read_bytes(), b"payload")
+            self.assertFalse(os.path.exists(src))
 
 
 class TestAtomicMoveSet(unittest.TestCase):

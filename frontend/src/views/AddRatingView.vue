@@ -10,6 +10,7 @@ const { start, loadInfo } = useAddRating()
 
 const info = ref<AddRatingInfo | null>(null)
 const error = ref<string | null>(null)
+const starting = ref(false)
 
 onMounted(async () => {
   try {
@@ -20,12 +21,16 @@ onMounted(async () => {
 })
 
 async function handleStart(req: AddRatingRequest) {
+  // the form's start button stays busy for the whole async start
+  starting.value = true
   error.value = null
   try {
     const jobId = await start(req)
     router.push(`/addrating/runs/${jobId}`)
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Der Lauf konnte nicht gestartet werden.'
+  } finally {
+    starting.value = false
   }
 }
 </script>
@@ -42,6 +47,6 @@ async function handleStart(req: AddRatingRequest) {
 
     <v-alert v-if="error" type="error" variant="tonal" class="mb-4">{{ error }}</v-alert>
 
-    <AddRatingForm @start="handleStart" />
+    <AddRatingForm :submitting="starting" @start="handleStart" />
   </div>
 </template>

@@ -5,9 +5,12 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
+from avior_dedup.move_transcoded import transfer as transfer_module
 from avior_dedup.move_transcoded.config import Config
 from avior_dedup.move_transcoded.transfer import (
+    PLAN_HEADER,
     apply_plan,
     run_organize,
     run_transfer,
@@ -189,10 +192,11 @@ class TestTransferOrganizeEndToEnd(unittest.TestCase):
                             for ln in lines), lines)
 
     def test_lone_recording_follows_pool_known_epg_title(self):
-        # '37°' — a single recording, but 2+ pool files in DokHD name the
-        # same EPG title (with '-' boundary) -> flat DokHD batch.
+        # '37°' — a single recording, but pool_min_occurrences (3) files in
+        # DokHD name the same EPG title (with '-' boundary) -> DokHD series dir.
         self._write(r"tv\DokHD\DokHD2\37° - Episode A.mkv")
         self._write(r"tv\DokHD\DokHD2\37° - Episode B.mkv")
+        self._write(r"tv\DokHD\DokHD2\37° - Episode C.mkv")
         self._write(r"transcoded\HD720\37° - Im Licht der Stille - Wenn blind taub liebt.mkv")
         self._write(r"transcoded\HD720\37° - Im Licht der Stille - Wenn blind taub liebt.txt",
                     "Title=37°\nInfo=Im Licht der Stille\n")
@@ -202,7 +206,7 @@ class TestTransferOrganizeEndToEnd(unittest.TestCase):
         lines = [ln.strip() for ln in open(plan_path, encoding="utf-8")
                  if "|" in ln and not ln.startswith("#")]
         self.assertEqual(len(lines), 1)
-        self.assertTrue(lines[0].endswith(os.path.join("DokHD", "DokHD5")), lines)
+        self.assertTrue(lines[0].endswith(os.path.join("DokHD", "37°")), lines)
         self.assertTrue(any("pool-known" in ln for ln in self.lines))
 
     def test_colon_title_with_year_follows_pool(self):
@@ -211,6 +215,7 @@ class TestTransferOrganizeEndToEnd(unittest.TestCase):
         # the pool-known title rule must still fire.
         self._write(r"tv\DokHD\DokHD2\Berlin - Schicksalsjahre einer Stadt 1945.mkv")
         self._write(r"tv\DokHD\DokHD2\Berlin - Schicksalsjahre einer Stadt 1961.mkv")
+        self._write(r"tv\DokHD\DokHD2\Berlin - Schicksalsjahre einer Stadt 1989.mkv")
         self._write(r"transcoded\HD720\Berlin - Schicksalsjahre einer Stadt 2003.mkv")
         self._write(r"transcoded\HD720\Berlin - Schicksalsjahre einer Stadt 2003.txt",
                     "Title=Berlin - Schicksalsjahre einer Stadt: 2003\nInfo=Deutschland 2020\n")
@@ -220,7 +225,9 @@ class TestTransferOrganizeEndToEnd(unittest.TestCase):
         lines = [ln.strip() for ln in open(plan_path, encoding="utf-8")
                  if "|" in ln and not ln.startswith("#")]
         self.assertEqual(len(lines), 1)
-        self.assertTrue(lines[0].endswith(os.path.join("DokHD", "DokHD5")), lines)
+        self.assertTrue(
+            lines[0].endswith(os.path.join("DokHD", "Berlin - Schicksalsjahre einer Stadt")),
+            lines)
 
     def test_dash_episode_title_follows_pool_series_prefix(self):
         # 'Countdown to Murder - Der Fall Natalie Jarvis': the EPG title holds
@@ -228,6 +235,7 @@ class TestTransferOrganizeEndToEnd(unittest.TestCase):
         # pool-known in DokHD -> flat dok.
         self._write(r"tv\DokHD\DokHD2\Countdown to Murder - Der Fall A.mkv")
         self._write(r"tv\DokHD\DokHD2\Countdown to Murder - Der Fall B.mkv")
+        self._write(r"tv\DokHD\DokHD2\Countdown to Murder - Der Fall C.mkv")
         self._write(r"transcoded\HD720\Countdown to Murder - Der Fall Natalie Jarvis.mkv")
         self._write(r"transcoded\HD720\Countdown to Murder - Der Fall Natalie Jarvis.txt",
                     "Title=Countdown to Murder - Der Fall Natalie Jarvis\nInfo=\n")
@@ -237,7 +245,8 @@ class TestTransferOrganizeEndToEnd(unittest.TestCase):
         lines = [ln.strip() for ln in open(plan_path, encoding="utf-8")
                  if "|" in ln and not ln.startswith("#")]
         self.assertEqual(len(lines), 1)
-        self.assertTrue(lines[0].endswith(os.path.join("DokHD", "DokHD5")), lines)
+        self.assertTrue(
+            lines[0].endswith(os.path.join("DokHD", "Countdown to Murder")), lines)
 
     def test_spielfilm_signal_beats_colon_prefix_series(self):
         # 'Heinz Erhardt: …' × 3 with Info=Spielfilm — feature films, NOT a
@@ -304,7 +313,7 @@ class TestTransferOrganizeEndToEnd(unittest.TestCase):
         self.assertEqual(apply_summary["disqualified"], 1)
         self.assertEqual(apply_summary["errors"], 0)
         self.assertTrue(self._exists(r"tv\SerienHD\Tierärztin Dr. Mertens\Tierärztin Dr. Mertens (S05_E08) - Die Realistin.mkv"))
-        self.assertTrue(self._exists(r"tv\DokHD\DokHD5\Terra Xplore - Fantasiewelten Gut für die Psyche.mkv"))
+        self.assertTrue(self._exists(r"tv\DokHD\Terra Xplore - Fantasiewelten Gut für die Psyche.mkv"))
         # disqualified set AND the excluded movie stayed in HD720
         self.assertTrue(self._exists(r"transcoded\HD720\11er Haus (3_5) - 1976 - 1980 Cordoba.mkv"))
         self.assertTrue(self._exists(r"transcoded\HD720\Nemophelia.mkv"))
@@ -423,6 +432,7 @@ class TestTransferOrganizeEndToEnd(unittest.TestCase):
         # the pool index finds it predominantly in DokHD -> flat DokHD batch.
         self._write(r"tv\DokHD\DokHD5\Die Ernährungs-Docs (63) - Endometriose.mkv")
         self._write(r"tv\DokHD\DokHD5\Die Ernährungs-Docs (65) - PCOS.mkv")
+        self._write(r"tv\DokHD\DokHD5\Die Ernährungs-Docs (67) - Schilddrüse.mkv")
         self._write(r"transcoded\HD720\Die Ernährungs-Docs (63) - Endometriose, Morbus Crohn, Akne _ Schuppenflechte.mkv")
         plan_path = os.path.join(self.media, "moveplan.txt")
         summary = run_transfer(self.cfg, self.lines.append, plan_path, set(self.cfg.genres))
@@ -517,7 +527,7 @@ class TestTransferOrganizeEndToEnd(unittest.TestCase):
         # follow-up full-scope apply consumes the surviving line
         summary2 = apply_plan(self.cfg, self.lines.append, plan_path, set(self.cfg.genres))
         self.assertEqual(summary2["moved"], 1)  # Terra Xplore mkv
-        self.assertTrue(self._exists(r"tv\DokHD\DokHD5\Terra Xplore - Fantasiewelten Gut für die Psyche.mkv"))
+        self.assertTrue(self._exists(r"tv\DokHD\Terra Xplore - Fantasiewelten Gut für die Psyche.mkv"))
         with open(plan_path, encoding="utf-8") as fh:
             remaining = [ln for ln in fh if "|" in ln and not ln.startswith("#")]
         self.assertEqual(remaining, [])
@@ -526,6 +536,115 @@ class TestTransferOrganizeEndToEnd(unittest.TestCase):
         summary3 = apply_plan(self.cfg, self.lines.append, plan_path, set(self.cfg.genres))
         self.assertEqual(summary3["errors"], 0)
         self.assertTrue(any("APPLY INFO: no pending moves in plan" in ln for ln in self.lines))
+
+
+class TestApplyPlanAtomicity(unittest.TestCase):
+    """apply_plan must record undo before consuming the plan, atomically."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.media = os.path.join(self.tmp.name, "media")
+        self.hd = os.path.join(self.media, "transcoded", "HD720")
+        os.makedirs(self.hd)
+        self.tv = os.path.join(self.media, "tv")
+        os.makedirs(os.path.join(self.tv, "SerienHD"))
+        self.cfg = Config(media_root=self.media)
+        self.lines: list[str] = []
+        self.plan_path = os.path.join(self.media, "moveplan.txt")
+        self.undo_path = os.path.join(self.media, "undo.txt")
+
+    def _write_plan(self, *videos: str) -> str:
+        dst = os.path.join(self.tv, "SerienHD", "Serie")
+        lines = [f"{os.path.join(self.hd, v)}|{dst}" for v in videos]
+        with open(self.plan_path, "w", encoding="utf-8") as fh:
+            fh.write(PLAN_HEADER)
+            fh.writelines(line + "\n" for line in lines)
+        for video in videos:
+            open(os.path.join(self.hd, video), "w").close()
+        with open(self.plan_path, encoding="utf-8") as fh:
+            return fh.read()
+
+    def _leftover_temp_files(self) -> list[str]:
+        return [n for n in os.listdir(self.media) if n.startswith(".tmp-")]
+
+    def test_undo_is_written_and_archived_before_the_plan_reset(self):
+        plan_text = self._write_plan("A.mkv", "B.mkv")
+        Path(self.undo_path).write_text("# old undo log\nold.mkv|olddir\n",
+                                        encoding="utf-8")
+        summary = apply_plan(self.cfg, self.lines.append, self.plan_path,
+                             set(self.cfg.genres), undo_path=self.undo_path)
+        self.assertEqual(summary["moved"], 2)
+        self.assertEqual(summary["errors"], 0)
+        # the previous undo log was archived
+        self.assertTrue(os.path.isfile(os.path.join(self.media, "undo_001.txt")))
+        # the new undo log records both applied sets (latest first)
+        undo_lines = [ln for ln in open(self.undo_path, encoding="utf-8")
+                      if "|" in ln and not ln.startswith("#")]
+        self.assertEqual(len(undo_lines), 2)
+        self.assertIn("B.mkv", undo_lines[0])
+        self.assertIn("A.mkv", undo_lines[1])
+        # the plan is consumed afterwards
+        with open(self.plan_path, encoding="utf-8") as fh:
+            remaining = [ln for ln in fh if "|" in ln and not ln.startswith("#")]
+        self.assertEqual(remaining, [])
+        self.assertEqual(self._leftover_temp_files(), [])
+
+    def test_crash_after_some_moves_leaves_plan_and_undo_consistent(self):
+        plan_text = self._write_plan("A.mkv", "B.mkv")
+        Path(self.undo_path).write_text("# old undo log\nold.mkv|olddir\n",
+                                        encoding="utf-8")
+        real_move_set = transfer_module.move_set
+        calls = {"n": 0}
+
+        def crash_on_second_set(video_path, dst_dir, dry_run, log, **kwargs):
+            calls["n"] += 1
+            if calls["n"] == 2:
+                raise RuntimeError("simulated crash mid-run")
+            return real_move_set(video_path, dst_dir, dry_run, log, **kwargs)
+
+        with patch("avior_dedup.move_transcoded.transfer.move_set",
+                   side_effect=crash_on_second_set):
+            with self.assertRaises(RuntimeError):
+                apply_plan(self.cfg, self.lines.append, self.plan_path,
+                           set(self.cfg.genres), undo_path=self.undo_path)
+        # the first set moved; the plan was NOT consumed and the old undo
+        # log was neither overwritten nor archived — a retry sees the plan
+        # intact and the old undo record still valid
+        self.assertTrue(os.path.isfile(os.path.join(self.tv, "SerienHD", "Serie", "A.mkv")))
+        with open(self.plan_path, encoding="utf-8") as fh:
+            self.assertEqual(fh.read(), plan_text)
+        self.assertEqual(
+            Path(self.undo_path).read_text(encoding="utf-8"),
+            "# old undo log\nold.mkv|olddir\n",
+        )
+        self.assertFalse(os.path.exists(os.path.join(self.media, "undo_001.txt")))
+        self.assertEqual(self._leftover_temp_files(), [])
+
+    def test_plan_reset_failure_leaves_the_original_plan_intact(self):
+        self._write_plan("A.mkv", "B.mkv")
+        real_replace = os.replace
+
+        def replace_fails_for_plan(src, dst):
+            if os.path.basename(dst) == "moveplan.txt":
+                raise OSError("simulated replace failure")
+            return real_replace(src, dst)
+
+        with patch("avior_dedup.move_transcoded.transfer.os.replace",
+                   side_effect=replace_fails_for_plan):
+            summary = apply_plan(self.cfg, self.lines.append, self.plan_path,
+                                 set(self.cfg.genres), undo_path=self.undo_path)
+        # the undo log was written first, so the moves are restorable
+        undo_lines = [ln for ln in open(self.undo_path, encoding="utf-8")
+                      if "|" in ln and not ln.startswith("#")]
+        self.assertEqual(len(undo_lines), 2)
+        # the failed plan reset is reported and the plan file stays valid
+        self.assertGreaterEqual(summary["errors"], 1)
+        self.assertTrue(any("APPLY ERROR: cannot reset plan file" in ln
+                            for ln in self.lines), self.lines)
+        with open(self.plan_path, encoding="utf-8") as fh:
+            kept = [ln for ln in fh if "|" in ln and not ln.startswith("#")]
+        self.assertEqual(len(kept), 2)
+        self.assertEqual(self._leftover_temp_files(), [])
 
 
 if __name__ == "__main__":

@@ -51,11 +51,16 @@ function startEdit(index: number) {
 
 function commitEdit() {
   if (editingIndex.value === null) return
+  const index = editingIndex.value
   const val = editValue.value.trim()
-  if (val && val !== props.modelValue[editingIndex.value]) {
-    const updated = [...props.modelValue]
-    updated[editingIndex.value] = val
-    emit('update:modelValue', updated)
+  if (val && val !== props.modelValue[index]) {
+    // an edit must never create a duplicate entry
+    const duplicate = props.modelValue.some((item, idx) => idx !== index && item === val)
+    if (!duplicate) {
+      const updated = [...props.modelValue]
+      updated[index] = val
+      emit('update:modelValue', updated)
+    }
   }
   editingIndex.value = null
 }
@@ -91,9 +96,18 @@ function commitEdit() {
         <v-list-item-title v-else class="text-body-2">{{ item }}</v-list-item-title>
         <template #append>
           <v-btn
+            v-if="editingIndex !== i"
+            icon="mdi-pencil"
+            size="x-small"
+            variant="text"
+            :aria-label="`Eintrag ${item} bearbeiten`"
+            @click="startEdit(i)"
+          />
+          <v-btn
             icon="mdi-close"
             size="x-small"
             variant="text"
+            :aria-label="`Eintrag ${item} entfernen`"
             @click="removeItem(i)"
           />
         </template>
@@ -117,6 +131,7 @@ function commitEdit() {
             icon="mdi-plus"
             size="small"
             variant="text"
+            aria-label="Eintrag hinzufügen"
             @click="addItem"
           />
         </template>

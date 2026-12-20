@@ -1,3 +1,4 @@
+import { jsonBody, readJson, streamRun as streamRunSocket } from '../lib/api'
 import type {
   ReclassifyErrorLog,
   ReclassifyReportResponse,
@@ -13,29 +14,6 @@ import type {
 export interface MoveTranscodedRunResponse {
   run: RunHistoryEntry
   lines: string[]
-}
-
-function errorMessage(data: unknown, status: number): string {
-  if (data && typeof data === 'object') {
-    if ('detail' in data && typeof data.detail === 'string') return data.detail
-    if ('error' in data && typeof data.error === 'string') return data.error
-  }
-  return `HTTP ${status}`
-}
-
-async function readJson<T>(res: Response): Promise<T> {
-  const data = await res.json().catch(() => ({}))
-  if (!res.ok) {
-    throw new Error(errorMessage(data, res.status))
-  }
-  return data as T
-}
-
-function jsonBody(body: unknown): RequestInit {
-  return {
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  }
 }
 
 export function useMoveTranscoded() {
@@ -171,21 +149,7 @@ export function useMoveTranscoded() {
     onLine: (line: string) => void,
     onStatus: (state: string, error: string | null) => void,
   ): () => void {
-    const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:'
-    const ws = new WebSocket(`${protocol}//${location.host}/api/movetranscoded/ws/runs/${runId}`)
-    ws.onmessage = (event) => {
-      const message = JSON.parse(event.data)
-      if (message.type === 'log' && typeof message.line === 'string') {
-        onLine(message.line)
-      } else if (message.type === 'status') {
-        onStatus(message.state, message.error ?? null)
-        ws.close()
-      }
-    }
-    ws.onerror = () => {
-      ws.close()
-    }
-    return () => ws.close()
+    return streamRunSocket(`/api/movetranscoded/ws/runs/${runId}`, onLine, onStatus)
   }
 
   return {

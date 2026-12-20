@@ -80,3 +80,26 @@ def test_clear_runs_by_module(history):
     assert [r["module"] for r in history.list_runs()] == ["searchmove"]
     assert history.clear_runs() == 1
     assert history.list_runs() == []
+
+
+def test_concurrent_log_appends_all_land(history):
+    """Parallel appenders must not lose lines or hit lock errors."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    rid = history.record_run("scraper", "run", {})
+    total = 400
+
+    def append(batch: int) -> None:
+        for i in range(25):
+            history.append_run_log(rid, f"batch-{batch}-line-{i}")
+
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        list(pool.map(append, range(total // 25)))
+
+    assert len(history.list_run_log(rid)) == total
+
+
+def test_wal_journal_mode_enabled(history):
+    with history._connect() as conn:
+        mode = conn.execute("PRAGMA journal_mode").fetchone()[0]
+    assert str(mode).lower() == "wal"

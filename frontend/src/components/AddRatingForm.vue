@@ -3,6 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import type { AddRatingRequest, SourceDir } from '../types'
 import { useAddRating } from '../composables/useAddRating'
 
+const props = defineProps<{ submitting?: boolean }>()
 const emit = defineEmits<{ start: [AddRatingRequest] }>()
 
 const { loadSourceDirs, saveSourceDir, deleteSourceDir } = useAddRating()
@@ -38,9 +39,9 @@ const outputFile = ref('rating_output.txt')
 const extraFlags = ref('')
 const dirs = ref<SourceDir[]>([])
 const error = ref<string | null>(null)
+const message = ref<string | null>(null)
 const saving = ref(false)
 const deleting = ref(false)
-const submitting = ref(false)
 
 const booleanFlags = ref<Record<string, boolean>>({
   '--use-plot-similarity': true,
@@ -85,12 +86,19 @@ async function savePath() {
   if (!path) return
   saving.value = true
   error.value = null
+  message.value = null
   try {
     await saveSourceDir(path)
     await refreshDirs()
-  } catch {
-    // Already saved: keep the list in sync without surfacing an error.
+  } catch (e) {
+    // keep the list in sync, but surface WHY the save failed
     await refreshDirs()
+    const text = e instanceof Error ? e.message : ''
+    if (/already saved/i.test(text)) {
+      message.value = 'Pfad ist bereits gespeichert.'
+    } else {
+      error.value = text || 'Pfad konnte nicht gespeichert werden.'
+    }
   } finally {
     saving.value = false
   }
@@ -113,6 +121,7 @@ async function removePath() {
 }
 
 function submit() {
+  if (props.submitting) return
   const source = sourceDir.value.trim()
   if (!source) {
     error.value = 'Bitte ein Quellverzeichnis angeben.'
@@ -128,10 +137,10 @@ function submit() {
   }
   flags.push(...extraFlags.value.trim().split(/\s+/).filter(Boolean))
 
-  submitting.value = true
+  // the parent holds the submitting state for the whole async start; the
+  // button stays busy until its promise resolves (navigate or error)
   error.value = null
   emit('start', { source_dir: source, output_file: outputFile.value.trim() || 'rating_output.txt', flags })
-  submitting.value = false
 }
 </script>
 
@@ -145,6 +154,7 @@ function submit() {
 
     <v-card-text>
       <v-alert v-if="error" type="error" variant="tonal" class="mb-4">{{ error }}</v-alert>
+      <v-alert v-if="message" type="info" variant="tonal" class="mb-4">{{ message }}</v-alert>
 
       <div class="text-subtitle-2 text-medium-emphasis mb-2">Quelle</div>
       <v-row dense>
@@ -249,7 +259,7 @@ function submit() {
     <v-divider />
     <v-card-actions>
       <v-spacer />
-      <v-btn color="primary" variant="tonal" :loading="submitting" @click="submit">
+      <v-btn color="primary" variant="tonal" :loading="props.submitting" @click="submit">
         Lauf starten
       </v-btn>
     </v-card-actions>

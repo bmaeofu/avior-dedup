@@ -49,26 +49,13 @@ class SearchMoveJobResult:
     total_seconds: float = 0.0
 
 
-# File suffixes considered part of the same media set.
-# The md-candidates are legacy sidecar suffixes associated with one movie stem.
-MD_CANDIDATES: list[str] = [
-    ".txt", ".log", ".mp2", ".mp4", ".mkv", ".ts", ".nfo",
-    ".mp2.log", ".mpg.log", ".mkv.log", ".plot.txt",
-    "-fanart.jpg", "-poster.jpg", "-landscape.jpg", "-thumb.jpg",
-    ".mp4.INFO.log", ".mp2.INFO.log", ".ts.INFO.log", ".mkv.INFO.log",
-    # Subtitles belong to the recording and move with it.
-    ".srt", ".ttml", ".ass",
-]
-
-# Video suffixes used for stem normalization and sibling grouping.
-VIDEO_SUFFIXES: list[str] = [".mkv", ".ts", ".mpg", ".mp4"]
-
-# Unified sibling suffixes (md candidates + video suffixes), ordered longest-first
-# so greedy matching strips the right suffix.
-RELATED_SUFFIXES: list[str] = sorted(set(MD_CANDIDATES + VIDEO_SUFFIXES), key=len, reverse=True)
-
-# Extensions that should be stripped repeatedly from the stem
-# (e.g. "movie.mkv.INFO" -> "movie")
-STRIP_EXTENSIONS: frozenset[str] = frozenset(
-    {".info", ".mkv", ".ts", ".mpg", ".mp2", ".nfo"}
+# File suffixes considered part of the same media set: ONE shared table for
+# every module (see avior_dedup.sibling_sets) so sibling detection cannot
+# diverge between searchmove, move_transcoded and add_rating.
+from avior_dedup.sibling_sets import (  # noqa: F401 — re-exported contract
+    MD_CANDIDATES,
+    RELATED_SUFFIXES,
+    STRIP_EXTENSIONS,
+    VIDEO_SUFFIXES,
+    strip_to_stem,
 )

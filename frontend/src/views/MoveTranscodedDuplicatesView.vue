@@ -53,9 +53,18 @@ async function refreshSingleGroups(useLlm = false) {
   try {
     const groups = await loadSingleMovieGroups(useLlm)
     singleGroups.value = groups
+    // reset stale state: drop selections/targets of groups that no longer
+    // exist and adopt the fresh proposals — a reload must not keep old targets
+    const ids = new Set(groups.map((group) => group.id))
+    for (const key of Object.keys(selectedGroups)) {
+      if (!ids.has(key)) delete selectedGroups[key]
+    }
+    for (const key of Object.keys(selectedTargets)) {
+      if (!ids.has(key)) delete selectedTargets[key]
+    }
     for (const group of groups) {
       if (!(group.id in selectedGroups)) selectedGroups[group.id] = false
-      if (useLlm || !selectedTargets[group.id]) selectedTargets[group.id] = group.proposed_target
+      selectedTargets[group.id] = group.proposed_target
     }
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Die Einzel-Film-Ordner konnten nicht geladen werden.'
@@ -101,7 +110,10 @@ async function run(kind: MoveTranscodedKind, label: string) {
   error.value = null
   message.value = null
   try {
-    const payload = kind.startsWith('merge') && only.value.trim() ? { only: only.value.trim() } : undefined
+    // the only-filter narrows BOTH merge and collapse actions
+    const filtered = (kind.startsWith('merge') || kind.startsWith('collapse'))
+      && only.value.trim()
+    const payload = filtered ? { only: only.value.trim() } : undefined
     const jobId = await start(kind, payload)
     message.value = `${label} gestartet`
     await router.push(`/movetranscoded/runs/${jobId}`)

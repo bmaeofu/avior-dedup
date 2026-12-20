@@ -58,20 +58,21 @@ def _build_client(monkeypatch, tmp_path, *, stub: bool):
     started = threading.Event()
 
     if stub:
+        manager = routes._manager
 
-        def fake_run(run_id, config_path, kind, flags):
+        def fake_execute(run_id, argv, env=None, cwd=None, summary=None):
             started.set()
             release.wait(5)
-            entry = routes._runs.get(run_id)
+            entry = manager.runs.get(run_id)
             state = "cancelled" if entry is not None and entry.cancelled else "completed"
             history_module.append_run_log(run_id, "NEUER VORGANG: scan")
-            history_module.finish_run(run_id, state, {"kind": kind, "flags": flags})
+            history_module.finish_run(run_id, state, dict(summary or {}))
             if entry is not None:
                 entry.state = state
-            with routes._start_lock:
-                routes._active_run_id = None
+            with manager.start_lock:
+                manager.active_run_id = None
 
-        monkeypatch.setattr(routes, "_run", fake_run)
+        monkeypatch.setattr(manager, "execute", fake_execute)
 
     app = FastAPI()
     app.include_router(routes.router)
@@ -80,12 +81,13 @@ def _build_client(monkeypatch, tmp_path, *, stub: bool):
 
 def _teardown(routes, release, config):
     release.set()
+    manager = routes._manager
     deadline = time.time() + 5
-    while routes._active_run_id is not None and time.time() < deadline:
+    while manager.active_run_id is not None and time.time() < deadline:
         time.sleep(0.01)
-    routes._runs.clear()
-    with routes._start_lock:
-        routes._active_run_id = None
+    manager.runs.clear()
+    with manager.start_lock:
+        manager.active_run_id = None
     config.reload()
     config._CONFIG_DIR = None
 
@@ -402,8 +404,8 @@ def test_scan_runs_the_real_cli_end_to_end(tmp_path, monkeypatch):
     media = tmp_path / "media"
     (media / "transcoded" / "HD720").mkdir(parents=True)
     # The organize phase walks the configured genre roots; they must exist or
-    # the run reports errors and exits 1.
-    for root in ("KrimiHD", "SerienHD"):
+    # the run reports errors and exits 1 (organize_dirs default includes DokHD).
+    for root in ("KrimiHD", "SerienHD", "DokHD"):
         (media / "tv" / root).mkdir(parents=True)
 
     # Real layout: /config holds config + history, /state holds plans/undo/log.

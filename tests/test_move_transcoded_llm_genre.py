@@ -137,6 +137,27 @@ class SettingsTests(unittest.TestCase):
         self.assertEqual(paid.base_url, "https://opencode.ai/inference/go/openai/v1")
         self.assertTrue(paid.fallback_ready())
 
+    def test_auto_sentinel_never_reaches_the_api(self):
+        # compose defaults LLM_CHAT_PAID_MODEL/BASE_URL to "auto"; with the
+        # Go catalog unreachable the bundled defaults must be used instead of
+        # sending a placeholder model name
+        env = {**ENV, "LLM_CHAT_PAID_API_KEY": "paid",
+               "LLM_CHAT_PAID_MODEL": "auto",
+               "LLM_CHAT_PAID_BASE_URL": "auto"}
+        with patch.object(llm_genre, "_fetch_go_models", return_value=None):
+            choice = llm_genre.go_model_choice(env)
+            paid = llm_genre.Settings.for_paid(env)
+        self.assertEqual(choice["model"], "hy4-flash")
+        self.assertEqual(choice["source"], "default")
+        self.assertEqual(paid.model, "hy4-flash")
+        self.assertEqual(paid.base_url, "https://opencode.ai/inference/go/openai/v1")
+        self.assertNotEqual(paid.model, "auto")
+        self.assertNotEqual(paid.base_url, "auto")
+        # the sentinel also disables a settings pair, never enables one
+        sentinel = llm_genre.Settings.from_env({
+            "LLM_CHAT_BASE_URL": "auto", "LLM_CHAT_MODEL": "auto"})
+        self.assertFalse(sentinel.enabled())
+
     def test_defaults_and_overrides(self):
         settings = llm_genre.Settings.from_env(ENV)
         self.assertEqual(settings.api, "openai")

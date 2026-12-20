@@ -8,22 +8,20 @@ runs at a time; dedup and searchmove are unaffected.
 
 from __future__ import annotations
 
-import asyncio
-import json
 import os
-import subprocess
-import sys
-import threading
-from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, HTTPException, WebSocket
 
 from avior_dedup import config
 from avior_dedup.server import history
 from avior_dedup.server import source_dirs
 from avior_dedup.server.schemas import AddRatingRequest, SourceDirCreate
+from avior_dedup.server.subprocess_manager import (
+    SubprocessRunManager,
+    python_argv,
+    stream_run_websocket,
+)
 
 router = APIRouter(prefix="/api/addrating", tags=["addrating"])
 
@@ -41,116 +39,10 @@ RESULT_PATTERNS = [
 ]
 
 
-@dataclass
-class _ArRun:
-    """In-memory state for a running or completed add-rating run."""
-
-    run_id: int
-    state: str
-    loop: asyncio.AbstractEventLoop
-    process: subprocess.Popen | None = None
-    error: str | None = None
-    cancelled: bool = False
-    queues: list[asyncio.Queue] = field(default_factory=list)
+# one CLI subprocess run at a time; shared machinery in subprocess_manager
+_manager = SubprocessRunManager("add_rating")
 
 
-_executor = ThreadPoolExecutor(max_workers=1)
-_runs: dict[int, _ArRun] = {}
-_active_run_id: int | None = None
-_start_lock = threading.Lock()
-
-
-
-
-def _broadcast(run: _ArRun, message: dict[str, Any]) -> None:
-    for queue in list(run.queues):
-        try:
-            run.loop.call_soon_threadsafe(queue.put_nowait, message)
-        except RuntimeError:
-            # Event loop already closed (server shutdown) – drop the message.
-            pass
-
-
-def _run(
-    run_id: int,
-    source_dir: str,
-    output_file: str,
-    log_path: str,
-    flags: list[str],
-) -> None:
-    """Execute one add-rating CLI run in a worker thread."""
-    global _active_run_id
-    run = _runs.get(run_id)
-    if run is None:
-        return
-
-    state = "failed"
-    try:
-        if run.cancelled:
-            state = "cancelled"
-        else:
-            args = [
-                sys.executable,
-                "-m",
-                "avior_dedup.add_rating.cli",
-                source_dir,
-                output_file,
-                "--log-file",
-                log_path,
-                *flags,
-            ]
-            env = {
-                **os.environ,
-                "PYTHONUNBUFFERED": "1",
-                "PYTHONIOENCODING": "utf-8",
-            }
-            try:
-                proc = subprocess.Popen(
-                    args,
-                    stdout=subprocess.PIPE,
-                    stderr=subprocess.STDOUT,
-                    text=True,
-                    encoding="utf-8",
-                    errors="replace",
-                    bufsize=1,
-                    env=env,
-                )
-            except OSError as exc:
-                run.error = str(exc)
-                state = "failed"
-            else:
-                run.process = proc
-                if proc.stdout is not None:
-                    for raw in proc.stdout:
-                        line = raw.rstrip("\r\n")
-                        if not line or line.startswith("__STATUS__"):
-                            continue
-                        history.append_run_log(run_id, line)
-                        _broadcast(run, {"type": "log", "line": line})
-                proc.wait()
-                if run.cancelled:
-                    state = "cancelled"
-                elif proc.returncode == 0:
-                    state = "completed"
-                else:
-                    state = "failed"
-                    run.error = f"exit code {proc.returncode}"
-    except Exception as exc:  # noqa: BLE001 - a failing run must not kill the worker
-        run.error = str(exc)
-        state = "failed"
-    finally:
-        run.state = state
-        run.process = None
-        summary: dict[str, Any] = {"output_file": output_file, "log_path": log_path}
-        if run.error:
-            summary["error"] = run.error
-        try:
-            history.finish_run(run_id, state, summary)
-        except Exception:
-            pass
-        _broadcast(run, {"type": "status", "state": state, "error": run.error})
-        with _start_lock:
-            _active_run_id = None
 
 
 def start_add_rating_job(req: AddRatingRequest) -> int:
@@ -160,8 +52,6 @@ def start_add_rating_job(req: AddRatingRequest) -> int:
     key (the standalone app exited the whole process; this server only rejects
     the add-rating start) and while another add-rating job is running.
     """
-    global _active_run_id
-
     source_dir = os.path.abspath(req.source_dir.strip())
     if not os.path.isdir(source_dir):
         raise HTTPException(
@@ -174,8 +64,8 @@ def start_add_rating_job(req: AddRatingRequest) -> int:
         source_dir, os.path.basename(req.output_file or "rating_output.txt")
     )
 
-    with _start_lock:
-        if _active_run_id is not None:
+    with _manager.start_lock:
+        if _manager.active_run_id is not None:
             raise HTTPException(
                 status_code=409, detail="An add-rating job is already running"
             )
@@ -190,10 +80,14 @@ def start_add_rating_job(req: AddRatingRequest) -> int:
         params["log_file"] = log_path
         history.update_params(run_id, params)
 
-        _active_run_id = run_id
-        run = _ArRun(run_id=run_id, state="running", loop=asyncio.get_running_loop())
-        _runs[run_id] = run
-        _executor.submit(_run, run_id, source_dir, output_file, log_path, params["flags"])
+        argv = python_argv(
+            "avior_dedup.add_rating.cli", source_dir, output_file,
+            "--log-file", log_path, *params["flags"],
+        )
+        _manager.begin(
+            run_id, argv,
+            summary={"output_file": output_file, "log_path": log_path},
+        )
 
     return run_id
 
@@ -226,7 +120,7 @@ async def get_add_rating_results() -> dict[str, list[dict[str, Any]]]:
 @router.delete("/runs/{run_id}", status_code=204)
 async def cancel_add_rating_run(run_id: int) -> None:
     """Cancel a running add-rating job."""
-    entry = _runs.get(run_id)
+    entry = _manager.runs.get(run_id)
     if entry is None:
         raise HTTPException(status_code=404, detail="Run not found")
     if entry.state != "running":
@@ -289,48 +183,4 @@ async def delete_add_rating_source_dir(dir_id: int) -> None:
 @router.websocket("/ws/runs/{run_id}")
 async def ws_add_rating_run(websocket: WebSocket, run_id: int) -> None:
     """Replay persisted output, then stream new lines and the final status."""
-    row = history.get_run(run_id)
-    if row is None or row["module"] != "add_rating":
-        await websocket.close(code=4004)
-        return
-
-    await websocket.accept()
-    run = _runs.get(run_id)
-
-    if run is None or run.state != "running":
-        for line in history.list_run_log(run_id):
-            await websocket.send_text(json.dumps({"type": "log", "line": line}))
-        await websocket.send_text(
-            json.dumps({"type": "status", "state": row["status"], "error": None})
-        )
-        await websocket.close()
-        return
-
-    queue: asyncio.Queue = asyncio.Queue()
-    run.queues.append(queue)
-    try:
-        # Subscribe first, then replay: no line can be missed, a duplicate is
-        # possible and accepted.
-        for line in history.list_run_log(run_id):
-            await websocket.send_text(json.dumps({"type": "log", "line": line}))
-
-        if run.state != "running":
-            await websocket.send_text(
-                json.dumps(
-                    {"type": "status", "state": run.state, "error": run.error}
-                )
-            )
-            return
-
-        while True:
-            message = await queue.get()
-            await websocket.send_text(json.dumps(message))
-            if message.get("type") == "status" and message.get("state") != "running":
-                break
-    except WebSocketDisconnect:
-        pass
-    finally:
-        try:
-            run.queues.remove(queue)
-        except ValueError:
-            pass
+    await stream_run_websocket(websocket, _manager, run_id)

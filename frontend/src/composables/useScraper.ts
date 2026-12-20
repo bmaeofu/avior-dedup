@@ -1,3 +1,4 @@
+import { jsonBody, readJson, streamRun as streamRunSocket } from '../lib/api'
 import type { RunHistoryEntry, ScraperInfo, ScraperRequest, SourceDir } from '../types'
 
 export interface ScraperRunResponse {
@@ -5,29 +6,9 @@ export interface ScraperRunResponse {
   lines: string[]
 }
 
-function errorMessage(data: unknown, status: number): string {
-  if (data && typeof data === 'object') {
-    if ('detail' in data && typeof data.detail === 'string') return data.detail
-    if ('error' in data && typeof data.error === 'string') return data.error
-  }
-  return `HTTP ${status}`
-}
-
-async function readJson<T>(res: Response): Promise<T> {
-  const data = await res.json().catch(() => ({}))
-  if (!res.ok) {
-    throw new Error(errorMessage(data, res.status))
-  }
-  return data as T
-}
-
 export function useScraper() {
   async function start(req: ScraperRequest): Promise<string> {
-    const res = await fetch('/api/scraper/jobs', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(req),
-    })
+    const res = await fetch('/api/scraper/jobs', { method: 'POST', ...jsonBody(req) })
     const data = await readJson<{ job_id: string }>(res)
     return data.job_id
   }
@@ -38,11 +19,7 @@ export function useScraper() {
   }
 
   async function retry(runId: number): Promise<string> {
-    const res = await fetch(`/api/history/${runId}/rerun`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({}),
-    })
+    const res = await fetch(`/api/history/${runId}/rerun`, { method: 'POST', ...jsonBody({}) })
     const data = await readJson<{ job_id: string }>(res)
     return data.job_id
   }
@@ -64,11 +41,7 @@ export function useScraper() {
   }
 
   async function saveSourceDir(path: string): Promise<SourceDir> {
-    const res = await fetch('/api/scraper/source-dirs', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ path }),
-    })
+    const res = await fetch('/api/scraper/source-dirs', { method: 'POST', ...jsonBody({ path }) })
     const data = await readJson<{ dir: SourceDir }>(res)
     return data.dir
   }
@@ -85,11 +58,7 @@ export function useScraper() {
   }
 
   async function saveGenres(genres: string[]): Promise<void> {
-    const res = await fetch('/api/scraper/genres', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ genres }),
-    })
+    const res = await fetch('/api/scraper/genres', { method: 'PUT', ...jsonBody({ genres }) })
     if (!res.ok) await readJson(res)
   }
 
@@ -100,11 +69,7 @@ export function useScraper() {
   }
 
   async function saveIgnoredDirs(dirs: string[]): Promise<void> {
-    const res = await fetch('/api/scraper/ignored-dirs', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ dirs }),
-    })
+    const res = await fetch('/api/scraper/ignored-dirs', { method: 'PUT', ...jsonBody({ dirs }) })
     if (!res.ok) await readJson(res)
   }
 
@@ -113,21 +78,7 @@ export function useScraper() {
     onLine: (line: string) => void,
     onStatus: (state: string, error: string | null) => void,
   ): () => void {
-    const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:'
-    const ws = new WebSocket(`${protocol}//${location.host}/api/scraper/ws/runs/${runId}`)
-    ws.onmessage = (event) => {
-      const message = JSON.parse(event.data)
-      if (message.type === 'log' && typeof message.line === 'string') {
-        onLine(message.line)
-      } else if (message.type === 'status') {
-        onStatus(message.state, message.error ?? null)
-        ws.close()
-      }
-    }
-    ws.onerror = () => {
-      ws.close()
-    }
-    return () => ws.close()
+    return streamRunSocket(`/api/scraper/ws/runs/${runId}`, onLine, onStatus)
   }
 
   return {

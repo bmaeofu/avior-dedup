@@ -1,12 +1,29 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { stringify } from 'yaml'
 
 const props = defineProps<{ data: Record<string, unknown> }>()
-const emit = defineEmits<{ (e: 'save', yaml: string): void }>()
+const emit = defineEmits<{
+  (e: 'save', yaml: string): void
+  (e: 'cancel'): void
+  (e: 'dirty', isDirty: boolean): void
+}>()
 
 // Working copy so Cancel discards changes without mutating the source.
 const form = ref<Record<string, any>>(JSON.parse(JSON.stringify(props.data)))
+
+// The parent replaces props.data wholesale after a reload — resync the
+// working copy so stale edits never ride along.
+watch(() => props.data, (next) => {
+  form.value = JSON.parse(JSON.stringify(next))
+})
+
+// Any local edit marks the form dirty so the parent can warn before a mode
+// switch (or reload) silently discards it. The serialized comparison is
+// order-stable because both sides go through the same stringify.
+const baseline = computed(() => stringify(props.data))
+const isDirty = computed(() => stringify(form.value) !== baseline.value)
+watch(isDirty, (value) => emit('dirty', value), { immediate: true })
 
 function lineList(value: unknown): string {
   return Array.isArray(value) ? (value as string[]).join('\n') : ''
@@ -52,6 +69,12 @@ function setKnownSeries(raw: string) {
 
 function save() {
   emit('save', stringify(form.value))
+}
+
+function cancel() {
+  // discard the working copy and fall back to the loaded configuration
+  form.value = JSON.parse(JSON.stringify(props.data))
+  emit('cancel')
 }
 </script>
 
@@ -221,6 +244,7 @@ function save() {
 
     <div class="mt-4 d-flex align-center flex-wrap ga-3">
       <v-btn color="primary" variant="tonal" @click="save">Speichern</v-btn>
+      <v-btn variant="tonal" :disabled="!isDirty" @click="cancel">Verwerfen</v-btn>
       <span class="text-caption text-medium-emphasis">
         Beim Speichern wird der Inhalt als gültiges YAML serialisiert — Formatfehler sind ausgeschlossen.
       </span>

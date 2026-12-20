@@ -57,9 +57,17 @@ _DEFAULT_GENRES = {
     "krimi": "KrimiHD",
     "serien": "SerienHD",
     "filme": r"FilmeHD\FilmeHD7",
-    "dok": r"DokHD\DokHD5",
+    # DokHD is organized now (DokHD5 obsolete) — same as default_config.yaml
+    "dok": "DokHD",
     "musik": "MusikvideosHD",
     "unterhaltung": "Unterhaltung, Kabarret & Comedy",
+}
+
+# normalized series name -> genre key; mirrors default_config.yaml so a fresh
+# Config() behaves like the bundled config even before any YAML is loaded
+_DEFAULT_SERIES_GENRE_OVERRIDES: dict[str, str] = {
+    "die 2010er - jahrzehnt der illusionen": "dok",
+    "zora kocht's einfach": "dok",
 }
 
 _DEFAULT_EPG_GENRE_RULES: dict[str, list[str]] = {
@@ -69,6 +77,7 @@ _DEFAULT_EPG_GENRE_RULES: dict[str, list[str]] = {
             "documentary"],
     "krimi": ["krimi", "thriller", "krimiserie", "polizeiserie", "mordkommission",
               "kriminalfilm", "crime"],
+    "serien": ["serie"],
     "musik": ["konzert", "livekonzert", "opern", "bigband", "jazztage",
                "gesangswettbewerb", "musical", "sinfonie", "symphonie", "philharmoni",
                "liveübertragung", "rockpalast", "dirigiert", "br-klassik", "in concert",
@@ -331,8 +340,12 @@ class Config:
     # configured LLM, otherwise every keyword decision ends up queued).
     weak_genre_fallback: str = "rule"
     genres: dict[str, str] = field(default_factory=lambda: dict(_DEFAULT_GENRES))
-    organize_dirs: list[str] = field(default_factory=lambda: ["KrimiHD", "SerienHD"])
-    series_genre_overrides: dict[str, str] = field(default_factory=dict)
+    organize_dirs: list[str] = field(
+        default_factory=lambda: ["KrimiHD", "SerienHD", "DokHD"]
+    )
+    series_genre_overrides: dict[str, str] = field(
+        default_factory=lambda: dict(_DEFAULT_SERIES_GENRE_OVERRIDES)
+    )
     krimi_series_keywords: list[str] = field(
         default_factory=lambda: list(_DEFAULT_KRIMI_SERIES_KEYWORDS)
     )
@@ -347,8 +360,8 @@ class Config:
     )
     # minimum pool occurrences for the presence fallback to decide a genre
     # root ("vornehmlich" — a single stray file must not misroute a series).
-    pool_min_occurrences: int = 2
-    flat_series_genres: list[str] = field(default_factory=lambda: ["dok", "musik"])
+    pool_min_occurrences: int = 3
+    flat_series_genres: list[str] = field(default_factory=lambda: ["musik"])
     # Genres that are NEVER moved by this tool: recognized, logged as EXCLUDED,
     # and left in the source dir. The user processes them in a separate step
     # after successful scraping (feature films) or because the classification

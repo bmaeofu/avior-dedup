@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import type { SearchMoveRequest } from '../types'
 
 const emit = defineEmits<{ start: [req: SearchMoveRequest] }>()
@@ -80,6 +80,13 @@ const ignoredDirectories = ref<string[]>([])
 const recursive = ref(false)
 const preserve_dirs = ref(false)
 const logname = ref('searchmove_log.txt')
+
+// "Preserve directory structure" requires a recursive scan: unchecking
+// recursive must also clear the dependent option instead of submitting a
+// disabled-but-checked value.
+watch(recursive, (enabled) => {
+  if (!enabled) preserve_dirs.value = false
+})
 
 // Search expression builder
 const rawMode = ref(false)
@@ -291,6 +298,7 @@ function submit() {
                   size="x-small"
                   variant="text"
                   density="compact"
+                  :aria-label="`Ausdruck ${i + 1} entfernen`"
                   @click="removeExpression(i)"
                 />
               </template>

@@ -1,8 +1,9 @@
 import { ref } from 'vue'
 
 export function useConfig(name: string) {
-  const data = ref<any>(null)
+  const data = ref<unknown>(null)
   const loading = ref(false)
+  const saving = ref(false)
   const error = ref<string | null>(null)
   const saved = ref(false)
 
@@ -13,14 +14,17 @@ export function useConfig(name: string) {
       const res = await fetch(`/api/config/${name}`)
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       data.value = await res.json()
-    } catch (e: any) {
-      error.value = e.message
+    } catch (e: unknown) {
+      error.value = e instanceof Error ? e.message : String(e)
     } finally {
       loading.value = false
     }
   }
 
-  async function save(content: any) {
+  async function save(content: unknown) {
+    // a save in flight must not be started twice
+    if (saving.value) return
+    saving.value = true
     error.value = null
     saved.value = false
     try {
@@ -32,10 +36,12 @@ export function useConfig(name: string) {
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       saved.value = true
       setTimeout(() => { saved.value = false }, 3000)
-    } catch (e: any) {
-      error.value = e.message
+    } catch (e: unknown) {
+      error.value = e instanceof Error ? e.message : String(e)
+    } finally {
+      saving.value = false
     }
   }
 
-  return { data, loading, error, saved, load, save }
+  return { data, loading, saving, error, saved, load, save }
 }

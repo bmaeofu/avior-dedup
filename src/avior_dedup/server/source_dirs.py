@@ -15,6 +15,7 @@ from typing import Any
 import yaml
 
 from avior_dedup import config
+from avior_dedup.server.atomic import atomic_write_text
 
 FILE_NAME = "source_dirs.yaml"
 MODULES = ("add_rating", "scraper")
@@ -38,8 +39,8 @@ def _load(module: str) -> list[str]:
 
 def _save(module: str, paths: list[str]) -> None:
     path = config.module_dir(module) / FILE_NAME
-    with open(path, "w", encoding="utf-8") as handle:
-        yaml.safe_dump({"source_dirs": paths}, handle, allow_unicode=True, sort_keys=False)
+    text = yaml.safe_dump({"source_dirs": paths}, allow_unicode=True, sort_keys=False)
+    atomic_write_text(str(path), text)
 
 
 def list_source_dirs(module: str) -> list[dict[str, Any]]:

@@ -9,7 +9,11 @@ from pathlib import Path
 # keep it in a throwaway directory so the checkout is never written.
 os.environ["AVIOR_DEDUP_CONFIG_DIR"] = tempfile.mkdtemp(prefix="avior-movetc-")
 
+import yaml
+
 from avior_dedup.move_transcoded.config import (
+    BUNDLED_CONFIG,
+    Config,
     default_config_path,
     load_config,
     module_data_dir,
@@ -101,6 +105,24 @@ class TestFixedPaths(unittest.TestCase):
                 fh.write("known_series:\n  Tatort: spielshow\n")
             with self.assertRaises(ValueError):
                 load_config(path)
+
+    def test_defaults_match_the_bundled_yaml(self):
+        # a fresh Config() must behave like the bundled default_config.yaml —
+        # drift between the two silently changes routing for new installs
+        with open(BUNDLED_CONFIG, encoding="utf-8") as fh:
+            bundled = yaml.safe_load(fh)
+
+        cfg = Config()
+
+        self.assertEqual(cfg.genres["dok"], bundled["genres"]["dok"])
+        self.assertEqual(cfg.organize_dirs, bundled["organize_dirs"])
+        self.assertEqual(cfg.pool_min_occurrences, bundled["pool_min_occurrences"])
+        self.assertEqual(cfg.flat_series_genres, bundled["flat_series_genres"])
+        self.assertEqual(cfg.series_genre_overrides, bundled["series_genre_overrides"])
+        self.assertEqual(
+            set(cfg.epg_genre_rules), set(bundled["epg_genre_rules"]),
+            "EPG rule key sets must match the bundled YAML (incl. serien)",
+        )
 
     def test_windows_defaults_remain_available_for_cli(self):
         from avior_dedup.move_transcoded.config import Config

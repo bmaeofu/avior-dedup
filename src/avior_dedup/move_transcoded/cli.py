@@ -300,7 +300,7 @@ def main(argv: list[str] | None = None) -> int:
                 file=sys.stderr,
             )
             return 1
-        return 1 if summary["errors"] > 0 else 0
+        return 1 if summary["errors"] > 0 or summary.get("rename_errors", 0) > 0 else 0
     if args.single_movie_dirs:
         if args.undo:
             print("ERROR: --single-movie-dirs cannot be combined with --undo", file=sys.stderr)
@@ -321,7 +321,8 @@ def main(argv: list[str] | None = None) -> int:
             report_path=single_report, summary_path=single_summary,
             targets=single_targets, llm_optimize=args.single_movie_llm,
         )
-        return 1 if summary["errors"] > 0 else 0
+        return 1 if (summary["errors"] > 0
+                     or summary.get("rename_errors", 0) > 0) else 0
     if args.merge_duplicates:
         if args.undo:
             print("ERROR: --merge-duplicates cannot be combined with --undo", file=sys.stderr)
@@ -348,7 +349,7 @@ def main(argv: list[str] | None = None) -> int:
                 file=sys.stderr,
             )
             return 1
-        return 1 if summary["errors"] > 0 else 0
+        return 1 if summary["errors"] > 0 or summary.get("rename_errors", 0) > 0 else 0
     if args.apply:
         reviewed_plan = str(Path(plan_path).with_name("to_be_moved.txt"))
         log("")

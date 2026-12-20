@@ -44,6 +44,9 @@ const errorLogContent = ref('')
 const busy = ref(false)
 const error = ref<string | null>(null)
 const message = ref<string | null>(null)
+// ids the server currently has stored as approved — a section-scoped save
+// must preserve the other sections' approvals
+const savedIds = ref<Set<string>>(new Set())
 
 function uniqueValues(values: string[]): string[] {
   return [...new Set(values.filter(Boolean))].sort((a, b) =>
@@ -83,8 +86,9 @@ async function refresh() {
     generated.value = data.report.generated
     counts.value = data.report.counts
     stale.value = data.stale
+    savedIds.value = new Set(data.approval.rows.map((item) => item.id))
     for (const row of rows.value) {
-      if (!(row.id in selected)) selected[row.id] = data.approval.rows.some((item) => item.id === row.id)
+      if (!(row.id in selected)) selected[row.id] = savedIds.value.has(row.id)
     }
     undoFiles.value = await loadReclassifyUndo()
     errorLogs.value = await loadReclassifyErrorLogs()
@@ -136,20 +140,55 @@ function approveVisible(section: string, items: ReclassifyRow[]) {
   for (const row of sectionRows(section, items)) selected[row.id] = true
 }
 
-async function save(section?: string) {
+function clearSection(items: ReclassifyRow[]) {
+  for (const row of items) selected[row.id] = false
+}
+
+function rowsInSection(key: string): ReclassifyRow[] {
+  if (key === 'corrections') {
+    return rows.value.filter((row) => row.category === 'correction' && row.scope === 'directory')
+  }
+  if (key === 'mixed') {
+    return rows.value.filter((row) => row.category === 'mixed' && row.scope === 'file')
+  }
+  return rows.value.filter((row) => row.category === 'review')
+}
+
+async function persistApproval(ids: string[], label: string) {
   busy.value = true
   error.value = null
   message.value = null
   try {
-    const ids = rows.value.filter((row) => selected[row.id]).map((row) => row.id)
     await saveReclassifyApproval(ids)
-    message.value = `${section ? `${section}: ` : ''}${ids.length} Freigabe(n) gespeichert.`
+    message.value = `${label}${ids.length} Freigabe(n) gespeichert.`
     await refresh()
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Freigaben konnten nicht gespeichert werden.'
   } finally {
     busy.value = false
   }
+}
+
+async function save() {
+  await persistApproval(
+    rows.value.filter((row) => selected[row.id]).map((row) => row.id),
+    '',
+  )
+}
+
+async function saveSection(key: string, title: string) {
+  // scoped save: this section's current selection, plus every OTHER row the
+  // server already has approved — a section save must not silently clear
+  // the other sections' approvals
+  const sectionRows = rowsInSection(key)
+  const inSection = new Set(sectionRows.map((row) => row.id))
+  const ids = [
+    ...rows.value
+      .filter((row) => !inSection.has(row.id) && savedIds.value.has(row.id))
+      .map((row) => row.id),
+    ...sectionRows.filter((row) => selected[row.id]).map((row) => row.id),
+  ]
+  await persistApproval(ids, `${title}: `)
 }
 
 async function showErrorLog(entry: ReclassifyErrorLog) {
@@ -247,20 +286,22 @@ onMounted(() => { void refresh() })
       </v-row>
 
       <template v-for="section in [
-        { title: 'Eindeutige Ordner', items: corrections },
-        { title: 'Gemischte Verzeichnisse (einzelne Movies)', items: mixed },
-        { title: 'Prüfliste', items: review },
-      ]" :key="section.title">
+        { key: 'corrections', title: 'Eindeutige Ordner', items: corrections },
+        { key: 'mixed', title: 'Gemischte Verzeichnisse (einzelne Movies)', items: mixed },
+        { key: 'review', title: 'Prüfliste', items: review },
+      ]" :key="section.key">
         <div class="d-flex flex-wrap align-center ga-2 mb-2">
           <div class="text-subtitle-1">{{ section.title }} ({{ section.items.length }})</div>
           <v-btn size="small" variant="tonal" :disabled="busy"
                  @click="approveAll(section.items)">Alle freigeben</v-btn>
           <v-btn size="small" variant="outlined" :disabled="busy"
-                 @click="approveVisible(section.title, section.items)">
+                 @click="approveVisible(section.key, section.items)">
             Sichtbare markieren ({{ section.items.length }})
           </v-btn>
-          <v-btn size="small" color="primary" variant="text" :disabled="busy || !selectedCountFor(section.items)"
-                 @click="save(section.title)">
+          <v-btn size="small" variant="tonal" :disabled="busy"
+                 @click="clearSection(section.items)">Auswahl aufheben</v-btn>
+          <v-btn size="small" color="primary" variant="text" :disabled="busy"
+                 @click="saveSection(section.key, section.title)">
             Freigaben speichern ({{ selectedCountFor(section.items) }})
           </v-btn>
         </div>
@@ -269,10 +310,15 @@ onMounted(() => { void refresh() })
             <thead>
               <tr>
                 <th>Freigabe</th>
-                <th v-for="column in sortColumns" :key="column.key" class="sortable"
-                    :aria-sort="ariaSort(section.title, column.key)"
-                    @click="toggleSort(section.title, column.key)">
-                  {{ sortLabel(section.title, column.key, column.label) }}
+                <th v-for="column in sortColumns" :key="column.key"
+                    :aria-sort="ariaSort(section.key, column.key)">
+                  <button
+                    type="button"
+                    class="sort-button"
+                    @click="toggleSort(section.key, column.key)"
+                  >
+                    {{ sortLabel(section.key, column.key, column.label) }}
+                  </button>
                 </th>
               </tr>
             </thead>
@@ -280,7 +326,7 @@ onMounted(() => { void refresh() })
               <tr v-if="!section.items.length">
                 <td colspan="7" class="text-medium-emphasis">Keine Einträge.</td>
               </tr>
-              <tr v-for="row in sectionRows(section.title, section.items)" :key="row.id">
+              <tr v-for="row in sectionRows(section.key, section.items)" :key="row.id">
                 <td>
                   <v-checkbox v-model="selected[row.id]" density="compact" hide-details />
                 </td>
@@ -344,7 +390,17 @@ onMounted(() => { void refresh() })
 
 <style scoped>
 .audit-table td { vertical-align: top; }
-.audit-table th.sortable { cursor: pointer; user-select: none; }
+.audit-table th .sort-button {
+  cursor: pointer;
+  user-select: none;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  width: 100%;
+}
 .path-cell { word-break: break-all; }
 .error-log {
   max-height: 320px;

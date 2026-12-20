@@ -157,7 +157,7 @@ class TestClassifyTransfer(unittest.TestCase):
     def test_filename_keyword_docu(self):
         t = self.classify("Terra Xplore - Fantasiewelten Gut für die Psyche")
         self.assertEqual(t.kind, "genre")
-        self.assertTrue(t.dst_dir.endswith(os.path.join("DokHD", "DokHD5")), t.dst_dir)
+        self.assertTrue(t.dst_dir.endswith(os.path.join("tv", "DokHD")), t.dst_dir)
 
     def test_no_classification_queues(self):
         t = self.classify("2 Guns")
@@ -171,15 +171,16 @@ class TestClassifyTransfer(unittest.TestCase):
         )
         self.assertEqual(t.kind, "genre")
         self.assertEqual(t.genre, "dok")
-        self.assertTrue(t.dst_dir.endswith(os.path.join("DokHD", "DokHD5")), t.dst_dir)
+        self.assertTrue(t.dst_dir.endswith(os.path.join("tv", "DokHD")), t.dst_dir)
 
     def test_title_rule_not_fired_without_title(self):
         # no title rule -> the marker still defines a series; 'Mit offenen
-        # Karten' is a dok_series_keyword -> flat DokHD
+        # Karten' is a dok_series_keyword -> DokHD series dir
         t = self.classify("Mit offenen Karten (3_7) - Der Klimawandel")
         self.assertEqual(t.kind, "series")
         self.assertEqual(t.genre, "dok")
-        self.assertTrue(t.dst_dir.endswith(os.path.join("DokHD", "DokHD5")), t.dst_dir)
+        self.assertTrue(
+            t.dst_dir.endswith(os.path.join("DokHD", "Mit offenen Karten")), t.dst_dir)
 
     def test_episode_series_with_krimi_word(self):
         t = self.classify("Geheimakte X (2_5) - Der Fall", epg="krimiserie deutschland 2024")
@@ -253,7 +254,8 @@ class TestClassifyTransfer(unittest.TestCase):
         from avior_dedup.move_transcoded.pool import PoolIndex
         os.makedirs(os.path.join(self.tv, "DokHD", "DokHD5"), exist_ok=True)
         for fn in ("Die Ernährungs-Docs (63) - Endometriose.mkv",
-                   "Die Ernährungs-Docs (65) - PCOS.mkv"):
+                   "Die Ernährungs-Docs (65) - PCOS.mkv",
+                   "Die Ernährungs-Docs (67) - Schilddrüse.mkv"):
             open(os.path.join(self.tv, "DokHD", "DokHD5", fn), "w").close()
         pool = PoolIndex(self.tv, ["DokHD", "FilmeHD", "MusikvideosHD",
                                    "Unterhaltung, Kabarret & Comedy"],
@@ -265,7 +267,8 @@ class TestClassifyTransfer(unittest.TestCase):
             "", self.tv, self.known_dirs, self.cfg, pool=pool,
         )
         self.assertEqual(t.kind, "series")
-        self.assertTrue(t.dst_dir.endswith(os.path.join("DokHD", "DokHD5")), t.dst_dir)
+        self.assertTrue(
+            t.dst_dir.endswith(os.path.join("DokHD", "Die Ernährungs-Docs")), t.dst_dir)
 
     def test_existing_dir_comes_before_pool_majority(self):
         # 'GRIPS Englisch' has a series dir in KrimiHD — the existing dir
@@ -377,7 +380,8 @@ class TestClassifyTransfer(unittest.TestCase):
         from avior_dedup.move_transcoded.pool import PoolIndex
         os.makedirs(os.path.join(self.tv, "DokHD", "DokHD2"), exist_ok=True)
         for fn in ("Terra X - Zeitreise Heimat - München.mkv",
-                   "Terra X - Zeitreise Heimat - Berlin.mkv"):
+                   "Terra X - Zeitreise Heimat - Berlin.mkv",
+                   "Terra X - Zeitreise Heimat - Köln.mkv"):
             open(os.path.join(self.tv, "DokHD", "DokHD2", fn), "w").close()
         pool = PoolIndex(self.tv, ["DokHD"], root_to_key={"DokHD": "dok"})
         t = classify_transfer(
@@ -386,7 +390,8 @@ class TestClassifyTransfer(unittest.TestCase):
         )
         self.assertEqual(t.kind, "series")
         self.assertEqual(t.genre, "dok")
-        self.assertTrue(t.dst_dir.endswith(os.path.join("DokHD", "DokHD5")), t.dst_dir)
+        self.assertTrue(
+            t.dst_dir.endswith(os.path.join("DokHD", "Zeitreise Heimat")), t.dst_dir)
 
     def test_police_keyword_routes_marker_series_to_krimi(self):
         t = classify_transfer(
@@ -419,7 +424,9 @@ class TestClassifyTransfer(unittest.TestCase):
         t = self.classify("Die Arktis - 66,5 Grad Nord (1_3) - Eisige Stille")
         self.assertEqual(t.kind, "series")
         self.assertEqual(t.genre, "dok")
-        self.assertTrue(t.dst_dir.endswith(os.path.join("DokHD", "DokHD5")), t.dst_dir)
+        self.assertTrue(
+            t.dst_dir.endswith(os.path.join("DokHD", "Die Arktis - 66,5 Grad Nord")),
+            t.dst_dir)
         t2 = self.classify("Eisige Welten II (3_6) - Gipfel der Welt")
         self.assertEqual(t2.kind, "series")
         self.assertEqual(t2.genre, "dok")
@@ -429,7 +436,7 @@ class TestClassifyTransfer(unittest.TestCase):
                           title="das schaffst du nie! - bremse! und zwar punktgenau!")
         self.assertEqual(t.kind, "genre")
         self.assertEqual(t.genre, "dok")
-        self.assertTrue(t.dst_dir.endswith(os.path.join("DokHD", "DokHD5")), t.dst_dir)
+        self.assertTrue(t.dst_dir.endswith(os.path.join("tv", "DokHD")), t.dst_dir)
 
     def test_copstories_title_rule_krimi(self):
         t = self.classify("CopStories (1_10) - Bahöh", title="copstories (1_10) - bahöh")
@@ -442,7 +449,7 @@ class TestClassifyTransfer(unittest.TestCase):
                           title="vertreibung - odsun (1/2)")
         self.assertEqual(t.kind, "genre")
         self.assertEqual(t.genre, "dok")
-        self.assertTrue(t.dst_dir.endswith(os.path.join("DokHD", "DokHD5")), t.dst_dir)
+        self.assertTrue(t.dst_dir.endswith(os.path.join("tv", "DokHD")), t.dst_dir)
 
     def test_film_series_title_rule_routes_to_excluded_filme(self):
         # 'KlassiXS' (short films) is a feature-film category — the title rule
@@ -456,9 +463,9 @@ class TestClassifyTransfer(unittest.TestCase):
         self.assertEqual(t.genre, "filme")
         self.assertTrue(t.dst_dir.endswith(os.path.join("FilmeHD", "FilmeHD7")), t.dst_dir)
 
-    def test_cooking_series_override_routes_to_flat_dok(self):
+    def test_cooking_series_override_routes_to_dok_series_dir(self):
         # 'Zora kocht's einfach' is documentary — the override must send it
-        # (and its episode variants) to flat DokHD.
+        # (and its episode variants) to its DokHD series dir.
         cfg = make_cfg(self.tmp.name, series_genre_overrides={
             "zora kocht's einfach": "dok",
         })
@@ -467,7 +474,8 @@ class TestClassifyTransfer(unittest.TestCase):
             "", self.tv, self.known_dirs, cfg,
         )
         self.assertEqual(t.kind, "series")
-        self.assertTrue(t.dst_dir.endswith(os.path.join("DokHD", "DokHD5")), t.dst_dir)
+        self.assertTrue(
+            t.dst_dir.endswith(os.path.join("DokHD", "Zora kocht's einfach")), t.dst_dir)
 
     def test_cooking_series_title_rule(self):
         # without an override, the title rule routes it to dok as well
@@ -477,7 +485,7 @@ class TestClassifyTransfer(unittest.TestCase):
         )
         self.assertEqual(t.kind, "genre")
         self.assertEqual(t.genre, "dok")
-        self.assertTrue(t.dst_dir.endswith(os.path.join("DokHD", "DokHD5")), t.dst_dir)
+        self.assertTrue(t.dst_dir.endswith(os.path.join("tv", "DokHD")), t.dst_dir)
 
     def test_title_rule_is_prefix_not_substring(self):
         # 'viens jouer avec nous' only fires when the TITLE STARTS with it
@@ -530,8 +538,10 @@ class TestClassifyTransfer(unittest.TestCase):
         )
         self.assertEqual(t.kind, "series")
         self.assertEqual(t.genre, "dok")
-        # dok is flat: no series subdir
-        self.assertTrue(t.dst_dir.endswith(os.path.join("DokHD", "DokHD5")), t.dst_dir)
+        # dok is organized: the series gets its own subdir
+        self.assertTrue(
+            t.dst_dir.endswith(os.path.join("DokHD", "Schnittgut. Alles aus dem Garten")),
+            t.dst_dir)
 
     def test_known_series_loses_to_existing_dir(self):
         cfg = make_cfg(self.tmp.name, known_series={"SOKO": "dok"})

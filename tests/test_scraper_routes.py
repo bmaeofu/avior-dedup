@@ -32,19 +32,21 @@ def routes(tmp_path, monkeypatch):
     release = threading.Event()
     started = threading.Event()
 
-    def fake_run(run_id, source_dir, output_file, flags):
+    manager = scraper_routes._manager
+
+    def fake_execute(run_id, argv, env=None, cwd=None, summary=None):
         started.set()
         release.wait(5)
-        entry = scraper_routes._runs.get(run_id)
+        entry = manager.runs.get(run_id)
         state = "cancelled" if entry is not None and entry.cancelled else "completed"
         history_module.append_run_log(run_id, "SUMMARY: scanned=1")
-        history_module.finish_run(run_id, state, {"output_file": output_file})
+        history_module.finish_run(run_id, state, dict(summary or {}))
         if entry is not None:
             entry.state = state
-        with scraper_routes._start_lock:
-            scraper_routes._active_run_id = None
+        with manager.start_lock:
+            manager.active_run_id = None
 
-    monkeypatch.setattr(scraper_routes, "_run", fake_run)
+    monkeypatch.setattr(manager, "execute", fake_execute)
 
     app = FastAPI()
     app.include_router(scraper_routes.router)
@@ -54,11 +56,11 @@ def routes(tmp_path, monkeypatch):
 
     release.set()
     deadline = time.time() + 5
-    while scraper_routes._active_run_id is not None and time.time() < deadline:
+    while manager.active_run_id is not None and time.time() < deadline:
         time.sleep(0.01)
-    scraper_routes._runs.clear()
-    with scraper_routes._start_lock:
-        scraper_routes._active_run_id = None
+    manager.runs.clear()
+    with manager.start_lock:
+        manager.active_run_id = None
     config.reload()
     config._CONFIG_DIR = None
 

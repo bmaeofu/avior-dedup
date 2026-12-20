@@ -209,5 +209,72 @@ class ReclassifyTests(unittest.TestCase):
         self.assertFalse((self.root / llm_genre.CACHE_NAME).exists())
 
 
+class DirectoryMoveTests(unittest.TestCase):
+    """Directory moves across genre roots must be atomic and undo-recorded."""
+
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.cfg = make_config(self.root)
+        self.state = self.root / "state"
+        self.state.mkdir()
+        self.lines: list[str] = []
+
+    def _series_dir(self, name: str, root: str = "KrimiHD") -> Path:
+        directory = self.root / "tv" / root / name
+        directory.mkdir(parents=True)
+        (directory / "X (1_2) - A.mkv").write_text("video", encoding="utf-8")
+        (directory / "X (1_2) - A.txt").write_text("Title=X\n", encoding="utf-8")
+        return directory
+
+    def test_directory_move_across_genre_roots_is_atomic_and_recorded(self):
+        source = self._series_dir("Serie X")
+        target = self.root / "tv" / "DokHD"
+        target.mkdir(parents=True)
+
+        summary = reclassify._apply_entries(
+            self.cfg, self.state, str(self.state / "plan.txt"),
+            [(str(source), str(target))], self.lines.append, True, "test-run",
+        )
+
+        self.assertEqual(summary["moved"], 1)
+        self.assertEqual(summary["sets_ok"], 1)
+        self.assertEqual(summary["errors"], 0)
+        moved_dir = target / "Serie X"
+        self.assertTrue((moved_dir / "X (1_2) - A.mkv").exists())
+        self.assertFalse(source.exists())
+        # the undo file records the directory move with its original parent
+        undo_text = (self.state / reclassify.UNDO_FILE).read_text(encoding="utf-8")
+        self.assertIn(f"{moved_dir}|{source.parent}|directory", undo_text)
+        self.assertTrue(any("RECLASSIFY MOVED DIR" in line for line in self.lines))
+
+        # undo restores the whole directory to its original genre root
+        undo_summary = reclassify.undo_approved_plan(self.state, self.lines.append)
+        self.assertEqual(undo_summary["restored"], 1)
+        self.assertTrue((source / "X (1_2) - A.mkv").exists())
+        self.assertFalse(moved_dir.exists())
+
+    def test_directory_move_never_overwrites_an_existing_destination(self):
+        source = self._series_dir("Serie X")
+        target = self.root / "tv" / "DokHD"
+        target.mkdir(parents=True)
+        # a FILE blocks the destination path: the directory must not be moved
+        blocker = target / "Serie X"
+        blocker.write_text("blocker", encoding="utf-8")
+
+        summary = reclassify._apply_entries(
+            self.cfg, self.state, str(self.state / "plan.txt"),
+            [(str(source), str(target))], self.lines.append, True, "test-run",
+        )
+
+        self.assertEqual(summary["moved"], 0)
+        self.assertEqual(summary["conflicts"], 1)
+        self.assertEqual(summary["errors"], 0)
+        # source untouched, blocker untouched
+        self.assertTrue((source / "X (1_2) - A.mkv").exists())
+        self.assertEqual(blocker.read_text(encoding="utf-8"), "blocker")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -76,13 +76,60 @@ from movie_metadata.candidates import (
 from .processing import addrating2xmlfile
 from .helpers import _remove_xml_tags
 
-md_candidates = [
-    ".txt", ".log", ".mp2", ".mp4", ".mkv", ".ts", ".nfo",
-    ".mp2.log", ".mpg.log", ".mkv.log", ".plot.txt",
-    "-fanart.jpg", "-poster.jpg", "-landscape.jpg", "-thumb.jpg",
-    ".mp4.INFO.log", ".mp2.INFO.log", ".ts.INFO.log", ".mkv.INFO.log",
-]
-VIDEO_SUFFIXES = [".mkv", ".ts", ".mpg", ".mp4"]
+# ONE shared sibling table (see avior_dedup.sibling_sets): the same sidecars
+# travel with a renamed recording in every module, subtitles included.
+from avior_dedup.sibling_sets import MD_CANDIDATES as md_candidates
+from avior_dedup.sibling_sets import VIDEO_SUFFIXES
+
+# raw DVB stream files count as the recording itself — never "orphan metadata"
+VIDEO_PROBE_SUFFIXES = VIDEO_SUFFIXES + [".mp2"]
+
+
+def _emit(msg: str, outfile, log_file) -> None:
+    """3-way output line: stdout + output file + log file."""
+    print(msg)
+    outfile.write(msg + '\n')
+    log_file.write(msg + '\n')
+
+
+def _rename_cleaned_sibling_set(root_dir, old_base, new_base, outfile, log_file) -> bool:
+    """Rename the complete sibling set ``old_base.*`` to ``new_base.*``, or nothing.
+
+    Pre-checks every destination first: one existing target aborts the whole
+    set before anything is touched. If a rename fails mid-set, the already
+    renamed files are rolled back so the set never ends up half-renamed.
+    Returns True when every existing sibling (including the ``.nfo`` itself)
+    carries the cleaned name afterwards; False after a full rollback.
+    """
+    rename_suffixes = list(dict.fromkeys(md_candidates + VIDEO_SUFFIXES))
+    planned: list[tuple[str, str]] = []
+    for suffix in rename_suffixes:
+        old_path = os.path.join(root_dir, old_base + suffix)
+        new_path = os.path.join(root_dir, new_base + suffix)
+        if not os.path.exists(old_path):
+            continue
+        if os.path.exists(new_path):
+            _emit(f'SKIP RENAME FILE: target already exists: {new_path}', outfile, log_file)
+            _emit(f'RENAME SET ABORTED: {old_base} -> {new_base} (nothing renamed)', outfile, log_file)
+            return False
+        planned.append((old_path, new_path))
+    moved: list[tuple[str, str]] = []
+    for old_path, new_path in planned:
+        try:
+            os.rename(old_path, new_path)
+        except OSError as exc:
+            _emit(f'ERROR renaming file {old_path}: {exc}', outfile, log_file)
+            for moved_old, moved_new in reversed(moved):
+                try:
+                    os.rename(moved_new, moved_old)
+                    _emit(f'RENAMED FILE (rollback): {moved_new} -> {moved_old}', outfile, log_file)
+                except OSError as rollback_exc:
+                    _emit(f'ERROR rolling back {moved_new}: {rollback_exc}', outfile, log_file)
+            _emit(f'RENAME SET ABORTED: {old_base} -> {new_base} (rolled back)', outfile, log_file)
+            return False
+        moved.append((old_path, new_path))
+        _emit(f'RENAMED FILE: {old_path} -> {new_path}', outfile, log_file)
+    return True
 
 
 def _library_revision() -> str:
@@ -257,6 +304,9 @@ def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file:
                             return
                         dir_iter = [(source_dir, [], top_files)]
 
+                    # per-directory case-insensitive listing index for the
+                    # orphan probe; invalidated after any successful rename
+                    dir_listing_cache: dict[str, dict[str, str]] = {}
                     for root_dir, dirs, files in dir_iter:
                         if cfg.recursive and dirs:
                             kept_dirs = []
@@ -285,50 +335,40 @@ def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file:
                                     if cleaned_stem:
                                         cleaned_name = cleaned_stem + ext
                                         if cleaned_name != old_name:
-                                            old_base = stem
-                                            new_base = cleaned_stem
-                                            rename_suffixes = list(dict.fromkeys(md_candidates + VIDEO_SUFFIXES))
-
-                                            for suffix in rename_suffixes:
-                                                old_path = os.path.join(root_dir, old_base + suffix)
-                                                new_path = os.path.join(root_dir, new_base + suffix)
-
-                                                if not os.path.exists(old_path):
-                                                    continue
-
-                                                if os.path.exists(new_path):
-                                                    msg = f'SKIP RENAME FILE: target already exists: {new_path}'
-                                                    print(msg)
-                                                    outfile.write(msg + '\n')
-                                                    log_file.write(msg + '\n')
-                                                    continue
-
-                                                try:
-                                                    os.rename(old_path, new_path)
-                                                    msg = f'RENAMED FILE: {old_path} -> {new_path}'
-                                                    print(msg)
-                                                    outfile.write(msg + '\n')
-                                                    log_file.write(msg + '\n')
-                                                except Exception as e:
-                                                    msg = f'ERROR renaming file {old_path}: {e}'
-                                                    print(msg)
-                                                    outfile.write(msg + '\n')
-                                                    log_file.write(msg + '\n')
-
-                                            file = cleaned_name
+                                            # adopt the cleaned name only when the
+                                            # whole set (nfo included) was renamed
+                                            if _rename_cleaned_sibling_set(
+                                                root_dir, stem, cleaned_stem,
+                                                outfile, log_file,
+                                            ):
+                                                file = cleaned_name
+                                                dir_listing_cache.pop(root_dir, None)
 
                                 nfo_path = os.path.join(root_dir, file)
                                 filename = os.path.splitext(os.path.basename(nfo_path))[0]
-                                video_exists = False
                                 if cfg.remove_orphan_md:
-                                    for suff in VIDEO_SUFFIXES:
-                                        video_file = os.path.join(root_dir, filename + suff)
-                                        if os.path.exists(video_file):
-                                            video_exists = True
-                                            break  # Video-Datei existiert, MD wird nicht entfernt
+                                    # case-insensitive probe via one directory
+                                    # listing: a case-sensitive miss would delete
+                                    # live metadata next to an existing video
+                                    dir_index = dir_listing_cache.get(root_dir)
+                                    if dir_index is None:
+                                        try:
+                                            dir_index = {name.casefold(): name
+                                                         for name in os.listdir(root_dir)}
+                                        except OSError:
+                                            dir_index = {}
+                                        dir_listing_cache[root_dir] = dir_index
+                                    video_exists = any(
+                                        (filename + suff).casefold() in dir_index
+                                        for suff in VIDEO_PROBE_SUFFIXES
+                                    )
+                                    current_nfo_key = os.path.normcase(os.path.abspath(nfo_path))
                                     if not video_exists:
                                         for md_suff in md_candidates:
                                             md_path = os.path.join(root_dir, filename + md_suff)
+                                            # never delete the .nfo being processed
+                                            if os.path.normcase(os.path.abspath(md_path)) == current_nfo_key:
+                                                continue
                                             if os.path.exists(md_path):
                                                 try:
                                                     os.remove(md_path)

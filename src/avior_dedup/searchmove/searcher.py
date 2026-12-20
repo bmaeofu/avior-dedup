@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 from collections.abc import Callable
 from functools import lru_cache
 
-from avior_dedup.searchmove.models import RELATED_SUFFIXES, STRIP_EXTENSIONS, SearchMatch
+from avior_dedup.searchmove.models import SearchMatch, strip_to_stem
 from avior_dedup.searchmove.parser import parse_condition
 
 # reuse log-parsing helpers from dedup scanner
@@ -28,43 +28,15 @@ from avior_dedup.dedup.io_utils import read_text  # noqa: E402
 # Generic helpers
 # ---------------------------------------------------------------------------
 
-_KNOWN_SUFFIXES_LOWER_SORTED: tuple[str, ...] = tuple(
-    sorted((s.lower() for s in RELATED_SUFFIXES), key=len, reverse=True)
-)
-
-_REPEATED_KNOWN_EXTENSIONS = frozenset(e.lower() for e in STRIP_EXTENSIONS)
-
-
 @lru_cache(maxsize=4096)
 def _directory_entries_lower(directory: str) -> frozenset[str]:
     """Return case-normalized directory entries for fast sibling lookups."""
     return frozenset(entry.lower() for entry in os.listdir(directory))
 
-def _strip_to_stem(filename: str) -> str:
-    """Extract base stem from a filename, stripping known suffixes.
-    
-    Removes compound suffixes (e.g. .mkv.INFO.log), then repeatedly strips
-    known extensions until only the base name remains.
-    """
-    lower = filename.lower()
-    
-    stem = filename
-    for suffix in _KNOWN_SUFFIXES_LOWER_SORTED:
-        if lower.endswith(suffix):
-            stem = filename[:-len(suffix)]
-            break
-    else:
-        stem = os.path.splitext(filename)[0]
-    
-    # Strip repeated known extensions
-    while True:
-        ext = os.path.splitext(stem)[1].lower()
-        if ext in _REPEATED_KNOWN_EXTENSIONS:
-            stem = os.path.splitext(stem)[0]
-        else:
-            break
-    
-    return stem
+# The stem helper is shared with every module (``avior_dedup.sibling_sets``)
+# so sibling detection cannot diverge between searchmove, move_transcoded
+# and add_rating.
+_strip_to_stem = strip_to_stem
 
 
 def _has_sibling(path: str, suffix: str) -> bool:

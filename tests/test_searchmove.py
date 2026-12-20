@@ -17,7 +17,7 @@ import pytest
 
 from avior_dedup.searchmove.models import ActivityMode
 from avior_dedup.searchmove.parser import parse_condition, parse_search_expression
-from avior_dedup.searchmove.runner import run_search_move_job
+from avior_dedup.searchmove.runner import SearchMoveCancelled, run_search_move_job
 from avior_dedup.searchmove.searcher import search_xml_file, search_text_file
 
 # Resolve test-data paths relative to repo root
@@ -224,6 +224,37 @@ class TestRunSearchMoveJob:
             assert result.files_matched == 1
             assert (Path(tmp_dest) / "Europe.plot.txt").exists()
             assert (Path(tmp_dest) / "Europe.mpg").exists()
+
+    def test_cancel_raises_public_exception_and_closes_results_file(self):
+        """A cancelled job must raise SearchMoveCancelled, not fail silently,
+        and must not leak the results-file handle."""
+        with tempfile.TemporaryDirectory() as tmp_src, \
+             tempfile.TemporaryDirectory() as tmp_out:
+            src = Path(tmp_src)
+            (src / "Europe.txt").write_text("MATCH_TOKEN", encoding="utf-8")
+            output = os.path.join(tmp_out, "results.txt")
+            # cancel during the SEARCH phase (after the results file opened):
+            # the first cancel_check call happens while collecting files
+            calls = {"n": 0}
+
+            def cancel_after_collection() -> bool:
+                calls["n"] += 1
+                return calls["n"] > 1
+
+            with pytest.raises(SearchMoveCancelled):
+                run_search_move_job(
+                    source=tmp_src,
+                    dest=os.path.join(tmp_out, "dest"),
+                    mode=ActivityMode.MOVE,
+                    extensions=[".txt"],
+                    search_expressions=["MATCH_TOKEN"],
+                    cancel_check=cancel_after_collection,
+                    output_path=output,
+                )
+
+            # the handle was closed by the finally block — on Windows an open
+            # handle locks the file, so a successful remove proves the close
+            os.remove(output)
 
     def test_txt_match_moves_configured_md_candidates(self):
         """A .txt match should move sibling files resolved via base+candidate suffixes."""

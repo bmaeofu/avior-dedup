@@ -33,6 +33,19 @@ function handleStart(request: JobRequest) {
       @new-job="reset"
     />
 
+    <!-- completed but no result was stored (e.g. zero groups found) -->
+    <v-card v-else-if="state === 'completed'">
+      <v-card-text>
+        <v-alert type="info" variant="tonal">
+          The run completed without a stored result.
+        </v-alert>
+      </v-card-text>
+      <v-card-actions>
+        <v-spacer />
+        <v-btn color="primary" prepend-icon="mdi-reload" @click="reset">New Job</v-btn>
+      </v-card-actions>
+    </v-card>
+
     <v-card v-else-if="state === 'failed'">
       <v-card-text>
         <v-alert type="error" variant="tonal">

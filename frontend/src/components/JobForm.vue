@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive, computed, ref, onMounted } from 'vue'
+import { reactive, computed, ref, onMounted, watch } from 'vue'
 import type { JobRequest, SelectionPriority } from '../types'
 // ListEditor not used anymore for semantic prefixes (selection-only)
 
@@ -69,6 +69,13 @@ const form = reactive<JobRequest>({
 })
 
 const canSubmit = computed(() => form.source.trim() !== '' && form.target.trim() !== '')
+
+// "Discard groups with distinct episodes" depends on "Remove episode numbers":
+// unchecking the prerequisite must also clear the dependent option instead of
+// submitting a disabled-but-checked value.
+watch(() => form.remove_episode_nos, (enabled) => {
+  if (!enabled) form.discard_groups_with_distinct_episodes = false
+})
 
 const modeItems = [
   { title: 'Find Only', value: 'f' },
@@ -324,6 +331,7 @@ function submit() {
               size="x-small"
               variant="text"
               :disabled="idx === 0"
+              :aria-label="`${priorityLabels[prio]} nach oben verschieben`"
               @click="movePriority(idx, -1)"
             />
             <v-btn
@@ -331,6 +339,7 @@ function submit() {
               size="x-small"
               variant="text"
               :disabled="idx === form.selection_priorities.length - 1"
+              :aria-label="`${priorityLabels[prio]} nach unten verschieben`"
               @click="movePriority(idx, 1)"
             />
           </template>

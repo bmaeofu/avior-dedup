@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
 import { MODULES } from '../moduleNav'
 
 const route = useRoute()
-const router = useRouter()
 
 const mod = computed(() => MODULES[route.meta.module ?? ''] ?? null)
 
@@ -32,15 +31,17 @@ const activeTab = computed(() => {
     </div>
 
     <v-tabs :model-value="activeTab" color="primary" density="compact" class="mb-4">
-      <!-- no :to on purpose: router-link's prefix matching would mark the
-           module landing tab active on every sub-page (e.g. /scraper/genres) -->
+      <!-- real router links (middle-click, open-in-tab) while the explicit
+           model-value keeps the longest-prefix active logic: router-link's
+           own prefix matching would mark the module landing tab active on
+           every sub-page (e.g. /scraper/genres) -->
       <v-tab
         v-for="item in mod.items"
         :key="item.to"
+        :to="item.to"
         :value="item.to"
         :prepend-icon="item.icon"
         class="text-none"
-        @click="router.push(item.to)"
       >
         {{ item.title }}
       </v-tab>

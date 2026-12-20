@@ -11,6 +11,7 @@ from __future__ import annotations
 import os
 import re
 import shutil
+import tempfile
 from collections import Counter
 import time
 from datetime import datetime
@@ -695,6 +696,29 @@ def run_organize(
     return summary
 
 
+def _atomic_write_text(path: str, chunks: list[str]) -> None:
+    """Write text through a temp file in the same dir, then ``os.replace``.
+
+    A crash mid-write leaves the original file untouched; readers never see
+    a half-written plan or undo log. The temp file lives in the target's
+    directory so ``os.replace`` stays a same-filesystem rename.
+    """
+    directory = os.path.dirname(path) or "."
+    fd, temporary = tempfile.mkstemp(
+        dir=directory, prefix=".tmp-", suffix="-" + os.path.basename(path)
+    )
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
+            fh.writelines(chunks)
+        os.replace(temporary, path)
+    except BaseException:
+        try:
+            os.remove(temporary)
+        except OSError:
+            pass
+        raise
+
+
 def apply_plan(
     cfg: Config,
     log: Callable[[str], None],
@@ -773,27 +797,33 @@ def apply_plan(
         if moved > 0 and undo_path:
             undo_lines.append(f"{os.path.join(dst, os.path.basename(src))}|{os.path.dirname(src)}")
 
-    try:
-        with open(plan_path, "w", encoding="utf-8") as fh:
-            fh.write(PLAN_HEADER)
-            fh.writelines(line + "\n" for line in kept_lines)
-    except OSError as exc:
-        log(f"APPLY ERROR: cannot reset plan file {plan_path} ({exc})")
-        summary["errors"] += 1
-
+    # Undo BEFORE the plan reset: if the process dies between the moves and
+    # the plan rewrite, the undo log already records every applied set, and
+    # the plan file still lists all lines (a retry reports already-moved
+    # sources as missing and keeps them). The reverse order could consume the
+    # plan while the undo record is lost. Both writes are atomic so a crash
+    # never leaves a half-written file behind.
     if undo_lines and undo_path:
         try:
             if os.path.exists(undo_path) and os.path.getsize(undo_path) > 0:
                 archive = next_undo_archive_path(undo_path)
                 os.replace(undo_path, archive)
                 log(f"APPLY UNDO ARCHIVE: {undo_path} -> {archive}")
-            with open(undo_path, "w", encoding="utf-8") as fh:
-                fh.write(UNDO_HEADER)
-                fh.writelines(line + "\n" for line in reversed(undo_lines))
+            _atomic_write_text(
+                undo_path,
+                [UNDO_HEADER]
+                + [line + "\n" for line in reversed(undo_lines)],
+            )
             log(f"APPLY UNDO: {len(undo_lines)} set(s) recorded in {undo_path} (--undo restores)")
         except OSError as exc:
             log(f"APPLY ERROR: cannot write undo file {undo_path} ({exc})")
             summary["errors"] += 1
+
+    try:
+        _atomic_write_text(plan_path, [PLAN_HEADER] + [line + "\n" for line in kept_lines])
+    except OSError as exc:
+        log(f"APPLY ERROR: cannot reset plan file {plan_path} ({exc})")
+        summary["errors"] += 1
 
     log(
         f"APPLY SUMMARY: moved={summary['moved']} disqualified={summary['disqualified']} "

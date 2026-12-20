@@ -24,7 +24,12 @@ const drawer = ref(true)
 const rail = ref(true)
 
 type ThemeMode = 'auto' | 'light' | 'dark'
-const themeMode = ref<ThemeMode>((localStorage.getItem('themeMode') as ThemeMode) ?? 'auto')
+const THEME_MODES: ThemeMode[] = ['auto', 'light', 'dark']
+// a stored value from an older build (or manual tampering) must not pin an
+// invalid theme name — fall back to 'auto'
+const storedMode = localStorage.getItem('themeMode') as ThemeMode | null
+const themeMode = ref<ThemeMode>(
+  storedMode && THEME_MODES.includes(storedMode) ? storedMode : 'auto')
 
 const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
 
@@ -76,7 +81,7 @@ onMounted(() => {
 <template>
   <v-app>
     <v-app-bar density="compact" elevation="2">
-      <v-app-bar-nav-icon @click="rail = !rail" />
+      <v-app-bar-nav-icon aria-label="Navigation ein- und ausklappen" @click="rail = !rail" />
       <div class="pl-1">
         <div class="text-body-2">Avior-tools</div>
         <div class="text-caption text-medium-emphasis" style="min-height: 14px;">
@@ -89,6 +94,7 @@ onMounted(() => {
       </span>
       <v-btn
         :icon="themeIcon"
+        aria-label="Farbschema wechseln"
         @click="cycleTheme"
       />
     </v-app-bar>

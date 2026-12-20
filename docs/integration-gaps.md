@@ -37,3 +37,20 @@ The design spec and implementation plan for moving extraction into the shared li
 written in the wrong repository and reverted there; they now live in
 `docs/superpowers/specs/` and `docs/superpowers/plans/` of this repository. They are a design,
 not executed code.
+
+## Update 2026-12-20 (audit remediation)
+
+The audit remediation pass (findings and fix status:
+`docs/audit/2026-12-20-repo-audit.md`) did not change the carry-over status
+above — the five tests under "Not carried over" remain out of scope for the
+same reasons. What did change around them:
+
+- The verbatim origin-repo sections of `README.md` and `AGENTS.md` moved to
+  `docs/archive/origin/` (superseded banners included); the main docs keep
+  one-line pointers.
+- The integrated modules gained their own regression coverage (mover verify
+  and rollback, cleanup accounting, apply-plan atomicity, scanner orphan
+  handling, scraper exit codes, searchmove overwrite protection and
+  cancellation, server history/config safety, state archiving, config
+  defaults parity, sibling-set agreement across modules, and the shared
+  subprocess run manager).
