@@ -55,8 +55,9 @@ def build_parser() -> argparse.ArgumentParser:
                         help='Force re-fetch of ratings and plot from TMDb/OMDb on every run (--max-days still applies)')
     parser.add_argument('--recursive', action='store_true',
                         help='Search source directory recursively (default: only top level)')
-    parser.add_argument('--use-plot-similarity', action='store_true',
-                        help='Use plot similarity for score calculation')
+    parser.add_argument('--use-plot-similarity', action=argparse.BooleanOptionalAction,
+                        default=True,
+                        help='Use plot similarity for score calculation (default: enabled; --no-use-plot-similarity disables)')
     parser.add_argument('--write-plot-comparison-data', action='store_true',
                         help='Write plot comparison data to filename.plot.txt')
     parser.add_argument('--remove-orphan-md', action='store_true',

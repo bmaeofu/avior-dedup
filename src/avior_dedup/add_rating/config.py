@@ -60,7 +60,7 @@ class AddRatingConfig(BaseModel):
     remove_ratings: bool = False
     update_nfo: bool = False
     recursive: bool = False
-    use_plot_similarity: bool = False
+    use_plot_similarity: bool = True
     write_plot_comparison_data: bool = False
     remove_orphan_md: bool = False
     clean_nfo_filenames: bool = False

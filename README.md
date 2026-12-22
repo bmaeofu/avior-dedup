@@ -111,14 +111,17 @@ Origin-Doku (superseded, aus `C:/repos/sibling_search/README.md`): `docs/archive
 
 The Add Rating module updates `.nfo` files in a recording library: it verifies
 year/country against the recorder `.txt`/`.log`, fetches TMDb/OMDb ratings,
-optionally compares plots with an LLM, updates score tags and can rescrape
+compares plots with an LLM by default, updates score tags and can rescrape
 metadata and artwork. All metadata, API, LLM and XML work comes from the pinned
 `movie_metadata` library.
 
 ```bash
-uv run avior-add-rating /media/films /media/films/rating_output.txt \
-  --print-score --use-plot-similarity
+uv run avior-add-rating /media/films /media/films/rating_output.txt --print-score
 ```
+
+`--use-plot-similarity` is on by default in both the CLI and the web forms
+(--no-use-plot-similarity opts out); `ensure_llm_preflight()` requires a
+reachable Ollama instance before a run starts.
 
 The CLI accepts the same flags as the original add_rating app. In the web UI,
 open **Add Rating → New run**, choose a source directory and the flags; the run
@@ -178,9 +181,9 @@ Nothing is written into the media tree. **Scraper → Ignored dirs** edits
 `ignored_dirs.yaml`); the selection per run happens in the form.
 
 Environment for scraper jobs: `TMDB_API_KEY` (required at job start),
-`OMDB_API_KEY` (poster fallback) and the `OLLAMA_*` variables when
-`--use-plot-similarity` is enabled (the form leaves it off by default, so Ollama
-is optional for scraper runs).
+`OMDB_API_KEY` (poster fallback) and the `OLLAMA_*` variables —
+`--use-plot-similarity` is enabled by default, so a reachable Ollama instance
+is required unless the job explicitly passes `--no-use-plot-similarity`.
 
 Origin-Doku (superseded, aus `C:/repos/movie-scraper-ui/README.md`): `docs/archive/origin/readme-movie-scraper-ui.md`.
 

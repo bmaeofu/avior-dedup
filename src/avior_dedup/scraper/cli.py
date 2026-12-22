@@ -67,8 +67,9 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--use-plot-similarity",
-        action="store_true",
-        help="Enable LLM plot similarity comparison",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Enable LLM plot similarity comparison (default: enabled; --no-use-plot-similarity disables)",
     )
     parser.add_argument(
         "--write-plot-comparison-data",

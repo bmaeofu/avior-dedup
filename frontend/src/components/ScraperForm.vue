@@ -43,6 +43,7 @@ const deleting = ref(false)
 
 const booleanFlags = ref<Record<string, boolean>>({
   '--skip-series': true,
+  '--use-plot-similarity': true,
 })
 
 const numberFlags = ref<Record<string, string>>({
