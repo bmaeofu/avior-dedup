@@ -78,7 +78,16 @@ function choose() {
           <code class="text-body-2 flex-grow-1 text-truncate">{{ current?.path ?? '/media' }}</code>
         </div>
 
-        <v-list density="compact" class="border rounded">
+        <!-- actions sit above the list: a long folder list scrolls inside the
+             dialog and never pushes Abbrechen/Auswählen below the fold -->
+        <div class="d-flex justify-end ga-2 mb-3">
+          <v-btn variant="text" @click="close">Abbrechen</v-btn>
+          <v-btn color="primary" variant="tonal" :disabled="!current || !!error" @click="choose">
+            Auswählen
+          </v-btn>
+        </div>
+
+        <v-list density="compact" class="border rounded directory-list">
           <template v-if="current && current.dirs.length">
             <v-list-item
               v-for="dir in current.dirs"
@@ -93,14 +102,15 @@ function choose() {
           <v-list-item v-else-if="current" title="Keine Unterverzeichnisse" />
         </v-list>
       </v-card-text>
-      <v-divider />
-      <v-card-actions>
-        <v-spacer />
-        <v-btn variant="text" @click="close">Abbrechen</v-btn>
-        <v-btn color="primary" variant="tonal" :disabled="!current || !!error" @click="choose">
-          Auswählen
-        </v-btn>
-      </v-card-actions>
     </v-card>
   </v-dialog>
 </template>
+
+<style scoped>
+/* the directory list gets its own scroll region so the dialog header,
+   breadcrumb and action buttons stay visible */
+.directory-list {
+  max-height: 55vh;
+  overflow-y: auto;
+}
+</style>
