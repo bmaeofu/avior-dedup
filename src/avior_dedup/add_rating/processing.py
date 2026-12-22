@@ -73,6 +73,7 @@ from movie_metadata.candidates import (
 
 
 
+from avior_dedup.sibling_sets import MD_CANDIDATES as md_candidates
 from .plot import _plot_needs_update, _extract_movie_ids
 from .ratings import fetch_ratings, rating_with_highest_vote, print_existing_ratings, add_ratings_status_tag
 from .helpers import _remove_xml_tags, _clear_tags_if_present, _build_nfostatus_marker_text

@@ -73,6 +73,7 @@ from movie_metadata.candidates import (
 
 
 
+from .helpers import _remove_xml_tags
 from .plot import _extract_movie_ids, score_movie
 from .ratings import fetch_ratings
 
