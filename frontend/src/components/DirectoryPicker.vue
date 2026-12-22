@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { readJson } from '../lib/api'
 
 interface DirEntry {
@@ -13,7 +13,13 @@ interface BrowseResponse {
   dirs: DirEntry[]
 }
 
-const props = defineProps<{ modelValue: boolean }>()
+const props = defineProps<{
+  modelValue: boolean
+  // current field value — the dialog opens there when it is a valid path
+  initialPath?: string
+  // saved source paths offered as jump targets above the directory list
+  savedPaths?: string[]
+}>()
 const emit = defineEmits<{
   (e: 'update:modelValue', value: boolean): void
   (e: 'select', path: string): void
@@ -22,6 +28,16 @@ const emit = defineEmits<{
 const current = ref<BrowseResponse | null>(null)
 const loading = ref(false)
 const error = ref<string | null>(null)
+
+// saved host/UNC paths (//UMS/...) are not browsable; absolute local paths are
+// (the server still confines the walk to /media). Accepts POSIX paths and
+// Windows drive paths so the component works in local dev too.
+function isBrowsablePath(path: string): boolean {
+  return /^\/(?!\/)/.test(path) || /^[A-Za-z]:[\\/]/.test(path)
+}
+
+const saved = computed(() =>
+  (props.savedPaths ?? []).map((path) => path.trim()).filter(isBrowsablePath))
 
 async function load(path?: string) {
   loading.value = true
@@ -36,10 +52,24 @@ async function load(path?: string) {
   }
 }
 
+async function openAtStart() {
+  const start = (props.initialPath ?? '').trim()
+  if (isBrowsablePath(start)) {
+    // continue from the currently selected / saved path; fall back to root
+    // when it no longer exists or lies outside /media
+    await load(start)
+    if (error.value) {
+      error.value = null
+      await load()
+    }
+  } else {
+    await load()
+  }
+}
+
 watch(() => props.modelValue, (open) => {
   if (open) {
-    // always start at the root so a stale previous selection is not carried in
-    void load()
+    void openAtStart()
   }
 })
 
@@ -64,6 +94,23 @@ function choose() {
       <v-divider />
       <v-card-text>
         <v-alert v-if="error" type="error" variant="tonal" class="mb-3">{{ error }}</v-alert>
+
+        <template v-if="saved.length">
+          <div class="text-caption text-medium-emphasis mb-1">Gespeicherte Pfade</div>
+          <div class="d-flex flex-wrap ga-2 mb-3 saved-paths">
+            <v-chip
+              v-for="path in saved"
+              :key="path"
+              size="small"
+              variant="tonal"
+              prepend-icon="mdi-folder"
+              :title="path"
+              @click="load(path)"
+            >
+              {{ path }}
+            </v-chip>
+          </div>
+        </template>
 
         <div class="d-flex align-center ga-2 mb-3">
           <v-btn
@@ -111,6 +158,11 @@ function choose() {
    breadcrumb and action buttons stay visible */
 .directory-list {
   max-height: 55vh;
+  overflow-y: auto;
+}
+
+.saved-paths {
+  max-height: 22vh;
   overflow-y: auto;
 }
 </style>

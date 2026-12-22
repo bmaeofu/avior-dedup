@@ -474,6 +474,11 @@ function submit() {
         Start Scan
       </v-btn>
     </v-card-actions>
-    <DirectoryPicker v-model="pickerOpen" @select="form.source = $event" />
+    <DirectoryPicker
+      v-model="pickerOpen"
+      :initial-path="form.source"
+      :saved-paths="sourceSuggestions"
+      @select="form.source = $event"
+    />
   </v-card>
 </template>

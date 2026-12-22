@@ -350,5 +350,10 @@ function submit() {
       </v-btn>
     </v-card-actions>
   </v-card>
-  <DirectoryPicker v-model="pickerOpen" @select="source = $event" />
+  <DirectoryPicker
+    v-model="pickerOpen"
+    :initial-path="source"
+    :saved-paths="sourceSuggestions"
+    @select="source = $event"
+  />
 </template>

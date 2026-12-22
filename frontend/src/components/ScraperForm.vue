@@ -288,6 +288,11 @@ function submit() {
         Lauf starten
       </v-btn>
     </v-card-actions>
-    <DirectoryPicker v-model="pickerOpen" @select="sourceDir = $event" />
+    <DirectoryPicker
+      v-model="pickerOpen"
+      :initial-path="sourceDir"
+      :saved-paths="dirPaths"
+      @select="sourceDir = $event"
+    />
   </v-card>
 </template>
