@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
 import type { SearchMoveRequest } from '../types'
+import DirectoryPicker from './DirectoryPicker.vue'
 
 const emit = defineEmits<{ start: [req: SearchMoveRequest] }>()
 
@@ -74,6 +75,7 @@ function applyTemplate(name: string | null) {
 
 const mode = ref<'copy' | 'move' | 'delete' | 'test'>('test')
 const source = ref('')
+const pickerOpen = ref(false)
 const dest = ref('')
 const extensions = ref(['.nfo'])
 const ignoredDirectories = ref<string[]>([])
@@ -142,7 +144,7 @@ function submit() {
       <!-- Directories -->
       <div class="text-subtitle-2 text-medium-emphasis mb-2">Directories</div>
       <v-row dense>
-        <v-col cols="12" md="6">
+        <v-col cols="12" md="6" class="d-flex align-center ga-2">
           <v-combobox
             v-model="source"
             :items="sourceSuggestions"
@@ -152,6 +154,14 @@ function submit() {
             prepend-inner-icon="mdi-folder"
             hide-details
             autocomplete="off"
+            class="flex-grow-1"
+          />
+          <v-btn
+            icon="mdi-folder-open"
+            size="small"
+            variant="tonal"
+            aria-label="Verzeichnis aus /media auswählen"
+            @click="pickerOpen = true"
           />
         </v-col>
         <v-col cols="12" md="6">
@@ -340,4 +350,5 @@ function submit() {
       </v-btn>
     </v-card-actions>
   </v-card>
+  <DirectoryPicker v-model="pickerOpen" @select="source = $event" />
 </template>

@@ -52,6 +52,7 @@ from avior_dedup.server.movetranscoded_routes import (
 )
 from avior_dedup.server.searchmove_routes import router as searchmove_router
 from avior_dedup.server.searchmove_routes import start_searchmove_job as _start_searchmove_job
+from avior_dedup.server import fs_browse
 from avior_dedup.server import history
 from avior_dedup.server import source_dirs
 
@@ -350,6 +351,17 @@ def _library_version() -> str | None:
 async def get_version() -> dict[str, str | None]:
     """Return the running commit and the movie_metadata library version."""
     return {"git_hash": GIT_HASH, "movie_nfo_lib": _library_version()}
+
+
+@app.get("/api/fs/dirs")
+async def browse_fs_dirs(path: str | None = None) -> dict[str, object]:
+    """List subdirectories under /media for the source-path picker."""
+    try:
+        return fs_browse.browse_directories(path)
+    except fs_browse.BrowseNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except (fs_browse.BrowseError, OSError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 def _start_dedup_job(req: JobRequest) -> str:

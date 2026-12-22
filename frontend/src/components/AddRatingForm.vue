@@ -2,11 +2,13 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import type { AddRatingRequest, SourceDir } from '../types'
 import { useAddRating } from '../composables/useAddRating'
+import DirectoryPicker from './DirectoryPicker.vue'
 
 const props = defineProps<{ submitting?: boolean }>()
 const emit = defineEmits<{ start: [AddRatingRequest] }>()
 
 const { loadSourceDirs, saveSourceDir, deleteSourceDir } = useAddRating()
+const pickerOpen = ref(false)
 
 const BOOLEAN_FLAGS = [
   ['--all-nfo-ok', 'Alle NFOs als OK markieren'],
@@ -158,7 +160,7 @@ function submit() {
 
       <div class="text-subtitle-2 text-medium-emphasis mb-2">Quelle</div>
       <v-row dense>
-        <v-col cols="12" md="8">
+        <v-col cols="12" md="8" class="d-flex align-center ga-2">
           <v-combobox
             v-model="sourceDir"
             :items="dirPaths"
@@ -166,6 +168,14 @@ function submit() {
             placeholder="/media/filme"
             density="compact"
             hide-details
+            class="flex-grow-1"
+          />
+          <v-btn
+            icon="mdi-folder-open"
+            size="small"
+            variant="tonal"
+            aria-label="Verzeichnis aus /media auswählen"
+            @click="pickerOpen = true"
           />
         </v-col>
         <v-col cols="12" md="4" class="d-flex align-center">
@@ -263,5 +273,6 @@ function submit() {
         Lauf starten
       </v-btn>
     </v-card-actions>
+    <DirectoryPicker v-model="pickerOpen" @select="sourceDir = $event" />
   </v-card>
 </template>

@@ -2,11 +2,13 @@
 import { computed, onMounted, ref } from 'vue'
 import type { ScraperRequest, SourceDir } from '../types'
 import { useScraper } from '../composables/useScraper'
+import DirectoryPicker from './DirectoryPicker.vue'
 
 const props = defineProps<{ submitting?: boolean }>()
 const emit = defineEmits<{ start: [ScraperRequest] }>()
 
 const { loadSourceDirs, saveSourceDir, deleteSourceDir, loadIgnoredDirs } = useScraper()
+const pickerOpen = ref(false)
 
 const BOOLEAN_FLAGS = [
   ['--recursive', 'Unterverzeichnisse durchsuchen'],
@@ -164,7 +166,7 @@ function submit() {
 
       <div class="text-subtitle-2 text-medium-emphasis mb-2">Quelle</div>
       <v-row dense>
-        <v-col cols="12" md="8">
+        <v-col cols="12" md="8" class="d-flex align-center ga-2">
           <v-combobox
             v-model="sourceDir"
             :items="dirPaths"
@@ -172,6 +174,14 @@ function submit() {
             placeholder="/media"
             density="compact"
             hide-details
+            class="flex-grow-1"
+          />
+          <v-btn
+            icon="mdi-folder-open"
+            size="small"
+            variant="tonal"
+            aria-label="Verzeichnis aus /media auswählen"
+            @click="pickerOpen = true"
           />
         </v-col>
         <v-col cols="12" md="4" class="d-flex align-center">
@@ -278,5 +288,6 @@ function submit() {
         Lauf starten
       </v-btn>
     </v-card-actions>
+    <DirectoryPicker v-model="pickerOpen" @select="sourceDir = $event" />
   </v-card>
 </template>

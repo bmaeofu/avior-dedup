@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { reactive, computed, ref, onMounted, watch } from 'vue'
 import type { JobRequest, SelectionPriority } from '../types'
+import DirectoryPicker from './DirectoryPicker.vue'
 // ListEditor not used anymore for semantic prefixes (selection-only)
 
 const emit = defineEmits<{
@@ -8,6 +9,7 @@ const emit = defineEmits<{
 }>()
 
 const sourceSuggestions = ref<string[]>([])
+const pickerOpen = ref(false)
 const targetSuggestions = ref<string[]>([])
 const ignoredDirSuggestions = ref<string[]>([])
 const semanticPrefixSuggestions = ref<string[]>([])
@@ -123,7 +125,7 @@ function submit() {
       <!-- Directories -->
       <div class="text-subtitle-2 text-medium-emphasis mb-2">Directories</div>
       <v-row dense>
-        <v-col cols="12" md="6">
+        <v-col cols="12" md="6" class="d-flex align-center ga-2">
           <v-combobox
             v-model="form.source"
             :items="sourceSuggestions"
@@ -133,6 +135,14 @@ function submit() {
             prepend-inner-icon="mdi-folder"
             hide-details
             autocomplete="off"
+            class="flex-grow-1"
+          />
+          <v-btn
+            icon="mdi-folder-open"
+            size="small"
+            variant="tonal"
+            aria-label="Verzeichnis aus /media auswählen"
+            @click="pickerOpen = true"
           />
         </v-col>
         <v-col cols="12" md="6">
@@ -464,5 +474,6 @@ function submit() {
         Start Scan
       </v-btn>
     </v-card-actions>
+    <DirectoryPicker v-model="pickerOpen" @select="form.source = $event" />
   </v-card>
 </template>
