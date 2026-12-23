@@ -121,7 +121,8 @@ uv run avior-add-rating /media/films /media/films/rating_output.txt --print-scor
 
 `--use-plot-similarity` is on by default in both the CLI and the web forms
 (--no-use-plot-similarity opts out); `ensure_llm_preflight()` requires a
-reachable Ollama instance before a run starts.
+reachable configured LLM endpoint (legacy Ollama or explicit `LLM_DECISION_*`)
+before a run starts.
 
 The CLI accepts the same flags as the original add_rating app. In the web UI,
 open **Add Rating → New run**, choose a source directory and the flags; the run
@@ -136,7 +137,9 @@ recreated (truncated) on every run, so retries reuse the same name — and
 a time.
 
 Required environment for add-rating jobs: `TMDB_API_KEY`. The optional
-`OMDB_API_KEY` and `OLLAMA_*` variables are passed through to the library.
+`OMDB_API_KEY`, legacy `OLLAMA_*` variables and explicit `LLM_DECISION_*`
+plot-comparison endpoints are passed through to the library; any non-empty
+`LLM_DECISION_*` value replaces the `OLLAMA_*` configuration.
 
 Agentenregeln des Ursprungs: `AGENTS.md` → Add Rating (`C:/repos/add_rating-ui`).
 
@@ -181,9 +184,11 @@ Nothing is written into the media tree. **Scraper → Ignored dirs** edits
 `ignored_dirs.yaml`); the selection per run happens in the form.
 
 Environment for scraper jobs: `TMDB_API_KEY` (required at job start),
-`OMDB_API_KEY` (poster fallback) and the `OLLAMA_*` variables —
-`--use-plot-similarity` is enabled by default, so a reachable Ollama instance
-is required unless the job explicitly passes `--no-use-plot-similarity`.
+`OMDB_API_KEY` (poster fallback) and the `OLLAMA_*` variables (legacy) or
+explicit `LLM_DECISION_*` plot-comparison endpoints —
+`--use-plot-similarity` is enabled by default, so a reachable configured LLM
+endpoint is required unless the job explicitly passes
+`--no-use-plot-similarity`.
 
 Origin-Doku (superseded, aus `C:/repos/movie-scraper-ui/README.md`): `docs/archive/origin/readme-movie-scraper-ui.md`.
 
@@ -299,8 +304,12 @@ docker compose up -d
 | `AVIOR_GO_MONGO_URL` | `mongodb://192.168.178.75:27017` | avior-go MongoDB instance (`log_include` terms), reachable via the `local` network |
 | `TMDB_API_KEY` | – | Required to start Add Rating and Scraper jobs |
 | `OMDB_API_KEY` | – | Add Rating ratings from OMDb |
-| `OLLAMA_BASE_URL`, `OLLAMA_BASE_URL_FALLBACK`, `OLLAMA_MODEL`, `OLLAMA_MODEL_FALLBACK` | – | Add Rating LLM plot comparison (primary and fallback instance) |
-| `OLLAMA_REASONING_EFFORT`, `OLLAMA_NUM_CTX` | – | Add Rating LLM request options |
+| `OLLAMA_BASE_URL`, `OLLAMA_BASE_URL_FALLBACK`, `OLLAMA_MODEL`, `OLLAMA_MODEL_FALLBACK` | – | Legacy Add Rating / Scraper plot comparison (primary and fallback Ollama instance); replaced when any `LLM_DECISION_*` is set |
+| `OLLAMA_REASONING_EFFORT`, `OLLAMA_NUM_CTX` | – | Legacy Ollama request options |
+| `LLM_DECISION_API`, `LLM_DECISION_BASE_URL`, `LLM_DECISION_MODEL`, `LLM_DECISION_API_KEY` | – | Explicit plot-comparison endpoint for Add Rating and Scraper (primary); replaces the `OLLAMA_*` setup when any `LLM_DECISION_*` is set. `API` is `decisions` (Gemini Decision), `openai` or `ollama`; `API_KEY` is required unless `API=ollama` |
+| `LLM_DECISION_TIMEOUT_SECONDS`, `LLM_DECISION_RPM`, `LLM_DECISION_TPM`, `LLM_DECISION_RPD` | `30`, – | Per-request timeout and optional process-local limits for the primary endpoint; provider quotas remain authoritative and are lost on restart |
+| `LLM_DECISION_FALLBACK_API`, `LLM_DECISION_FALLBACK_BASE_URL`, `LLM_DECISION_FALLBACK_MODEL`, `LLM_DECISION_FALLBACK_API_KEY` | – | Optional fallback endpoint (same requirements as primary); all four are required once any fallback variable is set |
+| `LLM_DECISION_FALLBACK_TIMEOUT_SECONDS`, `LLM_DECISION_FALLBACK_RPM`, `LLM_DECISION_FALLBACK_TPM`, `LLM_DECISION_FALLBACK_RPD` | `30`, – | Fallback timeout and optional local per-endpoint limits |
 | `TRAKT_KEY` | – | Optional, passed through by the library |
 | `AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG` | `/config/move_transcoded/config.yaml` | Optional override of the Move Transcoded config path; leave unset in the stack so the bundled default is seeded |
 | `LLM_CHAT_BASE_URL`, `LLM_CHAT_MODEL` | – | Enable the Move Transcoded LLM genre fallback for recordings no rule classifies |
@@ -316,6 +325,17 @@ docker compose up -d
 | Go client headers | automatic | Requests send `User-Agent: avior-dedup/0.1` and a stable `x-opencode-session`; Go rejects generic HTTP-library agents |
 | `LLM_CHAT_PAID_API`, `LLM_CHAT_PAID_NUM_CTX`, `LLM_CHAT_PAID_REASONING_EFFORT`, `LLM_CHAT_PAID_RESULT_CHARS` | `openai`, – | API style and per-request overrides for the paid host |
 | `LLM_CHAT_PAID_RPM`, `LLM_CHAT_PAID_CHUNK_SIZE`, `LLM_CHAT_PAID_TIMEOUT_SECONDS`, `LLM_CHAT_PAID_SLOW_TIMEOUT_SECONDS` | `15`, `20`, `15`, `45` | Pacing/timeout for the paid host; empty values keep those defaults |
+
+The explicit `LLM_DECISION_*` endpoint replaces the legacy `OLLAMA_*` setup for
+the Add Rating and Scraper plot comparison whenever any of those variables is
+non-empty; leave all of them empty to keep Ollama. `API=decisions` sends both
+plot descriptions to the provider and uses the returned same-film probability
+directly as the 0–1 plot score (existing thresholds are not calibrated for it;
+previously stored NFO plot scores remain cached). The shared library does not
+read the DVBviewer-only `LLM_DECISION_*` names `NUM_CTX`,
+`REASONING_EFFORT`, `THINK` or `SLOW_TIMEOUT_SECONDS`, nor their
+`FALLBACK_` variants; see `movie_nfo_lib/docs/llm-decision.md` for the library
+contract.
 
 Build-time only, set in the Komodo build configuration rather than the stack
 environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.2`, shown

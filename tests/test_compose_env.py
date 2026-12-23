@@ -14,6 +14,28 @@ _FORWARDED_VARS = {
     "AVIOR_DEDUP_PORT": "8642",
 }
 
+# Every env name that movie_metadata.llm_provider reads for plot comparison
+# (primary and fallback). DVBviewer-only names (NUM_CTX, THINK,
+# REASONING_EFFORT, SLOW_TIMEOUT_SECONDS) are intentionally not forwarded.
+_LLM_DECISION_VARS = (
+    "LLM_DECISION_API",
+    "LLM_DECISION_BASE_URL",
+    "LLM_DECISION_MODEL",
+    "LLM_DECISION_API_KEY",
+    "LLM_DECISION_TIMEOUT_SECONDS",
+    "LLM_DECISION_RPM",
+    "LLM_DECISION_TPM",
+    "LLM_DECISION_RPD",
+    "LLM_DECISION_FALLBACK_API",
+    "LLM_DECISION_FALLBACK_BASE_URL",
+    "LLM_DECISION_FALLBACK_MODEL",
+    "LLM_DECISION_FALLBACK_API_KEY",
+    "LLM_DECISION_FALLBACK_TIMEOUT_SECONDS",
+    "LLM_DECISION_FALLBACK_RPM",
+    "LLM_DECISION_FALLBACK_TPM",
+    "LLM_DECISION_FALLBACK_RPD",
+)
+
 
 def _environment() -> dict[str, str]:
     compose = _REPO / "compose.yaml"
@@ -28,6 +50,14 @@ def test_documented_app_env_vars_are_forwarded_with_safe_defaults():
         entry = environment[name]
         assert entry == f"${{{name}:-{default}}}", (
             f"{name} must default to {default!r} inside the container"
+        )
+
+
+def test_decision_endpoint_env_vars_are_forwarded_empty_by_default():
+    environment = _environment()
+    for name in _LLM_DECISION_VARS:
+        assert environment.get(name) == f"${{{name}:-}}", (
+            f"compose.yaml must forward {name} (empty disables decision mode)"
         )
 
 

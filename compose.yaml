@@ -12,6 +12,11 @@
 # Optional:
 #   OLLAMA_BASE_URL_FALLBACK, OLLAMA_MODEL_FALLBACK
 #   OLLAMA_NUM_CTX, OLLAMA_REASONING_EFFORT
+#   LLM_DECISION_* (explicit plot-comparison endpoint for Add Rating and
+#   Scraper; any value replaces the OLLAMA_* setup. Primary/fallback each
+#   require API, BASE_URL, MODEL and, except for API=ollama, API_KEY; supports
+#   API=decisions|openai|ollama. Optional per-endpoint TIMEOUT_SECONDS and
+#   local RPM/TPM/RPD limits.)
 #   TRAKT_KEY
 #   AVIOR_GO_MONGO_URL (defaults to the avior-go instance below)
 #   TZ (defaults to Europe/Berlin)
@@ -53,6 +58,29 @@ services:
       OLLAMA_MODEL_FALLBACK: ${OLLAMA_MODEL_FALLBACK:-}
       OLLAMA_NUM_CTX: ${OLLAMA_NUM_CTX:-}
       OLLAMA_REASONING_EFFORT: ${OLLAMA_REASONING_EFFORT:-}
+      # Explicit plot-comparison endpoint (Add Rating + Scraper). Any non-empty
+      # LLM_DECISION_* value replaces the OLLAMA_* endpoint setup above; all
+      # empty keeps the legacy Ollama configuration. Primary and optional
+      # fallback each require API, BASE_URL and MODEL (plus API_KEY unless
+      # API=ollama). API: decisions (Gemini Decision), openai or ollama.
+      # TIMEOUT_SECONDS defaults to 30; RPM/TPM/RPD are optional process-local
+      # request/token limits.
+      LLM_DECISION_API: ${LLM_DECISION_API:-}
+      LLM_DECISION_BASE_URL: ${LLM_DECISION_BASE_URL:-}
+      LLM_DECISION_MODEL: ${LLM_DECISION_MODEL:-}
+      LLM_DECISION_API_KEY: ${LLM_DECISION_API_KEY:-}
+      LLM_DECISION_TIMEOUT_SECONDS: ${LLM_DECISION_TIMEOUT_SECONDS:-}
+      LLM_DECISION_RPM: ${LLM_DECISION_RPM:-}
+      LLM_DECISION_TPM: ${LLM_DECISION_TPM:-}
+      LLM_DECISION_RPD: ${LLM_DECISION_RPD:-}
+      LLM_DECISION_FALLBACK_API: ${LLM_DECISION_FALLBACK_API:-}
+      LLM_DECISION_FALLBACK_BASE_URL: ${LLM_DECISION_FALLBACK_BASE_URL:-}
+      LLM_DECISION_FALLBACK_MODEL: ${LLM_DECISION_FALLBACK_MODEL:-}
+      LLM_DECISION_FALLBACK_API_KEY: ${LLM_DECISION_FALLBACK_API_KEY:-}
+      LLM_DECISION_FALLBACK_TIMEOUT_SECONDS: ${LLM_DECISION_FALLBACK_TIMEOUT_SECONDS:-}
+      LLM_DECISION_FALLBACK_RPM: ${LLM_DECISION_FALLBACK_RPM:-}
+      LLM_DECISION_FALLBACK_TPM: ${LLM_DECISION_FALLBACK_TPM:-}
+      LLM_DECISION_FALLBACK_RPD: ${LLM_DECISION_FALLBACK_RPD:-}
       TRAKT_KEY: ${TRAKT_KEY:-}
       AVIOR_GO_MONGO_URL: ${AVIOR_GO_MONGO_URL:-mongodb://192.168.178.75:27017}
       # App runtime: config dir, module config override, server port.
