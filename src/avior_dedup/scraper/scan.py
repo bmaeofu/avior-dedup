@@ -141,6 +141,7 @@ def run_create_missing_nfo_scan(
         f"  max_year_offset: {cfg.max_year_offset}",
         f"  llm_candidate_min_score: {cfg.llm_candidate_min_score}",
         f"  plot_min_words: {cfg.plot_min_words}",
+        f"  plot_llm_threshold: {cfg.plot_llm_threshold}",
         f"  fehlende Bildinformationen ergänzen: {cfg.update_missing_artwork}",
     ]:
         emit(line, outfile, log_file)

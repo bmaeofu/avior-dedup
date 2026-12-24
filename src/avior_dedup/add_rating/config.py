@@ -46,6 +46,12 @@ class AddRatingConfig(BaseModel):
     plot_min_words: int = Field(
         default=10, ge=1, description="Minimum meaningful plot length in words"
     )
+    plot_llm_threshold: float = Field(
+        default=0.80,
+        ge=0.0,
+        le=1.0,
+        description="Minimum LLM plot similarity for relaxed fallback candidates",
+    )
     llm_candidate_min_score: float = Field(
         default=3.0, gt=0, description="Minimum score for LLM plot comparison"
     )
@@ -91,6 +97,7 @@ class AddRatingConfig(BaseModel):
             low_score_threshold=self.low_score_threshold,
             year_diff_threshold=self.year_diff_threshold,
             plot_min_words=self.plot_min_words,
+            plot_llm_threshold=self.plot_llm_threshold,
             all_nfo_ok=self.all_nfo_ok,
             nfostatus_reset=self.nfostatus_reset,
             print_score=self.print_score,

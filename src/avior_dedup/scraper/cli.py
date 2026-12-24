@@ -54,6 +54,12 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Minimum plot word count (default: 10)",
     )
     parser.add_argument(
+        "--plot-llm-threshold",
+        type=float,
+        default=0.80,
+        help="Minimum LLM plot similarity for relaxed fallback candidates (default: 0.80)",
+    )
+    parser.add_argument(
         "--low-score-threshold",
         type=float,
         default=12.0,
@@ -190,6 +196,7 @@ def main() -> None:
     cfg.create_missing_nfo_skip_series = args.skip_series
     cfg.recursive = args.recursive
     cfg.plot_min_words = args.plot_min_words
+    cfg.plot_llm_threshold = args.plot_llm_threshold
     cfg.low_score_threshold = args.low_score_threshold
     cfg.year_diff_threshold = args.year_diff_threshold
     cfg.use_plot_similarity = args.use_plot_similarity

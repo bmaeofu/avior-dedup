@@ -122,7 +122,8 @@ uv run avior-add-rating /media/films /media/films/rating_output.txt --print-scor
 `--use-plot-similarity` is on by default in both the CLI and the web forms
 (--no-use-plot-similarity opts out); `ensure_llm_preflight()` requires a
 reachable configured LLM endpoint (legacy Ollama or explicit `LLM_DECISION_*`)
-before a run starts.
+before a run starts. The relaxed-fallback plot threshold is configurable with
+`--plot-llm-threshold` (default `0.80`, also exposed in both web forms).
 
 The CLI accepts the same flags as the original add_rating app. In the web UI,
 open **Add Rating → New run**, choose a source directory and the flags; the run
@@ -160,8 +161,9 @@ uv run avior-scraper /media/films /media/films/scraper_output.txt \
 The CLI accepts the same flags as the original movie-scraper app, including
 `--scan-all`, `--yearless-fallback`, `--multilevel-query`,
 `--use-runtime-to-validate` with the runtime percentage bounds,
-`--update-missing-artwork`, `--report-artwork`, `--mark-artwork-problems` and
-`--delete-scrapefail-marker`. `--nfo-template` is accepted but unused, matching
+`--update-missing-artwork`, `--report-artwork`, `--mark-artwork-problems`,
+`--delete-scrapefail-marker` and `--plot-llm-threshold` (default `0.80`).
+`--nfo-template` is accepted but unused, matching
 the original. Files that fail permanently get a `.scrapefail` marker and are
 skipped for `--exclude-failed` days (default 60). When no `.txt`/`.log` exists,
 the filename-only mode picks the closest TMDb hit filtered by the year in the
@@ -338,7 +340,7 @@ read the DVBviewer-only `LLM_DECISION_*` names `NUM_CTX`,
 contract.
 
 Build-time only, set in the Komodo build configuration rather than the stack
-environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.6`, shown
+environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.7`, shown
 in the Add Rating header).
 
 ### Frontend development

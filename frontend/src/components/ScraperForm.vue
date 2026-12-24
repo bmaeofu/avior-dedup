@@ -30,6 +30,7 @@ const NUMBER_FLAGS = [
   ['--runtime-lower-pct-mid', 'Aufnahme > 15 bis 60 min: Kandidat darf bis zu {value} % kürzer sein'],
   ['--runtime-lower-pct-long', 'Aufnahme > 60 min: Kandidat darf bis zu {value} % kürzer sein'],
   ['--low-score-threshold', 'Schwellwert für niedrige Bewertung'],
+  ['--plot-llm-threshold', 'Plot-Schwelle (LLM-Fallback)'],
 ] as const
 
 const sourceDir = ref('')
@@ -55,6 +56,7 @@ const numberFlags = ref<Record<string, string>>({
   '--runtime-lower-pct-mid': '20',
   '--runtime-lower-pct-long': '15',
   '--low-score-threshold': '12',
+  '--plot-llm-threshold': '0.8',
 })
 
 function numberLabel(flag: string, label: string): string {

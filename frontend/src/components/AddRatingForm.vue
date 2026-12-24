@@ -33,6 +33,7 @@ const NUMBER_FLAGS = [
   ['--low-score-threshold', 'Schwellwert für niedrige Bewertung'],
   ['--year-diff-threshold', 'Maximale Jahresabweichung'],
   ['--plot-min-words', 'Minimale Plot-Wortzahl'],
+  ['--plot-llm-threshold', 'Plot-Schwelle (LLM-Fallback)'],
   ['--llm-candidate-min-score', 'Mindestbewertung für LLM-Kandidaten'],
 ] as const
 
@@ -57,6 +58,7 @@ const numberFlags = ref<Record<string, string>>({
   '--low-score-threshold': '12',
   '--year-diff-threshold': '2',
   '--plot-min-words': '10',
+  '--plot-llm-threshold': '0.8',
   '--llm-candidate-min-score': '3',
 })
 

@@ -107,6 +107,7 @@ This section explains the main UI-exposed command-line flags and their effect on
 - `--low-score-threshold <float>`: Threshold for `nfo_score`; if the score is below it, the file is marked and rescrape/extra validation may be triggered (default: 12.0).
 - `--year-diff-threshold <int>`: Maximum allowed year deviation before a `year_diff` trigger for rescraping is set (default: 3).
 - `--plot-min-words <int>`: Minimum word count for a plot to be considered meaningful (default: 10).
+- `--plot-llm-threshold <float>`: Minimum LLM plot similarity score for relaxed-fallback candidates (default: 0.80).
 - `--all-nfo-ok`: Marks all NFOs as okay (skips some checks), useful after manual verification.
 - `--nfostatus-reset`: Resets `nfostatus`; useful after batch validation to restart checks.
 - `--remove-ratings`: Removes all rating entries (test/reset mode).
@@ -247,7 +248,7 @@ Global caches (all protected by `threading.RLock`):
 
 ### Relaxed fallback in `_find_matching_candidate_with_year_fallback()`
 
-If all candidates are removed by title filters, the raw TMDb results are re-evaluated by LLM plot comparison (threshold `0.75`). This also allows foreign-language titles to be found.
+If all candidates are removed by title filters, the raw TMDb results are re-evaluated by LLM plot comparison (threshold `--plot-llm-threshold`, default `0.80`). This also allows foreign-language titles to be found.
 
 ### Title-contains fallback
 

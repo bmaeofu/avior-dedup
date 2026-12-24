@@ -43,6 +43,8 @@ def build_parser() -> argparse.ArgumentParser:
                         help='Threshold for year difference checks used for rescrape decisions, default: 3')
     parser.add_argument('--plot-min-words', type=int, default=10,
                         help='Minimum number of words required for a plot to be considered meaningful, default: 10')
+    parser.add_argument('--plot-llm-threshold', type=float, default=0.80,
+                        help='Minimum LLM plot similarity for relaxed fallback candidates (default: 0.80)')
     parser.add_argument('--all-nfo-ok', action='store_true',
                         help='Mark all NFO files as ok if title or originaltitle does not matche filename')
     parser.add_argument('--nfostatus-reset', action='store_true',

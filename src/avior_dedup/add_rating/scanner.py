@@ -171,6 +171,7 @@ def _run_config_lines(source_dir: str, output_file: str, log_path: str, cfg: Run
         f'  low-score-threshold: {cfg.low_score_threshold}',
         f'  year-diff-threshold: {cfg.year_diff_threshold}',
         f'  plot_min_words: {cfg.plot_min_words}',
+        f'  plot_llm_threshold: {cfg.plot_llm_threshold}',
         f'  llm_candidate_min_score: {cfg.llm_candidate_min_score}',
         f'  max_tokens_deep: {cfg.max_tokens_deep}',
         f'  movie_nfo_lib: {_library_revision()}',
