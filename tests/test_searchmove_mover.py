@@ -105,6 +105,24 @@ def test_execute_file_action_reports_missing_destination_dir(tmp_path: Path):
     assert lines[-1].endswith("destination directory missing")
 
 
+def test_move_mode_moves_to_free_destination(tmp_path: Path):
+    src = tmp_path / "src" / "Movie.nfo"
+    src.parent.mkdir()
+    src.write_bytes(b"payload")
+    dest = tmp_path / "dest" / "Movie.nfo"
+    dest.parent.mkdir()
+    lines: list[str] = []
+
+    record = mover.execute_file_action(
+        str(src), str(dest), ActivityMode.MOVE, lines.append
+    )
+
+    assert record.status == "moved"
+    assert not src.exists()
+    assert dest.read_bytes() == b"payload"
+    assert lines[-1].endswith("\tmoved")
+
+
 def test_move_mode_never_overwrites_an_existing_destination(tmp_path: Path):
     src = tmp_path / "src" / "Movie.nfo"
     (tmp_path / "src").mkdir()

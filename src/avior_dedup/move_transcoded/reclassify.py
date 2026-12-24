@@ -19,12 +19,13 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Sequence
 
+from avior_dedup.permissions import copy_dir_permissions
 from movie_metadata.metadata import epg_description
+from movie_metadata.moves import move_set_atomic, safe_move_dir
 
 from . import classify
 from .config import Config, module_data_dir, version_label
 from .llm_genre import Settings, Verdict, suggest_genres
-from .mover import move_set_atomic, safe_move_dir
 from movie_metadata.suffixes import VIDEO_SUFFIXES
 from .transfer import next_undo_archive_path
 from .series import normalize_name
@@ -754,7 +755,10 @@ def _merge_directory(
         target_dir = os.path.normpath(
             destination if relative in ("", ".", os.curdir)
             else os.path.join(destination, relative))
-        result = move_set_atomic(video, target_dir, dry_run=False, log=log)
+        result = move_set_atomic(
+            video, target_dir, dry_run=False, log=log,
+            copy_dir_permissions=copy_dir_permissions,
+        )
         if result.ok:
             moved.append((os.path.join(target_dir, os.path.basename(video)),
                           os.path.dirname(video), target_dir,
@@ -765,7 +769,8 @@ def _merge_directory(
         reasons.extend(result.reasons)
         for current, original_parent, _, _ in reversed(moved):
             rollback = move_set_atomic(
-                current, original_parent, dry_run=False, log=log)
+                current, original_parent, dry_run=False, log=log,
+                copy_dir_permissions=copy_dir_permissions)
             if rollback.ok:
                 rolled_back += rollback.files_moved
                 log(f"RECLASSIFY SET ROLLBACK: {current} -> {original_parent}")
@@ -873,7 +878,10 @@ def _apply_entries(cfg: Config, data_dir: str | Path, plan_path: str,
             log(f"RECLASSIFY MOVED DIR: {source} -> {destination}")
             continue
 
-        result = move_set_atomic(source, target, dry_run=False, log=log)
+        result = move_set_atomic(
+            source, target, dry_run=False, log=log,
+            copy_dir_permissions=copy_dir_permissions,
+        )
         if result.ok:
             summary["moved"] += 1
             summary["sets_ok"] += 1
@@ -959,7 +967,10 @@ def undo_approved_plan(data_dir: str | Path,
                     summary["errors"] += 1
                 continue
         else:
-            result = move_set_atomic(path, parent, dry_run=False, log=log)
+            result = move_set_atomic(
+                path, parent, dry_run=False, log=log,
+                copy_dir_permissions=copy_dir_permissions,
+            )
             summary["conflicts"] += result.conflicts
             summary["errors"] += result.errors
             if not result.ok:

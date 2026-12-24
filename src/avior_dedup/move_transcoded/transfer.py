@@ -17,7 +17,9 @@ import time
 from datetime import datetime
 from typing import Callable
 
+from avior_dedup.permissions import copy_dir_permissions
 from movie_metadata.metadata import epg_description
+from movie_metadata.moves import move_set
 from movie_metadata.suffixes import VIDEO_SUFFIXES, strip_to_stem
 
 from .classify import (
@@ -30,7 +32,6 @@ from .classify import (
     _match_rule,
 )
 from .config import Config
-from .mover import move_set
 from .pool import PoolIndex
 from .llm_genre import UNKNOWN, suggest_genres
 from .series import discover_series_dirs, known_series_index, normalize_name, pick_canonical_spelling
@@ -788,6 +789,7 @@ def apply_plan(
         moved, conflicts, errors = move_set(
             src, dst, dry_run=False, log=log,
             directory_file_index=directory_file_index,
+            copy_dir_permissions=copy_dir_permissions,
         )
         summary["moved"] += moved
         summary["conflicts"] += conflicts

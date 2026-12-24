@@ -9,6 +9,7 @@ from functools import lru_cache
 from avior_dedup.permissions import copy_dir_permissions
 
 from avior_dedup.searchmove.models import ActivityMode, MoveRecord
+from movie_metadata.moves import safe_move_file
 from movie_metadata.suffixes import ALL_SUFFIXES, strip_to_stem
 
 
@@ -141,11 +142,23 @@ def execute_file_action(
             log_fn(f"{src}\t{dst}\tcopied")
             return MoveRecord(src=src, dst=dst, status="copied")
         elif mode == ActivityMode.MOVE:
-            shutil.move(src, dst)
-            _cache_remove_file(src)
-            _cache_add_file(dst)
-            log_fn(f"{src}\t{dst}\tmoved")
-            return MoveRecord(src=src, dst=dst, status="moved")
+            moved_ok, kind = safe_move_file(src, dst, log_fn)
+            if moved_ok:
+                _cache_remove_file(src)
+                _cache_add_file(dst)
+                log_fn(f"{src}\t{dst}\tmoved")
+                return MoveRecord(src=src, dst=dst, status="moved")
+            if kind == "conflict":
+                log_fn(f"{src}\t{dst}\tDestination already exists")
+                return MoveRecord(src=src, dst=dst, status="already exists")
+            if not os.path.exists(src):
+                log_fn(f"{src}\t{dst}\tsource not found")
+                return MoveRecord(src=src, dst=dst, status="error: source not found")
+            if not os.path.isdir(os.path.dirname(os.path.abspath(dst))):
+                log_fn(f"{src}\t{dst}\terror: destination directory missing")
+                return MoveRecord(src=src, dst=dst, status="error: destination directory missing")
+            log_fn(f"{src}\t{dst}\t{kind}")
+            return MoveRecord(src=src, dst=dst, status=f"error: {kind}")
         elif mode == ActivityMode.DELETE:
             os.remove(src)
             _cache_remove_file(src)

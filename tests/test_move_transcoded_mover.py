@@ -1,15 +1,17 @@
 """Unit tests for mover.py — stem stripping, sibling sets, move_set behavior."""
 
+import errno
 import os
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from avior_dedup.move_transcoded import mover as _mover_module
-from avior_dedup.move_transcoded.mover import (
-    find_related_files, move_set, move_set_atomic, safe_move_file, strip_to_stem,
+from movie_metadata import moves as _mover_module
+from movie_metadata.moves import (
+    find_related_files, move_set, move_set_atomic, safe_move_file,
 )
+from movie_metadata.suffixes import strip_to_stem
 
 _real_size = _mover_module._size
 
@@ -79,7 +81,7 @@ class TestFindRelatedFiles(unittest.TestCase):
             Path(tmp, "Film A.mkv").touch()
             Path(tmp, "Film A.txt").touch()
             index = {}
-            with patch("avior_dedup.move_transcoded.mover.os.listdir", wraps=os.listdir) as listed:
+            with patch("movie_metadata.moves.os.listdir", wraps=os.listdir) as listed:
                 find_related_files(os.path.join(tmp, "Film A.mkv"), index)
                 find_related_files(os.path.join(tmp, "Film A.txt"), index)
             self.assertEqual(listed.call_count, 1)
@@ -186,8 +188,8 @@ class TestSafeMoveFile(unittest.TestCase):
             src = self._write(os.path.join(tmp, "a.mkv"), b"payload")
             dst = os.path.join(tmp, "dest.mkv")
             lines = []
-            with patch("avior_dedup.move_transcoded.mover.os.rename", side_effect=OSError("nope")), \
-                 patch("avior_dedup.move_transcoded.mover.shutil.copy2", side_effect=OSError("nope")):
+            with patch("movie_metadata.moves.os.rename", side_effect=OSError("nope")), \
+                 patch("movie_metadata.moves.shutil.copy2", side_effect=OSError("nope")):
                 moved, kind = safe_move_file(src, dst, lines.append)
             self.assertFalse(moved)
             self.assertEqual(kind, "error")
@@ -205,11 +207,11 @@ class TestSafeMoveFile(unittest.TestCase):
             def rename_once(src_path, dst_path):
                 calls["n"] += 1
                 if calls["n"] == 1:
-                    raise OSError("cross-device")
+                    raise OSError(errno.EXDEV, "cross-device")
                 return real_rename(src_path, dst_path)
 
             lines = []
-            with patch("avior_dedup.move_transcoded.mover.os.rename", side_effect=rename_once):
+            with patch("movie_metadata.moves.os.rename", side_effect=rename_once):
                 moved, kind = safe_move_file(src, dst, lines.append)
             self.assertTrue(moved, lines)
             self.assertEqual(kind, "copy")
@@ -233,7 +235,7 @@ class TestSafeMoveFile(unittest.TestCase):
                     return 99999  # simulates a truncated/corrupt file at dest
                 return real_size(path)
 
-            with patch("avior_dedup.move_transcoded.mover._size", side_effect=fake_size):
+            with patch("movie_metadata.moves._size", side_effect=fake_size):
                 moved, kind = safe_move_file(src, dst, lines.append)
             self.assertFalse(moved)
             self.assertEqual(kind, "error")
@@ -266,8 +268,8 @@ class TestSafeMoveFile(unittest.TestCase):
                 return real_size(path)
 
             lines = []
-            with patch("avior_dedup.move_transcoded.mover._size", side_effect=fake_size), \
-                 patch("avior_dedup.move_transcoded.mover.os.rename",
+            with patch("movie_metadata.moves._size", side_effect=fake_size), \
+                 patch("movie_metadata.moves.os.rename",
                        side_effect=rename_first_commits):
                 moved, kind = safe_move_file(src, dst, lines.append)
             self.assertFalse(moved)
@@ -283,7 +285,7 @@ class TestSafeMoveFile(unittest.TestCase):
             src = self._write(os.path.join(tmp, "a.mkv"), b"payload")
             dst = os.path.join(tmp, "dest.mkv")
             lines = []
-            with patch("avior_dedup.move_transcoded.mover.shutil.copy2",
+            with patch("movie_metadata.moves.shutil.copy2",
                        side_effect=AssertionError("copy2 called on a same-device move")):
                 moved, kind = safe_move_file(src, dst, lines.append)
             self.assertTrue(moved)
@@ -328,7 +330,7 @@ class TestAtomicMoveSet(unittest.TestCase):
                     return False, "error"
                 return real_move(source, destination, log)
 
-            with patch("avior_dedup.move_transcoded.mover.safe_move_file",
+            with patch("movie_metadata.moves.safe_move_file",
                        side_effect=fail_second):
                 result = move_set_atomic(os.path.join(src, "A.mkv"), dst,
                                          dry_run=False, log=lines.append)
