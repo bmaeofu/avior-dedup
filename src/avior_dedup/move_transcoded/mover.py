@@ -1,9 +1,8 @@
 """Sibling-set resolution and moves.
 
-The suffix tables live in ONE shared module
-(``avior_dedup.sibling_sets``) imported by searchmove, move_transcoded and
-add_rating alike — the contract for which files belong to one movie/episode
-set. `.batch.log` is intentionally NOT part of the set.
+The suffix tables live in the shared library (``movie_metadata.suffixes``)
+so searchmove, move_transcoded, add_rating and dedup agree on which files
+belong to one movie/episode set.
 """
 
 from __future__ import annotations
@@ -15,6 +14,7 @@ from dataclasses import dataclass
 from typing import Callable
 
 from avior_dedup.permissions import copy_dir_permissions
+from movie_metadata.suffixes import ALL_SUFFIXES, strip_to_stem
 
 
 def _size(path: str) -> int | None:
@@ -120,19 +120,6 @@ def safe_move_dir(source: str, dest: str, log: Callable[[str], None]) -> tuple[b
     return True, "rename"
 
 
-# --- ONE shared sibling table (see avior_dedup.sibling_sets) ------------------
-# Previously a verbatim copy of the searchmove table with local additions;
-# now imported so sibling detection cannot diverge between modules.
-from avior_dedup.sibling_sets import (  # noqa: F401 — re-exported contract
-    MD_CANDIDATES,
-    RELATED_SUFFIXES,
-    STRIP_EXTENSIONS,
-    VIDEO_SUFFIXES,
-    strip_to_stem,
-)
-# ------------------------------------------------------------------------------
-
-
 def find_related_files(
     path: str,
     directory_file_index: dict[str, dict[str, str]] | None = None,
@@ -159,8 +146,8 @@ def find_related_files(
     lower_stem = stem.casefold()
     related: list[str] = []
     seen: set[str] = set()
-    for suffix in RELATED_SUFFIXES:
-        found = index.get(lower_stem + suffix)
+    for suffix in ALL_SUFFIXES:
+        found = index.get(lower_stem + suffix.casefold())
         if found and found not in seen:
             related.append(found)
             seen.add(found)

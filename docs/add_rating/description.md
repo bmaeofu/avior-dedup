@@ -14,18 +14,17 @@ This document describes the add_rating-ui validation, rating, plot-comparison, a
 - The UI validates existing `.nfo` files against recorder metadata, enriches ratings and IDs from TMDb/OMDb, compares plots, and optionally rescrapes low-confidence matches. Missing NFO creation belongs to `movie-scraper-ui` and is not part of this project.
 - **Core tasks**: extraction of title, year, runtime, countries, cast, and plot; matching to TMDb/IMDb; insertion/update of ratings and unique IDs; plot comparison with local LLM instances; rescraping and job/log management.
 
-**Explanation of the `md_candidates` extensions**
-md_candidates = [
-    ".txt", ".log", ".mp2", ".mp4", ".mkv", ".ts", ".nfo",
-    ".mp2.log", ".mpg.log", ".mkv.log", ".plot.txt",
-    "-fanart.jpg", "-poster.jpg", "-landscape.jpg", "-thumb.jpg",
-    ".mp4.INFO.log", ".mp2.INFO.log", ".ts.INFO.log", ".mkv.INFO.log",
-]
+**Explanation of the shared sibling/candidate extensions**
+
+The single definition lives in the shared library's
+`movie_metadata.suffixes.ALL_SUFFIXES` (deterministic longest-first; includes
+all video files, sidecars, `.batch.log`, `.scrapefail`, subtitles and
+`-keyart.jpg`). The Add Rating scanner imports `ALL_SUFFIXES` from there.
 
 - **.txt**: Recorder/EPG/extracted text (for example timer or transcript lines). Useful for extracting alternative titles, timer names, year/country hints, and short plot fragments. Often unstructured, but valuable for heuristics.
 - **.plot.txt**: Sibling/result file that can be produced by the script or by users and contains aggregated plot/comparison information. It combines data from `*.txt`, `*.log`, and `*.nfo` and serves as a cache/output for plot comparisons and scoring; it is not a primary source.
 - **.log / *.log / *.INFO.log / .mp2.log / .mpg.log / .mkv.log**: Recording/recorder logs that often contain timer strings, broadcaster/event metadata (country, year, title), and occasionally technical metadata. Helpful for extracting year/country/timer title information.
-- **Video container extensions (.mp4, .mkv, .ts, .mp2, .mpg)**: The filenames themselves and container metadata (if available) often provide title parts, year, episode identifiers, and file sizes; they are used to identify movie files (via `VIDEO_SUFFIXES`).
+- **Video container extensions (.mp4, .mkv, .ts, .mpg)**: The filenames themselves and container metadata (if available) often provide title parts, year, episode identifiers, and file sizes; they are used to identify movie files (via `VIDEO_SUFFIXES`). `.mp2` is audio (like `.ac3`), not a video container.
 - **Image suffixes (-poster.jpg, -fanart.jpg, -thumb.jpg, -landscape.jpg)**: Companion images for media entries; the names often provide identifying parts (for example, the same basename as the movie file). They are not analyzed semantically, but they help when locating complete datasets and recognizing sibling files.
 
 What purpose do these files serve in the pipeline context?

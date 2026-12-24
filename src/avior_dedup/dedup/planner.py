@@ -19,8 +19,8 @@ from avior_dedup.dedup.models import (
 from avior_dedup.dedup.scanner import get_video_md
 from avior_dedup.dedup.io_utils import read_text
 from avior_dedup import config
-from avior_dedup.dedup.suffix import match_suffix
 from avior_dedup.permissions import ensure_output_permissions
+from movie_metadata.suffixes import ALL_SUFFIXES, VIDEO_SUFFIXES, match_suffix
 
 
 def get_group_name(file_path: str, duptype: str, file_to_groupkey: dict[str, GroupKeys]) -> str:
@@ -320,7 +320,7 @@ def build_move_plan(
     # Expand groups: if caller supplied groups consisting of .log files only
     # (scanner now groups by .log stems), expand each log-file entry into the
     # full set of sibling files that share the same stem in the same
-    # directory according to configured `candidate_suffixes`.
+    # directory according to the shared suffix table.
     t_build_start = time.perf_counter()
     film_info_accumulator = 0.0
     t_expand_start = time.perf_counter()
@@ -329,7 +329,7 @@ def build_move_plan(
     # prefetch metadata only for those files, not for every expanded sibling.
     input_files = [f for g in groups for f in g]
     expanded_groups: list[list[str]] = []
-    suffixes = config.candidate_suffixes()
+    suffixes = ALL_SUFFIXES
     # Cache directory listings to avoid repeated os.path.exists calls
     dir_listing_cache: dict[str, set[str]] = {}
     for group in groups:
@@ -389,7 +389,7 @@ def build_move_plan(
     video_stems = set()
     for f in all_files:
         try:
-            if str(f).lower().endswith(".mkv"):
+            if str(f).lower().endswith(VIDEO_SUFFIXES):
                 video_stems.add(match_suffix(os.path.basename(f))[0])
         except Exception:
             pass
@@ -743,8 +743,8 @@ def execute_move_plan(
         log_fn(f"[{move.action}]\t{move.group_name}\t{file_path}\t{dst}\t{res_str}\t{audio_str}\t{length_flag}\t{err_count}")
         action_counter[move.action] += 1
         size_counter[move.action] += file_size
-        # Only count resolution and attributes for actual video files (e.g., .mkv)
-        if str(file_path).lower().endswith(".mkv"):
+        # Only count resolution and attributes for actual video files.
+        if str(file_path).lower().endswith(VIDEO_SUFFIXES):
             # Track resolution distribution per action (use 0 for unknown)
             res = move.resolution if getattr(move, "resolution", None) is not None else 0
             resolution_by_action[move.action][res] += 1
@@ -772,7 +772,7 @@ def execute_move_plan(
         # ensure uniqueness before counting to avoid accidental duplicates
         attrs_move = list(dict.fromkeys(attrs_move))
         # Only include attribute counts for actual video files
-        if str(file_path).lower().endswith(".mkv"):
+        if str(file_path).lower().endswith(VIDEO_SUFFIXES):
             for a in attrs_move:
                 for b in attrs_move:
                     attr_matrix[a][b] += 1
@@ -829,7 +829,7 @@ def execute_move_plan(
                                 delta = actual_size - file_size
                                 size_counter[move.action] += delta
                                 # also adjust resolution_size_by_action if applicable
-                                if str(src_to_move).lower().endswith(".mkv"):
+                                if str(src_to_move).lower().endswith(VIDEO_SUFFIXES):
                                     res = move.resolution if getattr(move, "resolution", None) is not None else 0
                                     resolution_size_by_action[move.action][res] += delta
 

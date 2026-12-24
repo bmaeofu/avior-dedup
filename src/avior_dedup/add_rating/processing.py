@@ -73,7 +73,7 @@ from movie_metadata.candidates import (
 
 
 
-from avior_dedup.sibling_sets import MD_CANDIDATES as md_candidates
+from movie_metadata.suffixes import ALL_SUFFIXES
 from .plot import _plot_needs_update, _extract_movie_ids
 from .ratings import fetch_ratings, rating_with_highest_vote, print_existing_ratings, add_ratings_status_tag
 from .helpers import _remove_xml_tags, _clear_tags_if_present, _build_nfostatus_marker_text
@@ -471,7 +471,7 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None):
                     # Wenn sich der Film geändert hat, sollten auch alle Bilddateien gelöscht werden, da sie ja zum alten Film gehören
                     image_suffixes = {
                         suffix
-                        for suffix in md_candidates
+                        for suffix in ALL_SUFFIXES
                         if suffix.lower().endswith((".jpg", ".jpeg", ".png"))
                     }
                     image_suffixes.update({".jpg", ".jpeg", ".png"})

@@ -13,9 +13,8 @@ import time
 from collections import Counter, defaultdict
 from typing import Callable
 
+from movie_metadata.suffixes import VIDEO_SUFFIXES
 from .series import normalize_name, tokens_contain, tokens_prefix_match
-
-VIDEO_ENDS = (".mkv", ".mp4")
 
 # A pool file only counts as an occurrence of series X when the tokens AFTER
 # the series name are an episode marker ('(s02_e01)', '(63)', '(1_3)') or the
@@ -92,7 +91,7 @@ class PoolIndex:
                 continue
             for _dirpath, _dirnames, filenames in os.walk(base):
                 for fn in filenames:
-                    if fn.casefold().endswith(VIDEO_ENDS):
+                    if fn.casefold().endswith(VIDEO_SUFFIXES):
                         normalized = normalize_name(os.path.splitext(fn)[0])
                         names[root].append(normalized)
                         for token in set(normalized.split()):

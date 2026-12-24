@@ -1,4 +1,4 @@
-"""Scraper-Modul (NFO-Erstellung aus .mkv/.mp4).
+"""Scraper-Modul (NFO-Erstellung aus Video-Dateien).
 
 Portiert aus movie-scraper-ui (`scraper/scraper/`); die Kandidaten-/Such-/LLM-
 Logik liegt weiterhin in der Bibliothek `movie_metadata`.

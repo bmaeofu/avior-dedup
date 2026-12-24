@@ -48,14 +48,3 @@ class SearchMoveJobResult:
     execute_seconds: float = 0.0
     total_seconds: float = 0.0
 
-
-# File suffixes considered part of the same media set: ONE shared table for
-# every module (see avior_dedup.sibling_sets) so sibling detection cannot
-# diverge between searchmove, move_transcoded and add_rating.
-from avior_dedup.sibling_sets import (  # noqa: F401 — re-exported contract
-    MD_CANDIDATES,
-    RELATED_SUFFIXES,
-    STRIP_EXTENSIONS,
-    VIDEO_SUFFIXES,
-    strip_to_stem,
-)

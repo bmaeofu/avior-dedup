@@ -8,16 +8,12 @@ from collections.abc import Callable
 from functools import lru_cache
 from avior_dedup.permissions import copy_dir_permissions
 
-from avior_dedup.searchmove.models import (
-    ActivityMode,
-    MoveRecord,
-    RELATED_SUFFIXES,
-    strip_to_stem,
-)
+from avior_dedup.searchmove.models import ActivityMode, MoveRecord
+from movie_metadata.suffixes import ALL_SUFFIXES, strip_to_stem
 
 
 _KNOWN_RELATED_SUFFIXES: tuple[str, ...] = tuple(
-    sorted((s.lower() for s in RELATED_SUFFIXES), key=len, reverse=True)
+    suffix.casefold() for suffix in ALL_SUFFIXES
 )
 
 _DIRECTORY_FILE_INDEX_CACHE: dict[str, dict[str, str]] = {}
@@ -25,9 +21,7 @@ _DIRECTORY_FILE_INDEX_CACHE: dict[str, dict[str, str]] = {}
 _ENSURED_DEST_DIRS: set[str] = set()
 
 
-# The stem helper is shared with every module (``avior_dedup.sibling_sets``)
-# so sibling detection cannot diverge between searchmove, move_transcoded
-# and add_rating.
+# Shared stem helper from movie_metadata.suffixes.
 _strip_to_stem = strip_to_stem
 
 

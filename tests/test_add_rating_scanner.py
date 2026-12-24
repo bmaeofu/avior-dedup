@@ -49,9 +49,9 @@ class TestCleanNfoFilenames:
 
         text, seen = _run(source, tmp_path, monkeypatch, clean_nfo_filenames=True)
 
-        # every sibling carries the cleaned name; .batch.log stays behind
+        # every sibling carries the cleaned name, including .batch.log
         assert sorted(os.listdir(source)) == [
-            "- Film -.batch.log", "Film.log", "Film.nfo", "Film.txt",
+            "Film.batch.log", "Film.log", "Film.nfo", "Film.txt",
         ]
         # the cleaned name is adopted only after the whole set was renamed
         assert seen == [str(source / "Film.nfo")]
@@ -144,9 +144,9 @@ class TestRemoveOrphanMd:
         assert os.path.isfile(source / "movie.txt")
         assert "REMOVED ORPHAN MD" not in text
 
-    def test_raw_mp2_counts_as_the_recording(self, tmp_path, monkeypatch):
-        # a set with only a raw .mp2 stream is a real recording — its
-        # metadata is not orphaned
+    def test_audio_mp2_is_not_a_recording(self, tmp_path, monkeypatch):
+        # .mp2 is audio (like .ac3), not a video container: without a video
+        # file its metadata/audio sidecars are orphaned
         source = tmp_path / "films"
         source.mkdir()
         (source / "Movie.nfo").write_text("<movie/>", encoding="utf-8")
@@ -155,6 +155,6 @@ class TestRemoveOrphanMd:
 
         text, seen = _run(source, tmp_path, monkeypatch, remove_orphan_md=True)
 
-        assert os.path.isfile(source / "Movie.txt")
-        assert os.path.isfile(source / "Movie.mp2")
-        assert "REMOVED ORPHAN MD" not in text
+        assert sorted(os.listdir(source)) == ["Movie.nfo"]
+        assert "REMOVED ORPHAN MD" in text
+        assert seen == [str(source / "Movie.nfo")]

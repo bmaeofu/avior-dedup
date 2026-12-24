@@ -7,6 +7,7 @@ from datetime import datetime
 from typing import IO, Optional
 
 from avior_dedup.dedup.io_utils import read_text
+from movie_metadata.suffixes import VIDEO_SUFFIXES
 
 
 def _format_size(size_bytes: int) -> str:
@@ -285,9 +286,9 @@ def sort_and_finalize_log(
             # expect last 4 columns: resolution, audio, length, errors
             if len(parts) < 4:
                 continue
-            # Only count statistics for real video source files (.mkv)
+            # Only count statistics for real video source files.
             src_path = parts[2] if len(parts) > 2 else ""
-            if not src_path.lower().endswith(".mkv"):
+            if not src_path.lower().endswith(VIDEO_SUFFIXES):
                 continue
             res_raw = parts[-4]
             audio_raw = parts[-3]
@@ -345,7 +346,7 @@ def sort_and_finalize_log(
             if len(parts) < 4:
                 continue
             src_path = parts[2] if len(parts) > 2 else ""
-            if not src_path.lower().endswith(".mkv"):
+            if not src_path.lower().endswith(VIDEO_SUFFIXES):
                 continue
             action_token = parts[0] if parts else ""
             res_raw = parts[-4]
@@ -430,7 +431,7 @@ def sort_and_finalize_log(
             src_path = parts[2] if len(parts) > 2 else ""
             if "KEEP" not in action_token:
                 continue
-            if not src_path.lower().endswith(".mkv"):
+            if not src_path.lower().endswith(VIDEO_SUFFIXES):
                 continue
             # For KEEP lines the expected columns are:
             # [ACTION], group_name, src_path, reason, resolution, audio, length, errors

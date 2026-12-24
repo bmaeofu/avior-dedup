@@ -21,7 +21,8 @@ def test_bundled_configs_are_seeded_into_module_dirs(cfg_dir):
     assert config.ignored_dirs()
 
     assert (cfg_dir / "dedup" / "ignored_dirs.yaml").is_file()
-    assert (cfg_dir / "dedup" / "suffixes.yaml").is_file()
+    assert not (cfg_dir / "dedup" / "suffixes.yaml").exists()
+    assert "suffixes" not in config.config_files()
     assert (cfg_dir / "searchmove" / "searchmove_paths.yaml").is_file()
     assert not (cfg_dir / "ignored_dirs.yaml").exists()
 

@@ -23,7 +23,7 @@ from .scan import run_create_missing_nfo_scan
 def _build_parser() -> argparse.ArgumentParser:
     """Baut den Argument-Parser für den Scraper-CLI."""
     parser = argparse.ArgumentParser(
-        description="Create missing .nfo files for .mkv/.mp4 video files"
+        description="Create missing .nfo files for video files"
     )
     parser.add_argument(
         "source_dir",

@@ -5,6 +5,7 @@ import re
 import unicodedata
 
 from avior_dedup import config
+from movie_metadata.suffixes import ALL_SUFFIXES
 
 
 _TRAILING_YEAR_RE = re.compile(r"(?:\((\d{4})\)|(\d{4}))\s*$")
@@ -73,14 +74,12 @@ def normalize_film_name(
             return " "
 
         base = pat.sub(_repl, base)
-    candidate_suffixes = config.candidate_suffixes()
-
     matched_suffix = ""
     ext = ""
     stem = base
 
-    # Strip known suffix
-    for suf in candidate_suffixes:
+    # Strip known suffix from the shared canonical table.
+    for suf in ALL_SUFFIXES:
         if base.endswith(suf.lower()):
             matched_suffix = suf
             stem = base[:-len(suf)]

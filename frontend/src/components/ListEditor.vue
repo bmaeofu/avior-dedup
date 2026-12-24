@@ -10,8 +10,6 @@ const labelMap: Record<string, string> = {
   series_keep_episode_nos: 'Series: Keep Episode Numbers',
   episode_keep_keywords: 'Episode Keep Keywords',
   episode_keep_keywords_years: 'Episode Keep Keywords (Years)',
-  candidate_suffixes: 'Candidate Suffixes',
-  video_suffixes: 'Video Suffixes',
   source_paths: 'Source Paths',
   target_paths: 'Target Paths',
 }

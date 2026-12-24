@@ -19,11 +19,11 @@ from movie_metadata.config import RunConfig
 from movie_metadata.metadata import is_probably_episode_filename
 from movie_metadata.apis import APILimitReachedException
 from movie_metadata.llm import ensure_llm_preflight, DEEPMODEL, LLM_TIMEOUT, describe_llm_models
+from movie_metadata.suffixes import VIDEO_SUFFIXES
 
 from .logging_utils import emit
 from .models import FileStatus, ScanSummary
 from .filters import (
-    VIDEO_SUFFIXES,
     is_ignored,
     load_movie_genres,
 )
@@ -93,7 +93,7 @@ def run_create_missing_nfo_scan(
     outfile: TextIO | None,
     log_file: TextIO | None,
 ) -> ScanSummary:
-    """Scannt `source_dir` nach `.mkv`/`.mp4` ohne `.nfo` und erzeugt NFOs.
+    """Scannt `source_dir` nach Videodateien (VIDEO_SUFFIXES) ohne `.nfo` und erzeugt NFOs.
 
     Args:
         source_dir: Zu durchsuchendes Quellverzeichnis.

@@ -18,6 +18,7 @@ from datetime import datetime
 from typing import Callable
 
 from movie_metadata.metadata import epg_description
+from movie_metadata.suffixes import VIDEO_SUFFIXES, strip_to_stem
 
 from .classify import (
     Target,
@@ -29,12 +30,10 @@ from .classify import (
     _match_rule,
 )
 from .config import Config
-from .mover import move_set, strip_to_stem
+from .mover import move_set
 from .pool import PoolIndex
 from .llm_genre import UNKNOWN, suggest_genres
 from .series import discover_series_dirs, known_series_index, normalize_name, pick_canonical_spelling
-
-VIDEO_ENDS = (".mkv", ".mp4")
 
 PLAN_HEADER = (
     "# move_transcoded move plan — one set per line: <source-video>|<destination-dir>\n"
@@ -351,7 +350,7 @@ def run_transfer(
             video_path = os.path.join(source_dir, name)
             if not os.path.isfile(video_path):
                 continue  # scratch subdirs are never recursed
-            if not name.casefold().endswith(VIDEO_ENDS):
+            if not name.casefold().endswith(VIDEO_SUFFIXES):
                 continue
 
             summary["scanned"] += 1
@@ -578,7 +577,7 @@ def run_organize(
                     root_path = os.path.join(cfg.tv_dir, root)
                     if destination_norm == os.path.normcase(os.path.normpath(root_path)):
                         filename = os.path.basename(source)
-                        if filename.casefold().endswith(VIDEO_ENDS):
+                        if filename.casefold().endswith(VIDEO_SUFFIXES):
                             pending_by_root[root].append(os.path.join(root_path, filename))
                         break
     except OSError as exc:
@@ -620,7 +619,7 @@ def run_organize(
             if not os.path.isfile(video_path):
                 continue
             name = os.path.basename(video_path)
-            if not name.casefold().endswith(VIDEO_ENDS):
+            if not name.casefold().endswith(VIDEO_SUFFIXES):
                 continue
             title, _info, _text = epg_fields(os.path.join(root_dir, strip_to_stem(name)))
             titles[video_path] = title
@@ -647,7 +646,7 @@ def run_organize(
             is_virtual = video_path in pending_by_root[genre_dir]
             if not is_virtual and not os.path.isfile(video_path):
                 continue
-            if not name.casefold().endswith(VIDEO_ENDS):
+            if not name.casefold().endswith(VIDEO_SUFFIXES):
                 continue
             stem = strip_to_stem(name)
             target = classify_organize(

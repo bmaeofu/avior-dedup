@@ -35,7 +35,7 @@ class FileStatus(str, Enum):
 class ScanSummary(BaseModel):
     """Aggregierte Zähler eines kompletten Scans über ein Quellverzeichnis."""
 
-    #: Anzahl geprüfter Videodateien (.mkv/.mp4) — erklärt Null-Summaries.
+    #: Anzahl geprüfter Videodateien (VIDEO_SUFFIXES) — erklärt Null-Summaries.
     scanned: int = 0
     created: int = 0
     skipped: int = 0

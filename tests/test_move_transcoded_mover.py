@@ -23,8 +23,8 @@ class TestStripToStem(unittest.TestCase):
         self.assertEqual(strip_to_stem("X-fanart.jpg"), "X")
         self.assertEqual(strip_to_stem("X.nfo"), "X")
 
-    def test_batch_log_not_stripped(self):
-        self.assertEqual(strip_to_stem("X.batch.log"), "X.batch")
+    def test_batch_log_is_stripped_with_shared_table(self):
+        self.assertEqual(strip_to_stem("X.batch.log"), "X")
 
 
 class TestFindRelatedFiles(unittest.TestCase):
@@ -38,9 +38,9 @@ class TestFindRelatedFiles(unittest.TestCase):
         names = {os.path.basename(p) for p in related}
         self.assertEqual(
             names,
-            {"Film A.mkv", "Film A.txt", "Film A.log", "Film A.nfo", "Film A-poster.jpg"},
+            {"Film A.mkv", "Film A.txt", "Film A.log", "Film A.nfo",
+             "Film A-poster.jpg", "Film A.batch.log"},
         )
-        self.assertNotIn("Film A.batch.log", names)
         self.assertNotIn("Film B.mkv", names)
 
     def test_subtitle_sidecars_travel_with_the_video(self):
@@ -112,10 +112,10 @@ class TestMoveSet(unittest.TestCase):
             moved, conflicts, errors = move_set(
                 os.path.join(src, "A.mkv"), dst, dry_run=False, log=lines.append
             )
-            self.assertEqual((moved, conflicts, errors), (4, 0, 0))
+            self.assertEqual((moved, conflicts, errors), (5, 0, 0))
             self.assertEqual(sorted(os.listdir(dst)),
-                             ["A-poster.jpg", "A.log", "A.mkv", "A.txt"])
-            self.assertTrue(os.path.isfile(os.path.join(src, "A.batch.log")))
+                             ["A-poster.jpg", "A.batch.log", "A.log", "A.mkv", "A.txt"])
+            self.assertFalse(os.path.exists(os.path.join(src, "A.batch.log")))
 
     def test_filenames_are_never_changed_on_move(self):
         # user guarantee: the move must not rename files (exact basename preserved)

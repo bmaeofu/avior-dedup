@@ -148,7 +148,8 @@ Weitere Unterlagen aus dem Ursprungs-Repo: `docs/add_rating/` (Beschreibung, Pl�
 
 ### Scraper
 
-The Scraper module creates missing `.nfo` files for `.mkv`/`.mp4` files. It
+The Scraper module creates missing `.nfo` files for video files (shared
+`VIDEO_SUFFIXES`: `.mkv`, `.mp4`, `.ts`, `.mpg`). It
 searches TMDb, matches by year, plot and duration, writes the NFO through the
 pinned `movie_metadata` library and can additionally report or repair artwork.
 This is the NFO-creation path that Add Rating intentionally does not run.
@@ -340,7 +341,7 @@ read the DVBviewer-only `LLM_DECISION_*` names `NUM_CTX`,
 contract.
 
 Build-time only, set in the Komodo build configuration rather than the stack
-environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.7`, shown
+environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.8`, shown
 in the Add Rating header).
 
 ### Frontend development
@@ -367,7 +368,6 @@ module:
 ├── dedup/
 │   ├── ignored_files.yaml
 │   ├── ignored_dirs.yaml
-│   ├── suffixes.yaml
 │   ├── episode_keywords.yaml
 │   ├── series_marker_scores.yaml
 │   ├── semantic_prefixes.yaml
@@ -459,11 +459,16 @@ On start the directory is migrated once from the old flat layout (configs
 move into their module folder) and missing bundled defaults are copied in.
 You can edit the YAML files from the web UI or directly:
 
-- `ignored_files.yaml` -- filenames to skip
-- `ignored_dirs.yaml` -- directories to skip
-- `suffixes.yaml` -- file suffixes and video extensions
-- `episode_keywords.yaml` -- keywords that prevent episode number stripping in semantic mode; these safeguards remain active with distinct-episode filtering
-- `path_suggestions.yaml` -- directory suggestions for the web UI dropdowns
+ - `ignored_files.yaml` -- filenames to skip
+ - `ignored_dirs.yaml` -- directories to skip
+ - `episode_keywords.yaml` -- keywords that prevent episode number stripping in semantic mode; these safeguards remain active with distinct-episode filtering
+ - `path_suggestions.yaml` -- directory suggestions for the web UI dropdowns
+
+Video extensions and all sibling/candidate suffixes are **code**, not a YAML
+config: the shared library's `movie_metadata.suffixes.ALL_SUFFIXES` table is the
+single definition used by Dedup, Search & Move, Move Transcoded, Add Rating and
+Scraper. Its deterministic longest-first order is required for greedy matching
+(e.g. `.mkv.INFO.log` before `.log`, `.plot.txt` before `.txt`).
 
 The Move Transcoded `config.yaml` is the single source for its paths and
 genre rules; relative paths in it (log, plan, undo) resolve inside

@@ -44,6 +44,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
 
+from movie_metadata.suffixes import VIDEO_SUFFIXES
 from .config import Config, version_label
 from .llm_genre import (
     TRANSIENT_STATUS, RequestError, Settings as LlmSettings,
@@ -293,14 +294,13 @@ def _collapse_target(name: str, by_key: dict[str, str], skips: set[str]) -> str 
     return None
 
 
-VIDEO_ENDS = (".mkv", ".mp4")
 _TITLE_LINE_RE = re.compile(r"^Title=(.*)$", re.MULTILINE | re.IGNORECASE)
 _TITLE_PART_SUFFIX_RE = re.compile(r"\s*\(\s*\d+\s*[/_]\s*\d+\s*\)\s*$")
 _TITLE_MARKER_SUFFIX_RE = re.compile(r"\s*\(\s*\d{1,4}\s*\)\s*$")
 
 
 def _is_video_name(name: str) -> bool:
-    return name.casefold().endswith(VIDEO_ENDS)
+    return name.casefold().endswith(VIDEO_SUFFIXES)
 
 
 _EPISODE_MARKER_SUFFIX_RE = re.compile(

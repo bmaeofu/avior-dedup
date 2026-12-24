@@ -22,7 +22,6 @@ _MODULE_FILES = {
     "ignored_files.yaml": "dedup",
     "ignored_dirs.yaml": "dedup",
     "semantic_prefixes.yaml": "dedup",
-    "suffixes.yaml": "dedup",
     "episode_keywords.yaml": "dedup",
     "series_marker_scores.yaml": "dedup",
     "path_suggestions.yaml": "dedup",
@@ -150,14 +149,6 @@ def ignored_dirs() -> set[str]:
     return set(_load_yaml("ignored_dirs.yaml"))
 
 
-def candidate_suffixes() -> list[str]:
-    return _load_yaml("suffixes.yaml")["candidate_suffixes"]
-
-
-def video_suffixes() -> list[str]:
-    return _load_yaml("suffixes.yaml")["video_suffixes"]
-
-
 def series_keep_episode_nos() -> list[str]:
     data = _load_yaml("episode_keywords.yaml")
     return data["series_keep_episode_nos"]
@@ -207,7 +198,6 @@ def config_files() -> dict[str, str]:
         "ignored_files": "ignored_files.yaml",
         "ignored_dirs": "ignored_dirs.yaml",
         "semantic_prefixes": "semantic_prefixes.yaml",
-        "suffixes": "suffixes.yaml",
         "episode_keywords": "episode_keywords.yaml",
         "series_marker_scores": "series_marker_scores.yaml",
         "path_suggestions": "path_suggestions.yaml",

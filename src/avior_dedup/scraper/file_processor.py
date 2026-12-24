@@ -149,7 +149,7 @@ def create_missing_nfo_from_mkv(
     cfg: RunConfig | None = None,
     movie_genres: list[str] | None = None,
 ) -> FileStatus:
-    """Erzeugt für eine `.mkv`/`.mp4`-Datei eine `.nfo`, falls noch keine existiert.
+    """Erzeugt für eine Videodatei eine `.nfo`, falls noch keine existiert.
 
     Args:
         mkv_path: Pfad der Videodatei.

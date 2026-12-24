@@ -24,7 +24,8 @@ from movie_metadata.metadata import epg_description
 from . import classify
 from .config import Config, module_data_dir, version_label
 from .llm_genre import Settings, Verdict, suggest_genres
-from .mover import VIDEO_SUFFIXES, move_set_atomic, safe_move_dir
+from .mover import move_set_atomic, safe_move_dir
+from movie_metadata.suffixes import VIDEO_SUFFIXES
 from .transfer import next_undo_archive_path
 from .series import normalize_name
 

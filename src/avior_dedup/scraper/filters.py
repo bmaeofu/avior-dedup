@@ -1,7 +1,6 @@
 """Verzeichnis- und Genre-Filter für den Scrape-Scan.
 
 - Erkennung ignorierter Verzeichnisse (Auswahl pro Lauf, `RunConfig.ignored_dirs`)
-- Video-Datei-Endungen
 - Positive-Selection-Genre-Filter (Non-Movie überspringen)
 """
 
@@ -14,9 +13,6 @@ from movie_metadata.metadata import (
     load_movie_genres as _load_movie_genres,
     is_movie_genre_match,
 )
-
-#: Unterstützte Video-Dateiendungen.
-VIDEO_SUFFIXES: tuple[str, ...] = (".mkv", ".mp4")
 
 
 def is_ignored(name: str, relative_path: str, patterns: list[str]) -> bool:

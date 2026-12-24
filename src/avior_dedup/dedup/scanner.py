@@ -15,12 +15,12 @@ from avior_dedup import config
 from avior_dedup.dedup.io_utils import read_text
 from avior_dedup.dedup.models import FileRecord, GroupKeys
 from avior_dedup.dedup.normalize import _TRAILING_YEAR_RE, normalize_film_name
-from avior_dedup.dedup.suffix import match_suffix
 from movie_metadata.recording_log import (
     ac3_audio_state_from_line as _ac3_audio_state_from_line,
     count_errors,
     is_multichannel_from_log,
 )
+from movie_metadata.suffixes import VIDEO_SUFFIXES, match_suffix
 
 
 def _canonical_case_key(name: str) -> str:
@@ -407,7 +407,7 @@ def _episode_ids_consistent(ids: list[tuple[int | None, int] | None]) -> bool:
 
 def _video_duration_for(dir_path: str, stem: str) -> Optional[float]:
     """Return the ffprobe duration (seconds) of the stem's video file, or None."""
-    for ext in config.video_suffixes():
+    for ext in VIDEO_SUFFIXES:
         candidate = os.path.join(dir_path, stem + ext)
         try:
             if os.path.exists(candidate):
@@ -461,7 +461,7 @@ def get_video_md(
     subprocess-bound, so it runs in a bounded thread pool. The worker count can
     be overridden via ``AVIOR_DEDUP_PROBE_WORKERS`` (default 8).
     """
-    video_suffixes = config.video_suffixes()
+    video_suffixes = VIDEO_SUFFIXES
     # Resolve the log_include terms once: the collector may query MongoDB and
     # must not be hit once per file.
     log_include_terms = config.log_include_terms()

@@ -16,8 +16,9 @@ import xml.etree.ElementTree as ET
 from collections.abc import Callable
 from functools import lru_cache
 
-from avior_dedup.searchmove.models import SearchMatch, strip_to_stem
+from avior_dedup.searchmove.models import SearchMatch
 from avior_dedup.searchmove.parser import parse_condition
+from movie_metadata.suffixes import strip_to_stem
 
 # reuse log-parsing helpers from dedup scanner
 from avior_dedup.dedup.scanner import count_errors, _truncate_log  # noqa: E402
@@ -33,9 +34,7 @@ def _directory_entries_lower(directory: str) -> frozenset[str]:
     """Return case-normalized directory entries for fast sibling lookups."""
     return frozenset(entry.lower() for entry in os.listdir(directory))
 
-# The stem helper is shared with every module (``avior_dedup.sibling_sets``)
-# so sibling detection cannot diverge between searchmove, move_transcoded
-# and add_rating.
+# Shared stem helper from movie_metadata.suffixes.
 _strip_to_stem = strip_to_stem
 
 

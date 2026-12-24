@@ -76,13 +76,7 @@ from movie_metadata.candidates import (
 from .processing import addrating2xmlfile
 from .helpers import _remove_xml_tags
 
-# ONE shared sibling table (see avior_dedup.sibling_sets): the same sidecars
-# travel with a renamed recording in every module, subtitles included.
-from avior_dedup.sibling_sets import MD_CANDIDATES as md_candidates
-from avior_dedup.sibling_sets import VIDEO_SUFFIXES
-
-# raw DVB stream files count as the recording itself — never "orphan metadata"
-VIDEO_PROBE_SUFFIXES = VIDEO_SUFFIXES + [".mp2"]
+from movie_metadata.suffixes import ALL_SUFFIXES, VIDEO_SUFFIXES
 
 
 def _emit(msg: str, outfile, log_file) -> None:
@@ -101,7 +95,7 @@ def _rename_cleaned_sibling_set(root_dir, old_base, new_base, outfile, log_file)
     Returns True when every existing sibling (including the ``.nfo`` itself)
     carries the cleaned name afterwards; False after a full rollback.
     """
-    rename_suffixes = list(dict.fromkeys(md_candidates + VIDEO_SUFFIXES))
+    rename_suffixes = ALL_SUFFIXES
     planned: list[tuple[str, str]] = []
     for suffix in rename_suffixes:
         old_path = os.path.join(root_dir, old_base + suffix)
@@ -361,11 +355,11 @@ def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file:
                                         dir_listing_cache[root_dir] = dir_index
                                     video_exists = any(
                                         (filename + suff).casefold() in dir_index
-                                        for suff in VIDEO_PROBE_SUFFIXES
+                                        for suff in VIDEO_SUFFIXES
                                     )
                                     current_nfo_key = os.path.normcase(os.path.abspath(nfo_path))
                                     if not video_exists:
-                                        for md_suff in md_candidates:
+                                        for md_suff in ALL_SUFFIXES:
                                             md_path = os.path.join(root_dir, filename + md_suff)
                                             # never delete the .nfo being processed
                                             if os.path.normcase(os.path.abspath(md_path)) == current_nfo_key:
