@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:13 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Kurz vor den Sommerferien: Ziggy und Bas sind beste Freunde. Ein letztes Mal wollen die beiden beim großen Abenteuercamp „Bouwdorp“ teilnehmen. Aus altem Holz, Paletten und Türen sollen hohe Türme gebaut werden und Ziggy und Bas sind die amtierenden Meister. Kein Wunder, dass sie auch dieses Jahr wieder auf den Titel der Baumhauskönige hoffen. Besonders weil sie nach den Ferien auf getrennte Schulen gehen werden, wollen sie in diesem Sommer gemeinsam den höchsten Turm von allen bauen. Aber im Camp läuft alles anders als geplant. Bas fängt an mit den coolen Jungs der Cola-Gang rumzuhängen und Ziggy muss mit seinem kleinen Bruder in die Mannschaft. Der gemeinsame Traum verwandelt sich schnell in eine ungeahnte Rivalität, an der ihre Freundschaft zu zerbrechen droht.
+______
+
+TXT:
+"wenn man dir glauben soll, musst du sterben oder verreisen." die wahrheit in diesem arabischen sprichwort erlebt der irakische literaturprofessor abdul am eigenen leib. nach der ermordung seiner familie durch is-kämpfer kommt er selbst auf der flucht fast um. in paris angekommen, beantragt abdul asyl, doch sein antrag wird aus mangel an glaubhaftigkeit abgelehnt. als flüchtling war auch die inzwischen 35-jährige sira als kind aus afrika nach frankreich gekommen. nun arbeitet sie für die behörde ofpra, das amt für migration, als übersetzerin.|
+#####
+
+End of Plot
+
+similarity_score:0.0162
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 435
+Time deepcompare: 0.393s
+
+Score:5.0000
+txt_year: 2014
+nfo_year: 2014
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Netherlands 2014
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:netherlands

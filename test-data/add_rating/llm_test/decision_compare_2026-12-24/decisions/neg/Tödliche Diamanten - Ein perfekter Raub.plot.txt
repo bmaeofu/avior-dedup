@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:18 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Ex-Knacki Georges (Eddy Mitchell) will eigentlich keine krummen Dinger mehr drehen - außer vielleicht Parkuhren knacken. Doch sein Komplize Pierrot (Sagamore Stévenin) überredet ihn zu einem letzten Coup, dem Raub millionenschwerer Diamanten. Aber als sie die edlen Klunker in den Händen halten, gerät alles außer Kontrolle: Ein Hehler spielt falsch, und Pierrot verguckt sich auch noch in die Besitzerin der gestohlenen Juwelen ...
+______
+
+TXT:
+gerda und kay sind zwei nachbarskinder, die sich sehr lieb haben. an einem wintertag entführt die schneekönigin kay in ihren eispalast. alle glauben, kay sei tot, doch gerda macht sich auf, um ihren freund zu suchen. ihre reise führt gerda in das blühende reich der flora, in ein sommerliches schloss, zu räubern und in die verschneite welt des hohen nordens. überall begegnen der kleinen gerda gefahren oder auch verlockungen, aber sie kehrt nicht um, denn sie ahnt, dass kay verloren ist, wenn sie aufgibt.||info: hans christian andersens berühmtes märchen wurde im winterlichen finnland und im sommerlichen deutschland gedreht. entstanden ist eine reise durch die jahreszeiten in prächtigen bildern voller visueller kontraste. ...|hd-produktion||
+#####
+
+End of Plot
+
+similarity_score:0.0121
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 419
+Time deepcompare: 0.190s
+
+Score:5.0000
+txt_year: 2006
+nfo_year: 2006
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm France 2006
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

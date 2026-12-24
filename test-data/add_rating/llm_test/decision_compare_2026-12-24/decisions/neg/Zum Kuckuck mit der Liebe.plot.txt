@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:19 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+In 1967, fate on a North German dike miraculously brings together the Black Forest cuckoo clock maker Gottlieb Dobischauf with his chosen one Leonore. The two marry, start a family and open the first cuckoo clock factory in the North, which achieves considerable success with the company motto "punctuality, precision, perfection".
+______
+
+TXT:
+eine jugend ohne alter, ein leben ohne tod - mit diesem segensspruch des vaters wächst ein bauernsohn heran, der sich eines tages auf den weg macht, um das reich der ewigen jugend und unsterblichkeit zu suchen. auf seiner abenteuerlichen reise stößt er auf den herrn der zeit, der ihm die straße der bewährung weist. weiter des weges erhält er als dank von einem wunderschönen mädchen ein wunderhorn. ausgerüstet mit vielen wunderdingen gelangt er schließlich über einen regenbogen vor die mauern des reiches der unsterblichkeit. mit viel mut und weisheit besteht er alle prüfungen und ist am ziel seiner wünsche angekommen.||
+#####
+
+End of Plot
+
+similarity_score:0.0370
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 342
+Time deepcompare: 0.156s
+
+Score:9.5000
+txt_year: 2012
+nfo_year: 2012
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Germany 2012
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

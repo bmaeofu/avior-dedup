@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:16 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Perserkönig Xerxes fällt in Griechenland ein. Er will das gesamte Land erobern um damit die Niederlage in der Schlacht von Marathon zu rächen. Der griechische Feldherr Themistokles bildet eine Allianz gegen die Perser und gibt Leonidas dem König von Sparta, das Kommando über die Streitkräfte. Der zieht mit seiner Leibgarde von nur 300 Mann in den Kampf.
+______
+
+TXT:
+dem erfolgreichen anwalt christian weller geht der ruf eines kämpfers für die entrechteten voraus. sein mandant frank karmann, verdächtiger in einem mordfall, behauptet unschuldig zu sein. weller gelingt es, ihn aus der untersuchungshaft zu holen. der dankbare mandant sucht danach die private nähe zu seinem anwalt und bittet um vorübergehendes asyl. während karmann sich in wellers familie unentbehrlich macht und die herzen von wellers frau und sohn im sturm erobert, verdichten sich für christian weller die hinweise, dass sein mandant vielleicht doch der gesuchte mörder ist. er will den ungebetenen gast wieder loswerden.||
+#####
+
+End of Plot
+
+similarity_score:0.0153
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 364
+Time deepcompare: 0.129s
+
+Score:15.5000
+txt_year: 1962
+nfo_year: 1962
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm United States of America 1962
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:america, of, united states

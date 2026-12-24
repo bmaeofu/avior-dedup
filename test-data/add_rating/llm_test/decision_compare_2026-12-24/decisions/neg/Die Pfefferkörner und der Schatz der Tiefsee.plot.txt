@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:14 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Kaum hat Jaswinder, die Mutter von Alices Freund Tarun einen Weg zur Plastikvermeidung entdeckt, wird diese überfallen und die Unterlagen darüber, die darüber hinaus noch streng geheim sind, entwendet. Kurz darauf verschwindet auch sie spurlos. Alice macht sich als verbliebenes Pfefferkorn auf die Suche nach Hinweisen und stößt dabei auf Giftmüllunternehmen, die um jeden Preis eine Veröffentlichung der Unterlagen verhindern wollen. Werden sie Alice zu Jaswinder führen...?
+______
+
+TXT:
+der 23-jährige benjamin beginnt als assistenzarzt in einem pariser krankenhaus zu arbeiten. doch die ausbildung in der internistischen abteilung, die von seinem vater geleitet wird, verläuft nicht wie erhofft. benjamin wird erbarmungslos mit dem stressigen krankenhausalltag konfrontiert. |die große verantwortung, das leiden der patienten und die auseinandersetzungen mit den kollegen machen ihm zu schaffen. als ein schwerwiegender fehler benjamins von seinen vorgesetzten vertuscht wird, wird ihm klar, dass er teil eines systems ist, das unter extremem rentabilitätsdruck steht.||
+#####
+
+End of Plot
+
+similarity_score:0.0134
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 360
+Time deepcompare: 0.310s
+
+Score:9.5000
+txt_year: 2021
+nfo_year: 2021
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Germany 2021
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

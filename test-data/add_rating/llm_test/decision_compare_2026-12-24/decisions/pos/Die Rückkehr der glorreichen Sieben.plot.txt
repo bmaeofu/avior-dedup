@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:08 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Erste Fortsetzung über die glorreichen Sieben aus dem Jahr 1966. Aus der Originalbesetzung ist jedoch nur Yul Brynner als Chris Adams dabei, der im zweiten Teil wieder gen Mexiko reiten muss, um Entführungsopfer zu befreien, unter denen sich auch Chris' Freund Chico befindet. Regie führte Burt Kennedy.
+______
+
+TXT:
+gegen ende des 19. jahrhunderts lässt ein reicher rancher die bauern eines mexikanischen dorfes entführen, damit sie für ihn zwangsarbeit leisten. zu den entführten gehört auch chico, einer der "glorreichen sieben", der einst zusammen mit sechs anderen abenteurern das dorf von einer banditenbande befreit hatte. als seine freunde chris und vin von seinem schicksal erfahren, machen sie sich mit vier neu rekrutierten glücksrittern auf, um chico zu befreien.
+#####
+
+End of Plot
+
+similarity_score:0.9358
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 308
+Time deepcompare: 0.130s
+
+Score:20.5000
+txt_year: 1966
+nfo_year: 1966
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Spain 1966
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:spain

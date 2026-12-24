@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:13 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Maren feels very much at peace in her new home. Her relationship with her father is improving and her son comes to Munich from New York for a research project. But the ex-banker can't really rejoice, because the financial situation is still tense. A creditor holds promissory bills from Bertramshof, which he sells on to a wealthy sausage manufacturer. When it turns out that the new co-owner is closely related to Maren's father Maximilian, the financial difficulties are compounded by unexpected family problems.
+______
+
+TXT:
+brandenburg, 1992: der 12-jährige moritz schmidtke verbringt den urlaub mit seiner familie auf einem zeltplatz, während in rostock die ersten autos brennen. die probleme der eltern, die veränderungen durch das neue system und die brutalen schwimmstunden des vaters haben ihre spuren hinterlassen. erst als der junge enrico beinahe ertrinkt, beginnt moritz die dinge selbst in die hand zu nehmen, um nicht länger opfer seiner umwelt zu sein. ||"lychen 92" ist eine adaption der kurzgeschichte "elmer" von andreas steinhöfel, versetzt in die nachwendezeit ostdeutschlands.||
+#####
+
+End of Plot
+
+similarity_score:0.0148
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 377
+Time deepcompare: 0.180s
+
+Score:9.5000
+txt_year: 2011
+nfo_year: 2011
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Germany 2011
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

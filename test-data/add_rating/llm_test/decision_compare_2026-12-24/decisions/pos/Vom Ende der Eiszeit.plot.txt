@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:08 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Police officer Lena Jörning is confronted with the first corpse of her professional career and recognizes her sister, whom she has not heard from for 12 years. The case raises many questions: When did Evelyn return? What roles do Evelyn's husband Claas and Lena's fiancé Bruno play in the death? The criminal investigation team arrives to take over the case. The investigation becomes a dramatic journey into the past for everyone involved, which - until then unrecognizable to Lena - overshadows even the present of the entire village.
+______
+
+TXT:
+"vom ende der eiszeit" ist ein atmosphärischer, mit mystischen bildern und originellen figuren ausgestatteter krimi. regisseur friedemann fromm erzählt mit genauem blick auf die charaktere eine mitreißende und emotionsgeladene story.
+#####
+
+End of Plot
+
+similarity_score:0.7492
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 285
+Time deepcompare: 0.133s
+
+Score:15.5000
+txt_year: 2006
+nfo_year: 2006
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Germany 2006
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

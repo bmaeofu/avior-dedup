@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:13 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Boxer ist der König der Justizvollzugsanstalt. Nichts läuft ohne ihn in "seinem" Gefängnis, und wenn es sein muss, schlägt er auch schon mal einen deutlich jüngeren Mitinsassen k.o. – und das mit über 80 Jahren, wohlgemerkt. Sein fortgeschrittenes Alter fordert jedoch zusehends seinen Tribut, was auch dem Gefängnisarzt nicht entgangen ist. Boxer soll in ein Gefängnis speziell für Senioren verlegt werden – allein die Vorstellung lässt den rüstigen Knast-Veteran erschaudern. Doch dann eröffnet ihm sein Kumpel Henne, dass er auf der Suche nach Boxers großer Liebe Kathrin worden sei, und mehr noch: Er habe erfahren, dass Kathrin eine Tochter habe – und die sehe Boxer verblüffend ähnlich...
+______
+
+TXT:
+fünf jugendliche aus gutem hause verüben ein schreckliches verbrechen. zur strafe werden sie einem kapitän anvertraut, der ihnen disziplin und ordnung beibringen soll. nach tagen der folter auf deck, erreichen sie das reiseziel, eine tropische insel, die die fünf jugendlichen für immer verändern wird.|bildgewaltig, kreativ, bizarr, erotisch sind nur einige adjektive, die bertrand mandicos einzigartigen experimentalfilm beschreiben.|
+#####
+
+End of Plot
+
+similarity_score:0.0236
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 407
+Time deepcompare: 0.282s
+
+Score:9.5000
+txt_year: 2019
+nfo_year: 2019
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Germany 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

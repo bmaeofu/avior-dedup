@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:15 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+An einem renommierten College im US-Bundesstaat Vermont kommt es eines Tages zu einem rassistischen Vorfall: Ein afroamerikanischer Student findet bösartige Schmähungen an seiner Zimmertür. Während die Dekanin die Sache am liebsten unter den Teppich kehren würde, sorgt die idealistische Kollegin Sarah Daniels dafür, dass die Tat öffentlich gemacht wird. Die Polizei nimmt die Ermittlungen auf und ein Fernsehreporter beginnt, auf dem Campus zu recherchieren. Derweil entbrennt unter den Studenten eine immer erbittertere Diskussion über latenten Rassismus, Political Correctness und die vermeintliche Bevorzugung von ethnischen Minderheiten.
+______
+
+TXT:
+mit einer ungewöhnlichen absicht sucht professor wall eine ehemalige studentin im bordell auf: er möchte die prostituierte aurelie überreden, ihr studium wieder aufzunehmen. sie zeigt jedoch wenig interesse an seiner fürsorge und lässt ihn erst einmal auflaufen. schließlich hat aurelie alles hingeschmissen, weil der juraprofessor sie vor dem ganzen seminar bei einem vortrag gedemütigt hat. auf das gespräch lässt sie sich nur ein, da für die zeit bei der strengen chefin astrid bereits bezahlt ist, und alles muss nach ihren spielregeln laufen. schon bald stellt nicht mehr der professor die fragen, sondern seine frühere studentin.||
+#####
+
+End of Plot
+
+similarity_score:0.0192
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 401
+Time deepcompare: 0.263s
+
+Score:15.5000
+txt_year: 2009
+nfo_year: 2009
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm United States of America 2009
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:america, of, united states

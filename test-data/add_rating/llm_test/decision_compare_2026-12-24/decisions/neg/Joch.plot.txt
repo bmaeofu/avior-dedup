@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:14 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Im Laufe ihres Lebens beschreiten eine Frau und ein Mann, die gezwungen sind, ihre Heimat zu verlassen, einen Weg, der die kapitalistische und liberale Wirtschaftsentwicklung Lateinamerikas und ihre Folgen für die Menschen in Frage stellt.
+______
+
+TXT:
+max hat die grauen des konzentrationslagers überlebt, aber seine familie und den glauben an die zukunft verloren. getrieben von wut und rache schließt er sich der jüdischen brigade an, einer einheit der britischen armee, die im geheimen nazi-kriegsverbrecher jagt und hinrichtet. als die brigade abberufen wird und max nach palästina auswandern soll, steht er plötzlich vor der entscheidung: soll er der ehemaligen partisanin anna nach nürnberg folgen, wo abba kovner eine großangelegte racheaktion plant, oder soll er deutschland verlassen?||
+#####
+
+End of Plot
+
+similarity_score:0.0269
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 304
+Time deepcompare: 0.132s
+
+Score:9.5000
+txt_year: 2022
+nfo_year: 2022
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Colombia 2022
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:colombia

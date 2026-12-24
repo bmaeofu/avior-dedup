@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:11 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Ex-Knacki Georges (Eddy Mitchell) will eigentlich keine krummen Dinger mehr drehen - außer vielleicht Parkuhren knacken. Doch sein Komplize Pierrot (Sagamore Stévenin) überredet ihn zu einem letzten Coup, dem Raub millionenschwerer Diamanten. Aber als sie die edlen Klunker in den Händen halten, gerät alles außer Kontrolle: Ein Hehler spielt falsch, und Pierrot verguckt sich auch noch in die Besitzerin der gestohlenen Juwelen ...
+______
+
+TXT:
+nach fünf jahren haft steht dem alternden dieb georges der sinn eigentlich nicht nach neuen kriminellen abenteuern. doch als sein bekannter pierrot ihm vorschlägt, eine dame der besseren gesellschaft um ihre juwelen zu erleichtern, willigt er ein. tatsächlich ist der überfall kein problem, doch mit der versilberung der beute beginnen die schwierigkeiten. der perfekte raub entwickelt sich bald zum albtraum ...
+#####
+
+End of Plot
+
+similarity_score:0.9588
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 326
+Time deepcompare: 0.276s
+
+Score:15.0000
+txt_year: 2006
+nfo_year: 2006
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm France 2006
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

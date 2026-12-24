@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:17 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Philippe, ein charmanter, aber eher traditionell eingestellter Orthopäde, beginnt eine Beziehung mit der deutlich jüngeren Carole. Sie ist in ihren Vierzigern, Mutter von zwei Teenagern und hat sich vor Kurzem von ihrem Mann getrennt. Um die Gunst der Kinder zu gewinnen, macht Philippe einen Deal mit dem Stiefsohn in spe: Wenn Julien sein Abitur schafft, darf er das Urlaubsziel bestimmen. Et voilà: Mit dem Abi in der Tasche geht es auf nach Ibiza! Dort erwartet Philippe der erste Schock – Drogendealer an jeder Ecke, dröhnende Beats und überall Party. Doch Philippe lässt sich nicht unterkriegen und versucht alles, um von Caroles Kindern akzeptiert zu werden. Im wahrsten Sinne ein Urlaub mit Folgen.
+______
+
+TXT:
+bret maverick ist ein professioneller pokerspieler. sein talent bringt ihm mehr feinde als freunde ein. die reise nach mississippi ist voller hindernisse, bis es zum gefährlichsten pokerspiel kommt, das maverick je spielen musste. ein kartenspiel vor augen, bei dem es um eine halbe million dollar geht, übt sich ein pokerspieler im wilden westen in der kunst von gewinn, verlust - und bluff.||
+#####
+
+End of Plot
+
+similarity_score:0.0146
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 382
+Time deepcompare: 0.271s
+
+Score:9.5000
+txt_year: 2019
+nfo_year: 2019
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Belgium 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:belgium

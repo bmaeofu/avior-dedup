@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:09 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+A Jewish boy separated from his family in the early days of WWII poses as a German orphan and is taken into the heart of the Nazi world as a 'war hero' and eventually becomes a Hitler Youth.
+______
+
+TXT:
+nach den übergriffen der pogromnacht werden der 14-jährige salomon und sein bruder von den eltern nach lodz geschickt. als deutsche truppen in polen einfallen, verlieren sich die brüder auf der flucht. in russland wird salomon zum sowjetischen patrioten erzogen. nach dem überfall der nazis auf die sowjetunion gibt sich salomon als verschleppter "volksdeutscher" aus. bei der wehrmacht wird der 16-jährige zum fronthelden, der auf eine ns-eliteschule darf. der film über einen jungen, der seine herkunft verleugnen muss, um zu überleben, wurde in deutschland kontrovers, im ausland dagegen mit großer begeisterung aufgenommen.|
+#####
+
+End of Plot
+
+similarity_score:0.9753
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 324
+Time deepcompare: 0.277s
+
+Score:12.0000
+txt_year: 1990
+nfo_year: 1990
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 1990
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

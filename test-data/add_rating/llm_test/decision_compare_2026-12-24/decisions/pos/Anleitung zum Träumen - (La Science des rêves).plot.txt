@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:09 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Mit La Science des Rêves ist Michel Gondry nach einigen US-amerikanischen Produktionen ins französische Kino zurückgekehrt. Das einfühlsame Drama zeigt die Welt aus der Innensicht eines jungen Mannes, dem es schwerfällt, zwischen Realität und Traum zu unterscheiden.
+______
+
+TXT:
+was passiert, wenn ein tagträumer sich in seine nachbarin verliebt und anfängt traum mit realität zu verwechseln? eine tragikomische komödie im magischen stil des filmemachers michel gondry, der uns in eine unglaubliche welt der träume mitnimmt.|
+#####
+
+End of Plot
+
+similarity_score:0.9622
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 244
+Time deepcompare: 0.156s
+
+Score:13.0000
+txt_year: 2006
+nfo_year: 2006
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm France 2006
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

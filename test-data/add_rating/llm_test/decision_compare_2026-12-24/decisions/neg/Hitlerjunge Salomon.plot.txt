@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:16 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+A Jewish boy separated from his family in the early days of WWII poses as a German orphan and is taken into the heart of the Nazi world as a 'war hero' and eventually becomes a Hitler Youth.
+______
+
+TXT:
+dank neuester dna-technik hält bruno van leeuwen endlich einen beweis in händen, mit dem der vergewaltiger der damals neunjährigen vicky überführt werden kann. piet martens, der nachbar der familie des mädchens, war der täter. doch er kann trotz der neuen beweislage nicht vor gericht gestellt werden, da die tat inzwischen verjährt ist. martens verlässt das polizeipräsidium als freier mann. da stürzt vicky sich auf martens und schlägt mit einer flasche auf ihn ein. die polizei trennt die beiden, und martens' anwältin zeigt vicky wegen gefährlicher körperverletzung an.|produziert in hd|
+#####
+
+End of Plot
+
+similarity_score:0.0202
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 312
+Time deepcompare: 0.139s
+
+Score:3.0000
+txt_year: 1990
+nfo_year: 1990
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Deutschland 1990
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

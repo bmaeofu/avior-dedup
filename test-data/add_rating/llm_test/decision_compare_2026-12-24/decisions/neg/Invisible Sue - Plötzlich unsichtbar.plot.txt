@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:18 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Die clevere Sue liebt Superheldencomics. Als sie ihre Mutter Maria, eine Wissenschaftlerin, in ihrem Labor besucht, passiert ein Unfall. Sue stellt fest, dass sie sich fortan - wie die Helden aus ihren Comics - unsichtbar machen kann. Ein cooler Spaß, finden auch Tüftlerin Kaya, genannt App, und der neue Schulkamerad Tobi. Doch als Maria entführt wird, heißt es für Sue ihre neue Fähigkeit im Ernstfall zu nutzen. Die drei Kinder schließen sich zu den Fantastischen Drei zusammen und versuchen Maria auf eigene Faust zu retten.
+______
+
+TXT:
+nach einem verzweifelten überlebenskampf in stürmischer see rettet er sich an das spanische festland: der junge mann kommt aus afrika, sein name ist robinson. er sieht aus wie tausend andere migranten, die weit weg von ihrer heimat nach arbeit suchen. doch robinsons verstand wird geplagt von inneren stimmen, dem geist seines verstorbenen vaters, der ihn kontrolliert und lenkt. um sich davon zu befreien, muss robinson eine mission erfüllen: einen menschen töten.|produziert in hd|
+#####
+
+End of Plot
+
+similarity_score:0.0141
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 360
+Time deepcompare: 0.325s
+
+Score:4.0000
+txt_year: 2019
+nfo_year: 2019
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Germany 2019
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

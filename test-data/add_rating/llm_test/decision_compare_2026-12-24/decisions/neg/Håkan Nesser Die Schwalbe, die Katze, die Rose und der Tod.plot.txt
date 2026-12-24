@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:19 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Münster stumbles upon the body of a young woman who has been strangled in her home and surprises the killer, who is still at the scene. The killer flees, but an unusual book is found at the scene, dedicated to the killer. When another victim is found, Van Veeteren's literary expertise is put to the test when it becomes clear that they are dealing with a serial killer who chooses his victims based on the names of characters from 19th-century crime novels. What will be the name of the next victim?
+______
+
+TXT:
+richard, der vorwitzige jungspatz, der von einer storchenfamilie adoptiert wurde, genießt die überwinterung im nördlichen afrika. doch nun wird es zeit für die heimreise und die ernennung eines leitstorch-lehrlings, der den schwarm anführt. richard ist absolut siegessicher, doch als nicht er selbst, sondern sein storchenbruder max auserwählt wird, schwirrt richard beleidigt ab und gerät in ein turbulentes abenteuer: die junge spätzin samia und ihre horde befinden sich in den fängen des tyrannischen und eitlen pfaus zamano. sie können ihre freiheit erst zurückerlangen, wenn sie ein rätsel lösen und das große juwel für zamano finden.||
+#####
+
+End of Plot
+
+similarity_score:0.0132
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 395
+Time deepcompare: 0.272s
+
+Score:8.3393
+txt_year: 2006
+nfo_year: 2006
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Sweden 2006
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:sweden

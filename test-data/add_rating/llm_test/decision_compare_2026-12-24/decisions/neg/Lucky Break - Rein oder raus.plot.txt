@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:13 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Jimmy ist zwar professioneller Verbrecher, hat aber in Wirklichkeit kein allzu großes Talent dafür. Kein Wunder also, dass sein großer geplanter Banküberfall völlig in die Hose geht und ihm einen fünfjährigen, staatlich sanktionierten Zwangsurlaub beschert. Der kommt Jimmy denkbar ungelegen. Da gibt's nur eins: Er muss schnellstmöglich wieder raus. Jimmy überredet seine Knastbrüder, ein Musical einzustudieren, um während der Premiere zu türmen. Dass es schwieriger als erwartet ist, harten Männern das Singen und Tanzen beizubringen, ist nur eins der Probleme, die Jimmy auf seinem Weg in die ersehnte Freiheit zu bewältigen hat. Zu allem Übel verliebt es sich auch noch in die Gefängnis-Psychologin Annabel.
+______
+
+TXT:
+im neuen heim der familie stern herrscht chaos. papa julius ist zwar ein genialer physiker, fürs alltagsmanagement aber nicht zu gebrauchen - was seine mit job und kindererziehung überlastete frau ulrike zunehmend aufbringt. kleinigkeiten wie renovierungsarbeiten, verwandtenbesuche und ehekrach gipfeln in einer handfesten krise. dann entdeckt julius auch noch das geheimnis des beamens.||
+#####
+
+End of Plot
+
+similarity_score:0.0149
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 392
+Time deepcompare: 0.136s
+
+Score:4.0000
+txt_year: 2001
+nfo_year: 2001
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Germany 2001
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

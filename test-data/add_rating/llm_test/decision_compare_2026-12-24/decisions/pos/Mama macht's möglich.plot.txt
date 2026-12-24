@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:08 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+After the death of her husband, the single-parent Pia Brandt lives with her four lively children as well as dog Jack in a house on the outskirts of town. The house is in need of renovation, but the money extremely scarce. In order to escape the foreclosure, Pia needs a job as soon as possible- for a housewife and multiple mother, actually a mission impossible. But with the help of the pathetic friend Nele, she quickly changes her resume: the children fall under the table, and references are generously invented. She is given a position as a personal speaker of the noble Isabel Haberland.
+______
+
+TXT:
+um ihr wundervolles haus nicht zu verlieren, fälscht die arbeitslose witwe pia brandt ihre zeugnisse und erhält eine stelle als privatsekretärin. pia soll isabel haberland zur hand gehen, die mit ihrer "stiftung für die natur und umwelt" ein ehrgeiziges neues projekt auf die beine stellen will. deshalb muss pia auch die damen der feinen gesellschaft bei laune halten und gerät dabei gehörig ins schlittern. auch ihre vier lebhaften kinder lassen sich nicht einfach wegretuschieren.||
+#####
+
+End of Plot
+
+similarity_score:0.9799
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 360
+Time deepcompare: 0.273s
+
+Score:17.4615
+txt_year: 2003
+nfo_year: 2003
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Germany 2003
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

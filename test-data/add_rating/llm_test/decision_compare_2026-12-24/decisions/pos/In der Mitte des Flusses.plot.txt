@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:10 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Gabriel, Mitte zwanzig und Irak-Veteran, kehrt ins ländliche New Mexico zu seiner Familie zurück. Der angebliche Selbstmord seiner Zwillingsschwester Naomi hat ihn vollends aus der Bahn geworfen...
+______
+
+TXT:
+gabriel, mitte 20 und irak-veteran, kehrt ins ländliche new mexico zu seiner familie zurück. der angebliche selbstmord seiner zwillingsschwester naomi hat ihn vollends aus der bahn geworfen. gabriel ist davon überzeugt, dass naomi ermordet wurde. nun sucht er einen schuldigen.||
+#####
+
+End of Plot
+
+similarity_score:0.9755
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 243
+Time deepcompare: 0.149s
+
+Score:17.5000
+txt_year: 2018
+nfo_year: 2018
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Germany 2018
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

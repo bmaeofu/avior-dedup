@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:15 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+After the death of her husband, the single-parent Pia Brandt lives with her four lively children as well as dog Jack in a house on the outskirts of town. The house is in need of renovation, but the money extremely scarce. In order to escape the foreclosure, Pia needs a job as soon as possible- for a housewife and multiple mother, actually a mission impossible. But with the help of the pathetic friend Nele, she quickly changes her resume: the children fall under the table, and references are generously invented. She is given a position as a personal speaker of the noble Isabel Haberland.
+______
+
+TXT:
+der ruheständler vincent mackenna ist alles andere als ein heiliger: er raucht, trinkt, flucht, zockt und trifft sich einmal pro woche mit einer prostituierten. seine mitmenschen kennen ihn nur als scheusal wie es im buche steht. von seiner ätzenden seite erlebt ihn auch die alleinerziehende maggie bronstein, die mit ihrem zwölfjährigen sohn oliver ins nachbarhaus einzieht.|schon bald bleibt der berufstätigen frau keine andere wahl, als den unfreundlichen herren von nebenan um hilfe zu bitten. während sie im krankenhaus schichtet, kümmert sich vincent um oliver - natürlich für einen zehner die stunde und auf seine etwas eigene art.|
+#####
+
+End of Plot
+
+similarity_score:0.0146
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 410
+Time deepcompare: 0.261s
+
+Score:9.4615
+txt_year: 2003
+nfo_year: 2003
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Germany 2003
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

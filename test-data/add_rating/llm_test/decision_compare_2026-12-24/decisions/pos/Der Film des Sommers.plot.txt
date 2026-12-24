@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:08 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Frankreich im Sommer, es stürmt, der Himmel ist grau. Zwei Männer sind mit dem Sohn des einen, Balthazar, unterwegs. Da sich die Übergabe des Jungen an seine Mutter um einige Tage verzögert, bleiben die drei Reisenden noch etwas länger zusammen. Die Trennungsgeschichten der Männer, die Sehnsüchte, das Ausgesprochene und das Nicht-Ausgesprochene spiegeln sich in den Augen des Kindes.
+______
+
+TXT:
+zwei männer sind mit dem kleinen sohn des einen im sommer unterwegs. ihre trennungsgeschichten belasten sie und wirken sich auf ihr verhalten aus.||
+#####
+
+End of Plot
+
+similarity_score:0.9419
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 254
+Time deepcompare: 0.146s
+
+Score:17.5000
+txt_year: 2017
+nfo_year: 2017
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Belgium 2017
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:belgium

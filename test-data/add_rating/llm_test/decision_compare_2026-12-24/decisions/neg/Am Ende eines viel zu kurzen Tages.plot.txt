@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:17 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Donalds Leben ist chaotisch. Noch komplizierter als das von anderen Jungs in seinem Alter. Klar, mit fünfzehn träumt man von der Traumfrau, von Sex und Abenteuern. Bei Donald ist das nicht anders. Aber er ist krank und seine Uhr tickt. Mit seinem außergewöhnlichen Zeichentalent schafft er sich seine eigene Welt, in der sein muskulöses Alter Ego, ein Superheld, gegen seinen Todfeind kämpfen muss. Donalds Eltern schicken ihn zu einem Psychologen, der ihm mit entwaffnender Offenheit und Ehrlichkeit begegnet und ihn endlich wie einen Erwachsenen behandelt. Langsam kann Donald sich öffnen. Und es kommt noch besser: Er lernt Shelly kennen, neu an der Schule und so hübsch wie rebellisch. Doch wie viel Zeit lässt ihm seine Krankheit, um die Schmetterlinge im Bauch zu genießen, und wie funktioniert das mit der Liebe überhaupt? Donald beweist, dass es nicht wichtig ist, wie man das Leben verlässt, sondern wie man es lebt.
+______
+
+TXT:
+die pianistin aurore steckt in einer krise. nach dem tod ihres vaters ist sie wie gelähmt: sie kann nicht mehr spielen, und die melancholie raubt ihr nicht nur den appetit, sondern auch die lust am leben. alle konzerte sind abgesagt, das klavier verstaubt in der ecke, und ihr bruder paul fürchtet um ihre karriere. erst die zufällige begegnung mit dem elektriker jean reißt aurore aus ihrer depression. obwohl die beiden unterschiedlicher kaum sein könnten, ist es liebe auf den ersten blick. doch jean lebt in einer festen beziehung mit dolorès, und die denkt gar nicht daran, ihren geliebten zu teilen ...|produziert in hd|
+#####
+
+End of Plot
+
+similarity_score:0.0191
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 496
+Time deepcompare: 0.171s
+
+Score:9.5000
+txt_year: 2011
+nfo_year: 2011
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Germany 2011
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

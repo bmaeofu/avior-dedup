@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:08 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+An einem renommierten College im US-Bundesstaat Vermont kommt es eines Tages zu einem rassistischen Vorfall: Ein afroamerikanischer Student findet bösartige Schmähungen an seiner Zimmertür. Während die Dekanin die Sache am liebsten unter den Teppich kehren würde, sorgt die idealistische Kollegin Sarah Daniels dafür, dass die Tat öffentlich gemacht wird. Die Polizei nimmt die Ermittlungen auf und ein Fernsehreporter beginnt, auf dem Campus zu recherchieren. Derweil entbrennt unter den Studenten eine immer erbittertere Diskussion über latenten Rassismus, Political Correctness und die vermeintliche Bevorzugung von ethnischen Minderheiten.
+______
+
+TXT:
+in pointierten und provokanten dialog-gefechten zeigt der film, wie fragil die harmonie zwischen den ethnischen gruppierungen in modernen gesellschaften ist - und dass bereits ein kleiner zwischenfall ausreicht, um alles kollabieren zu lassen.|produziert in hd|
+#####
+
+End of Plot
+
+similarity_score:0.8326
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 317
+Time deepcompare: 0.134s
+
+Score:22.5000
+txt_year: 2009
+nfo_year: 2009
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm United States of America 2009
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:america, of, united states

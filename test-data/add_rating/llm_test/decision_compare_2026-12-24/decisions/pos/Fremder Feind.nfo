@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='utf-8'?>
+<movie>
+  <title>Krieg</title>
+  <originaltitle>Krieg</originaltitle>
+  <ratings>
+    <rating name="imdb" max="10" default="true">
+      <value>6.000000</value>
+      <votes>138</votes>
+    </rating>
+    <rating name="themoviedb" max="10">
+      <value>5.000000</value>
+      <votes>4</votes>
+    </rating>
+  </ratings>
+  <userrating>0</userrating>
+  <top250>0</top250>
+  <outline />
+  <plot>"Fremder Feind" erzählt die Geschichte von Arnold Stein - einem Mann, der alles verloren hat. Arnold lässt sein altes Leben zurück und zieht sich mit seinem Hund in die Einsamkeit einer abgelegenen Berghütte zurück. Doch in der Bergidylle findet Arnold keinen Frieden. Ein Fremder beginnt ihn zu terrorisieren und zum ersten Mal in seinem Leben nimmt Arnold den Kampf auf.</plot>
+  <tagline />
+  <runtime>93</runtime>
+  <thumb aspect="poster" preview="http://image.tmdb.org/t/p/w500/lsKCCltQ63JrpsquXeG72RUfFDK.jpg">http://image.tmdb.org/t/p/original/lsKCCltQ63JrpsquXeG72RUfFDK.jpg</thumb>
+  <fanart>
+    <thumb preview="http://image.tmdb.org/t/p/w780/i8gA1Wz74oAiOROyiUevSSwWoSQ.jpg">http://image.tmdb.org/t/p/original/i8gA1Wz74oAiOROyiUevSSwWoSQ.jpg</thumb>
+  </fanart>
+  <mpaa />
+  <playcount>0</playcount>
+  <lastplayed />
+  <id>tt7217962</id>
+  <uniqueid type="imdb" default="true">tt7217962</uniqueid>
+  <uniqueid type="tmdb">472647</uniqueid>
+  <genre>Thriller</genre>
+  <genre>Drama</genre>
+  <country>Germany</country>
+  <director>Rick Ostermann</director>
+  <premiered>2017-10-17</premiered>
+  <year>2017</year>
+  <status />
+  <code />
+  <aired />
+  <trailer />
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>hevc</codec>
+        <aspect>1.777780</aspect>
+        <width>1280</width>
+        <height>720</height>
+        <durationinseconds>5581</durationinseconds>
+        <stereomode />
+      </video>
+      <audio>
+        <codec>ac3</codec>
+        <language>ger</language>
+        <channels>2</channels>
+      </audio>
+      <subtitle>
+        <language />
+      </subtitle>
+    </streamdetails>
+  </fileinfo>
+  <actor>
+    <name>Ulrich Matthes</name>
+    <role>Arnold</role>
+    <order>1</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BMTMzNjU0NDcxNV5BMl5BanBnXkFtZTYwMzQ3NTEz._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Barbara Auer</name>
+    <role>Karen</role>
+    <order>2</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYjZmNjZkY2MtMzJkYi00ZWJkLTgwOGEtNGY5MDA1YTkzNGM3XkEyXkFqcGdeQXVyNTkyOTA4MjM@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Jördis Triebel</name>
+    <role>Anne</role>
+    <order>3</order>
+    <thumb>https://image.tmdb.org/t/p/original/jpetRzlJix0vpUM1PyhAEgt1R3b.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Thomas Loibl</name>
+    <role>Tierarzt</role>
+    <order>4</order>
+    <thumb>https://m.media-amazon.com/images/M/MV5BYWUwNzk5NzEtM2RlZS00OTAzLTgwYjUtYzQ0ZWYzMzFkMDliXkEyXkFqcGdeQXVyNDkzNTM2ODg@._V1_SX1024_SY1024_.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lili Epply</name>
+    <role>Sandra</role>
+    <order>5</order>
+    <thumb>http://image.tmdb.org/t/p/original/5ApQ7Aq1wQDuTBcxH2Pl2PH1rDz.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Samuel Schneider</name>
+    <role>Chris</role>
+    <order>6</order>
+    <thumb>http://image.tmdb.org/t/p/original/8RTp1K4vMoNLfARV9ClmO60bXTn.jpg</thumb>
+  </actor>
+  <actor>
+    <name>Lucas Reiber</name>
+    <role />
+    <order>7</order>
+    <thumb>https://image.tmdb.org/t/p/original/gHPgfTyCnJVRjTsCNNsnNFsFKS7.jpg</thumb>
+  </actor>
+  <resume>
+    <position>0.000000</position>
+    <total>0.000000</total>
+  </resume>
+  <dateadded>2018-02-22 05:09:09</dateadded>
+  <nfo_updated>2026-12-24</nfo_updated>
+  <nfo_score>15.00</nfo_score>
+  <nfo_score_type>plot</nfo_score_type>
+  <year_diff>0</year_diff>
+  <plot_sim_score_model>gemini-decision-2</plot_sim_score_model>
+  <plot_sim_score>0.9623</plot_sim_score>
+  <plot_sim_score_date>2026-12-24</plot_sim_score_date>
+  <nfostatus>Check nfo file (score=15.00 Threshold 1000.0 plot_sim=0.9623)</nfostatus>
+</movie>

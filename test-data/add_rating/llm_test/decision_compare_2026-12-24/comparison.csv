@@ -1,0 +1,61 @@
+index,kind,is_same_film,base,negative_source,old_llama,decision,abs_diff
+1,pos,1,Für immer daheim,,0.9,0.9764,0.07640000000000002
+1,neg,0,Für immer daheim,Lychen 92,0.0,0.0148,0.0148
+2,pos,1,Die Baumhauskönige - Rivalen wider Willen,,0.8,0.98,0.17999999999999994
+2,neg,0,Die Baumhauskönige - Rivalen wider Willen,Zeit des Aufbruchs,0.0,0.0162,0.0162
+3,pos,1,Alte Bande,,1.0,0.9459,0.05410000000000004
+3,neg,0,Alte Bande,Die wilden Boys,0.0,0.0236,0.0236
+4,pos,1,Lucky Break - Rein oder raus,,0.8,0.9843,0.1842999999999999
+4,neg,0,Lucky Break - Rein oder raus,"Unser Papa, das Genie",0.0,0.0149,0.0149
+5,pos,1,Joch,,0.8,0.9395,0.13949999999999996
+5,neg,0,Joch,Plan A - Was würdest du tun,0.9,0.0269,0.8731
+6,pos,1,Ich habe den englischen König bedient,,0.8,0.9733,0.1733
+6,neg,0,Ich habe den englischen König bedient,Die Wahrheit über unsere Ehe,0.0,0.0172,0.0172
+7,pos,1,Die Pfefferkörner und der Schatz der Tiefsee,,0.8,0.9743,0.1743
+7,neg,0,Die Pfefferkörner und der Schatz der Tiefsee,Hippokrates und ich,0.0,0.0134,0.0134
+8,pos,1,Der Verrat von München,,0.8,0.8339,0.03389999999999993
+8,neg,0,Der Verrat von München,Pater Brown - Er kann's nicht lassen,0.0,0.0141,0.0141
+9,pos,1,Mama macht's möglich,,0.8,0.9799,0.17989999999999995
+9,neg,0,Mama macht's möglich,St. Vincent - Mein himmlischer Nachbar - (St. Vincent),0.0,0.0146,0.0146
+10,pos,1,Die Rückkehr der glorreichen Sieben,,0.8,0.9358,0.13579999999999992
+10,neg,0,Die Rückkehr der glorreichen Sieben,Der Paradschanow-Skandal,0.0,0.0126,0.0126
+11,pos,1,Der Film des Sommers,,0.8,0.9419,0.14189999999999992
+11,neg,0,Der Film des Sommers,Saint Lazare,0.0,0.0374,0.0374
+12,pos,1,Der Feind in Dir - (Spinning into Butter),,0.8,0.8326,0.03259999999999996
+12,neg,0,Der Feind in Dir - (Spinning into Butter),Prof. Wall im Bordell,0.0,0.0192,0.0192
+13,pos,1,Vom Ende der Eiszeit,,0.8,0.7492,0.05080000000000007
+13,neg,0,Vom Ende der Eiszeit,Der zweite Kurzschluss - Die Silvestergeschichte mit - Anke Engelke und Matthias Brandt geht weiter,0.0,0.0233,0.0233
+14,pos,1,Anleitung zum Träumen - (La Science des rêves),,0.8,0.9622,0.1622
+14,neg,0,Anleitung zum Träumen - (La Science des rêves),Laurel & Hardy - Das unfertige Fertighaus,0.0,0.0111,0.0111
+15,pos,1,Angélique - Eine große Liebe in Gefahr,,0.9,0.9533,0.053300000000000014
+15,neg,0,Angélique - Eine große Liebe in Gefahr,Avalon,0.0,0.0159,0.0159
+16,pos,1,Der Löwe von Sparta,,0.9,0.9124,0.012399999999999967
+16,neg,0,Der Löwe von Sparta,Der Anwalt und sein Gast,0.0,0.0153,0.0153
+17,pos,1,Hitlerjunge Salomon,,0.9,0.9753,0.07529999999999992
+17,neg,0,Hitlerjunge Salomon,Der Tod und das Mädchen - Van Leeuwens dritter Fall,0.0,0.0202,0.0202
+18,pos,1,In der Mitte des Flusses,,1.0,0.9755,0.024499999999999966
+18,neg,0,In der Mitte des Flusses,Die Erlösung der Fanny Lye,0.0,0.0192,0.0192
+19,pos,1,Nora Roberts - Ein Haus zum Träumen - (Nora Roberts' Tribute),,0.8,0.9751,0.17509999999999992
+19,neg,0,Nora Roberts - Ein Haus zum Träumen - (Nora Roberts' Tribute),Sprinter - Haltlos in die Nacht,0.0,0.0185,0.0185
+20,pos,1,Der Tiger oder was Frauen lieben,,1.0,0.9795,0.020499999999999963
+20,neg,0,Der Tiger oder was Frauen lieben,Der Clou von Paris,0.0,0.033,0.033
+21,pos,1,Am Ende eines viel zu kurzen Tages,,0.8,0.9625,0.16249999999999998
+21,neg,0,Am Ende eines viel zu kurzen Tages,Ein ganz anderes Leben,0.0,0.0191,0.0191
+22,pos,1,Ibiza - Ein Urlaub mit Folgen,,1.0,0.9785,0.021499999999999964
+22,neg,0,Ibiza - Ein Urlaub mit Folgen,"Maverick - Den Colt am Gürtel, ein Ass im Ärmel",0.0,0.0146,0.0146
+23,pos,1,Fremder Feind,,0.8,0.9623,0.1623
+23,neg,0,Fremder Feind,Eigentlich sollten wir,0.0,0.0155,0.0155
+24,pos,1,Tödliche Diamanten - Ein perfekter Raub,,0.8,0.9588,0.15879999999999994
+24,neg,0,Tödliche Diamanten - Ein perfekter Raub,Die Schneekönigin,0.0,0.0121,0.0121
+25,pos,1,Invisible Sue - Plötzlich unsichtbar,,0.8,0.9664,0.1664
+25,neg,0,Invisible Sue - Plötzlich unsichtbar,Schiffbruch,0.0,0.0141,0.0141
+26,pos,1,Zurück vom River Kwai,,0.8,0.8321,0.032099999999999906
+26,neg,0,Zurück vom River Kwai,Bella Amore - Widerstand zwecklos,0.0,0.0113,0.0113
+27,pos,1,Verratenes Glück,,0.9,0.972,0.07199999999999995
+27,neg,0,Verratenes Glück,Fearless,0.0,0.0184,0.0184
+28,pos,1,"Håkan Nesser Die Schwalbe, die Katze, die Rose und der Tod",,0.8,0.933,0.133
+28,neg,0,"Håkan Nesser Die Schwalbe, die Katze, die Rose und der Tod",Überflieger - Das Geheimnis des großen Juwels,0.0,0.0132,0.0132
+29,pos,1,Zum Kuckuck mit der Liebe,,1.0,0.9173,0.0827
+29,neg,0,Zum Kuckuck mit der Liebe,Das Schloss hinterm Regenbogen,0.0,0.037,0.037
+30,pos,1,Das Mädchen aus dem Regenwald,,0.9,0.9662,0.06619999999999993
+30,neg,0,Das Mädchen aus dem Regenwald,Bekenntnisse eines jungen Zeitgenossen,0.0,0.0157,0.0157

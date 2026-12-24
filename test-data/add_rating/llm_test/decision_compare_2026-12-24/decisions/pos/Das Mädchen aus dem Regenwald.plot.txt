@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:12 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Ein verwildertes, etwa achtjähriges Mädchen gibt den thailändischen Behörden Rätsel auf. Sie wurde in einer Stadt am Rande des Regenwaldes aufgegriffen. Der Polizeipräfekt bittet die renommierte deutsche Kinderpsychologin Dr. Julia Wagner, die in einer internationalen Privatklinik in Bangkok arbeitet, um Hilfe. Rührend nimmt sie sich des Kindes an. Als sich alles zum Guten zu wenden scheint, kommt der Vater des Mädchens ins Spiel: Ist dieser zu Unrecht der Entführung seiner Frau und seines Kindes beschuldigt worden?
+______
+
+TXT:
+psychotherapeutin dr. julia wagner praktiziert an einer internationalen privatklinik in bangkok. dank ihres ausgezeichneten rufes bittet der polizeipräsident von chantaburi sie bei einem kuriosen fall um hilfe. julia soll sich um ein verwildertes achtjähriges mädchen kümmern, das am eingang des regenwaldes gefunden wurde. niemand vermisst das traumatisierte kindd - für dr. wagner die größte herausforderung ihres bisherigen berufslebens.||
+#####
+
+End of Plot
+
+similarity_score:0.9662
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 345
+Time deepcompare: 0.262s
+
+Score:17.5000
+txt_year: 2012
+nfo_year: 2012
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Germany 2012
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:germany

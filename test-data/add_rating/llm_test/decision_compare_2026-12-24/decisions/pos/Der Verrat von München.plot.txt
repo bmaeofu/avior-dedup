@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:07 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+It is 1939. Flamboyant Czech diplomat Jan Masaryk has fled to America to escape his recent past. Germany has invaded Czechoslovakia and Masaryk is now a man with no nation. In America he tries to forget the personal and political betrayal he and his country have suffered but these events shadow his every step. As the Czechoslovak ambassador in London, Masaryk failed to win the support of the British and could not avert the ruination of his country. With the help of Dr. Stein, an emigre German psychiatrist, and the beautiful writer Marcia Davenport, Masaryk tries to overcome his demons and re-live the dramatic events leading to the outbreak of the second world war.
+______
+
+TXT:
+er war ein echter bohemien aus böhmen. doch als tschechoslowakischer botschafter im london des jahres 1938 verzweifelt jan masaryk. hilflos muss er zusehen, wie die mächtigen verbündeten großbritannien und frankreich sein land hitlers expansionsgelüsten opfern. der kampf für das vaterland führt ihn nach einem zusammenbruch in eine nervenklinik, wo ausgerechnet ein deutscher psychiater sich seiner annimmt. nur langsam vertraut sich masaryk, der eigentlich pianist hatte werden wollen, dr. stein an und kann, von ihm ermutigt, in die londoner exilregierung eintreten.|
+#####
+
+End of Plot
+
+similarity_score:0.8339
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 410
+Time deepcompare: 0.274s
+
+Score:14.0000
+txt_year: 2017
+nfo_year: 2017
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: er war ein echter bohemien aus böhmen. doch als tschechoslowakischer botschafter im london des jahres 1938 verzweifelt jan masaryk. hilflos muss er zusehen, wie die mächtigen verbündeten großbritannien und frankreich sein land hitlers expansionsgelüsten opfern. der kampf für das vaterland führt ihn nach einem zusammenbruch in eine nervenklinik, wo ausgerechnet ein deutscher psychiater sich seiner annimmt. nur langsam vertraut sich masaryk, der eigentlich pianist hatte werden wollen, dr. stein an und kann, von ihm ermutigt, in die londoner exilregierung eintreten.
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:czech republic

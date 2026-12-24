@@ -1,0 +1,511 @@
+Datum: 2026-12-24 11:25:05
+ADD RATING MODE - scanning /media/transcoded/decision_compare_2026-12-24
+Run-Konfiguration:
+  Quellverzeichnis: /media/transcoded/decision_compare_2026-12-24
+  Output-Datei: /media/transcoded/decision_compare_2026-12-24/rating_output.txt
+  Log-Datei: /config/add_rating/addrating_165.log
+  rekursiv: True
+  Plot-Vergleich (LLM): True
+  Plot-Vergleichsdaten schreiben: True
+  Rescraping bei Problemen: False
+  NFO neu abrufen (--update-nfo): False
+  Score ausgeben: True
+  Erkannte Metadaten ausgeben: False
+  Änderungsgrund ausgeben: False
+  Bewertungen entfernen: False
+  Verwaiste Metadaten entfernen: False
+  Alle NFOs als OK markieren: False
+  nfostatus zurücksetzen: False
+  Suche ohne Jahr (--yearless-fallback): False
+  Alte Mehrjahres-Suche (--multilevel-query): False
+  max_days: 0
+  max_days_plot: 0
+  low-score-threshold: 1000.0
+  year-diff-threshold: 3
+  plot_min_words: 10
+  llm_candidate_min_score: 0.1
+  max_tokens_deep: 100
+  movie_nfo_lib: v1.2.6
+  LLM-Modelle: ollama_instance=gemini-decision-2, fallback_ollama_instance=gemini-decision-1
+"/media/transcoded/decision_compare_2026-12-24/pos/Für immer daheim" score low: 11.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.274s
+/media/transcoded/decision_compare_2026-12-24/pos/Für immer daheim - final score: 19.5000 (wahrscheinlich)
+LLM plot comparison updated score: 19.50 (plot_sim=0.9764402699414114)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.274s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Für immer daheim.nfo - Check nfo file (score=19.50 Threshold 1000.0 plot_sim=0.9764)
+"/media/transcoded/decision_compare_2026-12-24/pos/Die Baumhauskönige - Rivalen wider Willen" score low: 7.0000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.300s
+/media/transcoded/decision_compare_2026-12-24/pos/Die Baumhauskönige - Rivalen wider Willen - final score: 15.0000 (wahrscheinlich)
+LLM plot comparison updated score: 15.00 (plot_sim=0.9799792169113989)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.300s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Die Baumhauskönige - Rivalen wider Willen.nfo - Check nfo file (score=15.00 Threshold 1000.0 plot_sim=0.9800)
+"/media/transcoded/decision_compare_2026-12-24/pos/Alte Bande" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.292s
+/media/transcoded/decision_compare_2026-12-24/pos/Alte Bande - final score: 17.5000 (wahrscheinlich)
+LLM plot comparison updated score: 17.50 (plot_sim=0.9458671354519085)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.292s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Alte Bande.nfo - Check nfo file (score=17.50 Threshold 1000.0 plot_sim=0.9459)
+"/media/transcoded/decision_compare_2026-12-24/pos/Lucky Break - Rein oder raus" score low: 5.0000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.316s
+/media/transcoded/decision_compare_2026-12-24/pos/Lucky Break - Rein oder raus - final score: 13.0000 (unsicher)
+LLM plot comparison updated score: 13.00 (plot_sim=0.9842662068404664)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.316s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Lucky Break - Rein oder raus.nfo - Check nfo file (score=13.00 Threshold 1000.0 plot_sim=0.9843)
+"/media/transcoded/decision_compare_2026-12-24/pos/Joch" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.169s
+/media/transcoded/decision_compare_2026-12-24/pos/Joch - final score: 17.5000 (wahrscheinlich)
+LLM plot comparison updated score: 17.50 (plot_sim=0.9394827534909884)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.169s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Joch.nfo - Check nfo file (score=17.50 Threshold 1000.0 plot_sim=0.9395)
+"/media/transcoded/decision_compare_2026-12-24/pos/Ich habe den englischen König bedient" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.185s
+/media/transcoded/decision_compare_2026-12-24/pos/Ich habe den englischen König bedient - final score: 17.5000 (wahrscheinlich)
+LLM plot comparison updated score: 17.50 (plot_sim=0.9732747725724689)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.185s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Ich habe den englischen König bedient.nfo - Check nfo file (score=17.50 Threshold 1000.0 plot_sim=0.9733)
+"/media/transcoded/decision_compare_2026-12-24/pos/Die Pfefferkörner und der Schatz der Tiefsee" score low: 12.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.157s
+/media/transcoded/decision_compare_2026-12-24/pos/Die Pfefferkörner und der Schatz der Tiefsee - final score: 20.5000 (sehr sicher)
+LLM plot comparison updated score: 20.50 (plot_sim=0.974301456424986)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.157s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Die Pfefferkörner und der Schatz der Tiefsee.nfo - Check nfo file (score=20.50 Threshold 1000.0 plot_sim=0.9743)
+"/media/transcoded/decision_compare_2026-12-24/pos/Der Verrat von München" score low: 7.0000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.274s
+/media/transcoded/decision_compare_2026-12-24/pos/Der Verrat von München - final score: 14.0000 (wahrscheinlich)
+LLM plot comparison updated score: 14.00 (plot_sim=0.8339240430308827)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.274s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Der Verrat von München.nfo - Check nfo file (score=14.00 Threshold 1000.0 plot_sim=0.8339)
+"/media/transcoded/decision_compare_2026-12-24/pos/Mama macht's möglich" score low: 9.4615 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.273s
+/media/transcoded/decision_compare_2026-12-24/pos/Mama macht's möglich - final score: 17.4615 (wahrscheinlich)
+LLM plot comparison updated score: 17.46 (plot_sim=0.9799275446361637)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.273s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Mama macht's möglich.nfo - Check nfo file (score=17.46 Threshold 1000.0 plot_sim=0.9799)
+"/media/transcoded/decision_compare_2026-12-24/pos/Die Rückkehr der glorreichen Sieben" score low: 12.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.130s
+/media/transcoded/decision_compare_2026-12-24/pos/Die Rückkehr der glorreichen Sieben - final score: 20.5000 (sehr sicher)
+LLM plot comparison updated score: 20.50 (plot_sim=0.935779199976445)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.130s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Die Rückkehr der glorreichen Sieben.nfo - Check nfo file (score=20.50 Threshold 1000.0 plot_sim=0.9358)
+"/media/transcoded/decision_compare_2026-12-24/pos/Der Film des Sommers" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.146s
+/media/transcoded/decision_compare_2026-12-24/pos/Der Film des Sommers - final score: 17.5000 (wahrscheinlich)
+LLM plot comparison updated score: 17.50 (plot_sim=0.9419297822115984)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.146s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Der Film des Sommers.nfo - Check nfo file (score=17.50 Threshold 1000.0 plot_sim=0.9419)
+"/media/transcoded/decision_compare_2026-12-24/pos/Der Feind in Dir - (Spinning into Butter)" score low: 15.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.134s
+/media/transcoded/decision_compare_2026-12-24/pos/Der Feind in Dir - (Spinning into Butter) - final score: 22.5000 (sehr sicher)
+LLM plot comparison updated score: 22.50 (plot_sim=0.8325852268309386)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.134s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Der Feind in Dir - (Spinning into Butter).nfo - Check nfo file (score=22.50 Threshold 1000.0 plot_sim=0.8326)
+"/media/transcoded/decision_compare_2026-12-24/pos/Vom Ende der Eiszeit" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.133s
+/media/transcoded/decision_compare_2026-12-24/pos/Vom Ende der Eiszeit - final score: 15.5000 (wahrscheinlich)
+LLM plot comparison updated score: 15.50 (plot_sim=0.7492291623280779)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.133s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Vom Ende der Eiszeit.nfo - Check nfo file (score=15.50 Threshold 1000.0 plot_sim=0.7492)
+"/media/transcoded/decision_compare_2026-12-24/pos/Anleitung zum Träumen - (La Science des rêves)" score low: 5.0000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.156s
+/media/transcoded/decision_compare_2026-12-24/pos/Anleitung zum Träumen - (La Science des rêves) - final score: 13.0000 (unsicher)
+LLM plot comparison updated score: 13.00 (plot_sim=0.9622047293709576)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.156s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Anleitung zum Träumen - (La Science des rêves).nfo - Check nfo file (score=13.00 Threshold 1000.0 plot_sim=0.9622)
+"/media/transcoded/decision_compare_2026-12-24/pos/Angélique - Eine große Liebe in Gefahr" score low: 11.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.306s
+/media/transcoded/decision_compare_2026-12-24/pos/Angélique - Eine große Liebe in Gefahr - final score: 19.5000 (wahrscheinlich)
+LLM plot comparison updated score: 19.50 (plot_sim=0.9532684962914433)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.306s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Angélique - Eine große Liebe in Gefahr.nfo - Check nfo file (score=19.50 Threshold 1000.0 plot_sim=0.9533)
+"/media/transcoded/decision_compare_2026-12-24/pos/Der Löwe von Sparta" score low: 17.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.123s
+/media/transcoded/decision_compare_2026-12-24/pos/Der Löwe von Sparta - final score: 25.5000 (sehr sicher)
+LLM plot comparison updated score: 25.50 (plot_sim=0.9124433201760207)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.123s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Der Löwe von Sparta.nfo - Check nfo file (score=25.50 Threshold 1000.0 plot_sim=0.9124)
+"/media/transcoded/decision_compare_2026-12-24/pos/Hitlerjunge Salomon" score low: 4.0000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.277s
+/media/transcoded/decision_compare_2026-12-24/pos/Hitlerjunge Salomon - final score: 12.0000 (unsicher)
+LLM plot comparison updated score: 12.00 (plot_sim=0.9753055491457243)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.277s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Hitlerjunge Salomon.nfo - Check nfo file (score=12.00 Threshold 1000.0 plot_sim=0.9753)
+"/media/transcoded/decision_compare_2026-12-24/pos/In der Mitte des Flusses" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.149s
+/media/transcoded/decision_compare_2026-12-24/pos/In der Mitte des Flusses - final score: 17.5000 (wahrscheinlich)
+LLM plot comparison updated score: 17.50 (plot_sim=0.9754648634113067)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.149s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/In der Mitte des Flusses.nfo - Check nfo file (score=17.50 Threshold 1000.0 plot_sim=0.9755)
+"/media/transcoded/decision_compare_2026-12-24/pos/Nora Roberts - Ein Haus zum Träumen - (Nora Roberts' Tribute)" score low: 7.0000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.323s
+/media/transcoded/decision_compare_2026-12-24/pos/Nora Roberts - Ein Haus zum Träumen - (Nora Roberts' Tribute) - final score: 15.0000 (wahrscheinlich)
+LLM plot comparison updated score: 15.00 (plot_sim=0.9750865441407779)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.323s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Nora Roberts - Ein Haus zum Träumen - (Nora Roberts' Tribute).nfo - Check nfo file (score=15.00 Threshold 1000.0 plot_sim=0.9751)
+"/media/transcoded/decision_compare_2026-12-24/pos/Der Tiger oder was Frauen lieben" score low: 5.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.214s
+/media/transcoded/decision_compare_2026-12-24/pos/Der Tiger oder was Frauen lieben - final score: 13.5000 (unsicher)
+LLM plot comparison updated score: 13.50 (plot_sim=0.9795286249984316)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.214s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Der Tiger oder was Frauen lieben.nfo - Check nfo file (score=13.50 Threshold 1000.0 plot_sim=0.9795)
+"/media/transcoded/decision_compare_2026-12-24/pos/Am Ende eines viel zu kurzen Tages" score low: 10.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.294s
+/media/transcoded/decision_compare_2026-12-24/pos/Am Ende eines viel zu kurzen Tages - final score: 18.5000 (wahrscheinlich)
+LLM plot comparison updated score: 18.50 (plot_sim=0.9624515858101087)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.294s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Am Ende eines viel zu kurzen Tages.nfo - Check nfo file (score=18.50 Threshold 1000.0 plot_sim=0.9625)
+"/media/transcoded/decision_compare_2026-12-24/pos/Ibiza - Ein Urlaub mit Folgen" score low: 12.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.134s
+/media/transcoded/decision_compare_2026-12-24/pos/Ibiza - Ein Urlaub mit Folgen - final score: 20.5000 (sehr sicher)
+LLM plot comparison updated score: 20.50 (plot_sim=0.9785386606111964)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.134s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Ibiza - Ein Urlaub mit Folgen.nfo - Check nfo file (score=20.50 Threshold 1000.0 plot_sim=0.9785)
+"/media/transcoded/decision_compare_2026-12-24/pos/Fremder Feind" score low: 7.0000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.143s
+/media/transcoded/decision_compare_2026-12-24/pos/Fremder Feind - final score: 15.0000 (wahrscheinlich)
+LLM plot comparison updated score: 15.00 (plot_sim=0.9622652406616284)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.143s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Fremder Feind.nfo - Check nfo file (score=15.00 Threshold 1000.0 plot_sim=0.9623)
+"/media/transcoded/decision_compare_2026-12-24/pos/Tödliche Diamanten - Ein perfekter Raub" score low: 7.0000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.276s
+/media/transcoded/decision_compare_2026-12-24/pos/Tödliche Diamanten - Ein perfekter Raub - final score: 15.0000 (wahrscheinlich)
+LLM plot comparison updated score: 15.00 (plot_sim=0.9588246798841472)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.276s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Tödliche Diamanten - Ein perfekter Raub.nfo - Check nfo file (score=15.00 Threshold 1000.0 plot_sim=0.9588)
+"/media/transcoded/decision_compare_2026-12-24/pos/Invisible Sue - Plötzlich unsichtbar" score low: 6.0000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.190s
+/media/transcoded/decision_compare_2026-12-24/pos/Invisible Sue - Plötzlich unsichtbar - final score: 14.0000 (wahrscheinlich)
+LLM plot comparison updated score: 14.00 (plot_sim=0.9663574521339365)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.190s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Invisible Sue - Plötzlich unsichtbar.nfo - Check nfo file (score=14.00 Threshold 1000.0 plot_sim=0.9664)
+"/media/transcoded/decision_compare_2026-12-24/pos/Zurück vom River Kwai" score low: 8.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.151s
+/media/transcoded/decision_compare_2026-12-24/pos/Zurück vom River Kwai - final score: 15.5000 (wahrscheinlich)
+LLM plot comparison updated score: 15.50 (plot_sim=0.8321487589922284)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.151s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Zurück vom River Kwai.nfo - Check nfo file (score=15.50 Threshold 1000.0 plot_sim=0.8321)
+"/media/transcoded/decision_compare_2026-12-24/pos/Verratenes Glück" score low: 5.0000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.151s
+/media/transcoded/decision_compare_2026-12-24/pos/Verratenes Glück - final score: 13.0000 (unsicher)
+LLM plot comparison updated score: 13.00 (plot_sim=0.9719894657718013)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.151s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Verratenes Glück.nfo - Check nfo file (score=13.00 Threshold 1000.0 plot_sim=0.9720)
+"/media/transcoded/decision_compare_2026-12-24/pos/Håkan Nesser Die Schwalbe, die Katze, die Rose und der Tod" score low: 9.3393 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.282s
+/media/transcoded/decision_compare_2026-12-24/pos/Håkan Nesser Die Schwalbe, die Katze, die Rose und der Tod - final score: 17.3393 (wahrscheinlich)
+LLM plot comparison updated score: 17.34 (plot_sim=0.9329963205867243)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.282s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Håkan Nesser Die Schwalbe, die Katze, die Rose und der Tod.nfo - Check nfo file (score=17.34 Threshold 1000.0 plot_sim=0.9330)
+"/media/transcoded/decision_compare_2026-12-24/pos/Zum Kuckuck mit der Liebe" score low: 11.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.229s
+/media/transcoded/decision_compare_2026-12-24/pos/Zum Kuckuck mit der Liebe - final score: 19.5000 (wahrscheinlich)
+LLM plot comparison updated score: 19.50 (plot_sim=0.9173363544755491)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.229s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Zum Kuckuck mit der Liebe.nfo - Check nfo file (score=19.50 Threshold 1000.0 plot_sim=0.9173)
+"/media/transcoded/decision_compare_2026-12-24/pos/Das Mädchen aus dem Regenwald" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.262s
+/media/transcoded/decision_compare_2026-12-24/pos/Das Mädchen aus dem Regenwald - final score: 17.5000 (wahrscheinlich)
+LLM plot comparison updated score: 17.50 (plot_sim=0.96616849466637)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.262s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/pos/Das Mädchen aus dem Regenwald.nfo - Check nfo file (score=17.50 Threshold 1000.0 plot_sim=0.9662)
+"/media/transcoded/decision_compare_2026-12-24/neg/Für immer daheim" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.180s
+/media/transcoded/decision_compare_2026-12-24/neg/Für immer daheim - final score: 9.5000 (unsicher)
+LLM plot comparison updated score: 9.50 (plot_sim=0.01482340712515511)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.180s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Für immer daheim.nfo - Check nfo file (score=9.50 Threshold 1000.0 plot_sim=0.0148)
+"/media/transcoded/decision_compare_2026-12-24/neg/Die Baumhauskönige - Rivalen wider Willen" score low: 5.0000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.393s
+/media/transcoded/decision_compare_2026-12-24/neg/Die Baumhauskönige - Rivalen wider Willen - final score: 5.0000 (kein Match)
+LLM plot comparison updated score: 5.00 (plot_sim=0.016193627163051953)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.393s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Die Baumhauskönige - Rivalen wider Willen.nfo - Check nfo file (score=5.00 Threshold 1000.0 plot_sim=0.0162)
+"/media/transcoded/decision_compare_2026-12-24/neg/Alte Bande" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.282s
+/media/transcoded/decision_compare_2026-12-24/neg/Alte Bande - final score: 9.5000 (unsicher)
+LLM plot comparison updated score: 9.50 (plot_sim=0.023595161832683027)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.282s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Alte Bande.nfo - Check nfo file (score=9.50 Threshold 1000.0 plot_sim=0.0236)
+"/media/transcoded/decision_compare_2026-12-24/neg/Lucky Break - Rein oder raus" score low: 4.0000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.136s
+/media/transcoded/decision_compare_2026-12-24/neg/Lucky Break - Rein oder raus - final score: 4.0000 (kein Match)
+LLM plot comparison updated score: 4.00 (plot_sim=0.014868851661849812)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.136s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Lucky Break - Rein oder raus.nfo - Check nfo file (score=4.00 Threshold 1000.0 plot_sim=0.0149)
+"/media/transcoded/decision_compare_2026-12-24/neg/Joch" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.132s
+/media/transcoded/decision_compare_2026-12-24/neg/Joch - final score: 9.5000 (unsicher)
+LLM plot comparison updated score: 9.50 (plot_sim=0.026925395797068877)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.132s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Joch.nfo - Check nfo file (score=9.50 Threshold 1000.0 plot_sim=0.0269)
+"/media/transcoded/decision_compare_2026-12-24/neg/Ich habe den englischen König bedient" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.154s
+/media/transcoded/decision_compare_2026-12-24/neg/Ich habe den englischen König bedient - final score: 9.5000 (unsicher)
+LLM plot comparison updated score: 9.50 (plot_sim=0.017233308634974544)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.154s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Ich habe den englischen König bedient.nfo - Check nfo file (score=9.50 Threshold 1000.0 plot_sim=0.0172)
+"/media/transcoded/decision_compare_2026-12-24/neg/Die Pfefferkörner und der Schatz der Tiefsee" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.310s
+/media/transcoded/decision_compare_2026-12-24/neg/Die Pfefferkörner und der Schatz der Tiefsee - final score: 9.5000 (unsicher)
+LLM plot comparison updated score: 9.50 (plot_sim=0.013380276730373326)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.310s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Die Pfefferkörner und der Schatz der Tiefsee.nfo - Check nfo file (score=9.50 Threshold 1000.0 plot_sim=0.0134)
+"/media/transcoded/decision_compare_2026-12-24/neg/Der Verrat von München" score low: 4.0000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.326s
+/media/transcoded/decision_compare_2026-12-24/neg/Der Verrat von München - final score: 4.0000 (kein Match)
+LLM plot comparison updated score: 4.00 (plot_sim=0.01409720085867198)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.326s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Der Verrat von München.nfo - Check nfo file (score=4.00 Threshold 1000.0 plot_sim=0.0141)
+"/media/transcoded/decision_compare_2026-12-24/neg/Mama macht's möglich" score low: 9.4615 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.261s
+/media/transcoded/decision_compare_2026-12-24/neg/Mama macht's möglich - final score: 9.4615 (unsicher)
+LLM plot comparison updated score: 9.46 (plot_sim=0.014608252551905216)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.261s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Mama macht's möglich.nfo - Check nfo file (score=9.46 Threshold 1000.0 plot_sim=0.0146)
+"/media/transcoded/decision_compare_2026-12-24/neg/Die Rückkehr der glorreichen Sieben" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.144s
+/media/transcoded/decision_compare_2026-12-24/neg/Die Rückkehr der glorreichen Sieben - final score: 9.5000 (unsicher)
+LLM plot comparison updated score: 9.50 (plot_sim=0.012572276611420751)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.144s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Die Rückkehr der glorreichen Sieben.nfo - Check nfo file (score=9.50 Threshold 1000.0 plot_sim=0.0126)
+"/media/transcoded/decision_compare_2026-12-24/neg/Der Film des Sommers" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.167s
+/media/transcoded/decision_compare_2026-12-24/neg/Der Film des Sommers - final score: 9.5000 (unsicher)
+LLM plot comparison updated score: 9.50 (plot_sim=0.037398098493806306)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.167s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Der Film des Sommers.nfo - Check nfo file (score=9.50 Threshold 1000.0 plot_sim=0.0374)
+"/media/transcoded/decision_compare_2026-12-24/neg/Der Feind in Dir - (Spinning into Butter)" score low: 15.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.263s
+/media/transcoded/decision_compare_2026-12-24/neg/Der Feind in Dir - (Spinning into Butter) - final score: 15.5000 (wahrscheinlich)
+LLM plot comparison updated score: 15.50 (plot_sim=0.019177202367521247)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.263s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Der Feind in Dir - (Spinning into Butter).nfo - Check nfo file (score=15.50 Threshold 1000.0 plot_sim=0.0192)
+"/media/transcoded/decision_compare_2026-12-24/neg/Vom Ende der Eiszeit" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.339s
+/media/transcoded/decision_compare_2026-12-24/neg/Vom Ende der Eiszeit - final score: 9.5000 (unsicher)
+LLM plot comparison updated score: 9.50 (plot_sim=0.023336201882828644)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.339s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Vom Ende der Eiszeit.nfo - Check nfo file (score=9.50 Threshold 1000.0 plot_sim=0.0233)
+"/media/transcoded/decision_compare_2026-12-24/neg/Anleitung zum Träumen - (La Science des rêves)" score low: 5.0000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.141s
+/media/transcoded/decision_compare_2026-12-24/neg/Anleitung zum Träumen - (La Science des rêves) - final score: 5.0000 (kein Match)
+LLM plot comparison updated score: 5.00 (plot_sim=0.011127308008850941)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.141s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Anleitung zum Träumen - (La Science des rêves).nfo - Check nfo file (score=5.00 Threshold 1000.0 plot_sim=0.0111)
+"/media/transcoded/decision_compare_2026-12-24/neg/Angélique - Eine große Liebe in Gefahr" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.261s
+/media/transcoded/decision_compare_2026-12-24/neg/Angélique - Eine große Liebe in Gefahr - final score: 9.5000 (unsicher)
+LLM plot comparison updated score: 9.50 (plot_sim=0.015852527595874414)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.261s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Angélique - Eine große Liebe in Gefahr.nfo - Check nfo file (score=9.50 Threshold 1000.0 plot_sim=0.0159)
+"/media/transcoded/decision_compare_2026-12-24/neg/Der Löwe von Sparta" score low: 15.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.129s
+/media/transcoded/decision_compare_2026-12-24/neg/Der Löwe von Sparta - final score: 15.5000 (wahrscheinlich)
+LLM plot comparison updated score: 15.50 (plot_sim=0.015316820824049865)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.129s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Der Löwe von Sparta.nfo - Check nfo file (score=15.50 Threshold 1000.0 plot_sim=0.0153)
+"/media/transcoded/decision_compare_2026-12-24/neg/Hitlerjunge Salomon" score low: 3.0000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.139s
+/media/transcoded/decision_compare_2026-12-24/neg/Hitlerjunge Salomon - final score: 3.0000 (kein Match)
+LLM plot comparison updated score: 3.00 (plot_sim=0.020172945246196835)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.139s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Hitlerjunge Salomon.nfo - Check nfo file (score=3.00 Threshold 1000.0 plot_sim=0.0202)
+"/media/transcoded/decision_compare_2026-12-24/neg/In der Mitte des Flusses" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.132s
+/media/transcoded/decision_compare_2026-12-24/neg/In der Mitte des Flusses - final score: 9.5000 (unsicher)
+LLM plot comparison updated score: 9.50 (plot_sim=0.019198849655551867)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.132s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/In der Mitte des Flusses.nfo - Check nfo file (score=9.50 Threshold 1000.0 plot_sim=0.0192)
+"/media/transcoded/decision_compare_2026-12-24/neg/Nora Roberts - Ein Haus zum Träumen - (Nora Roberts' Tribute)" score low: 4.0000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.140s
+/media/transcoded/decision_compare_2026-12-24/neg/Nora Roberts - Ein Haus zum Träumen - (Nora Roberts' Tribute) - final score: 4.0000 (kein Match)
+LLM plot comparison updated score: 4.00 (plot_sim=0.01847057980584779)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.140s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Nora Roberts - Ein Haus zum Träumen - (Nora Roberts' Tribute).nfo - Check nfo file (score=4.00 Threshold 1000.0 plot_sim=0.0185)
+"/media/transcoded/decision_compare_2026-12-24/neg/Der Tiger oder was Frauen lieben" score low: 4.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.123s
+/media/transcoded/decision_compare_2026-12-24/neg/Der Tiger oder was Frauen lieben - final score: 4.5000 (kein Match)
+LLM plot comparison updated score: 4.50 (plot_sim=0.033017463927289506)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.123s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Der Tiger oder was Frauen lieben.nfo - Check nfo file (score=4.50 Threshold 1000.0 plot_sim=0.0330)
+"/media/transcoded/decision_compare_2026-12-24/neg/Am Ende eines viel zu kurzen Tages" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.171s
+/media/transcoded/decision_compare_2026-12-24/neg/Am Ende eines viel zu kurzen Tages - final score: 9.5000 (unsicher)
+LLM plot comparison updated score: 9.50 (plot_sim=0.019142972903864446)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.171s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Am Ende eines viel zu kurzen Tages.nfo - Check nfo file (score=9.50 Threshold 1000.0 plot_sim=0.0191)
+"/media/transcoded/decision_compare_2026-12-24/neg/Ibiza - Ein Urlaub mit Folgen" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.271s
+/media/transcoded/decision_compare_2026-12-24/neg/Ibiza - Ein Urlaub mit Folgen - final score: 9.5000 (unsicher)
+LLM plot comparison updated score: 9.50 (plot_sim=0.014626411917583232)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.271s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Ibiza - Ein Urlaub mit Folgen.nfo - Check nfo file (score=9.50 Threshold 1000.0 plot_sim=0.0146)
+"/media/transcoded/decision_compare_2026-12-24/neg/Fremder Feind" score low: 4.0000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.139s
+/media/transcoded/decision_compare_2026-12-24/neg/Fremder Feind - final score: 4.0000 (kein Match)
+LLM plot comparison updated score: 4.00 (plot_sim=0.01552305339842368)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.139s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Fremder Feind.nfo - Check nfo file (score=4.00 Threshold 1000.0 plot_sim=0.0155)
+"/media/transcoded/decision_compare_2026-12-24/neg/Tödliche Diamanten - Ein perfekter Raub" score low: 5.0000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.190s
+/media/transcoded/decision_compare_2026-12-24/neg/Tödliche Diamanten - Ein perfekter Raub - final score: 5.0000 (kein Match)
+LLM plot comparison updated score: 5.00 (plot_sim=0.01209755910392466)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.190s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Tödliche Diamanten - Ein perfekter Raub.nfo - Check nfo file (score=5.00 Threshold 1000.0 plot_sim=0.0121)
+"/media/transcoded/decision_compare_2026-12-24/neg/Invisible Sue - Plötzlich unsichtbar" score low: 4.0000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.325s
+/media/transcoded/decision_compare_2026-12-24/neg/Invisible Sue - Plötzlich unsichtbar - final score: 4.0000 (kein Match)
+LLM plot comparison updated score: 4.00 (plot_sim=0.014052414671870562)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.325s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Invisible Sue - Plötzlich unsichtbar.nfo - Check nfo file (score=4.00 Threshold 1000.0 plot_sim=0.0141)
+"/media/transcoded/decision_compare_2026-12-24/neg/Zurück vom River Kwai" score low: 8.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.313s
+/media/transcoded/decision_compare_2026-12-24/neg/Zurück vom River Kwai - final score: 8.5000 (kein Match)
+LLM plot comparison updated score: 8.50 (plot_sim=0.011265106552780896)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.313s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Zurück vom River Kwai.nfo - Check nfo file (score=8.50 Threshold 1000.0 plot_sim=0.0113)
+"/media/transcoded/decision_compare_2026-12-24/neg/Verratenes Glück" score low: 4.0000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.407s
+/media/transcoded/decision_compare_2026-12-24/neg/Verratenes Glück - final score: 4.0000 (kein Match)
+LLM plot comparison updated score: 4.00 (plot_sim=0.018434549322970867)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.407s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Verratenes Glück.nfo - Check nfo file (score=4.00 Threshold 1000.0 plot_sim=0.0184)
+"/media/transcoded/decision_compare_2026-12-24/neg/Håkan Nesser Die Schwalbe, die Katze, die Rose und der Tod" score low: 8.3393 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.272s
+/media/transcoded/decision_compare_2026-12-24/neg/Håkan Nesser Die Schwalbe, die Katze, die Rose und der Tod - final score: 8.3393 (kein Match)
+LLM plot comparison updated score: 8.34 (plot_sim=0.013187950903886296)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.272s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Håkan Nesser Die Schwalbe, die Katze, die Rose und der Tod.nfo - Check nfo file (score=8.34 Threshold 1000.0 plot_sim=0.0132)
+"/media/transcoded/decision_compare_2026-12-24/neg/Zum Kuckuck mit der Liebe" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.156s
+/media/transcoded/decision_compare_2026-12-24/neg/Zum Kuckuck mit der Liebe - final score: 9.5000 (unsicher)
+LLM plot comparison updated score: 9.50 (plot_sim=0.037044987334448116)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.156s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Zum Kuckuck mit der Liebe.nfo - Check nfo file (score=9.50 Threshold 1000.0 plot_sim=0.0370)
+"/media/transcoded/decision_compare_2026-12-24/neg/Das Mädchen aus dem Regenwald" score low: 9.5000 starting plot similarity comparison...
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.215s
+/media/transcoded/decision_compare_2026-12-24/neg/Das Mädchen aus dem Regenwald - final score: 9.5000 (unsicher)
+LLM plot comparison updated score: 9.50 (plot_sim=0.015722512139370298)
+LLM instance used: ollama_instance url=https://generativelanguage.googleapis.com/v1beta
+LLM plot comparison time: 0.215s
+NFOSTATUS: /media/transcoded/decision_compare_2026-12-24/neg/Das Mädchen aus dem Regenwald.nfo - Check nfo file (score=9.50 Threshold 1000.0 plot_sim=0.0157)
+
+Processed 60 .nfo files

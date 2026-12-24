@@ -1,0 +1,242 @@
+[
+  {
+    "index": 1,
+    "base": "Für immer daheim",
+    "negative_source": "Lychen 92",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 652\nTime deepcompare: 6.798s\n",
+    "elapsed": 6.8
+  },
+  {
+    "index": 2,
+    "base": "Die Baumhauskönige - Rivalen wider Willen",
+    "negative_source": "Zeit des Aufbruchs",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 762\nTime deepcompare: 0.325s\n",
+    "elapsed": 0.33
+  },
+  {
+    "index": 3,
+    "base": "Alte Bande",
+    "negative_source": "Die wilden Boys",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 713\nTime deepcompare: 0.327s\n",
+    "elapsed": 0.33
+  },
+  {
+    "index": 4,
+    "base": "Lucky Break - Rein oder raus",
+    "negative_source": "Unser Papa, das Genie",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 696\nTime deepcompare: 0.303s\n",
+    "elapsed": 0.3
+  },
+  {
+    "index": 5,
+    "base": "Joch",
+    "negative_source": "Plan A - Was würdest du tun",
+    "llama_score": 0.9,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 602\nTime deepcompare: 0.259s\n",
+    "elapsed": 0.26
+  },
+  {
+    "index": 6,
+    "base": "Ich habe den englischen König bedient",
+    "negative_source": "Die Wahrheit über unsere Ehe",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 555\nTime deepcompare: 0.255s\n",
+    "elapsed": 0.25
+  },
+  {
+    "index": 7,
+    "base": "Die Pfefferkörner und der Schatz der Tiefsee",
+    "negative_source": "Hippokrates und ich",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 676\nTime deepcompare: 0.308s\n",
+    "elapsed": 0.31
+  },
+  {
+    "index": 8,
+    "base": "Der Verrat von München",
+    "negative_source": "Pater Brown - Er kann's nicht lassen",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 725\nTime deepcompare: 0.321s\n",
+    "elapsed": 0.32
+  },
+  {
+    "index": 9,
+    "base": "Mama macht's möglich",
+    "negative_source": "St. Vincent - Mein himmlischer Nachbar - (St. Vincent)",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 690\nTime deepcompare: 0.301s\n",
+    "elapsed": 0.3
+  },
+  {
+    "index": 10,
+    "base": "Die Rückkehr der glorreichen Sieben",
+    "negative_source": "Der Paradschanow-Skandal",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 642\nTime deepcompare: 0.284s\n",
+    "elapsed": 0.28
+  },
+  {
+    "index": 11,
+    "base": "Der Film des Sommers",
+    "negative_source": "Saint Lazare",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 533\nTime deepcompare: 0.245s\n",
+    "elapsed": 0.24
+  },
+  {
+    "index": 12,
+    "base": "Der Feind in Dir - (Spinning into Butter)",
+    "negative_source": "Prof. Wall im Bordell",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 719\nTime deepcompare: 0.321s\n",
+    "elapsed": 0.32
+  },
+  {
+    "index": 13,
+    "base": "Vom Ende der Eiszeit",
+    "negative_source": "Der zweite Kurzschluss - Die Silvestergeschichte mit - Anke Engelke und Matthias Brandt geht weiter",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 641\nTime deepcompare: 0.286s\n",
+    "elapsed": 0.29
+  },
+  {
+    "index": 14,
+    "base": "Anleitung zum Träumen - (La Science des rêves)",
+    "negative_source": "Laurel & Hardy - Das unfertige Fertighaus",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 497\nTime deepcompare: 0.222s\n",
+    "elapsed": 0.22
+  },
+  {
+    "index": 15,
+    "base": "Angélique - Eine große Liebe in Gefahr",
+    "negative_source": "Avalon",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 743\nTime deepcompare: 0.321s\n",
+    "elapsed": 0.32
+  },
+  {
+    "index": 16,
+    "base": "Der Löwe von Sparta",
+    "negative_source": "Der Anwalt und sein Gast",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 667\nTime deepcompare: 0.301s\n",
+    "elapsed": 0.3
+  },
+  {
+    "index": 17,
+    "base": "Hitlerjunge Salomon",
+    "negative_source": "Der Tod und das Mädchen - Van Leeuwens dritter Fall",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 607\nTime deepcompare: 0.270s\n",
+    "elapsed": 0.27
+  },
+  {
+    "index": 18,
+    "base": "In der Mitte des Flusses",
+    "negative_source": "Die Erlösung der Fanny Lye",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 629\nTime deepcompare: 0.273s\n",
+    "elapsed": 0.27
+  },
+  {
+    "index": 19,
+    "base": "Nora Roberts - Ein Haus zum Träumen - (Nora Roberts' Tribute)",
+    "negative_source": "Sprinter - Haltlos in die Nacht",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 686\nTime deepcompare: 0.300s\n",
+    "elapsed": 0.3
+  },
+  {
+    "index": 20,
+    "base": "Der Tiger oder was Frauen lieben",
+    "negative_source": "Der Clou von Paris",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 635\nTime deepcompare: 0.282s\n",
+    "elapsed": 0.28
+  },
+  {
+    "index": 21,
+    "base": "Am Ende eines viel zu kurzen Tages",
+    "negative_source": "Ein ganz anderes Leben",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 822\nTime deepcompare: 0.359s\n",
+    "elapsed": 0.36
+  },
+  {
+    "index": 22,
+    "base": "Ibiza - Ein Urlaub mit Folgen",
+    "negative_source": "Maverick - Den Colt am Gürtel, ein Ass im Ärmel",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 692\nTime deepcompare: 0.333s\n",
+    "elapsed": 0.33
+  },
+  {
+    "index": 23,
+    "base": "Fremder Feind",
+    "negative_source": "Eigentlich sollten wir",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 634\nTime deepcompare: 0.277s\n",
+    "elapsed": 0.28
+  },
+  {
+    "index": 24,
+    "base": "Tödliche Diamanten - Ein perfekter Raub",
+    "negative_source": "Die Schneekönigin",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 728\nTime deepcompare: 0.321s\n",
+    "elapsed": 0.32
+  },
+  {
+    "index": 25,
+    "base": "Invisible Sue - Plötzlich unsichtbar",
+    "negative_source": "Schiffbruch",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 659\nTime deepcompare: 0.286s\n",
+    "elapsed": 0.29
+  },
+  {
+    "index": 26,
+    "base": "Zurück vom River Kwai",
+    "negative_source": "Bella Amore - Widerstand zwecklos",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 687\nTime deepcompare: 0.303s\n",
+    "elapsed": 0.3
+  },
+  {
+    "index": 27,
+    "base": "Verratenes Glück",
+    "negative_source": "Fearless",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 617\nTime deepcompare: 0.277s\n",
+    "elapsed": 0.28
+  },
+  {
+    "index": 28,
+    "base": "Håkan Nesser Die Schwalbe, die Katze, die Rose und der Tod",
+    "negative_source": "Überflieger - Das Geheimnis des großen Juwels",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 684\nTime deepcompare: 0.304s\n",
+    "elapsed": 0.3
+  },
+  {
+    "index": 29,
+    "base": "Zum Kuckuck mit der Liebe",
+    "negative_source": "Das Schloss hinterm Regenbogen",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 635\nTime deepcompare: 0.284s\n",
+    "elapsed": 0.28
+  },
+  {
+    "index": 30,
+    "base": "Das Mädchen aus dem Regenwald",
+    "negative_source": "Bekenntnisse eines jungen Zeitgenossen",
+    "llama_score": 0.0,
+    "explanation": "Deep model used: llama3:8b-instruct-q5_K_M\nDeep instance used: ollama_instance\nDeep model tokens_passed: 1500\nDeep model explanation: \nDeep model finish reason: stop\nDeep model tokens_used: 699\nTime deepcompare: 0.307s\n",
+    "elapsed": 0.31
+  }
+]

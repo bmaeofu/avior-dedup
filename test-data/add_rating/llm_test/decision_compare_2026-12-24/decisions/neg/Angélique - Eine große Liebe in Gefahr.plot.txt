@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:16 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Frankreich, 1658. Angélique de Sancé, die Tochter eines verarmten Barons, wächst auf dem Schloss ihres Vaters zu einer schönen und selbstbewussten jungen Frau heran. Um den Familienbesitz zu retten, wird Angélique mit dem reichen, viel älteren Grafen Joffrey de Peyrac von Toulouse verheiratet. Angéliques anfängliche Abneigung gegen den Ehemann weicht langsam Gefühlen von tiefer Liebe und Hochachtung. Doch ihr Familienglück währt nicht lange. Angélique war als Kind ungewollt Zeugin eines Komplotts gegen König Ludwig XIV. geworden. Als dieses viele Jahre später von den Verschwörern entdeckt wird, ist Angélique durch ihren einflussreichen Mann vor deren Rache geschützt. Doch auch de Peyrac ist im Visier seiner Neider. Reichtum, Freiheitsliebe und sein aufklärerischer Geist werden ihm schließlich zum Verhängnis. Unter einem Vorwand wird de Peyrac verhaftet, der Hexerei angeklagt und enteignet.
+______
+
+TXT:
+sie schaffen den sprung über den großen teich 1914 und fassen auch schnell fuß in der neuen heimat. doch im laufe der jahre scheitert die russisch-jüdische emigrantenfamilie krichinsky an den schwierigkeiten untereinander und droht auseinader zu fallen...stark autobiographisch inspiriertes gesellschaftsdrama von "sleepers"-regisseur barry levinson.
+#####
+
+End of Plot
+
+similarity_score:0.0159
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 436
+Time deepcompare: 0.261s
+
+Score:9.5000
+txt_year: 2013
+nfo_year: 2013
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm France 2013
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:france

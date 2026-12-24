@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:09 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Perserkönig Xerxes fällt in Griechenland ein. Er will das gesamte Land erobern um damit die Niederlage in der Schlacht von Marathon zu rächen. Der griechische Feldherr Themistokles bildet eine Allianz gegen die Perser und gibt Leonidas dem König von Sparta, das Kommando über die Streitkräfte. Der zieht mit seiner Leibgarde von nur 300 Mann in den Kampf.
+______
+
+TXT:
+perserkönig xerxes ist bestrebt, sein großreich auszubauen. mit einer gewaltigen streitmacht fällt er in griechenland ein. 480 v. chr. stellen sich ihm die spartaner unter führung des "löwen von sparta" genannten leonidas entgegen. obwohl leonidas weiß, dass seine truppen unterlegen sind, besetzt er mit ihnen einen wichtigen gebirgspass.||
+#####
+
+End of Plot
+
+similarity_score:0.9124
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 300
+Time deepcompare: 0.123s
+
+Score:25.5000
+txt_year: 1962
+nfo_year: 1962
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm United States of America 1962
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:america, of, united states

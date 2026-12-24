@@ -1,0 +1,30 @@
+Datum: 2026-12-24 11:25:12 Requested Deep Model: gemini-decision-2 Used Instance: ollama_instance Used URL: https://generativelanguage.googleapis.com/v1beta Used API: decisions Used Model: gemini-decision-2
+#####
+NFO:
+Münster stumbles upon the body of a young woman who has been strangled in her home and surprises the killer, who is still at the scene. The killer flees, but an unusual book is found at the scene, dedicated to the killer. When another victim is found, Van Veeteren's literary expertise is put to the test when it becomes clear that they are dealing with a serial killer who chooses his victims based on the names of characters from 19th-century crime novels. What will be the name of the next victim?
+______
+
+TXT:
+der fund einer frauenleiche führt kommissar münster auf die spur eines literarisch gebildeten mörders.|"håkan nesser: die schwalbe, die katze, die rose und der tod" ist eine aufwändige verfilmung des romans des schwedischen bestseller-autors.||
+#####
+
+End of Plot
+
+similarity_score:0.9330
+explanation:Deep model used: gemini-decision-2
+Deep instance used: ollama_instance
+Deep model tokens_passed: 100
+Deep model explanation: Decisions API probability; no generated explanation.
+Deep model finish reason: stop
+Deep model tokens_used: 303
+Time deepcompare: 0.282s
+
+Score:17.3393
+txt_year: 2006
+nfo_year: 2006
+year_diff: 0.0
+file_type: txt
+recognized_meta_line: Spielfilm Sweden 2006
+meta_line_present: True
+meta_line_contains_year: True
+recognized_txt_countries_canonical:sweden
