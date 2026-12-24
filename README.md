@@ -148,8 +148,8 @@ Weitere Unterlagen aus dem Ursprungs-Repo: `docs/add_rating/` (Beschreibung, Pl√
 
 ### Scraper
 
-The Scraper module creates missing `.nfo` files for video files (shared
-`VIDEO_SUFFIXES`: `.mkv`, `.mp4`, `.ts`, `.mpg`). It
+The Scraper module creates missing `.nfo` files for media-library video files
+(shared `VIDEO_SUFFIXES`: `.mkv` and external `.mp4`). It
 searches TMDb, matches by year, plot and duration, writes the NFO through the
 pinned `movie_metadata` library and can additionally report or repair artwork.
 This is the NFO-creation path that Add Rating intentionally does not run.
@@ -341,7 +341,7 @@ read the DVBviewer-only `LLM_DECISION_*` names `NUM_CTX`,
 contract.
 
 Build-time only, set in the Komodo build configuration rather than the stack
-environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.8`, shown
+environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.9`, shown
 in the Add Rating header).
 
 ### Frontend development
@@ -467,8 +467,11 @@ You can edit the YAML files from the web UI or directly:
 Video extensions and all sibling/candidate suffixes are **code**, not a YAML
 config: the shared library's `movie_metadata.suffixes.ALL_SUFFIXES` table is the
 single definition used by Dedup, Search & Move, Move Transcoded, Add Rating and
-Scraper. Its deterministic longest-first order is required for greedy matching
-(e.g. `.mkv.INFO.log` before `.log`, `.plot.txt` before `.txt`).
+Scraper. Media-library videos are `.mkv` (Avior-go) and external `.mp4`; their
+sidecars are matched by the same table. Recording-drive-only formats
+(`.ts`, `.mpg`) and audio (`.mp2`) are not media-library suffixes. The
+deterministic longest-first order is required for greedy matching (e.g.
+`.mkv.INFO.log` before `.log`, `.plot.txt` before `.txt`).
 
 The Move Transcoded `config.yaml` is the single source for its paths and
 genre rules; relative paths in it (log, plan, undo) resolve inside

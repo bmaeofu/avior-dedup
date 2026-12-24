@@ -146,7 +146,7 @@ class TestRemoveOrphanMd:
 
     def test_audio_mp2_is_not_a_recording(self, tmp_path, monkeypatch):
         # .mp2 is audio (like .ac3), not a video container: without a video
-        # file its metadata/audio sidecars are orphaned
+        # file its metadata is orphaned; the unrelated audio file stays
         source = tmp_path / "films"
         source.mkdir()
         (source / "Movie.nfo").write_text("<movie/>", encoding="utf-8")
@@ -155,6 +155,22 @@ class TestRemoveOrphanMd:
 
         text, seen = _run(source, tmp_path, monkeypatch, remove_orphan_md=True)
 
-        assert sorted(os.listdir(source)) == ["Movie.nfo"]
+        assert sorted(os.listdir(source)) == ["Movie.mp2", "Movie.nfo"]
         assert "REMOVED ORPHAN MD" in text
+        assert seen == [str(source / "Movie.nfo")]
+
+    def test_external_mp4_counts_as_recording_and_keeps_sidecars(
+            self, tmp_path, monkeypatch):
+        # external .mp4 files are valid media-library videos too
+        source = tmp_path / "films"
+        source.mkdir()
+        (source / "Movie.nfo").write_text("<movie/>", encoding="utf-8")
+        (source / "Movie.txt").write_text("Title=Movie\n", encoding="utf-8")
+        (source / "Movie.mp4").write_bytes(b"video")
+
+        text, seen = _run(source, tmp_path, monkeypatch, remove_orphan_md=True)
+
+        assert os.path.isfile(source / "Movie.txt")
+        assert os.path.isfile(source / "Movie.mp4")
+        assert "REMOVED ORPHAN MD" not in text
         assert seen == [str(source / "Movie.nfo")]

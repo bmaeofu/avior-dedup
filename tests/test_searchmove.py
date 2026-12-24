@@ -204,13 +204,13 @@ class TestRunSearchMoveJob:
             src_remaining = [f for f in os.listdir(tmp_src) if "Blinde Weide" in f]
             assert len(src_remaining) == 0
 
-    def test_txt_match_moves_mpg_sibling(self):
-        """A .txt match should also move .mpg sibling files with same stem."""
+    def test_txt_match_moves_mp4_sibling(self):
+        """A .txt match should also move external .mp4 sibling files."""
         with tempfile.TemporaryDirectory() as tmp_src, \
              tempfile.TemporaryDirectory() as tmp_dest:
             src = Path(tmp_src)
             (src / "Europe.plot.txt").write_text("MATCH_TOKEN")
-            (src / "Europe.mpg").touch()
+            (src / "Europe.mp4").touch()
 
             result = run_search_move_job(
                 source=tmp_src,
@@ -223,7 +223,7 @@ class TestRunSearchMoveJob:
 
             assert result.files_matched == 1
             assert (Path(tmp_dest) / "Europe.plot.txt").exists()
-            assert (Path(tmp_dest) / "Europe.mpg").exists()
+            assert (Path(tmp_dest) / "Europe.mp4").exists()
 
     def test_cancel_raises_public_exception_and_closes_results_file(self):
         """A cancelled job must raise SearchMoveCancelled, not fail silently,
@@ -264,7 +264,7 @@ class TestRunSearchMoveJob:
             (src / "Europe.txt").write_text("MATCH_EUROPE")
             (src / "Europe.nfo").write_text("<?xml version='1.0'?><movie></movie>")
             (src / "Europe.mkv").touch()
-            (src / "Europe.mpg.log").write_text("log")
+            (src / "Europe.mp4.INFO.log").write_text("log")
             (src / "Europe-fanart.jpg").touch()
 
             result = run_search_move_job(
@@ -280,7 +280,7 @@ class TestRunSearchMoveJob:
             assert (Path(tmp_dest) / "Europe.txt").exists()
             assert (Path(tmp_dest) / "Europe.nfo").exists()
             assert (Path(tmp_dest) / "Europe.mkv").exists()
-            assert (Path(tmp_dest) / "Europe.mpg.log").exists()
+            assert (Path(tmp_dest) / "Europe.mp4.INFO.log").exists()
             assert (Path(tmp_dest) / "Europe-fanart.jpg").exists()
 
 

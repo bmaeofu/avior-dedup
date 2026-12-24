@@ -36,19 +36,24 @@ def test_consumers_use_the_shared_tables():
 
 
 def test_every_sibling_category_is_in_the_single_table():
-    for suffix in (".srt", ".ttml", ".ass", ".mpg", ".batch.log", ".scrapefail",
-                   "-keyart.jpg", "-landscape.jpg", ".mkv.INFO.log"):
+    for suffix in (".srt", ".ttml", ".ass", ".mp4", ".batch.log", ".scrapefail",
+                   "-keyart.jpg", "-landscape.jpg", ".mkv.INFO.log",
+                   ".mp4.INFO.log"):
         assert suffix in ALL_SUFFIXES
+    for recording_only in (".ts", ".mpg", ".mp2"):
+        assert recording_only not in ALL_SUFFIXES
+        assert recording_only not in VIDEO_SUFFIXES
     assert STRIP_EXTENSIONS
     assert match_suffix("Film.mkv.INFO.log") == ("Film", ".mkv.INFO.log")
 
 
 def test_find_related_files_agrees_between_searchmove_and_move_transcoded(tmp_path):
     names = [
-        "Film A.nfo", "Film A.mkv", "Film A.mpg", "Film A.srt",
+        "Film A.nfo", "Film A.mkv", "Film A.mp4", "Film A.srt",
         "Film A.ttml", "Film A.ass", "Film A.txt", "Film A.plot.txt",
-        "Film A.mkv.INFO.log", "Film A-fanart.jpg", "Film A-keyart.jpg",
-        "Film A.batch.log", "Film A.scrapefail", "Other B.mkv",
+        "Film A.mkv.INFO.log", "Film A.mp4.INFO.log", "Film A-fanart.jpg",
+        "Film A-keyart.jpg", "Film A.batch.log", "Film A.scrapefail",
+        "Other B.mkv",
     ]
     for name in names:
         (tmp_path / name).write_text("x", encoding="utf-8")
@@ -73,12 +78,13 @@ def test_stem_helper_is_shared_and_identical():
     samples = {
         "X.mkv": "X",
         "X.mkv.INFO.log": "X",
+        "X.mp4": "X",
+        "X.mp4.INFO.log": "X",
         "X.nfo": "X",
         "X.plot.txt": "X",
         "X-fanart.jpg": "X",
         "X-keyart.jpg": "X",
         "X.srt": "X",
-        "X.mpg": "X",
         "X.batch.log": "X",
         "X.scrapefail": "X",
         "Film (1999).mkv": "Film (1999)",
