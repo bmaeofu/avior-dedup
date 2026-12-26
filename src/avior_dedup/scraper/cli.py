@@ -219,7 +219,11 @@ def main() -> None:
     cfg.update_missing_artwork = args.update_missing_artwork
 
     if args.use_plot_similarity:
-        ensure_llm_preflight(DEEPMODEL, timeout=LLM_TIMEOUT)
+        try:
+            ensure_llm_preflight(DEEPMODEL, timeout=LLM_TIMEOUT)
+        except Exception as exc:
+            print(f"LLM preflight FAILED: {exc}")
+            sys.exit(2)
 
     # log_file dient nur als zweiter Stream (identischer Inhalt zu output_file);
     # addrating_log.txt wird deshalb nicht mehr angelegt, sondern nach /dev/null geleitet.

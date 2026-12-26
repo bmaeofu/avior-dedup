@@ -12,11 +12,11 @@
 # Optional:
 #   OLLAMA_BASE_URL_FALLBACK, OLLAMA_MODEL_FALLBACK
 #   OLLAMA_NUM_CTX, OLLAMA_REASONING_EFFORT
-#   LLM_DECISION_* (explicit plot-comparison endpoint for Add Rating and
-#   Scraper; any value replaces the OLLAMA_* setup. Primary/fallback each
-#   require API, BASE_URL, MODEL and, except for API=ollama, API_KEY; supports
-#   API=decisions|openai|ollama. Optional per-endpoint TIMEOUT_SECONDS and
-#   local RPM/TPM/RPD limits.)
+#   LLM_DECISION_* (primary plot-comparison endpoint for Add Rating and
+#   Scraper; on a failed preflight the local OLLAMA_* primary/fallback chain
+#   is used. Primary/fallback each require API, BASE_URL, MODEL and, except
+#   for API=ollama, API_KEY; supports API=decisions|openai|ollama. Optional
+#   per-endpoint TIMEOUT_SECONDS and local RPM/TPM/RPD limits.)
 #   TRAKT_KEY
 #   AVIOR_GO_MONGO_URL (defaults to the avior-go instance below)
 #   TZ (defaults to Europe/Berlin)
@@ -58,8 +58,8 @@ services:
       OLLAMA_MODEL_FALLBACK: ${OLLAMA_MODEL_FALLBACK:-}
       OLLAMA_NUM_CTX: ${OLLAMA_NUM_CTX:-}
       OLLAMA_REASONING_EFFORT: ${OLLAMA_REASONING_EFFORT:-}
-      # Explicit plot-comparison endpoint (Add Rating + Scraper). Any non-empty
-      # LLM_DECISION_* value replaces the OLLAMA_* endpoint setup above; all
+      # Explicit plot-comparison primary endpoint (Add Rating + Scraper). A
+      # failed preflight falls back to the local OLLAMA_* endpoints above; all
       # empty keeps the legacy Ollama configuration. Primary and optional
       # fallback each require API, BASE_URL and MODEL (plus API_KEY unless
       # API=ollama). API: decisions (Gemini Decision), openai or ollama.

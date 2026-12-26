@@ -41,6 +41,22 @@ def test_missing_source_directory_exits_one(tmp_path, monkeypatch):
     assert code == 1
 
 
+def test_llm_preflight_failure_aborts_with_code_two(tmp_path, monkeypatch, capsys):
+    source = tmp_path / "empty"
+    source.mkdir()
+    output = tmp_path / "scraper_output.txt"
+
+    def fail(*_args, **_kwargs):
+        raise RuntimeError("No available LLM instance found for model 'm'")
+
+    monkeypatch.setattr("avior_dedup.scraper.cli.ensure_llm_preflight", fail)
+
+    code = _invoke(monkeypatch, [str(source), str(output)])
+
+    assert code == 2
+    assert "LLM preflight FAILED" in capsys.readouterr().out
+
+
 def test_form_numeric_defaults_match_cli_defaults():
     # the web form's pre-filled numbers must be the CLI's argparse defaults —
     # a silent drift changes what a UI run does versus the documented CLI

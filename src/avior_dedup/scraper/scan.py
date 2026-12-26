@@ -106,7 +106,8 @@ def run_create_missing_nfo_scan(
     """
     summary = ScanSummary()
 
-    # Preflight: lokale Ollama-Instanz muss erreichbar sein, wenn Plot-Vergleich aktiv.
+    # Preflight: die konfigurierte LLM-Kette (Decisions primär, lokales Ollama als
+    # Fallback) muss funktionsfähig sein, wenn Plot-Vergleich aktiv ist.
     if cfg.use_plot_similarity:
         ensure_llm_preflight(DEEPMODEL, timeout=LLM_TIMEOUT)
 
