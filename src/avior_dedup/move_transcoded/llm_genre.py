@@ -756,9 +756,23 @@ def _decision_question_spec(genre: str, cfg: Config, index: int) -> dict[str, An
     }
 
 
-def _decision_question_key(index: int, genre: str, count: int) -> str:
+def _decision_genre_code(genre: str, offered: Sequence[str]) -> str:
+    """Three-letter code; fall back to the full key only on collisions."""
+    short = genre[:3]
+    if sum(1 for other in offered if other[:3] == short) == 1:
+        return short
+    return genre
+
+
+def _decision_question_key(
+    index: int,
+    genre: str,
+    count: int,
+    offered: Sequence[str],
+) -> str:
     """Readable Decision ID; the entry prefix is needed only for multi-item chunks."""
-    return genre if count == 1 else f"{index}_{genre}"
+    code = _decision_genre_code(genre, offered)
+    return code if count == 1 else f"{index}_{code}"
 
 
 def _decision_questions(
@@ -769,7 +783,7 @@ def _decision_questions(
     questions: dict[str, dict[str, Any]] = {}
     for index in range(1, count + 1):
         for genre in offered:
-            questions[_decision_question_key(index, genre, count)] = (
+            questions[_decision_question_key(index, genre, count, offered)] = (
                 _decision_question_spec(genre, cfg, index)
             )
     return questions
@@ -798,7 +812,7 @@ def _decision_assignments(
     for index in range(1, count + 1):
         scored: list[tuple[float, int, str]] = []
         for genre_index, genre in enumerate(offered):
-            key = _decision_question_key(index, genre, count)
+            key = _decision_question_key(index, genre, count, offered)
             probability = _decision_probability(answers.get(key))
             if probability is not None:
                 scored.append((probability, -genre_index, genre))

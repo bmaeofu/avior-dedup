@@ -574,7 +574,7 @@ class DecisionGenreTests(unittest.TestCase):
         video = self._write_sidecar(stem)
         context = llm_genre.build_genre_context(video, stem, "", "")
         endpoint = FakeDecisionEndpoint(answers={
-            "serien": {"type": "noul", "noul": 0.35},
+            "ser": {"type": "noul", "noul": 0.35},
             "dok": {"type": "noul", "noul": 0.91},
         })
         self._set_env({
@@ -609,8 +609,8 @@ class DecisionGenreTests(unittest.TestCase):
         self.assertEqual(questions["dok"]["type"], "noul")
         self.assertIn("DokHD", questions["dok"]["instructions"])
         self.assertIn("Dokumentation", questions["dok"]["instructions"])
-        self.assertEqual(questions["filme"]["type"], "noul")
-        self.assertIn("Spielfilm", questions["filme"]["instructions"])
+        self.assertEqual(questions["fil"]["type"], "noul")
+        self.assertIn("Spielfilm", questions["fil"]["instructions"])
         self.assertIn("true_description", questions["dok"]["criteria"])
 
     def test_decisions_run_without_chat_settings(self):
@@ -638,7 +638,7 @@ class DecisionGenreTests(unittest.TestCase):
 
     def test_low_decision_probability_is_not_a_verdict_and_chat_can_answer(self):
         endpoint = FakeDecisionEndpoint(answers={
-            "krimi": {"type": "noul", "noul": 0.1},
+            "kri": {"type": "noul", "noul": 0.1},
             "dok": {"type": "noul", "noul": 0.2},
         })
         self._set_env({**ENV})
@@ -657,7 +657,7 @@ class DecisionGenreTests(unittest.TestCase):
 
     def test_low_decision_probability_without_chat_stays_unresolved(self):
         endpoint = FakeDecisionEndpoint(answers={
-            "krimi": {"type": "noul", "noul": 0.1},
+            "kri": {"type": "noul", "noul": 0.1},
             "dok": {"type": "noul", "noul": 0.2},
         })
         self._set_env({})
@@ -704,7 +704,7 @@ class DecisionGenreTests(unittest.TestCase):
     def test_multiple_items_prefix_question_keys_with_entry_number(self):
         endpoint = FakeDecisionEndpoint(answers={
             "1_dok": {"type": "noul", "noul": 0.9},
-            "2_krimi": {"type": "noul", "noul": 0.8},
+            "2_kri": {"type": "noul", "noul": 0.8},
         })
         self._set_env({})
         items = [("Doku Eins", "", ""), ("Tatort Zwei", "", "")]
@@ -712,9 +712,14 @@ class DecisionGenreTests(unittest.TestCase):
         self.assertEqual(verdicts[llm_genre.normalize_name("Doku Eins")].genre, "dok")
         self.assertEqual(verdicts[llm_genre.normalize_name("Tatort Zwei")].genre, "krimi")
         self.assertIn("1_dok", endpoint.calls[0]["questions"])
-        self.assertIn("2_krimi", endpoint.calls[0]["questions"])
+        self.assertIn("2_kri", endpoint.calls[0]["questions"])
         self.assertNotIn("dok", endpoint.calls[0]["questions"])
         post.assert_not_called()
+
+    def test_three_letter_codes_stay_unique_for_colliding_genres(self):
+        offered = ["krimi", "krimi2", "dok"]
+        questions = llm_genre._decision_questions(offered, self.cfg, 1)
+        self.assertEqual(set(questions), {"krimi", "krimi2", "dok"})
 
     def test_decision_verdict_is_cached_separately_from_chat(self):
         endpoint = FakeDecisionEndpoint(answers={
