@@ -101,9 +101,9 @@ services:
       LLM_CHAT_NUM_CTX: ${LLM_CHAT_NUM_CTX:-}
       LLM_CHAT_REASONING_EFFORT: ${LLM_CHAT_REASONING_EFFORT:-none}
       LLM_CHAT_RESULT_CHARS: ${LLM_CHAT_RESULT_CHARS:-4000}
-      # Requests per minute the host allows (Gemini free tier: 15); 0 disables
-      # the pacing between chunks.
-      LLM_CHAT_RPM: ${LLM_CHAT_RPM:-15}
+      # Gemini free tier allows 15 RPM; 10 leaves headroom for retries/other
+      # consumers. 0 disables the pacing between chunks.
+      LLM_CHAT_RPM: ${LLM_CHAT_RPM:-10}
       # Items per request; 40 halves the request count of a full scan.
       LLM_CHAT_CHUNK_SIZE: ${LLM_CHAT_CHUNK_SIZE:-20}
       LLM_CHAT_TIMEOUT_SECONDS: ${LLM_CHAT_TIMEOUT_SECONDS:-15}

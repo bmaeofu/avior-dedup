@@ -159,6 +159,9 @@ class SettingsTests(unittest.TestCase):
             "LLM_CHAT_BASE_URL": "auto", "LLM_CHAT_MODEL": "auto"})
         self.assertFalse(sentinel.enabled())
 
+    def test_default_rpm_leaves_headroom_below_gemini_free_tier(self):
+        self.assertEqual(llm_genre.Settings.from_env({}).rpm, 10)
+
     def test_defaults_and_overrides(self):
         settings = llm_genre.Settings.from_env(ENV)
         self.assertEqual(settings.api, "openai")

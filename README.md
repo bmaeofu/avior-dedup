@@ -325,7 +325,7 @@ docker compose up -d
 | `LLM_CHAT_API_KEY` | – | Bearer token of an OpenAI-compatible host (Gemini AI Studio); a local Ollama needs none |
 | `LLM_CHAT_NUM_CTX`, `LLM_CHAT_REASONING_EFFORT` | –, `none` | Per-request context (native Ollama only) and thinking budget (`none` … `high`) |
 | `LLM_CHAT_TIMEOUT_SECONDS`, `LLM_CHAT_SLOW_TIMEOUT_SECONDS`, `LLM_CHAT_RESULT_CHARS` | `15`, `45`, `4000` | First attempt, one retry for a slow model, and a length warning threshold (the answer is never cut — 40 items produce ~5-6k chars) |
-| `LLM_CHAT_RPM` | `15` | Requests per minute the host allows (Gemini free tier); the scan paces the chunks accordingly. `0` disables pacing |
+| `LLM_CHAT_RPM` | `10` | Requests per minute; below the Gemini free-tier limit of 15 to leave headroom for retries and other consumers. The scan paces the chunks accordingly. `0` disables pacing |
 | `LLM_CHAT_CHUNK_SIZE` | `20` | Recordings per request; `40` halves the request count (and the daily quota use) at the cost of a larger prompt |
 | `LLM_CHAT_PAID_API_KEY` | – | Key of an OpenCode Go subscription; **without it no paid fallback is used** |
 | Go client headers | automatic | Requests send `User-Agent: avior-dedup/0.1` and a stable `x-opencode-session`; Go rejects generic HTTP-library agents |
@@ -453,7 +453,7 @@ LLM GENRE: Wilde Wälder -> dok — Decision p=0.91 (gemini-decision-2)
 LLM GENRE UNKNOWN: Sommerfest 2024 — Decision max p=0.34 (stays in the queue)
 LLM GENRE RESPONSE: chunk=1/1 0.84s answers=3 unknown=1 rejected=0 model=gemini-decision-2
 LLM GENRE SUMMARY: chunks=1 failed_chunks=0 verdicts=2 unknown=1 rejected=0
-LLM GENRE REQUEST: items=1 chunks=1 chunk_size=20 rpm=15 model=gemini-3.5-flash-lite api=openai genres=[krimi, serien, filme, dok, musik, unterhaltung]
+LLM GENRE REQUEST: items=1 chunks=1 chunk_size=20 rpm=10 model=gemini-3.5-flash-lite api=openai genres=[krimi, serien, filme, dok, musik, unterhaltung]
 LLM GENRE: Sommerfest 2024 -> dok — Dokumentation über das Dorffest (gemini-3.5-flash-lite)
 LLM GENRE RESPONSE: chunk=1/1 1.20s answers=1 unknown=0 rejected=0 model=gemini-3.5-flash-lite
 LLM GENRE SUMMARY: chunks=1 failed_chunks=0 verdicts=1 unknown=0 rejected=0
@@ -463,7 +463,8 @@ TRANSFER PLAN: … -> /media/tv/DokHD (LLM genre 'dok' — Decision p=0.91)
 A verdict in an excluded genre (`filme`, `unterhaltung`) is never moved: the
 run logs `TRANSFER QUEUE: … (LLM: 'filme' — handled manually after scraping)`,
 which is also the case for a weak keyword guess that the model calls a film.
-Requests are paced to `LLM_CHAT_RPM` (default 15 = one chunk every 4 s) because a
+Requests are paced to `LLM_CHAT_RPM` (default 10 = one chunk every 6 s; the
+Gemini free tier allows 15 RPM, the lower default leaves headroom) because a
 burst is answered with `429`. Quota answers ("exceeded your current quota") stop
 the run at once — `LLM GENRE ABORT` names the skipped chunks and the cached
 verdicts — while a plain rate limit is retried once after a full interval, so a

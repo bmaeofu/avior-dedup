@@ -306,10 +306,11 @@ class Settings:
     timeout: float = 15.0
     slow_timeout: float = 45.0
     result_chars: int = 4000
-    # Requests per minute the host allows (Gemini free tier: 15). 0 disables
-    # pacing. The pace is applied BETWEEN chunks, because a scan sends one
-    # request per chunk and a burst is what gets answered with 429.
-    rpm: int = 15
+    # Gemini free tier allows 15 RPM; leave headroom for retries and other
+    # consumers. 0 disables pacing. The pace is applied BETWEEN chunks,
+    # because a scan sends one request per chunk and a burst is what gets
+    # answered with 429.
+    rpm: int = 10
     # Items per request. 20 is conservative; 40 halves the request count at the
     # cost of a larger prompt (Gemini free tier: 250K TPM).
     chunk_size: int = 20
@@ -383,7 +384,7 @@ class Settings:
             timeout=number("TIMEOUT_SECONDS", 15.0),
             slow_timeout=number("SLOW_TIMEOUT_SECONDS", 45.0),
             result_chars=int(number("RESULT_CHARS", 4000)),
-            rpm=int(number("RPM", 15)),
+            rpm=int(number("RPM", 10)),
             chunk_size=max(1, min(50, int(number("CHUNK_SIZE", 20)))),
         )
 
