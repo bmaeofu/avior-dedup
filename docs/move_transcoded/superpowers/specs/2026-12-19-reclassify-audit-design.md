@@ -1,5 +1,7 @@
 # Reclassification audit for existing media-pool directories
 
+> **Update 2026-12-27:** The OpenCode Go auto-catalog fallback was removed because the app cannot call OpenCode Go directly without a proxy. The paid chat fallback now requires explicitly configured `LLM_CHAT_PAID_BASE_URL`, `LLM_CHAT_PAID_MODEL` and `LLM_CHAT_PAID_API_KEY`; all other parts of this design remain unchanged.
+
 ## Context
 
 `move_transcoded` sorts avior-go transcodes into `KrimiHD`, `SerienHD`, `DokHD`,
@@ -44,9 +46,11 @@ corrections for operator approval, never an automatic move.
    starts one `docker exec` run; the resulting report is read from the shared
    appdata directory. This machine has neither a container connection nor the
    API key. The free model always runs first; after a quota stop or failed
-   chunk, the cheapest OpenCode Go subscription model from `LLM_CHAT_PAID_*`
-   answers the remaining items. The same fallback applies to normal genre
-   classification and the single-movie LLM review.
+   chunk, the explicitly configured `LLM_CHAT_PAID_*` fallback answers the
+   remaining items. (Originally this selected the cheapest OpenCode Go
+   subscription model; that auto-catalog path was removed on 2026-12-27.)
+   The same fallback applies to normal genre classification and the
+   single-movie LLM review.
 5. **Targets**: all categories are proposed. `dok -> DokHD`,
    `krimi -> KrimiHD`, `serien -> SerienHD`, `musik -> MusikvideosHD`,
    `unterhaltung -> Unterhaltung, Kabarret & Comedy`, and `filme ->` back to
@@ -69,12 +73,12 @@ corrections for operator approval, never an automatic move.
 - `src/avior_dedup/move_transcoded/llm_genre.py`: add optional `cache_name`
   and `stats` parameters to `suggest_genres` (and `cache_name` to `_load_cache`
   / `_store_cache`). The default cache stays `llm_genre_cache.json`; the audit
-  uses `llm_genre_audit_cache.json` in `module_data_dir()` so generic recording
-  names cannot pollute the production cache. Paid fallback verdicts are kept
-  in a separate `_paid.json` cache. At every run start the live Go catalog is
-  ranked by monthly allowance / token price and the winner is logged as
-  `LLM PAID SELECTION:`; stale `LLM_CHAT_PAID_MODEL` / `BASE_URL` values are
-  ignored. `stats` receives `failed_chunks` and
+   uses `llm_genre_audit_cache.json` in `module_data_dir()` so generic recording
+   names cannot pollute the production cache. Paid fallback verdicts are kept
+   in a separate `_paid.json` cache. The explicit `LLM_CHAT_PAID_BASE_URL` /
+   `LLM_CHAT_PAID_MODEL` pair is logged at run start as `LLM PAID SELECTION:`;
+   the Go catalog auto-selection described in the original design was removed
+   on 2026-12-27. `stats` receives `failed_chunks` and
   `aborted`; a successful fallback clears those flags. When a report was
   written, failed chunks are a warning and the job exits 0 ("completed with
   warnings"); a quota abort still exits 1 because a re-run is required.

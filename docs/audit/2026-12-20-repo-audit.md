@@ -6,7 +6,13 @@ report records every confirmed finding and its fix status after the
 remediation pass. Verification: full Python suite
 (`.venv/Scripts/python.exe -m pytest -q`, 649 tests green), frontend build
 (`npm --prefix frontend run build`, vue-tsc + vite), `docker compose config`,
-and browser inspection of the affected UI flows.
+ and browser inspection of the affected UI flows.
+
+**Update 2026-12-27:** The OpenCode Go auto-catalog fallback and its bundled
+defaults were removed because the app cannot call OpenCode Go directly without
+a proxy. The paid Move Transcoded chat fallback now requires explicit
+`LLM_CHAT_PAID_BASE_URL`, `LLM_CHAT_PAID_MODEL` and `LLM_CHAT_PAID_API_KEY`;
+the `auto` sentinel no longer exists.
 
 ## Backend
 
@@ -23,7 +29,7 @@ and browser inspection of the affected UI flows.
 | B9 | `state_archive.py` archived EVERY loose file in the state dir (an operator's file would be swept away), pruned ANY directory beyond the ten newest (foreign dirs deleted), and archive collisions were only timestamp-unique. | Fixed | Only known state filenames (plus their numbered variants and reclassify error logs) are archived; retention prunes only `YYYY-MM-DD` directories; destinations are collision-free (`name-HHMMSS`, then `__N`). `tests/test_move_transcoded_state_archive.py` |
 | B10 | `move_transcoded/config.py` dataclass defaults contradicted `default_config.yaml` (`genres.dok` still `DokHD\DokHD5`, `organize_dirs` without `DokHD`, `pool_min_occurrences` 2, `dok` still flat, no `serien` EPG rule key, empty series overrides). | Fixed | Defaults now mirror the bundled YAML; a parity test loads the YAML and compares the fields, including the EPG rule key set. Tests pinning the old defaults were updated to the new routing. `tests/test_move_transcoded_config.py` |
 | B11 | `compose.yaml` did not forward the documented `AVIOR_DEDUP_CONFIG_DIR`, `AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG` and `AVIOR_DEDUP_PORT`. | Fixed | Forwarded with safe defaults; parity tests also assert every compose env var is documented in the README Docker table. `tests/test_compose_env.py` |
-| B12 | `llm_genre.py` sent the compose default sentinel `auto` as the model id when the Go catalog was unreachable. | Fixed | `auto`/empty model and base URL values count as unset; the bundled Go defaults apply instead. `tests/test_move_transcoded_llm_genre.py` |
+| B12 | `llm_genre.py` sent the compose default sentinel `auto` as the model id when the Go catalog was unreachable. | Fixed, then superseded 2026-12-27 | The intermediate fix treated `auto`/empty values as unset and used bundled Go defaults. The Go auto-catalog branch and defaults were subsequently removed; paid fallback now requires explicit `LLM_CHAT_PAID_BASE_URL`, `LLM_CHAT_PAID_MODEL` and `LLM_CHAT_PAID_API_KEY`. `tests/test_move_transcoded_llm_genre.py` |
 | B13 | `reclassify.py` moved directories with a raw `os.rename` (TOCTOU against the lexists pre-check; POSIX rename silently replaces an empty destination dir). | Fixed | New `safe_move_dir` (same contract as `safe_move_file`, single atomic rename, verify + restore) used by the apply and undo paths. `tests/test_move_transcoded_reclassify.py::DirectoryMoveTests` |
 | B14 | Sibling-suffix tables existed in three divergent copies (scanner's lacked the subtitle sidecars), plus a fourth YAML copy for dedup. | Fixed | The single canonical definition now lives in the shared library: `movie_metadata.suffixes` (`ALL_SUFFIXES`, `VIDEO_SUFFIXES`, `STRIP_EXTENSIONS`, `match_suffix`, `strip_to_stem`). All consumers import it; the old `avior_dedup/sibling_sets.py`, `dedup/suffix.py` and `config/suffixes.yaml` were removed. `tests/test_sibling_sets.py`, `movie_nfo_lib/tests/test_suffixes.py` |
 | B15 | Three copies of the subprocess runner/WebSocket stream in the route modules. | Fixed | Shared `SubprocessRunManager` + `stream_run_websocket` (`server/subprocess_manager.py`), parameterized by argv/env/cwd/summary; endpoint behavior unchanged. `tests/test_subprocess_manager.py` + the three route suites |
