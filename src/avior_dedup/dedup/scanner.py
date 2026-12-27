@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import os
 import re
 import subprocess
@@ -102,6 +103,94 @@ def get_recording_resolution_from_log(lines: list[str], max_seconds: int = 15) -
             last_resolution = res
     return last_resolution
 
+
+_AUDIO_LAYOUT_RE = re.compile(r"\b([1-9]\.[01])\b")
+_AUDIO_STEREO_RE = re.compile(r"\bstereo\b", re.IGNORECASE)
+_AUDIO_PAIR_RE = re.compile(r"\b([1-9])\s*/\s*([0-9])\b")
+_AUDIO_PAIR_FORMATS = {
+    (2, 0): "2.0",
+    (2, 1): "3.1",
+    (3, 0): "3.0",
+    (3, 1): "4.1",
+    (3, 2): "5.1",
+}
+_SLASH_TIME_RE = re.compile(r"/\s*(\d+):(\d+):(\d+)")
+_PLAIN_TIME_RE = re.compile(r"^\s*(\d+):(\d+):(\d+)\b")
+
+
+def _audio_format_from_line(line: str) -> Optional[str]:
+    """Return the exact audio layout label from one recorder log line."""
+    if _ac3_audio_state_from_line(line) is None:
+        return None
+    layout = _AUDIO_LAYOUT_RE.search(line)
+    if layout is not None:
+        return layout.group(1)
+    if _AUDIO_STEREO_RE.search(line) is not None:
+        return "2.0"
+    pair = _AUDIO_PAIR_RE.search(line)
+    if pair is not None:
+        key = (int(pair.group(1)), int(pair.group(2)))
+        return _AUDIO_PAIR_FORMATS.get(key, f"{key[0]}/{key[1]}")
+    # MP2/MP3/MPEG are treated as stereo by ac3_audio_state_from_line().
+    return "2.0"
+
+
+def _audio_start_window_lines(lines: list[str], max_seconds: int = 25) -> list[str]:
+    """Return lines in the first max_seconds after the recording Start marker."""
+    recording_started = False
+    plain_start_seconds: Optional[int] = None
+    window: list[str] = []
+    for line in lines:
+        if not recording_started:
+            if line.strip().endswith("Start") or "Start Recording" in line:
+                recording_started = True
+                match = _PLAIN_TIME_RE.search(line)
+                if match is not None:
+                    h, m, s = (int(part) for part in match.groups())
+                    plain_start_seconds = h * 3600 + m * 60 + s
+            continue
+
+        match = _SLASH_TIME_RE.search(line)
+        if match is not None:
+            h, m, s = (int(part) for part in match.groups())
+            elapsed = h * 3600 + m * 60 + s
+            if plain_start_seconds is not None:
+                elapsed -= plain_start_seconds
+                if elapsed < 0:
+                    elapsed += 86400
+        else:
+            match = _PLAIN_TIME_RE.search(line)
+            if match is None:
+                continue
+            h, m, s = (int(part) for part in match.groups())
+            current = h * 3600 + m * 60 + s
+            if plain_start_seconds is None:
+                elapsed = current
+            else:
+                elapsed = current - plain_start_seconds
+                if elapsed < 0:
+                    elapsed += 86400
+
+        if elapsed > max_seconds:
+            break
+        window.append(line)
+    return window
+
+
+def get_audio_format_from_log(lines: list[str], max_seconds: int = 25) -> Optional[str]:
+    """Return the last readable audio layout from the recording start window."""
+    last_format: Optional[str] = None
+    for line in _audio_start_window_lines(lines, max_seconds):
+        audio_format = _audio_format_from_line(line)
+        if audio_format is not None:
+            last_format = audio_format
+    if last_format is None:
+        for line in lines:
+            audio_format = _audio_format_from_line(line)
+            if audio_format is not None:
+                last_format = audio_format
+    return last_format
+
 # -----------------------------
 # ffprobe
 # -----------------------------
@@ -136,6 +225,54 @@ def get_media_duration_ffprobe(path: str, timeout: int = 10) -> Optional[float]:
         return None
     except Exception:
         return None
+
+
+@functools.lru_cache(maxsize=8192)
+def get_media_stream_metadata_ffprobe(
+    path: str, timeout: int = 10
+) -> tuple[Optional[int], Optional[str]]:
+    """Return (height, audio layout) from ffprobe for fallback metadata only."""
+    try:
+        result = subprocess.run(
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-show_entries",
+                "stream=codec_type,width,height,channels,channel_layout",
+                "-of",
+                "json",
+                path,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+        data = json.loads(result.stdout or "{}")
+    except Exception:
+        return None, None
+
+    height: Optional[int] = None
+    audio_format: Optional[str] = None
+    for stream in data.get("streams", []):
+        if stream.get("codec_type") == "video" and height is None:
+            raw_height = stream.get("height")
+            if isinstance(raw_height, int):
+                height = 1080 if raw_height == 1088 else raw_height
+        elif stream.get("codec_type") == "audio" and audio_format is None:
+            layout = str(stream.get("channel_layout") or "")
+            match = _AUDIO_LAYOUT_RE.search(layout)
+            if match is not None:
+                audio_format = match.group(1)
+            elif isinstance(stream.get("channels"), int):
+                audio_format = {
+                    1: "1.0",
+                    2: "2.0",
+                    5: "5.0",
+                    6: "5.1",
+                    8: "7.1",
+                }.get(stream["channels"])
+    return height, audio_format
 
 # -----------------------------
 # Log Parsing
@@ -522,6 +659,7 @@ def get_video_md(
         error_count = None
         mod_date = None
         multichannel = None
+        audio_format = None
         resolution = None
         rec_date = None
         nfo_year = None
@@ -561,6 +699,7 @@ def get_video_md(
                 log_include_match = log_matches_include_terms(content or "", log_include_terms)
                 error_count = count_errors(lines)
                 multichannel = is_multichannel_from_log(lines)
+                audio_format = get_audio_format_from_log(lines)
                 resolution = get_recording_resolution_from_log(lines)
 
                 # Unified call: allow video_filepath to be None. The function will
@@ -574,9 +713,18 @@ def get_video_md(
                 error_count = None
                 mod_date = None
                 multichannel = None
+                audio_format = None
                 resolution = None
                 rec_date = None
                 log_include_match = None
+
+        if video_filepath and (resolution is None or audio_format is None):
+            probed_resolution, probed_audio = get_media_stream_metadata_ffprobe(video_filepath)
+            if resolution is None:
+                resolution = probed_resolution
+            if audio_format is None and probed_audio is not None:
+                audio_format = probed_audio
+                multichannel = probed_audio not in {"1.0", "2.0"}
 
         rec = FileRecord(
             file=file_path,
@@ -584,6 +732,7 @@ def get_video_md(
             error_count=error_count,
             mod_date=mod_date,
             multichannel=multichannel,
+            audio_format=audio_format,
             resolution=resolution,
             video_duration=video_duration,
             rec_duration=rec_duration,

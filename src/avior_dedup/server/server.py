@@ -203,6 +203,7 @@ def _run_job(job_id: str, req: JobRequest, reporter: ProgressReporter) -> None:
             max_duration_diff_longer=req.max_duration_diff_longer,
             max_duration_diff_shorter=req.max_duration_diff_shorter,
             selection_priorities=req.selection_priorities,
+            keep_resolution_audio_variants=req.keep_resolution_audio_variants,
         )
 
         total_to_move = len(files_to_move)
@@ -268,6 +269,7 @@ def _run_job(job_id: str, req: JobRequest, reporter: ProgressReporter) -> None:
             max_duration_diff_longer = req.max_duration_diff_longer
             max_duration_diff_shorter = req.max_duration_diff_shorter
             selection_priorities = req.selection_priorities
+            keep_resolution_audio_variants = req.keep_resolution_audio_variants
             semantic_prefixes = req.semantic_prefixes
             remove_episode_nos = req.remove_episode_nos
             remove_spaces = req.remove_spaces

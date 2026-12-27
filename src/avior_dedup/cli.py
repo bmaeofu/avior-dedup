@@ -69,6 +69,11 @@ def main() -> None:
         help="Ordered priority list for best-film selection (default: multichannel resolution fewer_errors log_include year_match series_marker_completeness closest_duration recording_date)",
     )
     parser.add_argument(
+        "--keep-resolution-audio-variants",
+        action="store_true",
+        help="Keep one copy per resolution and audio format (for example 2.0, 5.0, 5.1) inside a duplicate group",
+    )
+    parser.add_argument(
         "--semantic-prefixes",
         nargs="+",
         default=None,
@@ -163,6 +168,7 @@ def main() -> None:
     print(f"  Max duration +diff:    {args.max_duration_diff_longer}")
     print(f"  Max duration -diff:    {args.max_duration_diff_shorter}")
     print(f"  Selection priorities:  {', '.join(p.value if hasattr(p, 'value') else str(p) for p in args.selection_priorities)}")
+    print(f"  Keep res/audio variants: {'yes' if args.keep_resolution_audio_variants else 'no'}")
     print(f"  Semantic prefixes:     {', '.join(args.semantic_prefixes) if args.semantic_prefixes else 'none'}")
     print(f"  Remove episode nos:    {'yes' if args.remove_episode_nos else 'no'}")
     print(f"  Remove spaces:         {'yes' if getattr(args, 'remove_spaces', False) else 'no'}")
@@ -230,6 +236,7 @@ def main() -> None:
         max_duration_diff_longer=args.max_duration_diff_longer,
         max_duration_diff_shorter=args.max_duration_diff_shorter,
         selection_priorities=selection_prios,
+        keep_resolution_audio_variants=args.keep_resolution_audio_variants,
     )
 
     resolution_by_action_move, resolution_size_by_action_move, attr_matrix_move = execute_move_plan(

@@ -59,6 +59,7 @@ const form = reactive<JobRequest>({
   max_duration_diff_longer: 600,
   max_duration_diff_shorter: 240,
   selection_priorities: ['multichannel', 'resolution', 'fewer_errors', 'log_include', 'year_match', 'series_marker_completeness', 'closest_duration', 'recording_date'] as SelectionPriority[],
+  keep_resolution_audio_variants: false,
   semantic_prefixes: [],
   remove_episode_nos: false,
   remove_spaces: false,
@@ -321,6 +322,17 @@ function submit() {
           </v-text-field>
         </v-col>
       </v-row>
+      <v-row dense class="mt-1">
+        <v-col cols="12" md="6">
+          <v-checkbox
+            v-model="form.keep_resolution_audio_variants"
+            label="Keep one copy per resolution and audio format"
+            density="compact"
+            hide-details
+          />
+        </v-col>
+      </v-row>
+
       <v-divider class="my-4" />
 
       <!-- Selection priorities -->

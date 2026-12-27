@@ -1,7 +1,10 @@
 # Selection priorities
 
-Every duplicate group is reduced to exactly **one kept copy**; everything else is
-moved out. The selection priorities decide which copy survives.
+Without `--keep-resolution-audio-variants`, every duplicate group is reduced to
+exactly **one kept copy**; everything else is moved out. With the option, the
+group keeps one representative per `(resolution, audio format)` bucket. Each
+bucket still uses the complete priority list below, `max_errors_when_mc`, and
+the duration window. The selection priorities decide which copy survives.
 
 The list is **ordered**. Each criterion contributes one number to a comparison
 tuple ("sort key") in list order; Python's `min()` picks the smallest tuple, so a

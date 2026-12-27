@@ -51,6 +51,7 @@ def write_summary(
         f"  Max duration +diff:    {args.max_duration_diff_longer}",
         f"  Max duration -diff:    {args.max_duration_diff_shorter}",
         f"  Selection priorities:  {', '.join(p.value if hasattr(p, 'value') else str(p) for p in args.selection_priorities)}",
+        f"  Keep res/audio variants: {'yes' if getattr(args, 'keep_resolution_audio_variants', False) else 'no'}",
         f"  Semantic prefixes:     {', '.join(args.semantic_prefixes)}",
         f"  Remove episode nos:    {'yes' if args.remove_episode_nos else 'no'}",
         f"  Remove spaces:         {'yes' if getattr(args, 'remove_spaces', False) else 'no'}",
@@ -259,10 +260,10 @@ def sort_and_finalize_log(
 
         def _normalize_audio(s: str) -> str:
             s = (s or "").lower()
-            if "mc" in s or "5.1" in s or "5/1" in s:
-                return "MC"
-            if "stereo" in s or "2/0" in s:
+            if "stereo" in s or "2/0" in s or "2.0" in s or "1.0" in s:
                 return "Stereo"
+            if "mc" in s or any(fmt in s for fmt in ("5.0", "5.1", "6.1", "7.1", "5/1")):
+                return "MC"
             return "unknown"
 
         def _normalize_length(s: str) -> str:
@@ -363,10 +364,10 @@ def sort_and_finalize_log(
             attrs = []
             # audio
             a = (audio_raw or "").lower()
-            if "mc" in a or "5.1" in a or "5/1" in a:
-                attrs.append("MC")
-            elif "stereo" in a or "2/0" in a:
+            if "stereo" in a or "2/0" in a or "2.0" in a or "1.0" in a:
                 attrs.append("Stereo")
+            elif "mc" in a or any(fmt in a for fmt in ("5.0", "5.1", "6.1", "7.1", "5/1")):
+                attrs.append("MC")
             else:
                 attrs.append("unknown")
             # errors / ok

@@ -170,6 +170,46 @@ def select_best_film(
     )
 
 
+def variant_bucket(record: FileRecord) -> tuple[int | None, str]:
+    """Return the (resolution, exact audio format) bucket for a record."""
+    if record.audio_format:
+        audio = record.audio_format
+    elif record.multichannel is True:
+        audio = "5.1"
+    elif record.multichannel is False:
+        audio = "2.0"
+    else:
+        audio = "unknown"
+    return record.resolution, audio
+
+
+def select_variant_representatives(
+    valid_records: list[FileRecord],
+    max_duration_diff_longer: int = 600,
+    max_duration_diff_shorter: int = 240,
+    selection_priorities: list[SelectionPriority] | None = None,
+    max_errors_when_mc: int | None = None,
+) -> list[FileRecord]:
+    """Select the best copy for each exact resolution/audio bucket.
+
+    The configured priority list is applied unchanged inside every bucket.
+    """
+    buckets: dict[tuple[int | None, str], list[FileRecord]] = {}
+    for record in valid_records:
+        buckets.setdefault(variant_bucket(record), []).append(record)
+
+    return [
+        select_best_film(
+            bucket,
+            max_duration_diff_longer=max_duration_diff_longer,
+            max_duration_diff_shorter=max_duration_diff_shorter,
+            selection_priorities=selection_priorities,
+            max_errors_when_mc=max_errors_when_mc,
+        )
+        for bucket in buckets.values()
+    ]
+
+
 def _year_matches(r: FileRecord) -> bool:
     """Return True when the record's .nfo year matches its .txt year."""
     return (
@@ -285,6 +325,7 @@ def build_move_plan(
     max_duration_diff_longer: int = 600,
     max_duration_diff_shorter: int = 240,
     selection_priorities: list[SelectionPriority] | None = None,
+    keep_resolution_audio_variants: bool = False,
 ) -> tuple[dict[str, MoveAction], Counter, Counter, dict[str, Counter], dict[str, Counter]]:
     """Decide what to do with each file.
 
@@ -502,30 +543,45 @@ def build_move_plan(
                 files_to_move[r.file] = MoveAction(novideo_target, "NO_VIDEO", group_name, resolution=r.resolution)
             continue
 
-        best_film = select_best_film(
-            valid_records,
-            max_duration_diff_longer=max_duration_diff_longer,
-            max_duration_diff_shorter=max_duration_diff_shorter,
-            selection_priorities=selection_priorities,
-            max_errors_when_mc=max_errors_when_mc,
-        )
+        if keep_resolution_audio_variants:
+            representatives = select_variant_representatives(
+                valid_records,
+                max_duration_diff_longer=max_duration_diff_longer,
+                max_duration_diff_shorter=max_duration_diff_shorter,
+                selection_priorities=selection_priorities,
+                max_errors_when_mc=max_errors_when_mc,
+            )
+        else:
+            representatives = [
+                select_best_film(
+                    valid_records,
+                    max_duration_diff_longer=max_duration_diff_longer,
+                    max_duration_diff_shorter=max_duration_diff_shorter,
+                    selection_priorities=selection_priorities,
+                    max_errors_when_mc=max_errors_when_mc,
+                )
+            ]
+
+        kept_by_key: dict[tuple[str, str], FileRecord] = {}
+        for representative in representatives:
+            representative_stem = stem_map.get(
+                representative.file,
+                match_suffix(os.path.basename(representative.file))[0],
+            )
+            representative_dir = os.path.dirname(representative.file)
+            kept_by_key.setdefault((representative_dir, representative_stem), representative)
+
         for r in records:
             src = r.file
             group_name = get_group_name(src, duptype, file_to_groupkey)
-            # Decide KEEP only for files that are in the same directory as
-            # the selected representative (`best_film`). Files with the same
-            # stem but in other directories are considered duplicates.
-            best_stem = stem_map.get(best_film.file, match_suffix(os.path.basename(best_film.file))[0])
             src_stem = stem_map.get(src, match_suffix(os.path.basename(src))[0])
-            best_dir = os.path.dirname(best_film.file)
             src_dir = dir_map.get(src, os.path.dirname(src))
+            rep = kept_by_key.get((src_dir, src_stem))
 
-            # KEEP only the exact selected representative file and its siblings
-            # in the same directory. Files in other directories with the same
-            # stem are treated as DUPLICATE.
-            if src_stem == best_stem and src_dir == best_dir:
-                # Use attributes from the best_film as representative for the whole set
-                rep = best_film
+            # KEEP only the selected representative file and its siblings in
+            # the same directory. Files in other directories with the same stem
+            # are treated as DUPLICATE.
+            if rep is not None:
                 base_action = "KEEP_MC" if getattr(rep, "multichannel", False) else "KEEP"
                 has_errors = getattr(rep, "error_count", None) is not None and getattr(rep, "error_count", 0) > 0
                 has_duration_values = getattr(rep, "video_duration", None) is not None and getattr(rep, "rec_duration", None) is not None
@@ -556,7 +612,9 @@ def build_move_plan(
                     else:
                         res_str = "unknown"
 
-                    if getattr(rep, "multichannel", None) is True:
+                    if getattr(rep, "audio_format", None):
+                        audio_str = rep.audio_format
+                    elif getattr(rep, "multichannel", None) is True:
                         audio_str = "MC"
                     elif getattr(rep, "multichannel", None) is False:
                         audio_str = "Stereo"
@@ -575,9 +633,21 @@ def build_move_plan(
                     err_count = rep.error_count if getattr(rep, "error_count", None) is not None else 0
 
                     # For KEEP lines include a reason in the found_path column
+                    if keep_resolution_audio_variants:
+                        competitors = [
+                            candidate
+                            for candidate in valid_records
+                            if candidate.file != rep.file
+                            and variant_bucket(candidate) == variant_bucket(rep)
+                        ]
+                    else:
+                        competitors = [
+                            candidate for candidate in valid_records if candidate.file != rep.file
+                        ]
+
                     reason = determine_keep_reason(
                         rep,
-                        [r for r in valid_records if r.file != rep.file],
+                        competitors,
                         selection_priorities or DEFAULT_SELECTION_PRIORITIES,
                         max_errors_when_mc,
                         max_duration_diff_longer,
@@ -592,6 +662,8 @@ def build_move_plan(
                     resolution_size_by_action[action][res] += file_size
                     # record attribute flags for this file
                     attrs: list[str] = []
+                    if getattr(rep, "audio_format", None):
+                        attrs.append(rep.audio_format)
                     if rep.multichannel:
                         attrs.append("MC")
                     if rep.error_count is not None and rep.error_count > 0:
@@ -643,6 +715,8 @@ def build_move_plan(
             files_to_move[src] = MoveAction(dst_root, action, group_name, resolution=r.resolution)
             # Collect attributes for moved files to be counted in execute_move_plan
             attrs_move: list[str] = []
+            if r.audio_format:
+                attrs_move.append(r.audio_format)
             if r.multichannel:
                 attrs_move.append("MC")
             if r.error_count is not None and r.error_count > 0:
@@ -728,7 +802,18 @@ def execute_move_plan(
         else:
             res_str = "unknown"
 
-        audio_str = "MC" if "MC" in attrs_move else ("Stereo" if "MC" not in attrs_move and attrs_move else "unknown")
+        audio_format = next(
+            (a for a in attrs_move if isinstance(a, str) and "." in a and a[0].isdigit()),
+            None,
+        )
+        if audio_format:
+            audio_str = audio_format
+        elif "MC" in attrs_move:
+            audio_str = "MC"
+        elif attrs_move:
+            audio_str = "Stereo"
+        else:
+            audio_str = "unknown"
 
         length_flag = ""
         if "LONGER" in attrs_move:

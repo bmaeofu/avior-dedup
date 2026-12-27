@@ -13,6 +13,7 @@ export interface JobRequest {
   max_duration_diff_longer: number
   max_duration_diff_shorter: number
   selection_priorities: SelectionPriority[]
+  keep_resolution_audio_variants: boolean
   semantic_prefixes: string[]
   remove_episode_nos: boolean
   remove_spaces: boolean

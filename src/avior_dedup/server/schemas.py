@@ -32,6 +32,7 @@ class JobRequest(BaseModel):
             SelectionPriority.RECORDING_DATE,
         ]
     )
+    keep_resolution_audio_variants: bool = False
     semantic_prefixes: list[str] = Field(default_factory=lambda: [r"terra\s*x\s*-\s*"])
     remove_episode_nos: bool = False
     remove_spaces: bool = False
