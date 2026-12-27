@@ -763,8 +763,8 @@ def _decision_questions(
 ) -> dict[str, dict[str, Any]]:
     questions: dict[str, dict[str, Any]] = {}
     for index in range(1, count + 1):
-        for genre_index, genre in enumerate(offered):
-            questions[f"{index}__g{genre_index}"] = _decision_question_spec(
+        for genre in offered:
+            questions[f"{index}__{genre}"] = _decision_question_spec(
                 genre, cfg, index
             )
     return questions
@@ -793,7 +793,7 @@ def _decision_assignments(
     for index in range(1, count + 1):
         scored: list[tuple[float, int, str]] = []
         for genre_index, genre in enumerate(offered):
-            probability = _decision_probability(answers.get(f"{index}__g{genre_index}"))
+            probability = _decision_probability(answers.get(f"{index}__{genre}"))
             if probability is not None:
                 scored.append((probability, -genre_index, genre))
         if not scored:
