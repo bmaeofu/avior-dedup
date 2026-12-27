@@ -323,13 +323,13 @@ docker compose up -d
 | `LLM_CHAT_BASE_URL`, `LLM_CHAT_MODEL` | – | Enable the Move Transcoded chat genre fallback for recordings no rule classifies, or the primary genre model when no `LLM_DECISION_API=decisions` endpoint is configured |
 | `LLM_CHAT_API` | `openai` | `openai` posts to `/chat/completions`, `ollama` to the native `/api/chat` |
 | `LLM_CHAT_API_KEY` | – | Bearer token of an OpenAI-compatible host (Gemini AI Studio); a local Ollama needs none |
-| `LLM_CHAT_NUM_CTX`, `LLM_CHAT_REASONING_EFFORT` | – | Per-request context (native Ollama only) and thinking budget (`none` … `high`) |
+| `LLM_CHAT_NUM_CTX`, `LLM_CHAT_REASONING_EFFORT` | –, `none` | Per-request context (native Ollama only) and thinking budget (`none` … `high`) |
 | `LLM_CHAT_TIMEOUT_SECONDS`, `LLM_CHAT_SLOW_TIMEOUT_SECONDS`, `LLM_CHAT_RESULT_CHARS` | `15`, `45`, `4000` | First attempt, one retry for a slow model, and a length warning threshold (the answer is never cut — 40 items produce ~5-6k chars) |
 | `LLM_CHAT_RPM` | `15` | Requests per minute the host allows (Gemini free tier); the scan paces the chunks accordingly. `0` disables pacing |
 | `LLM_CHAT_CHUNK_SIZE` | `20` | Recordings per request; `40` halves the request count (and the daily quota use) at the cost of a larger prompt |
 | `LLM_CHAT_PAID_API_KEY` | – | Key of an OpenCode Go subscription; **without it no paid fallback is used** |
 | Go client headers | automatic | Requests send `User-Agent: avior-dedup/0.1` and a stable `x-opencode-session`; Go rejects generic HTTP-library agents |
-| `LLM_CHAT_PAID_API`, `LLM_CHAT_PAID_NUM_CTX`, `LLM_CHAT_PAID_REASONING_EFFORT`, `LLM_CHAT_PAID_RESULT_CHARS` | `openai`, – | API style and per-request overrides for the paid host |
+| `LLM_CHAT_PAID_API`, `LLM_CHAT_PAID_NUM_CTX`, `LLM_CHAT_PAID_REASONING_EFFORT`, `LLM_CHAT_PAID_RESULT_CHARS` | `openai`, –, `none`, `4000` | API style and per-request overrides for the paid host |
 | `LLM_CHAT_PAID_RPM`, `LLM_CHAT_PAID_CHUNK_SIZE`, `LLM_CHAT_PAID_TIMEOUT_SECONDS`, `LLM_CHAT_PAID_SLOW_TIMEOUT_SECONDS` | `15`, `20`, `15`, `45` | Pacing/timeout for the paid host; empty values keep those defaults |
 
 The explicit `LLM_DECISION_*` endpoint is the primary Add Rating and Scraper
