@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 from avior_dedup.move_transcoded import llm_genre
+from avior_dedup.move_transcoded.series import normalize_name
 from avior_dedup.move_transcoded.config import Config
 from avior_dedup.move_transcoded.transfer import run_transfer
 
@@ -485,6 +486,236 @@ class SuggestGenresTests(unittest.TestCase):
             verdicts, calls = self._run([("Irgendwas - Folge 1", "")])
         self.assertEqual(verdicts, {})
         self.assertEqual(calls, [])
+
+
+class FakeDecisionEndpoint:
+    api = "decisions"
+
+    def __init__(self, answers=None, fail=None, model="gemini-decision-2"):
+        self.model = model
+        self.answers = answers or {}
+        self.fail = fail
+        self.calls = []
+
+    def decisions_batch(self, input_text, questions, *, wait=False, attempts=1):
+        self.calls.append({
+            "input_text": input_text,
+            "questions": questions,
+            "wait": wait,
+            "attempts": attempts,
+        })
+        if self.fail is not None:
+            raise self.fail
+        return self.answers
+
+
+class DecisionGenreTests(unittest.TestCase):
+    """The Decisions API is primary for genre routing; chat remains fallback."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.lines: list[str] = []
+        self.cfg = Config(media_root=os.path.join(self.tmp.name, "media"))
+        self._set_env({})
+
+    def _set_env(self, values):
+        clean = {
+            key: value for key, value in os.environ.items()
+            if not key.startswith(("LLM_CHAT_", "LLM_DECISION_"))
+        }
+        clean.update({"AVIOR_DEDUP_CONFIG_DIR": self.tmp.name, **values})
+        patcher = patch.dict(os.environ, clean, clear=True)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        from avior_dedup import config as app_config
+
+        app_config.reload()
+        app_config._CONFIG_DIR = None
+        self.addCleanup(setattr, app_config, "_CONFIG_DIR", None)
+
+    def _write_sidecar(self, name):
+        root = os.path.join(self.tmp.name, "media")
+        os.makedirs(root, exist_ok=True)
+        video = os.path.join(root, name + ".mkv")
+        open(video, "wb").close()
+        base = os.path.join(root, name)
+        with open(base + ".txt", "w", encoding="utf-8") as fh:
+            fh.write(
+                "Title=Fragwürdige Doku\n"
+                "Info=Dokumentation Deutschland 2024\n"
+                "Description=Eine Reise durch den Wald.\n"
+                "Duration=00:44:00\n"
+            )
+        with open(base + ".nfo", "w", encoding="utf-8") as fh:
+            fh.write(
+                "<movie><title>Fragwürdige Doku</title><year>2024</year>"
+                "<genre>Dokumentation</genre><genre>Natur</genre></movie>"
+            )
+        return video
+
+    def _run(self, items, endpoint, contexts=None, chat_posts=None):
+        posts = list(chat_posts or [CHAT_ANSWER])
+
+        def fake_post(*_args, **_kwargs):
+            return 200, json.dumps(posts[0])
+
+        with patch.object(llm_genre, "load_configured_endpoints",
+                          return_value=[endpoint]), \
+                patch.object(llm_genre, "_http_post", side_effect=fake_post) as post:
+            verdicts = llm_genre.suggest_genres(
+                items, self.cfg, set(self.cfg.genres), self.lines.append,
+                contexts=contexts,
+            )
+        return verdicts, post
+
+    def test_decisions_are_primary_and_receive_rich_context_and_explicit_questions(self):
+        stem = "Fragwürdige Doku - Teil 1"
+        video = self._write_sidecar(stem)
+        context = llm_genre.build_genre_context(video, stem, "", "")
+        endpoint = FakeDecisionEndpoint(answers={
+            "1__g1": {"type": "noul", "noul": 0.35},
+            "1__g3": {"type": "noul", "noul": 0.91},
+        })
+        self._set_env({
+            "LLM_CHAT_BASE_URL": "https://chat.example/v1",
+            "LLM_CHAT_MODEL": "chat-model",
+            "LLM_CHAT_API_KEY": "chat-key",
+            "LLM_CHAT_RPM": "0",
+        })
+
+        verdicts, post = self._run(
+            [(stem, "", "")], endpoint,
+            contexts={llm_genre.normalize_name(stem): context},
+        )
+
+        self.assertEqual(verdicts[llm_genre.normalize_name(stem)].genre, "dok")
+        post.assert_not_called()
+        self.assertEqual(len(endpoint.calls), 1)
+        call = endpoint.calls[0]
+        self.assertTrue(call["wait"])
+        input_text = call["input_text"]
+        self.assertTrue(input_text.startswith("1. Aufnahme: " + stem), input_text)
+        self.assertIn("Titel: Fragwürdige Doku", input_text)
+        self.assertIn("Info: Dokumentation Deutschland 2024", input_text)
+        self.assertIn("Genre (Info): Dokumentation", input_text)
+        self.assertIn("Land: deutschland", input_text)
+        self.assertIn("Jahr: 2024", input_text)
+        self.assertIn("Laufzeit: 44 min", input_text)
+        self.assertIn("Beschreibung: Eine Reise durch den Wald.", input_text)
+        self.assertIn("NFO-Genres: Dokumentation, Natur", input_text)
+        questions = call["questions"]
+        self.assertEqual(len(questions), len(self.cfg.genres))
+        self.assertEqual(questions["1__g3"]["type"], "noul")
+        self.assertIn("DokHD", questions["1__g3"]["instructions"])
+        self.assertIn("Dokumentation", questions["1__g3"]["instructions"])
+        self.assertEqual(questions["1__g2"]["type"], "noul")
+        self.assertIn("Spielfilm", questions["1__g2"]["instructions"])
+        self.assertIn("true_description", questions["1__g3"]["criteria"])
+
+    def test_decisions_run_without_chat_settings(self):
+        endpoint = FakeDecisionEndpoint(answers={
+            "1__g3": {"type": "noul", "noul": 0.88},
+        })
+        self._set_env({})
+        verdicts, post = self._run([("Doku", "", "")], endpoint)
+        self.assertEqual(verdicts[llm_genre.normalize_name("Doku")].genre, "dok")
+        post.assert_not_called()
+
+    def test_decision_failure_falls_back_to_chat(self):
+        endpoint = FakeDecisionEndpoint(fail=RuntimeError("decision down"))
+        self._set_env({
+            **ENV,
+        })
+        verdicts, post = self._run([("Fragwürdige Doku - Teil 1", "", "")], endpoint)
+        self.assertEqual(
+            verdicts[llm_genre.normalize_name("Fragwürdige Doku - Teil 1")].genre,
+            "dok",
+        )
+        self.assertTrue(post.called)
+        self.assertTrue(any(line.startswith("LLM GENRE DECISION ERROR:")
+                            for line in self.lines), self.lines)
+
+    def test_low_decision_probability_is_not_a_verdict_and_chat_can_answer(self):
+        endpoint = FakeDecisionEndpoint(answers={
+            "1__g0": {"type": "noul", "noul": 0.1},
+            "1__g3": {"type": "noul", "noul": 0.2},
+        })
+        self._set_env({**ENV})
+        answer = _answer([{"index": 1, "genre": "serien", "grund": "Chat-Fallback"}])
+        verdicts, post = self._run(
+            [("Irgendwas - Folge 1", "", "")], endpoint,
+            chat_posts=[answer],
+        )
+        self.assertEqual(
+            verdicts[llm_genre.normalize_name("Irgendwas - Folge 1")].genre,
+            "serien",
+        )
+        self.assertTrue(post.called)
+        self.assertTrue(any(line.startswith("LLM GENRE UNKNOWN:") for line in self.lines),
+                        self.lines)
+
+    def test_low_decision_probability_without_chat_stays_unresolved(self):
+        endpoint = FakeDecisionEndpoint(answers={
+            "1__g0": {"type": "noul", "noul": 0.1},
+            "1__g3": {"type": "noul", "noul": 0.2},
+        })
+        self._set_env({})
+        verdicts, post = self._run([("Offen", "", "")], endpoint)
+        self.assertEqual(verdicts, {})
+        post.assert_not_called()
+        self.assertTrue(any(line.startswith("LLM GENRE UNKNOWN:") for line in self.lines),
+                        self.lines)
+
+    def test_transfer_sends_sidecar_context_to_decision(self):
+        media = os.path.join(self.tmp.name, "media")
+        source = os.path.join(media, "transcoded", "HD720")
+        os.makedirs(source)
+        for root in ("KrimiHD", "SerienHD", "DokHD"):
+            os.makedirs(os.path.join(media, "tv", root))
+        stem = "Rätselhaft - Teil 1"
+        open(os.path.join(source, stem + ".mkv"), "wb").close()
+        with open(os.path.join(source, stem + ".txt"), "w", encoding="utf-8") as fh:
+            fh.write(
+                "Title=Rätselhaft\n"
+                "Info=Unbekannt Deutschland 2024\n"
+                "Description=Eine merkwürdige Begegnung im Wald.\n"
+            )
+        endpoint = FakeDecisionEndpoint(answers={
+            "1__g3": {"type": "noul", "noul": 0.88},
+        })
+        self._set_env({})
+        lines: list[str] = []
+        with patch.object(llm_genre, "load_configured_endpoints",
+                          return_value=[endpoint]):
+            summary = run_transfer(
+                Config(media_root=media), lines.append,
+                os.path.join(media, "moveplan.txt"), set(Config().genres),
+            )
+        self.assertEqual(summary["planned"], 1, lines)
+        self.assertTrue(any("LLM GENRE: Rätselhaft - Teil 1 -> dok" in line
+                            for line in lines), lines)
+        self.assertEqual(len(endpoint.calls), 1)
+        input_text = endpoint.calls[0]["input_text"]
+        self.assertIn("Titel: Rätselhaft", input_text)
+        self.assertIn("Info: Unbekannt Deutschland 2024", input_text)
+        self.assertIn("Beschreibung: Eine merkwürdige Begegnung im Wald.", input_text)
+
+    def test_decision_verdict_is_cached_separately_from_chat(self):
+        endpoint = FakeDecisionEndpoint(answers={
+            "1__g3": {"type": "noul", "noul": 0.88},
+        })
+        self._set_env({})
+        items = [("Doku", "", "")]
+        verdicts, _post = self._run(items, endpoint)
+        self.assertEqual(verdicts[llm_genre.normalize_name("Doku")].genre, "dok")
+        self.assertEqual(len(endpoint.calls), 1)
+
+        second, _post = self._run(items, endpoint)
+        self.assertEqual(second[llm_genre.normalize_name("Doku")].genre, "dok")
+        self.assertEqual(len(endpoint.calls), 1)
+        self.assertTrue(any(line.startswith("LLM GENRE CACHE:") for line in self.lines),
+                        self.lines)
 
 
 def _answer(assignments):

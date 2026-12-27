@@ -1,9 +1,9 @@
 """Read-only audit of existing genre directories.
 
 The current folder of a recording is context, never proof: file names, EPG
-metadata and the configured chat model decide whether a directory sits in the
-right genre root. Results are written as Markdown and CSV reports; nothing in
-the media pool is changed.
+metadata and the configured Decisions/chat genre model decide whether a
+directory sits in the right genre root. Results are written as Markdown and CSV
+reports; nothing in the media pool is changed.
 """
 
 from __future__ import annotations
@@ -25,7 +25,13 @@ from movie_metadata.moves import move_set_atomic, safe_move_dir
 
 from . import classify
 from .config import Config, module_data_dir, version_label
-from .llm_genre import Settings, Verdict, suggest_genres
+from .llm_genre import (
+    Settings,
+    Verdict,
+    build_genre_context,
+    genre_llm_configured,
+    suggest_genres,
+)
 from movie_metadata.suffixes import VIDEO_SUFFIXES
 from .transfer import next_undo_archive_path
 from .series import normalize_name
@@ -444,6 +450,12 @@ def run_audit(
     items = [sample for samples in samples_by_dir.values() for sample in samples]
     log(f"RECLASSIFY AUDIT: {len(samples_by_dir)} directories, "
         f"{len(items)} samples")
+    contexts = {
+        normalize_name(sample.stem): build_genre_context(
+            sample.path, sample.stem, sample.epg, sample.plot
+        )
+        for sample in items
+    } if genre_llm_configured() else {}
 
     def default_suggester(
         values: list[tuple[str, str, str]], config: Config, allowed: set[str],
@@ -452,9 +464,8 @@ def run_audit(
     ) -> dict[str, Verdict]:
         return suggest_genres(
             values, config, allowed, emit, settings=active,
-            cache_name=AUDIT_CACHE_NAME, stats=counters,
+            cache_name=AUDIT_CACHE_NAME, stats=counters, contexts=contexts,
         )
-
     verdicts = (suggester or default_suggester)(
         [(sample.stem, sample.epg, sample.plot) for sample in items],
         cfg, set(cfg.genres), log, settings, stats,

@@ -235,7 +235,8 @@ logs and can start a `reclassify_retry` job; CLI equivalent is
 `--reclassify-retry <run-id> [--apply]`.
 
 `--reclassify-audit` checks existing directories in KrimiHD, SerienHD and
-DokHD against file names, EPG data and the configured `LLM_CHAT_*` model. It
+DokHD against file names, EPG data and the configured genre model (Decisions
+API first, `LLM_CHAT_*` as fallback). It
 never moves anything: it writes `reclassify_report.md` and
 `reclassify_report.csv` to `/state`, with confident mismatches and uncertain
 cases in separate sections. LLM verdicts go into a separate
@@ -313,13 +314,13 @@ docker compose up -d
 | `OMDB_API_KEY` | – | Add Rating ratings from OMDb |
 | `OLLAMA_BASE_URL`, `OLLAMA_BASE_URL_FALLBACK`, `OLLAMA_MODEL`, `OLLAMA_MODEL_FALLBACK` | – | Local Add Rating / Scraper plot comparison (primary and fallback Ollama instance); also the fallback chain when explicit `LLM_DECISION_*` is configured |
 | `OLLAMA_REASONING_EFFORT`, `OLLAMA_NUM_CTX` | – | Legacy Ollama request options |
-| `LLM_DECISION_API`, `LLM_DECISION_BASE_URL`, `LLM_DECISION_MODEL`, `LLM_DECISION_API_KEY` | – | Primary explicit plot-comparison endpoint for Add Rating and Scraper; on a failed preflight the local `OLLAMA_*` chain is used. `API` is `decisions` (Gemini Decision), `openai` or `ollama`; `API_KEY` is required unless `API=ollama`; preflight performs a small real request |
+| `LLM_DECISION_API`, `LLM_DECISION_BASE_URL`, `LLM_DECISION_MODEL`, `LLM_DECISION_API_KEY` | – | Primary explicit plot-comparison endpoint for Add Rating and Scraper, and primary genre-routing endpoint for Move Transcoded when `API=decisions`; on a failed plot preflight the local `OLLAMA_*` chain is used. `API` is `decisions` (Gemini Decision), `openai` or `ollama`; `API_KEY` is required unless `API=ollama`; plot preflight performs a small real request |
 | `LLM_DECISION_TIMEOUT_SECONDS`, `LLM_DECISION_RPM`, `LLM_DECISION_TPM`, `LLM_DECISION_RPD` | `30`, – | Per-request timeout and optional process-local limits for the primary endpoint; provider quotas remain authoritative and are lost on restart |
 | `LLM_DECISION_FALLBACK_API`, `LLM_DECISION_FALLBACK_BASE_URL`, `LLM_DECISION_FALLBACK_MODEL`, `LLM_DECISION_FALLBACK_API_KEY` | – | Optional explicit fallback endpoint (same requirements as primary); tried after the local Ollama fallback chain. All four are required once any fallback variable is set |
 | `LLM_DECISION_FALLBACK_TIMEOUT_SECONDS`, `LLM_DECISION_FALLBACK_RPM`, `LLM_DECISION_FALLBACK_TPM`, `LLM_DECISION_FALLBACK_RPD` | `30`, – | Fallback timeout and optional local per-endpoint limits |
 | `TRAKT_KEY` | – | Optional, passed through by the library |
 | `AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG` | `/config/move_transcoded/config.yaml` | Optional override of the Move Transcoded config path; leave unset in the stack so the bundled default is seeded |
-| `LLM_CHAT_BASE_URL`, `LLM_CHAT_MODEL` | – | Enable the Move Transcoded LLM genre fallback for recordings no rule classifies |
+| `LLM_CHAT_BASE_URL`, `LLM_CHAT_MODEL` | – | Enable the Move Transcoded chat genre fallback for recordings no rule classifies, or the primary genre model when no `LLM_DECISION_API=decisions` endpoint is configured |
 | `LLM_CHAT_API` | `openai` | `openai` posts to `/chat/completions`, `ollama` to the native `/api/chat` |
 | `LLM_CHAT_API_KEY` | – | Bearer token of an OpenAI-compatible host (Gemini AI Studio); a local Ollama needs none |
 | `LLM_CHAT_NUM_CTX`, `LLM_CHAT_REASONING_EFFORT` | – | Per-request context (native Ollama only) and thinking budget (`none` … `high`) |
@@ -334,9 +335,11 @@ docker compose up -d
 | `LLM_CHAT_PAID_RPM`, `LLM_CHAT_PAID_CHUNK_SIZE`, `LLM_CHAT_PAID_TIMEOUT_SECONDS`, `LLM_CHAT_PAID_SLOW_TIMEOUT_SECONDS` | `15`, `20`, `15`, `45` | Pacing/timeout for the paid host; empty values keep those defaults |
 
 The explicit `LLM_DECISION_*` endpoint is the primary Add Rating and Scraper
-plot-comparison model whenever any of those variables is non-empty; if its
+plot-comparison model whenever any of those variables are non-empty; if its
 preflight fails, the local `OLLAMA_*` primary and fallback are preflighted and
-used. Leave all `LLM_DECISION_*` variables empty to use only the local Ollama
+used. With `API=decisions` it is also the primary Move Transcoded genre model,
+with `LLM_CHAT_*` and its paid fallback as the chat backup. Leave all
+`LLM_DECISION_*` variables empty to use only the local Ollama
 configuration. `API=decisions` sends both plot descriptions to the provider and
 uses the returned same-film probability directly as the 0–1 plot score
 (existing thresholds are not calibrated for it; previously stored NFO plot
@@ -421,29 +424,42 @@ regardless of the fallback setting; `weak_genre_fallback` only decides what
 happens when there is no LLM answer at all (`rule` keeps the guess — set it to
 `queue` for a fully automatic, no-guessing pipeline).
 
-Recordings that no rule classifies land in the **review queue**. With a chat
-endpoint configured (`LLM_CHAT_BASE_URL` + `LLM_CHAT_MODEL`) one batched request
-asks a model for a genre per queued recording — not per file, and only for the
-leftovers, so a scan with clean rules never calls it. Verdicts are validated
-against the genres in the run's scope — films and shows included, so the model
-can name what a recording really is instead of forcing it into a concert — and
-logged as
-`LLM GENRE: …`, counted as `llm=N` in the summary and cached in
-`<config_dir>/move_transcoded/llm_genre_cache.json` (keyed by model, the short
-reason included), so a re-scan is stable and free. Delete that file to force
-fresh verdicts (e.g. after changing the prompt); a model change invalidates it
-automatically.
+Recordings that no rule classifies land in the **review queue**. When an explicit
+Decisions API endpoint is configured (`LLM_DECISION_API=decisions`), it is the
+primary genre model: one batched request sends dense factual labels per queued
+recording (title, Info, country, year, runtime, original title, description
+metadata, description, NFO title/year and NFO genres) and one typed `noul`
+question per offered target genre. The questions name the actual target
+directory and, for excluded genres such as `filme`, state explicitly that the
+recording stays in the source directory. The highest probability `>= 0.5` wins;
+a lower result stays unresolved. The shared `LLM_DECISION_FALLBACK_*` endpoint
+is tried when the primary Decisions request fails.
+
+A configured chat endpoint (`LLM_CHAT_BASE_URL` + `LLM_CHAT_MODEL`) is the
+fallback for unresolved or failed Decisions requests; without a Decisions
+endpoint it remains the primary path as before. Its existing OpenCode Go paid
+fallback (`LLM_CHAT_PAID_*`) still takes over on quota failures. Verdicts are
+validated against the genres in the run's scope — films and shows included, so
+the model can name what a recording really is instead of forcing it into a
+concert — and logged as `LLM GENRE: …`, counted as `llm=N` in the summary and
+cached in `<config_dir>/move_transcoded/llm_genre_cache.json` per model and
+backend (Decisions cache keys start with `decisions:`, the short reason included),
+so a re-scan is stable and free. Delete that file to force fresh verdicts (e.g.
+after changing the prompt); a model change invalidates it automatically.
 
 The run log documents every step, so the quality can be judged without the UI:
 
 ```
-LLM GENRE REQUEST: items=3 model=gemini-3.5-flash-lite api=openai genres=[krimi, serien, dok, musik]
-LLM GENRE: Wilde Wälder -> dok — Dokumentation über den Böhmerwald (gemini-3.5-flash-lite)
-LLM GENRE UNKNOWN: Sommerfest 2024 — Titel nennt weder Serie noch Genre (stays in the queue)
-LLM GENRE OVERRIDE: Das große Konzert: keyword rule 'musik' -> dok — Blasmusik-Doku
-LLM GENRE RESPONSE: 4.32s, answers=3 verdicts=2 unknown=1 model=gemini-3.5-flash-lite
-LLM GENRE SUMMARY: weak=1 queue_promoted=1 overridden=1 verdicts=2
-TRANSFER PLAN: … -> /media/tv/DokHD/DokHD5 (LLM genre 'dok' — Dokureihe laut EPG)
+LLM GENRE REQUEST: items=3 chunks=1 chunk_size=20 model=gemini-decision-2 api=decisions genres=[krimi, serien, filme, dok, musik, unterhaltung]
+LLM GENRE: Wilde Wälder -> dok — Decision p=0.91 (gemini-decision-2)
+LLM GENRE UNKNOWN: Sommerfest 2024 — Decision max p=0.34 (stays in the queue)
+LLM GENRE RESPONSE: chunk=1/1 0.84s answers=3 unknown=1 rejected=0 model=gemini-decision-2
+LLM GENRE SUMMARY: chunks=1 failed_chunks=0 verdicts=2 unknown=1 rejected=0
+LLM GENRE REQUEST: items=1 chunks=1 chunk_size=20 rpm=15 model=gemini-3.5-flash-lite api=openai genres=[krimi, serien, filme, dok, musik, unterhaltung]
+LLM GENRE: Sommerfest 2024 -> dok — Dokumentation über das Dorffest (gemini-3.5-flash-lite)
+LLM GENRE RESPONSE: chunk=1/1 1.20s answers=1 unknown=0 rejected=0 model=gemini-3.5-flash-lite
+LLM GENRE SUMMARY: chunks=1 failed_chunks=0 verdicts=1 unknown=0 rejected=0
+TRANSFER PLAN: … -> /media/tv/DokHD (LLM genre 'dok' — Decision p=0.91)
 ```
 
 A verdict in an excluded genre (`filme`, `unterhaltung`) is never moved: the

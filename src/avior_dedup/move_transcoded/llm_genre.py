@@ -1,11 +1,15 @@
-"""LLM fallback: let a chat model pick the genre of otherwise unclassifiable recordings.
+"""LLM genre routing: Decisions API first, chat model as fallback.
 
 The rule pipeline (existing series dirs -> known_series -> episode markers ->
 EPG title rules -> EPG genre words -> filename keywords) is deterministic and
-decides almost everything; whatever is left lands in the review queue. When a
-chat endpoint is configured (``LLM_CHAT_*``), ONE batched request asks for a
-genre per queued recording. The answers are validated against the configured
-genres and cached in the module config dir, so re-scans stay stable and cheap.
+decides almost everything; whatever is left lands in the review queue. When
+explicit Decisions API endpoints are configured (``LLM_DECISION_API=decisions``),
+one batched request per chunk sends rich factual metadata labels and one typed
+``noul`` statement per offered target genre. The best probability >= 0.5 wins;
+low-confidence entries fall through to the configured ``LLM_CHAT_*`` model and,
+when that hits a quota, to the paid OpenCode Go fallback. Verdicts are cached
+per model and backend in the module config dir, so re-scans stay stable and
+cheap.
 
 Nothing in here may break a run: every failure logs and yields no verdicts,
 which keeps the queue as the safe fallback.
@@ -14,6 +18,7 @@ which keeps the queue as the safe fallback.
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import socket
@@ -21,14 +26,23 @@ import time
 import urllib.error
 import urllib.request
 import uuid
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
-from typing import Any, Callable, Sequence
+from typing import Any, Callable, Mapping, Sequence
+
+from movie_metadata.llm_provider import load_configured_endpoints
+from movie_metadata.metadata import extract_txt_metadata
+from movie_metadata.suffixes import strip_to_stem
 
 from .config import Config, module_data_dir
 from .series import normalize_name
 
 CACHE_NAME = "llm_genre_cache.json"
 UNKNOWN = "unknown"
+DECISION_MAX_QUESTIONS = 255
+DECISION_THRESHOLD = 0.5
+DECISION_ATTEMPTS = 4
+CONTEXT_DESCRIPTION_CHARS = 400
 _SETTING_ENV_NAMES = (
     "API", "BASE_URL", "MODEL", "API_KEY", "NUM_CTX", "REASONING_EFFORT",
     "RESULT_CHARS", "RPM", "CHUNK_SIZE", "TIMEOUT_SECONDS", "SLOW_TIMEOUT_SECONDS",
@@ -57,12 +71,103 @@ GENRE_MEANINGS: dict[str, str] = {
     "unterhaltung": "Show, Quiz, Comedy, Kabarett, Talk, Reality",
     "filme": "Spielfilm / Fernsehfilm / Kinofilm",
 }
+_CONTEXT_ORDER = (
+    "Titel", "Info", "Genre (Info)", "Land", "Jahr", "Laufzeit",
+    "Originaltitel", "Beschreibungs-Meta", "Beschreibung", "NFO", "NFO-Genres",
+)
+
+
+def _nfo_context(base_path: str) -> dict[str, Any]:
+    try:
+        root = ET.parse(base_path + ".nfo").getroot()
+    except (OSError, ET.ParseError, ValueError):
+        return {}
+    return {
+        "title": (root.findtext("title") or "").strip(),
+        "year": (root.findtext("year") or "").strip(),
+        "genres": [
+            (genre.text or "").strip()
+            for genre in root.findall("genre")
+            if (genre.text or "").strip()
+        ],
+    }
+
+
+def _genre_context_fields(
+    video_path: str | None,
+    stem: str,
+    epg: str = "",
+    plot: str = "",
+) -> dict[str, str]:
+    """Factual metadata for one recording, in DVBviewer's genre-input shape."""
+    fields: dict[str, str] = {}
+    meta: Mapping[str, Any] = {}
+    nfo: Mapping[str, Any] = {}
+    path = str(video_path or "")
+    if path:
+        base_path = os.path.join(
+            os.path.dirname(path), strip_to_stem(os.path.basename(path))
+        )
+        try:
+            meta = extract_txt_metadata(base_path) or {}
+        except Exception:  # noqa: BLE001 - metadata is optional context
+            meta = {}
+        nfo = _nfo_context(base_path)
+
+    def add(key: str, value: object) -> None:
+        if value is None:
+            return
+        text = str(value).strip()
+        if text:
+            fields[key] = text
+
+    add("Titel", meta.get("title"))
+    info = str(meta.get("info_line") or "").strip()
+    if info:
+        add("Info", info[:200])
+    elif epg:
+        add("Info", epg[:200])
+    add("Genre (Info)", meta.get("genre"))
+    countries = meta.get("countries") or []
+    if isinstance(countries, (list, tuple)):
+        add("Land", ", ".join(str(item) for item in countries if str(item).strip()))
+    else:
+        add("Land", countries)
+    add("Jahr", meta.get("year"))
+    if meta.get("duration") not in (None, ""):
+        add("Laufzeit", f"{meta.get('duration')} min")
+    add("Originaltitel", meta.get("bracketed_text_from_infoline"))
+    add("Beschreibungs-Meta", meta.get("description_meta_line"))
+    description = str(meta.get("description") or "") or plot
+    if description:
+        add("Beschreibung", " ".join(description.split())[:CONTEXT_DESCRIPTION_CHARS])
+    nfo_title = str(nfo.get("title") or "").strip()
+    nfo_year = str(nfo.get("year") or "").strip()
+    if nfo_title or nfo_year:
+        add("NFO", f"{nfo_title} ({nfo_year})" if nfo_year else nfo_title)
+    nfo_genres = nfo.get("genres") or []
+    if nfo_genres:
+        add("NFO-Genres", ", ".join(str(item) for item in nfo_genres))
+    return fields
+
+
+def build_genre_context(
+    video_path: str | None,
+    stem: str,
+    epg: str = "",
+    plot: str = "",
+) -> str:
+    """Build one factual input label for a Decision genre request."""
+    fields = _genre_context_fields(video_path, stem, epg, plot)
+    parts = [f"Aufnahme: {stem}"]
+    parts.extend(f"{key}: {fields[key]}" for key in _CONTEXT_ORDER if key in fields)
+    return " | ".join(parts)
 
 SYSTEM_PROMPT = """\
 Du sortierst TV-Aufnahmen aus einem Transcode-Ordner in die Genre-Ordner einer \
 Mediathek. Eine Aufnahme ist genau ein Element der Liste: Dateiname (meist \
-"<Serientitel> - <Episodentitel>"), optional EPG-Metadaten und die \
-EPG-Beschreibung (Plot).
+"<Serientitel> - <Episodentitel>"), optional EPG-Metadaten, die \
+EPG-Beschreibung (Plot) und zusätzlicher Kontext.
 
 Regeln:
 - Ordne jede Aufnahme GENAU EINEM Genre aus der vorgegebenen Genre-Liste zu.
@@ -306,20 +411,7 @@ def _cache_path(cache_name: str = CACHE_NAME) -> str:
     return str(module_data_dir() / cache_name)
 
 
-def _load_cache(model: str, cache_name: str = CACHE_NAME) -> dict[str, Verdict]:
-    """Cached verdicts for THIS model; a model change invalidates them.
-
-    Accepts the older shape (``{key: "dok"}`` without a reason) so an existing
-    cache keeps working after the rationale was added.
-    """
-    try:
-        with open(_cache_path(cache_name), encoding="utf-8") as fh:
-            data = json.load(fh)
-    except (OSError, ValueError):
-        return {}
-    if not isinstance(data, dict) or data.get("model") != model:
-        return {}
-    entries = data.get("genres")
+def _decode_cache_entries(entries: Any) -> dict[str, Verdict]:
     if not isinstance(entries, dict):
         return {}
     verdicts: dict[str, Verdict] = {}
@@ -333,18 +425,58 @@ def _load_cache(model: str, cache_name: str = CACHE_NAME) -> dict[str, Verdict]:
     return verdicts
 
 
+def _encode_cache_entries(entries: dict[str, Verdict]) -> dict[str, dict[str, str]]:
+    return {
+        key: {"genre": verdict.genre, "reason": verdict.reason}
+        for key, verdict in entries.items()
+    }
+
+
+def _read_cache_models(cache_name: str = CACHE_NAME) -> dict[str, dict[str, Verdict]]:
+    try:
+        with open(_cache_path(cache_name), encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    models: dict[str, dict[str, Verdict]] = {}
+    raw_models = data.get("models")
+    if isinstance(raw_models, dict):
+        for model, entries in raw_models.items():
+            if isinstance(model, str):
+                models[model] = _decode_cache_entries(entries)
+    # Backwards compatibility with the old single-model file shape.
+    model = data.get("model")
+    if isinstance(model, str) and isinstance(data.get("genres"), dict):
+        models.setdefault(model, _decode_cache_entries(data["genres"]))
+    return models
+
+
+def _load_cache(model: str, cache_name: str = CACHE_NAME) -> dict[str, Verdict]:
+    """Cached verdicts for THIS model; a model change invalidates them.
+
+    Accepts the older shape (``{key: "dok"}`` without a reason) so an existing
+    cache keeps working after the rationale was added.
+    """
+    return _read_cache_models(cache_name).get(model, {})
+
+
 def _store_cache(model: str, entries: dict[str, Verdict],
                  cache_name: str = CACHE_NAME) -> None:
     path = _cache_path(cache_name)
+    models = _read_cache_models(cache_name)
+    models[model] = entries
     try:
         temporary = path + ".tmp"
         with open(temporary, "w", encoding="utf-8", newline="\n") as fh:
             json.dump(
                 {
                     "model": model,
-                    "genres": {
-                        key: {"genre": v.genre, "reason": v.reason}
-                        for key, v in entries.items()
+                    "genres": _encode_cache_entries(entries),
+                    "models": {
+                        name: _encode_cache_entries(values)
+                        for name, values in sorted(models.items())
                     },
                 },
                 fh, ensure_ascii=False, indent=1, sort_keys=True)
@@ -529,18 +661,27 @@ def _genre_menu(allowed: Sequence[str]) -> str:
     return "\n".join(lines)
 
 
-def _user_message(items: Sequence[tuple[str, ...]], allowed: Sequence[str]) -> str:
+def _user_message(
+    items: Sequence[tuple[str, ...]],
+    allowed: Sequence[str],
+    contexts: Mapping[str, str] | None = None,
+) -> str:
     """``items`` is (stem, epg metadata[, plot text]) per recording."""
+    contexts = contexts or {}
     payload = []
     for index, item in enumerate(items, start=1):
         stem, epg = item[0], item[1]
         description = item[2] if len(item) > 2 else ""
-        payload.append({
+        entry = {
             "index": index,
             "dateiname": stem,
             "epg": epg[:300],
             "beschreibung": description[:400],
-        })
+        }
+        context = contexts.get(normalize_name(stem))
+        if context:
+            entry["kontext"] = context
+        payload.append(entry)
     return (
         "Genre-Liste:\n"
         f"{_genre_menu(allowed)}\n\n"
@@ -550,7 +691,255 @@ def _user_message(items: Sequence[tuple[str, ...]], allowed: Sequence[str]) -> s
     )
 
 
-def suggest_genres(
+def genre_llm_configured(env: Mapping[str, str] | None = None) -> bool:
+    """True when a chat and/or Decisions genre backend is configured."""
+    if Settings.from_env(env).enabled():
+        return True
+    endpoints, _error = _decision_endpoints(env)
+    return bool(endpoints)
+
+
+def _decision_endpoints(
+    env: Mapping[str, str] | None = None,
+) -> tuple[list[Any], Exception | None]:
+    """Configured Decisions API endpoints for genre routing, plus config error."""
+    try:
+        endpoints = load_configured_endpoints(os.environ if env is None else env)
+    except Exception as exc:  # invalid LLM_DECISION_* must not break a run
+        return [], exc
+    if not endpoints:
+        return [], None
+    return [
+        endpoint for endpoint in endpoints
+        if str(getattr(endpoint, "api", "")).lower() == "decisions"
+    ], None
+
+
+def _decision_cache_identity(endpoint: Any) -> str:
+    return f"decisions:{getattr(endpoint, 'model', '')}"
+
+
+def _decision_question_spec(genre: str, cfg: Config, index: int) -> dict[str, Any]:
+    meaning = GENRE_MEANINGS.get(genre, genre)
+    target = str(cfg.genres.get(genre, genre)).replace("\\", "/")
+    if genre in cfg.excluded_genres:
+        instructions = (
+            f"Eintrag {index}: Ist diese Aufnahme {meaning} und bleibt sie im "
+            f"Source-Verzeichnis (nicht nach '{target}' verschieben)?"
+        )
+        true_description = (
+            f"Der Eintrag {index} ist {meaning} und bleibt im Source-Verzeichnis."
+        )
+        false_description = (
+            f"Der Eintrag {index} ist nicht {meaning} und gehört nicht ins "
+            "Source-Verzeichnis."
+        )
+    else:
+        instructions = (
+            f"Eintrag {index}: Gehört diese Aufnahme in das Zielverzeichnis "
+            f"'{target}' ({meaning})?"
+        )
+        true_description = (
+            f"Der Eintrag {index} gehört eindeutig in das Zielverzeichnis "
+            f"'{target}' ({meaning})."
+        )
+        false_description = (
+            f"Der Eintrag {index} gehört nicht in das Zielverzeichnis '{target}'."
+        )
+    return {
+        "type": "noul",
+        "instructions": instructions,
+        "criteria": {
+            "true_description": true_description,
+            "false_description": false_description,
+        },
+    }
+
+
+def _decision_questions(
+    offered: Sequence[str],
+    cfg: Config,
+    count: int,
+) -> dict[str, dict[str, Any]]:
+    questions: dict[str, dict[str, Any]] = {}
+    for index in range(1, count + 1):
+        for genre_index, genre in enumerate(offered):
+            questions[f"{index}__g{genre_index}"] = _decision_question_spec(
+                genre, cfg, index
+            )
+    return questions
+
+
+def _decision_probability(answer: Any) -> float | None:
+    if not isinstance(answer, dict) or answer.get("type") != "noul":
+        return None
+    value = answer.get("noul")
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    probability = float(value)
+    if not math.isfinite(probability) or not 0.0 <= probability <= 1.0:
+        return None
+    return probability
+
+
+def _decision_assignments(
+    answers: Any,
+    count: int,
+    offered: Sequence[str],
+) -> dict[int, tuple[str, str]]:
+    if not isinstance(answers, dict):
+        raise ValueError("Decisions response is not an object")
+    assignments: dict[int, tuple[str, str]] = {}
+    for index in range(1, count + 1):
+        scored: list[tuple[float, int, str]] = []
+        for genre_index, genre in enumerate(offered):
+            probability = _decision_probability(answers.get(f"{index}__g{genre_index}"))
+            if probability is not None:
+                scored.append((probability, -genre_index, genre))
+        if not scored:
+            raise ValueError(f"missing valid genre answer for entry {index}")
+        best_probability, _negative_index, genre = max(scored)
+        if best_probability < DECISION_THRESHOLD:
+            assignments[index] = (
+                UNKNOWN,
+                f"Decision max p={best_probability:.2f}",
+            )
+        else:
+            assignments[index] = (genre, f"Decision p={best_probability:.2f}")
+    return assignments
+
+
+def _decision_item_context(
+    item: Sequence[str],
+    contexts: Mapping[str, str] | None,
+) -> str:
+    stem = item[0]
+    if contexts:
+        context = contexts.get(normalize_name(stem))
+        if context:
+            return str(context)
+    epg = item[1] if len(item) > 1 else ""
+    plot = item[2] if len(item) > 2 else ""
+    return build_genre_context(None, stem, epg, plot)
+
+
+def _decision_request(
+    endpoint: Any,
+    chunk: Sequence[tuple[str, ...]],
+    contexts: Mapping[str, str] | None,
+    offered: Sequence[str],
+    cfg: Config,
+) -> dict[int, tuple[str, str]]:
+    input_text = "\n".join(
+        f"{index}. {_decision_item_context(item, contexts)}"
+        for index, item in enumerate(chunk, start=1)
+    )
+    questions = _decision_questions(offered, cfg, len(chunk))
+    answers = endpoint.decisions_batch(
+        input_text,
+        questions,
+        wait=True,
+        attempts=DECISION_ATTEMPTS,
+    )
+    return _decision_assignments(answers, len(chunk), offered)
+
+
+def _suggest_genres_decisions(
+    items: Sequence[tuple[str, ...]],
+    contexts: Mapping[str, str] | None,
+    cfg: Config,
+    offered: Sequence[str],
+    log: Callable[[str], None],
+    endpoints: Sequence[Any],
+    cache_name: str,
+    settings: Settings,
+) -> dict[str, Verdict]:
+    verdicts: dict[str, Verdict] = {}
+    cache_ids = [_decision_cache_identity(endpoint) for endpoint in endpoints]
+    caches = [_load_cache(identity, cache_name) for identity in cache_ids]
+    pending: list[tuple[str, ...]] = []
+    for item in items:
+        key = normalize_name(item[0])
+        cached = None
+        for cache in caches:
+            candidate = cache.get(key)
+            if candidate is not None and candidate.genre in offered:
+                cached = candidate
+                break
+        if cached is not None:
+            verdicts[key] = cached
+        else:
+            pending.append(tuple(item))
+    if verdicts:
+        log(f"LLM GENRE CACHE: {len(verdicts)} verdict(s) reused "
+            f"({', '.join(cache_ids)})")
+    if not pending:
+        return verdicts
+
+    max_chunk = max(1, DECISION_MAX_QUESTIONS // max(1, len(offered)))
+    requested_chunk = int(getattr(settings, "chunk_size", 20) or 20)
+    chunk_size = max(1, min(requested_chunk, max_chunk))
+    chunks = [
+        pending[index:index + chunk_size]
+        for index in range(0, len(pending), chunk_size)
+    ]
+    models = ", ".join(str(getattr(endpoint, "model", "?")) for endpoint in endpoints)
+    log(f"LLM GENRE REQUEST: items={len(pending)} chunks={len(chunks)} "
+        f"chunk_size={chunk_size} model={models} api=decisions genres={offered}")
+    unknown = 0
+    rejected = 0
+    failed_chunks = 0
+    for number, chunk in enumerate(chunks, start=1):
+        started = time.perf_counter()
+        applied = False
+        for endpoint_index, endpoint in enumerate(endpoints):
+            model = str(getattr(endpoint, "model", "?"))
+            try:
+                assignments = _decision_request(
+                    endpoint, chunk, contexts, offered, cfg
+                )
+            except Exception as exc:  # noqa: BLE001 - chat fallback remains
+                log(f"LLM GENRE DECISION ERROR: chunk={number}/{len(chunks)} "
+                    f"model={model} {exc}")
+                continue
+            applied = True
+            chunk_unknown = 0
+            chunk_rejected = 0
+            for index, (genre, reason) in assignments.items():
+                stem = chunk[index - 1][0]
+                key = normalize_name(stem)
+                if genre == UNKNOWN:
+                    unknown += 1
+                    chunk_unknown += 1
+                    log(f"LLM GENRE UNKNOWN: {stem} — {reason} (stays in the queue)")
+                    continue
+                if genre not in offered:
+                    rejected += 1
+                    chunk_rejected += 1
+                    log(f"LLM GENRE REJECTED: {stem} -> {genre!r} is not an offered genre")
+                    continue
+                verdict = Verdict(genre, reason)
+                verdicts[key] = verdict
+                caches[endpoint_index][key] = verdict
+                log(f"LLM GENRE: {stem} -> {verdict.label()} ({model})")
+            _store_cache(
+                cache_ids[endpoint_index],
+                dict(caches[endpoint_index]),
+                cache_name,
+            )
+            elapsed = time.perf_counter() - started
+            log(f"LLM GENRE RESPONSE: chunk={number}/{len(chunks)} {elapsed:.2f}s "
+                f"answers={len(assignments)} unknown={chunk_unknown} "
+                f"rejected={chunk_rejected} model={model}")
+            break
+        if not applied:
+            failed_chunks += 1
+    log(f"LLM GENRE SUMMARY: chunks={len(chunks)} failed_chunks={failed_chunks} "
+        f"verdicts={len(verdicts)} unknown={unknown} rejected={rejected}")
+    return verdicts
+
+
+def _suggest_genres_chat(
     items: Sequence[tuple[str, ...]],
     cfg: Config,
     allowed: set[str],
@@ -560,6 +949,7 @@ def suggest_genres(
     stats: dict[str, int] | None = None,
     fallback: Settings | None = None,
     use_paid_fallback: bool = True,
+    contexts: Mapping[str, str] | None = None,
 ) -> dict[str, Verdict]:
     """Genre per queued recording: ``{normalized stem: Verdict}``.
 
@@ -575,9 +965,6 @@ def suggest_genres(
     if not items:
         return {}
     settings = settings or Settings.from_env()
-    if stats is not None:
-        stats["failed_chunks"] = 0
-        stats["aborted"] = 0
     if not settings.enabled():
         return {}
 
@@ -626,7 +1013,9 @@ def suggest_genres(
                     settings,
                     [
                         {"role": "system", "content": SYSTEM_PROMPT},
-                        {"role": "user", "content": _user_message(chunk, offered)},
+                        {"role": "user", "content": _user_message(
+                            chunk, offered, contexts=contexts
+                        )},
                     ],
                 )
                 if len(answer) > settings.result_chars:
@@ -723,10 +1112,10 @@ def suggest_genres(
                 f"{len(remaining)} remaining item(s), cache "
                 f"{_fallback_cache_name(cache_name)}")
             paid_stats: dict[str, int] = {}
-            more = suggest_genres(
+            more = _suggest_genres_chat(
                 remaining, cfg, allowed, log, settings=paid,
                 cache_name=_fallback_cache_name(cache_name), stats=paid_stats,
-                fallback=None, use_paid_fallback=False,
+                fallback=None, use_paid_fallback=False, contexts=contexts,
             )
             verdicts.update(more)
             if stats is not None:
@@ -739,5 +1128,56 @@ def suggest_genres(
                     stats["failed_chunks"] = 0
                     log(f"LLM GENRE FALLBACK COMPLETE: {len(more)} verdict(s) "
                         f"recovered by {paid.model}")
+    return verdicts
+
+
+def suggest_genres(
+    items: Sequence[tuple[str, ...]],
+    cfg: Config,
+    allowed: set[str],
+    log: Callable[[str], None],
+    settings: Settings | None = None,
+    cache_name: str = CACHE_NAME,
+    stats: dict[str, int] | None = None,
+    fallback: Settings | None = None,
+    use_paid_fallback: bool = True,
+    contexts: Mapping[str, str] | None = None,
+) -> dict[str, Verdict]:
+    """Genre per queued recording: ``{normalized stem: Verdict}``.
+
+    Configured Decisions API endpoints (``LLM_DECISION_API=decisions``) run
+    first with rich factual labels and one typed statement per offered genre.
+    Low-confidence decisions stay unresolved and fall back to the configured
+    ``LLM_CHAT_*`` model; its paid fallback still handles quota failures.
+    Without a Decisions endpoint the existing chat path is unchanged.
+    """
+    if not items:
+        return {}
+    settings = settings or Settings.from_env()
+    if stats is not None:
+        stats["failed_chunks"] = 0
+        stats["aborted"] = 0
+    offered = [key for key in cfg.genres if key in allowed]
+    if not offered:
+        return {}
+
+    contexts = contexts or {}
+    endpoints, decision_error = _decision_endpoints()
+    if decision_error is not None:
+        log(f"LLM GENRE DECISION CONFIG ERROR: {decision_error}")
+    verdicts: dict[str, Verdict] = {}
+    if endpoints:
+        verdicts.update(_suggest_genres_decisions(
+            items, contexts, cfg, offered, log, endpoints, cache_name, settings
+        ))
+    remaining = [
+        item for item in items if normalize_name(item[0]) not in verdicts
+    ]
+    if remaining and settings.enabled():
+        verdicts.update(_suggest_genres_chat(
+            remaining, cfg, allowed, log, settings=settings,
+            cache_name=cache_name, stats=stats, fallback=fallback,
+            use_paid_fallback=use_paid_fallback, contexts=contexts,
+        ))
     return verdicts
 

@@ -13,7 +13,8 @@
 #   OLLAMA_BASE_URL_FALLBACK, OLLAMA_MODEL_FALLBACK
 #   OLLAMA_NUM_CTX, OLLAMA_REASONING_EFFORT
 #   LLM_DECISION_* (primary plot-comparison endpoint for Add Rating and
-#   Scraper; on a failed preflight the local OLLAMA_* primary/fallback chain
+#   Scraper, and primary Move Transcoded genre endpoint when API=decisions;
+#   on a failed plot preflight the local OLLAMA_* primary/fallback chain
 #   is used. Primary/fallback each require API, BASE_URL, MODEL and, except
 #   for API=ollama, API_KEY; supports API=decisions|openai|ollama. Optional
 #   per-endpoint TIMEOUT_SECONDS and local RPM/TPM/RPD limits.)
@@ -22,8 +23,9 @@
 #   TZ (defaults to Europe/Berlin)
 #
 # Optional:
-#   LLM_CHAT_* (Move Transcoded LLM genre fallback; off when BASE_URL or MODEL
-#   is empty. API: openai (default) or ollama.)
+#   LLM_CHAT_* (Move Transcoded chat genre fallback after Decisions or primary
+#   when no Decisions endpoint is configured; off when BASE_URL or MODEL is
+#   empty. API: openai (default) or ollama.)
 #   LLM_CHAT_PAID_* (paid OpenCode Go fallback; off without an API key. The
 #   free model always runs first, then the cheapest Go model takes over.)
 # Optional override:
@@ -89,7 +91,8 @@ services:
       AVIOR_DEDUP_CONFIG_DIR: ${AVIOR_DEDUP_CONFIG_DIR:-/config}
       AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG: ${AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG:-/config/move_transcoded/config.yaml}
       AVIOR_DEDUP_PORT: ${AVIOR_DEDUP_PORT:-8642}
-      # Move Transcoded: LLM genre fallback for recordings no rule classifies.
+      # Move Transcoded: chat genre fallback for recordings no rule classifies
+      # (after LLM_DECISION_API=decisions, or primary when Decisions is off).
       # Off unless LLM_CHAT_BASE_URL and LLM_CHAT_MODEL are set.
       LLM_CHAT_API: ${LLM_CHAT_API:-}
       LLM_CHAT_BASE_URL: ${LLM_CHAT_BASE_URL:-}
