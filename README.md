@@ -330,7 +330,7 @@ docker compose up -d
 | `LLM_CHAT_PAID_API_KEY` | – | Key of an OpenCode Go subscription; **without it no paid fallback is used** |
 | Go client headers | automatic | Requests send `User-Agent: avior-dedup/0.1` and a stable `x-opencode-session`; Go rejects generic HTTP-library agents |
 | `LLM_CHAT_PAID_API`, `LLM_CHAT_PAID_NUM_CTX`, `LLM_CHAT_PAID_REASONING_EFFORT`, `LLM_CHAT_PAID_RESULT_CHARS` | `openai`, –, `none`, `4000` | API style and per-request overrides for the paid host |
-| `LLM_CHAT_PAID_RPM`, `LLM_CHAT_PAID_CHUNK_SIZE`, `LLM_CHAT_PAID_TIMEOUT_SECONDS`, `LLM_CHAT_PAID_SLOW_TIMEOUT_SECONDS` | `15`, `20`, `15`, `45` | Pacing/timeout for the paid host; empty values keep those defaults |
+| `LLM_CHAT_PAID_RPM`, `LLM_CHAT_PAID_CHUNK_SIZE`, `LLM_CHAT_PAID_TIMEOUT_SECONDS`, `LLM_CHAT_PAID_SLOW_TIMEOUT_SECONDS` | `10`, `20`, `15`, `45` | Pacing/timeout for the paid host; empty values keep those defaults |
 
 The explicit `LLM_DECISION_*` endpoint is the primary Add Rating and Scraper
 plot-comparison model whenever any of those variables are non-empty; if its
