@@ -283,10 +283,28 @@ def go_model_choice(env: dict[str, str] | None = None) -> dict[str, Any]:
     }
 
 
+def paid_model_choice(env: dict[str, str] | None = None) -> dict[str, Any]:
+    """Use an explicit paid endpoint when both URL and model are configured.
+
+    Explicit values are never rewritten to a Go catalog model; ``auto`` or a
+    missing pair keeps the live Go-catalog selection.
+    """
+    source = os.environ if env is None else env
+    base_url = (source.get("LLM_CHAT_PAID_BASE_URL") or "").strip()
+    model = (source.get("LLM_CHAT_PAID_MODEL") or "").strip()
+    if (base_url and model
+            and base_url.lower() != "auto" and model.lower() != "auto"):
+        return {
+            "base_url": base_url, "model": model,
+            "allowance": 0, "score": 0, "source": "configured",
+        }
+    return go_model_choice(env)
+
+
 def describe_paid_fallback(log: Callable[[str], None],
                            env: dict[str, str] | None = None) -> dict[str, Any]:
     """Log the run's paid-model choice (called once at run start)."""
-    choice = go_model_choice(env)
+    choice = paid_model_choice(env)
     log(f"LLM PAID SELECTION: {choice['model']} — {choice['source']} "
         f"(allowance={choice['allowance']}, score={choice['score']:.1f}, "
         f"base={choice['base_url']})")
@@ -320,12 +338,12 @@ class Settings:
 
     @classmethod
     def for_paid(cls, env: dict[str, str] | None = None) -> "Settings":
-        """OpenCode Go fallback settings from ``LLM_CHAT_PAID_*``.
+        """Fallback settings from ``LLM_CHAT_PAID_*``.
 
-        Only pacing/timeouts inherit from ``LLM_CHAT_*``. The model and its
-        base URL are resolved from the live Go catalog: an explicitly named
-        eligible Go model is kept, anything else is replaced by the most
-        allowance-efficient chat model. The free key is never reused here.
+        Only pacing/timeouts inherit from ``LLM_CHAT_*``. An explicit paid
+        base URL and model pair is honored (for example AI Studio's OpenAI
+        endpoint); otherwise the most allowance-efficient Go catalog model is
+        selected. The free key is never reused here.
         """
         source = os.environ if env is None else env
         merged = dict(source)
@@ -336,7 +354,7 @@ class Settings:
             if value:
                 merged[f"LLM_CHAT_{name}"] = value
 
-        choice = go_model_choice(source)
+        choice = paid_model_choice(source)
         merged["LLM_CHAT_BASE_URL"] = choice["base_url"]
         merged["LLM_CHAT_MODEL"] = choice["model"]
         for name, default in _PAID_DEFAULTS.items():

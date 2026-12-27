@@ -70,6 +70,20 @@ class SettingsTests(unittest.TestCase):
             llm_genre.Settings.from_env({"LLM_CHAT_CHUNK_SIZE": "500"}).chunk_size, 50
         )
 
+    def test_explicit_paid_base_url_and_model_are_used(self):
+        env = {**ENV, "LLM_CHAT_PAID_API_KEY": "paid",
+               "LLM_CHAT_PAID_BASE_URL": "https://generativelanguage.googleapis.com/v1beta/openai",
+               "LLM_CHAT_PAID_MODEL": "gemini-3.5-flash-lite"}
+        with patch.object(llm_genre, "_fetch_go_models") as fetch:
+            choice = llm_genre.paid_model_choice(env)
+            paid = llm_genre.Settings.for_paid(env)
+        fetch.assert_not_called()
+        self.assertEqual(choice["source"], "configured")
+        self.assertEqual(paid.base_url, env["LLM_CHAT_PAID_BASE_URL"])
+        self.assertEqual(paid.model, "gemini-3.5-flash-lite")
+        self.assertEqual(paid.api_key, "paid")
+        self.assertTrue(paid.fallback_ready())
+
     def test_paid_model_is_chosen_dynamically_from_the_go_catalog(self):
         env = {**ENV, "LLM_CHAT_PAID_API_KEY": "paid",
                "LLM_CHAT_PAID_BASE_URL": "https://wrong.example/v1"}
