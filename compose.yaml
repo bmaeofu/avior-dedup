@@ -112,11 +112,8 @@ services:
       # always tried first; when it hits its quota, the cheapest OpenCode Go
       # model takes over the remaining items. Without LLM_CHAT_PAID_API_KEY
       # the fallback stays off. At every run start the live Go catalog is
-      # ranked by allowance/token price; BASE_URL and MODEL below are ignored
-      # in favour of the cheapest eligible Go chat model ("auto").
+      # ranked by allowance/token price.
       LLM_CHAT_PAID_API: ${LLM_CHAT_PAID_API:-openai}
-      LLM_CHAT_PAID_BASE_URL: ${LLM_CHAT_PAID_BASE_URL:-auto}
-      LLM_CHAT_PAID_MODEL: ${LLM_CHAT_PAID_MODEL:-auto}
       LLM_CHAT_PAID_API_KEY: ${LLM_CHAT_PAID_API_KEY:-}
       LLM_CHAT_PAID_NUM_CTX: ${LLM_CHAT_PAID_NUM_CTX:-}
       LLM_CHAT_PAID_REASONING_EFFORT: ${LLM_CHAT_PAID_REASONING_EFFORT:-none}
