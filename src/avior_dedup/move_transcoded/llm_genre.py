@@ -7,9 +7,9 @@ explicit Decisions API endpoints are configured (``LLM_DECISION_API=decisions``)
 one batched request per chunk sends rich factual metadata labels and one typed
 ``noul`` statement per offered target genre. The best probability >= 0.5 wins;
 low-confidence entries fall through to the configured ``LLM_CHAT_*`` model and,
-when that hits a quota, to the paid OpenCode Go fallback. Verdicts are cached
-per model and backend in the module config dir, so re-scans stay stable and
-cheap.
+when that hits a quota, to the explicitly configured paid chat fallback.
+Verdicts are cached per model and backend in the module config dir, so
+re-scans stay stable and cheap.
 
 Nothing in here may break a run: every failure logs and yields no verdicts,
 which keeps the queue as the safe fallback.
@@ -25,7 +25,6 @@ import socket
 import time
 import urllib.error
 import urllib.request
-import uuid
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from typing import Any, Callable, Mapping, Sequence
@@ -47,16 +46,7 @@ _SETTING_ENV_NAMES = (
     "API", "BASE_URL", "MODEL", "API_KEY", "NUM_CTX", "REASONING_EFFORT",
     "RESULT_CHARS", "RPM", "CHUNK_SIZE", "TIMEOUT_SECONDS", "SLOW_TIMEOUT_SECONDS",
 )
-GO_MODELS_URL = "https://opencode.ai/inference/go/v1/models"
 USER_AGENT = "avior-dedup/0.1 (+move_transcoded)"
-GO_SESSION = os.getenv("AVIOR_DEDUP_RUN_ID") or str(uuid.uuid4())
-# Used only when the live catalog is unreachable. The current best value there
-# is hy4-flash: a Go chat model with a high allowance and low token prices.
-_PAID_DEFAULTS = {
-    "API": "openai",
-    "BASE_URL": "https://opencode.ai/inference/go/openai/v1",
-    "MODEL": "hy4-flash",
-}
 
 # What each genre means for the model. Excluded genres (filme,
 # unterhaltung) are offered as well: naming them is the honest answer and the
@@ -207,108 +197,17 @@ class Verdict:
         return f"{self.genre} — {self.reason}" if self.reason else self.genre
 
 
-def _fetch_go_models(timeout: float = 10.0) -> dict[str, Any] | None:
-    """Fetch OpenCode Go's public model catalog; None means 'use defaults'."""
-    try:
-        request = urllib.request.Request(
-            GO_MODELS_URL, headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            data = json.loads(response.read().decode("utf-8", "replace"))
-    except (OSError, ValueError):
-        return None
-    return data if isinstance(data, dict) else None
-
-
-def _go_model_entries(catalog: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
-    """Eligible Go chat models: OpenAI Chat Completions, allowance, no region/training block."""
-    models = catalog.get("data", []) if isinstance(catalog, dict) else []
-    entries: dict[str, dict[str, Any]] = {}
-    for model in models:
-        if not isinstance(model, dict) or model.get("type") != "chat":
-            continue
-        base = ((model.get("api") or {}).get("chat-completions") or {}).get("base_url", "")
-        go = model.get("go") or {}
-        allowance = (go.get("monthly_usage") or {}).get("go", 0)
-        if not base or not isinstance(allowance, (int, float)) or allowance <= 0:
-            continue
-        if go.get("limited_regions") or go.get("training"):
-            continue
-        cost = ((model.get("cost") or {}).get("text") or {})
-        input_price = (cost.get("input") or {}).get("price")
-        output_price = (cost.get("output") or {}).get("price")
-        if not isinstance(input_price, (int, float)) or not isinstance(output_price, (int, float)):
-            continue
-        if input_price < 0 or output_price < 0:
-            continue
-        # Our prompts are long and the JSON answers short: input dominates.
-        score = allowance / (input_price + 0.25 * output_price)
-        entries[str(model.get("id", ""))] = {
-            "base_url": str(base), "allowance": allowance, "score": score,
-        }
-    return entries
-
-
-def choose_go_model(catalog: dict[str, Any] | None) -> tuple[str, str] | None:
-    """Return (base_url, model id) of the most allowance-efficient Go model."""
-    entries = _go_model_entries(catalog)
-    if not entries:
-        return None
-    model_id = min(entries, key=lambda key: (-entries[key]["score"],
-                                            -entries[key]["allowance"], key))
-    return entries[model_id]["base_url"], model_id
-
-
-def go_model_choice(env: dict[str, str] | None = None) -> dict[str, Any]:
-    """Resolve the cheapest Go model once; never trust a stale env model."""
-    source = os.environ if env is None else env
-    catalog = _fetch_go_models()
-    entries = _go_model_entries(catalog)
-    selected = choose_go_model(catalog)
-    if selected is not None:
-        base_url, model = selected
-        entry = entries[model]
-        return {
-            "base_url": base_url, "model": model,
-            "allowance": entry["allowance"], "score": entry["score"],
-            "source": "catalog",
-        }
-    configured = (source.get("LLM_CHAT_PAID_MODEL") or "").strip()
-    if configured.lower() == "auto":
-        # compose's default sentinel: an unset value, never a real model id
-        configured = ""
-    model = configured or _PAID_DEFAULTS["MODEL"]
-    return {
-        "base_url": _PAID_DEFAULTS["BASE_URL"], "model": model,
-        "allowance": 0, "score": 0, "source": "default",
-    }
-
-
-def paid_model_choice(env: dict[str, str] | None = None) -> dict[str, Any]:
-    """Use an explicit paid endpoint when both URL and model are configured.
-
-    Explicit values are never rewritten to a Go catalog model; ``auto`` or a
-    missing pair keeps the live Go-catalog selection.
-    """
-    source = os.environ if env is None else env
-    base_url = (source.get("LLM_CHAT_PAID_BASE_URL") or "").strip()
-    model = (source.get("LLM_CHAT_PAID_MODEL") or "").strip()
-    if (base_url and model
-            and base_url.lower() != "auto" and model.lower() != "auto"):
-        return {
-            "base_url": base_url, "model": model,
-            "allowance": 0, "score": 0, "source": "configured",
-        }
-    return go_model_choice(env)
-
-
 def describe_paid_fallback(log: Callable[[str], None],
-                           env: dict[str, str] | None = None) -> dict[str, Any]:
-    """Log the run's paid-model choice (called once at run start)."""
-    choice = paid_model_choice(env)
-    log(f"LLM PAID SELECTION: {choice['model']} — {choice['source']} "
-        f"(allowance={choice['allowance']}, score={choice['score']:.1f}, "
-        f"base={choice['base_url']})")
-    return choice
+                           env: dict[str, str] | None = None) -> Settings:
+    """Log whether the explicitly configured paid chat fallback is ready."""
+    settings = Settings.for_paid(env)
+    if settings.fallback_ready():
+        log(f"LLM PAID SELECTION: {settings.model} — configured "
+            f"(base={settings.base_url})")
+    else:
+        log("LLM PAID SELECTION: disabled (set LLM_CHAT_PAID_BASE_URL, "
+            "LLM_CHAT_PAID_MODEL and LLM_CHAT_PAID_API_KEY)")
+    return settings
 
 
 @dataclass
@@ -338,12 +237,12 @@ class Settings:
 
     @classmethod
     def for_paid(cls, env: dict[str, str] | None = None) -> "Settings":
-        """Fallback settings from ``LLM_CHAT_PAID_*``.
+        """Fallback settings from explicitly configured ``LLM_CHAT_PAID_*``.
 
-        Only pacing/timeouts inherit from ``LLM_CHAT_*``. An explicit paid
-        base URL and model pair is honored (for example AI Studio's OpenAI
-        endpoint); otherwise the most allowance-efficient Go catalog model is
-        selected. The free key is never reused here.
+        ``LLM_CHAT_PAID_BASE_URL`` and ``LLM_CHAT_PAID_MODEL`` are required
+        together with their own ``LLM_CHAT_PAID_API_KEY``. Pacing and timeout
+        defaults are inherited from ``Settings``; no free endpoint or default
+        model is substituted. The free key is never reused here.
         """
         source = os.environ if env is None else env
         merged = dict(source)
@@ -353,17 +252,10 @@ class Settings:
             value = (source.get(f"LLM_CHAT_PAID_{name}") or "").strip()
             if value:
                 merged[f"LLM_CHAT_{name}"] = value
-
-        choice = paid_model_choice(source)
-        merged["LLM_CHAT_BASE_URL"] = choice["base_url"]
-        merged["LLM_CHAT_MODEL"] = choice["model"]
-        for name, default in _PAID_DEFAULTS.items():
-            if not (merged.get(f"LLM_CHAT_{name}") or "").strip():
-                merged[f"LLM_CHAT_{name}"] = default
         return cls.from_env(merged)
 
     def fallback_ready(self) -> bool:
-        """A paid fallback needs its own key; Go rejects unauthenticated calls."""
+        """A paid fallback needs its own endpoint, model and key."""
         return self.enabled() and bool(self.api_key.strip())
 
     @classmethod
@@ -372,11 +264,7 @@ class Settings:
         source = os.environ if env is None else env
 
         def text(name: str) -> str:
-            value = (source.get(f"{prefix}{name}") or "").strip()
-            if name in ("BASE_URL", "MODEL") and value.lower() == "auto":
-                # compose's default sentinel: an unset value, not a real name
-                return ""
-            return value
+            return (source.get(f"{prefix}{name}") or "").strip()
 
         def number(name: str, default: float) -> float:
             raw = text(name)
@@ -409,7 +297,7 @@ class Settings:
 
 def fallback_settings(settings: Settings,
                       env: dict[str, str] | None = None) -> Settings | None:
-    """Cheapest configured paid model when it differs from the current model."""
+    """Explicitly configured paid model when it differs from the current model."""
     paid = Settings.for_paid(env)
     if paid.fallback_ready() and paid.model != settings.model:
         return paid
@@ -583,10 +471,6 @@ def _ask(settings: Settings, messages: Sequence[dict[str, str]]) -> str:
     """One chat turn; returns the assistant text (or raises)."""
     headers = {"Authorization": f"Bearer {settings.api_key}"} if settings.api_key else {}
     headers["User-Agent"] = USER_AGENT
-    if "/inference/go/" in _endpoint_base(settings):
-        # Go requires a stable session id per conversation for routing and
-        # prompt caching; the run id is stable for the whole CLI process.
-        headers["x-opencode-session"] = GO_SESSION
     if settings.api == "ollama":
         options: dict[str, Any] = {"temperature": 0}
         if settings.num_ctx:

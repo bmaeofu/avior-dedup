@@ -200,8 +200,7 @@ def main(argv: list[str] | None = None) -> int:
         state_dir = data_dir / state_dir
     log(version_label())
     if Settings.from_env().enabled():
-        # Re-rank the live Go catalog once per run. A stale env model or base
-        # URL must never pin an expensive/outdated fallback model.
+        # Log whether the explicitly configured paid chat fallback is ready.
         describe_paid_fallback(log)
 
     if args.reclassify_audit:

@@ -241,11 +241,10 @@ never moves anything: it writes `reclassify_report.md` and
 `reclassify_report.csv` to `/state`, with confident mismatches and uncertain
 cases in separate sections. LLM verdicts go into a separate
 `llm_genre_audit_cache.json`, so the production genre cache is untouched. The
-configured free model always runs first; on a quota stop the cheapest OpenCode
-Go model answers the remaining items into a separate
-`llm_genre_audit_cache_paid.json`. The Go catalog is re-ranked at every LLM run
-start (`LLM PAID SELECTION:` in the log), so a stale env model or base URL is
-ignored. A re-run continues from both caches. A
+configured free model always runs first; on a quota stop the explicitly
+configured paid chat fallback answers the remaining items into a separate
+`llm_genre_audit_cache_paid.json`. Its selection is logged at LLM run start
+(`LLM PAID SELECTION:`). A re-run continues from both caches. A
 finished report with failed or rejected chunks is a successful job with
 `RECLASSIFY AUDIT: completed with warnings` in the log; a quota abort still
 fails so the next start resumes. The report also has a structured
@@ -327,10 +326,9 @@ docker compose up -d
 | `LLM_CHAT_TIMEOUT_SECONDS`, `LLM_CHAT_SLOW_TIMEOUT_SECONDS`, `LLM_CHAT_RESULT_CHARS` | `15`, `45`, `4000` | First attempt, one retry for a slow model, and a length warning threshold (the answer is never cut — 40 items produce ~5-6k chars) |
 | `LLM_CHAT_RPM` | `10` | Requests per minute; below the Gemini free-tier limit of 15 to leave headroom for retries and other consumers. The scan paces the chunks accordingly. `0` disables pacing |
 | `LLM_CHAT_CHUNK_SIZE` | `20` | Recordings per request; `40` halves the request count (and the daily quota use) at the cost of a larger prompt |
-| `LLM_CHAT_PAID_API_KEY` | – | Key of the fallback endpoint (AI Studio or OpenCode Go); **without it no fallback is used** |
-| `LLM_CHAT_PAID_BASE_URL` | `auto` | Explicit OpenAI-compatible fallback base URL (e.g. `https://generativelanguage.googleapis.com/v1beta/openai`); `auto` uses the live OpenCode Go catalog |
-| `LLM_CHAT_PAID_MODEL` | `auto` | Explicit fallback model (e.g. `gemini-3.5-flash-lite`); `auto` picks the cheapest Go catalog model. Both BASE_URL and MODEL must be explicit to override auto |
-| Go client headers | automatic | Requests send `User-Agent: avior-dedup/0.1` and a stable `x-opencode-session`; Go rejects generic HTTP-library agents |
+| `LLM_CHAT_PAID_API_KEY` | – | Key of the paid fallback endpoint; **without it no fallback is used** |
+| `LLM_CHAT_PAID_BASE_URL` | – | Explicit OpenAI-compatible fallback base URL (e.g. `https://generativelanguage.googleapis.com/v1beta/openai`); required together with MODEL |
+| `LLM_CHAT_PAID_MODEL` | – | Explicit fallback model (e.g. `gemini-3.5-flash-lite`); required together with BASE_URL |
 | `LLM_CHAT_PAID_API`, `LLM_CHAT_PAID_NUM_CTX`, `LLM_CHAT_PAID_REASONING_EFFORT`, `LLM_CHAT_PAID_RESULT_CHARS` | `openai`, –, `none`, `4000` | API style and per-request overrides for the paid host |
 | `LLM_CHAT_PAID_RPM`, `LLM_CHAT_PAID_CHUNK_SIZE`, `LLM_CHAT_PAID_TIMEOUT_SECONDS`, `LLM_CHAT_PAID_SLOW_TIMEOUT_SECONDS` | `10`, `20`, `15`, `45` | Pacing/timeout for the paid host; empty values keep those defaults |
 
@@ -438,9 +436,8 @@ is tried when the primary Decisions request fails.
 A configured chat endpoint (`LLM_CHAT_BASE_URL` + `LLM_CHAT_MODEL`) is the
 fallback for unresolved or failed Decisions requests; without a Decisions
 endpoint it remains the primary path as before. Its second chat fallback
-(`LLM_CHAT_PAID_*`) still takes over on quota failures and uses an explicit
-BASE_URL+MODEL pair (e.g. AI Studio) or, with `auto`, the cheapest OpenCode Go
-catalog model. Verdicts are
+(`LLM_CHAT_PAID_*`) still takes over on quota failures and requires an explicit
+BASE_URL+MODEL pair (e.g. AI Studio). Verdicts are
 validated against the genres in the run's scope — films and shows included, so
 the model can name what a recording really is instead of forcing it into a
 concert — and logged as `LLM GENRE: …`, counted as `llm=N` in the summary and
