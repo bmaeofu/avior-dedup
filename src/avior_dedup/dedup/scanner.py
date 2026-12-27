@@ -106,6 +106,10 @@ def get_recording_resolution_from_log(lines: list[str], max_seconds: int = 15) -
 
 _AUDIO_LAYOUT_RE = re.compile(r"\b([1-9]\.[01])\b")
 _AUDIO_STEREO_RE = re.compile(r"\bstereo\b", re.IGNORECASE)
+_AUDIO_STREAM_LINE_RE = re.compile(
+    r"(?:\bPID\s+\d+:[^\r\n]*\bAudio\b|\bAudio\s*:)",
+    re.IGNORECASE,
+)
 _AUDIO_PAIR_RE = re.compile(r"\b([1-9])\s*/\s*([0-9])\b")
 _AUDIO_PAIR_FORMATS = {
     (2, 0): "2.0",
@@ -120,6 +124,8 @@ _PLAIN_TIME_RE = re.compile(r"^\s*(\d+):(\d+):(\d+)\b")
 
 def _audio_format_from_line(line: str) -> Optional[str]:
     """Return the exact audio layout label from one recorder log line."""
+    if _AUDIO_STREAM_LINE_RE.search(line) is None:
+        return None
     if _ac3_audio_state_from_line(line) is None:
         return None
     layout = _AUDIO_LAYOUT_RE.search(line)
@@ -152,12 +158,9 @@ def _audio_start_window_lines(lines: list[str], max_seconds: int = 25) -> list[s
 
         match = _SLASH_TIME_RE.search(line)
         if match is not None:
+            # The slash time already is elapsed recording time, not wall clock.
             h, m, s = (int(part) for part in match.groups())
             elapsed = h * 3600 + m * 60 + s
-            if plain_start_seconds is not None:
-                elapsed -= plain_start_seconds
-                if elapsed < 0:
-                    elapsed += 86400
         else:
             match = _PLAIN_TIME_RE.search(line)
             if match is None:

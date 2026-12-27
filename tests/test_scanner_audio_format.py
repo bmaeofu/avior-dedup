@@ -30,6 +30,27 @@ def test_audio_format_last_start_window_value_wins():
     assert scanner.get_audio_format_from_log(lines) == "5.1"
 
 
+def test_audio_format_uses_elapsed_time_and_ignores_late_change():
+    lines = [
+        "10:59:51 / 00:00:00 (~ 0,00 MB) Start Recording",
+        "10:59:52 / 00:00:00 (~ 0,66 MB) PID 5106: AC3 Audio 5.1, 48 khz, 448 kbps",
+        "11:59:04 / 00:59:13 (~ 5058,04 MB) PID 5106: AC3 Audio Stereo, 48 khz, 448 kbps",
+    ]
+
+    assert scanner.get_audio_format_from_log(lines) == "5.1"
+
+
+def test_audio_format_ignores_encoder_parameters_line():
+    lines = [
+        "10:59:51 / 00:00:00 (~ 0,00 MB) Start Recording",
+        "10:59:52 / 00:00:00 (~ 0,66 MB) PID 5106: AC3 Audio 5.1, 48 khz, 448 kbps",
+        "Parameters: -n -i /recording/Aschenputtel (AC3,deu).ts "
+        "-map 0 -c:v av1_qsv -af pan=7.1|FL=c0|FR=c1 -c:a libopus",
+    ]
+
+    assert scanner.get_audio_format_from_log(lines) == "5.1"
+
+
 def test_audio_format_maps_stereo_and_pair_notation():
     assert scanner.get_audio_format_from_log([
         "15:00:02 Start",
