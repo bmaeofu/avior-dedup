@@ -145,11 +145,6 @@ const en: Messages = {
     reconnecting: 'Connection lost, reconnecting …',
     toEnd: 'Jump to end',
   },
-  job: {
-    cancelFailed: 'The cancel request did not reach the server. The job may still be running.',
-    reconnecting: 'Connection lost, reconnecting …',
-    unknown: 'The server no longer knows this job. Its result may be listed under “Runs”.',
-  },
   form: {
     directories: 'Directories',
     search: 'Search',
@@ -320,6 +315,36 @@ const en: Messages = {
     },
   },
   searchmove: {
+    title: 'Search files by content',
+    template: 'Template',
+    templatesFailed: 'The templates could not be loaded: {reason}',
+    asText: 'As text',
+    asList: 'As list',
+    perLine: 'One expression per line',
+    expression: 'Expression {n}',
+    addExpression: 'Add expression',
+    removeExpression: 'Remove expression {n}',
+    expressionRequired: 'Please enter at least one search expression.',
+    start: {
+      test: 'Start test',
+      copy: 'Start copying',
+      move: 'Start moving',
+      delete: 'Start deleting',
+    },
+    destHint: {
+      test: 'In a test only the log and the list of matches are written here.',
+      delete: 'When deleting, only the log and the list of matches are written here.',
+    },
+    help: {
+      and: 'both conditions',
+      or: 'one of the two',
+      value: 'XML tag with this value',
+      wildcard: 'tag whose value contains the text',
+      exists: 'tag present or missing',
+      numbers: 'number above 7 or within the range',
+      sibling: 'file of the same name with this extension exists',
+      extension: 'files with this extension',
+    },
     result: '{n} matches in {files} files | {n} match in {files} files | {n} matches in {files} files',
     onlyLooked: 'This run was a test. No files were changed.',
     mode: {

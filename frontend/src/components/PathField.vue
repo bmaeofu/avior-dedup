@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import DirectoryPicker from './DirectoryPicker.vue'
 
 /** A path that can be typed, taken from suggestions or picked as a folder. */
-defineProps<{ label: string; suggestions: string[]; icon?: string; error?: string; placeholder?: string }>()
+defineProps<{ label: string; suggestions: string[]; icon?: string; error?: string; placeholder?: string; hint?: string }>()
 const path = defineModel<string>({ required: true })
 
 const { t } = useI18n()
@@ -20,6 +20,8 @@ const pickerOpen = ref(false)
       :prepend-inner-icon="icon"
       :error-messages="error"
       :placeholder="placeholder ?? '/media'"
+      :hint="hint"
+      persistent-hint
       autocomplete="off"
       hide-details="auto"
       class="flex-grow-1"

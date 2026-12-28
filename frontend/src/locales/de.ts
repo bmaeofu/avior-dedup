@@ -146,11 +146,6 @@ const de = {
     reconnecting: 'Verbindung unterbrochen, wird wiederhergestellt …',
     toEnd: 'Zum Ende',
   },
-  job: {
-    cancelFailed: 'Der Abbruch hat den Server nicht erreicht. Der Job läuft möglicherweise weiter.',
-    reconnecting: 'Verbindung unterbrochen, wird wiederhergestellt …',
-    unknown: 'Der Job ist auf dem Server nicht mehr bekannt. Das Ergebnis steht ggf. unter „Läufe“.',
-  },
   form: {
     directories: 'Verzeichnisse',
     search: 'Suche',
@@ -321,6 +316,36 @@ const de = {
     },
   },
   searchmove: {
+    title: 'Dateien nach Inhalt suchen',
+    template: 'Vorlage',
+    templatesFailed: 'Die Vorlagen konnten nicht geladen werden: {reason}',
+    asText: 'Als Text',
+    asList: 'Als Liste',
+    perLine: 'Ein Ausdruck je Zeile',
+    expression: 'Ausdruck {n}',
+    addExpression: 'Ausdruck hinzufügen',
+    removeExpression: 'Ausdruck {n} entfernen',
+    expressionRequired: 'Bitte mindestens einen Suchausdruck angeben.',
+    start: {
+      test: 'Test starten',
+      copy: 'Kopieren starten',
+      move: 'Verschieben starten',
+      delete: 'Löschen starten',
+    },
+    destHint: {
+      test: 'Beim Test landen hier nur Log und Trefferliste.',
+      delete: 'Beim Löschen landen hier nur Log und Trefferliste.',
+    },
+    help: {
+      and: 'beide Bedingungen',
+      or: 'eine von beiden',
+      value: 'XML-Tag mit diesem Wert',
+      wildcard: 'Tag, dessen Wert den Text enthält',
+      exists: 'Tag vorhanden oder nicht vorhanden',
+      numbers: 'Zahl größer als 7 oder im Bereich',
+      sibling: 'gleichnamige Datei mit dieser Endung vorhanden',
+      extension: 'Dateien mit dieser Endung',
+    },
     result: '{n} Treffer in {files} Dateien',
     onlyLooked: 'Der Lauf war ein Test. Es wurden keine Dateien verändert.',
     mode: {
