@@ -62,6 +62,7 @@ const cancelButton = ref<{ $el: HTMLElement } | null>(null)
   gap: 4px 16px;
 }
 .details dd {
+  white-space: pre-line;
   word-break: break-all;
 }
 </style>

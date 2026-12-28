@@ -305,6 +305,7 @@ async function start() {
     </div>
 
     <template #footer>
+      <v-alert v-if="ignoredError" type="warning" variant="tonal" class="mt-4">{{ ignoredError }}</v-alert>
       <v-alert v-if="error" type="error" variant="tonal" class="mt-4">{{ error }}</v-alert>
       <div class="d-flex justify-end mt-4">
         <v-btn

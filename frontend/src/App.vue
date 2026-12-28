@@ -159,3 +159,12 @@ onMounted(() => {
   overflow: hidden;
 }
 </style>
+
+<style>
+/* a locked button must not keep the colour that invites a click */
+.v-btn--disabled.v-btn--variant-elevated,
+.v-btn--disabled.v-btn--variant-flat {
+  background-color: rgb(var(--v-theme-surface)) !important;
+  color: rgba(var(--v-theme-on-surface), 0.38) !important;
+}
+</style>

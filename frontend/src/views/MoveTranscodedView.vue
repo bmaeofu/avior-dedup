@@ -1,103 +1,136 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
+import ActiveRunNotice from '../components/ActiveRunNotice.vue'
+import LoadState from '../components/LoadState.vue'
+import PageCard from '../components/PageCard.vue'
 import { useMoveTranscoded } from '../composables/useMoveTranscoded'
-import { confirmStart } from '../lib/confirmRules'
-import type { MoveTranscodedKind, MoveTranscodedStatus } from '../types'
+import { useRunStart } from '../composables/useRunStart'
+import type { MoveTranscodedStatus } from '../types'
 
-const router = useRouter()
 const { t } = useI18n()
-const { start, loadStatus, loadUndoHistory } = useMoveTranscoded()
+const { loadStatus, loadUndoHistory } = useMoveTranscoded()
+const { starting, error, submit } = useRunStart('move_transcoded')
 
 const status = ref<MoveTranscodedStatus | null>(null)
-const undoFiles = ref<string[]>([])
+const undoFiles = ref<string[] | null>(null)
+const undoLoading = ref(false)
+const undoError = ref<string | null>(null)
 const undoFile = ref<string | null>(null)
-const error = ref<string | null>(null)
-const message = ref<string | null>(null)
-const busy = ref(false)
+const undoTried = ref(false)
 
-const headerText = computed(() => {
-  if (!status.value) return ''
-  const version = status.value.version ? `avior-dedup ${status.value.version}` : 'avior-dedup'
-  const commit = status.value.commit ? `Commit ${status.value.commit}` : 'Commit unbekannt'
-  return `Konfiguration: ${status.value.config_path} · ${version} · ${commit}`
+// the file of the last apply; older ones are numbered archives
+const hasCurrentUndo = computed(() =>
+  undoFiles.value?.some((path) => !/(^|[\\/])undo_[^\\/]*\.txt$/.test(path)) ?? false)
+const undoMissing = computed(() => !undoFile.value && !hasCurrentUndo.value)
+const undoHint = computed(() => {
+  if (undoFiles.value?.length === 0) return t('transcoded.undo.none')
+  return hasCurrentUndo.value ? t('transcoded.undo.hint') : undefined
 })
 
-async function refresh() {
+async function loadUndo() {
+  undoLoading.value = true
+  undoError.value = null
   try {
-    status.value = await loadStatus()
     undoFiles.value = await loadUndoHistory()
-  } catch {
-    // The header is display-only; starting a job still reports its own error.
-  }
-}
-
-async function run(kind: MoveTranscodedKind, label: string) {
-  const payload = kind === 'undo' && undoFile.value ? { undo_file: undoFile.value } : undefined
-  if (!(await confirmStart('move_transcoded', kind, payload))) return
-  busy.value = true
-  error.value = null
-  message.value = null
-  try {
-    const jobId = await start(kind, payload)
-    message.value = `${label} gestartet`
-    await router.push(`/movetranscoded/runs/${jobId}`)
   } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Der Lauf konnte nicht gestartet werden.'
+    undoError.value = t('common.loadFailed', { reason: e instanceof Error ? e.message : String(e) })
   } finally {
-    busy.value = false
+    undoLoading.value = false
   }
 }
 
 onMounted(() => {
-  void refresh()
+  void loadUndo()
+  // only shown for information; a start reports its own errors
+  loadStatus().then((value) => { status.value = value }).catch(() => {})
 })
+
+const version = computed(() => [
+  status.value?.version && `avior-dedup ${status.value.version}`,
+  status.value?.commit && `Commit ${status.value.commit}`,
+].filter(Boolean).join(' · '))
+
+function undo() {
+  undoTried.value = true
+  if (undoMissing.value) return
+  void submit({ kind: 'undo', ...(undoFile.value ? { undo_file: undoFile.value } : {}) }, 'undo')
+}
 </script>
 
 <template>
-  <v-card>
-    <v-card-item>
-      <v-card-title class="text-none">Neuer Lauf</v-card-title>
-      <v-card-subtitle>Transcodes in den TV-Pool verschieben und lose Serien gruppieren.</v-card-subtitle>
-    </v-card-item>
-    <v-divider />
-
-    <v-card-text>
-      <v-card v-if="status" variant="tonal" class="mb-4">
-        <v-card-text class="text-body-2">{{ headerText }}</v-card-text>
-      </v-card>
-
-      <v-alert v-if="error" type="error" variant="tonal" class="mb-3">{{ error }}</v-alert>
-      <v-alert v-if="message" type="success" variant="tonal" class="mb-3">{{ message }}</v-alert>
-
-      <div class="d-flex flex-wrap align-center ga-3">
-        <v-btn color="primary" variant="tonal" :disabled="busy" @click="run('scan', 'Scan / Plan')">
-          Scan / Plan
+  <div>
+    <ActiveRunNotice module="move_transcoded" :recheck="error" />
+    <PageCard :title="t('nav.newRun')" :error="error">
+      <section>
+        <h3>Scan</h3>
+        <p>{{ t('transcoded.scan.text') }}</p>
+        <p class="text-medium-emphasis">{{ t('transcoded.scan.archives') }}</p>
+        <v-btn color="primary" prepend-icon="mdi-magnify" :disabled="starting" @click="submit({ kind: 'scan' }, 'scan')">
+          {{ t('transcoded.scan.start') }}
         </v-btn>
-        <v-btn color="warning" variant="tonal" :disabled="busy" @click="run('apply', 'Apply')">
-          Apply
-        </v-btn>
-        <v-btn color="warning" variant="tonal" :disabled="busy" @click="run('undo', 'Undo')">
-          Undo
-        </v-btn>
-      </div>
+      </section>
 
-      <v-select
-        v-model="undoFile"
-        class="mt-4"
-        style="max-width: 620px;"
-        :items="undoFiles"
-        label="Undo-Datei"
-        hint="Leer = aktuelle undo.txt aus der Konfiguration"
-        persistent-hint
-        clearable
-      />
+      <section>
+        <h3>Apply</h3>
+        <p>
+          {{ t('transcoded.apply.text') }}
+          <router-link to="/movetranscoded/plan">{{ t('transcoded.apply.plan') }}</router-link>
+        </p>
+        <v-btn color="warning" prepend-icon="mdi-folder-move" :disabled="starting" @click="submit({ kind: 'apply' }, 'apply')">
+          {{ t('transcoded.apply.start') }}
+        </v-btn>
+      </section>
 
-      <p class="text-caption text-medium-emphasis mt-4">
-        Merge und Collapse liegen in „{{ t('nav.duplicates') }}“. Scan schreibt den Plan, Apply führt
-        „to_be_moved.txt“ aus und archiviert das Undo-Log.
-      </p>
-    </v-card-text>
-  </v-card>
+      <section>
+        <h3>Undo</h3>
+        <p>{{ t('transcoded.undo.text') }}</p>
+        <LoadState :loading="undoLoading" :loaded="false" :error="undoError" @retry="loadUndo" />
+        <v-select
+          v-model="undoFile"
+          :items="undoFiles ?? []"
+          :label="t('confirm.undoFile')"
+          :hint="undoHint"
+          :error-messages="undoTried && undoMissing ? t('transcoded.undo.required') : undefined"
+          :disabled="!undoFiles?.length"
+          persistent-hint
+          hide-details="auto"
+          clearable
+          class="undo-file mb-3"
+        />
+        <v-btn color="warning" prepend-icon="mdi-undo" :disabled="starting || !undoFiles?.length" @click="undo">
+          {{ t('transcoded.undo.start') }}
+        </v-btn>
+      </section>
+
+      <template v-if="status" #footer>
+        <v-divider class="mb-3" />
+        <div class="text-body-2 text-medium-emphasis config">
+          {{ t('transcoded.config', { path: status.config_path }) }}
+          <template v-if="version"><br>{{ version }}</template>
+        </div>
+      </template>
+    </PageCard>
+  </div>
 </template>
+
+<style scoped>
+section {
+  margin-bottom: 32px;
+}
+section p {
+  max-width: 70ch;
+  margin-bottom: 12px;
+}
+h3 {
+  margin-bottom: 4px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.undo-file {
+  max-width: 620px;
+}
+.config {
+  word-break: break-word;
+}
+</style>

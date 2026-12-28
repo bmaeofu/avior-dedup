@@ -132,29 +132,6 @@ export interface SourceDir {
 // Move Transcoded
 // ---------------------------------------------------------------------------
 
-export type MoveTranscodedKind =
-  | 'reclassify_audit'
-  | 'reclassify_apply'
-  | 'reclassify_retry'
-  | 'reclassify_undo'
-  | 'scan'
-  | 'apply'
-  | 'undo'
-  | 'merge_check'
-  | 'merge_apply'
-  | 'collapse_check'
-  | 'collapse_apply'
-  | 'single_movie_check'
-  | 'single_movie_apply'
-
-export interface MoveTranscodedJobRequest {
-  kind: MoveTranscodedKind
-  only?: string | null
-  undo_file?: string | null
-  targets?: Record<string, string> | null
-  retry_run?: string | null
-}
-
 export interface MoveTranscodedSingleMovieDir {
   name: string
   movie: string
@@ -187,12 +164,6 @@ export interface MoveTranscodedStatus {
 export interface MoveTranscodedConfig {
   data: Record<string, unknown>
   yaml: string
-}
-
-export interface MoveTranscodedPlan {
-  entries: Array<Record<string, unknown>>
-  transfer: number
-  organize: number
 }
 
 export interface ReclassifyRow {

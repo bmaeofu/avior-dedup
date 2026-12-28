@@ -25,6 +25,8 @@ export function useJobRun<R>(module: 'dedup' | 'searchmove', runId: Readonly<Ref
   const progress = ref<ProgressSnapshot | null>(null)
   /** Full result; null when the server no longer has the job. */
   const result = ref(null) as Ref<R | null>
+  /** The full result is on its way. */
+  const loadingResult = ref(false)
   /** The run could not be loaded. */
   const error = ref<string | null>(null)
   const notFound = ref(false)
@@ -41,6 +43,7 @@ export function useJobRun<R>(module: 'dedup' | 'searchmove', runId: Readonly<Ref
     run.value = null
     progress.value = null
     result.value = null
+    loadingResult.value = false
     error.value = null
     notFound.value = false
     reconnecting.value = false
@@ -149,6 +152,7 @@ export function useJobRun<R>(module: 'dedup' | 'searchmove', runId: Readonly<Ref
       jobId = entry.job_id
 
       if (entry.run.status !== 'running') {
+        loadingResult.value = !!jobId && !result.value
         run.value = entry.run
         reconnecting.value = false
         if (jobId && !result.value) {
@@ -160,6 +164,7 @@ export function useJobRun<R>(module: 'dedup' | 'searchmove', runId: Readonly<Ref
           } catch {
             // the stored summary still says what happened
           }
+          if (active) loadingResult.value = false
         }
         return
       }
@@ -198,5 +203,5 @@ export function useJobRun<R>(module: 'dedup' | 'searchmove', runId: Readonly<Ref
     await readJson(await fetch(`${api}/jobs/${job}`, { method: 'DELETE' }))
   }
 
-  return { run, progress, result, error, notFound, reconnecting, cancel }
+  return { run, progress, result, loadingResult, error, notFound, reconnecting, cancel }
 }

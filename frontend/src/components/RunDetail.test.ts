@@ -198,3 +198,25 @@ it('names the reason of a run that fails while it is watched', async () => {
   await flushPromises()
   expect(wrapper.text()).toContain('Der Lauf ist fehlgeschlagen: Exit-Code 2')
 })
+
+it('keeps trying when the first request fails', async () => {
+  vi.useFakeTimers()
+  const api = mockFetch({ [RUN(4)]: 502 })
+  await show(4)
+  expect(wrapper.text()).toContain('Der Lauf konnte nicht geladen werden: HTTP 502')
+  await vi.advanceTimersByTimeAsync(1000)
+  expect(api.sent('GET').length).toBeGreaterThan(1)
+  api.answers[RUN(4)] = { run: run(4, 'completed'), lines: ['da'] }
+  await vi.advanceTimersByTimeAsync(1000)
+  expect(wrapper.text()).toContain('Abgeschlossen')
+  expect(wrapper.text()).not.toContain('HTTP 502')
+})
+
+it('does not repeat a first request the server rejected', async () => {
+  vi.useFakeTimers()
+  const api = mockFetch({ [RUN(4)]: 403 })
+  await show(4)
+  await vi.advanceTimersByTimeAsync(3000)
+  expect(wrapper.text()).toContain('HTTP 403')
+  expect(api.sent('GET')).toHaveLength(1)
+})

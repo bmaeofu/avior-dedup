@@ -29,7 +29,6 @@ export function useRunDetailStream(
     notFound.value = false
     reconnecting.value = false
     if (!Number.isInteger(id) || id < 1) {
-      error.value = 'Ungültige Lauf-ID.'
       notFound.value = true
       return
     }
@@ -70,13 +69,21 @@ export function useRunDetailStream(
         }
         if (phase === 'recovery') scheduleRecovery()
         if (phase === 'initial') {
-          error.value = e instanceof Error ? e.message : 'Lauf konnte nicht geladen werden.'
+          error.value = e instanceof Error ? e.message : String(e)
+          // a restarting server or proxy; the page has no other way to recover
+          if (!(e instanceof ApiError) || e.status >= 500) {
+            timer = window.setTimeout(() => {
+              timer = undefined
+              void load('initial')
+            }, 1000)
+          }
         }
         return
       }
       if (current !== generation) return
       // History can lag the terminal event. Never roll back the streamed result.
       if (phase === 'final' && data.run.status !== run.value?.status) return
+      if (phase === 'initial') error.value = null
       run.value = data.run
       lines.value = data.lines
       if (data.run.status !== 'running') {

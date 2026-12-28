@@ -1,61 +1,17 @@
-import { jsonBody, readJson, streamRun as streamRunSocket } from '../lib/api'
+import { jsonBody, readJson } from '../lib/api'
 import type {
   ReclassifyErrorLog,
   ReclassifyReportResponse,
   MoveTranscodedConfig,
-  MoveTranscodedJobRequest,
-  MoveTranscodedPlan,
   MoveTranscodedReport,
   MoveTranscodedSingleMovieGroup,
   MoveTranscodedStatus,
-  RunHistoryEntry,
 } from '../types'
 
-export interface MoveTranscodedRunResponse {
-  run: RunHistoryEntry
-  lines: string[]
-}
-
 export function useMoveTranscoded() {
-  async function start(
-    kind: string,
-    payload?: {
-      only?: string | null
-      undo_file?: string | null
-      targets?: Record<string, string> | null
-      retry_run?: string | null
-    },
-  ): Promise<string> {
-    const req: MoveTranscodedJobRequest = { kind: kind as MoveTranscodedJobRequest['kind'], ...payload }
-    const res = await fetch('/api/movetranscoded/jobs', { method: 'POST', ...jsonBody(req) })
-    const data = await readJson<{ job_id: string }>(res)
-    return data.job_id
-  }
-
-  async function cancel(runId: number): Promise<void> {
-    const res = await fetch(`/api/movetranscoded/runs/${runId}`, { method: 'DELETE' })
-    if (!res.ok && res.status !== 204) await readJson(res)
-  }
-
-  async function retry(runId: number): Promise<string> {
-    const res = await fetch(`/api/history/${runId}/rerun`, { method: 'POST', ...jsonBody({}) })
-    const data = await readJson<{ job_id: string }>(res)
-    return data.job_id
-  }
-
-  async function loadRun(runId: number): Promise<MoveTranscodedRunResponse> {
-    const res = await fetch(`/api/movetranscoded/runs/${runId}`)
-    return readJson<MoveTranscodedRunResponse>(res)
-  }
-
   async function loadStatus(): Promise<MoveTranscodedStatus> {
     const res = await fetch('/api/movetranscoded/status')
     return readJson<MoveTranscodedStatus>(res)
-  }
-
-  async function loadPlan(): Promise<MoveTranscodedPlan> {
-    const res = await fetch('/api/movetranscoded/plan')
-    return readJson<MoveTranscodedPlan>(res)
   }
 
   async function loadPlanFile(name: string): Promise<string> {
@@ -144,23 +100,8 @@ export function useMoveTranscoded() {
     await readJson(res)
   }
 
-  function streamRun(
-    runId: number,
-    onLine: (line: string) => void,
-    onStatus: (state: string, error: string | null) => void,
-    onReplay: () => void,
-    onDisconnect: () => void,
-  ): () => void {
-    return streamRunSocket(`/api/movetranscoded/ws/runs/${runId}`, onLine, onStatus, onReplay, onDisconnect)
-  }
-
   return {
-    start,
-    cancel,
-    retry,
-    loadRun,
     loadStatus,
-    loadPlan,
     loadPlanFile,
     savePlanFile,
     loadReclassifyReport,
@@ -176,6 +117,5 @@ export function useMoveTranscoded() {
     loadConfig,
     validateConfig,
     saveConfig,
-    streamRun,
   }
 }

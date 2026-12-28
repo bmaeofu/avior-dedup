@@ -1,242 +1,192 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { stringify } from 'yaml'
+import { useI18n } from 'vue-i18n'
+import LinesField from './LinesField.vue'
 
-const props = defineProps<{ data: Record<string, unknown> }>()
-const emit = defineEmits<{
-  (e: 'save', yaml: string): void
-  (e: 'cancel'): void
-  (e: 'dirty', isDirty: boolean): void
-}>()
+/** The settings as a form; edits a copy that the page compares and saves. */
+const form = defineModel<Record<string, any>>({ required: true })
+const props = defineProps<{ disabled?: boolean }>()
+const emit = defineEmits<{ invalid: [reason: string] }>()
 
-// Working copy so Cancel discards changes without mutating the source.
-const form = ref<Record<string, any>>(JSON.parse(JSON.stringify(props.data)))
+const { t } = useI18n()
+const label = (key: string) => t(`transcoded.settings.key.${key}`)
+/** Title of a panel: readable name together with the key to look for in the file. */
+const name = (key: string) => `${label(key)} (${key})`
+/** Below a field, where a long key also fits on a phone. */
+const hint = (key: string, text = '') => [key, missingHint(key) ?? text].filter(Boolean).join(' · ')
 
-// The parent replaces props.data wholesale after a reload — resync the
-// working copy so stale edits never ride along.
-watch(() => props.data, (next) => {
-  form.value = JSON.parse(JSON.stringify(next))
-})
-
-// Any local edit marks the form dirty so the parent can warn before a mode
-// switch (or reload) silently discards it. The serialized comparison is
-// order-stable because both sides go through the same stringify.
-const baseline = computed(() => stringify(props.data))
-const isDirty = computed(() => stringify(form.value) !== baseline.value)
-watch(isDirty, (value) => emit('dirty', value), { immediate: true })
-
-function lineList(value: unknown): string {
-  return Array.isArray(value) ? (value as string[]).join('\n') : ''
-}
-
-function setLineList(key: string, raw: string) {
-  form.value[key] = raw.split('\n').map((s) => s.trim()).filter(Boolean)
-}
-
-const genreKeys = computed<string[]>(() => Object.keys(form.value.genres || {}))
-const sourceKeys = computed<string[]>(() => Object.keys(form.value.source_dirs || {}))
+const genreKeys = computed(() => Object.keys(form.value.genres ?? {}))
+const sourceKeys = computed(() => Object.keys(form.value.source_dirs ?? {}))
 // organize_dirs holds directory names under media_root/tv, NOT genre keys
-const genreDirs = computed<string[]>(() => Array.from(new Set(
-  Object.values(form.value.genres || {}).map((path) =>
-    String(path).replace(/\\/g, '/').split('/')[0])
-)))
-const applyPath = computed<string>(() => {
-  const plan: string = form.value.plan_file || 'moveplan.txt'
-  const i = plan.lastIndexOf('/')
-  return i >= 0 ? `${plan.slice(0, i + 1)}to_be_moved.txt` : 'to_be_moved.txt'
-})
+const genreDirs = computed(() => [...new Set(Object.values(form.value.genres ?? {})
+  .map((path) => String(path).replace(/\\/g, '/').split('/')[0]))])
+const applyPath = computed(() =>
+  String(form.value.plan_file || 'moveplan.txt').replace(/[^\\/]*$/, 'to_be_moved.txt'))
 
-function knownSeriesText(): string {
+const KEYWORDS = ['krimi_series_keywords', 'dok_series_keywords', 'musik_series_keywords', 'musik_composers']
+const RULES = ['epg_genre_rules', 'filename_keyword_rules', 'title_genre_rules', 'description_genre_rules']
+/** The program has defaults for keys the file does not mention. */
+const missingHint = (key: string) => (key in form.value ? undefined : t('transcoded.settings.missing'))
+const list = (value: unknown): string[] => (Array.isArray(value) ? value.map(String) : [])
+
+function setRule(rules: string, genre: string, lines: string[]) {
+  form.value[rules] = { ...form.value[rules], [genre]: lines }
+}
+
+// `Name: genre` or, just as valid, a plain list of names
+const wasList = computed(() => Array.isArray(form.value.known_series))
+const knownSeries = computed(() => {
   const value = form.value.known_series
-  // A plain name list ('known_series: [Tatort, ...]') is valid config too.
-  if (Array.isArray(value)) return (value as string[]).join('\n')
-  if (!value || typeof value !== 'object') return ''
-  return Object.entries(value as Record<string, string>)
-    .map(([name, genre]) => (genre ? `${name} = ${genre}` : name))
-    .join('\n')
-}
-
-function setKnownSeries(raw: string) {
-  const entries: Record<string, string> = {}
-  for (const line of raw.split('\n')) {
-    const [name, genre] = line.split('=')
-    const key = (name ?? '').trim()
-    if (!key) continue
-    entries[key] = (genre ?? '').trim()
+  if (Array.isArray(value)) return value.map(String)
+  return Object.entries(value ?? {}).map(([series, genre]) => (genre ? `${series} = ${genre}` : series))
+})
+function setKnownSeries(lines: string[]) {
+  if (wasList.value && !lines.some((line) => line.includes('='))) {
+    form.value.known_series = lines
+    return
   }
-  form.value.known_series = entries
+  form.value.known_series = Object.fromEntries(lines.map((line) => {
+    const at = line.lastIndexOf('=')
+    return at < 0 ? [line, ''] : [line.slice(0, at).trim(), line.slice(at + 1).trim()]
+  }).filter(([series]) => series))
 }
 
-function save() {
-  emit('save', stringify(form.value))
+// kept as text: an emptied field has no number
+const occurrences = ref('')
+watch(() => form.value.pool_min_occurrences, (value) => {
+  if (value === undefined) occurrences.value = ''
+  // null stands for an entry that is no number; its text stays
+  else if (value !== null && Number(occurrences.value || NaN) !== value) occurrences.value = String(value)
+}, { immediate: true })
+const occurrencesError = computed(() =>
+  ('pool_min_occurrences' in form.value && !/^\d+$/.test(occurrences.value.trim()) ? t('form.countRequired') : ''))
+function setOccurrences(value: string) {
+  occurrences.value = String(value ?? '')
+  // an unusable entry still counts as a change
+  form.value.pool_min_occurrences = /^\d+$/.test(occurrences.value.trim()) ? Number(occurrences.value) : null
 }
-
-function cancel() {
-  // discard the working copy and fall back to the loaded configuration
-  form.value = JSON.parse(JSON.stringify(props.data))
-  emit('cancel')
-}
+watch(occurrencesError, (reason) => emit('invalid', reason), { immediate: true })
 </script>
 
 <template>
-  <div>
-    <v-expansion-panels multiple variant="accordion">
-      <v-expansion-panel title="Pfade">
-        <v-expansion-panel-text>
-          <v-text-field v-model="form.media_root" label="media_root (Media-Basis, enthält /tv)" />
-          <v-row dense>
-            <v-col><v-text-field v-model="form.log_file" label="log_file" /></v-col>
-            <v-col><v-text-field v-model="form.plan_file" label="plan_file" /></v-col>
-            <v-col><v-text-field v-model="form.undo_file" label="undo_file" /></v-col>
-          </v-row>
-          <v-alert type="info" variant="tonal" density="compact" class="mt-2">
-            Apply-Arbeitskopie (abgeleitet von plan_file, nicht editierbar): <code>{{ applyPath }}</code>
-          </v-alert>
-        </v-expansion-panel-text>
-      </v-expansion-panel>
+  <v-expansion-panels multiple variant="accordion" :disabled="props.disabled">
+    <v-expansion-panel :title="t('transcoded.settings.paths')">
+      <v-expansion-panel-text>
+        <v-text-field
+          v-model="form.media_root"
+          :label="label('media_root')"
+          :hint="hint('media_root', t('transcoded.settings.mediaRootHint'))"
+          persistent-hint
+          class="mb-4"
+        />
+        <v-row dense>
+          <v-col v-for="key in ['log_file', 'plan_file', 'undo_file']" :key="key" cols="12" md="4">
+            <v-text-field v-model="form[key]" :label="label(key)" :hint="hint(key)" persistent-hint class="mb-4" />
+          </v-col>
+        </v-row>
+        <p class="text-body-2 text-medium-emphasis">
+          {{ t('transcoded.settings.applyPath') }} <code>{{ applyPath }}</code>
+        </p>
+      </v-expansion-panel-text>
+    </v-expansion-panel>
 
-      <v-expansion-panel title="Quellen (source_dirs / active_sources)">
-        <v-expansion-panel-text>
-          <v-row v-for="(_, key) in form.source_dirs" :key="key" dense class="align-center">
-            <v-col cols="3"><v-text-field :model-value="key" :label="`Key ${key}`" readonly /></v-col>
-            <v-col><v-text-field v-model="form.source_dirs[key]" :label="`Pfad für ${key}`" /></v-col>
-          </v-row>
-          <v-select
-            v-model="form.active_sources"
-            :items="sourceKeys"
-            label="active_sources (aktive Quellen)"
-            multiple
-            chips
-          />
-        </v-expansion-panel-text>
-      </v-expansion-panel>
+    <v-expansion-panel :title="name('source_dirs')">
+      <v-expansion-panel-text>
+        <v-text-field
+          v-for="key in sourceKeys"
+          :key="key"
+          v-model="form.source_dirs[key]"
+          :label="t('transcoded.settings.sourcePath', { name: key })"
+        />
+        <v-select v-model="form.active_sources" :items="sourceKeys" :label="label('active_sources')" :hint="hint('active_sources')" persistent-hint multiple chips class="mb-4" />
+      </v-expansion-panel-text>
+    </v-expansion-panel>
 
-      <v-expansion-panel title="Genres &amp; Zielordner">
-        <v-expansion-panel-text>
-          <v-row v-for="(_, g) in form.genres" :key="g" dense class="align-center">
-            <v-col cols="3"><v-text-field :model-value="g" label="Genre" readonly /></v-col>
-            <v-col><v-text-field v-model="form.genres[g]" :label="`Zielordner für ${g}`" /></v-col>
-          </v-row>
-          <v-select
-            v-model="form.organize_dirs"
-            :items="genreDirs"
-            label="organize_dirs (Organize-Roots)"
-            hint="Verzeichnisnamen unter media_root/tv, keine Genre-Keys"
-            persistent-hint
-            multiple
-            chips
-            class="mt-2"
-          />
-          <v-select
-            v-model="form.flat_series_genres"
-            :items="genreKeys"
-            label="flat_series_genres (flach, kein Serien-Unterordner)"
-            multiple
-            chips
-          />
-          <v-select
-            v-model="form.excluded_genres"
-            :items="genreKeys"
-            label="excluded_genres (nie verschieben)"
-            multiple
-            chips
-          />
-          <v-text-field
-            v-model.number="form.pool_min_occurrences"
-            label="pool_min_occurrences (min. Pool-Vorkommen)"
-            type="number"
-          />
-        </v-expansion-panel-text>
-      </v-expansion-panel>
+    <v-expansion-panel :title="name('genres')">
+      <v-expansion-panel-text>
+        <v-text-field
+          v-for="key in genreKeys"
+          :key="key"
+          v-model="form.genres[key]"
+          :label="t('transcoded.settings.genrePath', { name: key })"
+        />
+        <v-select
+          v-model="form.organize_dirs"
+          :items="genreDirs"
+          :label="label('organize_dirs')"
+          :hint="hint('organize_dirs', t('transcoded.settings.organizeHint'))"
+          persistent-hint
+          multiple
+          chips
+          class="mb-4"
+        />
+        <v-select v-model="form.flat_series_genres" :items="genreKeys" :label="label('flat_series_genres')" :hint="hint('flat_series_genres')" persistent-hint multiple chips class="mb-4" />
+        <v-select v-model="form.excluded_genres" :items="genreKeys" :label="label('excluded_genres')" :hint="hint('excluded_genres')" persistent-hint multiple chips class="mb-4" />
+        <v-text-field
+          :model-value="occurrences"
+          :label="label('pool_min_occurrences')"
+          :hint="hint('pool_min_occurrences', t('transcoded.settings.occurrencesHint'))"
+          :error-messages="occurrencesError || undefined"
+          type="number"
+          min="0"
+          persistent-hint
+          @update:model-value="setOccurrences"
+        />
+      </v-expansion-panel-text>
+    </v-expansion-panel>
 
-      <v-expansion-panel title="Bekannte Serien (known_series)">
-        <v-expansion-panel-text>
-          <p class="text-caption mb-2">
-            Serien ohne vorhandenen Ordner und ohne Episoden-Marker: eine Zeile
-            <code>Name = genre</code> erzeugt <code>Zielordner/Name</code>; ohne
-            Genre entscheiden Override/EPG/Keywords/Pool. Eine reine Namensliste
-            (ohne <code>= genre</code>) ist ebenfalls gültig.
-          </p>
-          <v-textarea
-            :model-value="knownSeriesText()"
-            label="known_series (Name = genre, eine pro Zeile)"
-            rows="8"
-            @update:model-value="setKnownSeries"
-          />
-        </v-expansion-panel-text>
-      </v-expansion-panel>
+    <v-expansion-panel :title="name('known_series')">
+      <v-expansion-panel-text>
+        <LinesField
+          :model-value="knownSeries"
+          :label="label('known_series')"
+          :hint="hint('known_series', t('transcoded.settings.knownHint'))"
+          :rows="8"
+          @update:model-value="setKnownSeries"
+        />
+      </v-expansion-panel-text>
+    </v-expansion-panel>
 
-      <v-expansion-panel title="Serien-Genre-Overrides (serienname → genre)">
-        <v-expansion-panel-text>
-          <p class="text-caption mb-2">
-            Gezielte Zuordnung einzelner Serien zu einem Genre (krimi|serien|dok|musik|filme|unterhaltung).
-          </p>
-          <v-row v-for="(_, name, idx) in form.series_genre_overrides" :key="idx" dense class="align-center">
-            <v-col><v-text-field :model-value="name" label="Serienname" readonly /></v-col>
-            <v-col cols="4">
-              <v-select v-model="form.series_genre_overrides[name]" :items="genreKeys" label="Genre" />
-            </v-col>
-          </v-row>
-        </v-expansion-panel-text>
-      </v-expansion-panel>
+    <v-expansion-panel :title="name('series_genre_overrides')">
+      <v-expansion-panel-text>
+        <p class="text-body-2 text-medium-emphasis">{{ t('transcoded.settings.overridesHint') }}</p>
+        <v-select
+          v-for="(_, series) in form.series_genre_overrides"
+          :key="series"
+          v-model="form.series_genre_overrides[series]"
+          :items="genreKeys"
+          :label="String(series)"
+        />
+      </v-expansion-panel-text>
+    </v-expansion-panel>
 
-      <v-expansion-panel title="Serien-Keywords (Krimi / Doku / Musik / Komponisten)">
-        <v-expansion-panel-text>
-          <v-textarea
-            :model-value="lineList(form.krimi_series_keywords)"
-            label="krimi_series_keywords (ein Keyword pro Zeile)"
-            rows="5"
-            @update:model-value="(v: string) => setLineList('krimi_series_keywords', v)"
-          />
-          <v-textarea
-            :model-value="lineList(form.dok_series_keywords)"
-            label="dok_series_keywords"
-            rows="6"
-            @update:model-value="(v: string) => setLineList('dok_series_keywords', v)"
-          />
-          <v-textarea
-            :model-value="lineList(form.musik_series_keywords)"
-            label="musik_series_keywords"
-            rows="4"
-            @update:model-value="(v: string) => setLineList('musik_series_keywords', v)"
-          />
-          <v-textarea
-            :model-value="lineList(form.musik_composers)"
-            label="musik_composers"
-            rows="4"
-            @update:model-value="(v: string) => setLineList('musik_composers', v)"
-          />
-        </v-expansion-panel-text>
-      </v-expansion-panel>
+    <v-expansion-panel :title="t('transcoded.settings.keywords')">
+      <v-expansion-panel-text>
+        <LinesField
+          v-for="key in KEYWORDS"
+          :key="key"
+          :model-value="list(form[key])"
+          :label="label(key)"
+          :hint="hint(key, t('transcoded.settings.perLine'))"
+          @update:model-value="form[key] = $event"
+        />
+      </v-expansion-panel-text>
+    </v-expansion-panel>
 
-      <v-expansion-panel
-        v-for="rules in ['epg_genre_rules', 'filename_keyword_rules', 'title_genre_rules', 'description_genre_rules']"
-        :key="rules"
-        :title="`${rules} (Genre → Keywords)`"
-      >
-        <v-expansion-panel-text>
-          <v-textarea
-            v-for="g in genreKeys"
-            :key="rules + g"
-            :model-value="lineList(form[rules]?.[g])"
-            :label="g"
-            rows="3"
-            @update:model-value="
-              (v: string) => {
-                form[rules][g] = v.split('\n').map((s) => s.trim()).filter(Boolean)
-              }
-            "
-          />
-        </v-expansion-panel-text>
-      </v-expansion-panel>
-    </v-expansion-panels>
-
-    <div class="mt-4 d-flex align-center flex-wrap ga-3">
-      <v-btn color="primary" variant="tonal" @click="save">Speichern</v-btn>
-      <v-btn variant="tonal" :disabled="!isDirty" @click="cancel">Verwerfen</v-btn>
-      <span class="text-caption text-medium-emphasis">
-        Beim Speichern wird der Inhalt als gültiges YAML serialisiert — Formatfehler sind ausgeschlossen.
-      </span>
-    </div>
-  </div>
+    <v-expansion-panel v-for="rules in RULES" :key="rules" :title="name(rules)">
+      <v-expansion-panel-text>
+        <p class="text-body-2 text-medium-emphasis">
+          {{ missingHint(rules) ?? t('transcoded.settings.rulesHint') }}
+        </p>
+        <LinesField
+          v-for="genre in genreKeys"
+          :key="genre"
+          :model-value="list(form[rules]?.[genre])"
+          :label="genre"
+          :rows="3"
+          @update:model-value="setRule(rules, genre, $event)"
+        />
+      </v-expansion-panel-text>
+    </v-expansion-panel>
+  </v-expansion-panels>
 </template>

@@ -14,7 +14,7 @@ const props = defineProps<{ module: 'dedup' | 'searchmove'; runId: number }>()
 
 const { t } = useI18n()
 const { xs } = useDisplay()
-const { run, progress, result, error, notFound, reconnecting, cancel } =
+const { run, progress, result, loadingResult, error, notFound, reconnecting, cancel } =
   useJobRun<{ matches?: SearchMoveMatchEntry[] } & Record<string, unknown>>(props.module, toRef(props, 'runId'))
 const { modes, primary, further, resultText } = useJobRunFields(props.module)
 
@@ -83,6 +83,7 @@ const headers = computed(() => [
             density="compact"
             class="matches mb-4"
           />
+          <v-progress-linear v-else-if="loadingResult" indeterminate color="primary" class="mb-4" />
           <p v-else class="text-body-2 mb-4">{{ t('searchmove.match.onlyInLog') }}</p>
         </template>
 

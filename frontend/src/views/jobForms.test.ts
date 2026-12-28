@@ -446,3 +446,18 @@ it('search keeps directories typed in before the list could be loaded', async ()
   const body = api.sent('POST')[0].body as { ignored_directories: string[] }
   expect([...body.ignored_directories].sort()).toEqual(['schutz', 'x'])
 })
+
+it.each([
+  [JobView, { ...DEDUP, 'GET /api/config/ignored_dirs': 500 }, 'Die Verzeichnisse aus den Einstellungen überspringt der Lauf trotzdem.'],
+  [SearchMoveView, { ...SEARCH, 'GET /api/config/searchmove_ignored_dirs': 500 }, 'Ein Lauf würde kein Verzeichnis überspringen.'],
+])('repeats the warning about ignored directories next to the start button', async (view, answers, warning) => {
+  mockFetch(answers)
+  await show(view)
+  expect(wrapper.text().split(warning)).toHaveLength(3)
+})
+
+it('dedup says that recordings with a wrong duration also go to the error target', async () => {
+  mockFetch({ ...DEDUP })
+  await show(JobView)
+  expect(wrapper.text()).toContain('Auch Duplikate mit zu langer oder zu kurzer Laufzeit landen hier.')
+})

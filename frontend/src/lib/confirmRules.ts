@@ -80,10 +80,22 @@ function wording(module: HistoryModule, mode: string, flags: string[]): Omit<Con
 }
 
 /** Readable name of a Move Transcoded run kind; unknown kinds stay as they are. */
-function actionName(kind: string): string {
-  const key = `confirm.kind.${kind}`
+export function transcodedKind(kind: string): string {
+  const key = `transcoded.kind.${kind}`
   return i18n.global.te(key, 'de') ? t(key) : kind
 }
+
+/** One line per group of a single-movie run: suggestion and, if different, chosen target. */
+export function targetLines(targets: unknown): string[] {
+  if (!targets || typeof targets !== 'object') return []
+  return Object.entries(targets).map(([id, target]) => {
+    // the id is `<genre folder>|<suggested name>`
+    const [root, name] = id.split('|')
+    const group = name === undefined ? id : `${root}: ${name}`
+    return name === target ? group : `${group} → ${target}`
+  })
+}
+const MAX_TARGETS = 10
 
 /** Resolves true when the run may start; asks only when it changes something. */
 export async function confirmStart(
@@ -99,15 +111,24 @@ export async function confirmStart(
     const found = keys.map((key) => values[key]).find((value) => typeof value === 'string' && value.trim())
     return typeof found === 'string' ? found.trim() : ''
   }
+  const targets = targetLines(values.targets)
   const details = [
     // the dialog title already names the action in the other modules
-    { label: t('confirm.action'), value: module === 'move_transcoded' ? actionName(mode) : '' },
+    { label: t('confirm.action'), value: module === 'move_transcoded' ? transcodedKind(mode) : '' },
+    { label: t('transcoded.audit.approvals'), value: typeof values.approvals === 'number' ? String(values.approvals) : '' },
     { label: t('confirm.source'), value: text('source', 'source_dir') },
     { label: t('confirm.target'), value: mode === 'delete' ? '' : text('target', 'dest') },
     // the server filters merge runs only; older collapse runs may still store it
     { label: t('confirm.only'), value: mode.startsWith('merge') ? text('only') : '' },
     { label: t('confirm.retryRun'), value: text('retry_run') },
     { label: t('confirm.undoFile'), value: text('undo_file') },
+    {
+      label: t('transcoded.targets'),
+      value: [
+        ...targets.slice(0, MAX_TARGETS),
+        ...(targets.length > MAX_TARGETS ? [t('transcoded.moreTargets', { n: targets.length - MAX_TARGETS })] : []),
+      ].join('\n'),
+    },
     { label: t('confirm.options'), value: flags.filter(isRiskyFlag).join(' ') },
   ].filter((detail) => detail.value)
 
