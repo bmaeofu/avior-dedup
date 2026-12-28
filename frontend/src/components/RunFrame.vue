@@ -134,6 +134,10 @@ const onRepeat = (mode?: string) => act(async (isCurrent) => {
       <v-alert v-if="failureReason" type="error" variant="tonal" class="mb-3">
         {{ t('run.failedBecause', { reason: failureReason }) }}
       </v-alert>
+      <!-- the server marks runs it finds unfinished after a restart -->
+      <v-alert v-else-if="run?.status === 'failed'" type="error" variant="tonal" class="mb-3">
+        {{ t('run.interrupted') }}
+      </v-alert>
       <v-alert v-if="actionError" type="error" variant="tonal" class="mb-3">{{ actionError }}</v-alert>
       <v-alert v-if="reconnecting" type="warning" variant="tonal" density="compact" class="mb-3">
         {{ t('run.reconnecting') }}

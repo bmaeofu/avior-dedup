@@ -132,6 +132,7 @@ const de = {
     cancel: 'Abbrechen',
     cancelFailed: 'Der Abbruch hat nicht geklappt: {reason}. Der Lauf arbeitet möglicherweise weiter.',
     loading: 'Lauf wird geladen …',
+    interrupted: 'Der Lauf wurde unterbrochen, zum Beispiel durch einen Neustart des Servers.',
     failedBecause: 'Der Lauf ist fehlgeschlagen: {reason}',
     exitCode: 'Exit-Code {code}',
     loadFailed: 'Der Lauf konnte nicht geladen werden: {reason}',

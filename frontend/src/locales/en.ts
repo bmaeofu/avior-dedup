@@ -131,6 +131,7 @@ const en: Messages = {
     cancel: 'Cancel',
     cancelFailed: 'Cancelling did not work: {reason}. The run may still be active.',
     loading: 'Loading run …',
+    interrupted: 'The run was interrupted, for example by a restart of the server.',
     failedBecause: 'The run failed: {reason}',
     exitCode: 'exit code {code}',
     loadFailed: 'The run could not be loaded: {reason}',

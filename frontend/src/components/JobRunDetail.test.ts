@@ -162,3 +162,9 @@ it('names the reason of a failed run', async () => {
   await show()
   expect(wrapper.text()).toContain('Der Lauf ist fehlgeschlagen: Source does not exist: /a')
 })
+
+it('explains a run that was interrupted', async () => {
+  mockFetch({ [RUN]: { run: run('failed'), job_id: null } })
+  await show()
+  expect(wrapper.text()).toContain('Der Lauf wurde unterbrochen, zum Beispiel durch einen Neustart des Servers.')
+})

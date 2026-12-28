@@ -118,7 +118,7 @@ async function start() {
 </script>
 
 <template>
-  <PageCard :title="t('dedup.title')" :subtitle="t('subtitle.dedup')">
+  <PageCard :title="t('dedup.title')">
     <div ref="formElement">
       <h3 class="section">{{ t('form.directories') }}</h3>
       <v-row dense>
@@ -199,7 +199,7 @@ async function start() {
             v-model="form.error_target"
             :label="t('dedup.field.error_target')"
             :suggestions="targetSuggestions"
-            :placeholder="t('dedup.hint.error_target')"
+            :hint="t('dedup.hint.error_target')"
             icon="mdi-folder-alert"
           />
         </v-col>
@@ -208,7 +208,7 @@ async function start() {
             v-model="form.novideo_target"
             :label="t('dedup.field.novideo_target')"
             :suggestions="targetSuggestions"
-            :placeholder="t('dedup.hint.novideo_target')"
+            :hint="t('dedup.hint.novideo_target')"
             icon="mdi-folder-question"
           />
         </v-col>
@@ -307,6 +307,10 @@ async function start() {
 </template>
 
 <style scoped>
+/* room between a hint and the label of the field below it */
+.v-row > .v-col {
+  padding-bottom: 12px;
+}
 .section {
   margin: 24px 0 12px;
   font-size: 0.875rem;

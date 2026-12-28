@@ -87,13 +87,12 @@ function handleSave() {
         :key="i"
       >
         <v-expansion-panel-title>
-          <div class="d-flex align-center w-100">
-            <span class="text-body-2">{{ tmpl.name || t('searchmove.templates.unnamed') }}</span>
-            <v-spacer />
-            <v-chip size="x-small" variant="tonal" class="mr-2">
+          <div class="d-flex flex-wrap align-center ga-1 w-100">
+            <span class="text-body-2 template-name">{{ tmpl.name || t('searchmove.templates.unnamed') }}</span>
+            <v-chip size="x-small" variant="tonal" class="flex-shrink-0">
               {{ tmpl.extensions.join(', ') }}
             </v-chip>
-            <v-chip size="x-small" variant="tonal">
+            <v-chip size="x-small" variant="tonal" class="flex-shrink-0 mr-2">
               {{ t('searchmove.templates.expressions', tmpl.search_expressions.length) }}
             </v-chip>
           </div>
@@ -168,3 +167,11 @@ function handleSave() {
     </SaveBar>
   </div>
 </template>
+
+<style scoped>
+/* on a phone the counts move below a long name */
+.template-name {
+  flex: 1 1 180px;
+  line-height: 1.4;
+}
+</style>

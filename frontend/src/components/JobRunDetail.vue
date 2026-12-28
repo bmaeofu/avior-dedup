@@ -56,7 +56,7 @@ const headers = computed(() => [
   >
     <template #default="{ running }">
       <RunProgress
-        v-if="running || (progress && !outcome)"
+        v-if="running || (!outcome && progress && (progress.files_scanned > 0 || progress.files_moved > 0))"
         :module="module"
         :progress="progress"
         :running="running"

@@ -144,7 +144,7 @@ async function start() {
 </script>
 
 <template>
-  <PageCard :title="t('searchmove.title')" :subtitle="t('subtitle.searchmove')">
+  <PageCard :title="t('searchmove.title')">
     <div ref="formElement">
       <h3 class="section">{{ t('form.directories') }}</h3>
       <v-row dense>
@@ -309,6 +309,10 @@ async function start() {
 </template>
 
 <style scoped>
+/* room between a hint and the label of the field below it */
+.v-row > .v-col {
+  padding-bottom: 12px;
+}
 .section {
   margin: 24px 0 12px;
 }
