@@ -78,6 +78,7 @@ async function submit() {
       output_file: output.value.trim() || props.defaultOutput,
       flags: buildFlags({
         switches: switchValues.value,
+        off: Object.fromEntries(props.switches.map(({ flag, off }) => [flag, off])),
         numbers: numberValues.value,
         order: {
           switches: props.switches.map(({ flag }) => flag),

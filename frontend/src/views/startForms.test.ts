@@ -253,3 +253,17 @@ it('names library and models, and follows the language', async () => {
   expect(button('Start run')).toBeDefined()
   expect(field('Search subfolders').element.checked).toBe(false)
 })
+
+it.each([
+  ['add_rating', AddRatingView, RATING],
+  ['scraper', ScraperView, SCRAPER],
+])('%s switches the plot comparison off explicitly', async (_name, view, answers) => {
+  // both programs compare plots unless they are told not to
+  const api = mockFetch({ ...answers })
+  await show(view)
+  await field('Plotvergleich per LLM').setValue(false)
+  await start()
+  const { flags } = api.sent('POST')[0].body as { flags: string[] }
+  expect(flags).toContain('--no-use-plot-similarity')
+  expect(flags).not.toContain('--use-plot-similarity')
+})

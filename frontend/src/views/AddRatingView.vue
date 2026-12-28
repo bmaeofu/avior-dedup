@@ -12,7 +12,7 @@ const switches = computed<SwitchFlag[]>(() => [
   { flag: '--print-score', label: t('addrating.flags.printScore'), initial: true },
   { flag: '--print-recognized-meta-data', label: t('addrating.flags.printMetaData') },
   { flag: '--print-change-reason', label: t('addrating.flags.printChangeReason') },
-  { flag: '--use-plot-similarity', label: t('addrating.flags.plotSimilarity'), initial: true },
+  { flag: '--use-plot-similarity', label: t('addrating.flags.plotSimilarity'), initial: true, off: '--no-use-plot-similarity' },
   { flag: '--write-plot-comparison-data', label: t('addrating.flags.writePlotData'), initial: true },
   { flag: '--enable-rescraping', label: t('addrating.flags.rescrape') },
   { flag: '--update-nfo', label: t('addrating.flags.updateNfo') },

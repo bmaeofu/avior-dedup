@@ -6,11 +6,15 @@ export interface SwitchFlag {
   initial?: boolean
   /** Only has an effect together with this flag. */
   requires?: string
+  /** Sent while switched off, for options the program enables by itself. */
+  off?: string
 }
 
 /** Command line of a run: switches, numbers, `more`, then free text. */
 export function buildFlags(input: {
   switches: Record<string, boolean>
+  /** Flags to send for switches that are off. */
+  off?: Record<string, string | undefined>
   numbers: Record<string, string>
   order: { switches: string[]; numbers: string[] }
   /** `--flag 1` as two arguments or `--flag=1` as one. */
@@ -24,7 +28,10 @@ export function buildFlags(input: {
     return input.style === 'equals' ? [`${flag}=${value}`] : [flag, value]
   })
   return [
-    ...input.order.switches.filter((flag) => input.switches[flag]),
+    ...input.order.switches.flatMap((flag) => {
+      const sent = input.switches[flag] ? flag : input.off?.[flag]
+      return sent ? [sent] : []
+    }),
     ...numbers,
     ...(input.more ?? []),
     ...input.extra.trim().split(/\s+/).filter(Boolean),

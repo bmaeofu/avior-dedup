@@ -12,7 +12,7 @@ const switches = computed<SwitchFlag[]>(() => [
   { flag: '--recursive', label: t('scraper.flags.recursive') },
   { flag: '--skip-series', label: t('scraper.flags.skipSeries'), initial: true },
   { flag: '--scan-all', label: t('scraper.flags.scanAll') },
-  { flag: '--use-plot-similarity', label: t('scraper.flags.plotSimilarity'), initial: true },
+  { flag: '--use-plot-similarity', label: t('scraper.flags.plotSimilarity'), initial: true, off: '--no-use-plot-similarity' },
   { flag: '--yearless-fallback', label: t('scraper.flags.yearless') },
   { flag: '--delete-scrapefail-marker', label: t('scraper.flags.deleteMarker') },
   { flag: '--report-artwork', label: t('scraper.flags.reportArtwork') },
