@@ -247,6 +247,10 @@ const de = {
     test_run: 'Gefunden, nicht verändert',
   },
   dedup: {
+    settings: {
+      ignoredFiles: 'Ignorierte Dateien',
+      episodes: 'Episoden',
+    },
     title: 'Duplikate suchen',
     startFind: 'Suche starten',
     startMove: 'Verschieben starten',
@@ -316,6 +320,20 @@ const de = {
     },
   },
   searchmove: {
+    templates: {
+      title: 'Vorlagen',
+      newName: 'Neue Vorlage',
+      copyName: '{name} (Kopie)',
+      unnamed: '(ohne Namen)',
+      expressions: 'kein Ausdruck | 1 Ausdruck | {n} Ausdrücke',
+      name: 'Name der Vorlage',
+      examples: 'Beispiele:',
+      add: 'Vorlage hinzufügen',
+      duplicate: 'Vorlage kopieren',
+      remove: 'Vorlage entfernen',
+      removeTitle: 'Vorlage „{name}“ entfernen?',
+      removeText: 'Endgültig wird das erst mit „Speichern“.',
+    },
     title: 'Dateien nach Inhalt suchen',
     template: 'Vorlage',
     templatesFailed: 'Die Vorlagen konnten nicht geladen werden: {reason}',
@@ -371,6 +389,7 @@ const de = {
     },
   },
   path: {
+    suggestions: 'Pfadvorschläge',
     pick: 'Ordner auswählen',
     pickHint: 'Zur Auswahl stehen Ordner unter /media.',
     saved: 'Gemerkte Pfade',

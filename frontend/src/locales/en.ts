@@ -246,6 +246,10 @@ const en: Messages = {
     test_run: 'Found, not changed',
   },
   dedup: {
+    settings: {
+      ignoredFiles: 'Ignored files',
+      episodes: 'Episodes',
+    },
     title: 'Find duplicates',
     startFind: 'Start search',
     startMove: 'Start moving',
@@ -315,6 +319,20 @@ const en: Messages = {
     },
   },
   searchmove: {
+    templates: {
+      title: 'Templates',
+      newName: 'New template',
+      copyName: '{name} (copy)',
+      unnamed: '(unnamed)',
+      expressions: 'no expression | 1 expression | {n} expressions',
+      name: 'Template name',
+      examples: 'Examples:',
+      add: 'Add template',
+      duplicate: 'Copy template',
+      remove: 'Remove template',
+      removeTitle: 'Remove template “{name}”?',
+      removeText: 'This only becomes final with “Save”.',
+    },
     title: 'Search files by content',
     template: 'Template',
     templatesFailed: 'The templates could not be loaded: {reason}',
@@ -370,6 +388,7 @@ const en: Messages = {
     },
   },
   path: {
+    suggestions: 'Path suggestions',
     pick: 'Choose folder',
     pickHint: 'Folders below /media can be selected.',
     saved: 'Remembered paths',

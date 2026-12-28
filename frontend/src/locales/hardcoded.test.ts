@@ -2,29 +2,47 @@ import { expect, it } from 'vitest'
 
 // Views and components that are fully translated; grows with every module.
 const TRANSLATED = [
+  '../components/ActionTable.vue',
+  '../components/ActiveRunNotice.vue',
   '../components/CliRunForm.vue',
+  '../components/ConfigEditor.vue',
   '../components/ConfirmDialog.vue',
   '../components/DirectoryPicker.vue',
+  '../components/JobForm.vue',
+  '../components/JobRunDetail.vue',
   '../components/ListEditor.vue',
   '../components/LoadState.vue',
   '../components/PageCard.vue',
   '../components/PathField.vue',
   '../components/RunDetail.vue',
+  '../components/RunFrame.vue',
   '../components/RunList.vue',
   '../components/RunLog.vue',
+  '../components/RunProgress.vue',
   '../components/RunStatus.vue',
   '../components/SaveBar.vue',
   '../components/SavedPathField.vue',
+  '../components/SearchMoveForm.vue',
   '../components/StoredList.vue',
+  '../components/TemplateEditor.vue',
   '../views/AddRatingRunDetailView.vue',
   '../views/AddRatingRunsView.vue',
   '../views/AddRatingView.vue',
+  '../views/ConfigView.vue',
+  '../views/DedupRunDetailView.vue',
+  '../views/DedupRunsView.vue',
+  '../views/JobView.vue',
+  '../views/NotFoundView.vue',
   '../views/ScraperGenresView.vue',
   '../views/ScraperIgnoredDirsView.vue',
   '../views/ScraperResultsView.vue',
   '../views/ScraperRunDetailView.vue',
   '../views/ScraperRunsView.vue',
   '../views/ScraperView.vue',
+  '../views/SearchMoveConfigView.vue',
+  '../views/SearchMoveRunDetailView.vue',
+  '../views/SearchMoveRunsView.vue',
+  '../views/SearchMoveView.vue',
 ]
 
 // names that are the same in every language, and icons
@@ -42,6 +60,8 @@ function fixedContent(source: string): string[] {
   return template
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/\{\{[\s\S]*?\}\}/g, '')
+    // examples of the search syntax
+    .replace(/<code>[^<]*<\/code>/g, '')
     // tags, with `>` allowed inside quoted attribute values
     .replace(/<\/?[\w-]+(?:"[^"]*"|[^">])*>/g, '\n')
     .replace(NAMES, '')

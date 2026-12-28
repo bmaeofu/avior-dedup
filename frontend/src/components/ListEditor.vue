@@ -21,8 +21,7 @@ const labelMap: Record<string, string> = {
 
 const displayLabel = computed(() => {
   if (!props.label) return ''
-  if (props.label in labelMap) return t(labelMap[props.label])
-  return props.label.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  return props.label in labelMap ? t(labelMap[props.label]) : props.label
 })
 
 const emit = defineEmits<{
@@ -126,7 +125,11 @@ function commitEdit() {
   <v-card variant="flat" rounded="lg" class="list-editor-card">
     <template v-if="label">
       <v-card-item>
-        <v-card-title class="text-none">{{ displayLabel }}</v-card-title>
+        <v-card-title class="text-subtitle-1">
+          {{ displayLabel }}
+          <!-- the key to look for in the config file -->
+          <code v-if="label !== displayLabel" class="text-body-2 text-medium-emphasis ml-1">{{ label }}</code>
+        </v-card-title>
       </v-card-item>
       <v-divider />
     </template>
