@@ -1,171 +1,142 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import LoadState from '../components/LoadState.vue'
 import MoveTranscodedConfigEditor from '../components/MoveTranscodedConfigEditor.vue'
+import PageCard from '../components/PageCard.vue'
+import SaveBar from '../components/SaveBar.vue'
 import { useConfirm } from '../composables/useConfirm'
 import { useMoveTranscoded } from '../composables/useMoveTranscoded'
+import { useStored } from '../composables/useStored'
+import { useUnsavedChanges } from '../composables/useUnsavedChanges'
+import { applyConfigChanges } from '../lib/configYaml'
+import type { MoveTranscodedConfig } from '../types'
 
-const { loadConfig, validateConfig, saveConfig } = useMoveTranscoded()
-const { confirm } = useConfirm()
 const { t } = useI18n()
-
-const mode = ref<'structured' | 'yaml'>('structured')
-const data = ref<Record<string, unknown>>({})
-const yamlText = ref('')
-// snapshot of the last loaded/saved YAML — detects unsaved textarea edits
-const savedYaml = ref('')
-const structuredDirty = ref(false)
-const yamlDirty = computed(() => yamlText.value !== savedYaml.value)
-const error = ref<string | null>(null)
-const message = ref<string | null>(null)
-const loading = ref(true)
-const busy = ref(false)
-
-async function refresh() {
-  error.value = null
-  try {
-    const config = await loadConfig()
-    data.value = config.data
-    yamlText.value = config.yaml
-    savedYaml.value = config.yaml
-    structuredDirty.value = false
-  } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Die Konfiguration konnte nicht geladen werden.'
-  } finally {
-    loading.value = false
-  }
-}
-
-/** Reload on request; unsaved edits are only dropped after a question. */
-async function reload() {
-  if ((structuredDirty.value || yamlDirty.value) && !(await confirm({
-    title: t('confirm.discard.title'),
-    text: t('confirm.discard.textReload'),
-    confirmLabel: t('confirm.discard.label'),
-  }))) return
-  await refresh()
-}
-
-async function check() {
-  busy.value = true
-  error.value = null
-  message.value = null
-  try {
-    await validateConfig(yamlText.value)
-    message.value = 'Konfiguration ist gültig'
-  } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Die Konfiguration ist ungültig.'
-  } finally {
-    busy.value = false
-  }
-}
-
-async function persist(raw: string) {
-  busy.value = true
-  error.value = null
-  message.value = null
-  try {
-    await saveConfig(raw)
-    message.value = 'Konfiguration gespeichert'
-    await refresh()
-  } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Die Konfiguration konnte nicht gespeichert werden.'
-  } finally {
-    busy.value = false
-  }
-}
-
-function saveStructured(raw: string) {
-  void persist(raw)
-}
-
-function cancelStructured() {
-  message.value = 'Änderungen verworfen'
-}
-
-/**
- * Mode switch with an unsaved-edit guard: leaving a mode with unsaved
- * changes must be a deliberate discard, never a silent one.
- */
-async function onModeChange(next: string | undefined) {
-  if (next === mode.value || next === undefined) return
-  const leavingDirty = mode.value === 'structured' ? structuredDirty.value : yamlDirty.value
-  if (leavingDirty
-    && !(await confirm({
-      title: t('confirm.discard.title'),
-      text: t('confirm.discard.textMode'),
-      confirmLabel: t('confirm.discard.label'),
-    }))) {
-    return
-  }
-  // the edits were discarded on purpose — do not ask about them again
-  structuredDirty.value = false
-  yamlText.value = savedYaml.value
-  mode.value = next as 'structured' | 'yaml'
-}
-
-function saveYaml() {
-  void persist(yamlText.value)
-}
-
-onMounted(() => {
-  void refresh()
+const { confirm } = useConfirm()
+const { loadConfig, validateConfig, saveConfig } = useMoveTranscoded()
+const { data, loading, saving, error, saved, loaded, load, save } = useStored<MoveTranscodedConfig>({
+  load: loadConfig,
+  save: ({ yaml }) => saveConfig(yaml),
 })
+
+const mode = ref<'form' | 'yaml'>('form')
+const form = ref<Record<string, unknown>>({})
+const text = ref('')
+/** Why the form cannot be saved. */
+const invalid = ref('')
+
+const dirty = computed(() => loaded.value && (mode.value === 'form'
+  ? JSON.stringify(form.value) !== JSON.stringify(data.value?.data)
+  : text.value !== data.value?.yaml))
+useUnsavedChanges(dirty)
+
+function resetEdits() {
+  form.value = JSON.parse(JSON.stringify(data.value?.data ?? {}))
+  text.value = data.value?.yaml ?? ''
+  check.value = null
+}
+async function reload() {
+  await load()
+  // a failed reload keeps the edits
+  if (!error.value) resetEdits()
+}
+onMounted(reload)
+
+const askDiscard = (reason: string) => confirm({
+  title: t('confirm.discard.title'), text: t(reason), confirmLabel: t('confirm.discard.label'),
+})
+async function onReload() {
+  if (dirty.value && !(await askDiscard('confirm.discard.textReload'))) return
+  await reload()
+}
+async function onMode(next: 'form' | 'yaml') {
+  if (next === mode.value) return
+  if (dirty.value && !(await askDiscard('confirm.discard.textMode'))) return
+  resetEdits()
+  mode.value = next
+}
+
+async function onSave() {
+  if (!data.value) return
+  check.value = null
+  const yaml = mode.value === 'form'
+    ? applyConfigChanges(data.value.yaml, data.value.data, form.value)
+    : text.value
+  await save({ data: data.value.data, yaml })
+  if (error.value) return
+  // the server reads the file again: form and text must show the same content
+  await load()
+  if (error.value) loaded.value = false
+  else resetEdits()
+}
+
+const checking = ref(false)
+const check = ref<{ ok: boolean; text: string } | null>(null)
+async function onCheck() {
+  checking.value = true
+  check.value = null
+  try {
+    await validateConfig(text.value)
+    check.value = { ok: true, text: t('transcoded.settings.valid') }
+  } catch (e) {
+    check.value = {
+      ok: false, text: t('transcoded.settings.invalid', { reason: e instanceof Error ? e.message : String(e) }),
+    }
+  } finally {
+    checking.value = false
+  }
+}
 </script>
 
 <template>
-  <v-card>
-    <v-card-item>
-      <v-card-title class="text-none">Konfiguration</v-card-title>
-      <v-card-subtitle>Pfade, Quellen, Genres und Regelwerke der Konfigurationsdatei.</v-card-subtitle>
-    </v-card-item>
-    <v-divider />
+  <PageCard :title="t('nav.settings')" :subtitle="t('transcoded.settings.subtitle')">
+    <template #actions>
+      <v-btn-toggle
+        :model-value="mode"
+        density="compact"
+        color="primary"
+        mandatory
+        :disabled="!loaded"
+        :aria-label="t('transcoded.settings.view')"
+        @update:model-value="onMode"
+      >
+        <v-btn value="form" :disabled="!loaded">{{ t('transcoded.settings.form') }}</v-btn>
+        <v-btn value="yaml" :disabled="!loaded">YAML</v-btn>
+      </v-btn-toggle>
+      <v-btn variant="tonal" size="small" prepend-icon="mdi-refresh" :loading="loading" @click="onReload">
+        {{ t('transcoded.plan.reload') }}
+      </v-btn>
+    </template>
 
-    <v-card-text>
-      <v-alert v-if="error" type="error" variant="tonal" class="mb-3">{{ error }}</v-alert>
-      <v-alert v-if="message" type="success" variant="tonal" class="mb-3">{{ message }}</v-alert>
+    <LoadState :loading="loading" :loaded="loaded" :error="error" @retry="reload" />
+    <p v-if="error && !loaded" class="text-body-2">{{ t('transcoded.settings.brokenHint') }}</p>
 
-      <div class="d-flex align-center flex-wrap ga-2 mb-4">
-        <v-btn-toggle
-          :model-value="mode"
-          density="compact"
-          variant="tonal"
-          mandatory
-          divided
-          @update:model-value="onModeChange"
-        >
-          <v-btn value="structured" size="small" prepend-icon="mdi-format-list-bulleted">Structured</v-btn>
-          <v-btn value="yaml" size="small" prepend-icon="mdi-code-braces">YAML</v-btn>
-        </v-btn-toggle>
-        <v-btn size="small" variant="tonal" prepend-icon="mdi-refresh" :loading="loading" @click="reload">
-          Neu laden
-        </v-btn>
-      </div>
-
-      <div v-if="loading" class="text-medium-emphasis">Konfiguration wird geladen …</div>
-
-      <template v-else-if="mode === 'structured'">
-        <MoveTranscodedConfigEditor
-          :data="data"
-          @save="saveStructured"
-          @cancel="cancelStructured"
-          @dirty="structuredDirty = $event"
-        />
-      </template>
-
+    <template v-if="loaded">
+      <MoveTranscodedConfigEditor v-if="mode === 'form'" v-model="form" @invalid="invalid = $event" />
       <template v-else>
-        <v-textarea v-model="yamlText" rows="24" class="config-yaml" spellcheck="false" />
-        <div class="d-flex flex-wrap ga-2">
-          <v-btn variant="tonal" :loading="busy" @click="check">Prüfen</v-btn>
-          <v-btn color="primary" variant="tonal" :loading="busy" @click="saveYaml">Speichern</v-btn>
-        </div>
+        <v-textarea v-model="text" aria-label="config.yaml" rows="24" class="yaml" spellcheck="false" hide-details />
+        <v-alert v-if="check" :type="check.ok ? 'success' : 'error'" variant="tonal" class="mt-3">{{ check.text }}</v-alert>
       </template>
-    </v-card-text>
-  </v-card>
+    </template>
+    <SaveBar
+      :dirty="dirty"
+      :loaded="loaded"
+      :saving="saving"
+      :saved="saved"
+      :blocked="mode === 'form' && invalid ? t('transcoded.settings.blocked') : undefined"
+      @save="onSave"
+      @discard="resetEdits"
+    >
+      <v-btn v-if="mode === 'yaml'" variant="tonal" :loading="checking" :disabled="!loaded" @click="onCheck">
+        {{ t('transcoded.settings.check') }}
+      </v-btn>
+    </SaveBar>
+  </PageCard>
 </template>
 
 <style scoped>
-.config-yaml :deep(textarea) {
+.yaml :deep(textarea) {
   font-family: monospace;
   font-size: 0.8rem;
 }
