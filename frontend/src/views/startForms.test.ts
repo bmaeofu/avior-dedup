@@ -1,0 +1,255 @@
+import { flushPromises, type VueWrapper } from '@vue/test-utils'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import type { Component } from 'vue'
+import { useConfirm } from '../composables/useConfirm'
+import { setLocale } from '../i18n'
+import { mockFetch } from '../test/fetch'
+import { mountApp } from '../test/mount'
+import AddRatingView from './AddRatingView.vue'
+import ScraperView from './ScraperView.vue'
+
+const INFO = { movie_nfo_lib: '1.0.0', llm_models: 'm1' }
+const RATING = {
+  'GET /api/addrating/info': INFO,
+  'GET /api/addrating/source-dirs': { dirs: [{ id: 1, path: '/media/a' }] },
+  'POST /api/addrating/jobs': { job_id: '7' },
+}
+const SCRAPER = {
+  'GET /api/scraper/info': INFO,
+  'GET /api/scraper/source-dirs': { dirs: [{ id: 1, path: '/media/a' }] },
+  'GET /api/scraper/ignored-dirs': { dirs: ['x', 'y'] },
+  'POST /api/scraper/jobs': { job_id: '7' },
+}
+
+const { current, settle } = useConfirm()
+let wrapper: VueWrapper
+const button = (text: string) => wrapper.findAll('button').find((b) => b.text() === text)!
+/** The input whose field shows this label (or a label starting with it). */
+function field(label: string) {
+  const found = wrapper.findAll('.v-input').find((input) =>
+    input.findAll('label').some((l) => l.text().startsWith(label)))
+  if (!found) throw new Error(`no field ${label}`)
+  return found.find('input')
+}
+async function show(view: Component) {
+  const app = await mountApp(view)
+  wrapper = app.wrapper
+  return app.router
+}
+async function start() {
+  await button('Lauf starten').trigger('click')
+  await flushPromises()
+}
+
+beforeEach(() => setLocale('de'))
+afterEach(() => {
+  wrapper.unmount()
+  vi.unstubAllGlobals()
+})
+
+// --- what the server receives ---
+
+it('add_rating sends its defaults', async () => {
+  const api = mockFetch({ ...RATING })
+  await show(AddRatingView)
+  await start()
+  expect(api.sent('POST').map((call) => call.body)).toEqual([{
+    source_dir: '/media/a',
+    output_file: 'rating_output.txt',
+    flags: [
+      '--print-score', '--use-plot-similarity', '--write-plot-comparison-data',
+      '--max-days', '0', '--max-days-plot', '60', '--low-score-threshold', '12',
+      '--year-diff-threshold', '2', '--plot-min-words', '10', '--plot-llm-threshold', '0.8',
+      '--llm-candidate-min-score', '3',
+    ],
+  }])
+})
+
+it('scraper sends its defaults', async () => {
+  const api = mockFetch({ ...SCRAPER })
+  await show(ScraperView)
+  await start()
+  expect(api.sent('POST').map((call) => call.body)).toEqual([{
+    source_dir: '/media/a',
+    output_file: 'scraper_output.txt',
+    flags: [
+      '--skip-series', '--use-plot-similarity', '--exclude-failed=60', '--runtime-upper-pct=10',
+      '--runtime-lower-pct-short=30', '--runtime-lower-pct-mid=20', '--runtime-lower-pct-long=15',
+      '--low-score-threshold=12', '--plot-llm-threshold=0.8', '--ignored-dirs=x,y',
+    ],
+  }])
+})
+
+async function changeEverything() {
+  // twice: an option may only become available through another one
+  for (let round = 0; round < 2; round++) {
+    for (const box of wrapper.findAll<HTMLInputElement>('input[type="checkbox"]')) {
+      if (!box.element.checked && !box.element.disabled) await box.setValue(true)
+    }
+  }
+  await field('Weitere Flags').setValue('  --a   b ')
+  await field('Output-Dateiname').setValue(' o.txt ')
+}
+
+it('scraper sends every option, extra flags and the output name', async () => {
+  const api = mockFetch({ ...SCRAPER })
+  await show(ScraperView)
+  await changeEverything()
+  await start()
+  expect(api.sent('POST')[0].body).toEqual({
+    source_dir: '/media/a',
+    output_file: 'o.txt',
+    flags: [
+      '--recursive', '--skip-series', '--scan-all', '--use-plot-similarity', '--yearless-fallback',
+      '--delete-scrapefail-marker', '--report-artwork', '--mark-artwork-problems',
+      '--update-missing-artwork', '--use-runtime-to-validate',
+      '--exclude-failed=60', '--runtime-upper-pct=10', '--runtime-lower-pct-short=30',
+      '--runtime-lower-pct-mid=20', '--runtime-lower-pct-long=15', '--low-score-threshold=12',
+      '--plot-llm-threshold=0.8', '--ignored-dirs=x,y', '--a', 'b',
+    ],
+  })
+})
+
+it('add_rating sends every option, extra flags and the output name', async () => {
+  const api = mockFetch({ ...RATING })
+  await show(AddRatingView)
+  await changeEverything()
+  await start()
+  expect(current.value).not.toBeNull()
+  settle(true)
+  await flushPromises()
+  expect(api.sent('POST')[0].body).toEqual({
+    source_dir: '/media/a',
+    output_file: 'o.txt',
+    flags: [
+      '--all-nfo-ok', '--nfostatus-reset', '--print-score', '--print-recognized-meta-data',
+      '--print-change-reason', '--use-plot-similarity', '--write-plot-comparison-data',
+      '--enable-rescraping', '--update-nfo', '--recursive', '--remove-ratings', '--remove-orphan-md',
+      '--yearless-fallback', '--multilevel-query',
+      '--max-days', '0', '--max-days-plot', '60', '--low-score-threshold', '12',
+      '--year-diff-threshold', '2', '--plot-min-words', '10', '--plot-llm-threshold', '0.8',
+      '--llm-candidate-min-score', '3', '--a', 'b',
+    ],
+  })
+})
+
+it('leaves out emptied numbers and falls back to the default output name', async () => {
+  const api = mockFetch({ ...RATING })
+  await show(AddRatingView)
+  await field('Maximales Alter').setValue('')
+  await field('Output-Dateiname').setValue(' ')
+  await start()
+  const body = api.sent('POST')[0].body as { flags: string[]; output_file: string }
+  expect(body.flags).not.toContain('--max-days')
+  expect(body.flags.slice(3, 5)).toEqual(['--max-days-plot', '60'])
+  expect(body.output_file).toBe('rating_output.txt')
+})
+
+it('drops the multi-year search when rescraping is switched off', async () => {
+  const api = mockFetch({ ...RATING })
+  await show(AddRatingView)
+  await field('NFO bei Problemen').setValue(true)
+  await field('Alte Mehrjahres-Suche').setValue(true)
+  await field('NFO bei Problemen').setValue(false)
+  expect(field('Alte Mehrjahres-Suche').attributes('disabled')).toBeDefined()
+  await start()
+  expect((api.sent('POST')[0].body as { flags: string[] }).flags).not.toContain('--multilevel-query')
+})
+
+it('does not start without a source', async () => {
+  const api = mockFetch({ ...SCRAPER, 'GET /api/scraper/source-dirs': { dirs: [] } })
+  await show(ScraperView)
+  await start()
+  expect(api.sent('POST')).toEqual([])
+  expect(wrapper.text()).toContain('Bitte ein Quellverzeichnis angeben.')
+})
+
+// --- behaviour of the shared form ---
+
+it('asks before a run that removes ratings and sends nothing when declined', async () => {
+  const api = mockFetch({ ...RATING })
+  await show(AddRatingView)
+  await field('Bewertungen entfernen').setValue(true)
+  await start()
+  expect(current.value?.text).toContain('Bewertungen werden entfernt.')
+  settle(false)
+  await flushPromises()
+  expect(api.sent('POST')).toEqual([])
+  expect(field('Bewertungen entfernen').element.checked).toBe(true)
+  expect(button('Lauf starten').classes()).not.toContain('v-btn--loading')
+})
+
+it('keeps all entries and names the reason when the start fails', async () => {
+  const api = mockFetch({ ...SCRAPER, 'POST /api/scraper/jobs': 409 })
+  const router = await show(ScraperView)
+  await field('Quellverzeichnis').setValue('/media/x')
+  await field('Schwellwert').setValue('5')
+  await start()
+  expect(wrapper.text()).toContain('Der Lauf konnte nicht gestartet werden: HTTP 409')
+  expect(field('Quellverzeichnis').element.value).toBe('/media/x')
+  expect(field('Schwellwert').element.value).toBe('5')
+  expect(router.currentRoute.value.path).toBe('/test')
+
+  api.answers['POST /api/scraper/jobs'] = { job_id: '8' }
+  await start()
+  await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/scraper/runs/8'))
+})
+
+it('starts once on a double click and opens the new run', async () => {
+  const api = mockFetch({ ...RATING })
+  const router = await show(AddRatingView)
+  const element = button('Lauf starten').element as HTMLButtonElement
+  element.click()
+  element.click()
+  await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/addrating/runs/7'))
+  expect(api.sent('POST')).toHaveLength(1)
+})
+
+it('does not pull the user back after the form was left', async () => {
+  let answer!: (body: unknown) => void
+  mockFetch({ ...RATING, 'POST /api/addrating/jobs': () => new Promise((resolve) => { answer = resolve }) })
+  const router = await show(AddRatingView)
+  await start()
+  await router.push('/other')
+  answer({ job_id: '7' })
+  await flushPromises()
+  await new Promise((resolve) => setTimeout(resolve, 20))
+  expect(router.currentRoute.value.path).toBe('/other')
+})
+
+it('waits for the ignored directories before a run can start', async () => {
+  let answer!: (body: unknown) => void
+  const api = mockFetch({
+    ...SCRAPER, 'GET /api/scraper/ignored-dirs': () => new Promise((resolve) => { answer = resolve }),
+  })
+  await show(ScraperView)
+  await start()
+  expect(api.sent('POST')).toEqual([])
+  answer({ dirs: ['x'] })
+  await flushPromises()
+  await start()
+  expect((api.sent('POST')[0].body as { flags: string[] }).flags).toContain('--ignored-dirs=x')
+})
+
+it('says when the ignored directories cannot be read', async () => {
+  const api = mockFetch({ ...SCRAPER, 'GET /api/scraper/ignored-dirs': 500 })
+  await show(ScraperView)
+  expect(wrapper.text()).toContain('Laden fehlgeschlagen: HTTP 500')
+  expect(wrapper.text()).toContain('Ein Lauf würde kein Verzeichnis überspringen.')
+  api.answers['GET /api/scraper/ignored-dirs'] = { dirs: ['x'] }
+  await button('Erneut laden').trigger('click')
+  await flushPromises()
+  expect(wrapper.text()).not.toContain('Laden fehlgeschlagen')
+  await start()
+  expect((api.sent('POST')[0].body as { flags: string[] }).flags).toContain('--ignored-dirs=x')
+})
+
+it('names library and models, and follows the language', async () => {
+  mockFetch({ ...SCRAPER })
+  await show(ScraperView)
+  expect(wrapper.text()).toContain('movie_nfo_lib 1.0.0')
+  setLocale('en')
+  await flushPromises()
+  expect(button('Start run')).toBeDefined()
+  expect(field('Search subfolders').element.checked).toBe(false)
+})

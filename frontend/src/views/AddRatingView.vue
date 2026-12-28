@@ -1,54 +1,47 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
-import AddRatingForm from '../components/AddRatingForm.vue'
-import { useAddRating } from '../composables/useAddRating'
-import { confirmStart } from '../lib/confirmRules'
-import type { AddRatingInfo, AddRatingRequest } from '../types'
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+import CliRunForm from '../components/CliRunForm.vue'
+import type { NumberFlag, SwitchFlag } from '../lib/flags'
 
-const router = useRouter()
-const { start, loadInfo } = useAddRating()
+const { t } = useI18n()
 
-const info = ref<AddRatingInfo | null>(null)
-const error = ref<string | null>(null)
-const starting = ref(false)
+const switches = computed<SwitchFlag[]>(() => [
+  { flag: '--all-nfo-ok', label: t('addrating.flags.allNfoOk') },
+  { flag: '--nfostatus-reset', label: t('addrating.flags.nfostatusReset') },
+  { flag: '--print-score', label: t('addrating.flags.printScore'), initial: true },
+  { flag: '--print-recognized-meta-data', label: t('addrating.flags.printMetaData') },
+  { flag: '--print-change-reason', label: t('addrating.flags.printChangeReason') },
+  { flag: '--use-plot-similarity', label: t('addrating.flags.plotSimilarity'), initial: true },
+  { flag: '--write-plot-comparison-data', label: t('addrating.flags.writePlotData'), initial: true },
+  { flag: '--enable-rescraping', label: t('addrating.flags.rescrape') },
+  { flag: '--update-nfo', label: t('addrating.flags.updateNfo') },
+  { flag: '--recursive', label: t('addrating.flags.recursive') },
+  { flag: '--remove-ratings', label: t('addrating.flags.removeRatings') },
+  { flag: '--remove-orphan-md', label: t('addrating.flags.removeOrphans') },
+  { flag: '--yearless-fallback', label: t('addrating.flags.yearless') },
+  { flag: '--multilevel-query', label: t('addrating.flags.multilevel'), requires: '--enable-rescraping' },
+])
 
-onMounted(async () => {
-  try {
-    info.value = await loadInfo()
-  } catch {
-    // Build/LLM info is optional; the form still works.
-  }
-})
-
-async function handleStart(req: AddRatingRequest) {
-  if (!(await confirmStart('add_rating', 'run', req))) return
-  // the form's start button stays busy for the whole async start
-  starting.value = true
-  error.value = null
-  try {
-    const jobId = await start(req)
-    router.push(`/addrating/runs/${jobId}`)
-  } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Der Lauf konnte nicht gestartet werden.'
-  } finally {
-    starting.value = false
-  }
-}
+const numbers = computed<NumberFlag[]>(() => [
+  { flag: '--max-days', label: t('addrating.flags.maxDays'), initial: '0' },
+  { flag: '--max-days-plot', label: t('addrating.flags.maxDaysPlot'), initial: '60' },
+  { flag: '--low-score-threshold', label: t('addrating.flags.lowScore'), initial: '12' },
+  { flag: '--year-diff-threshold', label: t('addrating.flags.yearDiff'), initial: '2' },
+  { flag: '--plot-min-words', label: t('addrating.flags.plotMinWords'), initial: '10' },
+  { flag: '--plot-llm-threshold', label: t('addrating.flags.plotLlm'), initial: '0.8' },
+  { flag: '--llm-candidate-min-score', label: t('addrating.flags.llmMinScore'), initial: '3' },
+])
 </script>
 
 <template>
-  <div>
-    <v-card v-if="info" class="mb-4" variant="tonal">
-      <v-card-text class="text-body-2">
-        <span v-if="info.movie_nfo_lib">movie_nfo_lib: <code>{{ info.movie_nfo_lib }}</code></span>
-        <span v-if="info.movie_nfo_lib" class="mx-2">·</span>
-        <span>LLM-Modelle: <code>{{ info.llm_models }}</code></span>
-      </v-card-text>
-    </v-card>
-
-    <v-alert v-if="error" type="error" variant="tonal" class="mb-4">{{ error }}</v-alert>
-
-    <AddRatingForm :submitting="starting" @start="handleStart" />
-  </div>
+  <CliRunForm
+    module="add_rating"
+    :title="t('addrating.title')"
+    :subtitle="t('addrating.subtitle')"
+    :switches="switches"
+    :numbers="numbers"
+    number-style="separate"
+    default-output="rating_output.txt"
+  />
 </template>

@@ -14,6 +14,7 @@ defineProps<{
       <div class="mr-auto">
         <v-card-title class="pa-0">{{ title }}</v-card-title>
         <div v-if="subtitle" class="text-body-2 text-medium-emphasis">{{ subtitle }}</div>
+        <slot name="subtitle" />
       </div>
       <slot name="actions" />
     </div>

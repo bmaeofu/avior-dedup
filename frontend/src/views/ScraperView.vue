@@ -1,52 +1,88 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
-import ScraperForm from '../components/ScraperForm.vue'
-import { useScraper } from '../composables/useScraper'
-import type { ScraperInfo, ScraperRequest } from '../types'
+import { computed, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import CliRunForm from '../components/CliRunForm.vue'
+import LoadState from '../components/LoadState.vue'
+import { readJson } from '../lib/api'
+import type { NumberFlag, SwitchFlag } from '../lib/flags'
 
-const router = useRouter()
-const { start, loadInfo } = useScraper()
+const { t } = useI18n()
 
-const info = ref<ScraperInfo | null>(null)
-const error = ref<string | null>(null)
-const starting = ref(false)
+const switches = computed<SwitchFlag[]>(() => [
+  { flag: '--recursive', label: t('scraper.flags.recursive') },
+  { flag: '--skip-series', label: t('scraper.flags.skipSeries'), initial: true },
+  { flag: '--scan-all', label: t('scraper.flags.scanAll') },
+  { flag: '--use-plot-similarity', label: t('scraper.flags.plotSimilarity'), initial: true },
+  { flag: '--yearless-fallback', label: t('scraper.flags.yearless') },
+  { flag: '--delete-scrapefail-marker', label: t('scraper.flags.deleteMarker') },
+  { flag: '--report-artwork', label: t('scraper.flags.reportArtwork') },
+  { flag: '--mark-artwork-problems', label: t('scraper.flags.markArtwork') },
+  { flag: '--update-missing-artwork', label: t('scraper.flags.updateArtwork') },
+  { flag: '--use-runtime-to-validate', label: t('scraper.flags.useRuntime') },
+])
 
-onMounted(async () => {
+const numbers = computed<NumberFlag[]>(() => [
+  { flag: '--exclude-failed', label: t('scraper.flags.excludeFailed'), initial: '60' },
+  { flag: '--runtime-upper-pct', label: t('scraper.flags.runtimeUpper'), initial: '10' },
+  { flag: '--runtime-lower-pct-short', label: t('scraper.flags.runtimeShort'), initial: '30', hint: t('scraper.runtimeHint') },
+  { flag: '--runtime-lower-pct-mid', label: t('scraper.flags.runtimeMid'), initial: '20', hint: t('scraper.runtimeHint') },
+  { flag: '--runtime-lower-pct-long', label: t('scraper.flags.runtimeLong'), initial: '15', hint: t('scraper.runtimeHint') },
+  { flag: '--low-score-threshold', label: t('scraper.flags.lowScore'), initial: '12' },
+  { flag: '--plot-llm-threshold', label: t('scraper.flags.plotLlm'), initial: '0.8' },
+])
+
+const ignoredDirs = ref<string[]>([])
+const selectedIgnored = ref<string[]>([])
+const loading = ref(true)
+const loadError = ref<string | null>(null)
+
+async function loadIgnoredDirs() {
+  loading.value = true
+  loadError.value = null
   try {
-    info.value = await loadInfo()
-  } catch {
-    // Build/LLM info is optional; the form still works.
-  }
-})
-
-async function handleStart(req: ScraperRequest) {
-  // the form's start button stays busy for the whole async start
-  starting.value = true
-  error.value = null
-  try {
-    const jobId = await start(req)
-    router.push(`/scraper/runs/${jobId}`)
+    const res = await fetch('/api/scraper/ignored-dirs')
+    ignoredDirs.value = (await readJson<{ dirs: string[] }>(res)).dirs
+    selectedIgnored.value = [...ignoredDirs.value]
   } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Der Lauf konnte nicht gestartet werden.'
+    loadError.value = t('common.loadFailed', { reason: e instanceof Error ? e.message : String(e) })
+      + ' ' + t('scraper.ignoredDirs.unreadable')
   } finally {
-    starting.value = false
+    loading.value = false
   }
 }
+onMounted(loadIgnoredDirs)
+
+const more = computed(() =>
+  selectedIgnored.value.length ? [`--ignored-dirs=${selectedIgnored.value.join(',')}`] : [])
 </script>
 
 <template>
-  <div>
-    <v-card v-if="info" class="mb-4" variant="tonal">
-      <v-card-text class="text-body-2">
-        <span v-if="info.movie_nfo_lib">movie_nfo_lib: <code>{{ info.movie_nfo_lib }}</code></span>
-        <span v-if="info.movie_nfo_lib" class="mx-2">·</span>
-        <span>LLM-Modelle: <code>{{ info.llm_models }}</code></span>
-      </v-card-text>
-    </v-card>
-
-    <v-alert v-if="error" type="error" variant="tonal" class="mb-4">{{ error }}</v-alert>
-
-    <ScraperForm :submitting="starting" @start="handleStart" />
-  </div>
+  <!-- the ignored directories belong to every run, so it waits for them -->
+  <CliRunForm
+    module="scraper"
+    :title="t('scraper.title')"
+    :subtitle="t('scraper.subtitle')"
+    :switches="switches"
+    :numbers="numbers"
+    :more="more"
+    :waiting="loading"
+    number-style="equals"
+    default-output="scraper_output.txt"
+  >
+    <h3 class="text-subtitle-2 text-medium-emphasis mt-6 mb-2">{{ t('nav.ignoredDirs') }}</h3>
+    <LoadState :loading="loading" :loaded="false" :error="loadError" @retry="loadIgnoredDirs" />
+    <v-select
+      v-if="!loadError"
+      v-model="selectedIgnored"
+      :items="ignoredDirs"
+      :label="t('scraper.ignoredDirs.select')"
+      multiple
+      chips
+      hide-details="auto"
+      :disabled="ignoredDirs.length === 0"
+      :hint="ignoredDirs.length === 0 && !loading
+        ? t('scraper.ignoredDirs.emptyHint', { page: t('nav.ignoredDirs') }) : undefined"
+      persistent-hint
+    />
+  </CliRunForm>
 </template>

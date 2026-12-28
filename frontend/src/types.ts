@@ -106,16 +106,16 @@ export interface SearchMoveJobStatus {
 }
 
 // ---------------------------------------------------------------------------
-// Add Rating
+// Add Rating and Scraper
 // ---------------------------------------------------------------------------
 
-export interface AddRatingRequest {
+export interface CliRunRequest {
   source_dir: string
   output_file: string
   flags: string[]
 }
 
-export interface AddRatingInfo {
+export interface CliInfo {
   movie_nfo_lib: string | null
   ollama_base_url: string | null
   ollama_model: string | null
@@ -126,24 +126,6 @@ export interface AddRatingInfo {
 export interface SourceDir {
   id: number
   path: string
-}
-
-// ---------------------------------------------------------------------------
-// Scraper
-// ---------------------------------------------------------------------------
-
-export interface ScraperRequest {
-  source_dir: string
-  output_file: string
-  flags: string[]
-}
-
-export interface ScraperInfo {
-  movie_nfo_lib: string | null
-  ollama_base_url: string | null
-  ollama_model: string | null
-  ollama_model_fallback: string | null
-  llm_models: string
 }
 
 // ---------------------------------------------------------------------------
