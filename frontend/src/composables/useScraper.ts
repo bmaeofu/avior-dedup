@@ -30,26 +30,10 @@ export function useScraper() {
     if (!res.ok && res.status !== 204) await readJson(res)
   }
 
-  async function loadGenres(): Promise<string[]> {
-    const res = await fetch('/api/scraper/genres')
-    const data = await readJson<{ genres: string[] }>(res)
-    return data.genres
-  }
-
-  async function saveGenres(genres: string[]): Promise<void> {
-    const res = await fetch('/api/scraper/genres', { method: 'PUT', ...jsonBody({ genres }) })
-    if (!res.ok) await readJson(res)
-  }
-
   async function loadIgnoredDirs(): Promise<string[]> {
     const res = await fetch('/api/scraper/ignored-dirs')
     const data = await readJson<{ dirs: string[] }>(res)
     return data.dirs
-  }
-
-  async function saveIgnoredDirs(dirs: string[]): Promise<void> {
-    const res = await fetch('/api/scraper/ignored-dirs', { method: 'PUT', ...jsonBody({ dirs }) })
-    if (!res.ok) await readJson(res)
   }
 
   return {
@@ -58,9 +42,6 @@ export function useScraper() {
     loadSourceDirs,
     saveSourceDir,
     deleteSourceDir,
-    loadGenres,
-    saveGenres,
     loadIgnoredDirs,
-    saveIgnoredDirs,
   }
 }

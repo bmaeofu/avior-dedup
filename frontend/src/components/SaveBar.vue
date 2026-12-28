@@ -7,6 +7,8 @@ defineProps<{
   loaded: boolean
   saving?: boolean
   saved?: boolean
+  /** Why the current content cannot be saved. */
+  blocked?: string
 }>()
 defineEmits<{ save: []; discard: [] }>()
 
@@ -22,6 +24,7 @@ const { t } = useI18n()
         <v-icon start size="small">mdi-check</v-icon>{{ t('common.saved') }}
       </span>
     </v-fade-transition>
+    <span v-if="blocked" class="text-error text-body-2">{{ blocked }}</span>
     <v-btn variant="tonal" :disabled="!dirty || saving" @click="$emit('discard')">
       {{ t('common.discard') }}
     </v-btn>
@@ -29,7 +32,7 @@ const { t } = useI18n()
       color="primary"
       prepend-icon="mdi-content-save"
       :loading="saving"
-      :disabled="!loaded || !dirty"
+      :disabled="!loaded || !dirty || !!blocked"
       @click="$emit('save')"
     >
       {{ t('common.save') }}

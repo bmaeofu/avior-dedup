@@ -240,3 +240,32 @@ def test_rerun_reuses_output_name(routes):
     new_run = history.get_run(int(response.json()["job_id"]))
     assert new_run["module"] == "scraper"
     assert new_run["params"]["output_file"].endswith("scraper_output.txt")
+
+
+@pytest.mark.parametrize(
+    ("url", "file"),
+    [
+        ("/api/scraper/genres", "movie_genres.yaml"),
+        ("/api/scraper/ignored-dirs", "scraper_ignored_dirs.yaml"),
+    ],
+)
+def test_unreadable_list_is_an_error_not_a_default(routes, url, file):
+    client, tmp_path, _release, _started = routes
+    from avior_dedup.server import scraper_routes
+
+    path = (
+        scraper_routes._genres_file() if "genres" in url else scraper_routes._ignored_dirs_file()
+    )
+    assert path.endswith(file)
+    with open(path, "wb") as handle:
+        handle.write(b"- \xff\xfe\n")
+
+    response = client.get(url)
+    assert response.status_code == 500
+    assert file in response.json()["detail"]
+
+
+def test_missing_lists_fall_back(routes):
+    client, *_ = routes
+    assert client.get("/api/scraper/genres").json()["genres"]
+    assert client.get("/api/scraper/ignored-dirs").json() == {"dirs": []}

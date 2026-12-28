@@ -140,3 +140,19 @@ it('saves a list entry that is still being typed', async () => {
   await flushPromises()
   expect(api.sent('PUT')[0].body).toEqual({ content: ['a', 'b'] })
 })
+
+it.each([
+  ['templates', TemplateEditor, GET, TEMPLATES, {}],
+  ['a config list', ConfigEditor, 'GET /api/config/ignored_dirs', ['a'], { configName: 'ignored_dirs' }],
+])('loads %s again after a failure', async (_name, editor, request, content, props) => {
+  const api = mockFetch({ [request]: 500 })
+  ;({ wrapper } = await mountApp(editor, { props }))
+  expect(wrapper.text()).toContain('Laden fehlgeschlagen: HTTP 500')
+  api.answers[request] = content
+  await button('Erneut laden').trigger('click')
+  await flushPromises()
+  expect(wrapper.text()).not.toContain('Laden fehlgeschlagen')
+  // the content just loaded is not a change
+  expect(disabled('Speichern')).toBe(true)
+  expect(disabled('Verwerfen')).toBe(true)
+})

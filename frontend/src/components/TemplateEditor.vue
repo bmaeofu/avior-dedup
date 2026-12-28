@@ -3,6 +3,7 @@ import { computed, ref, onMounted } from 'vue'
 import { useConfig } from '../composables/useConfig'
 import { useUnsavedChanges } from '../composables/useUnsavedChanges'
 import ListEditor from './ListEditor.vue'
+import LoadState from './LoadState.vue'
 import SaveBar from './SaveBar.vue'
 
 interface Template {
@@ -15,10 +16,11 @@ const { data, loading, saving, error, saved, loaded, load, save } = useConfig('s
 const templates = ref<Template[]>([])
 const expandedPanels = ref<number[]>([])
 
-onMounted(async () => {
+async function reload() {
   await load()
   resetEdits()
-})
+}
+onMounted(reload)
 
 // an empty file is read as null
 const stored = computed(() => (data.value ?? []) as Template[])
@@ -62,8 +64,7 @@ function handleSave() {
 
 <template>
   <div>
-    <v-progress-linear v-if="loading" indeterminate color="primary" />
-    <v-alert v-if="error" type="error" density="compact" class="mb-3">{{ error }}</v-alert>
+    <LoadState :loading="loading" :loaded="loaded" :error="error" @retry="reload" />
 
     <v-expansion-panels v-model="expandedPanels" variant="accordion">
       <v-expansion-panel

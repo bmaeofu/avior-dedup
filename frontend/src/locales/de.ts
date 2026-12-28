@@ -6,6 +6,9 @@ const de = {
     save: 'Speichern',
     discard: 'Verwerfen',
     saved: 'Gespeichert',
+    reload: 'Erneut laden',
+    loadFailed: 'Laden fehlgeschlagen: {reason}',
+    saveFailed: 'Speichern fehlgeschlagen: {reason}',
   },
   nav: {
     newRun: 'Neuer Lauf',
@@ -140,7 +143,17 @@ const de = {
     reconnecting: 'Verbindung unterbrochen, wird wiederhergestellt …',
     unknown: 'Der Job ist auf dem Server nicht mehr bekannt. Das Ergebnis steht ggf. unter „Läufe“.',
   },
+  scraper: {
+    genres: {
+      subtitle: 'Schlüsselwörter für die Genre-Erkennung (movie_genres.yaml im Config-Verzeichnis).',
+      required: 'Mindestens ein Genre ist nötig.',
+    },
+    ignoredDirs: {
+      subtitle: 'Verzeichnisnamen, die der Scraper überspringt. Die Auswahl pro Lauf erfolgt im Formular.',
+    },
+  },
   list: {
+    count: 'Keine Einträge | 1 Eintrag | {n} Einträge',
     empty: 'Keine Einträge',
     placeholder: 'Neuer Eintrag (Enter übernimmt, mehrere Zeilen einfügen möglich)',
     add: 'Eintrag hinzufügen',

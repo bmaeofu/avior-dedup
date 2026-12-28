@@ -3,6 +3,7 @@ import { onMounted, ref, computed } from 'vue'
 import { useConfig } from '../composables/useConfig'
 import { useUnsavedChanges } from '../composables/useUnsavedChanges'
 import ListEditor from './ListEditor.vue'
+import LoadState from './LoadState.vue'
 import SaveBar from './SaveBar.vue'
 
 const props = defineProps<{
@@ -24,10 +25,11 @@ const localData = ref<any>(null)
 // but numbers and booleans must round-trip as numbers and booleans
 const originalTypes = ref<Record<string, string>>({})
 
-onMounted(async () => {
+async function reload() {
   await load()
   resetEdits()
-})
+}
+onMounted(reload)
 
 // list editors holding text that is not part of their list yet, by config key
 const pending = ref<Record<string, boolean>>({})
@@ -84,9 +86,7 @@ function handleSave() {
 
 <template>
   <div>
-    <v-progress-linear v-if="loading" indeterminate color="primary" />
-
-    <v-alert v-if="error" type="error" density="compact" class="mb-3">{{ error }}</v-alert>
+    <LoadState :loading="loading" :loaded="loaded" :error="error" @retry="reload" />
 
     <template v-if="localData !== null && isList">
       <ListEditor :model-value="localData" @update:model-value="updateList" @update:pending="pending.list = $event" />
@@ -137,7 +137,7 @@ function handleSave() {
           v-if="Array.isArray(value)"
           :model-value="localData[key]"
           @update:model-value="(v: string[]) => updateDictKey(String(key), v)"
-              @update:pending="pending[key] = $event"
+          @update:pending="pending[key] = $event"
           :label="String(key)"
         />
             <v-text-field

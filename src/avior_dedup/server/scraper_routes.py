@@ -180,6 +180,13 @@ def _genres_file(create: bool = True) -> str:
     return str(config.module_dir("scraper", create=create) / "movie_genres.yaml")
 
 
+def _unreadable(path: str, exc: Exception) -> HTTPException:
+    """An existing file must not look empty: saving would then replace it."""
+    return HTTPException(
+        status_code=500, detail=f"{os.path.basename(path)} cannot be read: {exc}"
+    )
+
+
 def _parse_genres(text: str) -> list[str]:
     """Collect ``- entry`` lines; works for a top-level list and a ``movie_genres:`` key."""
     entries: list[str] = []
@@ -200,8 +207,10 @@ async def get_scraper_genres() -> dict[str, list[str]]:
     try:
         with open(path, "r", encoding="utf-8") as handle:
             entries = _parse_genres(handle.read())
-    except (OSError, UnicodeDecodeError):
+    except FileNotFoundError:
         entries = []
+    except (OSError, UnicodeDecodeError) as exc:
+        raise _unreadable(path, exc) from exc
     if entries:
         return {"genres": entries}
     try:
@@ -248,11 +257,14 @@ def _parse_ignored_dirs(text: str) -> list[str]:
 @router.get("/ignored-dirs")
 async def get_scraper_ignored_dirs() -> dict[str, list[str]]:
     """Return the saved ignored-directory entries."""
+    path = _ignored_dirs_file(create=False)
     try:
-        with open(_ignored_dirs_file(create=False), "r", encoding="utf-8") as handle:
+        with open(path, "r", encoding="utf-8") as handle:
             return {"dirs": _parse_ignored_dirs(handle.read())}
-    except (OSError, UnicodeDecodeError):
+    except FileNotFoundError:
         return {"dirs": []}
+    except (OSError, UnicodeDecodeError) as exc:
+        raise _unreadable(path, exc) from exc
 
 
 @router.put("/ignored-dirs", status_code=204)

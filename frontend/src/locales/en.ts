@@ -5,6 +5,9 @@ const en: Messages = {
     save: 'Save',
     discard: 'Discard',
     saved: 'Saved',
+    reload: 'Load again',
+    loadFailed: 'Loading failed: {reason}',
+    saveFailed: 'Saving failed: {reason}',
   },
   nav: {
     newRun: 'New run',
@@ -139,7 +142,17 @@ const en: Messages = {
     reconnecting: 'Connection lost, reconnecting …',
     unknown: 'The server no longer knows this job. Its result may be listed under “Runs”.',
   },
+  scraper: {
+    genres: {
+      subtitle: 'Keywords for genre detection (movie_genres.yaml in the config directory).',
+      required: 'At least one genre is required.',
+    },
+    ignoredDirs: {
+      subtitle: 'Directory names the scraper skips. The form lets you choose per run.',
+    },
+  },
   list: {
+    count: 'No entries | 1 entry | {n} entries',
     empty: 'No entries',
     placeholder: 'New entry (Enter adds it, several lines can be pasted)',
     add: 'Add entry',
