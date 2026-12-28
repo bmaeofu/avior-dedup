@@ -593,6 +593,7 @@ const de = {
       scanHint: 'Zum Nachschlagen. Apply verwendet diese Datei nicht.',
       addMarked: 'Markierte Zeilen hinzufügen',
       wholePlan: 'Ganzen Plan verwenden',
+      empty: 'Die Auswahl enthält keine Aufnahmen.',
       nothingMarked: 'Bitte zuerst Zeilen in moveplan.txt markieren.',
       category: {
         serie: 'Serien',

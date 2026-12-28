@@ -26,7 +26,7 @@ async function press(label: string) {
   await flushPromises()
 }
 const field = (key: string) => {
-  const found = wrapper.findAll('.v-input').find((i) => i.findAll('label').some((l) => l.text().includes(key)))
+  const found = wrapper.findAll('.v-input').find((i) => i.text().includes(key))
   if (!found) throw new Error(`no field ${key}`)
   return found.find<HTMLInputElement>('input, textarea')
 }
@@ -62,14 +62,14 @@ it('saves an edited value and keeps comments and everything else', async () => {
 it('names every setting and keeps its key visible', async () => {
   mockFetch({ ...API })
   await show()
-  expect(wrapper.text()).toContain('Aktive Quellen (active_sources)')
+  expect(wrapper.text()).toMatch(/Aktive Quellen.*active_sources/)
   for (const key of ['media_root', 'log_file', 'plan_file', 'undo_file', 'organize_dirs', 'flat_series_genres',
     'excluded_genres', 'pool_min_occurrences', 'known_series', 'series_genre_overrides', 'krimi_series_keywords',
     'dok_series_keywords', 'musik_series_keywords', 'musik_composers', 'epg_genre_rules', 'filename_keyword_rules',
     'title_genre_rules', 'description_genre_rules']) expect(wrapper.text()).toContain(key)
   setLocale('en')
   await flushPromises()
-  expect(wrapper.text()).toContain('Active sources (active_sources)')
+  expect(wrapper.text()).toMatch(/Active sources.*active_sources/)
 })
 
 it('lets me type a new line and an = sign', async () => {
@@ -108,10 +108,10 @@ it('can edit a rule group that is missing in the file', async () => {
 it('does not save an empty number', async () => {
   const api = mockFetch({ ...API })
   await show()
-  await field('pool_min_occurrences').setValue('')
+  await field('Mindestzahl im Pool').setValue('')
   expect(wrapper.text()).toContain('Bitte eine ganze Zahl ab 0 angeben.')
   expect(button('Speichern').attributes('disabled')).toBeDefined()
-  await field('pool_min_occurrences').setValue('5')
+  await field('Mindestzahl im Pool').setValue('5')
   await press('Speichern')
   expect(parse(sentYaml(api)).pool_min_occurrences).toBe(5)
 })

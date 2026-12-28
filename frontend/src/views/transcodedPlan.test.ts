@@ -168,3 +168,13 @@ it('says that there is no plan yet', async () => {
   expect(wrapper.text()).toContain('Es gibt noch keinen Plan.')
   expect(wrapper.find('a[href="/movetranscoded"]').exists()).toBe(true)
 })
+
+it.each(['Hinzufügen', 'Nur diese verwenden'])('%s changes nothing when the categories are empty', async (action) => {
+  mockFetch({ ...FILES, ...file('moveplan_dok', '# move_transcoded move plan — one set per line: <source-video>|<destination-dir>\n') })
+  await show()
+  await choose('moveplan_dok')
+  await press(action)
+  expect(current.value).toBeNull()
+  expect(area('to_be_moved').element.value).toBe('/a|/tv\n')
+  expect(wrapper.text()).toContain('Die Auswahl enthält keine Aufnahmen.')
+})

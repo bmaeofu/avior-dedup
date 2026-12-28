@@ -50,13 +50,21 @@ async function reload() {
   await Promise.all([loadApply(), loadScan()])
 }
 
+function isEmpty(source: string): boolean {
+  if (countMoves(source).active > 0) return false
+  message.value = t('transcoded.plan.empty')
+  return true
+}
+
 function add(source: string) {
+  if (isEmpty(source)) return
   const result = addLines(applyText.value, source)
   applyText.value = result.text
   report(result)
 }
 
 async function replace(source: string) {
+  if (isEmpty(source)) return
   if (applyText.value.trim() && !(await confirm({
     title: t('transcoded.plan.replaceTitle'),
     text: t('transcoded.plan.replaceText'),

@@ -137,6 +137,9 @@ h3 {
   padding-top: 8px !important;
   padding-bottom: 8px !important;
   vertical-align: top;
+}
+/* only paths may break anywhere, folder names stay whole */
+.audit-table td:nth-child(2) {
   overflow-wrap: anywhere;
 }
 .sort-button {
@@ -159,6 +162,10 @@ h3 {
   height: auto !important;
   padding: 2px 12px !important;
   border: none !important;
+}
+.cards td > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .cards td[data-label]::before {
   content: attr(data-label);

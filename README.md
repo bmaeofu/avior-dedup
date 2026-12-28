@@ -257,7 +257,7 @@ per movie, review list). Each table has its own "Alle freigeben",
 "Sichtbare markieren" and "Freigaben speichern" controls, alongside per-row
 approval, header sorting, text search and "Aktuell"/"Ziel" filters. The saved
 approval file is shared across the three tables. Buttons start the audit or
-apply approved moves. Approvals
+apply approved moves; moves stay locked until the current selection is saved. Approvals
 are saved as `reclassify_approved.json` in `/state`; the apply job builds
 `reclassify_moveplan.txt` and moves only approved rows using the container's
 safe mover, recording `reclassify_undo.txt`. When a target directory already
@@ -268,7 +268,8 @@ approvals. Design:
 
 In the web UI, **Move Transcoded → New run** starts Scan/Apply/Undo (Undo takes
 an optional archive file), **Runs** lists every run with live output, **Plan**
-edits `moveplan.txt` and `to_be_moved.txt`, **Duplicates** runs and reports
+edits `to_be_moved.txt` (what Apply moves, filled by category without duplicate
+lines) and `moveplan.txt`, **Duplicates** runs and reports
 merge/collapse, **Audit** reviews and applies reclassification results, and
 **Config** edits the YAML file structurally or as raw YAML.
 Only one move-transcoded job runs at a time; history is stored in the shared

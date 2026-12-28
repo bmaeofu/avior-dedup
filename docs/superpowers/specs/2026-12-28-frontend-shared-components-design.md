@@ -1,6 +1,6 @@
 # Frontend Schritt 3: Gemeinsame Bausteine und zweisprachige Modulseiten
 
-Stand: 2026-12-28. Status: freigegeben, Paket 1 bis 3 umgesetzt.
+Stand: 2026-12-28. Status: umgesetzt (Paket 1 bis 4).
 Vorgänger: `2026-12-28-frontend-fixes-and-i18n-design.md` (Schritte 1 und 2, umgesetzt).
 
 ## Ziel

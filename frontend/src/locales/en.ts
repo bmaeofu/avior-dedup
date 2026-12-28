@@ -592,6 +592,7 @@ const en: Messages = {
       scanHint: 'For reference. The apply does not use this file.',
       addMarked: 'Add marked lines',
       wholePlan: 'Use the whole plan',
+      empty: 'The selection contains no recordings.',
       nothingMarked: 'Please mark lines in moveplan.txt first.',
       category: {
         serie: 'Series',

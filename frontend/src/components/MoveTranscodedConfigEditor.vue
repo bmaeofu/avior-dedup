@@ -9,8 +9,11 @@ const props = defineProps<{ disabled?: boolean }>()
 const emit = defineEmits<{ invalid: [reason: string] }>()
 
 const { t } = useI18n()
-/** Readable name together with the key to look for in the file. */
-const name = (key: string) => `${t(`transcoded.settings.key.${key}`)} (${key})`
+const label = (key: string) => t(`transcoded.settings.key.${key}`)
+/** Title of a panel: readable name together with the key to look for in the file. */
+const name = (key: string) => `${label(key)} (${key})`
+/** Below a field, where a long key also fits on a phone. */
+const hint = (key: string, text = '') => [key, missingHint(key) ?? text].filter(Boolean).join(' · ')
 
 const genreKeys = computed(() => Object.keys(form.value.genres ?? {}))
 const sourceKeys = computed(() => Object.keys(form.value.source_dirs ?? {}))
@@ -69,14 +72,14 @@ watch(occurrencesError, (reason) => emit('invalid', reason), { immediate: true }
       <v-expansion-panel-text>
         <v-text-field
           v-model="form.media_root"
-          :label="name('media_root')"
-          :hint="t('transcoded.settings.mediaRootHint')"
+          :label="label('media_root')"
+          :hint="hint('media_root', t('transcoded.settings.mediaRootHint'))"
           persistent-hint
           class="mb-4"
         />
         <v-row dense>
           <v-col v-for="key in ['log_file', 'plan_file', 'undo_file']" :key="key" cols="12" md="4">
-            <v-text-field v-model="form[key]" :label="name(key)" />
+            <v-text-field v-model="form[key]" :label="label(key)" :hint="hint(key)" persistent-hint class="mb-4" />
           </v-col>
         </v-row>
         <p class="text-body-2 text-medium-emphasis">
@@ -93,7 +96,7 @@ watch(occurrencesError, (reason) => emit('invalid', reason), { immediate: true }
           v-model="form.source_dirs[key]"
           :label="t('transcoded.settings.sourcePath', { name: key })"
         />
-        <v-select v-model="form.active_sources" :items="sourceKeys" :label="name('active_sources')" multiple chips />
+        <v-select v-model="form.active_sources" :items="sourceKeys" :label="label('active_sources')" :hint="hint('active_sources')" persistent-hint multiple chips class="mb-4" />
       </v-expansion-panel-text>
     </v-expansion-panel>
 
@@ -108,19 +111,19 @@ watch(occurrencesError, (reason) => emit('invalid', reason), { immediate: true }
         <v-select
           v-model="form.organize_dirs"
           :items="genreDirs"
-          :label="name('organize_dirs')"
-          :hint="t('transcoded.settings.organizeHint')"
+          :label="label('organize_dirs')"
+          :hint="hint('organize_dirs', t('transcoded.settings.organizeHint'))"
           persistent-hint
           multiple
           chips
           class="mb-4"
         />
-        <v-select v-model="form.flat_series_genres" :items="genreKeys" :label="name('flat_series_genres')" multiple chips />
-        <v-select v-model="form.excluded_genres" :items="genreKeys" :label="name('excluded_genres')" multiple chips />
+        <v-select v-model="form.flat_series_genres" :items="genreKeys" :label="label('flat_series_genres')" :hint="hint('flat_series_genres')" persistent-hint multiple chips class="mb-4" />
+        <v-select v-model="form.excluded_genres" :items="genreKeys" :label="label('excluded_genres')" :hint="hint('excluded_genres')" persistent-hint multiple chips class="mb-4" />
         <v-text-field
           :model-value="occurrences"
-          :label="name('pool_min_occurrences')"
-          :hint="missingHint('pool_min_occurrences') ?? t('transcoded.settings.occurrencesHint')"
+          :label="label('pool_min_occurrences')"
+          :hint="hint('pool_min_occurrences', t('transcoded.settings.occurrencesHint'))"
           :error-messages="occurrencesError || undefined"
           type="number"
           min="0"
@@ -134,8 +137,8 @@ watch(occurrencesError, (reason) => emit('invalid', reason), { immediate: true }
       <v-expansion-panel-text>
         <LinesField
           :model-value="knownSeries"
-          :label="name('known_series')"
-          :hint="t('transcoded.settings.knownHint')"
+          :label="label('known_series')"
+          :hint="hint('known_series', t('transcoded.settings.knownHint'))"
           :rows="8"
           @update:model-value="setKnownSeries"
         />
@@ -161,8 +164,8 @@ watch(occurrencesError, (reason) => emit('invalid', reason), { immediate: true }
           v-for="key in KEYWORDS"
           :key="key"
           :model-value="list(form[key])"
-          :label="name(key)"
-          :hint="missingHint(key) ?? t('transcoded.settings.perLine')"
+          :label="label(key)"
+          :hint="hint(key, t('transcoded.settings.perLine'))"
           @update:model-value="form[key] = $event"
         />
       </v-expansion-panel-text>
