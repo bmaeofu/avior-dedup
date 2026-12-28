@@ -128,25 +128,19 @@ it('says when nothing was found', async () => {
   expect(wrapper.find('table').exists()).toBe(false)
 })
 
-it('repeats a run in the chosen mode and asks before moving', async () => {
+it.each([[false, 0], [true, 1]])('asks before repeating a run that moves (answer %s)', async (answer, requests) => {
   const api = mockFetch({
     [RUN]: { run: run('completed', { summary: SUMMARY }), job_id: null },
     'POST /api/history/4/rerun': { job_id: 'k', run_id: '5' },
   })
   const router = await show()
-  const choose = async (title: string) => {
-    await button('Wiederholen')!.trigger('click')
-    await chooseFromMenu(title)
-  }
-  await choose('Verschieben')
+  await button('Wiederholen')!.trigger('click')
+  await chooseFromMenu('Verschieben')
   expect(current.value?.title).toBe('Dateien verschieben?')
-  settle(false)
+  settle(answer)
   await flushPromises()
-  expect(api.sent('POST')).toEqual([])
-  await choose('Verschieben')
-  settle(true)
-  await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/runs/5'))
-  expect(api.sent('POST')[0].body).toEqual({ mode: 'm' })
+  expect(api.sent('POST').map((call) => call.body)).toEqual(Array(requests).fill({ mode: 'm' }))
+  if (answer) await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/runs/5'))
 })
 
 it('keeps the page of a cancelled run without a result', async () => {

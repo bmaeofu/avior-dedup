@@ -67,21 +67,28 @@ it('shows target and all other parameters when a row is opened', async () => {
   expect(wrapper.text()).toContain('x.txt')
 })
 
-it('offers the modes when repeating, asks before moving and opens the new run', async () => {
-  const api = mockFetch({
-    'GET /api/history?module=searchmove': {
-      runs: [run({ module: 'searchmove', mode: 'test', params: { source: '/a', dest: '/b' }, summary: null })],
-    },
-    'POST /api/history/4/rerun': { job_id: 'j', run_id: '9' },
-  })
-  const app = await mountApp(SearchMoveRunsView)
-  wrapper = app.wrapper
+const SEARCH_RUN = {
+  'GET /api/history?module=searchmove': {
+    runs: [run({ module: 'searchmove', mode: 'test', params: { source: '/a', dest: '/b' }, summary: null })],
+  },
+  'POST /api/history/4/rerun': { job_id: 'j', run_id: '9' },
+}
+
+it('asks before repeating a run in a mode that deletes', async () => {
+  const api = mockFetch({ ...SEARCH_RUN })
+  ;({ wrapper } = await mountApp(SearchMoveRunsView))
   await click('Lauf 4 wiederholen')
   await chooseFromMenu('Löschen')
   expect(current.value?.title).toBe('Dateien löschen?')
   settle(false)
   await flushPromises()
   expect(api.sent('POST')).toEqual([])
+})
+
+it('repeats a run in the chosen mode and opens the new one', async () => {
+  const api = mockFetch({ ...SEARCH_RUN })
+  const app = await mountApp(SearchMoveRunsView)
+  wrapper = app.wrapper
   await click('Lauf 4 wiederholen')
   await chooseFromMenu('Test')
   await vi.waitFor(() => expect(app.router.currentRoute.value.path).toBe('/searchmove/runs/9'))
