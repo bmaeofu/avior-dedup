@@ -3,9 +3,12 @@ import type { RouteRecordRaw } from 'vue-router'
 import ModuleLayout from './layouts/ModuleLayout.vue'
 import JobView from './views/JobView.vue'
 import ConfigView from './views/ConfigView.vue'
-import HistoryView from './views/HistoryView.vue'
+import DedupRunsView from './views/DedupRunsView.vue'
+import DedupRunDetailView from './views/DedupRunDetailView.vue'
 import SearchMoveView from './views/SearchMoveView.vue'
 import SearchMoveConfigView from './views/SearchMoveConfigView.vue'
+import SearchMoveRunsView from './views/SearchMoveRunsView.vue'
+import SearchMoveRunDetailView from './views/SearchMoveRunDetailView.vue'
 import AddRatingView from './views/AddRatingView.vue'
 import AddRatingRunsView from './views/AddRatingRunsView.vue'
 import AddRatingRunDetailView from './views/AddRatingRunDetailView.vue'
@@ -43,7 +46,10 @@ const routes: RouteRecordRaw[] = [
     children: [
       { path: '', name: 'job', component: JobView, meta: { pageKey: 'nav.newRun' } },
       { path: 'config', name: 'config', component: ConfigView, meta: { pageKey: 'nav.settings' } },
-      { path: 'history', name: 'history', component: HistoryView, props: { module: 'dedup' }, meta: { pageKey: 'nav.runs' } },
+      { path: 'runs', name: 'dedup-runs', component: DedupRunsView, meta: { pageKey: 'nav.runs' } },
+      { path: 'runs/:id', name: 'dedup-run', component: DedupRunDetailView, meta: { pageKey: 'nav.runDetail' } },
+      // old address, kept for bookmarks
+      { path: 'history', redirect: '/runs' },
     ],
   },
   {
@@ -53,7 +59,9 @@ const routes: RouteRecordRaw[] = [
     children: [
       { path: '', name: 'searchmove', component: SearchMoveView, meta: { pageKey: 'nav.newRun' } },
       { path: 'config', name: 'searchmove-config', component: SearchMoveConfigView, meta: { pageKey: 'nav.settings' } },
-      { path: 'history', name: 'searchmove-history', component: HistoryView, props: { module: 'searchmove' }, meta: { pageKey: 'nav.runs' } },
+      { path: 'runs', name: 'searchmove-runs', component: SearchMoveRunsView, meta: { pageKey: 'nav.runs' } },
+      { path: 'runs/:id', name: 'searchmove-run', component: SearchMoveRunDetailView, meta: { pageKey: 'nav.runDetail' } },
+      { path: 'history', redirect: '/searchmove/runs' },
     ],
   },
   {

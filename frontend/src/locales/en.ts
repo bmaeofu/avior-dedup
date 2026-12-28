@@ -139,6 +139,7 @@ const en: Messages = {
     log: 'Output',
     mode: 'Mode',
     target: 'Target',
+    result: 'Result',
     logFile: 'Log file on the server:',
     allParameters: 'Further parameters',
     reconnecting: 'Connection lost, reconnecting …',

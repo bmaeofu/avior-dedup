@@ -21,8 +21,8 @@ export const MODULES: Record<string, ModuleInfo> = {
     icon: 'mdi-magnify-scan',
     items: [
       { titleKey: 'nav.newRun', to: '/', icon: 'mdi-magnify-scan' },
+      { titleKey: 'nav.runs', to: '/runs', icon: 'mdi-format-list-bulleted' },
       { titleKey: 'nav.settings', to: '/config', icon: 'mdi-cog' },
-      { titleKey: 'nav.runs', to: '/history', icon: 'mdi-history' },
     ],
   },
   searchmove: {
@@ -31,8 +31,8 @@ export const MODULES: Record<string, ModuleInfo> = {
     icon: 'mdi-file-search',
     items: [
       { titleKey: 'nav.newRun', to: '/searchmove', icon: 'mdi-file-search' },
+      { titleKey: 'nav.runs', to: '/searchmove/runs', icon: 'mdi-format-list-bulleted' },
       { titleKey: 'nav.settings', to: '/searchmove/config', icon: 'mdi-cog' },
-      { titleKey: 'nav.runs', to: '/searchmove/history', icon: 'mdi-history' },
     ],
   },
   addrating: {

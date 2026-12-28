@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { useConfirm } from '../composables/useConfirm'
 import { setLocale } from '../i18n'
 import { mockFetch } from '../test/fetch'
+import { chooseFromMenu } from '../test/menu'
 import { mountApp } from '../test/mount'
 import { mockWebSocket, type FakeWebSocket } from '../test/websocket'
 import type { RunHistoryEntry } from '../types'
@@ -135,10 +136,7 @@ it('repeats a run in the chosen mode and asks before moving', async () => {
   const router = await show()
   const choose = async (title: string) => {
     await button('Wiederholen')!.trigger('click')
-    await flushPromises()
-    ;[...document.body.querySelectorAll<HTMLElement>('.v-overlay--active .v-list-item')]
-      .find((item) => item.textContent?.trim() === title)!.click()
-    await flushPromises()
+    await chooseFromMenu(title)
   }
   await choose('Verschieben')
   expect(current.value?.title).toBe('Dateien verschieben?')

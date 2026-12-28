@@ -140,6 +140,7 @@ const de = {
     log: 'Ausgabe',
     mode: 'Modus',
     target: 'Ziel',
+    result: 'Ergebnis',
     logFile: 'Log-Datei auf dem Server:',
     allParameters: 'Weitere Parameter',
     reconnecting: 'Verbindung unterbrochen, wird wiederhergestellt …',
