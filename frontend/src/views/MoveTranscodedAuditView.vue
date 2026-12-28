@@ -1,412 +1,329 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import ActiveRunNotice from '../components/ActiveRunNotice.vue'
+import AuditSection from '../components/AuditSection.vue'
+import LoadState from '../components/LoadState.vue'
+import PageCard from '../components/PageCard.vue'
+import { useFormat } from '../composables/useFormat'
 import { useMoveTranscoded } from '../composables/useMoveTranscoded'
-import { confirmStart } from '../lib/confirmRules'
-import type {
-  MoveTranscodedKind, ReclassifyErrorLog, ReclassifyRow,
-} from '../types'
+import { useRunStart } from '../composables/useRunStart'
+import { useUnsavedChanges } from '../composables/useUnsavedChanges'
+import { ApiError } from '../lib/api'
+import { isChanged, sectionApproval } from '../lib/approvals'
+import type { ReclassifyErrorLog, ReclassifyReport, ReclassifyRow } from '../types'
 
-type SortKey = 'directory' | 'current' | 'target' | 'genre' | 'reason' | 'evidence'
-type SortState = { key: SortKey; desc: boolean }
-
-const sortColumns: { key: SortKey; label: string; value: (row: ReclassifyRow) => string }[] = [
-  { key: 'directory', label: 'Verzeichnis / Quelle', value: (row) => row.directory },
-  { key: 'current', label: 'Aktuell', value: (row) => row.current_root },
-  { key: 'target', label: 'Ziel', value: (row) => row.proposed_target },
-  { key: 'genre', label: 'Genre', value: (row) => row.llm_genre },
-  { key: 'reason', label: 'Begründung', value: (row) => row.reason },
-  { key: 'evidence', label: 'Beleg', value: (row) => row.evidence },
-]
-
-const router = useRouter()
+const { t, locale } = useI18n()
+const { dateTime } = useFormat()
 const {
-  start,
-  loadReclassifyReport,
-  saveReclassifyApproval,
-  loadReclassifyErrorLogs,
-  loadReclassifyErrorLog,
-  loadReclassifyUndo,
+  loadReclassifyReport, saveReclassifyApproval, loadReclassifyErrorLogs, loadReclassifyErrorLog, loadReclassifyUndo,
 } = useMoveTranscoded()
+const { starting, error: startError, submit } = useRunStart('move_transcoded')
+const reasonOf = (e: unknown) => (e instanceof Error ? e.message : String(e))
 
-const generated = ref<string>('')
-const counts = ref<Record<string, number>>({})
+// --- report and approvals ---
+
+const report = ref<ReclassifyReport | null>(null)
+const rows = computed(() => report.value?.rows ?? [])
+/** The approvals belong to an older report. */
 const stale = ref(false)
-const rows = ref<ReclassifyRow[]>([])
-const selected = reactive<Record<string, boolean>>({})
-const search = ref('')
-const currentFilter = ref('')
-const targetFilter = ref('')
-const sorts = reactive<Record<string, SortState>>({})
-const undoFiles = ref<string[]>([])
-const errorLogs = ref<ReclassifyErrorLog[]>([])
-const openErrorLog = ref<ReclassifyErrorLog | null>(null)
-const errorLogContent = ref('')
-const busy = ref(false)
-const error = ref<string | null>(null)
-const message = ref<string | null>(null)
-// ids the server currently has stored as approved — a section-scoped save
-// must preserve the other sections' approvals
-const savedIds = ref<Set<string>>(new Set())
+const noReport = ref(false)
+const loading = ref(false)
+const loadError = ref<string | null>(null)
+const selected = ref<Set<string>>(new Set())
+/** What the server has stored; only this is moved. */
+const saved = ref<Set<string>>(new Set())
+const dirty = computed(() => isChanged(rows.value, selected.value, saved.value))
+useUnsavedChanges(dirty)
 
-function uniqueValues(values: string[]): string[] {
-  return [...new Set(values.filter(Boolean))].sort((a, b) =>
-    a.localeCompare(b, 'de', { sensitivity: 'base' }))
-}
-
-const currentOptions = computed(() => uniqueValues(rows.value.map((row) => row.current_root)))
-const targetOptions = computed(() => uniqueValues(rows.value.map((row) => row.proposed_target)))
-
-const filtered = computed(() => {
-  const term = search.value.trim().toLocaleLowerCase()
-  const current = currentFilter.value?.trim() ?? ''
-  const target = targetFilter.value?.trim() ?? ''
-  return rows.value.filter((row) => {
-    if (current && row.current_root !== current) return false
-    if (target && row.proposed_target !== target) return false
-    if (!term) return true
-    return [row.directory, row.source_path, row.reason, row.evidence]
-      .some((value) => value.toLocaleLowerCase().includes(term))
-  })
-})
-const corrections = computed(() => filtered.value.filter(
-  (row) => row.category === 'correction' && row.scope === 'directory'))
-const mixed = computed(() => filtered.value.filter(
-  (row) => row.category === 'mixed' && row.scope === 'file'))
-const review = computed(() => filtered.value.filter((row) => row.category === 'review'))
-const selectedCount = computed(() => rows.value.filter((row) => selected[row.id]).length)
-function selectedCountFor(items: ReclassifyRow[]): number {
-  return items.filter((row) => selected[row.id]).length
-}
-
-async function refresh() {
-  error.value = null
+async function loadReport() {
+  loading.value = true
+  loadError.value = null
+  noReport.value = false
   try {
     const data = await loadReclassifyReport()
-    rows.value = data.report.rows
-    generated.value = data.report.generated
-    counts.value = data.report.counts
-    stale.value = data.stale
-    savedIds.value = new Set(data.approval.rows.map((item) => item.id))
-    for (const row of rows.value) {
-      if (!(row.id in selected)) selected[row.id] = savedIds.value.has(row.id)
+    const stored = new Set(data.approval.rows.map((row) => row.id))
+    if (dirty.value) {
+      // keep what was changed here; rows that are new follow the server
+      const known = new Set(rows.value.map((row) => row.id))
+      selected.value = new Set(data.report.rows.map((row) => row.id)
+        .filter((id) => (known.has(id) ? selected.value : stored).has(id)))
+    } else {
+      selected.value = new Set(data.report.rows.map((row) => row.id).filter((id) => stored.has(id)))
     }
-    undoFiles.value = await loadReclassifyUndo()
-    errorLogs.value = await loadReclassifyErrorLogs()
+    saved.value = stored
+    report.value = data.report
+    stale.value = data.stale
   } catch (e) {
-    error.value = e instanceof Error
-      ? `${e.message} — bitte zuerst einen Audit-Lauf starten.`
-      : 'Bericht konnte nicht geladen werden.'
+    if (e instanceof ApiError && e.status === 404) {
+      noReport.value = true
+      report.value = null
+    } else {
+      loadError.value = t('common.loadFailed', { reason: reasonOf(e) })
+    }
+  } finally {
+    loading.value = false
   }
 }
 
-function compareRows(a: ReclassifyRow, b: ReclassifyRow, key: SortKey): number {
-  const column = sortColumns.find((item) => item.key === key)!
-  const left = column.value(a).trim()
-  const right = column.value(b).trim()
-  if (!left || !right) return left === right ? 0 : left ? -1 : 1
-  return left.localeCompare(right, 'de', { sensitivity: 'base', numeric: true })
-}
-
-function sectionRows(section: string, items: ReclassifyRow[]): ReclassifyRow[] {
-  const state = sorts[section] ?? { key: 'directory' as SortKey, desc: false }
-  return [...items].sort((a, b) => {
-    const result = compareRows(a, b, state.key)
-    return state.desc ? -result : result
-  })
-}
-
-function toggleSort(section: string, key: SortKey): void {
-  const state = sorts[section]
-  if (state?.key === key) state.desc = !state.desc
-  else sorts[section] = { key, desc: false }
-}
-
-function sortLabel(section: string, key: SortKey, label: string): string {
-  const state = sorts[section]
-  return state?.key === key ? `${label} ${state.desc ? '▼' : '▲'}` : label
-}
-
-function ariaSort(section: string, key: SortKey): 'none' | 'ascending' | 'descending' {
-  const state = sorts[section]
-  if (!state || state.key !== key) return 'none'
-  return state.desc ? 'descending' : 'ascending'
-}
-
-function approveAll(items: ReclassifyRow[]) {
-  for (const row of items) selected[row.id] = true
-}
-
-function approveVisible(section: string, items: ReclassifyRow[]) {
-  for (const row of sectionRows(section, items)) selected[row.id] = true
-}
-
-function clearSection(items: ReclassifyRow[]) {
-  for (const row of items) selected[row.id] = false
-}
-
-function rowsInSection(key: string): ReclassifyRow[] {
-  if (key === 'corrections') {
-    return rows.value.filter((row) => row.category === 'correction' && row.scope === 'directory')
+function select(ids: string[], on: boolean) {
+  const next = new Set(selected.value)
+  for (const id of ids) {
+    if (on) next.add(id)
+    else next.delete(id)
   }
-  if (key === 'mixed') {
-    return rows.value.filter((row) => row.category === 'mixed' && row.scope === 'file')
-  }
-  return rows.value.filter((row) => row.category === 'review')
+  selected.value = next
 }
 
-async function persistApproval(ids: string[], label: string) {
-  busy.value = true
-  error.value = null
+const saving = ref(false)
+const saveError = ref<string | null>(null)
+const message = ref<string | null>(null)
+async function save(section = rows.value) {
+  if (saving.value) return
+  saving.value = true
+  saveError.value = null
   message.value = null
   try {
+    const ids = sectionApproval(rows.value, section, selected.value, saved.value)
     await saveReclassifyApproval(ids)
-    message.value = `${label}${ids.length} Freigabe(n) gespeichert.`
-    await refresh()
+    message.value = t('transcoded.audit.saved', ids.length)
+    saved.value = new Set(ids)
+    await loadReport()
   } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Freigaben konnten nicht gespeichert werden.'
+    saveError.value = t('common.saveFailed', { reason: reasonOf(e) })
   } finally {
-    busy.value = false
+    saving.value = false
   }
 }
 
-async function save() {
-  await persistApproval(
-    rows.value.filter((row) => selected[row.id]).map((row) => row.id),
-    '',
-  )
-}
+const savedCount = computed(() => rows.value.filter((row) => saved.value.has(row.id)).length)
+/** Why the moves cannot start; the server moves what is saved, not what is ticked. */
+const locked = computed(() => {
+  if (!report.value || loadError.value) return t('transcoded.audit.locked.report')
+  if (stale.value) return t('transcoded.audit.locked.stale')
+  if (dirty.value) return t('transcoded.audit.locked.unsaved')
+  return savedCount.value === 0 ? t('transcoded.audit.locked.nothing') : ''
+})
 
-async function saveSection(key: string, title: string) {
-  // scoped save: this section's current selection, plus every OTHER row the
-  // server already has approved — a section save must not silently clear
-  // the other sections' approvals
-  const sectionRows = rowsInSection(key)
-  const inSection = new Set(sectionRows.map((row) => row.id))
-  const ids = [
-    ...rows.value
-      .filter((row) => !inSection.has(row.id) && savedIds.value.has(row.id))
-      .map((row) => row.id),
-    ...sectionRows.filter((row) => selected[row.id]).map((row) => row.id),
-  ]
-  await persistApproval(ids, `${title}: `)
-}
+// --- filter and sections ---
 
-async function showErrorLog(entry: ReclassifyErrorLog) {
-  busy.value = true
-  error.value = null
+const search = ref('')
+const currentFilter = ref<string | null>(null)
+const targetFilter = ref<string | null>(null)
+const valuesOf = (key: 'current_root' | 'proposed_target') =>
+  [...new Set(rows.value.map((row) => row[key]).filter(Boolean))].sort((a, b) => a.localeCompare(b, locale.value))
+const filtered = computed(() => {
+  const term = (search.value ?? '').trim().toLocaleLowerCase()
+  return rows.value.filter((row) =>
+    (!currentFilter.value || row.current_root === currentFilter.value)
+    && (!targetFilter.value || row.proposed_target === targetFilter.value)
+    && (!term || [row.directory, row.source_path, row.reason, row.evidence]
+      .some((value) => (value ?? '').toLocaleLowerCase().includes(term))))
+})
+const sectionOf = (row: ReclassifyRow) =>
+  (row.category === 'mixed' || row.category === 'review' ? row.category : 'corrections')
+const sections = computed(() => (['corrections', 'mixed', 'review'] as const).map((key) => {
+  const all = rows.value.filter((row) => sectionOf(row) === key)
+  return {
+    key,
+    rows: all,
+    visible: filtered.value.filter((row) => sectionOf(row) === key),
+    changed: isChanged(all, selected.value, saved.value),
+  }
+}))
+
+// --- error logs and undo ---
+
+const undoFiles = ref<string[]>([])
+const errorLogs = ref<ReclassifyErrorLog[]>([])
+const openLog = ref<{ name: string; content: string } | null>(null)
+const filesError = ref<string | null>(null)
+// undo works on the file of the last moves; numbered ones are archives
+const canUndo = computed(() => undoFiles.value.some((path) => /(^|[\\/])reclassify_undo\.txt$/.test(path)))
+
+async function loadFiles() {
+  filesError.value = null
+  const results = await Promise.allSettled([
+    loadReclassifyUndo().then((files) => { undoFiles.value = files }),
+    loadReclassifyErrorLogs().then((logs) => { errorLogs.value = logs }),
+  ])
+  const failed = results.find((result) => result.status === 'rejected')
+  if (failed) filesError.value = t('common.loadFailed', { reason: reasonOf(failed.reason) })
+}
+async function showLog(entry: ReclassifyErrorLog) {
+  filesError.value = null
   try {
-    openErrorLog.value = entry
-    errorLogContent.value = await loadReclassifyErrorLog(entry.name)
+    openLog.value = { name: entry.name, content: await loadReclassifyErrorLog(entry.name) }
   } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Fehlerprotokoll konnte nicht geladen werden.'
-  } finally {
-    busy.value = false
+    filesError.value = t('common.loadFailed', { reason: reasonOf(e) })
   }
 }
 
-async function run(
-  kind: MoveTranscodedKind,
-  label: string,
-  payload?: { retry_run?: string | null },
-) {
-  if (!(await confirmStart('move_transcoded', kind, payload))) return
-  busy.value = true
-  error.value = null
+function reload() {
   message.value = null
-  try {
-    const jobId = await start(kind, payload)
-    message.value = `${label} gestartet`
-    await router.push(`/movetranscoded/runs/${jobId}`)
-  } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Der Lauf konnte nicht gestartet werden.'
-  } finally {
-    busy.value = false
-  }
+  void loadReport()
+  void loadFiles()
 }
-
-onMounted(() => { void refresh() })
+onMounted(reload)
+const busy = computed(() => starting.value || saving.value)
 </script>
 
 <template>
-  <v-card>
-    <v-card-item>
-      <v-card-title class="text-none">Reclassify Audit</v-card-title>
-      <v-card-subtitle>
-        Bestehende Genre-Verzeichnisse prüfen, Ergebnisse freigeben und Moves im Container ausführen.
-      </v-card-subtitle>
-    </v-card-item>
-    <v-divider />
-
-    <v-card-text>
-      <v-alert type="info" variant="tonal" class="mb-3">
-        Der Audit verschiebt nichts. Erst nach gespeicherter Freigabe führt „Moves ausführen"
-        die Verschiebungen im Container über den sicheren Mover mit Undo aus.
-      </v-alert>
-      <v-alert v-if="error" type="error" variant="tonal" class="mb-3">{{ error }}</v-alert>
-      <v-alert v-if="message" type="success" variant="tonal" class="mb-3">{{ message }}</v-alert>
-      <v-alert v-if="stale" type="warning" variant="tonal" class="mb-3">
-        Der Bericht ist neuer als die gespeicherten Freigaben — bitte erneut prüfen und freigeben.
-      </v-alert>
-
-      <div class="d-flex flex-wrap ga-2 mb-4">
-        <v-btn variant="tonal" :disabled="busy" @click="run('reclassify_audit', 'Audit starten')">
-          Audit starten
+  <div>
+    <ActiveRunNotice module="move_transcoded" />
+    <PageCard :title="t('nav.audit')" :subtitle="t('transcoded.audit.subtitle')" :error="startError ?? saveError" :message="message">
+      <template #actions>
+        <v-btn size="small" variant="tonal" prepend-icon="mdi-refresh" :loading="loading" @click="reload">
+          {{ t('transcoded.audit.reload') }}
         </v-btn>
-        <v-btn variant="tonal" :disabled="busy" @click="refresh">Bericht neu laden</v-btn>
-        <v-btn color="primary" variant="tonal" :disabled="busy" @click="save">
-          Freigaben speichern ({{ selectedCount }})
-        </v-btn>
-        <v-btn color="warning" variant="tonal" :disabled="busy || !selectedCount"
-               @click="run('reclassify_apply', 'Freigegebene Moves ausführen')">
-          Moves ausführen
-        </v-btn>
-        <v-btn variant="tonal" :disabled="busy" @click="run('reclassify_undo', 'Undo ausführen')">
-          Undo
-        </v-btn>
-      </div>
+      </template>
 
-      <div v-if="generated" class="text-caption text-medium-emphasis mb-3">
-        Bericht: {{ generated }} · Korrekturen: {{ counts.corrections || 0 }} ·
-        Gemischt: {{ counts.mixed || 0 }} · Prüfung: {{ counts.review || 0 }}
-      </div>
-      <v-text-field v-model="search" label="Suche in Pfad, Grund und Beleg"
-                    clearable class="mb-2" />
-      <v-row dense class="mb-4">
-        <v-col cols="12" md="5">
-          <v-select v-model="currentFilter" :items="currentOptions" label="Aktuell" clearable hide-details />
-        </v-col>
-        <v-col cols="12" md="5">
-          <v-select v-model="targetFilter" :items="targetOptions" label="Ziel" clearable hide-details />
-        </v-col>
-        <v-col cols="12" md="2" class="d-flex align-center text-caption text-medium-emphasis">
-          {{ filtered.length }} / {{ rows.length }} Zeilen
-        </v-col>
-      </v-row>
-
-      <template v-for="section in [
-        { key: 'corrections', title: 'Eindeutige Ordner', items: corrections },
-        { key: 'mixed', title: 'Gemischte Verzeichnisse (einzelne Movies)', items: mixed },
-        { key: 'review', title: 'Prüfliste', items: review },
-      ]" :key="section.key">
-        <div class="d-flex flex-wrap align-center ga-2 mb-2">
-          <div class="text-subtitle-1">{{ section.title }} ({{ section.items.length }})</div>
-          <v-btn size="small" variant="tonal" :disabled="busy"
-                 @click="approveAll(section.items)">Alle freigeben</v-btn>
-          <v-btn size="small" variant="outlined" :disabled="busy"
-                 @click="approveVisible(section.key, section.items)">
-            Sichtbare markieren ({{ section.items.length }})
+      <ol class="steps">
+        <li>
+          <p>{{ t('transcoded.audit.step.audit') }}</p>
+          <v-btn
+            :color="report ? undefined : 'primary'"
+            :variant="report ? 'tonal' : 'flat'"
+            prepend-icon="mdi-magnify"
+            :disabled="busy"
+            @click="submit({ kind: 'reclassify_audit' }, 'reclassify_audit')"
+          >
+            {{ t('transcoded.audit.start') }}
           </v-btn>
-          <v-btn size="small" variant="tonal" :disabled="busy"
-                 @click="clearSection(section.items)">Auswahl aufheben</v-btn>
-          <v-btn size="small" color="primary" variant="text" :disabled="busy"
-                 @click="saveSection(section.key, section.title)">
-            Freigaben speichern ({{ selectedCountFor(section.items) }})
+        </li>
+        <li>
+          <p>{{ t('transcoded.audit.step.approve') }}</p>
+          <v-btn
+            color="primary"
+            prepend-icon="mdi-content-save"
+            :loading="saving"
+            :disabled="busy || !report || !(dirty || stale)"
+            @click="save()"
+          >
+            {{ t('transcoded.audit.saveAll', { n: selected.size }) }}
           </v-btn>
-        </div>
-        <v-sheet border class="mb-6">
-          <v-table class="audit-table">
-            <thead>
-              <tr>
-                <th>Freigabe</th>
-                <th v-for="column in sortColumns" :key="column.key"
-                    :aria-sort="ariaSort(section.key, column.key)">
-                  <button
-                    type="button"
-                    class="sort-button"
-                    @click="toggleSort(section.key, column.key)"
-                  >
-                    {{ sortLabel(section.key, column.key, column.label) }}
-                  </button>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-if="!section.items.length">
-                <td colspan="7" class="text-medium-emphasis">Keine Einträge.</td>
-              </tr>
-              <tr v-for="row in sectionRows(section.key, section.items)" :key="row.id">
-                <td>
-                  <v-checkbox v-model="selected[row.id]" hide-details />
-                </td>
-                <td>
-                  <div class="path-cell">{{ row.directory }}</div>
-                  <div v-if="row.source_path && row.source_path !== row.directory"
-                       class="path-cell text-caption text-medium-emphasis">
-                    {{ row.source_path }}
-                  </div>
-                </td>
-                <td>{{ row.current_root }}</td>
-                <td class="path-cell">{{ row.proposed_target }}</td>
-                <td>{{ row.llm_genre }}</td>
-                <td>{{ row.reason }}</td>
-                <td>{{ row.evidence }}</td>
-              </tr>
-            </tbody>
-          </v-table>
-        </v-sheet>
+        </li>
+        <li>
+          <p>{{ t('transcoded.audit.step.move') }}</p>
+          <v-btn
+            color="warning"
+            prepend-icon="mdi-folder-move"
+            :disabled="busy || !!locked"
+            @click="submit({ kind: 'reclassify_apply' }, 'reclassify_apply')"
+          >
+            {{ t('transcoded.audit.move', { n: savedCount }) }}
+          </v-btn>
+          <p v-if="locked" class="text-body-2 text-medium-emphasis mt-1 mb-0">{{ locked }}</p>
+        </li>
+      </ol>
+
+      <LoadState :loading="loading" :loaded="false" :error="loadError" @retry="loadReport" />
+      <v-alert v-if="noReport" type="info" variant="tonal" class="mb-4">{{ t('transcoded.audit.none') }}</v-alert>
+
+      <template v-if="report">
+        <p class="text-body-2 text-medium-emphasis mb-3">
+          {{ t('transcoded.audit.generated', { date: dateTime(report.generated), n: filtered.length, total: rows.length }) }}
+        </p>
+        <v-row dense class="mb-4">
+          <v-col cols="12" md="4">
+            <v-text-field v-model="search" :label="t('transcoded.audit.search')" clearable hide-details />
+          </v-col>
+          <v-col cols="12" sm="6" md="4">
+            <v-select
+              v-model="currentFilter"
+              :items="valuesOf('current_root')"
+              :label="t('transcoded.audit.column.current')"
+              clearable
+              hide-details
+            />
+          </v-col>
+          <v-col cols="12" sm="6" md="4">
+            <v-select
+              v-model="targetFilter"
+              :items="valuesOf('proposed_target')"
+              :label="t('transcoded.audit.column.target')"
+              clearable
+              hide-details
+            />
+          </v-col>
+        </v-row>
+        <AuditSection
+          v-for="section in sections"
+          :key="section.key"
+          :title="t(`transcoded.audit.section.${section.key}`)"
+          :rows="section.rows"
+          :visible="section.visible"
+          :selected="selected"
+          :changed="section.changed"
+          :busy="busy"
+          @select="select"
+          @save="save(section.rows)"
+        />
       </template>
 
       <v-divider class="my-4" />
-      <div class="text-subtitle-1 mb-2">Fehlerprotokolle</div>
-      <div v-if="!errorLogs.length" class="text-caption text-medium-emphasis">
-        Keine Fehlerprotokolle vorhanden.
-      </div>
-      <v-table v-else class="audit-table">
-        <thead>
-          <tr>
-            <th>Lauf</th>
-            <th>Datetime</th>
-            <th>Wiederholbar</th>
-            <th>Aktion</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="entry in errorLogs" :key="entry.name">
-            <td>{{ entry.run_id }}</td>
-            <td>{{ entry.datetime }}</td>
-            <td>{{ entry.retries }}</td>
-            <td>
-              <v-btn size="small" variant="text" :disabled="busy"
-                     @click="showErrorLog(entry)">Anzeigen</v-btn>
-              <v-btn v-if="entry.retries" size="small" color="warning" variant="tonal"
-                     :disabled="busy"
-                     @click="run('reclassify_retry', `Fehler von Lauf ${entry.run_id} erneut ausführen`, { retry_run: entry.run_id })">
-                Erneut ausführen
-              </v-btn>
-            </td>
-          </tr>
-        </tbody>
-      </v-table>
-      <pre v-if="openErrorLog" class="error-log">{{ errorLogContent }}</pre>
+      <h3>{{ t('transcoded.audit.after') }}</h3>
+      <v-alert v-if="filesError" type="error" variant="tonal" class="mb-3">{{ filesError }}</v-alert>
+      <p class="text-body-2">{{ t(canUndo ? 'transcoded.audit.undoText' : 'transcoded.audit.undoNone') }}</p>
+      <v-btn
+        color="warning"
+        prepend-icon="mdi-undo"
+        class="mb-6"
+        :disabled="busy || !canUndo"
+        @click="submit({ kind: 'reclassify_undo' }, 'reclassify_undo')"
+      >
+        {{ t('transcoded.undo.start') }}
+      </v-btn>
 
-      <div v-if="undoFiles.length" class="text-caption text-medium-emphasis">
-        Undo-Dateien: <span v-for="file in undoFiles" :key="file" class="path-cell">{{ file }} </span>
+      <h3>{{ t('transcoded.audit.errorLogs') }}</h3>
+      <p v-if="!errorLogs.length" class="text-body-2 text-medium-emphasis">{{ t('transcoded.audit.noErrorLogs') }}</p>
+      <div v-for="entry in errorLogs" :key="entry.name" class="d-flex flex-wrap align-center ga-2 mb-2">
+        <span class="mr-2">
+          {{ t('run.title', { id: entry.run_id }) }}, {{ dateTime(entry.datetime) }}:
+          {{ t('transcoded.audit.failed', entry.retries) }}
+        </span>
+        <v-btn size="small" variant="tonal" @click="showLog(entry)">{{ t('transcoded.audit.show') }}</v-btn>
+        <v-btn
+          v-if="entry.retries"
+          size="small"
+          color="warning"
+          :disabled="busy"
+          @click="submit({ kind: 'reclassify_retry', retry_run: entry.run_id }, 'reclassify_retry')"
+        >
+          {{ t('transcoded.audit.retry') }}
+        </v-btn>
       </div>
-    </v-card-text>
-  </v-card>
+      <v-sheet v-if="openLog" border class="mt-3">
+        <div class="text-body-2 text-medium-emphasis px-3 pt-2">{{ openLog.name }}</div>
+        <pre class="error-log" tabindex="0">{{ openLog.content }}</pre>
+      </v-sheet>
+    </PageCard>
+  </div>
 </template>
 
 <style scoped>
-.audit-table td { vertical-align: top; }
-.audit-table th .sort-button {
-  cursor: pointer;
-  user-select: none;
-  padding: 0;
-  border: none;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: inherit;
-  width: 100%;
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px 32px;
+  margin-bottom: 24px;
+  padding-left: 20px;
 }
-.path-cell { word-break: break-all; }
+.steps p {
+  margin-bottom: 8px;
+}
+h3 {
+  margin-bottom: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+}
 .error-log {
   max-height: 320px;
   overflow: auto;
-  padding: 8px;
-  background: rgb(var(--v-theme-surface));
+  margin: 0;
+  padding: 12px;
+  font-size: 0.8rem;
   white-space: pre-wrap;
-  font-size: 12px;
+  overflow-wrap: anywhere;
 }
 </style>
