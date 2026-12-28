@@ -163,7 +163,7 @@ it('cannot save a file that could not be read')
 it('asks before replacing to_be_moved with the whole plan or with categories')
 it('adds categories without duplicating lines and says how many were new')
 it('replaces to_be_moved with the chosen categories')
-it('offers every category of the server')                              // zehn Dateien, auch org_dok, org_unterhaltung
+it('offers every category of the server')                              // neun Dateien, auch org_dok, org_unterhaltung
 it('adds the marked lines and says when nothing is marked')
 it('asks before leaving with unsaved edits')
 it('keeps the text and names the reason when saving fails')
