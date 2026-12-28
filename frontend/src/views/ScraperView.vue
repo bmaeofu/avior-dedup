@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import CliRunForm from '../components/CliRunForm.vue'
 import LoadState from '../components/LoadState.vue'
+import { useIgnoredDirs } from '../composables/useIgnoredDirs'
 import { readJson } from '../lib/api'
 import type { NumberFlag, SwitchFlag } from '../lib/flags'
 
@@ -31,26 +32,8 @@ const numbers = computed<NumberFlag[]>(() => [
   { flag: '--plot-llm-threshold', label: t('scraper.flags.plotLlm'), initial: '0.8' },
 ])
 
-const ignoredDirs = ref<string[]>([])
-const selectedIgnored = ref<string[]>([])
-const loading = ref(true)
-const loadError = ref<string | null>(null)
-
-async function loadIgnoredDirs() {
-  loading.value = true
-  loadError.value = null
-  try {
-    const res = await fetch('/api/scraper/ignored-dirs')
-    ignoredDirs.value = (await readJson<{ dirs: string[] }>(res)).dirs
-    selectedIgnored.value = [...ignoredDirs.value]
-  } catch (e) {
-    loadError.value = t('common.loadFailed', { reason: e instanceof Error ? e.message : String(e) })
-      + ' ' + t('scraper.ignoredDirs.unreadable')
-  } finally {
-    loading.value = false
-  }
-}
-onMounted(loadIgnoredDirs)
+const { available: ignoredDirs, selected: selectedIgnored, loading, error: loadError, load: loadIgnoredDirs } =
+  useIgnoredDirs(async () => (await readJson<{ dirs: string[] }>(await fetch('/api/scraper/ignored-dirs'))).dirs)
 
 const more = computed(() =>
   selectedIgnored.value.length ? [`--ignored-dirs=${selectedIgnored.value.join(',')}`] : [])

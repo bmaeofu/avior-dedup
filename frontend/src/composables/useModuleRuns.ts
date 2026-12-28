@@ -1,16 +1,24 @@
+import { i18n } from '../i18n'
 import { jsonBody, readJson, streamRun } from '../lib/api'
 import { confirmStart, type HistoryModule } from '../lib/confirmRules'
 import { MODULE_PATHS } from '../lib/modules'
-import type { CliRunRequest, RunHistoryEntry } from '../types'
+import type { RunHistoryEntry } from '../types'
+
+function runNumber(value: unknown): number {
+  const id = Number(value ?? undefined)
+  if (!Number.isInteger(id)) throw new Error(i18n.global.t('common.badAnswer'))
+  return id
+}
 
 /** Actions on the runs of one module. */
 export function useModuleRuns(module: HistoryModule) {
-  /** Start a CLI run; null when the user declined. */
-  async function start(request: CliRunRequest): Promise<number | null> {
-    if (!(await confirmStart(module, 'run', request))) return null
+  /** Start a run; null when the user declined. */
+  async function start(request: object, mode = 'run'): Promise<number | null> {
+    if (!(await confirmStart(module, mode, request))) return null
     const res = await fetch(`${MODULE_PATHS[module].api}/jobs`, { method: 'POST', ...jsonBody(request) })
+    const answer = await readJson<{ job_id: string; run_id?: string }>(res)
     // the job id of a CLI run is its run id
-    return Number((await readJson<{ job_id: string }>(res)).job_id)
+    return runNumber(answer.run_id ?? answer.job_id)
   }
 
   /** Start the run again; null when the user declined. */
@@ -19,7 +27,7 @@ export function useModuleRuns(module: HistoryModule) {
     const res = await fetch(`/api/history/${run.id}/rerun`, {
       method: 'POST', ...jsonBody(mode ? { mode } : {}),
     })
-    return Number((await readJson<{ run_id: string }>(res)).run_id)
+    return runNumber((await readJson<{ run_id: string }>(res)).run_id)
   }
 
   /** Cancel a run of a module whose runs are CLI processes. */

@@ -23,7 +23,7 @@ afterEach(() => setLocale('de'))
 describe('translations', () => {
   it('covers navigation and components', () => {
     expect(keys).toContain('nav.ignoredDirs')
-    expect(keys).toContain('job.reconnecting')
+    expect(keys).toContain('run.reconnecting')
   })
   it.each(keys)('%s exists in both languages', (key) => {
     expect(i18n.global.te(key, 'de')).toBe(true)

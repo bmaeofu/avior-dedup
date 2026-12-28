@@ -8,6 +8,16 @@ import { i18n } from '../i18n'
 export function errorMessage(data: unknown, status: number): string {
   if (data && typeof data === 'object') {
     if ('detail' in data && typeof data.detail === 'string') return data.detail
+    // FastAPI lists every invalid field of a request
+    if ('detail' in data && Array.isArray(data.detail)) {
+      const fields = data.detail
+        .filter((entry) => typeof entry?.msg === 'string')
+        .map(({ loc, msg }) => {
+          const place = Array.isArray(loc) ? loc.slice(1).join('.') : ''
+          return place ? `${place}: ${msg}` : msg
+        })
+      if (fields.length > 0) return fields.join('; ')
+    }
     if ('error' in data && typeof data.error === 'string') return data.error
   }
   return `HTTP ${status}`

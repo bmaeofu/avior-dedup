@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vue'
+import { onMounted, ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
-import { useModuleRuns } from '../composables/useModuleRuns'
+import { useRunStart } from '../composables/useRunStart'
 import { readJson } from '../lib/api'
 import { buildFlags, type NumberFlag, type SwitchFlag } from '../lib/flags'
-import { MODULE_PATHS, runPath } from '../lib/modules'
-import type { CliInfo } from '../types'
+import { MODULE_PATHS } from '../lib/modules'
+import type { CliInfo, CliRunRequest } from '../types'
 import PageCard from './PageCard.vue'
 import SavedPathField from './SavedPathField.vue'
 
@@ -27,8 +26,7 @@ const props = defineProps<{
 }>()
 
 const { t } = useI18n()
-const router = useRouter()
-const { start } = useModuleRuns(props.module)
+const { starting, error, submit: submitRun } = useRunStart(props.module)
 
 const source = ref('')
 const output = ref(props.defaultOutput)
@@ -40,12 +38,8 @@ const numberValues = ref<Record<string, string>>(
 
 const info = ref<CliInfo | null>(null)
 const sourceMissing = ref(false)
-const error = ref<string | null>(null)
-const starting = ref(false)
 const sourceSection = useTemplateRef<HTMLElement>('sourceSection')
 
-let left = false
-onUnmounted(() => { left = true })
 onMounted(async () => {
   try {
     info.value = await readJson<CliInfo>(await fetch(`${MODULE_PATHS[props.module].api}/info`))
@@ -64,37 +58,28 @@ watch(switchValues, (values) => {
 }, { deep: true })
 
 async function submit() {
-  if (starting.value) return
-  error.value = null
   if (!source.value.trim()) {
     sourceMissing.value = true
     sourceSection.value?.scrollIntoView?.({ block: 'center' })
     return
   }
-  starting.value = true
-  try {
-    const runId = await start({
-      source_dir: source.value.trim(),
-      output_file: output.value.trim() || props.defaultOutput,
-      flags: buildFlags({
-        switches: switchValues.value,
-        off: Object.fromEntries(props.switches.map(({ flag, off }) => [flag, off])),
-        numbers: numberValues.value,
-        order: {
-          switches: props.switches.map(({ flag }) => flag),
-          numbers: props.numbers.map(({ flag }) => flag),
-        },
-        style: props.numberStyle,
-        extra: extra.value,
-        more: props.more,
-      }),
-    })
-    if (runId !== null && !left) await router.push(runPath(props.module, runId))
-  } catch (e) {
-    error.value = t('form.startFailed', { reason: e instanceof Error ? e.message : String(e) })
-  } finally {
-    starting.value = false
+  const request: CliRunRequest = {
+    source_dir: source.value.trim(),
+    output_file: output.value.trim() || props.defaultOutput,
+    flags: buildFlags({
+      switches: switchValues.value,
+      off: Object.fromEntries(props.switches.map(({ flag, off }) => [flag, off])),
+      numbers: numberValues.value,
+      order: {
+        switches: props.switches.map(({ flag }) => flag),
+        numbers: props.numbers.map(({ flag }) => flag),
+      },
+      style: props.numberStyle,
+      extra: extra.value,
+      more: props.more,
+    }),
   }
+  await submitRun(request)
 }
 </script>
 

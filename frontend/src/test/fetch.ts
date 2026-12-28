@@ -19,6 +19,7 @@ export function mockFetch(answers: Record<string, Answer>) {
     calls.push(call)
     const answer = answers[`${call.method} ${url}`]
     const value = typeof answer === 'function' ? await answer(call) : answer
+    if (value instanceof Response) return value
     if (value === undefined) return new Response('{}', { status: 404 })
     if (typeof value === 'number') {
       return new Response(value === 204 ? null : '{}', { status: value })
