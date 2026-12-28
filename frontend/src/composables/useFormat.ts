@@ -18,6 +18,11 @@ export function useFormat() {
     return value.toLocaleString(tag())
   }
 
+  /** A share between 0 and 1. */
+  function percent(share: number): string {
+    return share.toLocaleString(tag(), { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 })
+  }
+
   function fileSize(bytes: number): string {
     if (bytes < 1024) return `${number(bytes)} B`
     let size = bytes
@@ -30,5 +35,5 @@ export function useFormat() {
     return `${size.toLocaleString(tag(), { minimumFractionDigits: digits, maximumFractionDigits: digits })} ${UNITS[unit]}`
   }
 
-  return { dateTime, number, fileSize }
+  return { dateTime, number, percent, fileSize }
 }

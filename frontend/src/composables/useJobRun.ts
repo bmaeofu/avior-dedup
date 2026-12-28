@@ -151,7 +151,9 @@ export function useJobRun<R>(module: 'dedup' | 'searchmove', runId: Readonly<Ref
         if (jobId && !result.value) {
           try {
             const job = await loadJob(jobId)
-            if (active) result.value = job.result ?? null
+            if (!active) return
+            result.value = job.result ?? null
+            progress.value = job.progress ?? progress.value
           } catch {
             // the stored summary still says what happened
           }
