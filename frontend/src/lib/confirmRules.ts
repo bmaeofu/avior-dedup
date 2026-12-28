@@ -80,8 +80,8 @@ function wording(module: HistoryModule, mode: string, flags: string[]): Omit<Con
 }
 
 /** Readable name of a Move Transcoded run kind; unknown kinds stay as they are. */
-function actionName(kind: string): string {
-  const key = `confirm.kind.${kind}`
+export function transcodedKind(kind: string): string {
+  const key = `transcoded.kind.${kind}`
   return i18n.global.te(key, 'de') ? t(key) : kind
 }
 
@@ -101,7 +101,7 @@ export async function confirmStart(
   }
   const details = [
     // the dialog title already names the action in the other modules
-    { label: t('confirm.action'), value: module === 'move_transcoded' ? actionName(mode) : '' },
+    { label: t('confirm.action'), value: module === 'move_transcoded' ? transcodedKind(mode) : '' },
     { label: t('confirm.source'), value: text('source', 'source_dir') },
     { label: t('confirm.target'), value: mode === 'delete' ? '' : text('target', 'dest') },
     // the server filters merge runs only; older collapse runs may still store it

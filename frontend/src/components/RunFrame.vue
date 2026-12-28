@@ -179,6 +179,7 @@ const onRepeat = (mode?: string) => act(async (isCurrent) => {
   gap: 4px 16px;
 }
 .run-details dd {
+  white-space: pre-line;
   word-break: break-word;
 }
 </style>

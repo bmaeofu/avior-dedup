@@ -221,6 +221,7 @@ async function onClear() {
   padding: 8px 0;
 }
 .details dd {
+  white-space: pre-line;
   word-break: break-word;
 }
 
