@@ -225,8 +225,13 @@ def _run_searchmove_job(
 # REST endpoints
 # ---------------------------------------------------------------------------
 
-def start_searchmove_job(req: SearchMoveRequest) -> str:
-    """Start a search-move job for the given request; returns the new job_id."""
+def job_id_for_run(run_id: int) -> str | None:
+    """Return the in-memory job of a history run, if this process still has it."""
+    return next((job_id for job_id, entry in _jobs.items() if entry.run_id == run_id), None)
+
+
+def start_searchmove_job(req: SearchMoveRequest) -> tuple[str, int]:
+    """Start a search-move job for the given request; returns (job_id, run_id)."""
     loop = asyncio.get_running_loop()
     job_id = str(uuid.uuid4())
     reporter = ProgressReporter(loop)
@@ -244,13 +249,14 @@ def start_searchmove_job(req: SearchMoveRequest) -> str:
     )
 
     loop.run_in_executor(_executor, _run_searchmove_job, job_id, req, reporter)
-    return job_id
+    return job_id, run_id
 
 
 @router.post("/jobs", response_model=dict[str, str], status_code=201)
 async def create_searchmove_job(req: SearchMoveRequest) -> dict[str, str]:
-    """Start a search-move job. Returns the job_id immediately."""
-    return {"job_id": start_searchmove_job(req)}
+    """Start a search-move job. Returns job_id and history run_id immediately."""
+    job_id, run_id = start_searchmove_job(req)
+    return {"job_id": job_id, "run_id": str(run_id)}
 
 
 @router.get("/jobs/{job_id}", response_model=JobStatus)

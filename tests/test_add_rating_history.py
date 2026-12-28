@@ -79,6 +79,7 @@ def test_delete_run_removes_log_lines(history):
 def test_clear_runs_removes_log_lines_for_module(history):
     rid = history.record_run("add_rating", "run", {})
     history.append_run_log(rid, "ADDED: x")
+    history.finish_run(rid, "completed")
     other = history.record_run("dedup", "m", {})
 
     assert history.clear_runs("add_rating") == 1

@@ -50,6 +50,7 @@ from avior_dedup.server.movetranscoded_routes import (
     router as movetranscoded_router,
     start_move_transcoded_job as _start_move_transcoded_job,
 )
+from avior_dedup.server.searchmove_routes import job_id_for_run as _searchmove_job_id_for_run
 from avior_dedup.server.searchmove_routes import router as searchmove_router
 from avior_dedup.server.searchmove_routes import start_searchmove_job as _start_searchmove_job
 from avior_dedup.server import fs_browse
@@ -314,6 +315,7 @@ def _run_job(job_id: str, req: JobRequest, reporter: ProgressReporter) -> None:
                 "files_scanned": result.files_scanned,
                 "groups_found": result.groups_found,
                 "action_counts": result.action_counts,
+                "action_sizes": result.action_sizes,
                 "log_path": result.log_path,
             },
         )
@@ -369,8 +371,14 @@ async def browse_fs_dirs(path: str | None = None) -> dict[str, object]:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
-def _start_dedup_job(req: JobRequest) -> str:
-    """Start a dedup job for the given request and return the new job_id."""
+def _job_id_for_run(run_id: int) -> str | None:
+    """Return the in-memory dedup or Search & Move job of a run, if any."""
+    own = next((job_id for job_id, entry in _jobs.items() if entry.run_id == run_id), None)
+    return own or _searchmove_job_id_for_run(run_id)
+
+
+def _start_dedup_job(req: JobRequest) -> tuple[str, int]:
+    """Start a dedup job for the given request and return (job_id, run_id)."""
     loop = asyncio.get_running_loop()
     job_id = str(uuid.uuid4())
     reporter = ProgressReporter(loop)
@@ -388,13 +396,14 @@ def _start_dedup_job(req: JobRequest) -> str:
     )
 
     loop.run_in_executor(_executor, _run_job, job_id, req, reporter)
-    return job_id
+    return job_id, run_id
 
 
 @app.post("/api/jobs", response_model=dict[str, str], status_code=201)
 async def create_job(req: JobRequest) -> dict[str, str]:
-    """Start a dedup job. Returns the job_id immediately."""
-    return {"job_id": _start_dedup_job(req)}
+    """Start a dedup job. Returns job_id and history run_id immediately."""
+    job_id, run_id = _start_dedup_job(req)
+    return {"job_id": job_id, "run_id": str(run_id)}
 
 
 @app.get("/api/history")
@@ -405,8 +414,17 @@ async def get_history(module: str | None = None) -> dict[str, list[dict]]:
 
 @app.delete("/api/history", status_code=200)
 async def clear_history(module: str | None = None) -> dict[str, int]:
-    """Delete history entries (all, or only the given module)."""
+    """Delete finished history entries (all, or only the given module)."""
     return {"deleted": history.clear_runs(module)}
+
+
+@app.get("/api/history/{run_id}")
+async def get_history_entry(run_id: int) -> dict[str, Any]:
+    """Return one run and, for dedup and Search & Move, its in-memory job id."""
+    run = history.get_run(run_id)
+    if run is None:
+        raise HTTPException(status_code=404, detail="Run not found")
+    return {"run": run, "job_id": _job_id_for_run(run_id)}
 
 
 @app.delete("/api/history/{run_id}", status_code=200)
@@ -429,18 +447,23 @@ async def rerun_from_history(run_id: int, body: RerunRequest) -> dict[str, str]:
         params["mode"] = body.mode
 
     if run["module"] == "dedup":
-        return {"job_id": _start_dedup_job(JobRequest(**params))}
+        job_id, new_run_id = _start_dedup_job(JobRequest(**params))
+        return {"job_id": job_id, "run_id": str(new_run_id)}
     if run["module"] == "searchmove":
-        return {"job_id": _start_searchmove_job(SearchMoveRequest(**params))}
+        job_id, new_run_id = _start_searchmove_job(SearchMoveRequest(**params))
+        return {"job_id": job_id, "run_id": str(new_run_id)}
+    # the CLI modules use the history run id as their job id
     if run["module"] == "add_rating":
         params.pop("log_file", None)
-        return {"job_id": str(_start_add_rating_job(AddRatingRequest(**params)))}
-    if run["module"] == "scraper":
-        return {"job_id": str(_start_scraper_job(ScraperRequest(**dict(run["params"]))))}
-    if run["module"] == "move_transcoded":
+        new_run_id = _start_add_rating_job(AddRatingRequest(**params))
+    elif run["module"] == "scraper":
+        new_run_id = _start_scraper_job(ScraperRequest(**dict(run["params"])))
+    elif run["module"] == "move_transcoded":
         params.pop("flags", None)  # re-derived on start, not a request field
-        return {"job_id": str(_start_move_transcoded_job(MoveTranscodedRequest(**params)))}
-    raise HTTPException(status_code=400, detail=f"Unknown module: {run['module']}")
+        new_run_id = _start_move_transcoded_job(MoveTranscodedRequest(**params))
+    else:
+        raise HTTPException(status_code=400, detail=f"Unknown module: {run['module']}")
+    return {"job_id": str(new_run_id), "run_id": str(new_run_id)}
 
 
 @app.get("/api/jobs/{job_id}", response_model=JobStatus)

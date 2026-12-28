@@ -236,6 +236,7 @@ def test_rerun_reuses_output_name(routes):
     response = rerun_client.post(f"/api/history/{run_id}/rerun", json={})
     assert response.status_code == 201
 
+    assert response.json()["run_id"] == response.json()["job_id"]
     new_run = history.get_run(int(response.json()["job_id"]))
     assert new_run["module"] == "scraper"
     assert new_run["params"]["output_file"].endswith("scraper_output.txt")

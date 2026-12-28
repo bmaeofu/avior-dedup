@@ -162,17 +162,22 @@ def delete_run(run_id: int) -> bool:
 
 
 def clear_runs(module: str | None = None) -> int:
-    """Delete runs (all, or only the given module) and their log lines."""
+    """Delete finished runs (all, or only the given module) and their log lines.
+
+    Active runs stay: their job still writes log lines and a final summary.
+    """
+    condition = "status != 'running'"
+    args: tuple[str, ...] = ()
+    if module:
+        condition += " AND module = ?"
+        args = (module,)
     with _connect() as conn:
-        if module:
-            conn.execute(
-                "DELETE FROM run_log WHERE run_id IN (SELECT id FROM runs WHERE module = ?)",
-                (module,),
-            )
-            cur = conn.execute("DELETE FROM runs WHERE module = ?", (module,))
-        else:
-            conn.execute("DELETE FROM run_log")
-            cur = conn.execute("DELETE FROM runs")
+        # take the write lock first so no run can finish between the statements
+        conn.execute("BEGIN IMMEDIATE")
+        conn.execute(
+            f"DELETE FROM run_log WHERE run_id IN (SELECT id FROM runs WHERE {condition})", args
+        )
+        cur = conn.execute(f"DELETE FROM runs WHERE {condition}", args)
         return int(cur.rowcount)
 
 

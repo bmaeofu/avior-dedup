@@ -73,13 +73,27 @@ def test_delete_run(history):
 
 
 def test_clear_runs_by_module(history):
-    history.record_run("dedup", "m", {})
-    history.record_run("dedup", "f", {})
-    history.record_run("searchmove", "test", {})
+    for module, mode in (("dedup", "m"), ("dedup", "f"), ("searchmove", "test")):
+        history.finish_run(history.record_run(module, mode, {}), "completed")
     assert history.clear_runs("dedup") == 2
     assert [r["module"] for r in history.list_runs()] == ["searchmove"]
     assert history.clear_runs() == 1
     assert history.list_runs() == []
+
+
+@pytest.mark.parametrize("module", ["scraper", None])
+def test_clear_keeps_running_runs_and_their_log(history, module):
+    done = history.record_run("scraper", "run", {})
+    history.append_run_log(done, "alt")
+    history.finish_run(done, "completed")
+    active = history.record_run("scraper", "run", {})
+    history.append_run_log(active, "zeile")
+
+    assert history.clear_runs(module) == 1
+    assert history.list_run_log(done) == []
+    assert history.list_run_log(active) == ["zeile"]
+    history.finish_run(active, "completed", {"n": 1})
+    assert history.get_run(active)["summary"] == {"n": 1}
 
 
 def test_concurrent_log_appends_all_land(history):
