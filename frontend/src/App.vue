@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { computed, ref, watch, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { useDisplay, useTheme } from 'vuetify'
+import { setLocale, type Locale } from './i18n'
 import { MODULES } from './moduleNav'
 import ConfirmDialog from './components/ConfirmDialog.vue'
 
 const gitHash = import.meta.env.VITE_GIT_HASH || 'dev'
 const libVersion = ref('')
 const route = useRoute()
+const { t, locale } = useI18n()
 const theme = useTheme()
 
 // Modul › Seite aus den Route-Metadaten; auch im Rail-Modus sichtbar.
@@ -101,6 +104,19 @@ onMounted(() => {
       <span class="text-caption text-medium-emphasis mr-2">
         {{ gitHash }}<template v-if="libVersion"> · lib {{ libVersion }}</template>
       </span>
+      <v-btn-toggle
+        :model-value="locale"
+        mandatory
+        divided
+        density="compact"
+        variant="text"
+        class="mr-1"
+        :aria-label="t('shell.language')"
+        @update:model-value="setLocale($event as Locale)"
+      >
+        <v-btn value="de" size="small" lang="de" aria-label="Deutsch">DE</v-btn>
+        <v-btn value="en" size="small" lang="en" aria-label="English">EN</v-btn>
+      </v-btn-toggle>
       <v-btn
         :icon="themeIcon"
         aria-label="Farbschema wechseln"

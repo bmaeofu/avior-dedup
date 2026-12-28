@@ -1,6 +1,8 @@
 import { createApp } from 'vue'
 import { createVuetify } from 'vuetify'
 import { aliases, mdi } from 'vuetify/iconsets/mdi'
+import { createVueI18nAdapter } from 'vuetify/locale/adapters/vue-i18n'
+import { useI18n } from 'vue-i18n'
 import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 import '@mdi/font/css/materialdesignicons.css'
@@ -8,10 +10,14 @@ import 'vuetify/styles'
 
 import App from './App.vue'
 import router from './router'
+import { i18n } from './i18n'
 
 const vuetify = createVuetify({
   components,
   directives,
+  locale: {
+    adapter: createVueI18nAdapter({ i18n, useI18n }),
+  },
   icons: {
     defaultSet: 'mdi',
     aliases,
@@ -41,6 +47,7 @@ const vuetify = createVuetify({
 })
 
 const app = createApp(App)
+app.use(i18n)
 app.use(vuetify)
 app.use(router)
 app.mount('#app')
