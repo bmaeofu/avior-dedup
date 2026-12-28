@@ -97,14 +97,15 @@ onMounted(() => {
   <v-app>
     <v-app-bar density="compact" elevation="2">
       <v-app-bar-nav-icon :aria-label="t('shell.toggleNavigation')" @click="toggleNavigation" />
-      <div class="pl-1">
-        <div class="text-body-2">Avior-tools</div>
-        <div class="text-caption text-medium-emphasis" style="min-height: 14px;">
+      <div class="pl-1 title-block">
+        <div class="text-body-2 text-truncate">Avior-tools</div>
+        <div class="text-caption text-medium-emphasis text-truncate" style="min-height: 14px;">
           {{ crumb }}
         </div>
       </div>
       <v-spacer />
-      <span class="text-caption text-medium-emphasis mr-2">
+      <!-- no room next to the language switch on a phone -->
+      <span v-if="!mobile" class="text-caption text-medium-emphasis mr-2">
         {{ gitHash }}<template v-if="libVersion"> · lib {{ libVersion }}</template>
       </span>
       <v-btn-toggle
@@ -113,7 +114,7 @@ onMounted(() => {
         divided
         density="compact"
         variant="text"
-        class="mr-1"
+        class="mr-1 flex-shrink-0 language-switch"
         :aria-label="t('shell.language')"
         @update:model-value="setLocale($event as Locale)"
       >
@@ -150,3 +151,11 @@ onMounted(() => {
   </v-app>
 </template>
 
+<style scoped>
+.title-block {
+  min-width: 0;
+}
+.language-switch {
+  overflow: hidden;
+}
+</style>

@@ -360,8 +360,17 @@ nix-shell
 cd frontend
 pnpm install
 pnpm dev       # Dev server, proxies API to localhost:8642
-pnpm build     # Production build to frontend/dist/
+pnpm test      # Unit tests (vitest)
+pnpm build     # Type check and production build to frontend/dist/
 ```
+
+The UI language is switchable (DE/EN). Texts live in `frontend/src/locales/`:
+add new ones to `de.ts` and `en.ts`; the build fails when a translation is
+missing. Navigation, header and confirmation dialogs are translated so far, the
+module pages are not yet.
+
+Runs that move, delete or strip data ask for confirmation first. The rules are
+in `frontend/src/lib/confirmRules.ts`; modes not listed there ask by default.
 
 ## Configuration
 
