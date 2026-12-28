@@ -253,9 +253,9 @@ design is in `docs/move_transcoded/superpowers/specs/2026-12-19-reclassify-audit
 
 Review and execution happen in the web UI under **Move Transcoded → Audit**:
 three separate tables (unambiguous directories, mixed directories with one row
-per movie, review list). Each table has its own "Alle freigeben",
-"Sichtbare markieren" and "Freigaben speichern" controls, alongside per-row
-approval, header sorting, text search and "Aktuell"/"Ziel" filters. The saved
+per movie, review list). Each table has its own "Select visible",
+"Clear selection" and "Save section" controls, alongside per-row
+approval, header sorting, text search and "Current"/"Target" filters. The saved
 approval file is shared across the three tables. Buttons start the audit or
 apply approved moves; moves stay locked until the current selection is saved. Approvals
 are saved as `reclassify_approved.json` in `/state`; the apply job builds
