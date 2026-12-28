@@ -3,37 +3,15 @@ import type {
   ReclassifyErrorLog,
   ReclassifyReportResponse,
   MoveTranscodedConfig,
-  MoveTranscodedJobRequest,
-  MoveTranscodedPlan,
   MoveTranscodedReport,
   MoveTranscodedSingleMovieGroup,
   MoveTranscodedStatus,
 } from '../types'
 
 export function useMoveTranscoded() {
-  async function start(
-    kind: string,
-    payload?: {
-      only?: string | null
-      undo_file?: string | null
-      targets?: Record<string, string> | null
-      retry_run?: string | null
-    },
-  ): Promise<string> {
-    const req: MoveTranscodedJobRequest = { kind: kind as MoveTranscodedJobRequest['kind'], ...payload }
-    const res = await fetch('/api/movetranscoded/jobs', { method: 'POST', ...jsonBody(req) })
-    const data = await readJson<{ job_id: string }>(res)
-    return data.job_id
-  }
-
   async function loadStatus(): Promise<MoveTranscodedStatus> {
     const res = await fetch('/api/movetranscoded/status')
     return readJson<MoveTranscodedStatus>(res)
-  }
-
-  async function loadPlan(): Promise<MoveTranscodedPlan> {
-    const res = await fetch('/api/movetranscoded/plan')
-    return readJson<MoveTranscodedPlan>(res)
   }
 
   async function loadPlanFile(name: string): Promise<string> {
@@ -123,9 +101,7 @@ export function useMoveTranscoded() {
   }
 
   return {
-    start,
     loadStatus,
-    loadPlan,
     loadPlanFile,
     savePlanFile,
     loadReclassifyReport,

@@ -85,6 +85,18 @@ export function transcodedKind(kind: string): string {
   return i18n.global.te(key, 'de') ? t(key) : kind
 }
 
+/** One line per group of a single-movie run: suggestion and, if different, chosen target. */
+export function targetLines(targets: unknown): string[] {
+  if (!targets || typeof targets !== 'object') return []
+  return Object.entries(targets).map(([id, target]) => {
+    // the id is `<genre folder>|<suggested name>`
+    const [root, name] = id.split('|')
+    const group = name === undefined ? id : `${root}: ${name}`
+    return name === target ? group : `${group} → ${target}`
+  })
+}
+const MAX_TARGETS = 10
+
 /** Resolves true when the run may start; asks only when it changes something. */
 export async function confirmStart(
   module: HistoryModule,
@@ -99,6 +111,7 @@ export async function confirmStart(
     const found = keys.map((key) => values[key]).find((value) => typeof value === 'string' && value.trim())
     return typeof found === 'string' ? found.trim() : ''
   }
+  const targets = targetLines(values.targets)
   const details = [
     // the dialog title already names the action in the other modules
     { label: t('confirm.action'), value: module === 'move_transcoded' ? transcodedKind(mode) : '' },
@@ -108,6 +121,13 @@ export async function confirmStart(
     { label: t('confirm.only'), value: mode.startsWith('merge') ? text('only') : '' },
     { label: t('confirm.retryRun'), value: text('retry_run') },
     { label: t('confirm.undoFile'), value: text('undo_file') },
+    {
+      label: t('transcoded.targets'),
+      value: [
+        ...targets.slice(0, MAX_TARGETS),
+        ...(targets.length > MAX_TARGETS ? [t('transcoded.moreTargets', { n: targets.length - MAX_TARGETS })] : []),
+      ].join('\n'),
+    },
     { label: t('confirm.options'), value: flags.filter(isRiskyFlag).join(' ') },
   ].filter((detail) => detail.value)
 

@@ -5,6 +5,7 @@ import { setLocale } from '../i18n'
 import { mockFetch } from '../test/fetch'
 import { chooseFromMenu } from '../test/menu'
 import { mountApp } from '../test/mount'
+import MoveTranscodedDuplicatesView from './MoveTranscodedDuplicatesView.vue'
 import MoveTranscodedView from './MoveTranscodedView.vue'
 
 const POST = 'POST /api/movetranscoded/jobs'
@@ -157,5 +158,160 @@ it('says when the undo files cannot be read and offers a retry', async () => {
 it('points to a run that is still working', async () => {
   mockFetch({ ...START, 'GET /api/history?module=move_transcoded': { runs: [RUNNING] } })
   await show(MoveTranscodedView)
+  expect(wrapper.find('a[href="/movetranscoded/runs/12"]').exists()).toBe(true)
+})
+
+// --- merge, collapse, single movie folders: what the server receives ---
+
+const GROUPS = [
+  { id: 'KrimiHD|Tatort', root: 'KrimiHD', proposed_target: 'Tatort', target_exists: true, target_options: ['Tatort', 'Tatort neu'],
+    directories: [{ name: 'Tatort - A', movie: 'A.mkv', siblings: 2 }, { name: 'Tatort - B', movie: 'B.mkv', movies: ['B.mkv', 'B2.mkv'], siblings: 1 }] },
+  { id: 'DokHD|Terra X', root: 'DokHD', proposed_target: 'Terra X', target_exists: false, target_options: [], llm_reason: 'gleiche Reihe',
+    directories: [{ name: 'Terra X - C', movie: 'C.mkv', siblings: 0 }] },
+]
+const REPORT = (name: string) => ({ report_path: '', summary_path: '', report: `Bericht ${name}`, summary: `Kurz ${name}\n` })
+const DUPLICATES = {
+  ...START,
+  'GET /api/movetranscoded/merge-report': REPORT('merge'),
+  'GET /api/movetranscoded/collapse-report': REPORT('collapse'),
+  'GET /api/movetranscoded/single-movie-report': REPORT('single'),
+  'GET /api/movetranscoded/single-movie-dirs': { groups: GROUPS },
+  'GET /api/movetranscoded/single-movie-dirs?llm=1': { groups: GROUPS },
+}
+const ONLY = /^(Merge: nur diese|Nur diese Gruppen)/
+const COMBINE = /^(Ausgewählte zusammenfassen|Zusammenfassen)/
+const TARGET = /Gemeinsames Zielverzeichnis/
+const groupBox = (index: number) => wrapper.findAll<HTMLInputElement>('input[type="checkbox"]')[index]
+
+it('merge sends the trimmed group filter', async () => {
+  const api = mockFetch({ ...DUPLICATES })
+  await show(MoveTranscodedDuplicatesView)
+  await field(ONLY).setValue(' Tatort ')
+  await press(/^Merge prüfen/)
+  expect(api.sent('POST')[0].body).toEqual({ kind: 'merge_check', only: 'Tatort' })
+})
+
+it('merge sends no empty filter', async () => {
+  const api = mockFetch({ ...DUPLICATES })
+  await show(MoveTranscodedDuplicatesView)
+  await field(ONLY).setValue('  ')
+  await press(/^Merge anwenden/, true)
+  expect(api.sent('POST')[0].body).toEqual({ kind: 'merge_apply' })
+})
+
+it.each([[/^Collapse prüfen/, 'collapse_check'], [/^Collapse anwenden/, 'collapse_apply']])(
+  '%s never sends the group filter', async (label, kind) => {
+    const api = mockFetch({ ...DUPLICATES })
+    await show(MoveTranscodedDuplicatesView)
+    await field(ONLY).setValue('Tatort')
+    await press(label, true)
+    expect(api.sent('POST')[0].body).toEqual({ kind })
+  })
+
+it('sends the chosen groups with their targets', async () => {
+  const api = mockFetch({ ...DUPLICATES })
+  await show(MoveTranscodedDuplicatesView)
+  await groupBox(0).setValue(true)
+  await field(TARGET).setValue(' Tatort neu ')
+  await field(TARGET).trigger('blur')
+  await press(COMBINE, true)
+  expect(api.sent('POST')[0].body).toEqual({ kind: 'single_movie_apply', targets: { 'KrimiHD|Tatort': 'Tatort neu' } })
+})
+
+// --- merge, collapse, single movie folders: behaviour ---
+
+it('puts each apply next to its check and colours it as a warning', async () => {
+  mockFetch({ ...DUPLICATES })
+  await show(MoveTranscodedDuplicatesView)
+  const labels = wrapper.findAll('button').map((b) => b.text()).filter((l) => /^(Merge|Collapse) /.test(l))
+  expect(labels).toEqual(['Merge prüfen', 'Merge anwenden', 'Collapse prüfen', 'Collapse anwenden'])
+  expect(button(/^Merge anwenden$/).classes()).toContain('bg-warning')
+  expect(wrapper.text()).toContain('Kurz merge')
+})
+
+it('shows the chosen groups and targets in the question', async () => {
+  mockFetch({ ...DUPLICATES })
+  await show(MoveTranscodedDuplicatesView)
+  await groupBox(0).setValue(true)
+  await groupBox(1).setValue(true)
+  await field(TARGET).setValue('Tatort neu')
+  await field(TARGET).trigger('blur')
+  await press(/^Zusammenfassen \(2\)$/)
+  const detail = current.value!.details!.find((d) => d.label === 'Ziele')!
+  expect(detail.value).toBe('KrimiHD: Tatort → Tatort neu\nDokHD: Terra X')
+})
+
+it('names the group whose target is empty', async () => {
+  const api = mockFetch({ ...DUPLICATES })
+  await show(MoveTranscodedDuplicatesView)
+  await groupBox(0).setValue(true)
+  await field(TARGET).setValue('')
+  await field(TARGET).trigger('blur')
+  await press(/^Zusammenfassen/)
+  expect(current.value).toBeNull()
+  expect(api.sent('POST')).toEqual([])
+  expect(wrapper.text()).toContain('Bitte ein Zielverzeichnis angeben.')
+})
+
+it('cannot combine without a chosen group', async () => {
+  mockFetch({ ...DUPLICATES })
+  await show(MoveTranscodedDuplicatesView)
+  expect(locked(/^Zusammenfassen \(0\)$/)).toBe(true)
+})
+
+it('keeps chosen groups and typed targets when the suggestions are loaded again', async () => {
+  const api = mockFetch({ ...DUPLICATES })
+  await show(MoveTranscodedDuplicatesView)
+  await groupBox(0).setValue(true)
+  await field(TARGET).setValue('Mein Ziel')
+  await field(TARGET).trigger('blur')
+  await press(/^Vorschläge neu laden$/)
+  expect(button(COMBINE).text()).toBe('Zusammenfassen (1)')
+  await press(COMBINE, true)
+  expect(api.sent('POST')[0].body).toMatchObject({ targets: { 'KrimiHD|Tatort': 'Mein Ziel' } })
+})
+
+it('sends the id the server knows for a suggestion the language model changed', async () => {
+  // the model renames the group, the run computes its groups without the model
+  const changed = { ...GROUPS[0], id: 'KrimiHD|Tatort Münster', proposed_target: 'Tatort Münster', llm_reason: 'Team' }
+  const api = mockFetch({ ...DUPLICATES, 'GET /api/movetranscoded/single-movie-dirs?llm=1': { groups: [changed] } })
+  await show(MoveTranscodedDuplicatesView)
+  await press(/^Durch Sprachmodell prüfen$/)
+  expect(wrapper.text()).toContain('Team')
+  await groupBox(0).setValue(true)
+  await press(COMBINE, true)
+  expect(api.sent('POST')[0].body).toEqual({
+    kind: 'single_movie_apply', targets: { 'KrimiHD|Tatort': 'Tatort Münster' },
+  })
+})
+
+it('says that the language model may take a while and stays usable', async () => {
+  let answer!: (body: unknown) => void
+  mockFetch({
+    ...DUPLICATES,
+    'GET /api/movetranscoded/single-movie-dirs?llm=1': () => new Promise((resolve) => { answer = resolve }),
+  })
+  await show(MoveTranscodedDuplicatesView)
+  await press(/^Durch Sprachmodell prüfen$/)
+  expect(wrapper.text()).toContain('Das Sprachmodell prüft die Vorschläge. Das kann einige Minuten dauern.')
+  expect(locked(/^Merge prüfen$/)).toBe(false)
+  answer({ groups: [] })
+  await flushPromises()
+  expect(wrapper.text()).toContain('Keine Einzel-Film-Ordner gefunden, die zusammengehören.')
+})
+
+it('says when a report cannot be read instead of claiming there is none', async () => {
+  mockFetch({
+    ...DUPLICATES, 'GET /api/movetranscoded/merge-report': 500,
+    'GET /api/movetranscoded/collapse-report': { report_path: '', summary_path: '', report: '', summary: '' },
+  })
+  await show(MoveTranscodedDuplicatesView)
+  expect(wrapper.text()).toContain('Laden fehlgeschlagen: HTTP 500')
+  expect(wrapper.text().match(/Noch kein Bericht\./g)).toHaveLength(1)
+})
+
+it('duplicates page points to a run that is still working', async () => {
+  mockFetch({ ...DUPLICATES, 'GET /api/history?module=move_transcoded': { runs: [RUNNING] } })
+  await show(MoveTranscodedDuplicatesView)
   expect(wrapper.find('a[href="/movetranscoded/runs/12"]').exists()).toBe(true)
 })

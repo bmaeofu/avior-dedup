@@ -115,3 +115,13 @@ describe('confirmStart', () => {
     settle(false)
   })
 })
+
+it('lists at most ten targets in the question', () => {
+  const { current, settle } = useConfirm()
+  const targets = Object.fromEntries(Array.from({ length: 13 }, (_, i) => [`DokHD|G${i}`, `G${i}`]))
+  void confirmStart('move_transcoded', 'single_movie_apply', { targets })
+  const lines = current.value!.details!.find((d) => d.label === 'Ziele')!.value.split('\n')
+  expect(lines).toHaveLength(11)
+  expect(lines[10]).toBe('und 3 weitere')
+  settle(false)
+})
