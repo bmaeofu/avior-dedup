@@ -89,6 +89,17 @@ const de = {
       reclassify_undo: 'Audit-Moves rückgängig machen',
     },
   },
+  run: {
+    status: {
+      running: 'Läuft',
+      completed: 'Abgeschlossen',
+      failed: 'Fehlgeschlagen',
+      cancelled: 'Abgebrochen',
+    },
+    noOutputYet: 'Noch keine Ausgabe.',
+    noOutput: 'Keine Ausgabe.',
+    toEnd: 'Zum Ende',
+  },
   job: {
     cancelFailed: 'Der Abbruch hat den Server nicht erreicht. Der Job läuft möglicherweise weiter.',
     reconnecting: 'Verbindung unterbrochen, wird wiederhergestellt …',

@@ -88,6 +88,17 @@ const en: Messages = {
       reclassify_undo: 'Undo audit moves',
     },
   },
+  run: {
+    status: {
+      running: 'Running',
+      completed: 'Completed',
+      failed: 'Failed',
+      cancelled: 'Cancelled',
+    },
+    noOutputYet: 'No output yet.',
+    noOutput: 'No output.',
+    toEnd: 'Jump to end',
+  },
   job: {
     cancelFailed: 'The cancel request did not reach the server. The job may still be running.',
     reconnecting: 'Connection lost, reconnecting …',
