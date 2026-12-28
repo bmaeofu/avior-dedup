@@ -442,6 +442,24 @@ const en: Messages = {
     },
   },
   transcoded: {
+    config: 'Configuration: {path}',
+    scan: {
+      text: 'Looks for new recordings and writes the plan. Nothing is moved.',
+      archives: 'The previous plan as well as undo files, audit report and approvals are first archived in a folder with today’s date and can then no longer be selected here.',
+      start: 'Start scan',
+    },
+    apply: {
+      text: 'Moves the recordings listed in to_be_moved.txt into the TV pool.',
+      plan: 'View and edit the plan',
+      start: 'Start apply',
+    },
+    undo: {
+      text: 'Moves the recordings of an apply run back to where they were.',
+      hint: 'Empty: the last apply run',
+      none: 'There is no undo file.',
+      required: 'Please choose an undo file.',
+      start: 'Start undo',
+    },
     targets: 'Targets',
     kind: {
       apply: 'Apply plan',

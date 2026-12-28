@@ -443,6 +443,24 @@ const de = {
     },
   },
   transcoded: {
+    config: 'Konfiguration: {path}',
+    scan: {
+      text: 'Sucht neue Aufnahmen und schreibt den Plan. Verschoben wird dabei nichts.',
+      archives: 'Der bisherige Plan sowie Undo-Dateien, Audit-Bericht und Freigaben werden vorher in einen Ordner mit dem heutigen Datum archiviert und sind dann hier nicht mehr auswählbar.',
+      start: 'Scan starten',
+    },
+    apply: {
+      text: 'Verschiebt die Aufnahmen aus to_be_moved.txt in den TV-Pool.',
+      plan: 'Plan ansehen und bearbeiten',
+      start: 'Apply starten',
+    },
+    undo: {
+      text: 'Verschiebt die Aufnahmen eines Apply-Laufs zurück an ihren vorherigen Ort.',
+      hint: 'Leer: der letzte Apply-Lauf',
+      none: 'Es gibt keine Undo-Datei.',
+      required: 'Bitte eine Undo-Datei auswählen.',
+      start: 'Undo starten',
+    },
     targets: 'Ziele',
     kind: {
       apply: 'Plan anwenden',
