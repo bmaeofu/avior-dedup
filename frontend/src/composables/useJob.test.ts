@@ -138,13 +138,24 @@ it('keeps the remembered job when the server is briefly down on page load', asyn
   expect(FakeWebSocket.all).toHaveLength(1)
 })
 
-it('forgets a remembered job the server does not know and shows the form', async () => {
+it('says so when the server no longer knows the remembered job', async () => {
   sessionStorage.setItem(KEY, '1')
   fetchMock.mockResolvedValueOnce(reply({}, 404))
   const job = mountJob()
   await flush()
-  expect(job.state.value).toBe('idle')
+  expect(job.state.value).toBe('failed')
+  expect(job.error.value).toContain('nicht mehr bekannt')
   expect(sessionStorage.getItem(KEY)).toBeNull()
+})
+
+it('reports a cancel request that did not reach the server', async () => {
+  const job = await runningJob()
+  fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'))
+  await job.cancelJob()
+  expect(job.cancelFailed.value).toBe(true)
+  fetchMock.mockResolvedValueOnce(new Response(null, { status: 204 }))
+  await job.cancelJob()
+  expect(job.cancelFailed.value).toBe(false)
 })
 
 it('stops polling after unmount', async () => {

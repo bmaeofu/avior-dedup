@@ -1,6 +1,6 @@
 # Frontend: Bedienfehler beheben und Zweisprachigkeit (DE/EN)
 
-Stand: 2026-12-28. Status: Entwurf, wartet auf Freigabe.
+Stand: 2026-12-28. Status: freigegeben und umgesetzt (Schritte 1 und 2).
 
 ## Ziel
 
@@ -56,6 +56,11 @@ und für jedes Wiederholen aus Laufliste, History oder Laufdetail.
 │                  [Abbrechen]  [Löschen]  │
 └──────────────────────────────────────────┘
 ```
+
+Nachtrag aus der Prüfung: Die Texte für Löschen und Verschieben nennen die
+zugehörigen Dateien (Video, NFO, Bilder, Untertitel), weil Search & Move sie
+mitnimmt. Der Gruppenfilter erscheint nur bei Merge; Collapse verarbeitet immer
+alle Gruppen.
 
 Umsetzung: ein Dialog in `App.vue`, aufgerufen über `useConfirm()`, das ein
 Promise mit ja/nein liefert. Die Regel liegt als reine Funktion an einer Stelle.

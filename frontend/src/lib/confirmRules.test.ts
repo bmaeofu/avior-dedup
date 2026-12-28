@@ -70,4 +70,33 @@ describe('confirmStart', () => {
     settle(false)
     expect(await answer).toBe(false)
   })
+
+  it('never claims a group filter for collapse, which the server ignores', async () => {
+    const { current, settle } = useConfirm()
+    void confirmStart('move_transcoded', 'collapse_apply', { only: 'Tatort' })
+    expect(current.value!.details!.map((d) => d.value)).not.toContain('Tatort')
+    expect(current.value!.text).toContain('alle Gruppen')
+    settle(false)
+  })
+
+  it('names the group filter for merge', () => {
+    const { current, settle } = useConfirm()
+    void confirmStart('move_transcoded', 'merge_apply', { only: 'Tatort' })
+    expect(current.value!.details).toContainEqual({ label: 'Nur Gruppen', value: 'Tatort' })
+    settle(false)
+  })
+
+  it('names the run whose failed moves are retried', () => {
+    const { current, settle } = useConfirm()
+    void confirmStart('move_transcoded', 'reclassify_retry', { retry_run: '2026-12-01_10' })
+    expect(current.value!.details).toContainEqual({ label: 'Fehler von Lauf', value: '2026-12-01_10' })
+    settle(false)
+  })
+
+  it.each(['move', 'delete'])('%s says that associated files such as the video are included', (mode) => {
+    const { current, settle } = useConfirm()
+    void confirmStart('searchmove', mode, { source: '/a' })
+    expect(current.value!.text).toContain('samt zugehöriger Dateien (Video')
+    settle(false)
+  })
 })

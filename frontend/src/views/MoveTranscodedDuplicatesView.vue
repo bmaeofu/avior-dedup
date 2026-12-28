@@ -18,7 +18,7 @@ const {
   loadSingleMovieGroups,
 } = useMoveTranscoded()
 
-const only = ref('')
+const only = ref<string | null>('')
 const mergeReport = ref<MoveTranscodedReport | null>(null)
 const collapseReport = ref<MoveTranscodedReport | null>(null)
 const singleMovieReport = ref<MoveTranscodedReport | null>(null)
@@ -106,10 +106,9 @@ async function applySingleMovieDirs() {
 }
 
 async function run(kind: MoveTranscodedKind, label: string) {
-  // the only-filter narrows BOTH merge and collapse actions
-  const filtered = (kind.startsWith('merge') || kind.startsWith('collapse'))
-    && only.value.trim()
-  const payload = filtered ? { only: only.value.trim() } : undefined
+  // the server applies the filter to merge runs only; the clear button sets null
+  const filter = kind.startsWith('merge') ? (only.value ?? '').trim() : ''
+  const payload = filter ? { only: filter } : undefined
   if (!(await confirmStart('move_transcoded', kind, payload))) return
   busy.value = true
   error.value = null
@@ -150,8 +149,8 @@ onMounted(() => {
 
       <v-text-field
         v-model="only"
-        label="Nur diese Gruppe(n) — kommagetrennt (optional)"
-        hint="Empfehlung: erst eine Gruppe testen, dann den Rest"
+        label="Merge: nur diese Gruppe(n) — kommagetrennt (optional)"
+        hint="Empfehlung: erst eine Gruppe testen, dann den Rest. Collapse verarbeitet immer alle Gruppen."
         persistent-hint
         density="compact"
         clearable

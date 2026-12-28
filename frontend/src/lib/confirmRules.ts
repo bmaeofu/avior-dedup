@@ -60,7 +60,7 @@ function wording(module: HistoryModule, mode: string): Omit<ConfirmOptions, 'det
   }
   return {
     title: t('confirm.run.title'),
-    text: t('confirm.run.text'),
+    text: mode === 'collapse_apply' ? t('confirm.run.textCollapse') : t('confirm.run.text'),
     confirmLabel: t('confirm.run.label'),
   }
 }
@@ -90,7 +90,9 @@ export async function confirmStart(
     { label: t('confirm.action'), value: module === 'move_transcoded' ? actionName(mode) : '' },
     { label: t('confirm.source'), value: text('source', 'source_dir') },
     { label: t('confirm.target'), value: mode === 'delete' ? '' : text('target', 'dest') },
-    { label: t('confirm.only'), value: text('only') },
+    // the server filters merge runs only; older collapse runs may still store it
+    { label: t('confirm.only'), value: mode.startsWith('merge') ? text('only') : '' },
+    { label: t('confirm.retryRun'), value: text('retry_run') },
     { label: t('confirm.undoFile'), value: text('undo_file') },
     { label: t('confirm.options'), value: flags.filter(isRemovingFlag).join(' ') },
   ].filter((detail) => detail.value)

@@ -34,6 +34,7 @@ const de = {
     action: 'Aktion',
     only: 'Nur Gruppen',
     undoFile: 'Undo-Datei',
+    retryRun: 'Fehler von Lauf',
     options: 'Optionen',
     remove: {
       title: 'Daten entfernen?',
@@ -42,13 +43,13 @@ const de = {
     },
     delete: {
       title: 'Dateien löschen?',
-      text: 'Alle Treffer werden gelöscht.',
+      text: 'Alle Treffer werden samt zugehöriger Dateien (Video, NFO, Bilder, Untertitel) endgültig gelöscht.',
       label: 'Löschen',
     },
     move: {
       title: 'Dateien verschieben?',
       textDedup: 'Gefundene Duplikate werden in das Zielverzeichnis verschoben.',
-      textSearch: 'Alle Treffer werden in das Zielverzeichnis verschoben.',
+      textSearch: 'Alle Treffer werden samt zugehöriger Dateien (Video, NFO, Bilder, Untertitel) in das Zielverzeichnis verschoben.',
       label: 'Verschieben',
     },
     undo: {
@@ -59,6 +60,7 @@ const de = {
     run: {
       title: 'Aktion ausführen?',
       text: 'Dieser Lauf verändert Dateien oder Verzeichnisse.',
+      textCollapse: 'Episoden-Ordner werden für alle Gruppen aufgelöst. Der Gruppenfilter gilt nur für Merge.',
       label: 'Ausführen',
     },
     discard: {
@@ -79,6 +81,7 @@ const de = {
     },
   },
   job: {
+    cancelFailed: 'Der Abbruch hat den Server nicht erreicht. Der Job läuft möglicherweise weiter.',
     reconnecting: 'Verbindung unterbrochen, wird wiederhergestellt …',
     unknown: 'Der Job ist auf dem Server nicht mehr bekannt. Das Ergebnis steht ggf. unter „Läufe“.',
   },

@@ -15,6 +15,7 @@ export function useJob() {
   const error = ref<string | null>(null)
   /** The job is assumed to be running, but its progress stream is down. */
   const reconnecting = ref(false)
+  const cancelFailed = ref(false)
 
   let ws: WebSocket | null = null
   let retryTimer: number | null = null
@@ -38,6 +39,7 @@ export function useJob() {
     if (retryTimer !== null) window.clearTimeout(retryTimer)
     retryTimer = null
     reconnecting.value = false
+    cancelFailed.value = false
     closeWebSocket()
   }
 
@@ -83,7 +85,7 @@ export function useJob() {
     reconnecting.value = true
     retryTimer = window.setTimeout(() => {
       retryTimer = null
-      void syncWithServer(id, false)
+      void syncWithServer(id)
     }, WS_RECONNECT_DELAY_MS)
   }
 
@@ -92,7 +94,7 @@ export function useJob() {
    * The HTTP answer decides: an unknown job is rejected before the WebSocket
    * handshake, so its close code never reaches the browser.
    */
-  async function syncWithServer(id: string, onPageLoad: boolean) {
+  async function syncWithServer(id: string) {
     const current = generation
     let status: JobStatus
     try {
@@ -101,9 +103,8 @@ export function useJob() {
       if (res.status === 404) {
         disconnect()
         sessionStorage.removeItem(STORAGE_KEY)
-        // a job remembered from an earlier visit is simply over: show the form
-        state.value = onPageLoad ? 'idle' : 'failed'
-        error.value = onPageLoad ? null : i18n.global.t('job.unknown')
+        state.value = 'failed'
+        error.value = i18n.global.t('job.unknown')
         return
       }
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
@@ -124,7 +125,7 @@ export function useJob() {
     const savedId = sessionStorage.getItem(STORAGE_KEY)
     if (savedId) {
       jobId.value = savedId
-      void syncWithServer(savedId, true)
+      void syncWithServer(savedId)
     }
   })
 
@@ -160,9 +161,10 @@ export function useJob() {
   async function cancelJob() {
     if (!jobId.value) return
     try {
-      await fetch(`/api/jobs/${jobId.value}`, { method: 'DELETE' })
+      const res = await fetch(`/api/jobs/${jobId.value}`, { method: 'DELETE' })
+      cancelFailed.value = !res.ok && isRunning.value
     } catch {
-      // best effort
+      cancelFailed.value = isRunning.value
     }
   }
 
@@ -179,7 +181,7 @@ export function useJob() {
   onUnmounted(disconnect)
 
   return {
-    jobId, state, progress, result, error, isRunning, reconnecting,
+    jobId, state, progress, result, error, isRunning, reconnecting, cancelFailed,
     startJob, cancelJob, reset,
   }
 }

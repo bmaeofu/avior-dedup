@@ -6,7 +6,7 @@ import JobForm from '../components/JobForm.vue'
 import ProgressPanel from '../components/ProgressPanel.vue'
 import ResultsPanel from '../components/ResultsPanel.vue'
 
-const { state, progress, result, error, isRunning, reconnecting, startJob, cancelJob, reset } = useJob()
+const { state, progress, result, error, isRunning, reconnecting, cancelFailed, startJob, cancelJob, reset } = useJob()
 
 async function handleStart(request: JobRequest) {
   if (!(await confirmStart('dedup', request.mode, request))) return
@@ -26,6 +26,7 @@ async function handleStart(request: JobRequest) {
       :progress="progress"
       :state="state"
       :reconnecting="reconnecting"
+      :cancel-failed="cancelFailed"
       @cancel="cancelJob"
     />
 

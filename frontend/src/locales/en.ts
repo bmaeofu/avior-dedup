@@ -33,6 +33,7 @@ const en: Messages = {
     action: 'Action',
     only: 'Only groups',
     undoFile: 'Undo file',
+    retryRun: 'Failures of run',
     options: 'Options',
     remove: {
       title: 'Remove data?',
@@ -41,13 +42,13 @@ const en: Messages = {
     },
     delete: {
       title: 'Delete files?',
-      text: 'All matches will be deleted.',
+      text: 'All matches will be permanently deleted, including associated files (video, NFO, images, subtitles).',
       label: 'Delete',
     },
     move: {
       title: 'Move files?',
       textDedup: 'Duplicates found will be moved to the target directory.',
-      textSearch: 'All matches will be moved to the target directory.',
+      textSearch: 'All matches will be moved to the target directory, including associated files (video, NFO, images, subtitles).',
       label: 'Move',
     },
     undo: {
@@ -58,6 +59,7 @@ const en: Messages = {
     run: {
       title: 'Run this action?',
       text: 'This run changes files or directories.',
+      textCollapse: 'Episode folders of all groups will be collapsed. The group filter applies to merge only.',
       label: 'Run',
     },
     discard: {
@@ -78,6 +80,7 @@ const en: Messages = {
     },
   },
   job: {
+    cancelFailed: 'The cancel request did not reach the server. The job may still be running.',
     reconnecting: 'Connection lost, reconnecting …',
     unknown: 'The server no longer knows this job. Its result may be listed under “Runs”.',
   },

@@ -7,6 +7,7 @@ const props = defineProps<{
   progress: ProgressSnapshot | null
   state: string
   reconnecting: boolean
+  cancelFailed: boolean
 }>()
 
 const { t } = useI18n()
@@ -108,6 +109,9 @@ const probeLabel = computed(() => {
     <v-card-text>
       <v-alert v-if="reconnecting" type="warning" variant="tonal" density="compact" class="mb-4">
         {{ t('job.reconnecting') }}
+      </v-alert>
+      <v-alert v-if="cancelFailed" type="error" variant="tonal" density="compact" class="mb-4">
+        {{ t('job.cancelFailed') }}
       </v-alert>
 
       <v-progress-linear
