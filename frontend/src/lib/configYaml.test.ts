@@ -53,3 +53,24 @@ it('still writes the right values when the file uses anchors', () => {
   const after = { a: ['y'], b: ['x'] }
   expect(parse(applyConfigChanges('a: &l [x]\nb: *l\n', { a: ['x'], b: ['x'] }, after))).toEqual(after)
 })
+
+it('writes words the YAML 1.1 parser of the server would read as something else', () => {
+  const words = ['no', 'on', 'Yes', '12:30', '1_000', '0123', 'null', '~', '2026-12-28']
+  const after = { a: words, b: { No: 'off', krimi: 'x' } }
+  const result = applyConfigChanges('a: ["x"]\nb:\n  krimi: x\n', { a: ['x'], b: { krimi: 'x' } }, after)
+  expect(parse(result, { version: '1.1' })).toEqual(after)
+  expect(result).toContain('\n  krimi: ')
+})
+
+it('keeps comments in a file with YAML 1.1 values', () => {
+  expect(applyConfigChanges('# c\na: yes\nb: 1\n', { a: true, b: 1 }, { a: true, b: 2 })).toBe('# c\na: yes\nb: 2\n')
+})
+
+it('adds one line for one new entry in a long list', () => {
+  const after = data()
+  after.title_genre_rules.dok.push('neu')
+  const before = text.split('\n')
+  const lines = applyConfigChanges(text, data(), after).split('\n')
+  expect(lines).toHaveLength(before.length + 1)
+  expect(lines).toContain('  - "neu"')
+})

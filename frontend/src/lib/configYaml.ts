@@ -1,18 +1,32 @@
 import {
-  isCollection, isMap, isScalar, isSeq, parse, parseDocument, stringify, visit, type Node, type Pair,
+  isCollection, isMap, isScalar, isSeq, parse, parseDocument, Scalar, stringify, visit, type Node, type Pair,
 } from 'yaml'
 
 type Config = Record<string, unknown>
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 
-/** Write lists in the notation (`[a, b]` or one per line) the file used before. */
+// The server reads YAML 1.1, where a bare `no` or `12:30` is not a text.
+const QUOTED = { lineWidth: 0, defaultStringType: 'QUOTE_DOUBLE' } as const
+const read = (yaml: string): Config => parse(yaml, { version: '1.1' })
+
+/** Write keys and lists in the notation (`[a, b]` or one per line) the file used before. */
 function copyStyle(from: unknown, to: unknown) {
   if (!isCollection(from) || !isCollection(to)) return
   to.flow = from.flow
   if (isMap(from) && isMap(to)) {
-    for (const pair of to.items) copyStyle(from.get(pair.key, true), pair.value)
+    for (const pair of to.items) {
+      const old = from.items.find((entry) => isScalar(entry.key) && isScalar(pair.key)
+        && String(entry.key.value) === String(pair.key.value))
+      if (!old) continue
+      if (isScalar(old.key) && isScalar(pair.key)) pair.key.type = old.key.type
+      copyStyle(old.value, pair.value)
+    }
   } else if (isSeq(from) && isSeq(to)) {
-    to.items.forEach((item, i) => copyStyle(from.items[i], item))
+    const styles = new Map(from.items.map((item) => [isScalar(item) ? item.value : item, item]))
+    for (const item of to.items) {
+      const old = isScalar(item) ? styles.get(item.value) : undefined
+      if (isScalar(item) && isScalar(old)) item.type = old.type
+    }
   }
 }
 
@@ -25,7 +39,7 @@ export function applyConfigChanges(yaml: string, before: Config, after: Config):
   const keys = [...new Set([...Object.keys(before), ...Object.keys(after)])]
   const changed = keys.filter((key) => !same(before[key], after[key]))
   if (changed.length === 0) return yaml
-  const plain = () => stringify(after, { lineWidth: 0 })
+  const plain = () => stringify(after, QUOTED)
 
   const doc = parseDocument(yaml)
   let anchors = false
@@ -33,14 +47,18 @@ export function applyConfigChanges(yaml: string, before: Config, after: Config):
   // a replaced anchor would change every place that refers to it
   if (!isMap(doc.contents) || anchors) return plain()
 
+  // lists below a key start at its own column or further in
+  const indentSeq = !/^( *)[^\s#-][^\n]*:[ \t]*\n\1- /m.test(yaml)
   const render = (key: string, old?: unknown) => {
     const part = parseDocument('{}')
     const value = part.createNode(after[key]) as Node
     copyStyle(old, value)
     part.contents = part.createNode({}) as never
     ;(part.contents as unknown as { flow: boolean }).flow = false
-    part.set(key, value)
-    return part.toString({ lineWidth: 0, flowCollectionPadding: false }).trimEnd()
+    const name = new Scalar(key)
+    name.type = 'PLAIN'
+    part.set(name, value)
+    return part.toString({ ...QUOTED, indentSeq, flowCollectionPadding: false }).trimEnd()
   }
 
   let text = yaml
@@ -65,7 +83,8 @@ export function applyConfigChanges(yaml: string, before: Config, after: Config):
 
   // the values matter more than the comments
   try {
-    return same(parse(text), JSON.parse(JSON.stringify(sortLike(after, parse(text))))) ? text : plain()
+    const result = read(text)
+    return same(result, sortLike(after, result)) ? text : plain()
   } catch {
     return plain()
   }
