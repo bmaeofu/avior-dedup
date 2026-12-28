@@ -4,9 +4,10 @@ import { useI18n } from 'vue-i18n'
 /**
  * Directories a run skips. They belong to every run, so a form waits for them
  * and says when they cannot be read. All of them are selected at first:
- * entries that do not exist are harmless.
+ * entries that do not exist are harmless. `consequence` says what a run does
+ * without the list.
  */
-export function useIgnoredDirs(fetchDirs: () => Promise<unknown>) {
+export function useIgnoredDirs(fetchDirs: () => Promise<unknown>, consequence = 'form.nothingIgnored') {
   const { t } = useI18n()
   const available = ref<string[]>([])
   const selected = ref<string[]>([])
@@ -21,10 +22,11 @@ export function useIgnoredDirs(fetchDirs: () => Promise<unknown>) {
       const dirs = (await fetchDirs()) ?? []
       if (!Array.isArray(dirs)) throw new Error(t('common.badAnswer'))
       available.value = dirs
-      selected.value = [...dirs]
+      // entries typed in while the list was missing stay
+      selected.value = [...new Set([...dirs, ...selected.value])]
     } catch (e) {
       error.value = t('common.loadFailed', { reason: e instanceof Error ? e.message : String(e) })
-        + ' ' + t('form.nothingIgnored')
+        + ' ' + t(consequence)
     } finally {
       loading.value = false
     }

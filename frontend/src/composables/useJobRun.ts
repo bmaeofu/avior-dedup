@@ -130,6 +130,8 @@ export function useJobRun<R>(module: 'dedup' | 'searchmove', runId: Readonly<Ref
           reconnecting.value = false
         } else if (!run.value) {
           error.value = e instanceof Error ? e.message : String(e)
+          // a restarting server or proxy; the page has no other way to recover
+          if (!(e instanceof ApiError) || e.status >= 500) syncLater()
         } else if (!ended) {
           // the server is unreachable, which says nothing about the run
           interrupted()
@@ -139,6 +141,7 @@ export function useJobRun<R>(module: 'dedup' | 'searchmove', runId: Readonly<Ref
         return
       }
       if (!active) return
+      error.value = null
       if (entry.run.module !== module) {
         notFound.value = true
         return

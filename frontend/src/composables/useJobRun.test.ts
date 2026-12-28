@@ -198,3 +198,28 @@ it('cancels the job of the run', async () => {
   api.answers['DELETE /api/searchmove/jobs/j4'] = 500
   await expect(job.cancel()).rejects.toThrow('HTTP 500')
 })
+
+it.each([502, 'offline'])('keeps trying when the first request fails (%s)', async (failure) => {
+  const api = mockFetch({
+    ...working,
+    [RUN(4)]: failure === 'offline' ? () => { throw new TypeError('Failed to fetch') } : failure,
+  })
+  const { job } = await follow(4)
+  expect(job.error.value).toBeTruthy()
+  await second()
+  expect(job.error.value).toBeTruthy()
+  api.answers[RUN(4)] = working[RUN(4)]
+  await second()
+  expect(job.error.value).toBeNull()
+  expect(job.run.value?.status).toBe('running')
+  expect(sockets).toHaveLength(1)
+})
+
+it('does not repeat a first request the server rejected', async () => {
+  const api = mockFetch({ [RUN(4)]: 403 })
+  const { job } = await follow(4)
+  await second()
+  await second()
+  expect(job.error.value).toBeTruthy()
+  expect(api.sent('GET')).toHaveLength(1)
+})

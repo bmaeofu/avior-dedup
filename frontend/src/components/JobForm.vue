@@ -18,7 +18,7 @@ const loadConfig = async <T>(name: string) => readJson<T>(await fetch(`/api/conf
 const {
   available: ignoredDirs, selected: selectedIgnored,
   loading: ignoredLoading, error: ignoredError, load: loadIgnored,
-} = useIgnoredDirs(() => loadConfig('ignored_dirs'))
+} = useIgnoredDirs(() => loadConfig('ignored_dirs'), 'dedup.configuredIgnored')
 
 const sourceSuggestions = ref<string[]>([])
 const targetSuggestions = ref<string[]>([])
@@ -71,9 +71,10 @@ watch(() => form.remove_episode_nos, (enabled) => {
 const dupTypes = computed(() => (['case', 'exact', 'semantic', 'both', 'all'] as const)
   .map((value) => ({ value, title: t(`dedup.duptype.${value}`) })))
 const NUMBER_FIELDS = ['max_errors_when_mc', 'max_duration_diff_longer', 'max_duration_diff_shorter'] as const
-const MATCH_OPTIONS = ['remove_episode_nos', 'remove_spaces', 'remove_non_episode_parens', 'replace_underscores',
-  'require_identical_nfo_year', 'require_identical_txt_year', 'require_videoduration_match'] as const
-const OPTION_HINTS: Partial<Record<typeof MATCH_OPTIONS[number], string>> = {
+// the server uses these only to compare names semantically, the conditions always
+const SEMANTIC_OPTIONS = ['remove_episode_nos', 'remove_spaces', 'remove_non_episode_parens', 'replace_underscores'] as const
+const CONDITIONS = ['require_identical_nfo_year', 'require_identical_txt_year', 'require_videoduration_match'] as const
+const OPTION_HINTS: Partial<Record<typeof CONDITIONS[number], string>> = {
   require_identical_nfo_year: 'dedup.hint.require_identical_nfo_year',
   require_identical_txt_year: 'dedup.hint.require_identical_txt_year',
 }
@@ -146,7 +147,7 @@ async function start() {
             v-model="selectedIgnored"
             :items="ignoredDirs"
             :label="t('dedup.field.ignored_directories')"
-            :hint="t('form.ignoredHint')"
+            :hint="t('dedup.hint.ignored_directories')"
             persistent-hint
             multiple
             chips
@@ -249,14 +250,15 @@ async function start() {
       />
 
       <h3 class="section">{{ t('dedup.section.semantic') }}</h3>
+      <p class="text-body-2 text-medium-emphasis mb-2">
+        {{ t('dedup.hint.semanticOnly', { semantic: t('dedup.duptype.semantic'), all: t('dedup.duptype.all') }) }}
+      </p>
       <v-row dense>
-        <v-col v-for="key in MATCH_OPTIONS" :key="key" cols="12" md="6">
+        <v-col v-for="key in SEMANTIC_OPTIONS" :key="key" cols="12" md="6">
           <v-checkbox
             v-model="form[key]"
             :label="t(`dedup.field.${key}`)"
-            :hint="OPTION_HINTS[key] ? t(OPTION_HINTS[key]) : undefined"
-            persistent-hint
-            hide-details="auto"
+            hide-details
           />
         </v-col>
         <v-col cols="12" md="6">
@@ -284,6 +286,19 @@ async function start() {
             clearable
             hide-details="auto"
             autocomplete="off"
+          />
+        </v-col>
+      </v-row>
+
+      <h3 class="section">{{ t('dedup.section.conditions') }}</h3>
+      <v-row dense>
+        <v-col v-for="key in CONDITIONS" :key="key" cols="12" md="6">
+          <v-checkbox
+            v-model="form[key]"
+            :label="t(`dedup.field.${key}`)"
+            :hint="OPTION_HINTS[key] ? t(OPTION_HINTS[key]) : undefined"
+            persistent-hint
+            hide-details="auto"
           />
         </v-col>
       </v-row>

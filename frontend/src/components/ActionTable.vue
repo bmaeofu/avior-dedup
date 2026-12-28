@@ -13,7 +13,7 @@ function look(action: string): { icon: string; color: string } {
   if (action.startsWith('KEEP')) return { icon: 'mdi-check-circle', color: 'success' }
   if (action.startsWith('DUPLICATE_WITH_ERRORS')) return { icon: 'mdi-alert-circle', color: 'error' }
   if (action.startsWith('DUPLICATE')) return { icon: 'mdi-content-copy', color: 'warning' }
-  if (action.startsWith('error')) return { icon: 'mdi-alert-circle', color: 'error' }
+  if (action.startsWith('error') || action === 'ERROR_MOVE') return { icon: 'mdi-alert-circle', color: 'error' }
   return ({
     NO_VIDEO: { icon: 'mdi-video-off', color: '' },
     SKIP_EXISTS: { icon: 'mdi-skip-next-circle', color: '' },

@@ -207,7 +207,6 @@ it('dedup waits for the ignored directories and says when they cannot be read', 
   answer(500)
   await flushPromises()
   expect(wrapper.text()).toContain('Laden fehlgeschlagen: HTTP 500')
-  expect(wrapper.text()).toContain('Ein Lauf würde kein Verzeichnis überspringen.')
   api.answers['GET /api/config/ignored_dirs'] = ['x', 'y']
   await press(/^Erneut laden$/)
   await press(START)
@@ -402,4 +401,48 @@ it('search points to a run that is still working and offers both folder pickers'
   await show(SearchMoveView)
   expect(wrapper.find('a[href="/searchmove/runs/12"]').exists()).toBe(true)
   expect(wrapper.findAll('button[aria-label="Ordner auswählen"]')).toHaveLength(2)
+})
+
+// --- what the forms say about the server ---
+
+it('dedup does not claim that configured directories would be searched', async () => {
+  const api = mockFetch({ ...DEDUP, 'GET /api/config/ignored_dirs': 500 })
+  await show(JobView)
+  expect(wrapper.text()).toContain('Die Verzeichnisse aus den Einstellungen überspringt der Lauf trotzdem.')
+  expect(wrapper.text()).not.toContain('Ein Lauf würde kein Verzeichnis überspringen.')
+  expect(wrapper.text()).toContain('Verzeichnisse aus den Einstellungen werden immer übersprungen')
+  expect(api.sent('POST')).toEqual([])
+})
+
+it('dedup says which options need the semantic search', async () => {
+  mockFetch({ ...DEDUP })
+  await show(JobView)
+  expect(wrapper.text()).toContain('Diese Optionen wirken nur bei „Semantisch“ und „Alle')
+})
+
+it('search asks for an expression after a template without one', async () => {
+  const api = mockFetch({
+    ...SEARCH, 'GET /api/config/searchmove_templates': [{ ...TEMPLATE, search_expressions: [] }],
+  })
+  await show(SearchMoveView)
+  await fillSearch()
+  await field(/^Vorlage$/).trigger('mousedown')
+  await chooseFromMenu('T1')
+  await press(SEARCH_START)
+  expect(api.sent('POST')).toEqual([])
+  expect(wrapper.text()).toContain('Bitte mindestens einen Suchausdruck angeben.')
+})
+
+it('search keeps directories typed in before the list could be loaded', async () => {
+  const api = mockFetch({ ...SEARCH, 'GET /api/config/searchmove_ignored_dirs': 500 })
+  await show(SearchMoveView)
+  await fillSearch()
+  const ignored = field(/^Ignorierte Verzeichnisse$/)
+  await ignored.setValue('schutz')
+  await ignored.trigger('keydown', { key: 'Enter' })
+  api.answers['GET /api/config/searchmove_ignored_dirs'] = ['x']
+  await press(/^Erneut laden$/)
+  await press(SEARCH_START)
+  const body = api.sent('POST')[0].body as { ignored_directories: string[] }
+  expect([...body.ignored_directories].sort()).toEqual(['schutz', 'x'])
 })

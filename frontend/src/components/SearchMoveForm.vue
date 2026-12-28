@@ -86,7 +86,7 @@ function applyTemplate(name: string | null) {
   const template = templates.value.find((entry) => entry.name === name)
   if (!template) return
   extensions.value = [...template.extensions]
-  list.value = [...template.search_expressions]
+  list.value = template.search_expressions.length > 0 ? [...template.search_expressions] : ['']
   asText.value = false
 }
 

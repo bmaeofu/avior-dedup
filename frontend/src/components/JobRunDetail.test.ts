@@ -113,10 +113,10 @@ it('shows matches of a search run while the server has them', async () => {
   expect(wrapper.text()).not.toContain('nur noch')
 })
 
-it('says that matches are only in the log after a restart', async () => {
+it('says where the matches are after a restart', async () => {
   mockFetch({ [RUN]: { run: searchRun(), job_id: null } })
   await show('searchmove')
-  expect(wrapper.text()).toContain('Die einzelnen Treffer stehen nur noch in der Log-Datei.')
+  expect(wrapper.text()).toContain('Die einzelnen Treffer stehen nur noch in der Trefferliste (results….txt) im Ziel.')
 })
 
 it('says when nothing was found', async () => {

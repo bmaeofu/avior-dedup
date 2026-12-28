@@ -158,7 +158,7 @@ const de = {
     nothingIgnored: 'Ein Lauf würde kein Verzeichnis überspringen.',
     stillRunning: 'Lauf {id} arbeitet noch.',
     showRun: 'Lauf anzeigen',
-    stillRunningHint: 'Ein weiterer Lauf arbeitet gleichzeitig. Beide sollten nicht dieselben Ordner betreffen.',
+    stillRunningHint: 'Ein weiterer Lauf würde gleichzeitig arbeiten. Beide sollten nicht dieselben Ordner betreffen.',
     source: 'Quelle',
     sourceDir: 'Quellverzeichnis',
     sourceMissing: 'Bitte ein Quellverzeichnis angeben.',
@@ -240,6 +240,7 @@ const de = {
     DUPLICATE_WITH_LONGER_DURATION: 'Duplikat (längere Laufzeit)',
     DUPLICATE_WITH_SHORTER_DURATION: 'Duplikat (kürzere Laufzeit)',
     NO_VIDEO: 'Kein Video gefunden',
+    ERROR_MOVE: 'Verschieben fehlgeschlagen',
     SKIP_EXISTS: 'Übersprungen (schon vorhanden)',
     moved: 'Verschoben',
     copied: 'Kopiert',
@@ -248,6 +249,7 @@ const de = {
     test_run: 'Gefunden, nicht verändert',
   },
   dedup: {
+    configuredIgnored: 'Die Verzeichnisse aus den Einstellungen überspringt der Lauf trotzdem.',
     settings: {
       ignoredFiles: 'Ignorierte Dateien',
       episodes: 'Episoden',
@@ -261,8 +263,11 @@ const de = {
       errors: 'Fehler und Laufzeit',
       priorities: 'Welche Aufnahme bleibt?',
       semantic: 'Vergleich der Namen',
+      conditions: 'Zusätzliche Bedingungen',
     },
     hint: {
+      ignored_directories: 'Verzeichnisse aus den Einstellungen werden immer übersprungen, auch wenn sie hier entfernt werden. Weitere Ordnernamen und ganze Pfade gelten nur für diesen Lauf.',
+      semanticOnly: 'Diese Optionen wirken nur bei „{semantic}“ und „{all}“.',
       max_errors_when_mc: 'So viele Aufnahmefehler darf eine Mehrkanal-Aufnahme haben und trotzdem als gut gelten.',
       max_duration_diff_longer: 'So viel darf das Video länger sein als die geplante Aufnahme.',
       max_duration_diff_shorter: 'So viel darf das Video kürzer sein als die geplante Aufnahme.',
@@ -378,7 +383,7 @@ const de = {
       file: 'Datei',
       expression: 'Ausdruck',
       found: 'Gefunden',
-      onlyInLog: 'Die einzelnen Treffer stehen nur noch in der Log-Datei.',
+      onlyInLog: 'Die einzelnen Treffer stehen nur noch in der Trefferliste (results….txt) im Ziel.',
     },
     field: {
       ignored_directories: 'Ignorierte Verzeichnisse',
