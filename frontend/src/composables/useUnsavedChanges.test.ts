@@ -55,3 +55,28 @@ it('lets the browser warn only while there are changes', async () => {
   ;({ wrapper } = await mountApp(page(false)))
   expect(closing()).toBe(false)
 })
+
+it('asks once per attempt when two parts of a page have changes', async () => {
+  const app = await mountApp({
+    setup() {
+      useUnsavedChanges(ref(true))
+      useUnsavedChanges(ref(true))
+      return () => null
+    },
+  })
+  wrapper = app.wrapper
+  const declined = app.router.push('/other')
+  await flushPromises()
+  settle(false)
+  await declined
+  expect(app.router.currentRoute.value.path).toBe('/test')
+
+  const accepted = app.router.push('/other')
+  await flushPromises()
+  expect(current.value).not.toBeNull()
+  settle(true)
+  await flushPromises()
+  expect(current.value).toBeNull()
+  await accepted
+  expect(app.router.currentRoute.value.path).toBe('/other')
+})

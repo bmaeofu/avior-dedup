@@ -1,31 +1,45 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const props = defineProps<{
   modelValue: string[]
   label?: string
 }>()
 
+const { t } = useI18n()
+
+// config keys with a readable name; other labels are shown as they are
 const labelMap: Record<string, string> = {
-  series_keep_episode_nos: 'Series: Keep Episode Numbers',
-  episode_keep_keywords: 'Episode Keep Keywords',
-  episode_keep_keywords_years: 'Episode Keep Keywords (Years)',
-  source_paths: 'Source Paths',
-  target_paths: 'Target Paths',
+  series_keep_episode_nos: 'list.label.seriesKeepEpisodeNos',
+  episode_keep_keywords: 'list.label.episodeKeepKeywords',
+  episode_keep_keywords_years: 'list.label.episodeKeepKeywordsYears',
+  source_paths: 'list.label.sourcePaths',
+  target_paths: 'list.label.targetPaths',
+  dest_paths: 'list.label.targetPaths',
 }
 
 const displayLabel = computed(() => {
   if (!props.label) return ''
-  return labelMap[props.label] ?? props.label.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  if (props.label in labelMap) return t(labelMap[props.label])
+  return props.label.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
 })
 
 const emit = defineEmits<{
   'update:modelValue': [value: string[]]
+  /** Whether a field holds text that is not part of the list yet. */
+  'update:pending': [value: boolean]
 }>()
 
 const newItem = ref('')
 const editingIndex = ref<number | null>(null)
 const editValue = ref('')
+
+const pending = computed(() =>
+  newItem.value.trim() !== ''
+  || (editingIndex.value !== null && editValue.value.trim() !== props.modelValue[editingIndex.value]))
+watch(pending, (value) => emit('update:pending', value))
+onBeforeUnmount(() => { if (pending.value) emit('update:pending', false) })
 
 function addItem() {
   const val = newItem.value.trim()
@@ -33,6 +47,15 @@ function addItem() {
     emit('update:modelValue', [...props.modelValue, val])
   }
   newItem.value = ''
+}
+
+/** Several lines at once become several entries; a single line pastes as usual. */
+function onPaste(event: ClipboardEvent) {
+  const lines = (event.clipboardData?.getData('text') ?? '')
+    .split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
+  if (lines.length < 2) return
+  event.preventDefault()
+  emit('update:modelValue', [...new Set([...props.modelValue, ...lines])])
 }
 
 function removeItem(index: number) {
@@ -97,36 +120,40 @@ function commitEdit() {
             icon="mdi-pencil"
             size="x-small"
             variant="text"
-            :aria-label="`Eintrag ${item} bearbeiten`"
+            :aria-label="t('list.edit', { item })"
             @click="startEdit(i)"
           />
           <v-btn
             icon="mdi-close"
             size="x-small"
             variant="text"
-            :aria-label="`Eintrag ${item} entfernen`"
+            :aria-label="t('list.remove', { item })"
             @click="removeItem(i)"
           />
         </template>
       </v-list-item>
       <v-list-item v-if="modelValue.length === 0">
-        <v-list-item-title class="text-body-2 text-disabled">No items</v-list-item-title>
+        <v-list-item-title class="text-body-2 text-disabled">{{ t('list.empty') }}</v-list-item-title>
       </v-list-item>
     </v-list>
     <v-divider />
     <div class="pa-3">
       <v-text-field
         v-model="newItem"
-        placeholder="Type and press Enter to add"
+        :placeholder="t('list.placeholder')"
+        :aria-label="t('list.placeholder')"
         hide-details
         @keydown.enter.prevent="addItem"
+        @keydown.esc.prevent="newItem = ''"
+        @blur="addItem"
+        @paste="onPaste"
       >
         <template #append-inner>
           <v-btn
             icon="mdi-plus"
             size="small"
             variant="text"
-            aria-label="Eintrag hinzufügen"
+            :aria-label="t('list.add')"
             @click="addItem"
           />
         </template>

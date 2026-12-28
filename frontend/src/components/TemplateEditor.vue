@@ -23,8 +23,11 @@ onMounted(async () => {
 // an empty file is read as null
 const stored = computed(() => (data.value ?? []) as Template[])
 
-const dirty = computed(() =>
-  loaded.value && JSON.stringify(templates.value) !== JSON.stringify(stored.value))
+// list editors holding text that is not part of their list yet, by template
+const pending = ref<Record<number, boolean>>({})
+const dirty = computed(() => loaded.value && (
+  Object.values(pending.value).some(Boolean)
+  || JSON.stringify(templates.value) !== JSON.stringify(stored.value)))
 useUnsavedChanges(dirty)
 
 /** (Re)start editing from the stored templates. */
@@ -103,6 +106,7 @@ function handleSave() {
 
           <ListEditor
             v-model="tmpl.search_expressions"
+            @update:pending="pending[i] = $event"
             label="Search expressions"
           />
           <div class="text-caption text-medium-emphasis mt-2">

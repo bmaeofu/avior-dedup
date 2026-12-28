@@ -179,3 +179,22 @@ it('does not pull the user back after the page was left', async () => {
   await new Promise((resolve) => setTimeout(resolve, 20))
   expect(router.currentRoute.value.path).toBe('/other')
 })
+
+it.each([
+  ['exit code 1', 'Der Lauf ist fehlgeschlagen: Exit-Code 1'],
+  ['boom', 'Der Lauf ist fehlgeschlagen: boom'],
+])('names why a run failed, also after a reload (%s)', async (error, text) => {
+  mockFetch({ [RUN(4)]: { run: { ...run(4, 'failed'), summary: { error } }, lines: [] } })
+  await show(4)
+  expect(wrapper.text()).toContain(text)
+})
+
+it('names the reason of a run that fails while it is watched', async () => {
+  const api = mockFetch({ [RUN(4)]: { run: run(4, 'running'), lines: [] } })
+  await show(4)
+  api.answers[RUN(4)] = 500
+  sockets[0].open()
+  sockets[0].send({ type: 'status', state: 'failed', error: 'exit code 2' })
+  await flushPromises()
+  expect(wrapper.text()).toContain('Der Lauf ist fehlgeschlagen: Exit-Code 2')
+})

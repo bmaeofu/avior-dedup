@@ -3,6 +3,8 @@
 // One implementation of error extraction, JSON reading and run streaming so
 // the modules cannot drift apart (they were three identical copies).
 
+import { i18n } from '../i18n'
+
 export function errorMessage(data: unknown, status: number): string {
   if (data && typeof data === 'object') {
     if ('detail' in data && typeof data.detail === 'string') return data.detail
@@ -76,7 +78,7 @@ export function streamRun(
   ws.onclose = (event) => {
     detach()
     if (event.code === 4004) {
-      onStatus('failed', 'Lauf nicht gefunden.')
+      onStatus('failed', i18n.global.t('run.notFound'))
     } else {
       onDisconnect()
     }

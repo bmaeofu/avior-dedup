@@ -128,3 +128,15 @@ it('config lists save an added entry', async () => {
   expect(api.sent('PUT')[0].body).toEqual({ content: ['a', 'b'] })
   expect(disabled('Speichern')).toBe(true)
 })
+
+it('saves a list entry that is still being typed', async () => {
+  const api = mockFetch({ 'GET /api/config/ignored_dirs': ['a'], 'PUT /api/config/ignored_dirs': 204 })
+  ;({ wrapper } = await mountApp(ConfigEditor, { props: { configName: 'ignored_dirs' } }))
+  await wrapper.find('input').setValue('b')
+  expect(disabled('Speichern')).toBe(false)
+  // a click on the button leaves the field first
+  await wrapper.find('input').trigger('blur')
+  await button('Speichern').trigger('click')
+  await flushPromises()
+  expect(api.sent('PUT')[0].body).toEqual({ content: ['a', 'b'] })
+})

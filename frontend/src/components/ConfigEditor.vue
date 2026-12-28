@@ -29,8 +29,11 @@ onMounted(async () => {
   resetEdits()
 })
 
-const dirty = computed(() =>
-  loaded.value && JSON.stringify(localData.value) !== JSON.stringify(data.value))
+// list editors holding text that is not part of their list yet, by config key
+const pending = ref<Record<string, boolean>>({})
+const dirty = computed(() => loaded.value && (
+  Object.values(pending.value).some(Boolean)
+  || JSON.stringify(localData.value) !== JSON.stringify(data.value)))
 useUnsavedChanges(dirty)
 
 /** (Re)start editing from the stored content. */
@@ -86,7 +89,7 @@ function handleSave() {
     <v-alert v-if="error" type="error" density="compact" class="mb-3">{{ error }}</v-alert>
 
     <template v-if="localData !== null && isList">
-      <ListEditor :model-value="localData" @update:model-value="updateList" />
+      <ListEditor :model-value="localData" @update:model-value="updateList" @update:pending="pending.list = $event" />
     </template>
 
     <template v-else-if="localData !== null && isDict && columns === 2">
@@ -97,6 +100,7 @@ function handleSave() {
               v-if="Array.isArray(localData[key])"
               :model-value="localData[key]"
               @update:model-value="(v: string[]) => updateDictKey(key, v)"
+              @update:pending="pending[key] = $event"
               :label="key"
             />
             <v-text-field
@@ -113,6 +117,7 @@ function handleSave() {
               v-if="Array.isArray(localData[key])"
               :model-value="localData[key]"
               @update:model-value="(v: string[]) => updateDictKey(key, v)"
+              @update:pending="pending[key] = $event"
               :label="key"
             />
             <v-text-field
@@ -132,6 +137,7 @@ function handleSave() {
           v-if="Array.isArray(value)"
           :model-value="localData[key]"
           @update:model-value="(v: string[]) => updateDictKey(String(key), v)"
+              @update:pending="pending[key] = $event"
           :label="String(key)"
         />
             <v-text-field

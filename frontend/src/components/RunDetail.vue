@@ -25,6 +25,13 @@ const { run, lines, error, notFound, reconnecting } =
 
 const busy = ref(false)
 const actionError = ref<string | null>(null)
+const failureReason = computed(() => {
+  if (run.value?.status !== 'failed') return ''
+  const stored = run.value.summary?.error
+  const reason = typeof stored === 'string' ? stored : error.value ?? ''
+  const exitCode = /^exit code (-?\d+)$/.exec(reason)
+  return exitCode ? t('run.exitCode', { code: exitCode[1] }) : reason
+})
 const isRunning = computed(() => run.value?.status === 'running')
 
 // counts up when another run is shown or the page is left: late answers to an
@@ -93,8 +100,11 @@ const onRepeat = () => act(async (isCurrent) => {
 
     <v-card-text>
       <v-alert v-if="notFound" type="warning" variant="tonal">{{ t('run.notFound') }}</v-alert>
-      <v-alert v-else-if="error" type="error" variant="tonal" class="mb-3">
-        {{ run ? error : t('run.loadFailed', { reason: error }) }}
+      <v-alert v-else-if="!run && error" type="error" variant="tonal">
+        {{ t('run.loadFailed', { reason: error }) }}
+      </v-alert>
+      <v-alert v-if="failureReason" type="error" variant="tonal" class="mb-3">
+        {{ t('run.failedBecause', { reason: failureReason }) }}
       </v-alert>
       <v-alert v-if="actionError" type="error" variant="tonal" class="mb-3">{{ actionError }}</v-alert>
       <v-alert v-if="reconnecting" type="warning" variant="tonal" density="compact" class="mb-3">
