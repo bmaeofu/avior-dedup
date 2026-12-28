@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
 import vuetify from 'vite-plugin-vuetify'
 
@@ -7,6 +7,9 @@ export default defineConfig({
     vue(),
     vuetify({ autoImport: true }),
   ],
+  test: {
+    environment: 'happy-dom',
+  },
   server: {
     proxy: {
       '/api/addrating/ws': {

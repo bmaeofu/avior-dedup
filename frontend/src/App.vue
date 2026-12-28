@@ -3,6 +3,7 @@ import { computed, ref, watch, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useTheme } from 'vuetify'
 import { MODULES } from './moduleNav'
+import ConfirmDialog from './components/ConfirmDialog.vue'
 
 const gitHash = import.meta.env.VITE_GIT_HASH || 'dev'
 const libVersion = ref('')
@@ -117,6 +118,8 @@ onMounted(() => {
         <router-view />
       </v-container>
     </v-main>
+
+    <ConfirmDialog />
   </v-app>
 </template>
 

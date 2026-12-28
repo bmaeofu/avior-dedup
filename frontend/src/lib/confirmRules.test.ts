@@ -1,0 +1,70 @@
+import { describe, expect, it } from 'vitest'
+import { useConfirm } from '../composables/useConfirm'
+import { confirmStart, needsConfirm, type HistoryModule } from './confirmRules'
+
+const transcoded = (kinds: string[]) =>
+  kinds.map((kind): [HistoryModule, string] => ['move_transcoded', kind])
+
+const ASK: [HistoryModule, string][] = [
+  ['dedup', 'm'], ['searchmove', 'move'], ['searchmove', 'delete'],
+  ...transcoded(['apply', 'undo', 'merge_apply', 'collapse_apply', 'single_movie_apply',
+    'reclassify_apply', 'reclassify_retry', 'reclassify_undo']),
+  // unknown modes ask, to be on the safe side
+  ['dedup', 'neu'], ['searchmove', 'neu'], ['move_transcoded', 'neu'],
+]
+const SILENT: [HistoryModule, string][] = [
+  ['dedup', 'f'], ['searchmove', 'test'], ['searchmove', 'copy'],
+  ...transcoded(['scan', 'merge_check', 'collapse_check', 'single_movie_check', 'reclassify_audit']),
+  ['add_rating', 'run'], ['scraper', 'run'],
+]
+
+describe('needsConfirm', () => {
+  it.each(ASK)('%s/%s asks', (module, mode) => {
+    expect(needsConfirm(module, mode)).toBe(true)
+  })
+  it.each(SILENT)('%s/%s starts immediately', (module, mode) => {
+    expect(needsConfirm(module, mode)).toBe(false)
+  })
+  // argparse accepts unambiguous abbreviations
+  it.each(['--remove-ratings', '--remove-orphan-md', '--remove-rat'])(
+    'add_rating %s asks', (flag) => {
+      expect(needsConfirm('add_rating', 'run', ['--recursive', flag])).toBe(true)
+    })
+  it('add_rating without removing flags starts immediately', () => {
+    expect(needsConfirm('add_rating', 'run', ['--recursive', '--max-days', '0'])).toBe(false)
+  })
+})
+
+describe('confirmStart', () => {
+  it('resolves true without a dialog when nothing is changed', async () => {
+    expect(await confirmStart('dedup', 'f', { source: '/a' })).toBe(true)
+    expect(useConfirm().current.value).toBeNull()
+  })
+
+  it('names the source and warns in red before deleting', async () => {
+    const { current, settle } = useConfirm()
+    const answer = confirmStart('searchmove', 'delete', { source: '/a', dest: '/b' })
+    expect(current.value).toMatchObject({ danger: true, confirmLabel: 'Löschen' })
+    expect(current.value!.details).toEqual([{ label: 'Quelle', value: '/a' }])
+    settle(false)
+    expect(await answer).toBe(false)
+  })
+
+  it('names source and target before moving', async () => {
+    const { current, settle } = useConfirm()
+    const answer = confirmStart('dedup', 'm', { source: '/a', target: '/b' })
+    expect(current.value!.confirmLabel).toBe('Verschieben')
+    expect(current.value!.details).toEqual([
+      { label: 'Quelle', value: '/a' }, { label: 'Ziel', value: '/b' }])
+    settle(true)
+    expect(await answer).toBe(true)
+  })
+
+  it('reads the flags of a repeated add_rating run', async () => {
+    const { current, settle } = useConfirm()
+    const answer = confirmStart('add_rating', 'run', { source_dir: '/a', flags: ['--remove-ratings'] })
+    expect(current.value!.confirmLabel).toBe('Entfernen')
+    settle(false)
+    expect(await answer).toBe(false)
+  })
+})
