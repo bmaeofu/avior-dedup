@@ -5,6 +5,7 @@ import type { ProgressSnapshot } from '../types'
 const props = defineProps<{
   progress: ProgressSnapshot | null
   state: string
+  reconnecting: boolean
 }>()
 
 const emit = defineEmits<{
@@ -102,6 +103,10 @@ const probeLabel = computed(() => {
     </v-card-title>
 
     <v-card-text>
+      <v-alert v-if="reconnecting" type="warning" variant="tonal" density="compact" class="mb-4">
+        Verbindung unterbrochen, wird wiederhergestellt …
+      </v-alert>
+
       <v-progress-linear
         :model-value="isIndeterminate ? undefined : progressPercent"
         :indeterminate="isIndeterminate"
