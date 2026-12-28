@@ -32,10 +32,10 @@ const organizeCount = computed(() => plan.value.organize || 0)
 
 // snapshots of the last loaded/saved texts — unsaved edits must not be
 // silently discarded by a reload
-let savedMoveplan = ''
-let savedToBeMoved = ''
-const moveplanDirty = computed(() => moveplanText.value !== savedMoveplan)
-const toBeMovedDirty = computed(() => toBeMovedText.value !== savedToBeMoved)
+const savedMoveplan = ref('')
+const savedToBeMoved = ref('')
+const moveplanDirty = computed(() => moveplanText.value !== savedMoveplan.value)
+const toBeMovedDirty = computed(() => toBeMovedText.value !== savedToBeMoved.value)
 
 async function confirmDiscard(): Promise<boolean> {
   if (!moveplanDirty.value && !toBeMovedDirty.value) return true
@@ -49,8 +49,8 @@ async function confirmDiscard(): Promise<boolean> {
 async function loadPlanTexts() {
   moveplanText.value = await loadPlanFile('moveplan')
   toBeMovedText.value = await loadPlanFile('to_be_moved')
-  savedMoveplan = moveplanText.value
-  savedToBeMoved = toBeMovedText.value
+  savedMoveplan.value = moveplanText.value
+  savedToBeMoved.value = toBeMovedText.value
 }
 
 async function reloadTexts() {

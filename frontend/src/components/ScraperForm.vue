@@ -253,7 +253,7 @@ function submit() {
         multiple
         chips
         density="compact"
-        hide-details
+        hide-details="auto"
         :disabled="ignoredDirs.length === 0"
         :hint="ignoredDirs.length === 0 ? 'Liste unter „Ignored dirs“ pflegen.' : undefined"
         persistent-hint
@@ -266,7 +266,7 @@ function submit() {
             v-model="outputFile"
             label="Output-Dateiname"
             density="compact"
-            hide-details
+            hide-details="auto"
             hint="Wird im Quellverzeichnis abgelegt."
             persistent-hint
           />

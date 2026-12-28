@@ -166,7 +166,7 @@ function submit() {
             density="compact"
             variant="outlined"
             prepend-inner-icon="mdi-folder-remove"
-            hide-details
+            hide-details="auto"
             multiple
             chips
             closable-chips
@@ -413,7 +413,7 @@ function submit() {
             v-model="form.require_identical_nfo_year"
             label="Match identical NFO years when present"
             density="compact"
-            hide-details
+            hide-details="auto"
             hint="Missing NFO years are grouped only with other recordings missing an NFO year."
             persistent-hint
           />
@@ -423,7 +423,7 @@ function submit() {
             v-model="form.require_identical_txt_year"
             label="Match identical TXT years when present"
             density="compact"
-            hide-details
+            hide-details="auto"
             hint="Missing TXT years are grouped only with other recordings missing a TXT year."
             persistent-hint
             />
@@ -444,7 +444,7 @@ function submit() {
             v-model="form.discard_groups_with_distinct_episodes"
             label="Discard groups with distinct episodes"
             density="compact"
-            hide-details
+            hide-details="auto"
             :disabled="!form.remove_episode_nos"
             :hint="form.remove_episode_nos
               ? 'Reads .txt episode ids; rejects only known different episodes, not missing metadata.'
@@ -460,13 +460,14 @@ function submit() {
             v-model="form.semantic_prefixes"
             :items="semanticPrefixSuggestions"
             label="Semantic prefixes (configured)"
+            persistent-hint
             hint="Select configured patterns from config → Semantic Prefixes"
             density="compact"
             variant="outlined"
             multiple
             chips
             clearable
-            hide-details
+            hide-details="auto"
             autocomplete="off"
           />
         </v-col>

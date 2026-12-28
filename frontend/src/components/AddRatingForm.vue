@@ -217,7 +217,7 @@ function submit() {
             :label="label"
             :disabled="flag === '--multilevel-query' && isMultilevelBlocked"
             density="compact"
-            hide-details
+            hide-details="auto"
             persistent-hint
             :hint="flag === '--multilevel-query' && isMultilevelBlocked ? 'Nur mit --enable-rescraping wirksam.' : undefined"
           />
@@ -251,7 +251,7 @@ function submit() {
             v-model="outputFile"
             label="Output-Dateiname"
             density="compact"
-            hide-details
+            hide-details="auto"
             hint="Wird im Quellverzeichnis abgelegt."
             persistent-hint
           />
@@ -262,7 +262,6 @@ function submit() {
             label="Weitere Flags (durch Leerzeichen getrennt)"
             density="compact"
             hide-details
-            placeholder="--dry-run --verbose"
           />
         </v-col>
       </v-row>

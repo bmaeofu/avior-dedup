@@ -11,9 +11,9 @@ const mode = ref<'structured' | 'yaml'>('structured')
 const data = ref<Record<string, unknown>>({})
 const yamlText = ref('')
 // snapshot of the last loaded/saved YAML — detects unsaved textarea edits
-let savedYaml = ''
+const savedYaml = ref('')
 const structuredDirty = ref(false)
-const yamlDirty = computed(() => yamlText.value !== savedYaml)
+const yamlDirty = computed(() => yamlText.value !== savedYaml.value)
 const error = ref<string | null>(null)
 const message = ref<string | null>(null)
 const loading = ref(true)
@@ -25,13 +25,23 @@ async function refresh() {
     const config = await loadConfig()
     data.value = config.data
     yamlText.value = config.yaml
-    savedYaml = config.yaml
+    savedYaml.value = config.yaml
     structuredDirty.value = false
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Die Konfiguration konnte nicht geladen werden.'
   } finally {
     loading.value = false
   }
+}
+
+/** Reload on request; unsaved edits are only dropped after a question. */
+async function reload() {
+  if ((structuredDirty.value || yamlDirty.value) && !(await confirm({
+    title: 'Ungespeicherte Änderungen verwerfen?',
+    text: 'Es gibt ungespeicherte Änderungen. Neu laden verwirft sie.',
+    confirmLabel: 'Verwerfen',
+  }))) return
+  await refresh()
 }
 
 async function check() {
@@ -86,6 +96,9 @@ async function onModeChange(next: string | undefined) {
     }))) {
     return
   }
+  // the edits were discarded on purpose — do not ask about them again
+  structuredDirty.value = false
+  yamlText.value = savedYaml.value
   mode.value = next as 'structured' | 'yaml'
 }
 
@@ -122,7 +135,7 @@ onMounted(() => {
           <v-btn value="structured" size="small" prepend-icon="mdi-format-list-bulleted">Structured</v-btn>
           <v-btn value="yaml" size="small" prepend-icon="mdi-code-braces">YAML</v-btn>
         </v-btn-toggle>
-        <v-btn size="small" variant="tonal" prepend-icon="mdi-refresh" :loading="loading" @click="refresh">
+        <v-btn size="small" variant="tonal" prepend-icon="mdi-refresh" :loading="loading" @click="reload">
           Neu laden
         </v-btn>
       </div>
