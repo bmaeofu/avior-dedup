@@ -142,6 +142,21 @@ const en: Messages = {
     reconnecting: 'Connection lost, reconnecting …',
     unknown: 'The server no longer knows this job. Its result may be listed under “Runs”.',
   },
+  path: {
+    pick: 'Choose folder',
+    pickHint: 'Folders below /media can be selected.',
+    saved: 'Remembered paths',
+    up: 'Parent folder',
+    choose: 'Choose',
+    loading: 'Loading …',
+    noFolders: 'No subfolders',
+    browseFailed: 'The folders could not be loaded: {reason}',
+    save: 'Remember path',
+    remove: 'Remove from suggestions',
+    alreadySaved: 'The path is already remembered.',
+    saveFailed: 'The path could not be remembered: {reason}',
+    removeFailed: 'The path could not be removed: {reason}',
+  },
   scraper: {
     genres: {
       subtitle: 'Keywords for genre detection (movie_genres.yaml in the config directory).',

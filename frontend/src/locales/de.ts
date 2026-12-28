@@ -143,6 +143,21 @@ const de = {
     reconnecting: 'Verbindung unterbrochen, wird wiederhergestellt …',
     unknown: 'Der Job ist auf dem Server nicht mehr bekannt. Das Ergebnis steht ggf. unter „Läufe“.',
   },
+  path: {
+    pick: 'Ordner auswählen',
+    pickHint: 'Zur Auswahl stehen Ordner unter /media.',
+    saved: 'Gemerkte Pfade',
+    up: 'Übergeordnet',
+    choose: 'Auswählen',
+    loading: 'Wird geladen …',
+    noFolders: 'Keine Unterordner',
+    browseFailed: 'Die Ordner konnten nicht geladen werden: {reason}',
+    save: 'Pfad merken',
+    remove: 'Aus Vorschlägen entfernen',
+    alreadySaved: 'Der Pfad ist bereits gemerkt.',
+    saveFailed: 'Der Pfad konnte nicht gemerkt werden: {reason}',
+    removeFailed: 'Der Pfad konnte nicht entfernt werden: {reason}',
+  },
   scraper: {
     genres: {
       subtitle: 'Schlüsselwörter für die Genre-Erkennung (movie_genres.yaml im Config-Verzeichnis).',

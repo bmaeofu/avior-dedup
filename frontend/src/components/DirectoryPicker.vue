@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { readJson } from '../lib/api'
 
 interface DirEntry {
@@ -25,6 +26,7 @@ const emit = defineEmits<{
   (e: 'select', path: string): void
 }>()
 
+const { t } = useI18n()
 const current = ref<BrowseResponse | null>(null)
 const loading = ref(false)
 const error = ref<string | null>(null)
@@ -46,7 +48,7 @@ async function load(path?: string) {
     const query = path ? `?path=${encodeURIComponent(path)}` : ''
     current.value = await readJson<BrowseResponse>(await fetch(`/api/fs/dirs${query}`))
   } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Verzeichnisse konnten nicht geladen werden.'
+    error.value = t('path.browseFailed', { reason: e instanceof Error ? e.message : String(e) })
   } finally {
     loading.value = false
   }
@@ -88,15 +90,15 @@ function choose() {
   <v-dialog :model-value="modelValue" max-width="620" @update:model-value="emit('update:modelValue', $event)">
     <v-card>
       <v-card-item>
-        <v-card-title class="text-none">Verzeichnis auswählen</v-card-title>
-        <v-card-subtitle>Nur Verzeichnisse unter <code>/media</code> — Auswahl füllt das Quellfeld.</v-card-subtitle>
+        <v-card-title>{{ t('path.pick') }}</v-card-title>
+        <v-card-subtitle>{{ t('path.pickHint') }}</v-card-subtitle>
       </v-card-item>
       <v-divider />
       <v-card-text>
         <v-alert v-if="error" type="error" variant="tonal" class="mb-3">{{ error }}</v-alert>
 
         <template v-if="saved.length">
-          <div class="text-caption text-medium-emphasis mb-1">Gespeicherte Pfade</div>
+          <div class="text-caption text-medium-emphasis mb-1">{{ t('path.saved') }}</div>
           <div class="d-flex flex-wrap ga-2 mb-3 saved-paths">
             <v-chip
               v-for="path in saved"
@@ -120,17 +122,17 @@ function choose() {
             :disabled="!current?.parent || loading"
             @click="load(current?.parent ?? undefined)"
           >
-            Übergeordnet
+            {{ t('path.up') }}
           </v-btn>
           <code class="text-body-2 flex-grow-1 text-truncate">{{ current?.path ?? '/media' }}</code>
         </div>
 
         <!-- actions sit above the list: a long folder list scrolls inside the
-             dialog and never pushes Abbrechen/Auswählen below the fold -->
+             dialog and never pushes the buttons below the fold -->
         <div class="d-flex justify-end ga-2 mb-3">
-          <v-btn variant="text" @click="close">Abbrechen</v-btn>
+          <v-btn variant="text" @click="close">{{ t('confirm.cancel') }}</v-btn>
           <v-btn color="primary" variant="tonal" :disabled="!current || !!error" @click="choose">
-            Auswählen
+            {{ t('path.choose') }}
           </v-btn>
         </div>
 
@@ -145,8 +147,8 @@ function choose() {
               @click="load(dir.path)"
             />
           </template>
-          <v-list-item v-else-if="loading" title="Lade …" />
-          <v-list-item v-else-if="current" title="Keine Unterverzeichnisse" />
+          <v-list-item v-else-if="loading" :title="t('path.loading')" />
+          <v-list-item v-else-if="current" :title="t('path.noFolders')" />
         </v-list>
       </v-card-text>
     </v-card>
