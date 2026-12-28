@@ -1,6 +1,11 @@
 import type { Messages } from './de'
 
 const en: Messages = {
+  common: {
+    save: 'Save',
+    discard: 'Discard',
+    saved: 'Saved',
+  },
   nav: {
     newRun: 'New run',
     runs: 'Runs',
@@ -68,6 +73,7 @@ const en: Messages = {
     discard: {
       title: 'Discard unsaved changes?',
       textReload: 'There are unsaved changes. Reloading discards them.',
+      textLeave: 'There are unsaved changes. Leaving the page discards them.',
       textMode: 'There are unsaved changes. Switching the mode discards them.',
       label: 'Discard',
     },

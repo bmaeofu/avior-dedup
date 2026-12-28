@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue'
+import { computed, ref, onMounted, watch } from 'vue'
 import { useConfig } from '../composables/useConfig'
+import { useUnsavedChanges } from '../composables/useUnsavedChanges'
 import ListEditor from './ListEditor.vue'
+import SaveBar from './SaveBar.vue'
 
 interface Template {
   name: string
@@ -9,17 +11,23 @@ interface Template {
   search_expressions: string[]
 }
 
-const { data, loading, saving, error, saved, load, save } = useConfig('searchmove_templates')
+const { data, loading, saving, error, saved, loaded, load, save } = useConfig('searchmove_templates')
 const templates = ref<Template[]>([])
 const expandedPanels = ref<number[]>([])
 
 onMounted(() => { load() })
 
-watch(data, (val) => {
-  if (val !== null) {
-    templates.value = JSON.parse(JSON.stringify(val))
-  }
-})
+const dirty = computed(() =>
+  loaded.value && JSON.stringify(templates.value) !== JSON.stringify(data.value))
+useUnsavedChanges(dirty)
+
+/** (Re)start editing from the stored templates. */
+function resetEdits() {
+  if (data.value !== null) templates.value = JSON.parse(JSON.stringify(data.value))
+}
+
+// sync: `dirty` must never compare new data with the previous working copy
+watch(data, resetEdits, { flush: 'sync' })
 
 function addTemplate() {
   templates.value.push({
@@ -123,29 +131,15 @@ function handleSave() {
       </v-expansion-panel>
     </v-expansion-panels>
 
-    <div class="d-flex align-center mt-4">
-      <v-btn
-        variant="tonal"
-        prepend-icon="mdi-plus"
-        class="mr-4"
-        @click="addTemplate"
-      >
-        Add Template
-      </v-btn>
-      <v-btn
-        color="primary"
-        :loading="saving"
-        :disabled="loading"
-        prepend-icon="mdi-content-save"
-        @click="handleSave"
-      >
-        Save
-      </v-btn>
-      <v-fade-transition>
-        <v-chip v-if="saved" color="success" size="small" class="ml-3">
-          <v-icon start>mdi-check</v-icon> Saved
-        </v-chip>
-      </v-fade-transition>
-    </div>
+    <SaveBar
+      :dirty="dirty"
+      :loaded="loaded"
+      :saving="saving"
+      :saved="saved"
+      @save="handleSave"
+      @discard="resetEdits"
+    >
+      <v-btn variant="tonal" prepend-icon="mdi-plus" @click="addTemplate">Add Template</v-btn>
+    </SaveBar>
   </div>
 </template>

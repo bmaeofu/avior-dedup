@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { onMounted, ref, computed, watch } from 'vue'
 import { useConfig } from '../composables/useConfig'
+import { useUnsavedChanges } from '../composables/useUnsavedChanges'
 import ListEditor from './ListEditor.vue'
+import SaveBar from './SaveBar.vue'
 
 const props = defineProps<{
   configName: string
@@ -16,7 +18,7 @@ const dictKeys = computed(() => {
 const leftKeys = computed(() => dictKeys.value.filter((_, i) => i % 2 === 0))
 const rightKeys = computed(() => dictKeys.value.filter((_, i) => i % 2 === 1))
 
-const { data, loading, saving, error, saved, load, save } = useConfig(props.configName)
+const { data, loading, saving, error, saved, loaded, load, save } = useConfig(props.configName)
 const localData = ref<any>(null)
 // original type per scalar dict key — a text field always yields strings,
 // but numbers and booleans must round-trip as numbers and booleans
@@ -26,7 +28,13 @@ onMounted(() => {
   load()
 })
 
-watch(data, (val) => {
+const dirty = computed(() =>
+  loaded.value && JSON.stringify(localData.value) !== JSON.stringify(data.value))
+useUnsavedChanges(dirty)
+
+/** (Re)start editing from the stored content. */
+function resetEdits() {
+  const val = data.value
   if (val !== null) {
     localData.value = JSON.parse(JSON.stringify(val))
     const types: Record<string, string> = {}
@@ -37,7 +45,10 @@ watch(data, (val) => {
     }
     originalTypes.value = types
   }
-})
+}
+
+// sync: `dirty` must never compare new data with the previous working copy
+watch(data, resetEdits, { flush: 'sync' })
 
 const isDict = computed(() =>
   localData.value !== null && typeof localData.value === 'object' && !Array.isArray(localData.value)
@@ -134,15 +145,13 @@ function handleSave() {
       </div>
     </template>
 
-    <div class="d-flex align-center mt-4">
-      <v-btn color="primary" :loading="saving" :disabled="loading" prepend-icon="mdi-content-save" @click="handleSave">
-        Save
-      </v-btn>
-      <v-fade-transition>
-        <v-chip v-if="saved" color="success" size="small" class="ml-3">
-          <v-icon start>mdi-check</v-icon> Saved
-        </v-chip>
-      </v-fade-transition>
-    </div>
+    <SaveBar
+      :dirty="dirty"
+      :loaded="loaded"
+      :saving="saving"
+      :saved="saved"
+      @save="handleSave"
+      @discard="resetEdits"
+    />
   </div>
 </template>

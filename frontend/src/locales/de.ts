@@ -2,6 +2,11 @@
 // translation breaks the build. `@ | { }` are special characters in vue-i18n
 // messages and must be written as {'@'} etc.
 const de = {
+  common: {
+    save: 'Speichern',
+    discard: 'Verwerfen',
+    saved: 'Gespeichert',
+  },
   nav: {
     newRun: 'Neuer Lauf',
     runs: 'Läufe',
@@ -69,6 +74,7 @@ const de = {
     discard: {
       title: 'Ungespeicherte Änderungen verwerfen?',
       textReload: 'Es gibt ungespeicherte Änderungen. Neu laden verwirft sie.',
+      textLeave: 'Es gibt ungespeicherte Änderungen. Beim Verlassen der Seite gehen sie verloren.',
       textMode: 'Es gibt ungespeicherte Änderungen. Beim Moduswechsel werden sie verworfen.',
       label: 'Verwerfen',
     },
