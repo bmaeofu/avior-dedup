@@ -18,7 +18,6 @@ from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
 from avior_dedup.cli import get_numbered_log_file
 from avior_dedup.searchmove.models import ActivityMode
 from avior_dedup.searchmove.runner import SearchMoveCancelled, run_search_move_job
-from avior_dedup.searchmove.mover import clear_directory_file_index_cache
 from avior_dedup.server.progress import JobCancelled, ProgressReporter
 from avior_dedup.permissions import ensure_output_permissions
 from avior_dedup.server import history
@@ -220,12 +219,6 @@ def _run_searchmove_job(
     finally:
         if "log_handle" in locals() and not log_handle.closed:
             log_handle.close()
-        # Invalidate directory file index cache to avoid stale entries across jobs.
-        try:
-            clear_directory_file_index_cache()
-        except Exception:
-            # Defensive: do not allow cache-clear errors to interfere with cleanup
-            pass
 
 
 # ---------------------------------------------------------------------------

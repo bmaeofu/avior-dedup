@@ -66,73 +66,76 @@ class SubprocessRunManager:
         self.active_run_id = run_id
         self.executor.submit(self.execute, run_id, argv, env, cwd, summary or {})
 
+    @staticmethod
+    def _kill(proc: subprocess.Popen) -> None:
+        try:
+            proc.kill()
+        except ProcessLookupError:
+            pass
+
+    def cancel(self, run_id: int) -> None:
+        with self.start_lock:
+            run = self.runs[run_id]
+            if run.state != "running":
+                raise RuntimeError("Run is not running")
+            if run.cancelled:
+                return
+            run.cancelled = True
+            proc = run.process
+        if proc is not None:
+            self._kill(proc)
+
     def execute(self, run_id: int, argv: list[str],
                 env: dict[str, str] | None = None,
                 cwd: str | None = None,
                 summary: dict[str, Any] | None = None) -> None:
         """Run one CLI subprocess in a worker thread and record its outcome."""
-        run = self.runs.get(run_id)
-        if run is None:
-            return
+        with self.start_lock:
+            run = self.runs.get(run_id)
+            if run is None:
+                return
+            cancelled = run.cancelled
 
-        state = "failed"
+        error = None
+        state = "cancelled"
         try:
-            if run.cancelled:
-                state = "cancelled"
-            else:
-                full_env = {
-                    **os.environ,
-                    "PYTHONUNBUFFERED": "1",
-                    "PYTHONIOENCODING": "utf-8",
-                }
+            if not cancelled:
+                full_env = {**os.environ, "PYTHONUNBUFFERED": "1", "PYTHONIOENCODING": "utf-8"}
                 if env:
                     full_env.update(env)
+                proc = subprocess.Popen(
+                    argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                    text=True, encoding="utf-8", errors="replace", bufsize=1,
+                    env=full_env, cwd=cwd,
+                )
                 try:
-                    proc = subprocess.Popen(
-                        argv,
-                        stdout=subprocess.PIPE,
-                        stderr=subprocess.STDOUT,
-                        text=True,
-                        encoding="utf-8",
-                        errors="replace",
-                        bufsize=1,
-                        env=full_env,
-                        cwd=cwd,
-                    )
-                except OSError as exc:
-                    run.error = str(exc)
-                    state = "failed"
-                else:
-                    run.process = proc
-                    if proc.stdout is not None:
-                        for raw in proc.stdout:
-                            line = raw.rstrip("\r\n")
-                            if not line or line.startswith(_STATUS_LINE_PREFIX):
-                                continue
-                            try:
-                                history.append_run_log(run_id, line)
-                            except Exception:
-                                # a failed log append must not mark a healthy
-                                # subprocess run as failed — the line is telemetry
-                                pass
-                            self.broadcast(run, {"type": "log", "line": line})
+                    with self.start_lock:
+                        run.process = proc
+                        cancelled = run.cancelled
+                    if cancelled:
+                        self._kill(proc)
+                    for raw in proc.stdout or ():
+                        line = raw.rstrip("\r\n")
+                        if not line or line.startswith(_STATUS_LINE_PREFIX):
+                            continue
+                        try:
+                            history.append_run_log(run_id, line)
+                        except Exception:
+                            # Telemetry failure does not change the process outcome.
+                            pass
+                        self.broadcast(run, {"type": "log", "line": line})
+                finally:
                     proc.wait()
-                    if run.cancelled:
-                        state = "cancelled"
-                    elif proc.returncode == 0:
-                        # every CLI exits 0 whenever its run completes —
-                        # including runs that create or update nothing; the
-                        # exit code is the completion signal, no log heuristic
-                        state = "completed"
-                    else:
-                        state = "failed"
-                        run.error = f"exit code {proc.returncode}"
-        except Exception as exc:  # noqa: BLE001 - a failing run must not kill the worker
-            run.error = str(exc)
-            state = "failed"
+                state = "completed" if proc.returncode == 0 else "failed"
+                if state == "failed":
+                    error = f"exit code {proc.returncode}"
+        except Exception as exc:
+            state, error = "failed", str(exc)
         finally:
-            run.state = state
-            run.process = None
+            with self.start_lock:
+                if run.cancelled:
+                    state, error = "cancelled", None
+                run.state, run.error, run.process = state, error, None
             final_summary = dict(summary or {})
             if run.error:
                 final_summary["error"] = run.error
@@ -161,18 +164,25 @@ async def stream_run_websocket(websocket: WebSocket,
                                run_id: int) -> None:
     """Replay persisted output, then stream new lines and the final status."""
     row = history.get_run(run_id)
+    await websocket.accept()
     if row is None or row["module"] != manager.module:
         await websocket.close(code=4004)
         return
 
-    await websocket.accept()
     run = manager.runs.get(run_id)
-
     if run is None or run.state != "running":
+        if run is None:
+            row = history.get_run(run_id)
+            if row is None or row["module"] != manager.module:
+                await websocket.close(code=4004)
+                return
+            state, error = row["status"], (row.get("summary") or {}).get("error")
+        else:
+            state, error = run.state, run.error
         for line in history.list_run_log(run_id):
             await websocket.send_text(json.dumps({"type": "log", "line": line}))
         await websocket.send_text(
-            json.dumps({"type": "status", "state": row["status"], "error": None})
+            json.dumps({"type": "status", "state": state, "error": error})
         )
         await websocket.close()
         return

@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import dataclasses
 import os
 import re
 from collections import Counter, defaultdict
@@ -15,9 +14,8 @@ from avior_dedup.dedup.models import (
     MoveAction,
     SelectionPriority,
 )
-from avior_dedup.dedup.scanner import get_video_md
-from avior_dedup.dedup.io_utils import read_text
-from avior_dedup import config
+from avior_dedup.dedup.scanner import MediaProbe, get_video_md, make_media_probe, recording_key
+from avior_dedup import config, permissions
 from avior_dedup.permissions import ensure_output_permissions
 from movie_metadata.moves import safe_move_file
 from movie_metadata.suffixes import ALL_SUFFIXES, VIDEO_SUFFIXES, match_suffix
@@ -172,15 +170,7 @@ def select_best_film(
 
 def variant_bucket(record: FileRecord) -> tuple[int | None, str]:
     """Return the (resolution, exact audio format) bucket for a record."""
-    if record.audio_format:
-        audio = record.audio_format
-    elif record.multichannel is True:
-        audio = "5.1"
-    elif record.multichannel is False:
-        audio = "2.0"
-    else:
-        audio = "unknown"
-    return record.resolution, audio
+    return record.resolution, record.audio_format or "unknown"
 
 
 def select_variant_representatives(
@@ -311,6 +301,55 @@ def _get_file_size(path: str) -> int:
         return 0
 
 
+_VIDEO_SUFFIXES_FOLDED = frozenset(suffix.casefold() for suffix in VIDEO_SUFFIXES)
+
+
+def _video_attrs(
+    height: str, audio: str, length: str, errors: int, action: str,
+) -> list[str]:
+    """Each attribute contributes at most once to a video's cross-tab."""
+    if action.startswith("KEEP"):
+        action = "KEEP"
+    elif action.startswith("DUPLICATE"):
+        action = "DUPLICATE"
+    return list(dict.fromkeys((
+        height, audio, "ERRORS" if errors else "OK", length.upper() or "OK", action,
+    )))
+
+
+def _count_video(
+    action: str,
+    resolution: int | None,
+    size: int,
+    attrs: list[str],
+    counts: dict[str, Counter],
+    sizes: dict[str, Counter],
+    matrix: dict[str, Counter],
+) -> None:
+    counts[action][resolution or 0] += 1
+    sizes[action][resolution or 0] += size
+    for attr in attrs:
+        matrix[attr].update(attrs)
+
+
+def _seed_tier(path: str) -> tuple[int, str]:
+    """Order seed candidates for one recording identity.
+
+    Plain ``<stem>.log`` first, then any other log variant, then the video,
+    then any remaining file; lexical order within each tier.
+    """
+    name = os.path.basename(path)
+    suffix = match_suffix(name)[1].casefold()
+    if suffix == ".log":
+        tier = 0
+    elif suffix.endswith(".log"):
+        tier = 1
+    elif suffix in _VIDEO_SUFFIXES_FOLDED:
+        tier = 2
+    else:
+        tier = 3
+    return tier, name
+
 def build_move_plan(
     groups: list[list[str]],
     target_root: str,
@@ -326,12 +365,34 @@ def build_move_plan(
     max_duration_diff_shorter: int = 240,
     selection_priorities: list[SelectionPriority] | None = None,
     keep_resolution_audio_variants: bool = False,
-) -> tuple[dict[str, MoveAction], Counter, Counter, dict[str, Counter], dict[str, Counter]]:
+    *,
+    probe: MediaProbe | None = None,
+) -> tuple[
+    dict[str, MoveAction],
+    Counter,
+    Counter,
+    dict[str, Counter],
+    dict[str, Counter],
+    dict[str, Counter],
+    dict[str, list[str]],
+    dict[str, int],
+]:
     """Decide what to do with each file.
 
-    Returns (files_to_move, action_counter, size_counter, resolution_by_action, resolution_size_by_action).
+    Each input group is planned independently: recordings are never merged
+    across groups by display name. Every recording identity —
+    ``(directory, exact stem)`` from
+    :func:`avior_dedup.dedup.scanner.recording_key` — is expanded once from
+    the actual directory listing (recognized suffixes only, on-disk spelling
+    preserved) and analysed once: exactly one seed per identity is probed via
+    ``get_video_md`` and that record is used for the identity's whole sibling
+    set. A record is never borrowed from a same-named recording in another
+    directory, and a failed bulk probe or a missing returned record stops
+    planning before any move is planned.
+
+    Returns (files_to_move, action_counter, size_counter, resolution_by_action,
+    resolution_size_by_action, attr_matrix, attrs_by_file, errors_by_file).
     """
-    film_info_cache: dict[str, FileRecord] = {}
     files_to_move: dict[str, MoveAction] = {}
     already_logged: set[tuple[str, str]] = set()
     action_counter: Counter = Counter()
@@ -344,206 +405,104 @@ def build_move_plan(
     # Per-file attribute list for files that will be moved (counted later in execute)
     attrs_by_file: dict[str, list[str]] = {}
     errors_by_file: dict[str, int] = {}
-    
-    total_groups = len(groups)
-    # For finer-grained planning progress, count total files to be processed
-    # (after potential expansion) and report progress per file.
-    total_files_to_plan = sum(len(g) for g in groups)
-    files_processed = 0
-    # Limit progress updates to a configurable number of steps to avoid UI/request overhead.
-    # Controlled by environment variable `AVIOR_DEDUP_PROGRESS_UPDATES` (default 20).
-    try:
-        target_updates = int(os.getenv("AVIOR_DEDUP_PROGRESS_UPDATES", "100"))
-    except Exception:
-        target_updates = 100
-    progress_interval = max(1, total_files_to_plan // max(1, target_updates))
 
-    # Expand groups: if caller supplied groups consisting of .log files only
-    # (scanner now groups by .log stems), expand each log-file entry into the
-    # full set of sibling files that share the same stem in the same
-    # directory according to the shared suffix table.
     t_build_start = time.perf_counter()
     film_info_accumulator = 0.0
-    t_expand_start = time.perf_counter()
-    # Capture the original files passed in via `groups` (before expansion).
-    # The caller may pass only a few files (e.g. .log stems); we want to
-    # prefetch metadata only for those files, not for every expanded sibling.
-    input_files = [f for g in groups for f in g]
-    expanded_groups: list[list[str]] = []
-    suffixes = ALL_SUFFIXES
-    # Cache directory listings to avoid repeated os.path.exists calls
+    # Cache directory listings; an unreadable directory propagates its OSError
+    # instead of silently planning an incomplete sibling set.
     dir_listing_cache: dict[str, set[str]] = {}
+
+    def _dir_listing(dirpath: str) -> set[str]:
+        if dirpath not in dir_listing_cache:
+            dir_listing_cache[dirpath] = set(os.listdir(dirpath))
+        return dir_listing_cache[dirpath]
+
+    def _identity_files(key: tuple[str, str]) -> list[str]:
+        """Return every recognized sibling of one recording identity.
+
+        Matching runs against the actual directory entries via ``match_suffix``
+        so the on-disk spelling is preserved; files with an unrecognized suffix
+        are never added as move targets.
+        """
+        dirpath, stem = key
+        files: list[str] = []
+        for name in _dir_listing(dirpath):
+            entry_stem, suffix = match_suffix(name)
+            if entry_stem == stem and suffix in ALL_SUFFIXES:
+                files.append(os.path.join(dirpath, name))
+        return sorted(files)
+
+    # Resolve recording identities per group. Groups stay independent; within
+    # each identity one seed is kept (plain log, then other log, then video,
+    # then any remaining file; lexical order within each tier).
+    group_identities: list[dict[tuple[str, str], str]] = []
+    seed_by_key: dict[tuple[str, str], str] = {}
+    t_expand_start = time.perf_counter()
     for group in groups:
-        collected: set[str] = set()
+        identities: dict[tuple[str, str], str] = {}
         for f in group:
-            stem, _ = match_suffix(os.path.basename(f))
-            dirpath = os.path.dirname(f)
-            if dirpath not in dir_listing_cache:
-                try:
-                    dir_listing_cache[dirpath] = set(os.listdir(dirpath))
-                except OSError:
-                    dir_listing_cache[dirpath] = set()
-            files_in_dir = dir_listing_cache[dirpath]
-            for suf in suffixes:
-                candidate_name = stem + suf
-                if candidate_name in files_in_dir:
-                    collected.add(os.path.join(dirpath, candidate_name))
-        if collected:
-            expanded_groups.append(sorted(collected))
-    # Use expanded groups if expansion produced anything, otherwise keep original
-    if expanded_groups:
-        groups = expanded_groups
-        total_groups = len(groups)
+            key = recording_key(f)
+            current = identities.get(key)
+            if current is None or _seed_tier(f) < _seed_tier(current):
+                identities[key] = f
+        if identities:
+            group_identities.append(identities)
+            for key, f in identities.items():
+                current = seed_by_key.get(key)
+                if current is None or _seed_tier(f) < _seed_tier(current):
+                    seed_by_key[key] = f
     t_expand = time.perf_counter() - t_expand_start
     try:
         log_fn(f"TIMING expand: {t_expand:.3f}s")
     except Exception:
         pass
-    # Merge groups that share the same logical group name (e.g. same
-    # semantic key). Scanner can produce separate groups that nevertheless
-    # map to the same group name; merge them so planning selects exactly one
-    # video-set per logical group.
-    merged_groups: dict[str, set[str]] = {}
-    for group in groups:
-        for f in group:
-            try:
-                gname = get_group_name(f, duptype, file_to_groupkey)
-            except Exception:
-                gname = os.path.basename(f)
-            merged_groups.setdefault(gname, set()).add(f)
-    groups = [sorted(v) for v in merged_groups.values()]
-    total_groups = len(groups)
 
-    # Precompute basename/stem/dir for all files in the (possibly expanded and merged) groups
-    all_files = [f for g in groups for f in g]
-    basename_map: dict[str, str] = {f: os.path.basename(f) for f in all_files}
-    stem_map: dict[str, str] = {f: match_suffix(basename_map[f])[0] for f in all_files}
-    dir_map: dict[str, str] = {f: os.path.dirname(f) for f in all_files}
-
-    # (No per-group keep tracking here; groups have been merged so planner
-    # will naturally select at most one representative per logical group.)
-
-    # Determine which stems actually contain a video file in the (possibly
-    # expanded) groups. We only prefetch metadata for input files whose
-    # stem appears in a group that contains a video file — otherwise the
-    # group will be classified as NO_VIDEO and full metadata isn't needed.
-    video_stems = set()
-    for f in all_files:
-        try:
-            if str(f).lower().endswith(VIDEO_SUFFIXES):
-                video_stems.add(match_suffix(os.path.basename(f))[0])
-        except Exception:
-            pass
-
-    # Fetch metadata once for the originally passed-in files whose stems
-    # correspond to groups containing video files.
-    # Probe metadata for all originally provided input files that are not cached.
-    # Previously we limited probing to stems that contained video files; that
-    # skipped probing .log inputs. The user requires that get_video_md be used
-    # for all input paths (no placeholders), so probe them unconditionally.
-    global_uncached = [f for f in dict.fromkeys(input_files) if f not in film_info_cache]
-    if global_uncached:
+    # One metadata analysis per recording identity: probe exactly one seed
+    # per identity and use that record for the identity's entire sibling set.
+    record_by_key: dict[tuple[str, str], FileRecord] = {}
+    probe_paths = list(dict.fromkeys(seed_by_key.values()))
+    if probe_paths:
         # Re-read the log_include terms once per run so MongoDB changes apply.
         config.invalidate_log_include()
         t_fetch_start = time.perf_counter()
-        probe_total = len(global_uncached)
+        probe_total = len(probe_paths)
 
         def _probe_cb(path: str, idx: int) -> None:
             if probe_progress_cb is not None:
                 probe_progress_cb(path, idx, probe_total)
 
-        try:
-            for rec in get_video_md(global_uncached, log_fn=log_fn, progress_cb=_probe_cb):
-                film_info_cache[rec.file] = rec
-        except Exception:
-            # Keep going even if metadata probing fails for some files
-            pass
+        record_by_seed: dict[str, FileRecord] = {}
+        if probe is None:
+            probe = make_media_probe()
+        for rec in get_video_md(probe_paths, log_fn=log_fn, progress_cb=_probe_cb, probe=probe):
+            record_by_seed[rec.file] = rec
         t_fetch = time.perf_counter() - t_fetch_start
         film_info_accumulator += t_fetch
         try:
-            log_fn(f"TIMING prefetch: {t_fetch:.3f}s for {len(global_uncached)} files")
+            log_fn(f"TIMING prefetch: {t_fetch:.3f}s for {probe_total} recordings")
         except Exception:
             pass
-
-    # Build a stem -> representative FileRecord map from the probed files
-    # so we can apply full metadata to unprobed siblings sharing the same stem.
-    stem_prefetched: dict[str, FileRecord] = {}
-    try:
-        for rec in list(film_info_cache.values()):
-            stem = match_suffix(os.path.basename(rec.file))[0]
-            # Prefer entries that actually have useful media metadata
-            if rec.video_exists and (rec.resolution is not None or rec.video_duration is not None or rec.multichannel is not None):
-                if stem not in stem_prefetched:
-                    stem_prefetched[stem] = rec
-    except Exception:
-        stem_prefetched = {}
-    # Build a map of the originally prefetched paths -> FileRecord so we can
-    # directly lookup by the exact paths that were passed into build_move_plan.
-    prefetch_by_path: dict[str, FileRecord] = {rec.file: rec for rec in film_info_cache.values() if rec.file in input_files}
-
-    for group_idx, group in enumerate(groups):
-        # Build FileRecords for this group (with caching)
-        records: list[FileRecord] = []
-        # At this point `film_info_cache` already contains metadata for all
-        # uncached paths (fetched once above). Build `records` from the cache.
-        for f in group:
-            # Use cached metadata when available. If the (expanded) sibling
-            # wasn't part of the original input set, create a lightweight
-            # placeholder FileRecord so planning can continue without probing.
-            rec = film_info_cache.get(f)
+        for key, seed in seed_by_key.items():
+            rec = record_by_seed.get(seed)
             if rec is None:
-                # First try direct lookup by expected .log path (same dir, stem + '.log')
-                stem = stem_map.get(f, match_suffix(os.path.basename(f))[0])
-                dirpath = dir_map.get(f, os.path.dirname(f))
-                candidates: list[str] = []
-                try:
-                    candidates.append(os.path.join(dirpath, stem + ".log"))
-                except Exception:
-                    pass
-                # Also consider any originally prefetched input files that share the same stem
-                for p in input_files:
-                    if match_suffix(os.path.basename(p))[0] == stem:
-                        candidates.append(p)
+                # Never fabricate a record (e.g. video_exists inferred from a
+                # sidecar's existence): stop before any move is planned.
+                raise RuntimeError(f"Metadata analysis returned no record for {seed}")
+            record_by_key[key] = rec
 
-                rep: FileRecord | None = None
-                for cand in candidates:
-                    rep = prefetch_by_path.get(cand) or film_info_cache.get(cand)
-                    if rep is not None:
-                        break
-
-                if rep is not None:
-                    # Carry over *every* field from the stem's representative so
-                    # a newly added FileRecord field cannot silently be forgotten
-                    # here (that is how log_include_match ended up as None).
-                    rec = dataclasses.replace(rep, file=f)
-                else:
-                    exists = os.path.exists(f)
-                    mod_date = None
-                    try:
-                        if exists:
-                            mod_date = os.path.getmtime(f)
-                    except Exception:
-                        mod_date = None
-                    rec = FileRecord(file=f, video_exists=exists, mod_date=mod_date)
-                film_info_cache[f] = rec
-            records.append(rec)
-
-        valid_records = [r for r in records if r.video_exists]
-
-        # Also update progress at group boundary in case some groups had no
-        # uncached files (ensures steady progress even when cached entries are used).
+    total_groups = len(group_identities)
+    for group_idx, identities in enumerate(group_identities):
         if progress_cb is not None:
             # Report planning progress as groups processed / total groups.
             progress_cb(group_idx + 1, total_groups)
 
-        # Case: no video exists for any file in the group
-        if not valid_records:
-            for r in records:
-                group_name = get_group_name(r.file, duptype, file_to_groupkey)
-                files_to_move[r.file] = MoveAction(novideo_target, "NO_VIDEO", group_name, resolution=r.resolution)
-            continue
+        keys = list(identities)
+        records = [record_by_key[key] for key in keys]
+        valid_records = [r for r in records if r.video_exists]
 
-        if keep_resolution_audio_variants:
+        if not valid_records:
+            representatives = []
+        elif keep_resolution_audio_variants:
             representatives = select_variant_representatives(
                 valid_records,
                 max_duration_diff_longer=max_duration_diff_longer,
@@ -564,181 +523,100 @@ def build_move_plan(
 
         kept_by_key: dict[tuple[str, str], FileRecord] = {}
         for representative in representatives:
-            representative_stem = stem_map.get(
-                representative.file,
-                match_suffix(os.path.basename(representative.file))[0],
+            kept_by_key.setdefault(recording_key(representative.file), representative)
+
+        # One keep reason per selected recording, computed once against the
+        # other recordings of the same bucket (all competitors when variants
+        # are off) and mapped back to every sibling of that recording.
+        reason_by_key: dict[tuple[str, str], str] = {}
+        for key, rep in kept_by_key.items():
+            if keep_resolution_audio_variants:
+                competitors = [
+                    candidate
+                    for candidate in valid_records
+                    if candidate.file != rep.file
+                    and variant_bucket(candidate) == variant_bucket(rep)
+                ]
+            else:
+                competitors = [
+                    candidate for candidate in valid_records if candidate.file != rep.file
+                ]
+            reason_by_key[key] = determine_keep_reason(
+                rep,
+                competitors,
+                selection_priorities or DEFAULT_SELECTION_PRIORITIES,
+                max_errors_when_mc,
+                max_duration_diff_longer,
+                max_duration_diff_shorter,
             )
-            representative_dir = os.path.dirname(representative.file)
-            kept_by_key.setdefault((representative_dir, representative_stem), representative)
 
-        for r in records:
-            src = r.file
-            group_name = get_group_name(src, duptype, file_to_groupkey)
-            src_stem = stem_map.get(src, match_suffix(os.path.basename(src))[0])
-            src_dir = dir_map.get(src, os.path.dirname(src))
-            rep = kept_by_key.get((src_dir, src_stem))
+        for key in keys:
+            rec = record_by_key[key]
+            group_name = get_group_name(seed_by_key[key], duptype, file_to_groupkey)
+            rep = kept_by_key.get(key)
+            identity_files = _identity_files(key)
 
-            # KEEP only the selected representative file and its siblings in
-            # the same directory. Files in other directories with the same stem
-            # are treated as DUPLICATE.
-            if rep is not None:
-                base_action = "KEEP_MC" if getattr(rep, "multichannel", False) else "KEEP"
-                has_errors = getattr(rep, "error_count", None) is not None and getattr(rep, "error_count", 0) > 0
-                has_duration_values = getattr(rep, "video_duration", None) is not None and getattr(rep, "rec_duration", None) is not None
-                is_too_long = has_duration_values and (rep.video_duration - rep.rec_duration) > max_duration_diff_longer
-                is_too_short = has_duration_values and (rep.video_duration - rep.rec_duration) < -max_duration_diff_shorter
-
-                if is_too_long:
-                    action = f"{base_action}_WITH_LONGER_DURATION"
-                elif is_too_short:
-                    action = f"{base_action}_WITH_SHORTER_DURATION"
-                elif has_errors:
-                    action = f"{base_action}_WITH_ERRORS"
+            res_str = str(rec.resolution or "unknown")
+            audio_str = rec.audio_format or "unknown"
+            err_count = rec.error_count or 0
+            length_flag = ""
+            if rec.video_duration is not None and rec.rec_duration is not None:
+                difference = rec.video_duration - rec.rec_duration
+                if difference > max_duration_diff_longer:
+                    length_flag = "longer"
+                elif difference < -max_duration_diff_shorter:
+                    length_flag = "shorter"
                 else:
-                    action = base_action
+                    length_flag = "ok"
 
-                key = (action, src)
-                if key not in already_logged:
+            if rep is not None:
+                action = "KEEP_MC" if rep.multichannel else "KEEP"
+                if length_flag in ("longer", "shorter"):
+                    action += f"_WITH_{length_flag.upper()}_DURATION"
+                elif err_count:
+                    action += "_WITH_ERRORS"
+                reason = reason_by_key[key]
+                attrs = _video_attrs(res_str, audio_str, length_flag, err_count, action)
+                for src in identity_files:
+                    log_key = (action, src)
+                    if log_key in already_logged:
+                        continue
+                    already_logged.add(log_key)
                     file_size = _get_file_size(src)
-
-                    # Representative resolution/audio/length/errors come from rep
-                    if getattr(rep, "resolution", None) is not None:
-                        if rep.resolution >= 1080:
-                            res_str = "1080"
-                        elif rep.resolution >= 720:
-                            res_str = "720"
-                        else:
-                            res_str = "unknown"
-                    else:
-                        res_str = "unknown"
-
-                    if getattr(rep, "audio_format", None):
-                        audio_str = rep.audio_format
-                    elif getattr(rep, "multichannel", None) is True:
-                        audio_str = "MC"
-                    elif getattr(rep, "multichannel", None) is False:
-                        audio_str = "Stereo"
-                    else:
-                        audio_str = "unknown"
-
-                    length_flag = ""
-                    if has_duration_values:
-                        if is_too_long:
-                            length_flag = "longer"
-                        elif is_too_short:
-                            length_flag = "shorter"
-                        else:
-                            length_flag = "ok"
-
-                    err_count = rep.error_count if getattr(rep, "error_count", None) is not None else 0
-
-                    # For KEEP lines include a reason in the found_path column
-                    if keep_resolution_audio_variants:
-                        competitors = [
-                            candidate
-                            for candidate in valid_records
-                            if candidate.file != rep.file
-                            and variant_bucket(candidate) == variant_bucket(rep)
-                        ]
-                    else:
-                        competitors = [
-                            candidate for candidate in valid_records if candidate.file != rep.file
-                        ]
-
-                    reason = determine_keep_reason(
-                        rep,
-                        competitors,
-                        selection_priorities or DEFAULT_SELECTION_PRIORITIES,
-                        max_errors_when_mc,
-                        max_duration_diff_longer,
-                        max_duration_diff_shorter,
-                    )
                     log_fn(f"[{action}]\t{group_name}\t{src}\t{reason}\t{res_str}\t{audio_str}\t{length_flag}\t{err_count}")
                     action_counter[action] += 1
                     size_counter[action] += file_size
-                    # record resolution counters for kept files
-                    res = rep.resolution if getattr(rep, "resolution", None) is not None else 0
-                    resolution_by_action[action][res] += 1
-                    resolution_size_by_action[action][res] += file_size
-                    # record attribute flags for this file
-                    attrs: list[str] = []
-                    if getattr(rep, "audio_format", None):
-                        attrs.append(rep.audio_format)
-                    if rep.multichannel:
-                        attrs.append("MC")
-                    if rep.error_count is not None and rep.error_count > 0:
-                        attrs.append("ERRORS")
-                    if has_duration_values and is_too_long:
-                        attrs.append("LONGER")
-                    if has_duration_values and is_too_short:
-                        attrs.append("SHORTER")
-                    if rep.resolution is not None:
-                        if rep.resolution >= 1080:
-                            attrs.append("1080")
-                        elif rep.resolution >= 720:
-                            attrs.append("720")
-                    # mark as KEEP so we get cross-counts with other attributes
-                    attrs.append("KEEP")
-                    # ensure attributes are unique to avoid double-counting
-                    attrs = list(dict.fromkeys(attrs))
-                    for a in attrs:
-                        for b in attrs:
-                            attr_matrix[a][b] += 1
-                    already_logged.add(key)
+                    if src.lower().endswith(VIDEO_SUFFIXES):
+                        _count_video(
+                            action, rep.resolution, file_size, attrs,
+                            resolution_by_action, resolution_size_by_action, attr_matrix,
+                        )
                 continue
 
-            # Determine move destination
-            has_errors = r.error_count is not None and r.error_count > 0
-            has_duration_values = r.video_duration is not None and r.rec_duration is not None
-            is_too_long = has_duration_values and (r.video_duration - r.rec_duration) > max_duration_diff_longer
-            is_too_short = has_duration_values and (r.video_duration - r.rec_duration) < -max_duration_diff_shorter
-
-            if not r.video_exists:
+            if not rec.video_exists:
                 dst_root = novideo_target
                 action = "NO_VIDEO"
-            elif is_too_long:
+            elif length_flag in ("longer", "shorter"):
                 dst_root = error_target
-                action = "DUPLICATE_WITH_LONGER_DURATION"
-            elif is_too_short:
+                action = f"DUPLICATE_WITH_{length_flag.upper()}_DURATION"
+            elif err_count:
                 dst_root = error_target
-                action = "DUPLICATE_WITH_SHORTER_DURATION"
-            elif not r.multichannel and has_errors:
-                dst_root = error_target
-                action = "DUPLICATE_WITH_ERRORS"
-            elif r.multichannel and has_errors:
-                dst_root = error_target
-                action = "DUPLICATE_WITH_ERRORS_MC"
+                action = "DUPLICATE_WITH_ERRORS_MC" if rec.multichannel else "DUPLICATE_WITH_ERRORS"
             else:
                 dst_root = target_root
                 action = "DUPLICATE"
 
-            files_to_move[src] = MoveAction(dst_root, action, group_name, resolution=r.resolution)
-            # Collect attributes for moved files to be counted in execute_move_plan
-            attrs_move: list[str] = []
-            if r.audio_format:
-                attrs_move.append(r.audio_format)
-            if r.multichannel:
-                attrs_move.append("MC")
-            if r.error_count is not None and r.error_count > 0:
+            attrs_move = [res_str, "NO_VIDEO" if not rec.video_exists else "DUPLICATE"]
+            if rec.audio_format:
+                attrs_move.append(rec.audio_format)
+            if length_flag:
+                attrs_move.append(length_flag.upper())
+            if err_count:
                 attrs_move.append("ERRORS")
-            if has_duration_values and is_too_long:
-                attrs_move.append("LONGER")
-            if has_duration_values and is_too_short:
-                attrs_move.append("SHORTER")
-            # mark presence of duration values and OK state for files within bounds
-            if has_duration_values and not is_too_long and not is_too_short:
-                attrs_move.append("OK")
-            if r.resolution is not None:
-                if r.resolution >= 1080:
-                    attrs_move.append("1080")
-                elif r.resolution >= 720:
-                    attrs_move.append("720")
-            attrs_move.append("DUPLICATE")
-            # ensure attributes are unique before storing to avoid duplicates
-            attrs_move = list(dict.fromkeys(attrs_move))
-            attrs_by_file[src] = attrs_move
-            # record numeric error count for this file to be used during execute
-            errors_by_file[src] = r.error_count if r.error_count is not None else 0
+            for src in identity_files:
+                files_to_move[src] = MoveAction(dst_root, action, group_name, resolution=rec.resolution)
+                attrs_by_file[src] = attrs_move
+                errors_by_file[src] = err_count
 
     t_total = time.perf_counter() - t_build_start
     try:
@@ -757,6 +635,42 @@ def build_move_plan(
     )
 
 
+def _move_one(
+    source: str, dst: str, move: MoveAction, log_fn: Callable[[str], None],
+) -> tuple[str, int, str]:
+    """Return the sole outcome, resolved source size and destination detail."""
+    size = 0
+    try:
+        if not os.path.exists(source):
+            parent = os.path.dirname(source) or os.curdir
+            name = os.path.basename(source).lower()
+            for entry in os.listdir(parent):
+                if entry.lower() == name:
+                    resolved = os.path.join(parent, entry)
+                    log_fn(f"[CHECK_RESOLVE]\t{move.group_name}\t{source}\tresolved_to={resolved}")
+                    source = resolved
+                    break
+
+        size = os.path.getsize(source)
+        if os.path.lexists(dst):
+            return "SKIP_EXISTS", size, dst
+
+        dst_dir = os.path.dirname(dst)
+        os.makedirs(dst_dir, exist_ok=True)
+        ensure_output_permissions(dst_dir, is_dir=True)
+        permissions.copy_dir_permissions(os.path.dirname(source), dst_dir)
+        moved, kind = safe_move_file(source, dst, log_fn)
+    except OSError as exc:
+        return "ERROR_MOVE", size, f"{dst}: {exc}"
+
+    if moved:
+        ensure_output_permissions(dst, is_dir=False)
+        return move.action, size, dst
+    if kind == "conflict":
+        return "SKIP_EXISTS", size, dst
+    return "ERROR_MOVE", size, f"{dst}: {kind}"
+
+
 def execute_move_plan(
     files_to_move: dict[str, MoveAction],
     source_root: str,
@@ -771,169 +685,34 @@ def execute_move_plan(
     """Execute or dry-run the move plan."""
     if size_counter is None:
         size_counter = Counter()
-    # Per-action resolution counters: action -> Counter(resolution->count)
-    from collections import defaultdict
-
     resolution_by_action: dict[str, Counter] = defaultdict(Counter)
     resolution_size_by_action: dict[str, Counter] = defaultdict(Counter)
     attr_matrix: dict[str, Counter] = defaultdict(Counter)
-    sorted_items = sorted(files_to_move.items())
-    total = len(sorted_items)
-    for idx, (file_path, move) in enumerate(sorted_items):
-        rel = os.path.relpath(file_path, source_root)
-        dst = os.path.join(move.dst_root, rel)
-
-        file_size = _get_file_size(file_path)
-        # Append error count for moves when available
-        err_count = errors_by_file.get(file_path, 0) if errors_by_file is not None else 0
-        # Build appended attribute columns for moved files: resolution, audio, length_flag, errors
-        # Start with attrs coming from attrs_by_file (if provided)
-        attrs_move = []
-        if attrs_by_file and file_path in attrs_by_file:
-            attrs_move.extend(attrs_by_file[file_path])
-        # Normalize resolution
-        if getattr(move, "resolution", None) is not None:
-            if move.resolution >= 1080:
-                res_str = "1080"
-            elif move.resolution >= 720:
-                res_str = "720"
-            else:
-                res_str = "unknown"
-        else:
-            res_str = "unknown"
-
-        audio_format = next(
-            (a for a in attrs_move if isinstance(a, str) and "." in a and a[0].isdigit()),
-            None,
-        )
-        if audio_format:
-            audio_str = audio_format
-        elif "MC" in attrs_move:
-            audio_str = "MC"
-        elif attrs_move:
-            audio_str = "Stereo"
-        else:
-            audio_str = "unknown"
-
-        length_flag = ""
-        if "LONGER" in attrs_move:
-            length_flag = "longer"
-        elif "SHORTER" in attrs_move:
-            length_flag = "shorter"
-        elif "OK" in attrs_move:
-            length_flag = "ok"
-
-        # err_count is numeric
-        # Log with destination and appended attributes
-        log_fn(f"[{move.action}]\t{move.group_name}\t{file_path}\t{dst}\t{res_str}\t{audio_str}\t{length_flag}\t{err_count}")
-        action_counter[move.action] += 1
-        size_counter[move.action] += file_size
-        # Only count resolution and attributes for actual video files.
-        if str(file_path).lower().endswith(VIDEO_SUFFIXES):
-            # Track resolution distribution per action (use 0 for unknown)
-            res = move.resolution if getattr(move, "resolution", None) is not None else 0
-            resolution_by_action[move.action][res] += 1
-            resolution_size_by_action[move.action][res] += file_size
-        # attributes for moved file: prefer attrs_by_file from build, but ensure resolution/DUPLICATE tags present
-        attrs_move = []
-        if attrs_by_file and file_path in attrs_by_file:
-            attrs_move.extend(attrs_by_file[file_path])
-            # If move.resolution is not available, don't trust resolution tags coming
-            # from attrs_by_file (these can be sidecar/meta files). Remove them so
-            # resolution counts come only from `move.resolution`.
-            if getattr(move, "resolution", None) is None:
-                attrs_move = [a for a in attrs_move if a not in ("720", "1080")]
-        # normalize resolution tag: remove any existing resolution tags
-        # then append the correct tag from move.resolution (if available).
-        attrs_move = [a for a in attrs_move if a not in ("720", "1080")]
-        if move.resolution is not None:
-            if move.resolution >= 1080:
-                attrs_move.append("1080")
-            elif move.resolution >= 720:
-                attrs_move.append("720")
-        # ensure DUPLICATE tag
-        if "DUPLICATE" not in attrs_move and move.action.startswith("DUPLICATE"):
-            attrs_move.append("DUPLICATE")
-        # ensure uniqueness before counting to avoid accidental duplicates
-        attrs_move = list(dict.fromkeys(attrs_move))
-        # Only include attribute counts for actual video files
-        if str(file_path).lower().endswith(VIDEO_SUFFIXES):
-            for a in attrs_move:
-                for b in attrs_move:
-                    attr_matrix[a][b] += 1
-
+    total = len(files_to_move)
+    for idx, (file_path, move) in enumerate(sorted(files_to_move.items()), 1):
         if progress_cb is not None:
-            progress_cb(idx + 1, total)
+            progress_cb(idx, total)
 
+        dst = os.path.join(move.dst_root, os.path.relpath(file_path, source_root))
         if mode == "m":
-            # Establish the resolved source path before any permission copying
-            # or destination access so a previous iteration's path can never leak.
-            src_to_move = file_path
-            exists = os.path.exists(file_path)
-            # If source doesn't exist, attempt a case-insensitive resolution
-            # in the parent directory (handles Windows/Samba case mismatches).
-            if not exists:
-                parent = os.path.dirname(file_path) or os.path.sep
-                base = os.path.basename(file_path)
-                try:
-                    for entry in os.listdir(parent):
-                        if entry.lower() == base.lower():
-                            candidate = os.path.join(parent, entry)
-                            log_fn(f"[CHECK_RESOLVE]\t{move.group_name}\t{file_path}\tresolved_to={candidate}")
-                            src_to_move = candidate
-                            exists = True
-                            break
-                except Exception as e:
-                    log_fn(f"[CHECK_RESOLVE_FAIL]\t{move.group_name}\t{file_path}\t{e}")
-            dst_dir = os.path.dirname(dst)
-            os.makedirs(dst_dir, exist_ok=True)
-            ensure_output_permissions(dst_dir, is_dir=True)
-            # Attempt to copy permissions from the source directory to the
-            # newly created destination directory so mirrored structure keeps
-            # the same POSIX mode/ownership when possible.
-            try:
-                from avior_dedup.permissions import copy_dir_permissions
+            action, file_size, detail = _move_one(file_path, dst, move, log_fn)
+        else:
+            action, file_size, detail = move.action, _get_file_size(file_path), dst
 
-                src_dir_perm = os.path.dirname(src_to_move)
-                copy_dir_permissions(src_dir_perm, dst_dir)
-            except Exception:
-                pass
-            try:
-                if not os.path.exists(dst):
-                    try:
-                        if not os.path.exists(src_to_move):
-                            # Source still missing — log and continue
-                            log_fn(f"[ERROR_MOVE]\t{move.group_name}\t{src_to_move}\t{dst}\t[WinError 2] The system cannot find the file specified")
-                            action_counter["ERROR_MOVE"] += 1
-                        else:
-                            # If resolution changed, adjust size counters to reflect actual file
-                            actual_size = _get_file_size(src_to_move)
-                            if actual_size != file_size:
-                                delta = actual_size - file_size
-                                size_counter[move.action] += delta
-                                # also adjust resolution_size_by_action if applicable
-                                if str(src_to_move).lower().endswith(VIDEO_SUFFIXES):
-                                    res = move.resolution if getattr(move, "resolution", None) is not None else 0
-                                    resolution_size_by_action[move.action][res] += delta
-
-                            moved_ok, kind = safe_move_file(src_to_move, dst, log_fn)
-                            if moved_ok:
-                                ensure_output_permissions(dst, is_dir=False)
-                            elif kind == "conflict":
-                                log_fn(f"[SKIP_EXISTS]\t{move.group_name}\t{dst}")
-                                action_counter["SKIP_EXISTS"] += 1
-                            else:
-                                log_fn(f"[ERROR_MOVE]\t{move.group_name}\t{src_to_move}\t{dst}\t{kind}")
-                                action_counter["ERROR_MOVE"] += 1
-                    except OSError as e:
-                        # OS errors (permissions, etc.) — log and continue
-                        log_fn(f"[ERROR_MOVE]\t{move.group_name}\t{src_to_move}\t{dst}\t{e}")
-                        action_counter["ERROR_MOVE"] += 1
-                else:
-                    log_fn(f"[SKIP_EXISTS]\t{move.group_name}\t{dst}")
-                    action_counter["SKIP_EXISTS"] += 1
-            except Exception as e:
-                # Catch-all to prevent aborting the run; log and continue
-                log_fn(f"[ERROR_MOVE]\t{move.group_name}\t{file_path}\t{dst}\t{e}")
-                action_counter["ERROR_MOVE"] += 1
+        attrs = attrs_by_file.get(file_path, ()) if attrs_by_file else ()
+        err_count = errors_by_file.get(file_path, 0) if errors_by_file else 0
+        res_str = str(move.resolution or "unknown")
+        # Recorder layouts include both decimal and raw channel-pair labels.
+        audio_str = next((a for a in attrs if re.fullmatch(r"\d+[./]\d+", a)), "unknown")
+        length_flag = next((a.lower() for a in attrs if a in ("LONGER", "SHORTER", "OK")), "")
+        detail = detail.replace("\t", " ").replace("\r", " ").replace("\n", " ")
+        log_fn(f"[{action}]\t{move.group_name}\t{file_path}\t{detail}\t{res_str}\t{audio_str}\t{length_flag}\t{err_count}")
+        action_counter[action] += 1
+        size_counter[action] += file_size
+        if file_path.lower().endswith(VIDEO_SUFFIXES):
+            _count_video(
+                action, move.resolution, file_size,
+                _video_attrs(res_str, audio_str, length_flag, err_count, action),
+                resolution_by_action, resolution_size_by_action, attr_matrix,
+            )
     return resolution_by_action, resolution_size_by_action, attr_matrix

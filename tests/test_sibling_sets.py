@@ -58,8 +58,6 @@ def test_find_related_files_agrees_between_searchmove_and_library(tmp_path):
     for name in names:
         (tmp_path / name).write_text("x", encoding="utf-8")
 
-    searchmove_mover._DIRECTORY_FILE_INDEX_CACHE.clear()
-
     searchmove_siblings = {
         os.path.basename(p)
         for p in searchmove_mover.find_related_files(str(tmp_path / "Film A.nfo"))

@@ -8,6 +8,11 @@ must probe video existence case-insensitively.
 from __future__ import annotations
 
 import os
+import sys
+
+import pytest
+
+from avior_dedup.add_rating import cli
 
 from movie_metadata.config import RunConfig
 
@@ -37,6 +42,34 @@ def _run(source, tmp_path, monkeypatch, **flags) -> tuple[str, list[str]]:
 
     search_path(str(source), str(output), cfg, log_file=str(log))
     return output.read_text(encoding="utf-8"), seen
+
+
+@pytest.mark.parametrize("case", ["missing", "output", "log", "recursive", "empty"])
+def test_scan_exit(tmp_path, monkeypatch, case, capsys):
+    source = tmp_path / "source"
+    if case != "missing":
+        source.mkdir()
+    out = tmp_path if case == "output" else tmp_path / "out"
+    log = tmp_path if case == "log" else tmp_path / "log"
+    argv = ["avior-add-rating", str(source), str(out), "--no-use-plot-similarity", "--log-file", str(log)]
+    if case == "recursive":
+        argv.append("--recursive")
+
+        def walk(path, onerror=None):
+            if onerror:
+                onerror(PermissionError("denied"))
+            return iter(())
+
+        monkeypatch.setattr(os, "walk", walk)
+    monkeypatch.setattr(sys, "argv", argv)
+    if case == "empty":
+        assert cli.main() is None
+    else:
+        with pytest.raises(SystemExit) as exc:
+            cli.main()
+        assert exc.value.code == 1
+        if case == "recursive":
+            assert "Cannot list source directory" in capsys.readouterr().out
 
 
 class TestCleanNfoFilenames:
@@ -105,6 +138,40 @@ class TestCleanNfoFilenames:
 
 
 class TestRemoveOrphanMd:
+    @pytest.mark.parametrize("fail", [True, False])
+    def test_incomplete_listing(self, tmp_path, monkeypatch, fail):
+        source = tmp_path / "source"
+        source.mkdir()
+        paths = [source / ("Movie." + ext) for ext in ("nfo", "txt", "log", "mkv")]
+        for path in paths:
+            path.write_bytes(b"original")
+        listing = os.listdir
+        seen = False
+
+        def limited(directory):
+            nonlocal seen
+            if str(directory) == str(source):
+                if seen:
+                    if fail:
+                        raise PermissionError("denied")
+                    return [path.name for path in paths[:-1]]
+                seen = True
+            return listing(directory)
+
+        monkeypatch.setattr(os, "listdir", limited)
+        monkeypatch.setattr(scanner_module, "addrating2xmlfile", lambda *args: None)
+        cfg = RunConfig()
+        cfg.remove_orphan_md = True
+        cfg.recursive = False
+        out = tmp_path / "out"
+        result = search_path(str(source), str(out), cfg, str(tmp_path / "log"))
+        assert paths[-1].read_bytes() == b"original"
+        if fail:
+            assert all(p.read_bytes() == b"original" for p in paths)
+            assert "Cannot verify video siblings" in out.read_text()
+            assert "REMOVED ORPHAN MD" not in out.read_text()
+        assert result is not fail
+
     def test_never_deletes_the_current_nfo(self, tmp_path, monkeypatch):
         source = tmp_path / "films"
         source.mkdir()

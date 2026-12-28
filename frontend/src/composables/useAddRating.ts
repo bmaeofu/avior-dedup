@@ -55,8 +55,10 @@ export function useAddRating() {
     runId: number,
     onLine: (line: string) => void,
     onStatus: (state: string, error: string | null) => void,
+    onReplay: () => void,
+    onDisconnect: () => void,
   ): () => void {
-    return streamRunSocket(`/api/addrating/ws/runs/${runId}`, onLine, onStatus)
+    return streamRunSocket(`/api/addrating/ws/runs/${runId}`, onLine, onStatus, onReplay, onDisconnect)
   }
 
   return {

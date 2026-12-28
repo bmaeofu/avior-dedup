@@ -119,24 +119,18 @@ async def get_scraper_run(run_id: int) -> dict[str, Any]:
 @router.get("/results")
 async def get_scraper_results() -> dict[str, list[dict[str, Any]]]:
     """Return result-bearing log lines across all scraper runs."""
-    return {"results": history.list_result_lines(RESULT_PATTERNS)}
+    return {"results": history.list_result_lines(_manager.module, RESULT_PATTERNS)}
 
 
 @router.delete("/runs/{run_id}", status_code=204)
 async def cancel_scraper_run(run_id: int) -> None:
     """Cancel a running scraper job."""
-    entry = _manager.runs.get(run_id)
-    if entry is None:
-        raise HTTPException(status_code=404, detail="Run not found")
-    if entry.state != "running":
-        raise HTTPException(status_code=409, detail="Run is not running")
-    entry.cancelled = True
-    proc = entry.process
-    if proc is not None:
-        try:
-            proc.kill()
-        except ProcessLookupError:
-            pass
+    try:
+        _manager.cancel(run_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="Run not found") from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=409, detail="Run is not running") from exc
 
 
 @router.get("/info")

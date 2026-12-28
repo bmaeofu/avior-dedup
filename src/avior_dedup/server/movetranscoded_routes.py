@@ -249,18 +249,12 @@ async def get_move_transcoded_run(run_id: int) -> dict[str, Any]:
 @router.delete("/runs/{run_id}", status_code=204)
 async def cancel_move_transcoded_run(run_id: int) -> None:
     """Cancel a running move_transcoded job."""
-    entry = _manager.runs.get(run_id)
-    if entry is None:
-        raise HTTPException(status_code=404, detail="Run not found")
-    if entry.state != "running":
-        raise HTTPException(status_code=409, detail="Run is not running")
-    entry.cancelled = True
-    proc = entry.process
-    if proc is not None:
-        try:
-            proc.kill()
-        except ProcessLookupError:
-            pass
+    try:
+        _manager.cancel(run_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="Run not found") from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=409, detail="Run is not running") from exc
 
 
 @router.get("/status")

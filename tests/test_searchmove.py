@@ -162,6 +162,95 @@ class TestSearchXmlFile:
 # ---------------------------------------------------------------------------
 
 class TestRunSearchMoveJob:
+    @pytest.mark.parametrize("mode,status", [
+        (ActivityMode.COPY, "copied"), (ActivityMode.TEST, "test run"),
+        (ActivityMode.MOVE, "moved"), (ActivityMode.DELETE, "deleted"),
+    ])
+    @pytest.mark.parametrize("folders", [("A",), ("A", "B")])
+    def test_sibling_unit(self, tmp_path, mode, status, folders):
+        source = tmp_path / "source"
+        for folder in folders:
+            directory = source / folder
+            directory.mkdir(parents=True)
+            for ext in (".txt", ".plot.txt", ".mkv"):
+                (directory / ("Movie" + ext)).write_text("MATCH_TOKEN")
+        events = []
+        output = tmp_path / "matches"
+        result = run_search_move_job(
+            str(source), str(tmp_path / "dest"), mode, [".txt"], ["MATCH_TOKEN"],
+            recursive=True, preserve_dirs=True, output_path=str(output),
+            progress_cb=lambda **event: events.append(event),
+        )
+        assert result.files_matched == len(result.matches) == 2 * len(folders)
+        assert all(m.file_path in output.read_text(encoding="utf-8") for m in result.matches)
+        assert result.action_counts == {status: 3 * len(folders)}
+        last = [e for e in events if e["phase"] == "executing"][-1]
+        assert last["files_moved"] == last["total_files_to_move"] == len(folders)
+        assert len(list(source.glob("*/*"))) == (0 if status in ("deleted", "moved") else 3 * len(folders))
+
+    def test_unknown_suffixes_are_independent(self, tmp_path):
+        src = tmp_path / "source"
+        src.mkdir()
+        for name in ("Film.abc", "Film.xyz"):
+            (src / name).write_text("MATCH_TOKEN")
+        result = run_search_move_job(
+            str(src), str(tmp_path / "dest"), ActivityMode.COPY,
+            [".abc", ".xyz"], ["MATCH_TOKEN"],
+        )
+        assert result.action_counts == {"copied": 2}
+        assert (tmp_path / "dest/Film.abc").is_file()
+        assert (tmp_path / "dest/Film.xyz").is_file()
+
+    def test_job_local_sibling_lookup(self, tmp_path, monkeypatch):
+        from unittest.mock import Mock
+        from avior_dedup.searchmove import searcher
+
+        src = tmp_path / "source"
+        src.mkdir()
+        video = src / "Movie.mkv"
+        video.write_bytes(b"video")
+        proxy = Mock(wraps=os, name="posix_os")
+        proxy.name = "posix"
+        proxy.path = Mock(wraps=os.path)
+        proxy.path.exists.side_effect = lambda p: Path(p).name in os.listdir(Path(p).parent)
+        monkeypatch.setattr(searcher, "os", proxy)
+
+        def job(condition, mode=ActivityMode.TEST, **kwargs):
+            return run_search_move_job(
+                str(src), str(tmp_path / "dest"), mode, [".mkv"],
+                [f"sibling:.nfo:{condition}"], **kwargs,
+            )
+
+        for present in (False, True, False):
+            nfo = src / "MOVIE.NFO"
+            if present:
+                nfo.touch()
+            else:
+                nfo.unlink(missing_ok=True)
+            assert job("!exists").files_matched == int(not present)
+            assert job("exists").files_matched == int(present)
+        proxy.listdir.side_effect = PermissionError("denied")
+        with pytest.raises(PermissionError):
+            job("!exists", ActivityMode.DELETE)
+        assert video.read_bytes() == b"video"
+
+    def test_cancel_does_not_reuse_source_index(self, tmp_path):
+        src = tmp_path / "source"
+        src.mkdir()
+        for name in ("A.txt", "B.txt"):
+            (src / name).write_text("MATCH_TOKEN")
+        args = (str(src), str(tmp_path / "dest"), ActivityMode.TEST, [".txt"], ["MATCH_TOKEN"])
+        cancel = False
+
+        def progress(**event):
+            nonlocal cancel
+            cancel = event.get("files_moved") == 1
+
+        with pytest.raises(SearchMoveCancelled):
+            run_search_move_job(*args, progress_cb=progress, cancel_check=lambda: cancel)
+        (src / "A.mkv").touch()
+        assert run_search_move_job(*args).action_counts == {"test run": 3}
+
     def test_positive_found_negative_skipped(self):
         """Run the job against the combined test-data directory in test mode."""
         with tempfile.TemporaryDirectory() as tmp_dest:

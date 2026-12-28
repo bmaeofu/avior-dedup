@@ -207,15 +207,16 @@ def list_run_log(run_id: int) -> list[str]:
     return [r["line"] for r in rows]
 
 
-def list_result_lines(patterns: list[str]) -> list[dict[str, Any]]:
-    """Return result-bearing log lines across runs, newest run first."""
+def list_result_lines(module: str, patterns: list[str]) -> list[dict[str, Any]]:
+    """Return one module's result lines, newest run first."""
     if not patterns:
         return []
-    where = " OR ".join("line LIKE ?" for _ in patterns)
+    where = " OR ".join("l.line LIKE ?" for _ in patterns)
     with _connect() as conn:
         rows = conn.execute(
-            f"SELECT run_id, line FROM run_log WHERE {where} ORDER BY run_id DESC, id",
-            [f"%{pattern}%" for pattern in patterns],
+            "SELECT l.run_id, l.line FROM runs r JOIN run_log l ON l.run_id = r.id "
+            f"WHERE r.module = ? AND ({where}) ORDER BY l.run_id DESC, l.id ASC",
+            [module, *(f"%{pattern}%" for pattern in patterns)],
         ).fetchall()
     return [{"run_id": r["run_id"], "line": r["line"]} for r in rows]
 

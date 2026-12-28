@@ -14,7 +14,6 @@ import os
 import re
 import xml.etree.ElementTree as ET
 from collections.abc import Callable
-from functools import lru_cache
 
 from avior_dedup.searchmove.models import SearchMatch
 from avior_dedup.searchmove.parser import parse_condition
@@ -29,7 +28,6 @@ from avior_dedup.dedup.io_utils import read_text  # noqa: E402
 # Generic helpers
 # ---------------------------------------------------------------------------
 
-@lru_cache(maxsize=4096)
 def _directory_entries_lower(directory: str) -> frozenset[str]:
     """Return case-normalized directory entries for fast sibling lookups."""
     return frozenset(entry.lower() for entry in os.listdir(directory))
@@ -38,7 +36,12 @@ def _directory_entries_lower(directory: str) -> frozenset[str]:
 _strip_to_stem = strip_to_stem
 
 
-def _has_sibling(path: str, suffix: str) -> bool:
+def _has_sibling(
+    path: str,
+    suffix: str,
+    *,
+    entries: Callable[[str], frozenset[str]] = _directory_entries_lower,
+) -> bool:
     """Check if a file with same stem and given suffix exists in same directory.
     
     Case-insensitive match for robustness on SMB/Windows.
@@ -47,7 +50,6 @@ def _has_sibling(path: str, suffix: str) -> bool:
     filename = os.path.basename(path)
     stem = _strip_to_stem(filename)
     candidate = os.path.join(directory, stem + suffix)
-    wanted_name = stem.lower() + suffix.lower()
 
     # Fast path: direct lookup is much cheaper than listing large SMB dirs.
     if os.path.exists(candidate):
@@ -57,14 +59,15 @@ def _has_sibling(path: str, suffix: str) -> bool:
     if os.name == "nt":
         return False
     
-    try:
-        entries = _directory_entries_lower(directory)
-        return wanted_name in entries
-    except OSError:
-        return False
+    return (stem + suffix).lower() in entries(directory)
 
 
-def _match_metadata(path: str, term: str) -> str | None:
+def _match_metadata(
+    path: str,
+    term: str,
+    *,
+    entries: Callable[[str], frozenset[str]] = _directory_entries_lower,
+) -> str | None:
     """Match metadata terms (fileext, sibling) without reading file contents.
     
     Returns matched value string or None.
@@ -93,7 +96,7 @@ def _match_metadata(path: str, term: str) -> str | None:
         if not suffix.startswith("."):
             suffix = "." + suffix
         
-        has_sibling = _has_sibling(path, suffix)
+        has_sibling = _has_sibling(path, suffix, entries=entries)
         
         if op == "exists":
             return "exists" if has_sibling else None
@@ -174,6 +177,8 @@ def match_and_or(
 def search_text_file(
     path: str,
     search_groups: list[list[list[str]]],
+    *,
+    entries: Callable[[str], frozenset[str]] = _directory_entries_lower,
 ) -> SearchMatch | None:
     """Search a plain-text file for matching terms.
 
@@ -191,7 +196,7 @@ def search_text_file(
         
         # Check if it's a metadata term (fileext, sibling, errors)
         if term.lower().startswith(("fileext:", "sibling:", "errors:")):
-            return _match_metadata(path, term)
+            return _match_metadata(path, term, entries=entries)
         
         # Fall back to content-based matching. Read file only once per path.
         if contents_cache is None and not content_read_failed:
@@ -459,6 +464,8 @@ def _xml_attr_match(root: ET.Element, search_string: str) -> str | None:
 def search_xml_file(
     path: str,
     search_groups: list[list[list[str]]],
+    *,
+    entries: Callable[[str], frozenset[str]] = _directory_entries_lower,
 ) -> SearchMatch | None:
     """Search an XML/NFO file for matching tag:value expressions or metadata terms."""
     parsed_root: ET.Element | None = None
@@ -472,7 +479,7 @@ def search_xml_file(
         
         # Check if it's a metadata term (fileext, sibling, errors)
         if search_string.lower().startswith(("fileext:", "sibling:", "errors:")):
-            return _match_metadata(path, search_string)
+            return _match_metadata(path, search_string, entries=entries)
         
         # Fall back to XML content matching. Parse XML only once per path.
         if not parse_attempted:

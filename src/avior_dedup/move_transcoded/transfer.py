@@ -35,8 +35,6 @@ from .config import Config
 from .pool import PoolIndex
 from .llm_genre import (
     UNKNOWN,
-    build_genre_context,
-    genre_llm_configured,
     suggest_genres,
 )
 from .series import discover_series_dirs, known_series_index, normalize_name, pick_canonical_spelling
@@ -455,21 +453,11 @@ def run_transfer(
         # ONE batched request for everything the rules could not classify AND
         # for every keyword-only genre guess; cached verdicts answer re-scans
         # without any request.
-        contexts = {}
-        if genre_llm_configured():
-            contexts.update({
-                normalize_name(stem): build_genre_context(video_path, stem, epg, plot)
-                for video_path, stem, epg, plot in queued
-            })
-            contexts.update({
-                normalize_name(stem): build_genre_context(video_path, stem, epg, plot)
-                for video_path, stem, epg, plot, _target in weak
-            })
+        video_paths = {normalize_name(stem): path for path, stem, _, _ in queued}
+        video_paths.update((normalize_name(stem), path) for path, stem, _, _, _ in weak)
         candidates = [(stem, epg, plot) for _path, stem, epg, plot in queued]
-        candidates += [
-            (stem, epg, plot) for _path, stem, epg, plot, _target in weak
-        ]
-        verdicts = suggest_genres(candidates, cfg, scope, log, contexts=contexts)
+        candidates.extend((stem, epg, plot) for _path, stem, epg, plot, _target in weak)
+        verdicts = suggest_genres(candidates, cfg, scope, log, video_paths=video_paths)
 
         for video_path, stem, _epg, _plot, target in weak:
             summary["weak"] += 1

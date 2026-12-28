@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import subprocess
@@ -21,7 +22,41 @@ from movie_metadata.recording_log import (
     count_errors,
     is_multichannel_from_log,
 )
-from movie_metadata.suffixes import VIDEO_SUFFIXES, match_suffix
+from movie_metadata.suffixes import ALL_SUFFIXES, VIDEO_SUFFIXES, match_suffix
+
+_Recording = tuple[str, str]
+_RECORDER_LOG_SUFFIXES = (".log", *(ext + ".log" for ext in VIDEO_SUFFIXES))
+
+
+def recording_key(path: str) -> tuple[str, str]:
+    """Return the identity of one recording: (directory, exact stem).
+
+    The stem is the exact-spelling base name produced by ``match_suffix``;
+    two files belong to the same recording only when they share both the
+    directory and that stem.
+    """
+    return os.path.dirname(path), match_suffix(os.path.basename(path))[0]
+
+
+def _recording_seed(paths: list[str]) -> str:
+    """Return the representative path of a recording.
+
+    Preference order: plain ``<stem>.log``, then any other log variant, then
+    the video, then any remaining file; lexically first within each tier.
+    """
+    def _rank(path: str) -> tuple[int, str]:
+        suffix = (match_suffix(os.path.basename(path))[1] or "").lower()
+        if suffix == ".log":
+            tier = 0
+        elif suffix.endswith(".log"):
+            tier = 1
+        elif suffix in VIDEO_SUFFIXES:
+            tier = 2
+        else:
+            tier = 3
+        return tier, os.path.basename(path)
+
+    return min(paths, key=_rank)
 
 
 def _canonical_case_key(name: str) -> str:
@@ -198,43 +233,16 @@ def get_audio_format_from_log(lines: list[str], max_seconds: int = 25) -> Option
 # ffprobe
 # -----------------------------
 
-@functools.lru_cache(maxsize=8192)
-def get_media_duration_ffprobe(path: str, timeout: int = 10) -> Optional[float]:
-    """Run ffprobe to get media duration. Uses a timeout and an LRU cache to
-    avoid repeated slow probes on networked filesystems. Returns None on
-    failure or timeout.
-    """
-    try:
-        cmd = [
-            "ffprobe",
-            "-v",
-            "error",
-            "-show_entries",
-            "format=duration",
-            "-of",
-            "default=noprint_wrappers=1:nokey=1",
-            path,
-        ]
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
-        duration_str = (result.stdout or "").strip()
-
-        if not duration_str:
-            return None
-
-        return float(duration_str)
-
-    except subprocess.TimeoutExpired:
-        # ffprobe hung / was too slow — bail out and let callers fall back
-        return None
-    except Exception:
-        return None
+MediaProbe = Callable[[str], tuple[float | None, int | None, str | None]]
 
 
-@functools.lru_cache(maxsize=8192)
-def get_media_stream_metadata_ffprobe(
-    path: str, timeout: int = 10
-) -> tuple[Optional[int], Optional[str]]:
-    """Return (height, audio layout) from ffprobe for fallback metadata only."""
+def make_media_probe() -> MediaProbe:
+    """Share results, including failed probes, only within the current job."""
+    return functools.lru_cache(maxsize=None)(_probe_media)
+
+
+def _probe_media(path: str, timeout: int = 10) -> tuple[float | None, int | None, str | None]:
+    """Read duration, video height and audio layout in one ffprobe invocation."""
     try:
         result = subprocess.run(
             [
@@ -242,7 +250,7 @@ def get_media_stream_metadata_ffprobe(
                 "-v",
                 "error",
                 "-show_entries",
-                "stream=codec_type,width,height,channels,channel_layout",
+                "format=duration:stream=codec_type,height,channels,channel_layout",
                 "-of",
                 "json",
                 path,
@@ -251,23 +259,45 @@ def get_media_stream_metadata_ffprobe(
             text=True,
             timeout=timeout,
         )
-        data = json.loads(result.stdout or "{}")
-    except Exception:
-        return None, None
+        if result.returncode:
+            return None, None, None
+        data = json.loads(result.stdout)
+    except (OSError, subprocess.TimeoutExpired, ValueError):
+        return None, None, None
+    if not isinstance(data, dict):
+        return None, None, None
+
+    duration = None
+    media_format = data.get("format")
+    if isinstance(media_format, dict):
+        raw_duration = media_format.get("duration")
+        if isinstance(raw_duration, (str, int, float)) and not isinstance(raw_duration, bool):
+            try:
+                seconds = float(raw_duration)
+            except (ValueError, OverflowError):
+                pass
+            else:
+                if math.isfinite(seconds) and seconds > 0:
+                    duration = seconds
 
     height: Optional[int] = None
     audio_format: Optional[str] = None
-    for stream in data.get("streams", []):
+    streams = data.get("streams")
+    if not isinstance(streams, list):
+        return duration, None, None
+    for stream in streams:
+        if not isinstance(stream, dict):
+            continue
         if stream.get("codec_type") == "video" and height is None:
             raw_height = stream.get("height")
-            if isinstance(raw_height, int):
+            if type(raw_height) is int and raw_height > 0:
                 height = 1080 if raw_height == 1088 else raw_height
         elif stream.get("codec_type") == "audio" and audio_format is None:
-            layout = str(stream.get("channel_layout") or "")
-            match = _AUDIO_LAYOUT_RE.search(layout)
+            layout = stream.get("channel_layout")
+            match = _AUDIO_LAYOUT_RE.search(layout) if isinstance(layout, str) else None
             if match is not None:
                 audio_format = match.group(1)
-            elif isinstance(stream.get("channels"), int):
+            elif type(stream.get("channels")) is int:
                 audio_format = {
                     1: "1.0",
                     2: "2.0",
@@ -275,7 +305,9 @@ def get_media_stream_metadata_ffprobe(
                     6: "5.1",
                     8: "7.1",
                 }.get(stream["channels"])
-    return height, audio_format
+        if height is not None and audio_format is not None:
+            break
+    return duration, height, audio_format
 
 # -----------------------------
 # Log Parsing
@@ -404,17 +436,15 @@ def get_epg_duration(path: str, content: str) -> Optional[int]:
     return None
 
 
-def get_video_length(path: Optional[str], content: str | None, use_epg: bool) -> Tuple[bool, str, Optional[float], Optional[int]]:
+def get_video_length(
+    path: Optional[str], content: str | None, use_epg: bool, *, video_duration: float | None
+) -> Tuple[bool, str, Optional[float], Optional[int]]:
     """Get video duration and recording duration from ffprobe and log files.
 
     Prefer parsing the provided `content` (already truncated) once and reuse
     that for both EPG and real-time parsing to avoid multiple file reads.
     If `content` is None, attempt to read candidate log files before parsing.
     """
-    video_duration = None
-    if path:
-        video_duration = get_media_duration_ffprobe(path)
-
     # Continue even if ffprobe fails (or path was None): attempt to extract
     # recording duration from logs or EPG data. Returning a None
     # `video_duration` is acceptable so callers can still obtain `rec_duration`.
@@ -422,7 +452,7 @@ def get_video_length(path: Optional[str], content: str | None, use_epg: bool) ->
 
     # Ensure we have truncated content to parse; try to read log files if not provided
     cont = None
-    if not content:
+    if not content and path:
         base = os.path.splitext(path)[0]
         candidates = [base + ".log", base + ".mkv.log"]
         for c in candidates:
@@ -529,32 +559,24 @@ def _episode_ids_consistent(ids: list[tuple[int | None, int] | None]) -> bool:
     """Return True when the known episode ids may denote the same episode.
 
     Fewer than two known ids counts as "unknown" (consistent) so that missing
-    metadata never discards a group. A season comparison only rejects when both
-    sides actually carry a season.
+    metadata never discards a group. Compare the sets of all known episode
+    numbers and of all known seasons: any conflict in either set is ambiguous,
+    regardless of order; an unknown season next to a known one is not.
     """
     known = [i for i in ids if i is not None]
     if len(known) < 2:
         return True
-    first_season, first_episode = known[0]
-    for season, episode in known[1:]:
-        if episode != first_episode:
-            return False
-        if first_season is not None and season is not None and season != first_season:
-            return False
-    return True
+    episodes = {episode for _, episode in known}
+    if len(episodes) > 1:
+        return False
+    seasons = {season for season, _ in known if season is not None}
+    return len(seasons) <= 1
 
 
 
-def _video_duration_for(dir_path: str, stem: str) -> Optional[float]:
-    """Return the ffprobe duration (seconds) of the stem's video file, or None."""
-    for ext in VIDEO_SUFFIXES:
-        candidate = os.path.join(dir_path, stem + ext)
-        try:
-            if os.path.exists(candidate):
-                return get_media_duration_ffprobe(candidate)
-        except OSError:
-            continue
-    return None
+def _video_duration_for(dir_path: str, stem: str, *, probe: MediaProbe) -> float | None:
+    """Ask the scanner's recording lookup for the duration of this stem."""
+    return probe(os.path.join(dir_path, stem))[0]
 
 
 def _cluster_by_duration(
@@ -593,6 +615,8 @@ def get_video_md(
     file_list: list[str],
     progress_cb: Callable[[str, int], None] | None = None,
     log_fn: Callable[[str], None] | None = None,
+    *,
+    probe: MediaProbe | None = None,
 ) -> list[FileRecord]:
     """Analyze a list of file paths and return FileRecord for each, including error counts from logs.
 
@@ -601,63 +625,45 @@ def get_video_md(
     subprocess-bound, so it runs in a bounded thread pool. The worker count can
     be overridden via ``AVIOR_DEDUP_PROBE_WORKERS`` (default 8).
     """
-    video_suffixes = VIDEO_SUFFIXES
     # Resolve the log_include terms once: the collector may query MongoDB and
     # must not be hit once per file.
+    if probe is None:
+        probe = make_media_probe()
     log_include_terms = config.log_include_terms()
-    # cache directory listings to reduce IO
-    dir_files_cache: dict[str, set[str]] = {}
-
-    # Cheap, sequential first pass: resolve sibling paths from cached listings.
+    # Index actual spellings once, not once per recording in a directory.
+    directories: dict[str, dict[str, dict[str, str]]] = {}
     prepared: list[tuple] = []
     for file_path in file_list:
-        film_dir = os.path.dirname(file_path)
-        film_base, _ = match_suffix(os.path.basename(file_path))
-
-        if film_dir not in dir_files_cache:
-            try:
-                dir_files_cache[film_dir] = set(os.listdir(film_dir))
-            except OSError:
-                dir_files_cache[film_dir] = set()
-        files_in_dir = dir_files_cache[film_dir]
-
-        # Check if a video file exists for this base name using cached listing
-        video_exists = any((film_base + ext) in files_in_dir for ext in video_suffixes)
-        video_filepath = None
-        if video_exists:
-            for ext in video_suffixes:
-                candidate = film_base + ext
-                if candidate in files_in_dir:
-                    video_filepath = os.path.join(film_dir, candidate)
-                    break
-
-        # Always attempt to locate and parse a matching log file (if present),
-        # even when no video file exists for this stem. This ensures .log-only
-        # input paths receive the metadata extracted from their logs.
-        main_log = None
-        for cand_name in (film_base + ".log", film_base + "mkv.log"):
-            if cand_name in files_in_dir:
-                p = os.path.join(film_dir, cand_name)
-                if os.path.exists(p):
-                    main_log = p
-                    break
-
-        prepared.append(
-            (file_path, film_dir, film_base, files_in_dir, video_exists, video_filepath, main_log)
-        )
+        film_dir, film_base = recording_key(file_path)
+        if film_dir not in directories:
+            index: dict[str, dict[str, str]] = {}
+            for entry in os.listdir(film_dir or "."):
+                stem, suffix = match_suffix(entry)
+                if suffix not in ALL_SUFFIXES:
+                    continue
+                files = index.setdefault(stem, {})
+                if suffix not in files or entry < files[suffix]:
+                    files[suffix] = entry
+            directories[film_dir] = index
+        siblings = directories[film_dir].get(film_base, {})
+        prepared.append((file_path, film_dir, film_base, siblings))
 
     def _analyze(item: tuple) -> FileRecord:
-        (
-            file_path,
-            film_dir,
-            film_base,
-            files_in_dir,
-            video_exists,
-            video_filepath,
-            main_log,
-        ) = item
+        file_path, film_dir, film_base, siblings = item
+
+        def sibling(suffixes: tuple[str, ...]) -> str | None:
+            for suffix in suffixes:
+                if suffix in siblings:
+                    return os.path.join(film_dir, siblings[suffix])
+            return None
+
+        video_filepath = sibling(VIDEO_SUFFIXES)
+        main_log = sibling(_RECORDER_LOG_SUFFIXES)
         t_start = time.perf_counter()
-        video_duration = None
+        if video_filepath is not None:
+            video_duration, probed_resolution, probed_audio = probe(video_filepath)
+        else:
+            video_duration = probed_resolution = probed_audio = None
         rec_duration = None
         error_count = None
         mod_date = None
@@ -671,9 +677,9 @@ def get_video_md(
 
         # Extract release year from sibling metadata: <year> from the .nfo and
         # the year parsed from the EPG .txt (via the shared movie_metadata lib).
-        if (film_base + ".nfo") in files_in_dir:
-            nfo_year = _year_from_nfo(os.path.join(film_dir, film_base + ".nfo"))
-        if (film_base + ".txt") in files_in_dir:
+        if ".nfo" in siblings:
+            nfo_year = _year_from_nfo(os.path.join(film_dir, siblings[".nfo"]))
+        if ".txt" in siblings:
             txt_year = _year_from_txt(os.path.join(film_dir, film_base))
 
         if main_log and os.path.exists(main_log):
@@ -705,11 +711,8 @@ def get_video_md(
                 audio_format = get_audio_format_from_log(lines)
                 resolution = get_recording_resolution_from_log(lines)
 
-                # Unified call: allow video_filepath to be None. The function will
-                # skip ffprobe when path is None and will attempt real-time and
-                # EPG parsing according to availability.
-                ok, msg, video_duration, rec_duration = get_video_length(
-                    video_filepath, content=content, use_epg=True
+                _, _, _, rec_duration = get_video_length(
+                    video_filepath, content=content, use_epg=True, video_duration=video_duration
                 )
 
             except (OSError, UnicodeDecodeError, ValueError):
@@ -721,17 +724,15 @@ def get_video_md(
                 rec_date = None
                 log_include_match = None
 
-        if video_filepath and (resolution is None or audio_format is None):
-            probed_resolution, probed_audio = get_media_stream_metadata_ffprobe(video_filepath)
-            if resolution is None:
-                resolution = probed_resolution
-            if audio_format is None and probed_audio is not None:
-                audio_format = probed_audio
-                multichannel = probed_audio not in {"1.0", "2.0"}
+        if resolution is None:
+            resolution = probed_resolution
+        if audio_format is None and probed_audio is not None:
+            audio_format = probed_audio
+            multichannel = probed_audio not in {"1.0", "2.0"}
 
         rec = FileRecord(
             file=file_path,
-            video_exists=video_exists,
+            video_exists=video_filepath is not None,
             error_count=error_count,
             mod_date=mod_date,
             multichannel=multichannel,
@@ -764,10 +765,7 @@ def get_video_md(
     results: list[FileRecord | None] = [None] * total
     if workers <= 1:
         for idx, item in enumerate(prepared):
-            try:
-                results[idx] = _analyze(item)
-            except Exception:
-                results[idx] = FileRecord(file=item[0], video_exists=item[4])
+            results[idx] = _analyze(item)
             if progress_cb is not None:
                 progress_cb(item[0], idx + 1)
     else:
@@ -777,10 +775,7 @@ def get_video_md(
             for fut in as_completed(futures):
                 idx = futures[fut]
                 item = prepared[idx]
-                try:
-                    results[idx] = fut.result()
-                except Exception:
-                    results[idx] = FileRecord(file=item[0], video_exists=item[4])
+                results[idx] = fut.result()
                 done += 1
                 if progress_cb is not None:
                     progress_cb(item[0], done)
@@ -802,11 +797,22 @@ def find_duplicates(
     discard_groups_with_distinct_episodes: bool = False,
     ignored_directories: list[str] | None = None,
     progress_cb: Callable[..., None] | None = None,
-) -> tuple[list[list[str]], dict[str, dict[str, str]]]:
-    """Walk source_root and group files into duplicate sets based on duptype.
+    *,
+    probe: MediaProbe | None = None,
+) -> tuple[list[list[str]], dict[str, GroupKeys]]:
+    """Walk source_root and group recordings into duplicate sets based on duptype.
+
+    A recording is identified by ``(directory, exact stem)`` (see
+    ``recording_key``). Each returned group holds exactly one seed path per
+    duplicate recording — plain log first, then another log variant, then the
+    video, then any remaining file — for the planner to expand. Strict
+    options (NFO/TXT year, duration) constrain eligibility in every mode.
+    Every scanned path is mapped in ``file_to_groupkey``.
 
     progress_cb signature: (current_dir, dirs_completed, dirs_total, files_scanned)
     """
+    if probe is None:
+        probe = make_media_probe()
     ignored_dirs_lower = {_canonical_case_key(x) for x in config.ignored_dirs()}
     ignored_dir_paths_lower: set[str] = set()
     for raw in ignored_directories or []:
@@ -842,14 +848,33 @@ def find_duplicates(
         _txt_ctx_cache[base] = result
         return result
 
-    # Map stem (base name without known suffix) -> list of files with that stem
-    stems_to_files: dict[str, list[str]] = {}
-    # Map full basename (including suffix) -> list of files with that basename
-    basename_to_files: dict[str, list[str]] = {}
-    # Stems for which we found a log-like file (defines a video set)
-    stems_with_log: set[str] = set()
+    recordings: dict[_Recording, list[str]] = {}
+    identity_keys: dict[_Recording, GroupKeys] = {}
     file_to_groupkey: dict[str, GroupKeys] = {}
     files_scanned = 0
+    strict = require_identical_nfo_year or require_identical_txt_year or require_videoduration_match
+    exact = duptype in ("exact", "both", "semantic", "all")
+    case = duptype in ("case", "both", "all")
+    semantic = duptype in ("semantic", "all")
+
+    # Each candidate key needs only its first recording. Union on subsequent
+    # matches, even if a different sibling already connected two components.
+    first: dict[tuple[str, str], _Recording] = {}
+    parent: dict[_Recording, _Recording] = {}
+
+    def _find(node: _Recording) -> _Recording:
+        while parent[node] != node:
+            parent[node] = parent[parent[node]]
+            node = parent[node]
+        return node
+
+    def _candidate(kind: str, name: str, identity: _Recording) -> None:
+        anchor = first.setdefault((kind, name), identity)
+        if anchor == identity:
+            return
+        parent.setdefault(anchor, anchor)
+        parent.setdefault(identity, identity)
+        parent[_find(identity)] = _find(anchor)
 
     def _is_ignored_dir(name: str, full_path: str) -> bool:
         return (
@@ -888,37 +913,42 @@ def find_duplicates(
 
         # Determine canonical stem and matched suffix using the suffix matcher
         stem, suf = match_suffix(name)
-        stems_to_files.setdefault(stem, []).append(full_path)
-        # record mapping for full basename (includes extension/suffix)
-        basename = name
-        basename_to_files.setdefault(basename, []).append(full_path)
-
-        # If the matched suffix is a log variant, mark this stem as a defined video-set
-        if suf and suf.lower().endswith(".log"):
-            stems_with_log.add(stem)
-
-        # Build group keys based on the stem so the whole set is identified by the stem
-        lower_name = _canonical_case_key(stem)
-        _txt_available, _txt_ep, _txt_yr = _txt_ctx(stem, dir_path)
-        semantic_name = normalize_film_name(
-            stem,
-            semantic_prefixes,
-            remove_episode_nos,
-            remove_spaces,
-            remove_non_episode_parens,
-            replace_underscores,
-            # The YAML episode-keyword safeguards remain active even when the
-            # distinct-episode filter is enabled.
-            ignore_keep_keywords=False,
-            txt_available=_txt_available,
-            txt_episode=_txt_ep,
-            txt_year=_txt_yr,
-        )
-        file_to_groupkey[full_path] = GroupKeys(
-            exact=stem,
-            lower=lower_name,
-            semantic=semantic_name,
-        )
+        identity = (os.path.dirname(full_path), stem)
+        # Build the group keys once per recording identity, using this
+        # directory's .txt context, and reuse them for all of its files.
+        keys = identity_keys.get(identity)
+        if keys is None:
+            lower_name = _canonical_case_key(stem)
+            _txt_available, _txt_ep, _txt_yr = _txt_ctx(stem, dir_path)
+            semantic_name = normalize_film_name(
+                stem,
+                semantic_prefixes,
+                remove_episode_nos,
+                remove_spaces,
+                remove_non_episode_parens,
+                replace_underscores,
+                # The YAML episode-keyword safeguards remain active even when the
+                # distinct-episode filter is enabled.
+                ignore_keep_keywords=False,
+                txt_available=_txt_available,
+                txt_episode=_txt_ep,
+                txt_year=_txt_yr,
+            )
+            keys = GroupKeys(
+                exact=stem,
+                lower=lower_name,
+                semantic=semantic_name,
+            )
+            identity_keys[identity] = keys
+        file_to_groupkey[full_path] = keys
+        if suf in ALL_SUFFIXES:
+            recordings.setdefault(identity, []).append(full_path)
+            if exact:
+                _candidate("exact", name, identity)
+            if case:
+                _candidate("case", _canonical_case_key(name), identity)
+            if semantic and (not strict or suf in _RECORDER_LOG_SUFFIXES):
+                _candidate("semantic", keys.semantic, identity)
         # Report periodically so large directories do not look frozen.
         if progress_cb is not None and files_scanned % 250 == 0:
             progress_cb(dir_path, units_done, total_units, files_scanned)
@@ -970,194 +1000,68 @@ def find_duplicates(
             progress_cb(top_dir_path, units_done, total_units, files_scanned)
         print(f"[avior-dedup] Completed: {top_dir_path} ({files_scanned} files total so far)")
 
+    components: dict[_Recording, list[_Recording]] = {}
+    for identity in parent:
+        components.setdefault(_find(identity), []).append(identity)
+
+    def _probe_recording(base: str) -> tuple[float | None, int | None, str | None]:
+        # Match planning's suffix priority and lexical tie break while keeping
+        # the actual on-disk spelling as the shared probe cache key.
+        best = None
+        for path in recordings[os.path.split(base)]:
+            suffix = match_suffix(os.path.basename(path))[1]
+            if suffix in VIDEO_SUFFIXES:
+                candidate = (VIDEO_SUFFIXES.index(suffix), path)
+                if best is None or candidate < best:
+                    best = candidate
+        return probe(best[1]) if best is not None else (None, None, None)
+
+    check_episodes = semantic and remove_episode_nos and discard_groups_with_distinct_episodes
     groups: list[list[str]] = []
-
-    # If both '<stem>.log' and '<stem>.<something>.log' (e.g. '.mkv.log') exist,
-    # prefer the plain '<stem>.log' and remove the other log-variants from the
-    # stem->files mapping so they are not considered as separate log entries.
-    for stem, fps in list(stems_to_files.items()):
-        log_variants = [fp for fp in fps if match_suffix(os.path.basename(fp))[1] and match_suffix(os.path.basename(fp))[1].lower().endswith('.log')]
-        if not log_variants:
-            continue
-
-        # if a plain '.log' exists, drop other '.<ext>.log' variants
-        plain_log = None
-        for lp in log_variants:
-            if os.path.basename(lp).lower().endswith('.log') and not os.path.basename(lp).lower().endswith('.mkv.log') and not os.path.basename(lp).lower().endswith('.mp4.log') and not os.path.basename(lp).lower().endswith('.ts.log'):
-                plain_log = lp
-                break
-        if plain_log:
-            new_fps = [fp for fp in fps if not (match_suffix(os.path.basename(fp))[1] and match_suffix(os.path.basename(fp))[1].lower().endswith('.log') and fp != plain_log)]
-            stems_to_files[stem] = new_fps
-
-    # Build groups based on requested duptype.
-    # Exact and case modes group full basenames, including metadata-only files.
-    # Semantic mode groups normalized stems and expands each stem to its files.
-    if duptype in ("exact", "both", "all", "case"):
-        # exact (case-sensitive) grouping by basename
-        if duptype in ("exact", "both", "all"):
-            for basename, fps in basename_to_files.items():
-                if len(fps) > 1:
-                    groups.append(sorted(fps))
-
-        # case-insensitive grouping by basename when requested explicitly
-        if duptype in ("case", "both", "all"):
-            lower_to_basenames: dict[str, list[str]] = {}
-            for basename, fps in basename_to_files.items():
-                lower = _canonical_case_key(basename)
-                lower_to_basenames.setdefault(lower, []).extend(fps)
-            for fps in lower_to_basenames.values():
-                if len(fps) > 1:
-                    groups.append(sorted(fps))
-
-    # For semantic mode also include identical full basenames (including
-    # extension) that appear in multiple directories. This captures cases
-    # where the semantic normalization differs but the filenames are
-    # exactly the same (e.g. identical .log names in different folders).
-    if duptype in ("semantic", "all"):
-        for basename, fps in basename_to_files.items():
-            parent_dirs = {os.path.dirname(fp) for fp in fps}
-            if len(parent_dirs) > 1 and len(fps) > 1:
-                groups.append(sorted(fps))
-
-    # Semantic grouping remains stem-based and uses normalized stems
-    if stems_to_files and duptype in ("semantic", "all"):
-        strict_options = (
-            require_identical_nfo_year
-            or require_identical_txt_year
-            or require_videoduration_match
-        )
-        if strict_options:
-            # Group candidate log files by normalized name first. Only name
-            # groups with more than one log file can become duplicates, so the
-            # slower lookups (.nfo/.txt year, ffprobe duration) run for those
-            # alone — otherwise every film in the library would incur them.
-            sem_to_entries: dict[str, list[tuple[str, str]]] = {}
-            for stem in stems_with_log:
-                _stem_paths = stems_to_files.get(stem, [])
-                _txt_available, _txt_ep, _txt_yr = _txt_ctx(
-                    stem, os.path.dirname(_stem_paths[0]) if _stem_paths else ""
+    for component in components.values():
+        # Each recording belongs to just one component. Partition by enabled
+        # years before spending a duration probe on any remaining competitors.
+        by_year: dict[tuple[int | None, int | None], list[_Recording]] = {}
+        for identity in component:
+            directory, stem = identity
+            nfo_year = txt_year = None
+            if require_identical_nfo_year:
+                nfo = next(
+                    (p for p in recordings[identity] if p.lower().endswith(".nfo")),
+                    os.path.join(directory, stem + ".nfo"),
                 )
-                sem = normalize_film_name(
-                    stem,
-                    semantic_prefixes,
-                    remove_episode_nos,
-                    remove_spaces,
-                    remove_non_episode_parens,
-                    replace_underscores,
-                    # Keep configured episode-keyword safeguards in strict grouping.
-                    ignore_keep_keywords=False,
-                    txt_available=_txt_available,
-                    txt_episode=_txt_ep,
-                    txt_year=_txt_yr,
+                nfo_year = _year_from_nfo(nfo)
+            if require_identical_txt_year:
+                base = os.path.join(directory, stem)
+                ctx = _txt_ctx_cache.get(base)
+                txt_year = ctx[2] if ctx and ctx[0] else _year_from_txt(base)
+            by_year.setdefault((nfo_year, txt_year), []).append(identity)
+
+        for partition in by_year.values():
+            if len(partition) < 2:
+                continue
+            seeds = [_recording_seed(recordings[key]) for key in partition]
+            if require_videoduration_match:
+                clusters = _cluster_by_duration(
+                    [
+                        (seed, _video_duration_for(*key, probe=_probe_recording))
+                        for seed, key in zip(seeds, partition)
+                    ],
+                    0.05,
                 )
-                for fp in stems_to_files.get(stem, []):
-                    suf = match_suffix(os.path.basename(fp))[1]
-                    if not (suf and suf.lower().endswith('.log')):
+            else:
+                clusters = [seeds]
+            for cluster in clusters:
+                if len(cluster) < 2:
+                    continue
+                if check_episodes:
+                    ids = [
+                        _episode_id_from_txt(os.path.join(*recording_key(seed)) + ".txt")
+                        for seed in cluster
+                    ]
+                    if not _episode_ids_consistent(ids):
                         continue
-                    sem_to_entries.setdefault(sem, []).append((stem, fp))
+                groups.append(sorted(cluster))
 
-            _year_cache: dict[str, int | None] = {}
-            for entries in sem_to_entries.values():
-                if len(entries) < 2:
-                    continue  # not a duplicate candidate -> no metadata reads
-                # Known years must agree; missing years stay in the None bucket,
-                # so two unknown recordings can group but known/unknown cannot.
-                by_year: dict[tuple, list[tuple[str, str]]] = {}
-                for stem, fp in entries:
-                    dir_path = os.path.dirname(fp)
-                    nfo_year = None
-                    txt_year = None
-                    if require_identical_nfo_year:
-                        nfo_path = os.path.join(dir_path, stem + ".nfo")
-                        if nfo_path not in _year_cache:
-                            _year_cache[nfo_path] = _year_from_nfo(nfo_path)
-                        nfo_year = _year_cache[nfo_path]
-                    if require_identical_txt_year:
-                        base = os.path.join(dir_path, stem)
-                        if base not in _year_cache:
-                            _year_cache[base] = _year_from_txt(base)
-                        txt_year = _year_cache[base]
-                    by_year.setdefault((nfo_year, txt_year), []).append((stem, fp))
-
-                for items in by_year.values():
-                    if len(items) < 2:
-                        continue
-                    if require_videoduration_match:
-                        annotated = [
-                            (fp, _video_duration_for(os.path.dirname(fp), stem))
-                            for stem, fp in items
-                        ]
-                        for cluster in _cluster_by_duration(annotated, 0.05):
-                            if len(cluster) > 1:
-                                groups.append(sorted(cluster))
-                    else:
-                        groups.append(sorted(fp for _, fp in items))
-        else:
-            # Default: group by normalized stem only (no nfo_year requirement).
-            semantic_to_stems: dict[str, list[str]] = {}
-            for stem in stems_to_files:
-                _stem_paths = stems_to_files.get(stem, [])
-                _txt_available, _txt_ep, _txt_yr = _txt_ctx(
-                    stem, os.path.dirname(_stem_paths[0]) if _stem_paths else ""
-                )
-                sem = normalize_film_name(
-                    stem,
-                    semantic_prefixes,
-                    remove_episode_nos,
-                    remove_spaces,
-                    remove_non_episode_parens,
-                    replace_underscores,
-                    # Keep configured episode-keyword safeguards in strict grouping.
-                    ignore_keep_keywords=False,
-                    txt_available=_txt_available,
-                    txt_episode=_txt_ep,
-                    txt_year=_txt_yr,
-                )
-                semantic_to_stems.setdefault(sem, []).append(stem)
-
-            for stems in semantic_to_stems.values():
-                if len(stems) > 1:
-                    group_paths = []
-                    for s in stems:
-                        group_paths.extend(stems_to_files.get(s, []))
-                    if len(group_paths) > 1:
-                        groups.append(group_paths)
-
-    # Discard only groups whose known .txt metadata proves different episodes.
-    # Missing or unparseable metadata is not evidence that episodes differ.
-    # The option is meaningful with episode-number stripping; otherwise the
-    # numbers remain part of the semantic key.
-    if (
-        discard_groups_with_distinct_episodes
-        and remove_episode_nos
-        and duptype in ("semantic", "all")
-    ):
-        _ep_cache: dict[str, tuple[int | None, int] | None] = {}
-        filtered: list[list[str]] = []
-        for group in groups:
-            ids: list[tuple[int | None, int] | None] = []
-            for fp in group:
-                stem = match_suffix(os.path.basename(fp))[0]
-                txt_path = os.path.join(os.path.dirname(fp), stem + ".txt")
-                if txt_path not in _ep_cache:
-                    _ep_cache[txt_path] = _episode_id_from_txt(txt_path)
-                ids.append(_ep_cache[txt_path])
-            if _episode_ids_consistent(ids):
-                filtered.append(group)
-        groups = filtered
-
-    # Deduplicate groups (same set of file paths may have been added above
-    # through different grouping heuristics). Normalize each group to a
-    # sorted tuple for canonical representation and remove duplicates.
-    seen: set[tuple[str, ...]] = set()
-    unique_groups: list[list[str]] = []
-    for g in groups:
-        key = tuple(sorted(g))
-        if key not in seen:
-            seen.add(key)
-            unique_groups.append(list(key))
-
-    groups = unique_groups
-
+    groups.sort()
     return groups, file_to_groupkey

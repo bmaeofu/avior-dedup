@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from itertools import permutations
 from pathlib import Path
+
+import pytest
 
 from avior_dedup.dedup import scanner
 from avior_dedup.dedup.scanner import _cluster_by_duration, find_duplicates
@@ -98,20 +101,20 @@ def test_txt_year_known_and_missing_stay_separate(tmp_path):
 # require_videoduration_match
 # ---------------------------------------------------------------------------
 
-def test_videoduration_match_groups_within_5_percent(tmp_path, monkeypatch):
-    # Both stems normalize to "film"; durations differ by 2.8% -> duplicates.
-    monkeypatch.setattr(scanner, "_video_duration_for", lambda d, s: 3600.0 if "(" in s else 3700.0)
-    _base(tmp_path, "Film (2019)")
-    _base(tmp_path, "Film")
-    assert len(_groups(tmp_path, require_videoduration_match=True)) == 1
-
-
-def test_videoduration_mismatch_not_duplicates(tmp_path, monkeypatch):
-    # 3600 vs 5000 -> ~28% -> not duplicates.
-    monkeypatch.setattr(scanner, "_video_duration_for", lambda d, s: 3600.0 if "(" in s else 5000.0)
-    _base(tmp_path, "Film (2019)")
-    _base(tmp_path, "Film")
-    assert _groups(tmp_path, require_videoduration_match=True) == []
+@pytest.mark.parametrize("duration, expected_groups", [(3700.0, 1), (5000.0, 0)])
+def test_videoduration_match_uses_actual_video_names(tmp_path, duration, expected_groups):
+    durations = {
+        str(tmp_path / "Film (2019).MkV"): 3600.0,
+        str(tmp_path / "Film.MKV"): duration,
+    }
+    for path in durations:
+        _base(tmp_path, Path(path).stem)
+        Path(path).touch()
+    groups = _groups(
+        tmp_path, require_videoduration_match=True,
+        probe=lambda path: (durations[path], None, None),
+    )
+    assert len(groups) == expected_groups
 
 
 # ---------------------------------------------------------------------------
@@ -120,19 +123,11 @@ def test_videoduration_mismatch_not_duplicates(tmp_path, monkeypatch):
 
 def test_build_move_plan_reports_probe_progress(tmp_path, monkeypatch):
     from avior_dedup.dedup import planner
-    from avior_dedup.dedup.models import FileRecord
+    monkeypatch.setattr(scanner.config, "log_include_terms", lambda: [])
 
     log = tmp_path / "Film.log"
     log.write_text("x", encoding="utf-8")
     calls: list[tuple[str, int, int]] = []
-
-    def fake_get_video_md(files, progress_cb=None, log_fn=None):
-        for i, f in enumerate(files):
-            if progress_cb is not None:
-                progress_cb(f, i + 1)
-            yield FileRecord(file=f, video_exists=False)
-
-    monkeypatch.setattr(planner, "get_video_md", fake_get_video_md)
 
     planner.build_move_plan(
         groups=[[str(log)]],
@@ -154,8 +149,8 @@ def test_build_move_plan_reports_probe_progress(tmp_path, monkeypatch):
 # Parallel probing: order preserved, progress reported for every file
 # ---------------------------------------------------------------------------
 
-def test_get_video_md_parallel_preserves_order_and_reports(tmp_path):
-    from avior_dedup.dedup.scanner import get_video_md
+def test_get_video_md_parallel_preserves_order_and_reports(tmp_path, monkeypatch):
+    monkeypatch.setattr(scanner.config, "log_include_terms", lambda: [])
 
     files = []
     for i in range(25):
@@ -165,7 +160,10 @@ def test_get_video_md_parallel_preserves_order_and_reports(tmp_path):
         files.append(str(base.with_suffix(".mkv")))
 
     seen: list[str] = []
-    records = get_video_md(files, progress_cb=lambda path, idx: seen.append(path))
+    records = scanner.get_video_md(
+        files, progress_cb=lambda path, idx: seen.append(path),
+        probe=lambda path: (100.0, None, None),
+    )
 
     # Order must match the input list exactly.
     assert [r.file for r in records] == files
@@ -247,3 +245,167 @@ def test_episode_id_helpers():
     assert _episode_ids_consistent([(1, 10), (2, 10)]) is False
     assert _episode_ids_consistent([(None, 3), None]) is True
     assert _episode_ids_consistent([None, None]) is True
+
+
+@pytest.mark.parametrize("ids", permutations([(None, 1), (1, 1), (2, 1)]))
+def test_conflicting_seasons_fail_in_every_order(ids):
+    from avior_dedup.dedup.scanner import _episode_ids_consistent
+
+    # Two known seasons for the same episode are ambiguous regardless of order;
+    # the unknown season next to them does not resolve the conflict.
+    assert _episode_ids_consistent(ids) is False
+
+
+def test_unknown_season_beside_single_known_season_is_not_a_conflict():
+    from avior_dedup.dedup.scanner import _episode_ids_consistent
+
+    assert _episode_ids_consistent([(None, 1), (1, 1)]) is True
+    assert _episode_ids_consistent([(1, 1), (2, 1), (None, 1)]) is False
+
+
+def test_distinct_seasons_same_episode_discarded_at_scanner_level(tmp_path):
+    _pair(tmp_path, "Ambiguous Show (1_5) - X", "Ambiguous Show (S01/E05)", "X")
+    _pair(tmp_path, "Ambiguous Show (2_5) - X", "Ambiguous Show (S02/E05)", "X")
+    groups = _groups_ep(tmp_path, discard_groups_with_distinct_episodes=True)
+    assert groups == []
+
+
+# ---------------------------------------------------------------------------
+# Recording identity: strict boundaries in every mode
+# ---------------------------------------------------------------------------
+
+def _four_folders(tmp_path, *, nfo=True, txt=True, years=(1990, 1990, 2020, 2020)):
+    source = tmp_path / "source"
+    for folder, year in zip("ABCD", years):
+        d = source / folder
+        d.mkdir(parents=True)
+        (d / "Film.log").write_text("15:00:02 Start\n", encoding="utf-8")
+        (d / "Film.mkv").write_bytes(b"video")
+        if txt:
+            (d / "Film.txt").write_text(
+                f"Info=Spielfilm Deutschland {year}\n", encoding="utf-8"
+            )
+        if nfo:
+            (d / "Film.nfo").write_text(
+                f"<movie><year>{year}</year></movie>", encoding="utf-8"
+            )
+    return source
+
+
+def _find_mode(path, mode, **opts):
+    return scanner.find_duplicates(
+        str(path),
+        duptype=mode,
+        remove_episode_nos=False,
+        remove_non_episode_parens=True,
+        semantic_prefixes=[],
+        **opts,
+    )[0]
+
+
+@pytest.mark.parametrize("mode", ["exact", "case", "both", "semantic", "all"])
+def test_strict_nfo_year_partitions_in_every_mode(tmp_path, mode):
+    source = _four_folders(tmp_path)
+    groups = _find_mode(source, mode, require_identical_nfo_year=True)
+    # Two year partitions, one seed per recording, all four siblings recorded.
+    assert len(groups) == 2
+    assert all(len(g) == 2 for g in groups)
+    seeds_by_group = [[Path(fp).parent.name for fp in g] for g in groups]
+    assert seeds_by_group == [["A", "B"], ["C", "D"]]
+    assert all(Path(fp).name == "Film.log" for g in groups for fp in g)
+
+
+@pytest.mark.parametrize("mode", ["exact", "case", "both", "semantic", "all"])
+def test_no_strict_options_single_group_in_every_mode(tmp_path, mode):
+    source = _four_folders(tmp_path)
+    groups = _find_mode(source, mode)
+    assert len(groups) == 1
+    assert len(groups[0]) == 4
+    assert {Path(fp).parent.name for fp in groups[0]} == set("ABCD")
+
+
+@pytest.mark.parametrize("mode", ["exact", "case", "both", "semantic", "all"])
+def test_strict_txt_year_partitions_in_every_mode(tmp_path, mode):
+    source = _four_folders(tmp_path, nfo=False)
+    groups = _find_mode(source, mode, require_identical_txt_year=True)
+    assert len(groups) == 2
+    assert all(len(g) == 2 for g in groups)
+    assert [[Path(fp).parent.name for fp in g] for g in groups] == [["A", "B"], ["C", "D"]]
+
+
+def test_strict_year_with_missing_metadata_never_pairs(tmp_path):
+    source = _four_folders(tmp_path, nfo=False, txt=False)
+    # Without any year metadata all recordings fall into the None bucket and group.
+    groups = _find_mode(source, "semantic", require_identical_nfo_year=True)
+    assert len(groups) == 1
+    assert {Path(fp).parent.name for fp in groups[0]} == set("ABCD")
+    # A known year next to a missing one never pairs.
+    (source / "A" / "Film.nfo").write_text(
+        "<movie><year>1990</year></movie>", encoding="utf-8"
+    )
+    groups = _find_mode(source, "semantic", require_identical_nfo_year=True)
+    assert len(groups) == 1
+    assert {Path(fp).parent.name for fp in groups[0]} == {"B", "C", "D"}
+
+
+def test_duration_clusters_within_year_partitions(tmp_path):
+    source = _four_folders(tmp_path)
+    durations = {"A": 100.0, "B": 105.0, "C": 200.0, "D": 210.0}
+    groups = _find_mode(
+        source, "semantic",
+        require_identical_nfo_year=True, require_videoduration_match=True,
+        probe=lambda path: (durations[Path(path).parent.name], None, None),
+    )
+    # No cross-partition actions: exactly one cluster per year.
+    assert len(groups) == 2
+    assert [[Path(fp).parent.name for fp in g] for g in groups] == [["A", "B"], ["C", "D"]]
+
+
+def test_duration_match_groups_and_splits(tmp_path):
+    source = _four_folders(tmp_path, years=(1990, 1990, 1990, 1990))
+    durations = {"A": 100.0, "B": 105.0, "C": 200.0, "D": 210.0}
+    groups = _find_mode(
+        source, "semantic", require_videoduration_match=True,
+        probe=lambda path: (durations[Path(path).parent.name], None, None),
+    )
+    assert sorted(sorted(Path(fp).parent.name for fp in g) for g in groups) == [["A", "B"], ["C", "D"]]
+
+
+@pytest.mark.parametrize("other_duration", [106.0, None])
+def test_duration_mismatch_or_missing_prevents_pairing(tmp_path, other_duration):
+    source = _four_folders(tmp_path, years=(1990, 1990, 1990, 1990))
+    values = {"A": 100.0, "B": other_duration}
+    groups = _find_mode(
+        source, "semantic", require_videoduration_match=True,
+        probe=lambda path: (values.get(Path(path).parent.name), None, None),
+    )
+    assert groups == []
+
+
+def test_duration_probed_once_per_recording_per_component(tmp_path):
+    source = _four_folders(tmp_path, years=(1990, 1990, 1990, 1990))
+    # Extra sidecars per recording must not multiply the probe calls.
+    for folder in "ABCD":
+        (source / folder / "Film.srt").write_text("", encoding="utf-8")
+        (source / folder / "Film.batch.log").write_text("x", encoding="utf-8")
+    calls: list[str] = []
+
+    def probe(path):
+        calls.append(path)
+        return 100.0, None, None
+
+    groups = _find_mode(source, "semantic", require_videoduration_match=True, probe=probe)
+    assert len(groups) == 1
+    assert sorted(calls) == [str(source / folder / "Film.mkv") for folder in "ABCD"]
+
+
+def test_batch_and_info_logs_do_not_define_a_recording_for_strict_discovery(tmp_path):
+    d1 = tmp_path / "a"
+    d2 = tmp_path / "b"
+    d1.mkdir()
+    d2.mkdir()
+    (d1 / "Film.batch.log").write_text("x", encoding="utf-8")
+    (d2 / "Film.mkv.INFO.log").write_text("x", encoding="utf-8")
+    assert _find_mode(tmp_path, "semantic", require_identical_nfo_year=True) == []
+    # Without strict options the normalized names still group.
+    assert len(_find_mode(tmp_path, "semantic")) == 1

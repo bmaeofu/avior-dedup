@@ -23,7 +23,7 @@ from avior_dedup.cli import get_numbered_log_file
 from avior_dedup.server.atomic import atomic_write_yaml
 from avior_dedup.dedup.planner import build_move_plan, execute_move_plan
 from avior_dedup.dedup.reporting import sort_and_finalize_log
-from avior_dedup.dedup.scanner import find_duplicates
+from avior_dedup.dedup.scanner import find_duplicates, make_media_probe
 from avior_dedup.permissions import apply_runtime_umask, ensure_output_permissions
 from avior_dedup.server.progress import JobCancelled, ProgressReporter
 from avior_dedup.server.schemas import (
@@ -151,6 +151,7 @@ def _run_job(job_id: str, req: JobRequest, reporter: ProgressReporter) -> None:
                 files_scanned=files_scanned,
             )
 
+        probe = make_media_probe()
         groups, file_to_groupkey = find_duplicates(
             source_root,
             req.duptype,
@@ -165,6 +166,7 @@ def _run_job(job_id: str, req: JobRequest, reporter: ProgressReporter) -> None:
             req.discard_groups_with_distinct_episodes,
             req.ignored_directories,
             progress_cb=scan_cb,
+            probe=probe,
         )
 
         reporter.update(phase="planning", groups_found=len(groups))
@@ -204,6 +206,7 @@ def _run_job(job_id: str, req: JobRequest, reporter: ProgressReporter) -> None:
             max_duration_diff_shorter=req.max_duration_diff_shorter,
             selection_priorities=req.selection_priorities,
             keep_resolution_audio_variants=req.keep_resolution_audio_variants,
+            probe=probe,
         )
 
         total_to_move = len(files_to_move)

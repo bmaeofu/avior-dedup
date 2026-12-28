@@ -567,13 +567,13 @@ def _genre_menu(allowed: Sequence[str]) -> str:
 def _user_message(
     items: Sequence[tuple[str, ...]],
     allowed: Sequence[str],
-    contexts: Mapping[str, str] | None = None,
+    context_for: Callable[[Sequence[str]], str | None],
 ) -> str:
     """``items`` is (stem, epg metadata[, plot text]) per recording."""
-    contexts = contexts or {}
     payload = []
     for index, item in enumerate(items, start=1):
-        stem, epg = item[0], item[1]
+        stem = item[0]
+        epg = item[1] if len(item) > 1 else ""
         description = item[2] if len(item) > 2 else ""
         entry = {
             "index": index,
@@ -581,7 +581,7 @@ def _user_message(
             "epg": epg[:300],
             "beschreibung": description[:400],
         }
-        context = contexts.get(normalize_name(stem))
+        context = context_for(item)
         if context:
             entry["kontext"] = context
         payload.append(entry)
@@ -592,14 +592,6 @@ def _user_message(
         f"{json.dumps(payload, ensure_ascii=False, indent=1)}\n\n"
         "Antworte mit dem JSON-Objekt aus der Anweisung."
     )
-
-
-def genre_llm_configured(env: Mapping[str, str] | None = None) -> bool:
-    """True when a chat and/or Decisions genre backend is configured."""
-    if Settings.from_env(env).enabled():
-        return True
-    endpoints, _error = _decision_endpoints(env)
-    return bool(endpoints)
 
 
 def _decision_endpoints(
@@ -734,13 +726,12 @@ def _decision_assignments(
 
 def _decision_item_context(
     item: Sequence[str],
-    contexts: Mapping[str, str] | None,
+    context_for: Callable[[Sequence[str]], str | None],
 ) -> str:
     stem = item[0]
-    if contexts:
-        context = contexts.get(normalize_name(stem))
-        if context:
-            return str(context)
+    context = context_for(item)
+    if context:
+        return context
     epg = item[1] if len(item) > 1 else ""
     plot = item[2] if len(item) > 2 else ""
     return build_genre_context(None, stem, epg, plot)
@@ -749,12 +740,12 @@ def _decision_item_context(
 def _decision_request(
     endpoint: Any,
     chunk: Sequence[tuple[str, ...]],
-    contexts: Mapping[str, str] | None,
+    context_for: Callable[[Sequence[str]], str | None],
     offered: Sequence[str],
     cfg: Config,
 ) -> dict[int, tuple[str, str]]:
     input_text = "\n".join(
-        f"{index}. {_decision_item_context(item, contexts)}"
+        f"{index}. {_decision_item_context(item, context_for)}"
         for index, item in enumerate(chunk, start=1)
     )
     questions = _decision_questions(offered, cfg, len(chunk))
@@ -769,7 +760,7 @@ def _decision_request(
 
 def _suggest_genres_decisions(
     items: Sequence[tuple[str, ...]],
-    contexts: Mapping[str, str] | None,
+    context_for: Callable[[Sequence[str]], str | None],
     cfg: Config,
     offered: Sequence[str],
     log: Callable[[str], None],
@@ -819,7 +810,7 @@ def _suggest_genres_decisions(
             model = str(getattr(endpoint, "model", "?"))
             try:
                 assignments = _decision_request(
-                    endpoint, chunk, contexts, offered, cfg
+                    endpoint, chunk, context_for, offered, cfg
                 )
             except Exception as exc:  # noqa: BLE001 - chat fallback remains
                 log(f"LLM GENRE DECISION ERROR: chunk={number}/{len(chunks)} "
@@ -872,7 +863,8 @@ def _suggest_genres_chat(
     stats: dict[str, int] | None = None,
     fallback: Settings | None = None,
     use_paid_fallback: bool = True,
-    contexts: Mapping[str, str] | None = None,
+    *,
+    context_for: Callable[[Sequence[str]], str | None],
 ) -> dict[str, Verdict]:
     """Genre per queued recording: ``{normalized stem: Verdict}``.
 
@@ -937,7 +929,7 @@ def _suggest_genres_chat(
                     [
                         {"role": "system", "content": SYSTEM_PROMPT},
                         {"role": "user", "content": _user_message(
-                            chunk, offered, contexts=contexts
+                            chunk, offered, context_for
                         )},
                     ],
                 )
@@ -1038,7 +1030,7 @@ def _suggest_genres_chat(
             more = _suggest_genres_chat(
                 remaining, cfg, allowed, log, settings=paid,
                 cache_name=_fallback_cache_name(cache_name), stats=paid_stats,
-                fallback=None, use_paid_fallback=False, contexts=contexts,
+                fallback=None, use_paid_fallback=False, context_for=context_for,
             )
             verdicts.update(more)
             if stats is not None:
@@ -1064,7 +1056,7 @@ def suggest_genres(
     stats: dict[str, int] | None = None,
     fallback: Settings | None = None,
     use_paid_fallback: bool = True,
-    contexts: Mapping[str, str] | None = None,
+    video_paths: Mapping[str, str] | None = None,
 ) -> dict[str, Verdict]:
     """Genre per queued recording: ``{normalized stem: Verdict}``.
 
@@ -1084,14 +1076,29 @@ def suggest_genres(
     if not offered:
         return {}
 
-    contexts = contexts or {}
+    contexts: dict[str, str] = {}
+
+    def context_for(item: Sequence[str]) -> str | None:
+        if not video_paths:
+            return None
+        stem = item[0]
+        key = normalize_name(stem)
+        path = video_paths.get(key)
+        if not path:
+            return None
+        if key not in contexts:
+            epg = item[1] if len(item) > 1 else ""
+            plot = item[2] if len(item) > 2 else ""
+            contexts[key] = build_genre_context(path, stem, epg, plot)
+        return contexts[key]
+
     endpoints, decision_error = _decision_endpoints()
     if decision_error is not None:
         log(f"LLM GENRE DECISION CONFIG ERROR: {decision_error}")
     verdicts: dict[str, Verdict] = {}
     if endpoints:
         verdicts.update(_suggest_genres_decisions(
-            items, contexts, cfg, offered, log, endpoints, cache_name, settings
+            items, context_for, cfg, offered, log, endpoints, cache_name, settings
         ))
     remaining = [
         item for item in items if normalize_name(item[0]) not in verdicts
@@ -1100,7 +1107,7 @@ def suggest_genres(
         verdicts.update(_suggest_genres_chat(
             remaining, cfg, allowed, log, settings=settings,
             cache_name=cache_name, stats=stats, fallback=fallback,
-            use_paid_fallback=use_paid_fallback, contexts=contexts,
+            use_paid_fallback=use_paid_fallback, context_for=context_for,
         ))
     return verdicts
 

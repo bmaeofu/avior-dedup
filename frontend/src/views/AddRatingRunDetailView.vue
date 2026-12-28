@@ -1,21 +1,18 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAddRating } from '../composables/useAddRating'
-import type { RunHistoryEntry } from '../types'
+import { useRunDetailStream } from '../composables/useRunDetailStream'
 
 const route = useRoute()
 const router = useRouter()
 const { loadRun, cancel, retry, streamRun } = useAddRating()
 
-const run = ref<RunHistoryEntry | null>(null)
-const lines = ref<string[]>([])
-const error = ref<string | null>(null)
 const busy = ref(false)
 const logRef = ref<HTMLElement | null>(null)
-let closeStream: (() => void) | null = null
 
 const runId = computed(() => Number(route.params.id))
+const { run, lines, error } = useRunDetailStream(runId, loadRun, streamRun)
 const isRunning = computed(() => run.value?.status === 'running')
 
 function param(key: string): string {
@@ -44,53 +41,6 @@ function formatDate(value: string | null | undefined): string {
 function scrollToBottom() {
   const element = logRef.value
   if (element) element.scrollTop = element.scrollHeight
-}
-
-function closeSocket() {
-  closeStream?.()
-  closeStream = null
-}
-
-function connect() {
-  closeSocket()
-  closeStream = streamRun(
-    runId.value,
-    (line) => {
-      lines.value.push(line)
-    },
-    (state, message) => {
-      if (run.value) run.value.status = state
-      if (message) error.value = message
-      closeSocket()
-      void refreshMeta()
-    },
-  )
-}
-
-async function refreshMeta() {
-  try {
-    const data = await loadRun(runId.value)
-    run.value = data.run
-    lines.value = data.lines
-  } catch {
-    // Keep the streamed state; the next refresh may succeed.
-  }
-}
-
-async function loadRunData() {
-  error.value = null
-  if (!Number.isInteger(runId.value) || runId.value < 1) {
-    error.value = 'Ungültige Lauf-ID.'
-    return
-  }
-  try {
-    const data = await loadRun(runId.value)
-    run.value = data.run
-    lines.value = data.lines
-    if (data.run.status === 'running') connect()
-  } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Lauf konnte nicht geladen werden.'
-  }
 }
 
 async function doCancel() {
@@ -125,17 +75,6 @@ watch(
     scrollToBottom()
   },
 )
-
-watch(runId, () => {
-  closeSocket()
-  void loadRunData()
-})
-
-onMounted(() => {
-  void loadRunData()
-})
-
-onUnmounted(closeSocket)
 </script>
 
 <template>

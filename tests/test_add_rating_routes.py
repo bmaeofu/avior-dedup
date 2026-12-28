@@ -120,11 +120,24 @@ def test_missing_source_and_key_are_rejected(routes, monkeypatch):
     assert no_key.json()["detail"] == "TMDB_API_KEY is not set"
 
 
+def test_results_exclude_foreign_runs(routes):
+    from avior_dedup.server import history
+
+    client = routes[0]
+    own = history.record_run("add_rating", "run", {})
+    foreign = history.record_run("move_transcoded", "run", {})
+    line = "UPDATED: local"
+    history.append_run_log(own, line)
+    history.append_run_log(foreign, "UPDATED: foreign")
+    assert client.get("/api/addrating/results").json() == {"results": [{"run_id": own, "line": line}]}
+
+
 def test_cancel_marks_run_cancelled(routes):
     client, tmp_path, release, started = routes
     run_id = _start(client, tmp_path)
     assert started.wait(2)
 
+    assert client.delete("/api/addrating/runs/999999").status_code == 404
     assert client.delete(f"/api/addrating/runs/{run_id}").status_code == 204
     release.set()
 

@@ -172,7 +172,7 @@ def _run_config_lines(source_dir: str, output_file: str, log_path: str, cfg: Run
         f'  LLM-Modelle: {describe_llm_models(DEEPMODEL)}',
     ]
 
-def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file: str | None = None):
+def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file: str | None = None) -> bool:
     """Search for .nfo files in source_dir and optionally recurse into subdirectories."""
 
     if cfg is None:
@@ -238,11 +238,11 @@ def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file:
     # Validiere source_dir
     if not os.path.exists(source_dir):
         print(f'ERROR: Source directory does not exist: {source_dir}')
-        return
+        return False
     
     if not os.path.isdir(source_dir):
         print(f'ERROR: Source path is not a directory: {source_dir}')
-        return
+        return False
     
     # Erstelle Verzeichnisse falls nötig
     try:
@@ -257,7 +257,7 @@ def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file:
         
     except Exception as e:
         print(f'ERROR: Cannot create directories: {e}')
-        return
+        return False
 
     ignored_directories, ignored_config_path = _load_ignored_directories(source_dir)
     
@@ -289,20 +289,29 @@ def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file:
                     
                     # Verarbeite .nfo Dateien
                     processed_count = 0
-                    if cfg.recursive:
-                        dir_iter = os.walk(source_dir)
-                    else:
-                        try:
-                            top_files = [f for f in os.listdir(source_dir) if os.path.isfile(os.path.join(source_dir, f))]
-                        except Exception as e:
-                            print(f'ERROR: Cannot list source directory {source_dir}: {e}')
-                            return
-                        dir_iter = [(source_dir, [], top_files)]
+                    def raise_error(exc):
+                        raise exc
+
+                    def directories():
+                        if cfg.recursive:
+                            yield from os.walk(source_dir, onerror=raise_error)
+                        else:
+                            yield source_dir, [], [f for f in os.listdir(source_dir)
+                                                   if os.path.isfile(os.path.join(source_dir, f))]
+
+                    dir_iter = directories()
 
                     # per-directory case-insensitive listing index for the
                     # orphan probe; invalidated after any successful rename
                     dir_listing_cache: dict[str, dict[str, str]] = {}
-                    for root_dir, dirs, files in dir_iter:
+                    while True:
+                        try:
+                            root_dir, dirs, files = next(dir_iter)
+                        except StopIteration:
+                            break
+                        except OSError as exc:
+                            _emit(f'ERROR: Cannot list source directory {source_dir}: {exc}', outfile, log_file)
+                            return False
                         if cfg.recursive and dirs:
                             kept_dirs = []
                             skipped_dirs = []
@@ -350,8 +359,9 @@ def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file:
                                         try:
                                             dir_index = {name.casefold(): name
                                                          for name in os.listdir(root_dir)}
-                                        except OSError:
-                                            dir_index = {}
+                                        except OSError as exc:
+                                            _emit(f'ERROR: Cannot verify video siblings in {root_dir}: {exc}', outfile, log_file)
+                                            return False
                                         dir_listing_cache[root_dir] = dir_index
                                     video_exists = any(
                                         (filename + suff).casefold() in dir_index
@@ -360,7 +370,12 @@ def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file:
                                     current_nfo_key = os.path.normcase(os.path.abspath(nfo_path))
                                     if not video_exists:
                                         for md_suff in ALL_SUFFIXES:
-                                            md_path = os.path.join(root_dir, filename + md_suff)
+                                            if md_suff in VIDEO_SUFFIXES:
+                                                continue
+                                            name = dir_index.get((filename + md_suff).casefold())
+                                            if name is None:
+                                                continue
+                                            md_path = os.path.join(root_dir, name)
                                             # never delete the .nfo being processed
                                             if os.path.normcase(os.path.abspath(md_path)) == current_nfo_key:
                                                 continue
@@ -403,11 +418,12 @@ def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file:
                     
             except IOError as e:
                 print(f'ERROR: Cannot open/write log file {log_path}: {e}')
-                return
+                return False
                 
     except IOError as e:
         print(f'ERROR: Cannot open/write output file {output_file}: {e}')
-        return
+        return False
+    return True
 
 
 

@@ -17,10 +17,6 @@ _KNOWN_RELATED_SUFFIXES: tuple[str, ...] = tuple(
     suffix.casefold() for suffix in ALL_SUFFIXES
 )
 
-_DIRECTORY_FILE_INDEX_CACHE: dict[str, dict[str, str]] = {}
-#: Bereits angelegte Zielverzeichnisse (prozesslokal, wird gegen das FS verifiziert).
-_ENSURED_DEST_DIRS: set[str] = set()
-
 
 # Shared stem helper from movie_metadata.suffixes.
 _strip_to_stem = strip_to_stem
@@ -31,53 +27,43 @@ def _directory_cache_key(directory: str) -> str:
     return os.path.normcase(os.path.abspath(directory or "."))
 
 
-def _get_directory_file_index(directory: str) -> dict[str, str]:
-    """Return a cached case-insensitive file index for one directory."""
-    cache_key = _directory_cache_key(directory)
-    entries = _DIRECTORY_FILE_INDEX_CACHE.get(cache_key)
-    if entries is not None:
+class JobFiles:
+    """Directory lookups and successful file changes for a single job."""
+
+    def __init__(self) -> None:
+        self.index: dict[str, dict[str, str]] = {}
+        self.ensured: set[str] = set()
+        self.resolve = lru_cache(maxsize=512)(_resolve_case_insensitive)
+
+    def _get_directory_file_index(self, directory: str) -> dict[str, str]:
+        key = _directory_cache_key(directory)
+        entries = self.index.get(key)
+        if entries is None:
+            with os.scandir(directory) as it:
+                entries = {entry.name.lower(): entry.path for entry in it if entry.is_file()}
+            self.index[key] = entries
         return entries
 
-    try:
-        with os.scandir(directory) as it:
-            entries = {entry.name.lower(): entry.path for entry in it if entry.is_file()}
-    except OSError as e:
-        print(f"Error scanning directory {directory}: {e}")
-        entries = {}
+    def _cache_add_file(self, path: str) -> None:
+        directory, filename = os.path.split(path)
+        entries = self.index.get(_directory_cache_key(directory))
+        if entries is not None:
+            entries[filename.lower()] = path
 
-    _DIRECTORY_FILE_INDEX_CACHE[cache_key] = entries
-    return entries
+    def _cache_remove_file(self, path: str) -> None:
+        directory, filename = os.path.split(path)
+        entries = self.index.get(_directory_cache_key(directory))
+        if entries is not None:
+            entries.pop(filename.lower(), None)
 
-
-def _cache_add_file(path: str) -> None:
-    """Keep the cached directory file index in sync after file creation."""
-    directory, filename = os.path.split(path)
-    cache_key = _directory_cache_key(directory)
-    entries = _DIRECTORY_FILE_INDEX_CACHE.get(cache_key)
-    if entries is not None:
-        entries[filename.lower()] = path
-
-
-def _cache_remove_file(path: str) -> None:
-    """Keep the cached directory file index in sync after file removal."""
-    directory, filename = os.path.split(path)
-    cache_key = _directory_cache_key(directory)
-    entries = _DIRECTORY_FILE_INDEX_CACHE.get(cache_key)
-    if entries is not None:
-        entries.pop(filename.lower(), None)
+    def _ensure_dest_dir(self, path: str) -> str:
+        if path not in self.ensured or not os.path.isdir(path):
+            os.makedirs(path, exist_ok=True)
+            self.ensured.add(path)
+        return path
 
 
-def clear_directory_file_index_cache() -> None:
-    """Invalidate the entire directory file index cache.
-
-    Called at job end to avoid stale cache entries across separate jobs
-    (useful when running in Docker/SMB environments where on-disk state
-    may change external to the process).
-    """
-    _DIRECTORY_FILE_INDEX_CACHE.clear()
-
-
-def find_related_files(path: str) -> list[str]:
+def find_related_files(path: str, *, files: JobFiles | None = None) -> list[str]:
     """Find all files sharing the same base stem in the same directory.
 
     Given ``/media/movie.nfo``, returns paths like ``movie.mkv``,
@@ -86,7 +72,9 @@ def find_related_files(path: str) -> list[str]:
     directory, filename = os.path.split(path)
     search_dir = directory or "."
     stem = _strip_to_stem(filename)
-    entries = _get_directory_file_index(search_dir)
+    if files is None:
+        files = JobFiles()
+    entries = files._get_directory_file_index(search_dir)
 
     lower_stem = stem.lower()
 
@@ -102,9 +90,9 @@ def find_related_files(path: str) -> list[str]:
     return related
 
 
-def get_action_sources(path: str) -> list[str]:
+def get_action_sources(path: str, *, files: JobFiles | None = None) -> list[str]:
     """Return all source files that will be acted on for one match."""
-    related = find_related_files(path)
+    related = find_related_files(path, files=files)
     if related:
         return related
     if os.path.isfile(path):
@@ -117,6 +105,8 @@ def execute_file_action(
     dst: str,
     mode: ActivityMode,
     log_fn: Callable[[str], None],
+    *,
+    files: JobFiles | None = None,
 ) -> MoveRecord:
     """Perform a single file action (copy/move/delete/test).
 
@@ -135,17 +125,19 @@ def execute_file_action(
         log_fn(f"{src}\t{dst}\tDestination already exists")
         return MoveRecord(src=src, dst=dst, status="already exists")
 
+    if files is None:
+        files = JobFiles()
     try:
         if mode == ActivityMode.COPY:
             shutil.copy2(src, dst)
-            _cache_add_file(dst)
+            files._cache_add_file(dst)
             log_fn(f"{src}\t{dst}\tcopied")
             return MoveRecord(src=src, dst=dst, status="copied")
         elif mode == ActivityMode.MOVE:
             moved_ok, kind = safe_move_file(src, dst, log_fn)
             if moved_ok:
-                _cache_remove_file(src)
-                _cache_add_file(dst)
+                files._cache_remove_file(src)
+                files._cache_add_file(dst)
                 log_fn(f"{src}\t{dst}\tmoved")
                 return MoveRecord(src=src, dst=dst, status="moved")
             if kind == "conflict":
@@ -161,7 +153,7 @@ def execute_file_action(
             return MoveRecord(src=src, dst=dst, status=f"error: {kind}")
         elif mode == ActivityMode.DELETE:
             os.remove(src)
-            _cache_remove_file(src)
+            files._cache_remove_file(src)
             log_fn(f"{src}\t\tdeleted")
             return MoveRecord(src=src, dst="", status="deleted")
         else:  # defensive fallback
@@ -181,7 +173,6 @@ def execute_file_action(
         return MoveRecord(src=src, dst=dst, status=f"error: {e}")
 
 
-@lru_cache(maxsize=512)
 def _resolve_case_insensitive(path: str) -> str:
     """Resolve a path to use the actual on-disk casing of each component.
 
@@ -223,22 +214,6 @@ def _resolve_case_insensitive(path: str) -> str:
     return resolved
 
 
-def _ensure_dest_dir(path: str) -> str:
-    """Create destination directory once per path and return it.
-
-    The process-local cache is verified against the filesystem before being
-    trusted: in a long-running server process a cached path can point to a
-    directory that was removed between two jobs. Skipping ``makedirs`` then
-    makes every action fail with a misleading "source not found".
-    """
-    if path not in _ENSURED_DEST_DIRS or not os.path.isdir(path):
-        os.makedirs(path, exist_ok=True)
-        _ENSURED_DEST_DIRS.add(path)
-    return path
-
-
-
-
 def process_match(
     matched_path: str,
     dest_dir: str,
@@ -246,6 +221,8 @@ def process_match(
     log_fn: Callable[[str], None],
     source_root: str | None = None,
     preserve_dirs: bool = False,
+    *,
+    files: JobFiles | None = None,
 ) -> list[MoveRecord]:
     """Move/copy/delete all files related to a matched file.
 
@@ -261,6 +238,12 @@ def process_match(
         log_fn(f"{matched_path}\t{abs_dest}\tskipped: source and destination are the same directory")
         return []
 
+    if files is None:
+        files = JobFiles()
+    related = get_action_sources(matched_path, files=files)
+    if not related:
+        return []
+
     if mode != ActivityMode.TEST:
         # If preserving directory structure, compute a destination subdir
         if preserve_dirs and source_root:
@@ -273,28 +256,22 @@ def process_match(
                 target_dir = os.path.join(abs_dest, rel)
             else:
                 target_dir = abs_dest
-            dest_dir = _ensure_dest_dir(_resolve_case_insensitive(target_dir))
+            dest_dir = files._ensure_dest_dir(files.resolve(target_dir))
             # Ensure destination directory permissions mirror the source
             try:
                 copy_dir_permissions(src_dir, dest_dir)
             except Exception:
                 pass
         else:
-            dest_dir = _ensure_dest_dir(_resolve_case_insensitive(abs_dest))
+            dest_dir = files._ensure_dest_dir(files.resolve(abs_dest))
     else:
         dest_dir = abs_dest
-
-    related = get_action_sources(matched_path)
-    if not related and os.path.isfile(matched_path):
-        # Fallback: never silently no-op for a confirmed match.
-        # If the related-files stem index misses, process the matched file itself.
-        log_fn(f"{matched_path}\t\tfallback: no related files found; processing matched file only")
 
     records: list[MoveRecord] = []
 
     for src in related:
         dst = os.path.join(dest_dir, os.path.basename(src))
-        record = execute_file_action(src, dst, mode, log_fn)
+        record = execute_file_action(src, dst, mode, log_fn, files=files)
         records.append(record)
 
     return records

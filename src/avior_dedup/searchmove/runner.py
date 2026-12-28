@@ -10,6 +10,7 @@ import os
 from collections import Counter
 from collections.abc import Callable
 from datetime import datetime
+from functools import lru_cache
 from time import monotonic
 
 from avior_dedup.searchmove.models import (
@@ -17,9 +18,12 @@ from avior_dedup.searchmove.models import (
     SearchMatch,
     SearchMoveJobResult,
 )
-from avior_dedup.searchmove.mover import process_match, _resolve_case_insensitive
+from movie_metadata.suffixes import match_suffix
+from avior_dedup.searchmove.mover import (
+    JobFiles, _directory_cache_key, _KNOWN_RELATED_SUFFIXES, process_match,
+)
 from avior_dedup.searchmove.parser import parse_search_expression
-from avior_dedup.searchmove.searcher import search_text_file, search_xml_file
+from avior_dedup.searchmove.searcher import _directory_entries_lower, search_text_file, search_xml_file
 
 
 def run_search_move_job(
@@ -62,8 +66,9 @@ def run_search_move_job(
         cancel_check = lambda: False  # noqa: E731
 
     search_groups = parse_search_expression(search_expressions)
-    dest = _resolve_case_insensitive(dest)
-    os.makedirs(dest, exist_ok=True)
+    files = JobFiles()
+    entries = lru_cache(maxsize=4096)(_directory_entries_lower)
+    dest = files.resolve(dest)
     started_at = monotonic()
     started_dt = datetime.now()
 
@@ -160,9 +165,9 @@ def run_search_move_job(
 
             ext = os.path.splitext(file_path)[1].lower()
             if ext == ".nfo":
-                match = search_xml_file(file_path, search_groups)
+                match = search_xml_file(file_path, search_groups, entries=entries)
             else:
-                match = search_text_file(file_path, search_groups)
+                match = search_text_file(file_path, search_groups, entries=entries)
 
             if match is not None:
                 matches.append(match)
@@ -192,11 +197,20 @@ def run_search_move_job(
         # Execute phase — move/copy/delete matched file sets
         action_counter: Counter[str] = Counter()
         execute_started_at = monotonic()
-        total_actions = len(matches)
+        units: dict[tuple[str, ...], SearchMatch] = {}
+        for match in matches:
+            directory, name = os.path.split(match.file_path)
+            stem, suffix = match_suffix(name)
+            if suffix.casefold() in _KNOWN_RELATED_SUFFIXES:
+                key = ("set", _directory_cache_key(directory), stem.lower())
+            else:
+                key = ("file", os.path.abspath(match.file_path))
+            units.setdefault(key, match)
+        total_actions = len(units)
         files_acted = 0
         progress_cb(phase="executing", files_moved=0, total_files_to_move=total_actions)
 
-        for i, match in enumerate(matches):
+        for i, match in enumerate(units.values()):
             if cancel_check():
                 raise SearchMoveCancelled
 
@@ -210,7 +224,7 @@ def run_search_move_job(
 
             # Pass preserve_dirs and source to mover so destination structure
             # can mirror the source when requested.
-            records = process_match(match.file_path, dest, mode, log_fn, source, preserve_dirs)
+            records = process_match(match.file_path, dest, mode, log_fn, source, preserve_dirs, files=files)
             for rec in records:
                 action_counter[rec.status] += 1
 

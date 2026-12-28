@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import argparse
 import os
-from collections import Counter
+import re
+from collections import Counter, defaultdict
 from datetime import datetime
 from typing import IO, Optional
 
@@ -150,7 +151,7 @@ def write_summary(
     if attr_matrix:
         summary_lines.append("\nATTRIBUTE MATRIX (video files only):")
         # preferred attribute order
-        preferred = ["MC", "ERRORS", "LONGER", "SHORTER", "1080", "720"]
+        preferred = ["ERRORS", "LONGER", "SHORTER", "1080", "720"]
         others = [a for a in sorted(attr_matrix.keys()) if a not in preferred]
         attrs = [a for a in preferred if a in attr_matrix] + others
         if attrs:
@@ -219,8 +220,8 @@ def sort_and_finalize_log(
     action_counter: Counter,
     args: argparse.Namespace,
     size_counter: Counter | None = None,
-    resolution_counter: Counter | None = None,
-    resolution_size_counter: Counter | None = None,
+    resolution_counter: dict[str, Counter] | None = None,
+    resolution_size_counter: dict[str, Counter] | None = None,
     attr_matrix: dict[str, Counter] | None = None,
 ) -> None:
     """Sort the log by group name, then source path, then action; append summary."""
@@ -230,244 +231,81 @@ def sort_and_finalize_log(
     content = read_text(log_path)
     if content is None:
         return
-    lines = content.splitlines()
 
-    sorted_lines = sorted(
-        set(line.rstrip("\n") for line in lines if line.strip()),
-        # Column 1 is the action, column 2 the group name, column 3 the source
-        # path. Sorting by group and then by path keeps one film's files next to
-        # each other; the action is only the final tiebreak.
-        key=lambda line: (
-            line.split("\t")[1] if len(line.split("\t")) > 1 else "",
-            line.split("\t")[2] if len(line.split("\t")) > 2 else "",
-            line.split("\t")[0] if line.split("\t") else "",
-        ),
-    )
+    def sort_key(line: str) -> tuple[str, str, str]:
+        parts = line.split("\t", 3)
+        return parts[1] if len(parts) > 1 else "", parts[2] if len(parts) > 2 else "", parts[0]
+
+    sorted_lines = sorted({line for line in content.splitlines() if line.strip()}, key=sort_key)
+    action_pattern = re.compile(r"\[((?:KEEP|DUPLICATE)(?:_[A-Z0-9_]+)?|NO_VIDEO|SKIP_EXISTS|ERROR_MOVE)\]")
+    video_counts = resolution_counter if resolution_counter is not None else defaultdict(Counter)
+    # The report matrix uses the same validated video rows as the combinations,
+    # independent of the planner's diagnostic matrix.
+    matrix: dict[str, Counter] = defaultdict(Counter)
+    combos: Counter = Counter()
+    kept: Counter = Counter()
+    duplicates: Counter = Counter()
+    keep_entries = []
 
     with open(log_path, "w", encoding="utf-8") as f:
-        for line in sorted_lines:
-            f.write(line + "\n")
-        # Compute selected attribute combinations from sorted_lines
-        from collections import Counter, defaultdict
-
-        def _normalize_resolution(s: str) -> str:
-            s = (s or "").lower()
-            if "1080" in s:
-                return "1080"
-            if "720" in s:
-                return "720"
-            return "unknown"
-
-        def _normalize_audio(s: str) -> str:
-            s = (s or "").lower()
-            if "stereo" in s or "2/0" in s or "2.0" in s or "1.0" in s:
-                return "Stereo"
-            if "mc" in s or any(fmt in s for fmt in ("5.0", "5.1", "6.1", "7.1", "5/1")):
-                return "MC"
-            return "unknown"
-
-        def _normalize_length(s: str) -> str:
-            s = (s or "").lower()
-            if "longer" in s:
-                return "longer"
-            if "shorter" in s:
-                return "shorter"
-            if "ok" in s:
-                return "ok"
-            return "ok"
-
-        combo_counter: Counter[tuple] = Counter()
-        combo_keep: defaultdict = defaultdict(int)
-        combo_dup: defaultdict = defaultdict(int)
-
-        for line in sorted_lines:
-            if not line.strip() or line.startswith("[DEBUG]"):
-                continue
-            parts = line.split("\t")
-            # expect last 4 columns: resolution, audio, length, errors
-            if len(parts) < 4:
-                continue
-            # Only count statistics for real video source files.
-            src_path = parts[2] if len(parts) > 2 else ""
-            if not src_path.lower().endswith(VIDEO_SUFFIXES):
-                continue
-            res_raw = parts[-4]
-            audio_raw = parts[-3]
-            length_raw = parts[-2]
-            errors_raw = parts[-1]
-
-            res = _normalize_resolution(res_raw)
-            audio = _normalize_audio(audio_raw)
-            length = _normalize_length(length_raw)
-            try:
-                errors = int(errors_raw) if errors_raw.strip() else 0
-            except Exception:
-                errors = 0
-            err_bucket = "0" if errors == 0 else ">0"
-
-            combo = (res, audio, length, err_bucket)
-            combo_counter[combo] += 1
-
-            # determine keep vs duplicate by looking at action token (second column)
-            action_token = parts[0] if parts else ""
-            if "KEEP" in action_token:
-                combo_keep[combo] += 1
-            elif "DUPLICATE" in action_token:
-                combo_dup[combo] += 1
-
-        # select top 7 combos by total count
-        top = combo_counter.most_common(7)
-        selected_combos = []
-        for combo, total in top:
-            selected_combos.append((combo, total, combo_keep.get(combo, 0), combo_dup.get(combo, 0)))
-
-        # Keep ACTION STATISTICS as provided (file-based). Build filtered structures
-        # for RESOLUTION BY ACTION, ATTRIBUTE MATRIX and SELECTED COMBOS that count only .mkv files.
-        video_resolution_by_action: dict[str, Counter] = {}
-        video_resolution_size_by_action: dict[str, Counter] = {}
-        video_attr_matrix: dict[str, Counter] = {}
-
-        def _res_key_numeric(s: str) -> int:
-            s = (s or "").lower()
-            if "1080" in s:
-                return 1080
-            if "720" in s:
-                return 720
-            return 0
-
-        from collections import defaultdict
-
-        # Track observed resolutions per action to filter size map later
-        observed_res_for_action: dict[str, set] = defaultdict(set)
-
-        for line in sorted_lines:
-            if not line.strip() or line.startswith("[DEBUG]"):
-                continue
-            parts = line.split("\t")
-            if len(parts) < 4:
-                continue
-            src_path = parts[2] if len(parts) > 2 else ""
-            if not src_path.lower().endswith(VIDEO_SUFFIXES):
-                continue
-            action_token = parts[0] if parts else ""
-            res_raw = parts[-4]
-            audio_raw = parts[-3]
-            length_raw = parts[-2]
-            errors_raw = parts[-1]
-
-            res_num = _res_key_numeric(res_raw)
-            # update resolution by action
-            video_resolution_by_action.setdefault(action_token, Counter())[res_num] += 1
-            observed_res_for_action[action_token].add(res_num)
-
-            # build attribute list for this file and update attribute cross-tab
-            attrs = []
-            # audio
-            a = (audio_raw or "").lower()
-            if "stereo" in a or "2/0" in a or "2.0" in a or "1.0" in a:
-                attrs.append("Stereo")
-            elif "mc" in a or any(fmt in a for fmt in ("5.0", "5.1", "6.1", "7.1", "5/1")):
-                attrs.append("MC")
-            else:
-                attrs.append("unknown")
-            # errors / ok
-            try:
-                errors = int(errors_raw) if errors_raw.strip() else 0
-            except Exception:
-                errors = 0
-            if errors > 0:
-                attrs.append("ERRORS")
-            else:
-                attrs.append("OK")
-            # length
-            l = (length_raw or "").lower()
-            if "longer" in l:
-                attrs.append("LONGER")
-            elif "shorter" in l:
-                attrs.append("SHORTER")
-            else:
-                attrs.append("OK")
-            # resolution flag
-            if res_num == 1080:
-                attrs.append("1080")
-            elif res_num == 720:
-                attrs.append("720")
-            else:
-                attrs.append("unknown")
-            # action flag
-            if "KEEP" in action_token:
-                attrs.append("KEEP")
-            elif "DUPLICATE" in action_token:
-                attrs.append("DUPLICATE")
-
-            # update matrix: for each pair of attrs increment row->col
-            for row in attrs:
-                video_attr_matrix.setdefault(row, Counter())
-                for col in attrs:
-                    video_attr_matrix[row][col] += 1
-
-        # Filter resolution_size_counter to only include observed resolutions for each action
-        if resolution_size_counter:
-            for action, res_map in resolution_size_counter.items():
-                obs = observed_res_for_action.get(action, set())
-                if not obs:
-                    continue
-                # keep only resolutions we saw in .mkv lines
-                filtered = {res: size for res, size in res_map.items() if res in obs}
-                if filtered:
-                    video_resolution_size_by_action[action] = Counter(filtered)
-
-        # Write summary: pass original action_counter (file-based), but filtered resolution and attr matrices
-        write_summary(f, action_counter, args, size_counter, video_resolution_by_action or None, video_resolution_size_by_action or None, video_attr_matrix or None, selected_combos)
-
-        # --- Generate Keep.txt: list all KEEP .mkv video files with full path, reason and attributes
-        keep_entries = []
         for idx, line in enumerate(sorted_lines, start=1):
-            if not line.strip() or line.startswith("[DEBUG]"):
-                continue
+            f.write(line + "\n")
             parts = line.split("\t")
-            if len(parts) < 4:
+            if len(parts) != 8:
                 continue
-            action_token = parts[0] if parts else ""
-            src_path = parts[2] if len(parts) > 2 else ""
-            if "KEEP" not in action_token:
+            token, _, source, reason, height, audio, length_flag, errors_raw = parts
+            match = action_pattern.fullmatch(token)
+            if not match or not source.lower().endswith(VIDEO_SUFFIXES):
                 continue
-            if not src_path.lower().endswith(VIDEO_SUFFIXES):
-                continue
-            # For KEEP lines the expected columns are:
-            # [ACTION], group_name, src_path, reason, resolution, audio, length, errors
-            # last 4 columns are resolution, audio, length, errors — reason is at index 3
-            reason = parts[3] if len(parts) > 3 else ""
-            res = parts[-4] if len(parts) >= 4 else "unknown"
-            audio = parts[-3] if len(parts) >= 3 else "unknown"
-            length_flag = parts[-2] if len(parts) >= 2 else "ok"
-            errors_raw = parts[-1] if parts else "0"
+
+            action = match[1]
+            resolution = int(height) if height.isdecimal() else 0
+            height = str(resolution) if resolution else "unknown"
+            audio = audio or "unknown"
+            length = length_flag.lower()
+            if length not in ("longer", "shorter"):
+                length = "ok"
             try:
-                errors = int(errors_raw) if errors_raw.strip() else 0
-            except Exception:
+                errors = int(errors_raw)
+            except ValueError:
                 errors = 0
-            keep_entries.append((idx, src_path, reason, res, audio, length_flag, errors))
 
-        # sort by audio format (lexicographically) then by error count (ascending)
-        # tuple format: (idx, path, reason, res, audio, length_flag, errors)
-        keep_entries.sort(key=lambda e: (str(e[4]).lower(), e[6]))
+            if resolution_counter is None:
+                video_counts[action][resolution] += 1
+            combo = (height, audio, length, ">0" if errors else "0")
+            combos[combo] += 1
+            if action.startswith("KEEP"):
+                outcome = "KEEP"
+                kept[combo] += 1
+                keep_entries.append((idx, source, reason, height, audio, length_flag, errors))
+            elif action.startswith("DUPLICATE"):
+                outcome = "DUPLICATE"
+                duplicates[combo] += 1
+            else:
+                outcome = action
 
-        # write Keep file next to log_path using the same numbering as the dedup log
-        try:
-            import re
+            attrs = {height, audio, "ERRORS" if errors else "OK", length.upper(), outcome}
+            for row in attrs:
+                matrix[row].update(attrs)
 
-            log_base = os.path.basename(log_path)
-            base_no_ext, ext = os.path.splitext(log_base)
-            # Always name keep files as `keep_{log_basename_no_ext}.txt` so
-            # the relationship to the original dedup log is explicit.
-            keep_name = f"keep_{base_no_ext}.txt"
+        selected_combos = [
+            (combo, total, kept[combo], duplicates[combo])
+            for combo, total in combos.most_common(7)
+        ]
+        write_summary(
+            f, action_counter, args, size_counter, video_counts, resolution_size_counter,
+            matrix, selected_combos,
+        )
 
-            keep_path = os.path.join(os.path.dirname(log_path), keep_name)
-            with open(keep_path, "w", encoding="utf-8") as kf:
-                kf.write("# Keep report generated by avior-dedup\n")
-                kf.write("# format: index\tfull_path\treason\tresolution\taudio\tlength\terrors\n")
-                for idx, path, reason, res, audio, length_flag, errors in keep_entries:
-                    kf.write(f"{idx}\t{path}\t{reason}\t{res}\t{audio}\t{length_flag}\t{errors}\n")
-        except Exception:
-            # never fail the finalizer if keep file cannot be written
-            pass
+    keep_entries.sort(key=lambda entry: (entry[4].lower(), entry[6]))
+    base_no_ext = os.path.splitext(os.path.basename(log_path))[0]
+    keep_path = os.path.join(os.path.dirname(log_path), f"keep_{base_no_ext}.txt")
+    try:
+        with open(keep_path, "w", encoding="utf-8") as kf:
+            kf.write("# Keep report generated by avior-dedup\n")
+            kf.write("# format: index\tfull_path\treason\tresolution\taudio\tlength\terrors\n")
+            for idx, path, reason, res, audio, length_flag, errors in keep_entries:
+                kf.write(f"{idx}\t{path}\t{reason}\t{res}\t{audio}\t{length_flag}\t{errors}\n")
+    except OSError:
+        # Keep report generation is best-effort.
+        pass

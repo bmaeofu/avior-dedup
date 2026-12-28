@@ -113,12 +113,13 @@ def main() -> None:
             print(f"LLM preflight FAILED: {e}")
             sys.exit(2)
 
-    search_path(
+    if not search_path(
         cfg_model.source_dir,
         cfg_model.output_file,
         cfg,
         log_file=cfg_model.log_file,
-    )
+    ):
+        sys.exit(1)
 
 
 if __name__ == '__main__':

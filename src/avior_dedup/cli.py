@@ -5,10 +5,12 @@ import os
 from datetime import datetime
 from collections import Counter
 
+from movie_metadata.suffixes import VIDEO_SUFFIXES, match_suffix
+
 from avior_dedup.dedup.models import SelectionPriority
 from avior_dedup.dedup.planner import build_move_plan, execute_move_plan
 from avior_dedup.dedup.reporting import sort_and_finalize_log
-from avior_dedup.dedup.scanner import find_duplicates
+from avior_dedup.dedup.scanner import find_duplicates, make_media_probe
 from avior_dedup.permissions import apply_runtime_umask, ensure_output_permissions
 
 
@@ -203,6 +205,7 @@ def main() -> None:
             # Best-effort logging; ignore failures to avoid aborting run
             pass
 
+    probe = make_media_probe()
     groups, file_to_groupkey = find_duplicates(
         source_root,
         args.duptype,
@@ -216,6 +219,7 @@ def main() -> None:
         args.require_videoduration_match,
         args.discard_groups_with_distinct_episodes,
         args.ignored_directories,
+        probe=probe,
     )
 
     print(f"\nDuplicate groups found: {len(groups)}")
@@ -237,6 +241,7 @@ def main() -> None:
         max_duration_diff_shorter=args.max_duration_diff_shorter,
         selection_priorities=selection_prios,
         keep_resolution_audio_variants=args.keep_resolution_audio_variants,
+        probe=probe,
     )
 
     resolution_by_action_move, resolution_size_by_action_move, attr_matrix_move = execute_move_plan(
@@ -279,15 +284,22 @@ def main() -> None:
         if sum_dup_720 != matrix_dup_720:
             print(f"DIAGNOSTIC: mismatch DUPLICATE 720: actions_sum={sum_dup_720} matrix={matrix_dup_720}")
             diag_path = get_numbered_log_file(os.path.join(target_root, args.logname + ".diag.txt"))
-            # Files that contributed to resolution counts (move.resolution == 720)
-            res_files = [fp for fp, mv in files_to_move.items() if mv.action.startswith("DUPLICATE") and getattr(mv, "resolution", None) == 720]
-            # Files that have attrs_by_file marking 720 & DUPLICATE
-            attrs_files = [fp for fp, attrs in (attrs_by_file or {}).items() if "720" in attrs and "DUPLICATE" in attrs]
-            only_in_attrs = sorted(set(attrs_files) - set(res_files))
-            only_in_resolution = sorted(set(res_files) - set(attrs_files))
+            # The plan is diagnostic context only: a move may have failed or conflicted.
+            res_files = set()
+            attrs_files = set()
+            for path, move in files_to_move.items():
+                if match_suffix(os.path.basename(path))[1] not in VIDEO_SUFFIXES:
+                    continue
+                if move.action.startswith("DUPLICATE") and move.resolution == 720:
+                    res_files.add(path)
+                attrs = attrs_by_file.get(path, ())
+                if "720" in attrs and "DUPLICATE" in attrs:
+                    attrs_files.add(path)
+            only_in_attrs = sorted(attrs_files - res_files)
+            only_in_resolution = sorted(res_files - attrs_files)
             with open(diag_path, "w", encoding="utf-8") as df:
                 df.write(f"Mismatch DUPLICATE 720: actions_sum={sum_dup_720} matrix={matrix_dup_720}\n")
-                df.write("\nFiles counted by resolution (move.resolution==720):\n")
+                df.write("\nPlanned duplicate videos (move.resolution==720):\n")
                 for fp in sorted(res_files):
                     df.write(fp + "\n")
                 df.write("\nFiles with attrs_by_file marking 720 & DUPLICATE:\n")

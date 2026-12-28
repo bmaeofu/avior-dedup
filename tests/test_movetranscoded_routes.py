@@ -170,6 +170,7 @@ def test_cancel_marks_run_cancelled(routes_env):
     run_id = _start(client)
     assert started.wait(2)
 
+    assert client.delete("/api/movetranscoded/runs/999999").status_code == 404
     assert client.delete(f"/api/movetranscoded/runs/{run_id}").status_code == 204
     release.set()
 

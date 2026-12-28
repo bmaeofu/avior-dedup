@@ -51,13 +51,18 @@ def test_update_params(history):
 
 def test_result_lines_filter_and_order(history):
     first = history.record_run("add_rating", "run", {})
+    for module in ("scraper", "move_transcoded"):
+        foreign = history.record_run(module, "run", {})
+        history.append_run_log(foreign, "UPDATED: foreign")
+        history.append_run_log(foreign, "TRANSFER SUMMARY: foreign")
     second = history.record_run("add_rating", "run", {})
     history.append_run_log(first, "UPDATED: a - added")
     history.append_run_log(first, "noise")
     history.append_run_log(second, "LOW SCORE: b")
     history.append_run_log(second, "OK:\tstatus")
 
-    results = history.list_result_lines(["UPDATED:", "LOW SCORE:", "OK:\t"])
+    assert history.list_result_lines("add_rating", []) == []
+    results = history.list_result_lines("add_rating", ["UPDATED:", "LOW SCORE:", "OK:\t", "SUMMARY:"])
 
     assert [row["run_id"] for row in results] == [second, second, first]
     assert results[0]["line"] == "LOW SCORE: b"

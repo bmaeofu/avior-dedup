@@ -494,7 +494,7 @@ class DecisionGenreTests(unittest.TestCase):
             )
         return video
 
-    def _run(self, items, endpoint, contexts=None, chat_posts=None):
+    def _run(self, items, endpoint, video_paths=None, chat_posts=None):
         posts = list(chat_posts or [CHAT_ANSWER])
 
         def fake_post(*_args, **_kwargs):
@@ -505,14 +505,13 @@ class DecisionGenreTests(unittest.TestCase):
                 patch.object(llm_genre, "_http_post", side_effect=fake_post) as post:
             verdicts = llm_genre.suggest_genres(
                 items, self.cfg, set(self.cfg.genres), self.lines.append,
-                contexts=contexts,
+                video_paths=video_paths,
             )
         return verdicts, post
 
     def test_decisions_are_primary_and_receive_rich_context_and_explicit_questions(self):
         stem = "Fragwürdige Doku - Teil 1"
         video = self._write_sidecar(stem)
-        context = llm_genre.build_genre_context(video, stem, "", "")
         endpoint = FakeDecisionEndpoint(answers={
             "ser": {"type": "noul", "noul": 0.35},
             "dok": {"type": "noul", "noul": 0.91},
@@ -526,7 +525,7 @@ class DecisionGenreTests(unittest.TestCase):
 
         verdicts, post = self._run(
             [(stem, "", "")], endpoint,
-            contexts={llm_genre.normalize_name(stem): context},
+            video_paths={llm_genre.normalize_name(stem): video},
         )
 
         self.assertEqual(verdicts[llm_genre.normalize_name(stem)].genre, "dok")
@@ -553,6 +552,26 @@ class DecisionGenreTests(unittest.TestCase):
         self.assertIn("Spielfilm", questions["fil"]["instructions"])
         self.assertIn("true_description", questions["dok"]["criteria"])
 
+    def test_sidecar_reads_only_for_uncached_items(self):
+        names = ["Doku Eins", "Doku Zwei", "Doku Drei"]
+        paths = {llm_genre.normalize_name(s): self._write_sidecar(s) for s in names}
+        items = [(s, "", "") for s in names]
+        answer = {"type": "noul", "noul": 0.9}
+        endpoint = FakeDecisionEndpoint(answers={"1_dok": answer, "2_dok": answer})
+        with (
+            patch.object(llm_genre, "extract_txt_metadata", wraps=llm_genre.extract_txt_metadata) as txt,
+            patch.object(llm_genre, "_nfo_context", wraps=llm_genre._nfo_context) as nfo,
+        ):
+            for count, reads, requests in [(2, 2, 1), (2, 0, 1), (3, 1, 2)]:
+                txt.reset_mock()
+                nfo.reset_mock()
+                verdicts, post = self._run(items[:count], endpoint, video_paths=paths)
+                self.assertEqual(len(verdicts), count)
+                self.assertEqual((txt.call_count, nfo.call_count), (reads, reads))
+                self.assertEqual(len(endpoint.calls), requests)
+                post.assert_not_called()
+                endpoint.answers = {"dok": answer}
+
     def test_decisions_run_without_chat_settings(self):
         endpoint = FakeDecisionEndpoint(answers={
             "dok": {"type": "noul", "noul": 0.88},
@@ -567,7 +586,14 @@ class DecisionGenreTests(unittest.TestCase):
         self._set_env({
             **ENV,
         })
-        verdicts, post = self._run([("Fragwürdige Doku - Teil 1", "", "")], endpoint)
+        stem = "Fragwürdige Doku - Teil 1"
+        paths = {llm_genre.normalize_name(stem): self._write_sidecar(stem)}
+        with (
+            patch.object(llm_genre, "extract_txt_metadata", wraps=llm_genre.extract_txt_metadata) as txt,
+            patch.object(llm_genre, "_nfo_context", wraps=llm_genre._nfo_context) as nfo,
+        ):
+            verdicts, post = self._run([(stem, "", "")], endpoint, video_paths=paths)
+            self.assertEqual((txt.call_count, nfo.call_count), (1, 1))
         self.assertEqual(
             verdicts[llm_genre.normalize_name("Fragwürdige Doku - Teil 1")].genre,
             "dok",

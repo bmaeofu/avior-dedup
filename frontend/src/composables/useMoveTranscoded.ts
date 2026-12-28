@@ -148,8 +148,10 @@ export function useMoveTranscoded() {
     runId: number,
     onLine: (line: string) => void,
     onStatus: (state: string, error: string | null) => void,
+    onReplay: () => void,
+    onDisconnect: () => void,
   ): () => void {
-    return streamRunSocket(`/api/movetranscoded/ws/runs/${runId}`, onLine, onStatus)
+    return streamRunSocket(`/api/movetranscoded/ws/runs/${runId}`, onLine, onStatus, onReplay, onDisconnect)
   }
 
   return {

@@ -34,20 +34,42 @@ export function streamRun(
   path: string,
   onLine: (line: string) => void,
   onStatus: (state: string, error: string | null) => void,
+  onReplay: () => void,
+  onDisconnect: () => void,
 ): () => void {
   const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:'
   const ws = new WebSocket(`${protocol}//${location.host}${path}`)
+
+  function detach() {
+    ws.onopen = null
+    ws.onmessage = null
+    ws.onerror = null
+    ws.onclose = null
+  }
+
+  function close() {
+    detach()
+    ws.close()
+  }
+
+  ws.onopen = () => onReplay()
   ws.onmessage = (event) => {
     const message = JSON.parse(event.data)
     if (message.type === 'log' && typeof message.line === 'string') {
       onLine(message.line)
     } else if (message.type === 'status') {
+      if (message.state !== 'running') close()
       onStatus(message.state, message.error ?? null)
-      ws.close()
     }
   }
-  ws.onerror = () => {
-    ws.close()
+  ws.onerror = () => ws.close()
+  ws.onclose = (event) => {
+    detach()
+    if (event.code === 4004) {
+      onStatus('failed', 'Lauf nicht gefunden.')
+    } else {
+      onDisconnect()
+    }
   }
-  return () => ws.close()
+  return close
 }
