@@ -154,7 +154,7 @@ onMounted(() => {
       </template>
 
       <template v-else>
-        <v-textarea v-model="yamlText" rows="24" density="compact" class="config-yaml" spellcheck="false" />
+        <v-textarea v-model="yamlText" rows="24" class="config-yaml" spellcheck="false" />
         <div class="d-flex flex-wrap ga-2">
           <v-btn variant="tonal" :loading="busy" @click="check">Prüfen</v-btn>
           <v-btn color="primary" variant="tonal" :loading="busy" @click="saveYaml">Speichern</v-btn>

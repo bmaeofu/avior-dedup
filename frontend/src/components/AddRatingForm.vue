@@ -168,7 +168,6 @@ function submit() {
             :items="dirPaths"
             label="Quellverzeichnis"
             placeholder="/media/filme"
-            density="compact"
             hide-details
             class="flex-grow-1"
           />
@@ -216,7 +215,6 @@ function submit() {
             v-model="booleanFlags[flag]"
             :label="label"
             :disabled="flag === '--multilevel-query' && isMultilevelBlocked"
-            density="compact"
             hide-details="auto"
             persistent-hint
             :hint="flag === '--multilevel-query' && isMultilevelBlocked ? 'Nur mit --enable-rescraping wirksam.' : undefined"
@@ -236,7 +234,6 @@ function submit() {
             v-model="numberFlags[flag]"
             :label="label"
             type="number"
-            density="compact"
             hide-details
             persistent-placeholder
             placeholder="Nicht gesetzt"
@@ -250,7 +247,6 @@ function submit() {
           <v-text-field
             v-model="outputFile"
             label="Output-Dateiname"
-            density="compact"
             hide-details="auto"
             hint="Wird im Quellverzeichnis abgelegt."
             persistent-hint
@@ -260,7 +256,6 @@ function submit() {
           <v-text-field
             v-model="extraFlags"
             label="Weitere Flags (durch Leerzeichen getrennt)"
-            density="compact"
             hide-details
           />
         </v-col>

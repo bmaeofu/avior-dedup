@@ -83,11 +83,11 @@ function cancel() {
     <v-expansion-panels multiple variant="accordion">
       <v-expansion-panel title="Pfade">
         <v-expansion-panel-text>
-          <v-text-field v-model="form.media_root" label="media_root (Media-Basis, enthält /tv)" density="compact" />
+          <v-text-field v-model="form.media_root" label="media_root (Media-Basis, enthält /tv)" />
           <v-row dense>
-            <v-col><v-text-field v-model="form.log_file" label="log_file" density="compact" /></v-col>
-            <v-col><v-text-field v-model="form.plan_file" label="plan_file" density="compact" /></v-col>
-            <v-col><v-text-field v-model="form.undo_file" label="undo_file" density="compact" /></v-col>
+            <v-col><v-text-field v-model="form.log_file" label="log_file" /></v-col>
+            <v-col><v-text-field v-model="form.plan_file" label="plan_file" /></v-col>
+            <v-col><v-text-field v-model="form.undo_file" label="undo_file" /></v-col>
           </v-row>
           <v-alert type="info" variant="tonal" density="compact" class="mt-2">
             Apply-Arbeitskopie (abgeleitet von plan_file, nicht editierbar): <code>{{ applyPath }}</code>
@@ -98,8 +98,8 @@ function cancel() {
       <v-expansion-panel title="Quellen (source_dirs / active_sources)">
         <v-expansion-panel-text>
           <v-row v-for="(_, key) in form.source_dirs" :key="key" dense class="align-center">
-            <v-col cols="3"><v-text-field :model-value="key" :label="`Key ${key}`" readonly density="compact" /></v-col>
-            <v-col><v-text-field v-model="form.source_dirs[key]" :label="`Pfad für ${key}`" density="compact" /></v-col>
+            <v-col cols="3"><v-text-field :model-value="key" :label="`Key ${key}`" readonly /></v-col>
+            <v-col><v-text-field v-model="form.source_dirs[key]" :label="`Pfad für ${key}`" /></v-col>
           </v-row>
           <v-select
             v-model="form.active_sources"
@@ -107,7 +107,6 @@ function cancel() {
             label="active_sources (aktive Quellen)"
             multiple
             chips
-            density="compact"
           />
         </v-expansion-panel-text>
       </v-expansion-panel>
@@ -115,8 +114,8 @@ function cancel() {
       <v-expansion-panel title="Genres &amp; Zielordner">
         <v-expansion-panel-text>
           <v-row v-for="(_, g) in form.genres" :key="g" dense class="align-center">
-            <v-col cols="3"><v-text-field :model-value="g" label="Genre" readonly density="compact" /></v-col>
-            <v-col><v-text-field v-model="form.genres[g]" :label="`Zielordner für ${g}`" density="compact" /></v-col>
+            <v-col cols="3"><v-text-field :model-value="g" label="Genre" readonly /></v-col>
+            <v-col><v-text-field v-model="form.genres[g]" :label="`Zielordner für ${g}`" /></v-col>
           </v-row>
           <v-select
             v-model="form.organize_dirs"
@@ -126,7 +125,6 @@ function cancel() {
             persistent-hint
             multiple
             chips
-            density="compact"
             class="mt-2"
           />
           <v-select
@@ -135,7 +133,6 @@ function cancel() {
             label="flat_series_genres (flach, kein Serien-Unterordner)"
             multiple
             chips
-            density="compact"
           />
           <v-select
             v-model="form.excluded_genres"
@@ -143,13 +140,11 @@ function cancel() {
             label="excluded_genres (nie verschieben)"
             multiple
             chips
-            density="compact"
           />
           <v-text-field
             v-model.number="form.pool_min_occurrences"
             label="pool_min_occurrences (min. Pool-Vorkommen)"
             type="number"
-            density="compact"
           />
         </v-expansion-panel-text>
       </v-expansion-panel>
@@ -166,7 +161,6 @@ function cancel() {
             :model-value="knownSeriesText()"
             label="known_series (Name = genre, eine pro Zeile)"
             rows="8"
-            density="compact"
             @update:model-value="setKnownSeries"
           />
         </v-expansion-panel-text>
@@ -178,9 +172,9 @@ function cancel() {
             Gezielte Zuordnung einzelner Serien zu einem Genre (krimi|serien|dok|musik|filme|unterhaltung).
           </p>
           <v-row v-for="(_, name, idx) in form.series_genre_overrides" :key="idx" dense class="align-center">
-            <v-col><v-text-field :model-value="name" label="Serienname" readonly density="compact" /></v-col>
+            <v-col><v-text-field :model-value="name" label="Serienname" readonly /></v-col>
             <v-col cols="4">
-              <v-select v-model="form.series_genre_overrides[name]" :items="genreKeys" label="Genre" density="compact" />
+              <v-select v-model="form.series_genre_overrides[name]" :items="genreKeys" label="Genre" />
             </v-col>
           </v-row>
         </v-expansion-panel-text>
@@ -192,28 +186,24 @@ function cancel() {
             :model-value="lineList(form.krimi_series_keywords)"
             label="krimi_series_keywords (ein Keyword pro Zeile)"
             rows="5"
-            density="compact"
             @update:model-value="(v: string) => setLineList('krimi_series_keywords', v)"
           />
           <v-textarea
             :model-value="lineList(form.dok_series_keywords)"
             label="dok_series_keywords"
             rows="6"
-            density="compact"
             @update:model-value="(v: string) => setLineList('dok_series_keywords', v)"
           />
           <v-textarea
             :model-value="lineList(form.musik_series_keywords)"
             label="musik_series_keywords"
             rows="4"
-            density="compact"
             @update:model-value="(v: string) => setLineList('musik_series_keywords', v)"
           />
           <v-textarea
             :model-value="lineList(form.musik_composers)"
             label="musik_composers"
             rows="4"
-            density="compact"
             @update:model-value="(v: string) => setLineList('musik_composers', v)"
           />
         </v-expansion-panel-text>
@@ -231,7 +221,6 @@ function cancel() {
             :model-value="lineList(form[rules]?.[g])"
             :label="g"
             rows="3"
-            density="compact"
             @update:model-value="
               (v: string) => {
                 form[rules][g] = v.split('\n').map((s) => s.trim()).filter(Boolean)

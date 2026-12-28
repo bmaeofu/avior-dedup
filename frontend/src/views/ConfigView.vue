@@ -27,7 +27,6 @@ const tabs = [
         :key="entry.value"
         :value="entry.value"
         :prepend-icon="entry.icon"
-        class="text-none"
       >
         {{ entry.title }}
       </v-tab>

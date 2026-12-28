@@ -152,7 +152,6 @@ onMounted(() => {
         label="Merge: nur diese Gruppe(n) — kommagetrennt (optional)"
         hint="Empfehlung: erst eine Gruppe testen, dann den Rest. Collapse verarbeitet immer alle Gruppen."
         persistent-hint
-        density="compact"
         clearable
         style="max-width: 620px;"
       />
@@ -218,7 +217,6 @@ onMounted(() => {
             <v-checkbox
               v-model="selectedGroups[group.id]"
               :label="`${group.root}: ${group.proposed_target}`"
-              density="compact"
               hide-details
             />
             <v-chip size="small" variant="tonal">{{ group.directories.length }} Ordner</v-chip>
@@ -236,8 +234,6 @@ onMounted(() => {
             v-model="selectedTargets[group.id]"
             :items="group.target_options"
             label="Gemeinsames Zielverzeichnis (Vorschlag oder Auswahl)"
-            density="compact"
-            variant="outlined"
             hide-details
             class="mb-2"
           />

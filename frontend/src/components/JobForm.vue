@@ -131,8 +131,6 @@ function submit() {
             v-model="form.source"
             :items="sourceSuggestions"
             label="Source"
-            density="compact"
-            variant="outlined"
             prepend-inner-icon="mdi-folder"
             hide-details
             autocomplete="off"
@@ -151,8 +149,6 @@ function submit() {
             v-model="form.target"
             :items="targetSuggestions"
             label="Target"
-            density="compact"
-            variant="outlined"
             prepend-inner-icon="mdi-folder-move"
             hide-details
             autocomplete="off"
@@ -163,8 +159,6 @@ function submit() {
             v-model="form.ignored_directories"
             :items="ignoredDirSuggestions"
             label="Ignored directories (optional)"
-            density="compact"
-            variant="outlined"
             prepend-inner-icon="mdi-folder-remove"
             hide-details="auto"
             multiple
@@ -191,14 +185,12 @@ function submit() {
             item-title="title"
             item-value="value"
             label="Duplicate type"
-            density="compact"
-            variant="outlined"
             hide-details
           />
         </v-col>
         <v-col cols="12" md="4">
           <v-btn-toggle v-model="form.mode" mandatory color="primary" density="compact">
-            <v-btn v-for="item in modeItems" :key="item.value" :value="item.value" class="text-none">
+            <v-btn v-for="item in modeItems" :key="item.value" :value="item.value">
               {{ item.title }}
             </v-btn>
           </v-btn-toggle>
@@ -207,8 +199,6 @@ function submit() {
           <v-text-field
             v-model="form.logname"
             label="Log filename"
-            density="compact"
-            variant="outlined"
             hide-details
           />
         </v-col>
@@ -224,8 +214,6 @@ function submit() {
             v-model.number="form.max_errors_when_mc"
             label="Max errors (multichannel)"
             type="number"
-            density="compact"
-            variant="outlined"
             min="0"
             hide-details
           >
@@ -244,8 +232,6 @@ function submit() {
             v-model.number="form.max_duration_diff_longer"
             label="Max duration +diff (sec)"
             type="number"
-            density="compact"
-            variant="outlined"
             min="0"
             hide-details
           >
@@ -264,8 +250,6 @@ function submit() {
             v-model.number="form.max_duration_diff_shorter"
             label="Max duration -diff (sec)"
             type="number"
-            density="compact"
-            variant="outlined"
             min="0"
             hide-details
           >
@@ -285,8 +269,6 @@ function submit() {
           <v-text-field
             v-model="form.error_target"
             label="Error target"
-            density="compact"
-            variant="outlined"
             clearable
             hide-details
             placeholder="Default: <target>/errors"
@@ -305,8 +287,6 @@ function submit() {
           <v-text-field
             v-model="form.novideo_target"
             label="No-video target"
-            density="compact"
-            variant="outlined"
             clearable
             hide-details
             placeholder="Default: <target>/no_video"
@@ -327,7 +307,6 @@ function submit() {
           <v-checkbox
             v-model="form.keep_resolution_audio_variants"
             label="Keep one copy per resolution and audio format"
-            density="compact"
             hide-details
           />
         </v-col>
@@ -377,7 +356,6 @@ function submit() {
           <v-checkbox
             v-model="form.remove_episode_nos"
             label="Remove episode numbers"
-            density="compact"
             hide-details
           />
         </v-col>
@@ -385,7 +363,6 @@ function submit() {
           <v-checkbox
             v-model="form.remove_spaces"
             label="Ignore Spaces"
-            density="compact"
             hide-details
           />
         </v-col>
@@ -393,7 +370,6 @@ function submit() {
           <v-checkbox
             v-model="form.remove_non_episode_parens"
             label="Remove non-episode parentheses"
-            density="compact"
             hide-details
           />
         </v-col>
@@ -401,7 +377,6 @@ function submit() {
           <v-checkbox
             v-model="form.replace_underscores"
             label="Replace underscores with spaces"
-            density="compact"
             hide-details
           />
         </v-col>
@@ -412,7 +387,6 @@ function submit() {
           <v-checkbox
             v-model="form.require_identical_nfo_year"
             label="Match identical NFO years when present"
-            density="compact"
             hide-details="auto"
             hint="Missing NFO years are grouped only with other recordings missing an NFO year."
             persistent-hint
@@ -422,7 +396,6 @@ function submit() {
           <v-checkbox
             v-model="form.require_identical_txt_year"
             label="Match identical TXT years when present"
-            density="compact"
             hide-details="auto"
             hint="Missing TXT years are grouped only with other recordings missing a TXT year."
             persistent-hint
@@ -432,7 +405,6 @@ function submit() {
           <v-checkbox
             v-model="form.require_videoduration_match"
             label="Require video duration match (5%)"
-            density="compact"
             hide-details
           />
         </v-col>
@@ -443,7 +415,6 @@ function submit() {
           <v-checkbox
             v-model="form.discard_groups_with_distinct_episodes"
             label="Discard groups with distinct episodes"
-            density="compact"
             hide-details="auto"
             :disabled="!form.remove_episode_nos"
             :hint="form.remove_episode_nos
@@ -462,8 +433,6 @@ function submit() {
             label="Semantic prefixes (configured)"
             persistent-hint
             hint="Select configured patterns from config → Semantic Prefixes"
-            density="compact"
-            variant="outlined"
             multiple
             chips
             clearable
@@ -482,7 +451,6 @@ function submit() {
         :disabled="!canSubmit"
         prepend-icon="mdi-play"
         @click="submit"
-        class="text-none"
       >
         Start Scan
       </v-btn>

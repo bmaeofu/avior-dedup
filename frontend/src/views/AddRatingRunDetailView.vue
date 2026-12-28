@@ -117,7 +117,7 @@ watch(
       <v-alert v-if="error" type="error" variant="tonal" class="mb-3">{{ error }}</v-alert>
 
       <div v-if="run" class="mb-4">
-        <v-table density="compact">
+        <v-table>
           <tbody>
             <tr>
               <th style="width: 190px;">Status</th>

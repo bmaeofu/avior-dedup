@@ -186,7 +186,7 @@ watch(
         No runs yet.
       </div>
 
-      <v-table v-else density="compact">
+      <v-table v-else>
         <thead>
           <tr>
             <th>ID</th>

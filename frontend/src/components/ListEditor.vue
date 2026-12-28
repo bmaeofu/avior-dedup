@@ -81,7 +81,6 @@ function commitEdit() {
         <template v-if="editingIndex === i">
           <v-text-field
             v-model="editValue"
-            density="compact"
             variant="plain"
             hide-details
             autofocus
@@ -118,8 +117,6 @@ function commitEdit() {
     <div class="pa-3">
       <v-text-field
         v-model="newItem"
-        density="compact"
-        variant="outlined"
         placeholder="Type and press Enter to add"
         hide-details
         @keydown.enter.prevent="addItem"

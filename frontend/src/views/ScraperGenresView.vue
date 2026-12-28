@@ -66,7 +66,6 @@ async function save() {
         v-model="text"
         label="Ein Schlüsselwort pro Zeile"
         rows="14"
-        density="compact"
         hide-details
         :loading="loading"
       />

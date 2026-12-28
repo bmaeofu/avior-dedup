@@ -15,13 +15,13 @@ const tab = ref('templates')
     </v-card-item>
     <v-divider />
     <v-tabs v-model="tab" color="primary">
-      <v-tab value="templates" prepend-icon="mdi-file-document-multiple" class="text-none">
+      <v-tab value="templates" prepend-icon="mdi-file-document-multiple">
         Templates
       </v-tab>
-      <v-tab value="paths" prepend-icon="mdi-folder-star" class="text-none">
+      <v-tab value="paths" prepend-icon="mdi-folder-star">
         Path Suggestions
       </v-tab>
-      <v-tab value="ignored" prepend-icon="mdi-folder-remove" class="text-none">
+      <v-tab value="ignored" prepend-icon="mdi-folder-remove">
         Ignored Directories
       </v-tab>
     </v-tabs>

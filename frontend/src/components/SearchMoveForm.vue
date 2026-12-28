@@ -149,8 +149,6 @@ function submit() {
             v-model="source"
             :items="sourceSuggestions"
             label="Source"
-            density="compact"
-            variant="outlined"
             prepend-inner-icon="mdi-folder"
             hide-details
             autocomplete="off"
@@ -169,8 +167,6 @@ function submit() {
             v-model="dest"
             :items="destSuggestions"
             label="Destination"
-            density="compact"
-            variant="outlined"
             prepend-inner-icon="mdi-folder-move"
             hide-details
             autocomplete="off"
@@ -181,8 +177,6 @@ function submit() {
             v-model="ignoredDirectories"
             :items="ignoredDirSuggestions"
             label="Ignored directories (optional)"
-            density="compact"
-            variant="outlined"
             prepend-inner-icon="mdi-folder-remove"
             hide-details
             multiple
@@ -201,18 +195,16 @@ function submit() {
       <v-row dense align="center">
         <v-col cols="12" md="4">
           <v-btn-toggle v-model="mode" mandatory color="primary" density="compact">
-            <v-btn value="test" class="text-none">Test</v-btn>
-            <v-btn value="move" class="text-none">Move</v-btn>
-            <v-btn value="copy" class="text-none">Copy</v-btn>
-            <v-btn value="delete" class="text-none">Delete</v-btn>
+            <v-btn value="test">Test</v-btn>
+            <v-btn value="move">Move</v-btn>
+            <v-btn value="copy">Copy</v-btn>
+            <v-btn value="delete">Delete</v-btn>
           </v-btn-toggle>
         </v-col>
         <v-col cols="12" md="4">
           <v-combobox
             v-model="extensions"
             label="Extensions"
-            density="compact"
-            variant="outlined"
             hide-details
             multiple
             chips
@@ -224,8 +216,6 @@ function submit() {
           <v-text-field
             v-model="logname"
             label="Log filename"
-            density="compact"
-            variant="outlined"
             hide-details
           />
         </v-col>
@@ -235,7 +225,6 @@ function submit() {
           <v-checkbox
             v-model="recursive"
             label="Recursive search"
-            density="compact"
             hide-details
           />
         </v-col>
@@ -244,7 +233,6 @@ function submit() {
             v-model="preserve_dirs"
             :disabled="!recursive"
             label="Preserve source directory structure under destination"
-            density="compact"
             hide-details
           />
         </v-col>
@@ -260,8 +248,6 @@ function submit() {
           v-model="selectedTemplate"
           :items="templates.map(t => t.name)"
           label="Template"
-          density="compact"
-          variant="outlined"
           hide-details
           clearable
           class="ml-4"
@@ -274,7 +260,6 @@ function submit() {
           size="x-small"
           variant="tonal"
           @click="rawMode = !rawMode"
-          class="text-none"
         >
           {{ rawMode ? 'List' : 'Raw' }}
         </v-btn>
@@ -284,8 +269,6 @@ function submit() {
         <v-textarea
           v-model="rawExpressions"
           label="One expression per line (& = AND, | = OR)"
-          density="compact"
-          variant="outlined"
           rows="3"
           hide-details
           placeholder="sibling:.nfo:exists&fileext:.mkv&#10;rating:>5.4&nfostatus:!exists&#10;rating@name:themoviedb"
@@ -297,8 +280,6 @@ function submit() {
             <v-text-field
               v-model="expressionGroups[i]"
               :label="`Expression ${i + 1}`"
-              density="compact"
-              variant="outlined"
               hide-details
               placeholder="sibling:.nfo:exists&fileext:.mkv"
             >
@@ -319,7 +300,7 @@ function submit() {
           prepend-icon="mdi-plus"
           size="small"
           variant="tonal"
-          class="text-none mt-1"
+          class="mt-1"
           @click="addExpression"
         >
           Add Expression
@@ -343,7 +324,6 @@ function submit() {
         size="large"
         :disabled="!source || !dest || buildExpressions().length === 0"
         prepend-icon="mdi-play"
-        class="text-none"
         @click="submit"
       >
         Start Search

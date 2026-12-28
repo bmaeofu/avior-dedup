@@ -94,8 +94,6 @@ function handleSave() {
               v-else
               :model-value="localData[key]"
               :label="key"
-              density="compact"
-              variant="outlined"
               @update:model-value="(v: unknown) => setDictValue(String(key), v)"
             />
           </div>
@@ -112,8 +110,6 @@ function handleSave() {
               v-else
               :model-value="localData[key]"
               :label="key"
-              density="compact"
-              variant="outlined"
               @update:model-value="(v: unknown) => setDictValue(String(key), v)"
             />
           </div>
@@ -133,8 +129,6 @@ function handleSave() {
               v-else
               :model-value="localData[key]"
               :label="String(key)"
-              density="compact"
-              variant="outlined"
               @update:model-value="(v: unknown) => setDictValue(String(key), v)"
             />
       </div>

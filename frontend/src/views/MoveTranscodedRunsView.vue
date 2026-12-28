@@ -58,7 +58,7 @@ async function repeat(run: RunHistoryEntry) {
 
       <div v-if="!loading && runs.length === 0" class="text-medium-emphasis">Noch keine Läufe.</div>
 
-      <v-table v-else density="compact">
+      <v-table v-else>
         <thead>
           <tr>
             <th>ID</th>

@@ -270,16 +270,14 @@ onMounted(() => { void refresh() })
         Bericht: {{ generated }} · Korrekturen: {{ counts.corrections || 0 }} ·
         Gemischt: {{ counts.mixed || 0 }} · Prüfung: {{ counts.review || 0 }}
       </div>
-      <v-text-field v-model="search" label="Suche in Pfad, Grund und Beleg" density="compact"
+      <v-text-field v-model="search" label="Suche in Pfad, Grund und Beleg"
                     clearable class="mb-2" />
       <v-row dense class="mb-4">
         <v-col cols="12" md="5">
-          <v-select v-model="currentFilter" :items="currentOptions" label="Aktuell"
-                    density="compact" clearable hide-details />
+          <v-select v-model="currentFilter" :items="currentOptions" label="Aktuell" clearable hide-details />
         </v-col>
         <v-col cols="12" md="5">
-          <v-select v-model="targetFilter" :items="targetOptions" label="Ziel"
-                    density="compact" clearable hide-details />
+          <v-select v-model="targetFilter" :items="targetOptions" label="Ziel" clearable hide-details />
         </v-col>
         <v-col cols="12" md="2" class="d-flex align-center text-caption text-medium-emphasis">
           {{ filtered.length }} / {{ rows.length }} Zeilen
@@ -307,7 +305,7 @@ onMounted(() => { void refresh() })
           </v-btn>
         </div>
         <v-sheet border class="mb-6">
-          <v-table density="compact" class="audit-table">
+          <v-table class="audit-table">
             <thead>
               <tr>
                 <th>Freigabe</th>
@@ -329,7 +327,7 @@ onMounted(() => { void refresh() })
               </tr>
               <tr v-for="row in sectionRows(section.key, section.items)" :key="row.id">
                 <td>
-                  <v-checkbox v-model="selected[row.id]" density="compact" hide-details />
+                  <v-checkbox v-model="selected[row.id]" hide-details />
                 </td>
                 <td>
                   <div class="path-cell">{{ row.directory }}</div>
@@ -354,7 +352,7 @@ onMounted(() => { void refresh() })
       <div v-if="!errorLogs.length" class="text-caption text-medium-emphasis">
         Keine Fehlerprotokolle vorhanden.
       </div>
-      <v-table v-else density="compact" class="audit-table">
+      <v-table v-else class="audit-table">
         <thead>
           <tr>
             <th>Lauf</th>

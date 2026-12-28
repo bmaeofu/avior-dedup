@@ -44,7 +44,6 @@ const activeTab = computed(() => {
         exact
         :value="item.to"
         :prepend-icon="item.icon"
-        class="text-none"
         :class="{ 'text-primary': item.to === activeTab }"
       >
         {{ t(item.titleKey) }}

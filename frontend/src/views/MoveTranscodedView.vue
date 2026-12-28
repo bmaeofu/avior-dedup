@@ -92,7 +92,6 @@ onMounted(() => {
         hint="Leer = aktuelle undo.txt aus der Konfiguration"
         persistent-hint
         clearable
-        density="compact"
       />
 
       <p class="text-caption text-medium-emphasis mt-4">

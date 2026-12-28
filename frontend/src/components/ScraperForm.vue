@@ -176,7 +176,6 @@ function submit() {
             :items="dirPaths"
             label="Quellverzeichnis"
             placeholder="/media"
-            density="compact"
             hide-details
             class="flex-grow-1"
           />
@@ -223,7 +222,6 @@ function submit() {
           <v-checkbox
             v-model="booleanFlags[flag]"
             :label="label"
-            density="compact"
             hide-details
           />
         </v-col>
@@ -241,7 +239,6 @@ function submit() {
             v-model="numberFlags[flag]"
             :label="numberLabel(flag, label)"
             type="number"
-            density="compact"
             hide-details
           />
         </v-col>
@@ -254,7 +251,6 @@ function submit() {
         label="Für diesen Lauf ignorieren"
         multiple
         chips
-        density="compact"
         hide-details="auto"
         :disabled="ignoredDirs.length === 0"
         :hint="ignoredDirs.length === 0 ? `Liste unter „${t('nav.ignoredDirs')}“ pflegen.` : undefined"
@@ -267,7 +263,6 @@ function submit() {
           <v-text-field
             v-model="outputFile"
             label="Output-Dateiname"
-            density="compact"
             hide-details="auto"
             hint="Wird im Quellverzeichnis abgelegt."
             persistent-hint
@@ -277,7 +272,6 @@ function submit() {
           <v-text-field
             v-model="extraFlags"
             label="Weitere Flags (durch Leerzeichen getrennt)"
-            density="compact"
             hide-details
             placeholder="--multilevel-query"
           />

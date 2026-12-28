@@ -31,7 +31,7 @@ const matchHeaders = [
 
     <v-card-text>
       <!-- Action summary -->
-      <v-table v-if="actionRows.length > 0" density="compact" class="mb-4">
+      <v-table v-if="actionRows.length > 0" class="mb-4">
         <thead>
           <tr>
             <th>Action</th>
@@ -84,7 +84,7 @@ const matchHeaders = [
     <v-divider />
     <v-card-actions>
       <v-spacer />
-      <v-btn color="primary" variant="tonal" class="text-none" @click="emit('newJob')">New Job</v-btn>
+      <v-btn color="primary" variant="tonal" @click="emit('newJob')">New Job</v-btn>
     </v-card-actions>
   </v-card>
 </template>

@@ -174,7 +174,7 @@ onMounted(() => {
       </div>
 
       <div class="text-subtitle-2 text-medium-emphasis mb-1">moveplan.txt (Scan-Original)</div>
-      <v-textarea ref="sourceEditor" v-model="moveplanText" rows="15" density="compact" />
+      <v-textarea ref="sourceEditor" v-model="moveplanText" rows="15" />
       <div class="d-flex flex-wrap ga-2 mb-4">
         <v-btn size="small" variant="tonal" @click="reloadTexts">Beide neu laden</v-btn>
         <v-btn size="small" variant="tonal" :loading="busy" @click="saveText('moveplan')">moveplan speichern</v-btn>
@@ -188,7 +188,6 @@ onMounted(() => {
         label="Kategorien auswählen"
         multiple
         chips
-        density="compact"
         class="mb-2"
         style="max-width: 620px;"
       />
@@ -204,7 +203,7 @@ onMounted(() => {
       </v-btn>
 
       <div class="text-subtitle-2 text-medium-emphasis mb-1">to_be_moved.txt (Apply-Basis)</div>
-      <v-textarea v-model="toBeMovedText" rows="15" density="compact" />
+      <v-textarea v-model="toBeMovedText" rows="15" />
       <div class="d-flex flex-wrap ga-2">
         <v-btn size="small" variant="tonal" @click="reloadTexts">Beide neu laden</v-btn>
         <v-btn size="small" variant="tonal" :loading="busy" @click="saveText('to_be_moved')">to_be_moved speichern</v-btn>

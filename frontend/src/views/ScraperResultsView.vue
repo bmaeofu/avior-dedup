@@ -50,7 +50,7 @@ onMounted(() => {
         Noch keine Ergebnisse.
       </div>
 
-      <v-table v-else density="compact">
+      <v-table v-else>
         <thead>
           <tr>
             <th style="width: 120px;">Lauf</th>

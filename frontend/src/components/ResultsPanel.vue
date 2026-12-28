@@ -88,7 +88,7 @@ const totalSize = computed(() =>
     </v-card-title>
 
     <v-card-text>
-      <v-table density="compact">
+      <v-table>
         <thead>
           <tr>
             <th>Action</th>

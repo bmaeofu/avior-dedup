@@ -74,8 +74,6 @@ function handleSave() {
               <v-text-field
                 v-model="tmpl.name"
                 label="Template name"
-                density="compact"
-                variant="outlined"
                 hide-details
               />
             </v-col>
@@ -83,8 +81,6 @@ function handleSave() {
               <v-combobox
                 v-model="tmpl.extensions"
                 label="Extensions"
-                density="compact"
-                variant="outlined"
                 hide-details
                 multiple
                 chips
@@ -108,7 +104,7 @@ function handleSave() {
               size="small"
               variant="tonal"
               prepend-icon="mdi-content-copy"
-              class="text-none mr-2"
+              class="mr-2"
               @click="duplicateTemplate(i)"
             >
               Duplicate
@@ -118,7 +114,6 @@ function handleSave() {
               variant="tonal"
               color="error"
               prepend-icon="mdi-delete"
-              class="text-none"
               @click="removeTemplate(i)"
             >
               Remove
@@ -132,7 +127,7 @@ function handleSave() {
       <v-btn
         variant="tonal"
         prepend-icon="mdi-plus"
-        class="text-none mr-4"
+        class="mr-4"
         @click="addTemplate"
       >
         Add Template
@@ -142,7 +137,6 @@ function handleSave() {
         :loading="saving"
         :disabled="loading"
         prepend-icon="mdi-content-save"
-        class="text-none"
         @click="handleSave"
       >
         Save

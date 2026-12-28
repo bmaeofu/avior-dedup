@@ -40,13 +40,12 @@ const cancelButton = ref<{ $el: HTMLElement } | null>(null)
       </v-card-text>
       <v-card-actions>
         <v-spacer />
-        <v-btn ref="cancelButton" variant="text" class="text-none" @click="settle(false)">
+        <v-btn ref="cancelButton" variant="text" @click="settle(false)">
           {{ t('confirm.cancel') }}
         </v-btn>
         <v-btn
           :color="shown.danger ? 'error' : 'primary'"
           variant="tonal"
-          class="text-none"
           @click="settle(true)"
         >
           {{ shown.confirmLabel }}
