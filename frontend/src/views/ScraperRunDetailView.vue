@@ -2,6 +2,7 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useScraper } from '../composables/useScraper'
+import { confirmStart } from '../lib/confirmRules'
 import { useRunDetailStream } from '../composables/useRunDetailStream'
 
 const route = useRoute()
@@ -56,6 +57,7 @@ async function doCancel() {
 }
 
 async function doRetry() {
+  if (!run.value || !(await confirmStart('scraper', run.value.mode, run.value.params))) return
   busy.value = true
   error.value = null
   try {

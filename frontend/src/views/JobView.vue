@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useJob } from '../composables/useJob'
+import { confirmStart } from '../lib/confirmRules'
 import type { JobRequest } from '../types'
 import JobForm from '../components/JobForm.vue'
 import ProgressPanel from '../components/ProgressPanel.vue'
@@ -7,7 +8,8 @@ import ResultsPanel from '../components/ResultsPanel.vue'
 
 const { state, progress, result, error, isRunning, startJob, cancelJob, reset } = useJob()
 
-function handleStart(request: JobRequest) {
+async function handleStart(request: JobRequest) {
+  if (!(await confirmStart('dedup', request.mode, request))) return
   startJob(request)
 }
 </script>

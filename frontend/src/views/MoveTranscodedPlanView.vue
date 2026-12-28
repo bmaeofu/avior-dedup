@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useConfirm } from '../composables/useConfirm'
 import { useMoveTranscoded } from '../composables/useMoveTranscoded'
 import type { MoveTranscodedPlan } from '../types'
 
 const { loadPlan, loadPlanFile, savePlanFile } = useMoveTranscoded()
+const { confirm } = useConfirm()
 
 const PLAN_GROUPS = [
   'moveplan_serie',
@@ -35,11 +37,13 @@ let savedToBeMoved = ''
 const moveplanDirty = computed(() => moveplanText.value !== savedMoveplan)
 const toBeMovedDirty = computed(() => toBeMovedText.value !== savedToBeMoved)
 
-function confirmDiscard(): boolean {
+async function confirmDiscard(): Promise<boolean> {
   if (!moveplanDirty.value && !toBeMovedDirty.value) return true
-  return window.confirm(
-    'Es gibt ungespeicherte Änderungen in den Textfeldern. '
-    + 'Neu laden verwirft sie — trotzdem neu laden?')
+  return confirm({
+    title: 'Ungespeicherte Änderungen verwerfen?',
+    text: 'Es gibt ungespeicherte Änderungen in den Textfeldern. Neu laden verwirft sie.',
+    confirmLabel: 'Verwerfen',
+  })
 }
 
 async function loadPlanTexts() {
@@ -50,7 +54,7 @@ async function loadPlanTexts() {
 }
 
 async function reloadTexts() {
-  if (!confirmDiscard()) return
+  if (!(await confirmDiscard())) return
   try {
     await loadPlanTexts()
   } catch (e) {
@@ -59,7 +63,7 @@ async function reloadTexts() {
 }
 
 async function refresh() {
-  if (!confirmDiscard()) return
+  if (!(await confirmDiscard())) return
   error.value = null
   try {
     plan.value = await loadPlan()

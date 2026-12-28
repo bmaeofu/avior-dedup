@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useMoveTranscoded } from '../composables/useMoveTranscoded'
+import { confirmStart } from '../lib/confirmRules'
 import { useRunHistoryList } from '../composables/useRunHistoryList'
 import type { RunHistoryEntry } from '../types'
 
@@ -23,6 +24,7 @@ function statusColor(status: string): string {
 }
 
 async function repeat(run: RunHistoryEntry) {
+  if (!(await confirmStart('move_transcoded', run.mode, run.params))) return
   busyId.value = run.id
   error.value = null
   try {

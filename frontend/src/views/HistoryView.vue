@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { confirmStart } from '../lib/confirmRules'
 import type { RunHistoryEntry } from '../types'
 
 const props = defineProps<{ module: 'dedup' | 'searchmove' }>()
@@ -47,6 +48,7 @@ async function load() {
 }
 
 async function rerun(run: RunHistoryEntry, mode: string) {
+  if (!(await confirmStart(props.module, mode, run.params))) return
   busyId.value = run.id
   error.value = null
   try {
@@ -218,6 +220,7 @@ watch(
                     variant="tonal"
                     prepend-icon="mdi-repeat"
                     :loading="busyId === run.id"
+                    :disabled="run.status === 'running'"
                   >
                     Repeat
                   </v-btn>

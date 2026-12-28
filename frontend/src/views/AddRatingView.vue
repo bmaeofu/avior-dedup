@@ -3,6 +3,7 @@ import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AddRatingForm from '../components/AddRatingForm.vue'
 import { useAddRating } from '../composables/useAddRating'
+import { confirmStart } from '../lib/confirmRules'
 import type { AddRatingInfo, AddRatingRequest } from '../types'
 
 const router = useRouter()
@@ -21,6 +22,7 @@ onMounted(async () => {
 })
 
 async function handleStart(req: AddRatingRequest) {
+  if (!(await confirmStart('add_rating', 'run', req))) return
   // the form's start button stays busy for the whole async start
   starting.value = true
   error.value = null

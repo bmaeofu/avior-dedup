@@ -2,6 +2,7 @@
 import { onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useMoveTranscoded } from '../composables/useMoveTranscoded'
+import { confirmStart } from '../lib/confirmRules'
 import type {
   MoveTranscodedKind,
   MoveTranscodedReport,
@@ -89,7 +90,7 @@ async function applySingleMovieDirs() {
     return
   }
   const label = 'Einzel-Film-Ordner zusammenfassen'
-  if (!window.confirm(`Soll die Aktion „${label}“ tatsächlich ausgeführt werden?`)) return
+  if (!(await confirmStart('move_transcoded', 'single_movie_apply'))) return
   busy.value = true
   error.value = null
   message.value = null
@@ -105,15 +106,15 @@ async function applySingleMovieDirs() {
 }
 
 async function run(kind: MoveTranscodedKind, label: string) {
-  if (!window.confirm(`Soll die Aktion „${label}“ tatsächlich ausgeführt werden?`)) return
+  // the only-filter narrows BOTH merge and collapse actions
+  const filtered = (kind.startsWith('merge') || kind.startsWith('collapse'))
+    && only.value.trim()
+  const payload = filtered ? { only: only.value.trim() } : undefined
+  if (!(await confirmStart('move_transcoded', kind, payload))) return
   busy.value = true
   error.value = null
   message.value = null
   try {
-    // the only-filter narrows BOTH merge and collapse actions
-    const filtered = (kind.startsWith('merge') || kind.startsWith('collapse'))
-      && only.value.trim()
-    const payload = filtered ? { only: only.value.trim() } : undefined
     const jobId = await start(kind, payload)
     message.value = `${label} gestartet`
     await router.push(`/movetranscoded/runs/${jobId}`)

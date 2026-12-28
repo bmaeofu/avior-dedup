@@ -3,11 +3,13 @@ import { useSearchMoveJob } from '../composables/useSearchMoveJob'
 import SearchMoveForm from '../components/SearchMoveForm.vue'
 import SearchMoveProgress from '../components/SearchMoveProgress.vue'
 import SearchMoveResults from '../components/SearchMoveResults.vue'
+import { confirmStart } from '../lib/confirmRules'
 import type { SearchMoveRequest } from '../types'
 
 const { state, progress, result, error, isRunning, start, cancel, reset } = useSearchMoveJob()
 
-function onStart(req: SearchMoveRequest) {
+async function onStart(req: SearchMoveRequest) {
+  if (!(await confirmStart('searchmove', req.mode, req))) return
   start(req)
 }
 </script>

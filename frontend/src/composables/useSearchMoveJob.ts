@@ -98,7 +98,12 @@ export function useSearchMoveJob() {
     }
   }
 
+  let starting = false
+
   async function start(req: SearchMoveRequest) {
+    // the form stays visible until the server answers: ignore a double click
+    if (starting) return
+    starting = true
     try {
       const resp = await fetch('/api/searchmove/jobs', {
         method: 'POST',
@@ -121,6 +126,8 @@ export function useSearchMoveJob() {
     } catch (exc) {
       state.value = 'failed'
       error.value = exc instanceof Error ? exc.message : 'Failed to start job'
+    } finally {
+      starting = false
     }
   }
 

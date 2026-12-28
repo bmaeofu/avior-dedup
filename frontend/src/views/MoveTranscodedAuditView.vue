@@ -2,6 +2,7 @@
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useMoveTranscoded } from '../composables/useMoveTranscoded'
+import { confirmStart } from '../lib/confirmRules'
 import type {
   MoveTranscodedKind, ReclassifyErrorLog, ReclassifyRow,
 } from '../types'
@@ -209,7 +210,7 @@ async function run(
   label: string,
   payload?: { retry_run?: string | null },
 ) {
-  if (!window.confirm(`Soll die Aktion „${label}“ tatsächlich ausgeführt werden?`)) return
+  if (!(await confirmStart('move_transcoded', kind, payload))) return
   busy.value = true
   error.value = null
   message.value = null

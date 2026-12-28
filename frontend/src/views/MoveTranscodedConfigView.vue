@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import MoveTranscodedConfigEditor from '../components/MoveTranscodedConfigEditor.vue'
+import { useConfirm } from '../composables/useConfirm'
 import { useMoveTranscoded } from '../composables/useMoveTranscoded'
 
 const { loadConfig, validateConfig, saveConfig } = useMoveTranscoded()
+const { confirm } = useConfirm()
 
 const mode = ref<'structured' | 'yaml'>('structured')
 const data = ref<Record<string, unknown>>({})
@@ -73,11 +75,15 @@ function cancelStructured() {
  * Mode switch with an unsaved-edit guard: leaving a mode with unsaved
  * changes must be a deliberate discard, never a silent one.
  */
-function onModeChange(next: string | undefined) {
+async function onModeChange(next: string | undefined) {
   if (next === mode.value || next === undefined) return
   const leavingDirty = mode.value === 'structured' ? structuredDirty.value : yamlDirty.value
   if (leavingDirty
-    && !window.confirm('Es gibt ungespeicherte Änderungen. Beim Moduswechsel werden sie verworfen — trotzdem wechseln?')) {
+    && !(await confirm({
+      title: 'Ungespeicherte Änderungen verwerfen?',
+      text: 'Es gibt ungespeicherte Änderungen. Beim Moduswechsel werden sie verworfen.',
+      confirmLabel: 'Verwerfen',
+    }))) {
     return
   }
   mode.value = next as 'structured' | 'yaml'

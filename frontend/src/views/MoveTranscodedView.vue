@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useMoveTranscoded } from '../composables/useMoveTranscoded'
+import { confirmStart } from '../lib/confirmRules'
 import type { MoveTranscodedKind, MoveTranscodedStatus } from '../types'
 
 const router = useRouter()
@@ -31,12 +32,12 @@ async function refresh() {
 }
 
 async function run(kind: MoveTranscodedKind, label: string) {
-  if (!window.confirm(`Soll die Aktion „${label}“ tatsächlich ausgeführt werden?`)) return
+  const payload = kind === 'undo' && undoFile.value ? { undo_file: undoFile.value } : undefined
+  if (!(await confirmStart('move_transcoded', kind, payload))) return
   busy.value = true
   error.value = null
   message.value = null
   try {
-    const payload = kind === 'undo' && undoFile.value ? { undo_file: undoFile.value } : undefined
     const jobId = await start(kind, payload)
     message.value = `${label} gestartet`
     await router.push(`/movetranscoded/runs/${jobId}`)
