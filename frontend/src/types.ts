@@ -120,7 +120,8 @@ export interface CliInfo {
   ollama_base_url: string | null
   ollama_model: string | null
   ollama_model_fallback: string | null
-  llm_models: string
+  /** In the order in which a run tries them. */
+  llm: { models: { name: string; ollama: boolean }[]; error: string | null }
 }
 
 export interface SourceDir {

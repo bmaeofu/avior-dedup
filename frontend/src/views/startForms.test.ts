@@ -8,7 +8,7 @@ import { mountApp } from '../test/mount'
 import AddRatingView from './AddRatingView.vue'
 import ScraperView from './ScraperView.vue'
 
-const INFO = { movie_nfo_lib: '1.0.0', llm_models: 'm1' }
+const INFO = { movie_nfo_lib: '1.0.0', llm: { models: [{ name: 'm1', ollama: false }], error: null } }
 const RATING = {
   'GET /api/addrating/info': INFO,
   'GET /api/addrating/source-dirs': { dirs: [{ id: 1, path: '/media/a' }] },
@@ -266,4 +266,29 @@ it.each([
   const { flags } = api.sent('POST')[0].body as { flags: string[] }
   expect(flags).toContain('--no-use-plot-similarity')
   expect(flags).not.toContain('--use-plot-similarity')
+})
+
+// --- language models in the header ---
+
+const model = (name: string, ollama = false) => ({ name, ollama })
+it.each([
+  ['de', { models: [model('d2'), model('d1')], error: null }, 'Sprachmodell: d2 · Ersatz: d1'],
+  ['de', { models: [model('d2')], error: null }, 'Sprachmodell: d2'],
+  ['de', { models: [model('d2'), model('llama3', true), model('d1')], error: null }, 'Sprachmodell: d2 · Ersatz: llama3 (Ollama), d1'],
+  ['de', { models: [], error: null }, 'Kein Sprachmodell eingerichtet'],
+  ['de', { models: [], error: 'URL fehlt' }, 'Sprachmodell falsch eingerichtet: URL fehlt'],
+  ['en', { models: [model('d2'), model('d1')], error: null }, 'Language model: d2 · Fallback: d1'],
+] as const)('names the language models (%s, %#)', async (locale, llm, text) => {
+  setLocale(locale)
+  mockFetch({
+    ...RATING, ...SCRAPER,
+    'GET /api/addrating/info': { movie_nfo_lib: '1.0.0', llm },
+    'GET /api/scraper/info': { movie_nfo_lib: '1.0.0', llm },
+  })
+  for (const view of [AddRatingView, ScraperView]) {
+    wrapper?.unmount()
+    await show(view)
+    const line = wrapper.findAll('.text-caption').find((e) => e.text().startsWith('movie_nfo_lib'))!
+    expect(line.text().replace(/\s+/g, ' ')).toBe(`movie_nfo_lib 1.0.0 · ${text}`)
+  }
 })

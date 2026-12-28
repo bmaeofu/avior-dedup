@@ -16,7 +16,7 @@ from fastapi import APIRouter, HTTPException, WebSocket
 from avior_dedup import config
 from avior_dedup.server import history
 from avior_dedup.server import source_dirs
-from avior_dedup.server.llm_info import llm_models_label
+from avior_dedup.server.llm_info import llm_models
 from avior_dedup.server.schemas import AddRatingRequest, SourceDirCreate
 from avior_dedup.server.subprocess_manager import (
     SubprocessRunManager,
@@ -138,7 +138,7 @@ async def get_add_rating_info() -> dict[str, Any]:
         "ollama_base_url": os.getenv("OLLAMA_BASE_URL"),
         "ollama_model": model,
         "ollama_model_fallback": os.getenv("OLLAMA_MODEL_FALLBACK"),
-        "llm_models": llm_models_label(),
+        "llm": llm_models(),
     }
 
 

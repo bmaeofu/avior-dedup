@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref, useTemplateRef, watch } from 'vue'
+import { computed, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRunStart } from '../composables/useRunStart'
 import { readJson } from '../lib/api'
@@ -37,6 +37,14 @@ const numberValues = ref<Record<string, string>>(
   Object.fromEntries(props.numbers.map(({ flag, initial }) => [flag, initial])))
 
 const info = ref<CliInfo | null>(null)
+const models = computed(() => {
+  if (!info.value) return ''
+  const { models, error } = info.value.llm
+  if (error) return t('form.modelError', { reason: error })
+  const [name, ...rest] = models.map((m) => (m.ollama ? `${m.name} (Ollama)` : m.name))
+  if (!name) return t('form.modelNone')
+  return rest.length ? t('form.modelFallback', { name, fallback: rest.join(', ') }) : t('form.model', { name })
+})
 const sourceMissing = ref(false)
 const sourceSection = useTemplateRef<HTMLElement>('sourceSection')
 
@@ -88,7 +96,7 @@ async function submit() {
     <template v-if="info" #subtitle>
       <div class="text-caption text-medium-emphasis">
         <template v-if="info.movie_nfo_lib">movie_nfo_lib {{ info.movie_nfo_lib }} · </template>
-        {{ t('form.models', { models: info.llm_models }) }}
+        {{ models }}
       </div>
     </template>
 

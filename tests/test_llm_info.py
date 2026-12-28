@@ -1,68 +1,86 @@
-"""Header model label follows the library's legacy or decision endpoints."""
+"""The header names the models a run tries, in the order of the library."""
 
 from __future__ import annotations
 
 import os
+import json
+import subprocess
+import sys
 
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+import pytest
 
-from avior_dedup.server.llm_info import llm_models_label
+from avior_dedup.server.llm_info import llm_models
+
+URL = "https://generativelanguage.googleapis.com/v1beta"
+DECISION = {
+    "LLM_DECISION_API": "decisions",
+    "LLM_DECISION_BASE_URL": URL,
+    "LLM_DECISION_MODEL": "gemini-decision-2",
+    "LLM_DECISION_API_KEY": "secret",
+}
+DECISION_FALLBACK = {
+    "LLM_DECISION_FALLBACK_API": "decisions",
+    "LLM_DECISION_FALLBACK_BASE_URL": URL,
+    "LLM_DECISION_FALLBACK_MODEL": "gemini-decision-1",
+    "LLM_DECISION_FALLBACK_API_KEY": "another-secret",
+}
+OLLAMA = {"OLLAMA_BASE_URL": "http://127.0.0.1:1/v1", "OLLAMA_MODEL": "llama3"}
+OLLAMA_FALLBACK = {"OLLAMA_BASE_URL_FALLBACK": "http://127.0.0.1:2/v1", "OLLAMA_MODEL_FALLBACK": "gemma4"}
+
+D2 = {"name": "gemini-decision-2", "ollama": False}
+D1 = {"name": "gemini-decision-1", "ollama": False}
+LLAMA = {"name": "llama3", "ollama": True}
+GEMMA = {"name": "gemma4", "ollama": True}
+
+CASES = [
+    ({}, []),
+    # a model without a server cannot be used
+    ({"OLLAMA_MODEL": "llama3"}, []),
+    (OLLAMA, [LLAMA]),
+    (OLLAMA | OLLAMA_FALLBACK, [LLAMA, GEMMA]),
+    # a second server without a model of its own uses the first model
+    (OLLAMA | {"OLLAMA_BASE_URL_FALLBACK": "http://127.0.0.1:2/v1"}, [LLAMA, LLAMA]),
+    (DECISION, [D2]),
+    (DECISION | DECISION_FALLBACK, [D2, D1]),
+    (DECISION | DECISION_FALLBACK | OLLAMA | OLLAMA_FALLBACK, [D2, LLAMA, GEMMA, D1]),
+]
 
 
-def _decision_env(**extra: str) -> dict[str, str]:
-    env = {
-        "LLM_DECISION_API": "decisions",
-        "LLM_DECISION_BASE_URL": "https://generativelanguage.googleapis.com/v1beta",
-        "LLM_DECISION_MODEL": "gemini-decision-2",
-        "LLM_DECISION_API_KEY": "secret",
-    }
-    env.update(extra)
-    return env
+@pytest.mark.parametrize(("env", "models"), CASES)
+def test_names_the_models_in_order(env, models):
+    assert llm_models(env) == {"models": models, "error": None}
 
 
-def test_legacy_ollama_label_matches_previous_format():
-    assert llm_models_label({}) == (
-        "ollama_instance=-, fallback_ollama_instance=-"
+def test_order_is_the_one_of_the_library():
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("LLM_", "OLLAMA_"))}
+    env |= DECISION | DECISION_FALLBACK | OLLAMA | OLLAMA_FALLBACK
+    code = (
+        "import json; from movie_metadata import llm; "
+        "print(json.dumps([llm.CLIENTS[k]['model'] for k in llm._candidate_client_keys()]))"
     )
-    assert llm_models_label({"OLLAMA_MODEL": "llama3"}) == (
-        "ollama_instance=llama3, fallback_ollama_instance=llama3"
-    )
-    assert llm_models_label({
-        "OLLAMA_MODEL": "llama3",
-        "OLLAMA_MODEL_FALLBACK": "gemma4",
-    }) == "ollama_instance=llama3, fallback_ollama_instance=gemma4"
+    result = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, check=True)
+    names = [model["name"] for model in llm_models(env)["models"]]
+    assert json.loads(result.stdout.splitlines()[-1]) == names
 
 
-def test_decision_endpoint_label_replaces_legacy_ollama():
-    env = _decision_env(OLLAMA_MODEL="old-model")
-    assert llm_models_label(env) == (
-        "ollama_instance=gemini-decision-2, "
-        "fallback_ollama_instance=gemini-decision-2"
-    )
-
-    with_fallback = _decision_env(
-        LLM_DECISION_FALLBACK_API="decisions",
-        LLM_DECISION_FALLBACK_BASE_URL="https://generativelanguage.googleapis.com/v1beta",
-        LLM_DECISION_FALLBACK_MODEL="gemini-decision-1",
-        LLM_DECISION_FALLBACK_API_KEY="another-secret",
-    )
-    assert llm_models_label(with_fallback) == (
-        "ollama_instance=gemini-decision-2, "
-        "fallback_ollama_instance=gemini-decision-1"
-    )
+def test_openai_compatible_and_ollama_decision_endpoints():
+    env = DECISION | {"LLM_DECISION_API": "ollama", "LLM_DECISION_BASE_URL": "http://127.0.0.1:1", "LLM_DECISION_MODEL": "llama3"}
+    assert llm_models(env)["models"] == [LLAMA]
 
 
 def test_partial_decision_configuration_is_reported_not_raised():
-    label = llm_models_label({"LLM_DECISION_MODEL": "gemini-decision-2"})
-    assert label.startswith("LLM configuration error:")
+    info = llm_models({"LLM_DECISION_MODEL": "gemini-decision-2"})
+    assert info["models"] == []
+    assert info["error"]
 
 
-def test_both_module_info_endpoints_use_the_decision_label(monkeypatch):
+def test_both_modules_report_the_models(monkeypatch):
     for key in list(os.environ):
         if key.startswith(("LLM_DECISION_", "OLLAMA_")):
             monkeypatch.delenv(key, raising=False)
-    for key, value in _decision_env().items():
+    for key, value in DECISION.items():
         monkeypatch.setenv(key, value)
 
     from avior_dedup.server import addrating_routes, scraper_routes
@@ -71,10 +89,5 @@ def test_both_module_info_endpoints_use_the_decision_label(monkeypatch):
     app.include_router(addrating_routes.router)
     app.include_router(scraper_routes.router)
     client = TestClient(app)
-
-    expected = (
-        "ollama_instance=gemini-decision-2, "
-        "fallback_ollama_instance=gemini-decision-2"
-    )
-    assert client.get("/api/addrating/info").json()["llm_models"] == expected
-    assert client.get("/api/scraper/info").json()["llm_models"] == expected
+    for module in ("addrating", "scraper"):
+        assert client.get(f"/api/{module}/info").json()["llm"] == {"models": [D2], "error": None}
