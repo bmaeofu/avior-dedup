@@ -60,10 +60,10 @@ def test_llm_preflight_failure_aborts_with_code_two(tmp_path, monkeypatch, capsy
 def test_form_numeric_defaults_match_cli_defaults():
     # the web form's pre-filled numbers must be the CLI's argparse defaults —
     # a silent drift changes what a UI run does versus the documented CLI
-    form = (_REPO / "frontend" / "src" / "components" / "ScraperForm.vue")
+    form = (_REPO / "frontend" / "src" / "views" / "ScraperView.vue")
     form_text = form.read_text(encoding="utf-8")
-    declared = re.findall(r"'(--[a-z-]+)':\s*'(\d+(?:\.\d+)?)'", form_text)
-    assert declared, "ScraperForm.vue must declare numeric flag defaults"
+    declared = re.findall(r"flag: '(--[a-z-]+)'.*initial: '(\d+(?:\.\d+)?)'", form_text)
+    assert len(declared) == 7, "ScraperView.vue must declare numeric flag defaults"
 
     parser = _build_parser()
     for flag, value in declared:

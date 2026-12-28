@@ -1,7 +1,6 @@
 # Frontend Schritt 3: Gemeinsame Bausteine und zweisprachige Modulseiten
 
-Stand: 2026-12-28. Status: freigegeben, Paket 1 umgesetzt (dazu die Läufe des Scrapers aus Paket 2;
-`PageCard` und `PathField` folgen in Paket 2).
+Stand: 2026-12-28. Status: freigegeben, Paket 1 und 2 umgesetzt.
 Vorgänger: `2026-12-28-frontend-fixes-and-i18n-design.md` (Schritte 1 und 2, umgesetzt).
 
 ## Ziel
