@@ -24,7 +24,11 @@ export class ApiError extends Error {
 }
 
 export async function readJson<T>(res: Response): Promise<T> {
-  const data = await res.json().catch(() => ({}))
+  const data = await res.json().catch(() => {
+    // a login page or a cut-off answer must not pass for empty content
+    if (res.ok && res.status !== 204) throw new Error(i18n.global.t('common.badAnswer'))
+    return {}
+  })
   if (!res.ok) {
     throw new ApiError(errorMessage(data, res.status), res.status)
   }

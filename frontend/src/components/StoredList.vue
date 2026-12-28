@@ -21,7 +21,11 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const { data, loading, saving, error, saved, loaded, load, save } = useStored<string[]>({
-  load: async () => (await readJson<Record<string, string[]>>(await fetch(props.url)))[props.field],
+  load: async () => {
+    const list = (await readJson<Record<string, unknown>>(await fetch(props.url)))[props.field]
+    if (!Array.isArray(list)) throw new Error(t('common.badAnswer'))
+    return list
+  },
   save: async (items) => {
     await readJson(await fetch(props.url, { method: 'PUT', ...jsonBody({ [props.field]: items }) }))
   },

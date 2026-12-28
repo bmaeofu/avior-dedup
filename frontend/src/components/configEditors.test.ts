@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { setLocale } from '../i18n'
 import { mockFetch } from '../test/fetch'
 import { mountApp } from '../test/mount'
+import { pressFrom } from '../test/pointer'
 import ConfigEditor from './ConfigEditor.vue'
 import TemplateEditor from './TemplateEditor.vue'
 
@@ -155,4 +156,16 @@ it.each([
   // the content just loaded is not a change
   expect(disabled('Speichern')).toBe(true)
   expect(disabled('Verwerfen')).toBe(true)
+})
+
+it('removes a template although one of its fields is still being typed in', async () => {
+  mockFetch({ [GET]: TEMPLATES })
+  ;({ wrapper } = await mountApp(TemplateEditor))
+  await button('Add Template').trigger('click')
+  await flushPromises()
+  const field = wrapper.find('input[aria-label^="Neuer Eintrag"]')
+  await field.setValue('half')
+  await pressFrom(field, button('Remove'))
+  expect(wrapper.text()).not.toContain('New template')
+  expect(disabled('Speichern')).toBe(true)
 })

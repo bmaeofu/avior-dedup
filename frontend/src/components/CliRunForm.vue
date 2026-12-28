@@ -137,7 +137,7 @@ async function submit() {
           v-model="numberValues[option.flag]"
           :label="option.label"
           :hint="option.hint"
-          :placeholder="t('form.notSet')"
+          :placeholder="t('form.programDefault')"
           type="number"
           step="any"
           persistent-placeholder

@@ -1,5 +1,5 @@
 import { flushPromises, type VueWrapper } from '@vue/test-utils'
-import { afterEach, beforeEach, expect, it } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { defineComponent, h, ref } from 'vue'
 import { setLocale } from '../i18n'
 import { mountApp } from '../test/mount'
@@ -69,4 +69,24 @@ it('reports an entry that is being changed', async () => {
   await input().trigger('keydown', { key: 'Enter' })
   expect(items.value).toEqual(['neu'])
   expect(pending.value).toBe(false)
+})
+
+it('keeps typed text when only the window loses the focus', async () => {
+  const focus = vi.spyOn(document, 'hasFocus').mockReturnValue(false)
+  await input().setValue('sibling:.nfo:')
+  await input().trigger('blur')
+  focus.mockRestore()
+  expect(items.value).toEqual(['a'])
+  expect(input().element.value).toBe('sibling:.nfo:')
+  expect(pending.value).toBe(true)
+})
+
+it('takes over typed text when the pointer is released elsewhere', async () => {
+  await input().setValue('b')
+  document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))
+  await input().trigger('blur')
+  expect(items.value).toEqual(['a'])
+  // dragged away: no click follows
+  document.body.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }))
+  await vi.waitFor(() => expect(items.value).toEqual(['a', 'b']))
 })

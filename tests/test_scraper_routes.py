@@ -269,3 +269,22 @@ def test_missing_lists_fall_back(routes):
     client, *_ = routes
     assert client.get("/api/scraper/genres").json()["genres"]
     assert client.get("/api/scraper/ignored-dirs").json() == {"dirs": []}
+
+
+def test_genres_are_read_like_the_cli_reads_them(routes):
+    client, *_ = routes
+    from avior_dedup.server import scraper_routes
+
+    path = scraper_routes._genres_file()
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write("movie_genres: [Drama, Western]\n")
+    assert client.get("/api/scraper/genres").json()["genres"] == ["Drama", "Western"]
+
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write("movie_genres: [Drama\n")
+    assert client.get("/api/scraper/genres").status_code == 500
+
+    # an entry with YAML syntax in it survives saving
+    entries = ["krimi: nordisch", "#doku", "1984"]
+    assert client.put("/api/scraper/genres", json={"genres": entries}).status_code == 204
+    assert client.get("/api/scraper/genres").json()["genres"] == entries

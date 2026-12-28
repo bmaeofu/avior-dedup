@@ -12,6 +12,7 @@ from __future__ import annotations
 import os
 from typing import Any
 
+import yaml
 from fastapi import APIRouter, HTTPException, WebSocket
 
 from avior_dedup import config
@@ -188,16 +189,10 @@ def _unreadable(path: str, exc: Exception) -> HTTPException:
 
 
 def _parse_genres(text: str) -> list[str]:
-    """Collect ``- entry`` lines; works for a top-level list and a ``movie_genres:`` key."""
-    entries: list[str] = []
-    for raw in text.splitlines():
-        stripped = raw.strip()
-        if not stripped or stripped.startswith("#") or not stripped.startswith("-"):
-            continue
-        value = stripped[1:].strip().strip("'\"")
-        if value:
-            entries.append(value)
-    return entries
+    """Entries as the CLI reads them: a top-level list or a ``movie_genres:`` key."""
+    data = yaml.safe_load(text) or {}
+    entries = data if isinstance(data, list) else data.get("movie_genres") or []
+    return [str(entry).strip() for entry in entries if str(entry).strip()]
 
 
 @router.get("/genres")
@@ -209,7 +204,7 @@ async def get_scraper_genres() -> dict[str, list[str]]:
             entries = _parse_genres(handle.read())
     except FileNotFoundError:
         entries = []
-    except (OSError, UnicodeDecodeError) as exc:
+    except (OSError, UnicodeDecodeError, yaml.YAMLError, AttributeError, TypeError) as exc:
         raise _unreadable(path, exc) from exc
     if entries:
         return {"genres": entries}
@@ -227,7 +222,10 @@ async def put_scraper_genres(body: GenresUpdate) -> None:
     entries = [entry.strip() for entry in body.genres if entry.strip()]
     if not entries:
         raise HTTPException(status_code=400, detail="genres must not be empty")
-    text = "movie_genres:\n" + "".join(f"  - {entry}\n" for entry in entries)
+    # dumped one by one, so entries with YAML syntax in them are quoted
+    text = "movie_genres:\n" + "".join(
+        f"  {yaml.safe_dump([entry], allow_unicode=True, width=10**6)}" for entry in entries
+    )
     try:
         atomic_write_text(_genres_file(), text)
     except OSError as exc:

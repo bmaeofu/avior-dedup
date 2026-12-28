@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { setLocale } from '../i18n'
 import { mockFetch } from '../test/fetch'
 import { mountApp } from '../test/mount'
+import { pressFrom } from '../test/pointer'
 import ScraperGenresView from '../views/ScraperGenresView.vue'
 import ScraperIgnoredDirsView from '../views/ScraperIgnoredDirsView.vue'
 
@@ -81,4 +82,35 @@ it('may save an empty list of ignored directories', async () => {
   await button('Speichern').trigger('click')
   await flushPromises()
   expect(api.sent('PUT')[0].body).toEqual({ dirs: [] })
+})
+
+it('saves text that is still being typed with one click', async () => {
+  const api = mockFetch({ [`GET ${GENRES}`]: { genres: ['a'] }, [`PUT ${GENRES}`]: 204 })
+  ;({ wrapper } = await mountApp(ScraperGenresView))
+  await wrapper.find('input').setValue('b')
+  await pressFrom(wrapper.find('input'), button('Speichern'), () => {
+    expect(wrapper.text()).toContain('1 Eintrag')
+  })
+  expect(api.sent('PUT').map((call) => call.body)).toEqual([{ genres: ['a', 'b'] }])
+})
+
+it('discards text that is still being typed', async () => {
+  mockFetch({ [`GET ${GENRES}`]: { genres: ['a'] } })
+  ;({ wrapper } = await mountApp(ScraperGenresView))
+  await wrapper.find('input').setValue('b')
+  await pressFrom(wrapper.find('input'), button('Verwerfen'))
+  expect(wrapper.text()).toContain('1 Eintrag')
+  expect(wrapper.find('input').element.value).toBe('')
+  expect(disabled('Speichern')).toBe(true)
+})
+
+it.each([
+  ['no JSON', () => new Response('<html>login</html>', { status: 200 })],
+  ['another structure', () => new Response('{}', { status: 200 })],
+])('does not take an answer with %s for an empty list', async (_name, answer) => {
+  vi.stubGlobal('fetch', async () => answer())
+  ;({ wrapper } = await mountApp(ScraperIgnoredDirsView))
+  expect(wrapper.text()).toContain('Laden fehlgeschlagen: Unerwartete Antwort des Servers')
+  expect(wrapper.find('input').exists()).toBe(false)
+  expect(disabled('Speichern')).toBe(true)
 })

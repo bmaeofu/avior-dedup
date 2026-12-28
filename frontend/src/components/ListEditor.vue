@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const props = defineProps<{
@@ -38,8 +38,43 @@ const editValue = ref('')
 const pending = computed(() =>
   newItem.value.trim() !== ''
   || (editingIndex.value !== null && editValue.value.trim() !== props.modelValue[editingIndex.value]))
-watch(pending, (value) => emit('update:pending', value))
+// sync: the last change must still be reported when the editor is removed right after
+watch(pending, (value) => emit('update:pending', value), { flush: 'sync' })
 onBeforeUnmount(() => { if (pending.value) emit('update:pending', false) })
+
+// Taking over text adds a row and moves everything below it. While the mouse
+// button is down that would pull the button away from under the pointer and
+// the browser would not fire its click, so the text waits for that click.
+let pressed = false
+const onPress = () => { pressed = true }
+const onRelease = () => { pressed = false }
+onMounted(() => {
+  window.addEventListener('mousedown', onPress, true)
+  window.addEventListener('mouseup', onRelease, true)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('mousedown', onPress, true)
+  window.removeEventListener('mouseup', onRelease, true)
+})
+
+function onLeave(commit: () => void) {
+  // only the window lost the focus; the field gets it back later
+  if (!document.hasFocus()) return
+  if (!pressed) {
+    commit()
+    return
+  }
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const finish = () => {
+    clearTimeout(timer)
+    window.removeEventListener('click', finish, true)
+    commit()
+  }
+  // captured on the window: runs before the clicked button's own handler
+  window.addEventListener('click', finish, true)
+  // released elsewhere: no click follows
+  window.addEventListener('mouseup', () => { timer = setTimeout(finish, 50) }, { capture: true, once: true })
+}
 
 function addItem() {
   const val = newItem.value.trim()
@@ -110,7 +145,7 @@ function commitEdit() {
             class="text-body-2"
             @keydown.enter.prevent="commitEdit"
             @keydown.esc.prevent="editingIndex = null"
-            @blur="commitEdit"
+            @blur="onLeave(commitEdit)"
           />
         </template>
         <v-list-item-title v-else class="text-body-2">{{ item }}</v-list-item-title>
@@ -145,7 +180,7 @@ function commitEdit() {
         hide-details
         @keydown.enter.prevent="addItem"
         @keydown.esc.prevent="newItem = ''"
-        @blur="addItem"
+        @blur="onLeave(addItem)"
         @paste="onPaste"
       >
         <template #append-inner>

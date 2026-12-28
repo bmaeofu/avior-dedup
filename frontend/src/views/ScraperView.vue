@@ -22,7 +22,7 @@ const switches = computed<SwitchFlag[]>(() => [
 ])
 
 const numbers = computed<NumberFlag[]>(() => [
-  { flag: '--exclude-failed', label: t('scraper.flags.excludeFailed'), initial: '60' },
+  { flag: '--exclude-failed', label: t('scraper.flags.excludeFailed'), initial: '60', hint: t('scraper.excludeFailedHint') },
   { flag: '--runtime-upper-pct', label: t('scraper.flags.runtimeUpper'), initial: '10' },
   { flag: '--runtime-lower-pct-short', label: t('scraper.flags.runtimeShort'), initial: '30', hint: t('scraper.runtimeHint') },
   { flag: '--runtime-lower-pct-mid', label: t('scraper.flags.runtimeMid'), initial: '20', hint: t('scraper.runtimeHint') },
