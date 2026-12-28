@@ -168,3 +168,17 @@ it('explains a run that was interrupted', async () => {
   await show()
   expect(wrapper.text()).toContain('Der Lauf wurde unterbrochen, zum Beispiel durch einen Neustart des Servers.')
 })
+
+it('does not claim that matches are gone while they are loading', async () => {
+  let answer!: (body: unknown) => void
+  mockFetch({
+    [RUN]: { run: run('completed', { module: 'searchmove', mode: 'test', summary: { files_scanned: 9, files_matched: 1 } }), job_id: 'j' },
+    'GET /api/searchmove/jobs/j': () => new Promise((resolve) => { answer = resolve }),
+  })
+  await show('searchmove')
+  expect(wrapper.text()).toContain('1 Treffer')
+  expect(wrapper.text()).not.toContain('Die einzelnen Treffer stehen nur noch')
+  answer({ state: 'completed', result: { files_scanned: 9, files_matched: 1, matches: [{ file_path: '/a.nfo', matched_expression: 'x', found_values: 'y' }] } })
+  await flushPromises()
+  expect(wrapper.text()).toContain('/a.nfo')
+})

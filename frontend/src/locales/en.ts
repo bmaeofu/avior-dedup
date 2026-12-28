@@ -261,7 +261,7 @@ const en: Messages = {
       max_errors_when_mc: 'A multichannel recording may have this many recording errors and still count as good.',
       max_duration_diff_longer: 'The video may be this much longer than the scheduled recording.',
       max_duration_diff_shorter: 'The video may be this much shorter than the scheduled recording.',
-      error_target: 'Empty: <target>/errors',
+      error_target: 'Duplicates that are too long or too short also go here. Empty: <target>/errors',
       novideo_target: 'Empty: <target>/no_video',
       priorities: 'The topmost criterion decides first.',
       require_identical_nfo_year: 'Recordings without an NFO year are only compared with each other.',

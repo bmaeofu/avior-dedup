@@ -262,7 +262,7 @@ const de = {
       max_errors_when_mc: 'So viele Aufnahmefehler darf eine Mehrkanal-Aufnahme haben und trotzdem als gut gelten.',
       max_duration_diff_longer: 'So viel darf das Video länger sein als die geplante Aufnahme.',
       max_duration_diff_shorter: 'So viel darf das Video kürzer sein als die geplante Aufnahme.',
-      error_target: 'Leer: <Ziel>/errors',
+      error_target: 'Auch Duplikate mit zu langer oder zu kurzer Laufzeit landen hier. Leer: <Ziel>/errors',
       novideo_target: 'Leer: <Ziel>/no_video',
       priorities: 'Das oberste Merkmal entscheidet zuerst.',
       require_identical_nfo_year: 'Ohne NFO-Jahr werden Aufnahmen nur untereinander verglichen.',
