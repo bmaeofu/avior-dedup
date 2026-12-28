@@ -1,0 +1,128 @@
+import { flushPromises, type VueWrapper } from '@vue/test-utils'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { nextTick, reactive } from 'vue'
+import { setLocale } from '../i18n'
+import { mockFetch } from '../test/fetch'
+import { mountApp } from '../test/mount'
+import { mockWebSocket, type FakeWebSocket } from '../test/websocket'
+import type { RunHistoryEntry } from '../types'
+import RunDetail from './RunDetail.vue'
+
+const run = (id: number, status: string): RunHistoryEntry => ({
+  id, module: 'scraper', mode: 'run', status, params: { source_dir: '/media/a' },
+  created_at: '2026-12-28 16:53:38', finished_at: status === 'running' ? null : '2026-12-28 16:54:00',
+  summary: null,
+})
+const RUN = (id: number) => `GET /api/scraper/runs/${id}`
+
+let wrapper: VueWrapper
+let sockets: FakeWebSocket[]
+let props: Record<string, unknown>
+const button = (text: string) => wrapper.findAll('button').find((b) => b.text() === text)
+async function show(runId: number) {
+  props = reactive({
+    module: 'scraper', runId,
+    details: (r: RunHistoryEntry) => [{ label: 'Quelle', value: String(r.params.source_dir) }],
+  })
+  const app = await mountApp(RunDetail, { props })
+  wrapper = app.wrapper
+  return app.router
+}
+
+beforeEach(() => {
+  setLocale('de')
+  sockets = mockWebSocket()
+})
+afterEach(() => {
+  wrapper.unmount()
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
+})
+
+it('streams a running run, offers cancel and shows the final status', async () => {
+  const api = mockFetch({ [RUN(4)]: { run: run(4, 'running'), lines: [] } })
+  await show(4)
+  expect(sockets[0].url).toContain('/api/scraper/ws/runs/4')
+  sockets[0].open()
+  sockets[0].send({ type: 'log', line: 'erste Zeile' })
+  await nextTick()
+  expect(wrapper.find('pre').text()).toBe('erste Zeile')
+  expect(button('Abbrechen')).toBeDefined()
+  expect(button('Wiederholen')).toBeUndefined()
+
+  api.answers[RUN(4)] = { run: run(4, 'completed'), lines: ['erste Zeile'] }
+  sockets[0].send({ type: 'status', state: 'completed', error: null })
+  await flushPromises()
+  expect(wrapper.text()).toContain('Abgeschlossen')
+  expect(wrapper.text()).toContain('28.12.2026, 16:54:00')
+  expect(button('Abbrechen')).toBeUndefined()
+})
+
+it('shows a finished run and opens the repeated one without old lines', async () => {
+  mockFetch({
+    [RUN(4)]: { run: run(4, 'completed'), lines: ['alt'] },
+    [RUN(5)]: { run: run(5, 'running'), lines: [] },
+    'POST /api/history/4/rerun': { job_id: '5', run_id: '5' },
+  })
+  const router = await show(4)
+  expect(wrapper.text()).toContain('/media/a')
+  expect(sockets).toHaveLength(0)
+  await button('Wiederholen')!.trigger('click')
+  await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/scraper/runs/5'))
+})
+
+it('starts clean when the run id changes', async () => {
+  mockFetch({
+    [RUN(4)]: { run: run(4, 'running'), lines: [] },
+    [RUN(5)]: { run: run(5, 'running'), lines: [] },
+  })
+  await show(4)
+  sockets[0].open()
+  sockets[0].send({ type: 'log', line: 'von Lauf 4' })
+  props.runId = 5
+  await flushPromises()
+  expect(wrapper.text()).toContain('Lauf 5')
+  expect(wrapper.text()).not.toContain('von Lauf 4')
+  expect(sockets[0].closed).toBe(true)
+  expect(sockets).toHaveLength(2)
+})
+
+it.each([[99, 1], [Number.NaN, 0]])('names a run that does not exist (%s)', async (id, requests) => {
+  const api = mockFetch({})
+  await show(id)
+  expect(wrapper.text()).toContain('Dieser Lauf ist nicht vorhanden.')
+  expect(wrapper.text()).not.toContain('geladen …')
+  expect(wrapper.find('a[href="/scraper/runs"]').exists()).toBe(true)
+  expect(api.calls).toHaveLength(requests)
+})
+
+it('names the reason when a run cannot be loaded', async () => {
+  mockFetch({ [RUN(4)]: 500 })
+  await show(4)
+  expect(wrapper.text()).toContain('Der Lauf konnte nicht geladen werden: HTTP 500')
+})
+
+it('says that it reconnects and keeps the run running', async () => {
+  vi.useFakeTimers()
+  mockFetch({ [RUN(4)]: { run: run(4, 'running'), lines: ['a'] } })
+  await show(4)
+  sockets[0].open()
+  sockets[0].drop()
+  await nextTick()
+  expect(wrapper.text()).toContain('Verbindung unterbrochen')
+  expect(wrapper.text()).toContain('Läuft')
+  await vi.advanceTimersByTimeAsync(1000)
+  expect(sockets).toHaveLength(2)
+  sockets[1].open()
+  await nextTick()
+  expect(wrapper.text()).not.toContain('Verbindung unterbrochen')
+})
+
+it('reports a cancel request that failed', async () => {
+  mockFetch({ [RUN(4)]: { run: run(4, 'running'), lines: [] }, 'DELETE /api/scraper/runs/4': 500 })
+  await show(4)
+  await button('Abbrechen')!.trigger('click')
+  await flushPromises()
+  expect(wrapper.text()).toContain('Der Abbruch hat nicht geklappt')
+  expect(wrapper.text()).toContain('Läuft')
+})

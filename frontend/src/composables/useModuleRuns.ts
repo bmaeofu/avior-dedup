@@ -1,4 +1,4 @@
-import { jsonBody, readJson } from '../lib/api'
+import { jsonBody, readJson, streamRun } from '../lib/api'
 import { confirmStart, type HistoryModule } from '../lib/confirmRules'
 import { MODULE_PATHS } from '../lib/modules'
 import type { RunHistoryEntry } from '../types'
@@ -20,5 +20,22 @@ export function useModuleRuns(module: HistoryModule) {
     if (!res.ok) await readJson(res)
   }
 
-  return { repeat, cancel }
+  /** A run with its captured output (CLI modules). */
+  async function load(runId: number): Promise<{ run: RunHistoryEntry; lines: string[] }> {
+    return readJson(await fetch(`${MODULE_PATHS[module].api}/runs/${runId}`))
+  }
+
+  /** Follow the output of a run (CLI modules); returns a close function. */
+  function stream(
+    runId: number,
+    onLine: (line: string) => void,
+    onStatus: (state: string, error: string | null) => void,
+    onReplay: () => void,
+    onDisconnect: () => void,
+  ): () => void {
+    return streamRun(
+      `${MODULE_PATHS[module].api}/ws/runs/${runId}`, onLine, onStatus, onReplay, onDisconnect)
+  }
+
+  return { repeat, cancel, load, stream }
 }

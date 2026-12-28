@@ -1,4 +1,5 @@
 import { ref, watch, type Ref } from 'vue'
+import { ApiError } from '../lib/api'
 import type { RunHistoryEntry } from '../types'
 
 export function useRunDetailStream(
@@ -15,14 +16,21 @@ export function useRunDetailStream(
   const run = ref<RunHistoryEntry | null>(null)
   const lines = ref<string[]>([])
   const error = ref<string | null>(null)
+  /** The run does not exist (any more). */
+  const notFound = ref(false)
+  /** The run is assumed to be running, but its output stream is down. */
+  const reconnecting = ref(false)
   let generation = 0
 
   watch(runId, (id, _, onCleanup) => {
     run.value = null
     lines.value = []
     error.value = null
+    notFound.value = false
+    reconnecting.value = false
     if (!Number.isInteger(id) || id < 1) {
       error.value = 'Ungültige Lauf-ID.'
+      notFound.value = true
       return
     }
 
@@ -37,6 +45,7 @@ export function useRunDetailStream(
 
     function scheduleRecovery() {
       if (current !== generation || run.value?.status !== 'running' || timer !== undefined) return
+      reconnecting.value = true
       timer = window.setTimeout(() => {
         timer = undefined
         void load('recovery')
@@ -49,6 +58,13 @@ export function useRunDetailStream(
         data = await loadRun(id)
       } catch (e) {
         if (current !== generation) return
+        if (phase !== 'final' && e instanceof ApiError && e.status === 404) {
+          run.value = null
+          notFound.value = true
+          reconnecting.value = false
+          error.value = e.message
+          return
+        }
         if (phase === 'recovery') scheduleRecovery()
         if (phase === 'initial') {
           error.value = e instanceof Error ? e.message : 'Lauf konnte nicht geladen werden.'
@@ -60,7 +76,10 @@ export function useRunDetailStream(
       if (phase === 'final' && data.run.status !== run.value?.status) return
       run.value = data.run
       lines.value = data.lines
-      if (data.run.status !== 'running') return
+      if (data.run.status !== 'running') {
+        reconnecting.value = false
+        return
+      }
 
       closeStream = streamRun(
         id,
@@ -74,7 +93,9 @@ export function useRunDetailStream(
           void load('final')
         },
         () => {
-          if (current === generation) lines.value = []
+          if (current !== generation) return
+          reconnecting.value = false
+          lines.value = []
         },
         scheduleRecovery,
       )
@@ -83,5 +104,5 @@ export function useRunDetailStream(
     void load('initial')
   }, { immediate: true })
 
-  return { run, lines, error }
+  return { run, lines, error, notFound, reconnecting }
 }

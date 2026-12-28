@@ -11,10 +11,20 @@ export function errorMessage(data: unknown, status: number): string {
   return `HTTP ${status}`
 }
 
+/** An HTTP error answer; `status` lets callers tell "gone" from "broken". */
+export class ApiError extends Error {
+  status: number
+
+  constructor(message: string, status: number) {
+    super(message)
+    this.status = status
+  }
+}
+
 export async function readJson<T>(res: Response): Promise<T> {
   const data = await res.json().catch(() => ({}))
   if (!res.ok) {
-    throw new Error(errorMessage(data, res.status))
+    throw new ApiError(errorMessage(data, res.status), res.status)
   }
   return data as T
 }
