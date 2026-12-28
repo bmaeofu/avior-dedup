@@ -12,27 +12,41 @@ const SILENT_MODES: Record<'dedup' | 'searchmove' | 'move_transcoded', string[]>
   move_transcoded: ['scan', 'merge_check', 'collapse_check', 'single_movie_check', 'reclassify_audit'],
 }
 
-const REMOVING_FLAGS = ['--remove-ratings', '--remove-orphan-md']
+// Add Rating options that delete, rename or strip something, with their explanation
+const RISKY_FLAGS: Record<string, string> = {
+  '--remove-ratings': 'confirm.rating.removeRatings',
+  '--remove-orphan-md': 'confirm.rating.removeOrphans',
+  '--enable-rescraping': 'confirm.rating.rescrape',
+  '--clean-nfo-filenames': 'confirm.rating.rename',
+}
 
 /** argparse also accepts abbreviations such as `--remove-rat`. */
-function isRemovingFlag(flag: string): boolean {
-  return flag.length > 2 && flag.startsWith('--') && REMOVING_FLAGS.some((full) => full.startsWith(flag))
+function riskyFlags(flag: string): string[] {
+  if (flag.length <= 2 || !flag.startsWith('--')) return []
+  return Object.keys(RISKY_FLAGS).filter((full) => full.startsWith(flag))
+}
+
+function isRiskyFlag(flag: string): boolean {
+  return riskyFlags(flag).length > 0
 }
 
 export function needsConfirm(module: HistoryModule, mode: string, flags: string[] = []): boolean {
   if (module === 'scraper') return false
-  if (module === 'add_rating') return flags.some(isRemovingFlag)
+  if (module === 'add_rating') return flags.some(isRiskyFlag)
   return !SILENT_MODES[module].includes(mode)
 }
 
 const t = i18n.global.t
 
-function wording(module: HistoryModule, mode: string): Omit<ConfirmOptions, 'details'> {
+function wording(module: HistoryModule, mode: string, flags: string[]): Omit<ConfirmOptions, 'details'> {
   if (module === 'add_rating') {
+    const risky = [...new Set(flags.flatMap(riskyFlags))]
     return {
-      title: t('confirm.remove.title'),
-      text: t('confirm.remove.text'),
-      confirmLabel: t('confirm.remove.label'),
+      title: t('confirm.rating.title'),
+      text: risky.map((flag) => t(RISKY_FLAGS[flag])).join(' '),
+      confirmLabel: risky.some((flag) => flag.startsWith('--remove-'))
+        ? t('confirm.rating.label')
+        : t('confirm.run.label'),
       danger: true,
     }
   }
@@ -94,8 +108,8 @@ export async function confirmStart(
     { label: t('confirm.only'), value: mode.startsWith('merge') ? text('only') : '' },
     { label: t('confirm.retryRun'), value: text('retry_run') },
     { label: t('confirm.undoFile'), value: text('undo_file') },
-    { label: t('confirm.options'), value: flags.filter(isRemovingFlag).join(' ') },
+    { label: t('confirm.options'), value: flags.filter(isRiskyFlag).join(' ') },
   ].filter((detail) => detail.value)
 
-  return useConfirm().confirm({ ...wording(module, mode), details })
+  return useConfirm().confirm({ ...wording(module, mode, flags), details })
 }

@@ -36,7 +36,7 @@ und für jedes Wiederholen aus Laufliste, History oder Laufdetail.
 | Dedup | `m` (Move) | `f` (Find only) |
 | Search & Move | `move`, `delete` | `test`, `copy` |
 | Move Transcoded | `apply`, `undo`, `merge_apply`, `collapse_apply`, `single_movie_apply`, `reclassify_apply`, `reclassify_retry`, `reclassify_undo` | `scan`, `merge_check`, `collapse_check`, `single_movie_check`, `reclassify_audit` |
-| Add Rating | mit `--remove-ratings` oder `--remove-orphan-md` | sonst |
+| Add Rating | mit `--remove-ratings`, `--remove-orphan-md`, `--enable-rescraping` oder `--clean-nfo-filenames` | sonst |
 | Scraper | – | immer |
 
 - Unbekannte Modi fragen sicherheitshalber nach.
@@ -195,7 +195,8 @@ Abschließend laufen Frontend-Build und die vorhandene Python-Testsuite.
 Diese Punkte waren nicht besprochen und sind Vorschläge:
 
 1. `copy` startet ohne Rückfrage, weil die Originale bleiben.
-2. Add Rating fragt bei `--remove-ratings` und `--remove-orphan-md` nach.
+2. Add Rating fragt bei `--remove-ratings` und `--remove-orphan-md` nach
+   (später ergänzt: `--enable-rescraping`, `--clean-nfo-filenames`).
 3. „Scan“ und „Search“ heißen künftig „Neuer Lauf“, „History“ heißt „Läufe“.
 4. Andere Browsersprachen als Deutsch erhalten Englisch.
 5. `vitest` kommt als Entwicklungsabhängigkeit hinzu.

@@ -36,9 +36,12 @@ const de = {
     undoFile: 'Undo-Datei',
     retryRun: 'Fehler von Lauf',
     options: 'Optionen',
-    remove: {
-      title: 'Daten entfernen?',
-      text: 'Dieser Lauf entfernt Bewertungen oder verwaiste Metadaten.',
+    rating: {
+      title: 'Lauf mit Änderungen an Dateien starten?',
+      removeRatings: 'Bewertungen werden entfernt.',
+      removeOrphans: 'Verwaiste Metadaten werden entfernt.',
+      rescrape: 'NFOs können neu geschrieben werden. Wird dabei ein anderer Film erkannt, werden vorhandene Bilder gelöscht.',
+      rename: 'NFOs mit unsauberen Namen werden samt zugehöriger Dateien (auch Video) umbenannt.',
       label: 'Entfernen',
     },
     delete: {

@@ -10,7 +10,7 @@ const sources = import.meta.glob<string>('../**/*.{vue,ts}', {
 })
 const usedKeys = Object.entries(sources)
   .filter(([file]) => !file.endsWith('.test.ts'))
-  .flatMap(([, code]) => [...code.matchAll(/\bt\('([\w.]+)'/g)].map((match) => match[1]))
+  .flatMap(([, code]) => [...code.matchAll(/'((?:confirm|job|nav|notFound|shell|subtitle)\.[\w.]+)'/g)].map((match) => match[1]))
 
 const keys = [...new Set([
   ...Object.values(MODULES).flatMap((mod) => [mod.subtitleKey, ...mod.items.map((item) => item.titleKey)]),

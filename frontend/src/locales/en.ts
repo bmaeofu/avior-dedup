@@ -35,9 +35,12 @@ const en: Messages = {
     undoFile: 'Undo file',
     retryRun: 'Failures of run',
     options: 'Options',
-    remove: {
-      title: 'Remove data?',
-      text: 'This run removes ratings or orphaned metadata.',
+    rating: {
+      title: 'Start a run that changes files?',
+      removeRatings: 'Ratings will be removed.',
+      removeOrphans: 'Orphaned metadata will be removed.',
+      rescrape: 'NFOs may be rewritten. If a different film is detected, existing images will be deleted.',
+      rename: 'NFOs with untidy names will be renamed along with their associated files (including the video).',
       label: 'Remove',
     },
     delete: {

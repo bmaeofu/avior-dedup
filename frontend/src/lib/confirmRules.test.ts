@@ -29,7 +29,8 @@ describe('needsConfirm', () => {
     expect(needsConfirm(module, mode)).toBe(false)
   })
   // argparse accepts unambiguous abbreviations
-  it.each(['--remove-ratings', '--remove-orphan-md', '--remove-rat'])(
+  it.each(['--remove-ratings', '--remove-orphan-md', '--remove-rat',
+    '--enable-rescraping', '--enable-res', '--clean-nfo-filenames'])(
     'add_rating %s asks', (flag) => {
       expect(needsConfirm('add_rating', 'run', ['--recursive', flag])).toBe(true)
     })
@@ -69,6 +70,20 @@ describe('confirmStart', () => {
     expect(current.value!.confirmLabel).toBe('Entfernen')
     settle(false)
     expect(await answer).toBe(false)
+  })
+
+  it('explains what each risky add_rating option does', () => {
+    const { current, settle } = useConfirm()
+    void confirmStart('add_rating', 'run', {
+      source_dir: '/a', flags: ['--recursive', '--enable-rescraping', '--clean-nfo-filenames'],
+    })
+    expect(current.value!.text).toContain('Bilder gelöscht')
+    expect(current.value!.text).toContain('umbenannt')
+    expect(current.value!.text).not.toContain('Bewertungen')
+    expect(current.value!.confirmLabel).toBe('Ausführen')
+    expect(current.value!.details).toContainEqual(
+      { label: 'Optionen', value: '--enable-rescraping --clean-nfo-filenames' })
+    settle(false)
   })
 
   it('never claims a group filter for collapse, which the server ignores', async () => {
