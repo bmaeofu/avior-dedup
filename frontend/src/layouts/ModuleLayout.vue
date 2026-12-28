@@ -31,17 +31,19 @@ const activeTab = computed(() => {
     </div>
 
     <v-tabs :model-value="activeTab" color="primary" density="compact" class="mb-4">
-      <!-- real router links (middle-click, open-in-tab) while the explicit
-           model-value keeps the longest-prefix active logic: router-link's
-           own prefix matching would mark the module landing tab active on
-           every sub-page (e.g. /scraper/genres) -->
+      <!-- real router links (middle-click, open-in-tab). `exact` turns off the
+           link's own prefix matching, which would also select the module
+           landing tab on every sub-page (e.g. /scraper/genres); activeTab
+           decides, also for pages without a tab (e.g. /scraper/runs/12) -->
       <v-tab
         v-for="item in mod.items"
         :key="item.to"
         :to="item.to"
+        exact
         :value="item.to"
         :prepend-icon="item.icon"
         class="text-none"
+        :class="{ 'text-primary': item.to === activeTab }"
       >
         {{ item.title }}
       </v-tab>

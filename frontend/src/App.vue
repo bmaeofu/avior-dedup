@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { useTheme } from 'vuetify'
+import { useDisplay, useTheme } from 'vuetify'
 import { MODULES } from './moduleNav'
 import ConfirmDialog from './components/ConfirmDialog.vue'
 
@@ -21,8 +21,16 @@ const drawerModules = Object.entries(MODULES).map(([key, mod]) => ({
   icon: mod.icon,
   to: mod.items[0]?.to ?? '/',
 }))
-const drawer = ref(true)
-const rail = ref(true)
+const { mobile } = useDisplay()
+const drawer = ref(!mobile.value)
+const collapsed = ref(true)
+// on a phone the drawer covers the page, so it always shows the module names
+const rail = computed(() => collapsed.value && !mobile.value)
+
+function toggleNavigation() {
+  if (mobile.value) drawer.value = !drawer.value
+  else collapsed.value = !collapsed.value
+}
 
 type ThemeMode = 'auto' | 'light' | 'dark'
 const THEME_MODES: ThemeMode[] = ['auto', 'light', 'dark']
@@ -82,7 +90,7 @@ onMounted(() => {
 <template>
   <v-app>
     <v-app-bar density="compact" elevation="2">
-      <v-app-bar-nav-icon aria-label="Navigation ein- und ausklappen" @click="rail = !rail" />
+      <v-app-bar-nav-icon aria-label="Navigation ein- und ausklappen" @click="toggleNavigation" />
       <div class="pl-1">
         <div class="text-body-2">Avior-tools</div>
         <div class="text-caption text-medium-emphasis" style="min-height: 14px;">
