@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { useConfirm, type ConfirmOptions } from '../composables/useConfirm'
 
 const { current, settle } = useConfirm()
 const route = useRoute()
+const { t } = useI18n()
 
 // keeps the content in place while the dialog fades out
 const shown = ref<ConfirmOptions | null>(null)
@@ -39,7 +41,7 @@ const cancelButton = ref<{ $el: HTMLElement } | null>(null)
       <v-card-actions>
         <v-spacer />
         <v-btn ref="cancelButton" variant="text" class="text-none" @click="settle(false)">
-          Abbrechen
+          {{ t('confirm.cancel') }}
         </v-btn>
         <v-btn
           :color="shown.danger ? 'error' : 'primary'"

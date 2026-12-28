@@ -1,3 +1,4 @@
+import { i18n } from '../i18n'
 import { useConfirm, type ConfirmOptions } from '../composables/useConfirm'
 
 /** Module names as stored in the run history. */
@@ -24,55 +25,50 @@ export function needsConfirm(module: HistoryModule, mode: string, flags: string[
   return !SILENT_MODES[module].includes(mode)
 }
 
-const TRANSCODED_ACTIONS: Record<string, string> = {
-  apply: 'Plan anwenden',
-  undo: 'Plan-Lauf rückgängig machen',
-  merge_apply: 'Merge anwenden',
-  collapse_apply: 'Collapse anwenden',
-  single_movie_apply: 'Einzel-Film-Ordner zusammenfassen',
-  reclassify_apply: 'Freigegebene Moves ausführen',
-  reclassify_retry: 'Fehlgeschlagene Moves erneut ausführen',
-  reclassify_undo: 'Audit-Moves rückgängig machen',
-}
+const t = i18n.global.t
 
 function wording(module: HistoryModule, mode: string): Omit<ConfirmOptions, 'details'> {
   if (module === 'add_rating') {
     return {
-      title: 'Daten entfernen?',
-      text: 'Dieser Lauf entfernt Bewertungen oder verwaiste Metadaten.',
-      confirmLabel: 'Entfernen',
+      title: t('confirm.remove.title'),
+      text: t('confirm.remove.text'),
+      confirmLabel: t('confirm.remove.label'),
       danger: true,
     }
   }
   if (module === 'searchmove' && mode === 'delete') {
     return {
-      title: 'Dateien löschen?',
-      text: 'Alle Treffer werden gelöscht.',
-      confirmLabel: 'Löschen',
+      title: t('confirm.delete.title'),
+      text: t('confirm.delete.text'),
+      confirmLabel: t('confirm.delete.label'),
       danger: true,
     }
   }
   if ((module === 'searchmove' && mode === 'move') || (module === 'dedup' && mode === 'm')) {
     return {
-      title: 'Dateien verschieben?',
-      text: module === 'dedup'
-        ? 'Gefundene Duplikate werden in das Zielverzeichnis verschoben.'
-        : 'Alle Treffer werden in das Zielverzeichnis verschoben.',
-      confirmLabel: 'Verschieben',
+      title: t('confirm.move.title'),
+      text: module === 'dedup' ? t('confirm.move.textDedup') : t('confirm.move.textSearch'),
+      confirmLabel: t('confirm.move.label'),
     }
   }
   if (mode === 'undo' || mode === 'reclassify_undo') {
     return {
-      title: 'Verschiebungen rückgängig machen?',
-      text: 'Die Dateien werden an ihren vorherigen Ort zurückverschoben.',
-      confirmLabel: 'Rückgängig machen',
+      title: t('confirm.undo.title'),
+      text: t('confirm.undo.text'),
+      confirmLabel: t('confirm.undo.label'),
     }
   }
   return {
-    title: 'Aktion ausführen?',
-    text: 'Dieser Lauf verändert Dateien oder Verzeichnisse.',
-    confirmLabel: 'Ausführen',
+    title: t('confirm.run.title'),
+    text: t('confirm.run.text'),
+    confirmLabel: t('confirm.run.label'),
   }
+}
+
+/** Readable name of a Move Transcoded run kind; unknown kinds stay as they are. */
+function actionName(kind: string): string {
+  const key = `confirm.kind.${kind}`
+  return i18n.global.te(key, 'de') ? t(key) : kind
 }
 
 /** Resolves true when the run may start; asks only when it changes something. */
@@ -91,12 +87,12 @@ export async function confirmStart(
   }
   const details = [
     // the dialog title already names the action in the other modules
-    { label: 'Aktion', value: module === 'move_transcoded' ? TRANSCODED_ACTIONS[mode] ?? mode : '' },
-    { label: 'Quelle', value: text('source', 'source_dir') },
-    { label: 'Ziel', value: mode === 'delete' ? '' : text('target', 'dest') },
-    { label: 'Nur Gruppen', value: text('only') },
-    { label: 'Undo-Datei', value: text('undo_file') },
-    { label: 'Optionen', value: flags.filter(isRemovingFlag).join(' ') },
+    { label: t('confirm.action'), value: module === 'move_transcoded' ? actionName(mode) : '' },
+    { label: t('confirm.source'), value: text('source', 'source_dir') },
+    { label: t('confirm.target'), value: mode === 'delete' ? '' : text('target', 'dest') },
+    { label: t('confirm.only'), value: text('only') },
+    { label: t('confirm.undoFile'), value: text('undo_file') },
+    { label: t('confirm.options'), value: flags.filter(isRemovingFlag).join(' ') },
   ].filter((detail) => detail.value)
 
   return useConfirm().confirm({ ...wording(module, mode), details })

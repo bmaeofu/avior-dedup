@@ -28,8 +28,8 @@ declare module 'vue-router' {
   interface RouteMeta {
     /** Module key from moduleNav.ts; set on every module layout route. */
     module?: string
-    /** Page label for the breadcrumb; set on every leaf route. */
-    page?: string
+    /** Locale key of the breadcrumb label; set on every leaf route. */
+    pageKey?: string
   }
 }
 
@@ -41,9 +41,9 @@ const routes: RouteRecordRaw[] = [
     component: ModuleLayout,
     meta: { module: 'dedup' },
     children: [
-      { path: '', name: 'job', component: JobView, meta: { page: 'Scan' } },
-      { path: 'config', name: 'config', component: ConfigView, meta: { page: 'Settings' } },
-      { path: 'history', name: 'history', component: HistoryView, props: { module: 'dedup' }, meta: { page: 'History' } },
+      { path: '', name: 'job', component: JobView, meta: { pageKey: 'nav.newRun' } },
+      { path: 'config', name: 'config', component: ConfigView, meta: { pageKey: 'nav.settings' } },
+      { path: 'history', name: 'history', component: HistoryView, props: { module: 'dedup' }, meta: { pageKey: 'nav.runs' } },
     ],
   },
   {
@@ -51,9 +51,9 @@ const routes: RouteRecordRaw[] = [
     component: ModuleLayout,
     meta: { module: 'searchmove' },
     children: [
-      { path: '', name: 'searchmove', component: SearchMoveView, meta: { page: 'Search' } },
-      { path: 'config', name: 'searchmove-config', component: SearchMoveConfigView, meta: { page: 'Settings' } },
-      { path: 'history', name: 'searchmove-history', component: HistoryView, props: { module: 'searchmove' }, meta: { page: 'History' } },
+      { path: '', name: 'searchmove', component: SearchMoveView, meta: { pageKey: 'nav.newRun' } },
+      { path: 'config', name: 'searchmove-config', component: SearchMoveConfigView, meta: { pageKey: 'nav.settings' } },
+      { path: 'history', name: 'searchmove-history', component: HistoryView, props: { module: 'searchmove' }, meta: { pageKey: 'nav.runs' } },
     ],
   },
   {
@@ -61,9 +61,9 @@ const routes: RouteRecordRaw[] = [
     component: ModuleLayout,
     meta: { module: 'addrating' },
     children: [
-      { path: '', name: 'addrating', component: AddRatingView, meta: { page: 'New run' } },
-      { path: 'runs', name: 'addrating-runs', component: AddRatingRunsView, meta: { page: 'Runs' } },
-      { path: 'runs/:id', name: 'addrating-run', component: AddRatingRunDetailView, meta: { page: 'Run detail' } },
+      { path: '', name: 'addrating', component: AddRatingView, meta: { pageKey: 'nav.newRun' } },
+      { path: 'runs', name: 'addrating-runs', component: AddRatingRunsView, meta: { pageKey: 'nav.runs' } },
+      { path: 'runs/:id', name: 'addrating-run', component: AddRatingRunDetailView, meta: { pageKey: 'nav.runDetail' } },
     ],
   },
   {
@@ -71,12 +71,12 @@ const routes: RouteRecordRaw[] = [
     component: ModuleLayout,
     meta: { module: 'scraper' },
     children: [
-      { path: '', name: 'scraper', component: ScraperView, meta: { page: 'New run' } },
-      { path: 'runs', name: 'scraper-runs', component: ScraperRunsView, meta: { page: 'Runs' } },
-      { path: 'runs/:id', name: 'scraper-run', component: ScraperRunDetailView, meta: { page: 'Run detail' } },
-      { path: 'results', name: 'scraper-results', component: ScraperResultsView, meta: { page: 'Results' } },
-      { path: 'genres', name: 'scraper-genres', component: ScraperGenresView, meta: { page: 'Genres' } },
-      { path: 'ignored-dirs', name: 'scraper-ignored-dirs', component: ScraperIgnoredDirsView, meta: { page: 'Ignored dirs' } },
+      { path: '', name: 'scraper', component: ScraperView, meta: { pageKey: 'nav.newRun' } },
+      { path: 'runs', name: 'scraper-runs', component: ScraperRunsView, meta: { pageKey: 'nav.runs' } },
+      { path: 'runs/:id', name: 'scraper-run', component: ScraperRunDetailView, meta: { pageKey: 'nav.runDetail' } },
+      { path: 'results', name: 'scraper-results', component: ScraperResultsView, meta: { pageKey: 'nav.results' } },
+      { path: 'genres', name: 'scraper-genres', component: ScraperGenresView, meta: { pageKey: 'nav.genres' } },
+      { path: 'ignored-dirs', name: 'scraper-ignored-dirs', component: ScraperIgnoredDirsView, meta: { pageKey: 'nav.ignoredDirs' } },
     ],
   },
   {
@@ -84,18 +84,18 @@ const routes: RouteRecordRaw[] = [
     component: ModuleLayout,
     meta: { module: 'movetranscoded' },
     children: [
-      { path: '', name: 'movetranscoded', component: MoveTranscodedView, meta: { page: 'New run' } },
-      { path: 'runs', name: 'movetranscoded-runs', component: MoveTranscodedRunsView, meta: { page: 'Runs' } },
-      { path: 'runs/:id', name: 'movetranscoded-run', component: MoveTranscodedRunDetailView, meta: { page: 'Run detail' } },
-      { path: 'plan', name: 'movetranscoded-plan', component: MoveTranscodedPlanView, meta: { page: 'Plan' } },
-      { path: 'duplicates', name: 'movetranscoded-duplicates', component: MoveTranscodedDuplicatesView, meta: { page: 'Duplicates' } },
-      { path: 'audit', name: 'movetranscoded-audit', component: MoveTranscodedAuditView, meta: { page: 'Audit' } },
-      { path: 'config', name: 'movetranscoded-config', component: MoveTranscodedConfigView, meta: { page: 'Config' } },
+      { path: '', name: 'movetranscoded', component: MoveTranscodedView, meta: { pageKey: 'nav.newRun' } },
+      { path: 'runs', name: 'movetranscoded-runs', component: MoveTranscodedRunsView, meta: { pageKey: 'nav.runs' } },
+      { path: 'runs/:id', name: 'movetranscoded-run', component: MoveTranscodedRunDetailView, meta: { pageKey: 'nav.runDetail' } },
+      { path: 'plan', name: 'movetranscoded-plan', component: MoveTranscodedPlanView, meta: { pageKey: 'nav.plan' } },
+      { path: 'duplicates', name: 'movetranscoded-duplicates', component: MoveTranscodedDuplicatesView, meta: { pageKey: 'nav.duplicates' } },
+      { path: 'audit', name: 'movetranscoded-audit', component: MoveTranscodedAuditView, meta: { pageKey: 'nav.audit' } },
+      { path: 'config', name: 'movetranscoded-config', component: MoveTranscodedConfigView, meta: { pageKey: 'nav.settings' } },
     ],
   },
   // real 404 for every unmatched path — the SPA fallback must not swallow
   // typos into a blank page
-  { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView, meta: { page: 'Nicht gefunden' } },
+  { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView, meta: { pageKey: 'nav.notFound' } },
 ]
 
 const router = createRouter({

@@ -1,12 +1,11 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { i18n } from '../i18n'
 import type { JobRequest, JobResult, JobStatus, ProgressSnapshot } from '../types'
 
 const STORAGE_KEY = 'avior-dedup-job-id'
 
 const WS_RECONNECT_DELAY_MS = 1000
 const RUNNING_STATES = ['pending', 'scanning', 'planning', 'executing', 'running']
-const JOB_UNKNOWN_MESSAGE =
-  'Der Job ist auf dem Server nicht mehr bekannt. Das Ergebnis steht ggf. in der History.'
 
 export function useJob() {
   const jobId = ref<string | null>(null)
@@ -104,7 +103,7 @@ export function useJob() {
         sessionStorage.removeItem(STORAGE_KEY)
         // a job remembered from an earlier visit is simply over: show the form
         state.value = onPageLoad ? 'idle' : 'failed'
-        error.value = onPageLoad ? null : JOB_UNKNOWN_MESSAGE
+        error.value = onPageLoad ? null : i18n.global.t('job.unknown')
         return
       }
       if (!res.ok) throw new Error(`HTTP ${res.status}`)

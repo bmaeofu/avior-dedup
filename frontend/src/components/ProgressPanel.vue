@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { ProgressSnapshot } from '../types'
 
 const props = defineProps<{
@@ -7,6 +8,8 @@ const props = defineProps<{
   state: string
   reconnecting: boolean
 }>()
+
+const { t } = useI18n()
 
 const emit = defineEmits<{
   cancel: []
@@ -104,7 +107,7 @@ const probeLabel = computed(() => {
 
     <v-card-text>
       <v-alert v-if="reconnecting" type="warning" variant="tonal" density="compact" class="mb-4">
-        Verbindung unterbrochen, wird wiederhergestellt …
+        {{ t('job.reconnecting') }}
       </v-alert>
 
       <v-progress-linear

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createApp } from 'vue'
+import { setLocale } from '../i18n'
 import type { JobRequest } from '../types'
 import { useJob } from './useJob'
 
@@ -42,6 +43,7 @@ async function runningJob() {
 }
 
 beforeEach(() => {
+  setLocale('de')
   vi.useFakeTimers()
   vi.stubGlobal('fetch', fetchMock)
   vi.stubGlobal('WebSocket', FakeWebSocket)

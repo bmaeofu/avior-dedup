@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { MODULES } from '../moduleNav'
 
 const route = useRoute()
+const { t } = useI18n()
 
 const mod = computed(() => MODULES[route.meta.module ?? ''] ?? null)
 
@@ -27,7 +29,7 @@ const activeTab = computed(() => {
   <div v-if="mod">
     <div class="d-flex align-baseline flex-wrap ga-3 mb-2">
       <h2 class="text-h6">{{ mod.label }}</h2>
-      <span class="text-body-2 text-medium-emphasis">{{ mod.subtitle }}</span>
+      <span class="text-body-2 text-medium-emphasis">{{ t(mod.subtitleKey) }}</span>
     </div>
 
     <v-tabs :model-value="activeTab" color="primary" density="compact" class="mb-4">
@@ -45,7 +47,7 @@ const activeTab = computed(() => {
         class="text-none"
         :class="{ 'text-primary': item.to === activeTab }"
       >
-        {{ item.title }}
+        {{ t(item.titleKey) }}
       </v-tab>
     </v-tabs>
 

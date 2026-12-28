@@ -1,15 +1,17 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import ConfigEditor from '../components/ConfigEditor.vue'
 import TemplateEditor from '../components/TemplateEditor.vue'
 
+const { t } = useI18n()
 const tab = ref('templates')
 </script>
 
 <template>
   <v-card>
     <v-card-item>
-      <v-card-title class="text-none">Settings</v-card-title>
+      <v-card-title class="text-none">{{ t('nav.settings') }}</v-card-title>
     </v-card-item>
     <v-divider />
     <v-tabs v-model="tab" color="primary">

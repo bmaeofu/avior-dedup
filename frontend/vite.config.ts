@@ -9,6 +9,8 @@ export default defineConfig({
   ],
   test: {
     environment: 'happy-dom',
+    // Vuetify imports CSS files, which Node cannot load on its own
+    server: { deps: { inline: ['vuetify'] } },
   },
   server: {
     proxy: {

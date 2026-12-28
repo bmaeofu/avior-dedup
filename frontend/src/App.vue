@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch, onMounted } from 'vue'
+import { computed, ref, watch, watchEffect, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useDisplay, useTheme } from 'vuetify'
@@ -16,7 +16,10 @@ const theme = useTheme()
 // Modul › Seite aus den Route-Metadaten; auch im Rail-Modus sichtbar.
 const crumb = computed(() => {
   const label = MODULES[route.meta.module ?? '']?.label
-  return [label, route.meta.page].filter(Boolean).join(' › ')
+  return [label, route.meta.pageKey && t(route.meta.pageKey)].filter(Boolean).join(' › ')
+})
+watchEffect(() => {
+  document.title = crumb.value ? `${crumb.value} – Avior-tools` : 'Avior-tools'
 })
 const drawerModules = Object.entries(MODULES).map(([key, mod]) => ({
   key,
@@ -93,7 +96,7 @@ onMounted(() => {
 <template>
   <v-app>
     <v-app-bar density="compact" elevation="2">
-      <v-app-bar-nav-icon aria-label="Navigation ein- und ausklappen" @click="toggleNavigation" />
+      <v-app-bar-nav-icon :aria-label="t('shell.toggleNavigation')" @click="toggleNavigation" />
       <div class="pl-1">
         <div class="text-body-2">Avior-tools</div>
         <div class="text-caption text-medium-emphasis" style="min-height: 14px;">
@@ -119,7 +122,7 @@ onMounted(() => {
       </v-btn-toggle>
       <v-btn
         :icon="themeIcon"
-        aria-label="Farbschema wechseln"
+        :aria-label="t('shell.changeTheme')"
         @click="cycleTheme"
       />
     </v-app-bar>

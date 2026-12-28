@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import ConfigEditor from '../components/ConfigEditor.vue'
 
+const { t } = useI18n()
 const tab = ref('ignored_files')
 
 const tabs = [
@@ -16,29 +18,29 @@ const tabs = [
 <template>
   <v-card>
     <v-card-item>
-      <v-card-title class="text-none">Settings</v-card-title>
+      <v-card-title class="text-none">{{ t('nav.settings') }}</v-card-title>
     </v-card-item>
     <v-divider />
     <v-tabs v-model="tab" color="primary">
       <v-tab
-        v-for="t in tabs"
-        :key="t.value"
-        :value="t.value"
-        :prepend-icon="t.icon"
+        v-for="entry in tabs"
+        :key="entry.value"
+        :value="entry.value"
+        :prepend-icon="entry.icon"
         class="text-none"
       >
-        {{ t.title }}
+        {{ entry.title }}
       </v-tab>
     </v-tabs>
 
     <v-card-text>
       <v-tabs-window v-model="tab">
         <v-tabs-window-item
-          v-for="t in tabs"
-          :key="t.value"
-          :value="t.value"
+          v-for="entry in tabs"
+          :key="entry.value"
+          :value="entry.value"
         >
-          <ConfigEditor :config-name="t.value" :columns="t.columns" />
+          <ConfigEditor :config-name="entry.value" :columns="entry.columns" />
         </v-tabs-window-item>
       </v-tabs-window>
     </v-card-text>

@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useMoveTranscoded } from '../composables/useMoveTranscoded'
 import { confirmStart } from '../lib/confirmRules'
 import type { MoveTranscodedKind, MoveTranscodedStatus } from '../types'
 
 const router = useRouter()
+const { t } = useI18n()
 const { start, loadStatus, loadUndoHistory } = useMoveTranscoded()
 
 const status = ref<MoveTranscodedStatus | null>(null)
@@ -94,7 +96,7 @@ onMounted(() => {
       />
 
       <p class="text-caption text-medium-emphasis mt-4">
-        Merge und Collapse liegen in „Duplicates“. Scan schreibt den Plan, Apply führt
+        Merge und Collapse liegen in „{{ t('nav.duplicates') }}“. Scan schreibt den Plan, Apply führt
         „to_be_moved.txt“ aus und archiviert das Undo-Log.
       </p>
     </v-card-text>

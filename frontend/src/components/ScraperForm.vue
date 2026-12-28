@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { ScraperRequest, SourceDir } from '../types'
 import { useScraper } from '../composables/useScraper'
 import DirectoryPicker from './DirectoryPicker.vue'
@@ -8,6 +9,7 @@ const props = defineProps<{ submitting?: boolean }>()
 const emit = defineEmits<{ start: [ScraperRequest] }>()
 
 const { loadSourceDirs, saveSourceDir, deleteSourceDir, loadIgnoredDirs } = useScraper()
+const { t } = useI18n()
 const pickerOpen = ref(false)
 
 const BOOLEAN_FLAGS = [
@@ -255,7 +257,7 @@ function submit() {
         density="compact"
         hide-details="auto"
         :disabled="ignoredDirs.length === 0"
-        :hint="ignoredDirs.length === 0 ? 'Liste unter „Ignored dirs“ pflegen.' : undefined"
+        :hint="ignoredDirs.length === 0 ? `Liste unter „${t('nav.ignoredDirs')}“ pflegen.` : undefined"
         persistent-hint
       />
 

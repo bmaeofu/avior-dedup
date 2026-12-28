@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import MoveTranscodedConfigEditor from '../components/MoveTranscodedConfigEditor.vue'
 import { useConfirm } from '../composables/useConfirm'
 import { useMoveTranscoded } from '../composables/useMoveTranscoded'
 
 const { loadConfig, validateConfig, saveConfig } = useMoveTranscoded()
 const { confirm } = useConfirm()
+const { t } = useI18n()
 
 const mode = ref<'structured' | 'yaml'>('structured')
 const data = ref<Record<string, unknown>>({})
@@ -37,9 +39,9 @@ async function refresh() {
 /** Reload on request; unsaved edits are only dropped after a question. */
 async function reload() {
   if ((structuredDirty.value || yamlDirty.value) && !(await confirm({
-    title: 'Ungespeicherte Änderungen verwerfen?',
-    text: 'Es gibt ungespeicherte Änderungen. Neu laden verwirft sie.',
-    confirmLabel: 'Verwerfen',
+    title: t('confirm.discard.title'),
+    text: t('confirm.discard.textReload'),
+    confirmLabel: t('confirm.discard.label'),
   }))) return
   await refresh()
 }
@@ -90,9 +92,9 @@ async function onModeChange(next: string | undefined) {
   const leavingDirty = mode.value === 'structured' ? structuredDirty.value : yamlDirty.value
   if (leavingDirty
     && !(await confirm({
-      title: 'Ungespeicherte Änderungen verwerfen?',
-      text: 'Es gibt ungespeicherte Änderungen. Beim Moduswechsel werden sie verworfen.',
-      confirmLabel: 'Verwerfen',
+      title: t('confirm.discard.title'),
+      text: t('confirm.discard.textMode'),
+      confirmLabel: t('confirm.discard.label'),
     }))) {
     return
   }

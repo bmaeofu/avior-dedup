@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { confirmStart } from '../lib/confirmRules'
+import { MODULES } from '../moduleNav'
 import type { RunHistoryEntry } from '../types'
 
 const props = defineProps<{ module: 'dedup' | 'searchmove' }>()
 
 const router = useRouter()
 const route = useRoute()
+const { t } = useI18n()
 const runs = ref<RunHistoryEntry[]>([])
 const loading = ref(true)
 const error = ref<string | null>(null)
@@ -31,7 +34,7 @@ const targetRoute = computed(() => (props.module === 'searchmove' ? '/searchmove
 const storageKey = computed(() =>
   props.module === 'searchmove' ? 'avior-searchmove-job-id' : 'avior-dedup-job-id'
 )
-const title = computed(() => (props.module === 'searchmove' ? 'Search & Move History' : 'Dedup History'))
+const title = computed(() => `${MODULES[props.module].label} › ${t('nav.runs')}`)
 
 async function load() {
   loading.value = true

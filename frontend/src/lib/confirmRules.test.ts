@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { useConfirm } from '../composables/useConfirm'
+import { setLocale } from '../i18n'
 import { confirmStart, needsConfirm, type HistoryModule } from './confirmRules'
 
 const transcoded = (kinds: string[]) =>
@@ -17,6 +18,8 @@ const SILENT: [HistoryModule, string][] = [
   ...transcoded(['scan', 'merge_check', 'collapse_check', 'single_movie_check', 'reclassify_audit']),
   ['add_rating', 'run'], ['scraper', 'run'],
 ]
+
+beforeEach(() => setLocale('de'))
 
 describe('needsConfirm', () => {
   it.each(ASK)('%s/%s asks', (module, mode) => {

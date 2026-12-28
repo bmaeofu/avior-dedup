@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useConfirm } from '../composables/useConfirm'
 import { useMoveTranscoded } from '../composables/useMoveTranscoded'
 import type { MoveTranscodedPlan } from '../types'
 
 const { loadPlan, loadPlanFile, savePlanFile } = useMoveTranscoded()
 const { confirm } = useConfirm()
+const { t } = useI18n()
 
 const PLAN_GROUPS = [
   'moveplan_serie',
@@ -40,9 +42,9 @@ const toBeMovedDirty = computed(() => toBeMovedText.value !== savedToBeMoved.val
 async function confirmDiscard(): Promise<boolean> {
   if (!moveplanDirty.value && !toBeMovedDirty.value) return true
   return confirm({
-    title: 'Ungespeicherte Änderungen verwerfen?',
-    text: 'Es gibt ungespeicherte Änderungen in den Textfeldern. Neu laden verwirft sie.',
-    confirmLabel: 'Verwerfen',
+    title: t('confirm.discard.title'),
+    text: t('confirm.discard.textReload'),
+    confirmLabel: t('confirm.discard.label'),
   })
 }
 
