@@ -202,6 +202,13 @@ const en: Messages = {
     removeFailed: 'The path could not be removed: {reason}',
   },
   scraper: {
+    results: {
+      subtitle: 'NFO creation, failures and summaries of all runs.',
+      run: 'Run',
+      line: 'Line',
+      loading: 'Loading results …',
+      empty: 'No results yet.',
+    },
     title: 'Start a new Scraper run',
     subtitle: 'Create missing NFO files for .mkv/.mp4.',
     runtimeHint: 'How much shorter the movie found may be than the recording.',

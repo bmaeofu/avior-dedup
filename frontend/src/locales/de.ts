@@ -203,6 +203,13 @@ const de = {
     removeFailed: 'Der Pfad konnte nicht entfernt werden: {reason}',
   },
   scraper: {
+    results: {
+      subtitle: 'NFO-Erstellung, Fehlschläge und Zusammenfassungen aller Läufe.',
+      run: 'Lauf',
+      line: 'Zeile',
+      loading: 'Ergebnisse werden geladen …',
+      empty: 'Noch keine Ergebnisse.',
+    },
     title: 'Neuen Scraper-Lauf starten',
     subtitle: 'Fehlende NFO-Dateien für .mkv/.mp4 erzeugen.',
     runtimeHint: 'Um so viel darf der gefundene Film kürzer sein als die Aufnahme.',

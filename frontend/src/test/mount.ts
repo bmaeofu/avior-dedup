@@ -11,12 +11,14 @@ interface MountOptions {
   slots?: Record<string, () => unknown>
   /** Address of the component; every other address shows an empty page. */
   path?: string
+  /** Address to open when `path` has parameters. */
+  at?: string
 }
 
 /** Mount a component as a page of a small app, with everything App.vue provides. */
 export async function mountApp(
   component: Component,
-  { props = {}, slots = {}, path = '/test' }: MountOptions = {},
+  { props = {}, slots = {}, path = '/test', at = path }: MountOptions = {},
 ): Promise<{ wrapper: VueWrapper; router: Router }> {
   const router = createRouter({
     history: createMemoryHistory(),
@@ -25,7 +27,7 @@ export async function mountApp(
       { path: '/:rest(.*)*', component: { render: () => null } },
     ],
   })
-  await router.push(path)
+  await router.push(at)
   const wrapper = mount(
     { render: () => h(VApp, null, { default: () => [h(RouterView), h(ConfirmDialog)] }) },
     { attachTo: document.body, global: { plugins: [i18n, vuetify, router] } },
