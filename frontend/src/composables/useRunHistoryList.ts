@@ -1,4 +1,5 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { readJson } from '../lib/api'
 import type { RunHistoryEntry } from '../types'
 
 const POLL_INTERVAL_MS = 5000
@@ -39,6 +40,14 @@ export function useRunHistoryList(module: string) {
     void load(true)
   }
 
+  /** Remove finished runs on the server and from the list; throws on failure. */
+  async function clear() {
+    const res = await fetch(`/api/history?module=${module}`, { method: 'DELETE' })
+    if (!res.ok) await readJson(res)
+    runs.value = runs.value.filter((run) => run.status === 'running')
+    await load(true)
+  }
+
   const hasActiveRun = computed(() => runs.value.some((run) => run.status === 'running'))
 
   function syncPolling() {
@@ -64,5 +73,5 @@ export function useRunHistoryList(module: string) {
     if (timer !== null) window.clearInterval(timer)
   })
 
-  return { runs, loading, error, hasActiveRun, refresh }
+  return { runs, loading, error, hasActiveRun, refresh, clear }
 }

@@ -1,125 +1,24 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
-import { useScraper } from '../composables/useScraper'
-import { confirmStart } from '../lib/confirmRules'
-import { useRunHistoryList } from '../composables/useRunHistoryList'
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+import RunList from '../components/RunList.vue'
 import type { RunHistoryEntry } from '../types'
 
-const router = useRouter()
-const { retry } = useScraper()
-const { runs, loading, error, refresh } = useRunHistoryList('scraper')
-const busyId = ref<number | null>(null)
+const { t } = useI18n()
 
-function param(run: RunHistoryEntry, key: string): string {
-  const value = run.params[key]
-  return typeof value === 'string' ? value : ''
+const text = (run: RunHistoryEntry, key: string) => String(run.params[key] ?? '')
+
+const columns = computed(() => [
+  { key: 'source', title: t('run.source'), value: (run: RunHistoryEntry) => text(run, 'source_dir') },
+  { key: 'output', title: t('run.output'), value: (run: RunHistoryEntry) => text(run, 'output_file') },
+])
+
+function details(run: RunHistoryEntry) {
+  const flags = run.params.flags
+  return [{ label: t('run.flags'), value: Array.isArray(flags) ? flags.join(' ') : '' }]
 }
-
-function flagsOf(run: RunHistoryEntry): string {
-  const value = run.params.flags
-  return Array.isArray(value) ? value.join(' ') : ''
-}
-
-function statusColor(status: string): string {
-  if (status === 'completed') return 'success'
-  if (status === 'failed') return 'error'
-  if (status === 'cancelled') return 'warning'
-  return 'info'
-}
-
-async function repeat(run: RunHistoryEntry) {
-  if (!(await confirmStart('scraper', run.mode, run.params))) return
-  busyId.value = run.id
-  error.value = null
-  try {
-    const jobId = await retry(run.id)
-    router.push(`/scraper/runs/${jobId}`)
-  } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Der Lauf konnte nicht wiederholt werden.'
-  } finally {
-    busyId.value = null
-  }
-}
-
 </script>
 
 <template>
-  <v-card>
-    <v-card-item>
-      <v-card-title class="text-none">Läufe</v-card-title>
-      <v-card-subtitle>Alle Läufe mit Status und Parametern.</v-card-subtitle>
-    </v-card-item>
-    <v-divider />
-
-    <v-card-text>
-      <v-alert v-if="error" type="error" variant="tonal" class="mb-3">{{ error }}</v-alert>
-
-      <div class="d-flex align-center mb-3">
-        <v-btn size="small" variant="tonal" prepend-icon="mdi-refresh" :loading="loading" @click="refresh">
-          Aktualisieren
-        </v-btn>
-      </div>
-
-      <div v-if="!loading && runs.length === 0" class="text-medium-emphasis">
-        Noch keine Läufe.
-      </div>
-
-      <v-table v-else>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Quelle</th>
-            <th>Output</th>
-            <th>Status</th>
-            <th>Erstellt</th>
-            <th>Flags</th>
-            <th>Wiederholen</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="run in runs" :key="run.id">
-            <td>
-              <router-link class="text-decoration-none" :to="`/scraper/runs/${run.id}`">
-                #{{ run.id }}
-              </router-link>
-            </td>
-            <td class="text-truncate" style="max-width: 260px;">{{ param(run, 'source_dir') }}</td>
-            <td class="text-truncate" style="max-width: 220px;">{{ param(run, 'output_file') }}</td>
-            <td>
-              <v-chip :color="statusColor(run.status)" size="small" variant="tonal">{{ run.status }}</v-chip>
-            </td>
-            <td class="text-no-wrap">{{ run.created_at }}</td>
-            <td>
-              <code class="params-cell">{{ flagsOf(run) }}</code>
-            </td>
-            <td>
-              <v-btn
-                size="small"
-                variant="tonal"
-                prepend-icon="mdi-repeat"
-                :loading="busyId === run.id"
-                :disabled="run.status === 'running'"
-                @click="repeat(run)"
-              >
-                Wiederholen
-              </v-btn>
-            </td>
-          </tr>
-        </tbody>
-      </v-table>
-    </v-card-text>
-  </v-card>
+  <RunList module="scraper" :columns="columns" :details="details" :clear-hint="t('run.clear.hintScraper')" />
 </template>
-
-<style scoped>
-.params-cell {
-  display: block;
-  max-width: 420px;
-  white-space: normal;
-  word-break: break-word;
-  font-size: 0.75rem;
-  line-height: 1.35;
-  color: rgba(var(--v-theme-on-surface), 0.8);
-}
-</style>
