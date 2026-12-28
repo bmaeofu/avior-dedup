@@ -1,5 +1,5 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import type { JobRequest, ProgressSnapshot, JobResult } from '../types'
+import type { JobRequest, JobResult, JobStatus, ProgressSnapshot } from '../types'
 
 const STORAGE_KEY = 'avior-dedup-job-id'
 
