@@ -74,3 +74,11 @@ it('adds one line for one new entry in a long list', () => {
   expect(lines).toHaveLength(before.length + 1)
   expect(lines).toContain('  - "neu"')
 })
+
+it('keeps comments when a key appears twice', () => {
+  let rewritten = false
+  const yaml = '# c\nk:\n  Tatort: krimi\n  Tatort: dok\na: 1\n'
+  const data = { k: { Tatort: 'dok' }, a: 1 }
+  expect(applyConfigChanges(yaml, data, { ...data, a: 2 }, () => { rewritten = true })).toBe(yaml.replace('a: 1', 'a: 2'))
+  expect(rewritten).toBe(false)
+})

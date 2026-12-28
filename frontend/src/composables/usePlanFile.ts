@@ -16,9 +16,10 @@ export function usePlanFile(name: 'moveplan' | 'to_be_moved') {
     text.value = stored.data.value ?? ''
   }
   async function load() {
+    const before = text.value
     await stored.load()
-    // a failed reload keeps the edits
-    if (!stored.error.value) discard()
+    // a failed load and what is typed meanwhile keep the edits
+    if (!stored.error.value && text.value === before) discard()
   }
   onMounted(load)
 

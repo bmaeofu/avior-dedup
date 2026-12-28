@@ -315,3 +315,23 @@ it('duplicates page points to a run that is still working', async () => {
   await show(MoveTranscodedDuplicatesView)
   expect(wrapper.find('a[href="/movetranscoded/runs/12"]').exists()).toBe(true)
 })
+
+it.each([[MoveTranscodedView, SCAN], [MoveTranscodedDuplicatesView, /^Merge prüfen$/]])(
+  'links to a run that was started elsewhere after the page was opened', async (view, label) => {
+    const api = mockFetch({ ...DUPLICATES, [POST]: 409 })
+    await show(view)
+    expect(wrapper.find('a[href="/movetranscoded/runs/12"]').exists()).toBe(false)
+    api.answers['GET /api/history?module=move_transcoded'] = { runs: [RUNNING] }
+    await press(label)
+    await flushPromises()
+    expect(wrapper.find('a[href="/movetranscoded/runs/12"]').exists()).toBe(true)
+  })
+
+it('loads a report again on request', async () => {
+  const api = mockFetch({ ...DUPLICATES })
+  await show(MoveTranscodedDuplicatesView)
+  api.answers['GET /api/movetranscoded/merge-report'] = REPORT('neu')
+  await wrapper.findAll('button[aria-label="Bericht neu laden"]')[0].trigger('click')
+  await flushPromises()
+  expect(wrapper.text()).toContain('Kurz neu')
+})

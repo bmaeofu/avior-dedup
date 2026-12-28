@@ -2,27 +2,27 @@
 
 const HEADER = '<source-video>|<destination-dir>'
 
-/** The move of a line, whether it is switched off or not; null for anything else. */
-function moveOf(line: string): string | null {
+/** The recording a line moves, whether it is switched off or not; null for anything else. */
+function sourceOf(line: string): string | null {
   if (!line.includes('|') || line.includes(HEADER)) return null
-  return line.trim().replace(/^[#\s]+/, '')
+  return line.trim().replace(/^[#\s]+/, '').split('|')[0].trim()
 }
 
-/** Append what is missing. A line that was switched off counts as present. */
+/** Append what is missing. A recording that is switched off or has another target counts as present. */
 export function addLines(target: string, source: string): { text: string; added: number; present: number } {
-  const known = new Set(target.split('\n').map(moveOf))
+  const known = new Set(target.split('\n').map(sourceOf))
   const fresh: string[] = []
   let added = 0
   let present = 0
   for (const line of source.split(/\r?\n/)) {
-    const move = moveOf(line)
-    if (move === null) {
+    const recording = sourceOf(line)
+    if (recording === null) {
       // header and comments only start a new file
-      if (!target.trim() && line.trim() && added === 0) fresh.push(line)
-    } else if (known.has(move)) {
+      if (!target.trim() && line.trim() && added === 0 && !fresh.includes(line)) fresh.push(line)
+    } else if (known.has(recording)) {
       present++
     } else {
-      known.add(move)
+      known.add(recording)
       fresh.push(line)
       added++
     }
@@ -43,7 +43,7 @@ export function selectedLines(text: string, start: number, end: number): string 
 }
 
 export function countMoves(text: string): { active: number; disabled: number } {
-  const moves = text.split('\n').filter((line) => moveOf(line) !== null)
+  const moves = text.split('\n').filter((line) => sourceOf(line) !== null)
   const disabled = moves.filter((line) => line.trimStart().startsWith('#')).length
   return { active: moves.length - disabled, disabled }
 }

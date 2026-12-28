@@ -60,7 +60,7 @@ function undo() {
 
 <template>
   <div>
-    <ActiveRunNotice module="move_transcoded" />
+    <ActiveRunNotice module="move_transcoded" :recheck="error" />
     <PageCard :title="t('nav.newRun')" :error="error">
       <section>
         <h3>Scan</h3>

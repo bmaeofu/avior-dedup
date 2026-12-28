@@ -28,7 +28,17 @@ onMounted(load)
 
 <template>
   <div class="mt-4">
-    <h4>{{ t('transcoded.report.title') }}</h4>
+    <div class="d-flex align-center ga-1">
+      <h4>{{ t('transcoded.report.title') }}</h4>
+      <v-btn
+        icon="mdi-refresh"
+        size="x-small"
+        variant="text"
+        :loading="loading"
+        :aria-label="t('transcoded.report.reload')"
+        @click="load"
+      />
+    </div>
     <LoadState :loading="loading" :loaded="false" :error="error" @retry="load" />
     <template v-if="report">
       <p v-if="!report.summary.trim() && !report.report.trim()" class="text-body-2 text-medium-emphasis">
@@ -48,7 +58,6 @@ onMounted(load)
 
 <style scoped>
 h4 {
-  margin-bottom: 4px;
   font-size: 0.875rem;
   font-weight: 500;
   color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));

@@ -17,12 +17,12 @@ export function useRunStart(module: HistoryModule) {
   let left = false
   onUnmounted(() => { left = true })
 
-  async function submit(request: object, mode?: string) {
+  async function submit(request: object, mode?: string, about?: object) {
     if (starting.value) return
     starting.value = true
     error.value = null
     try {
-      const runId = await start(request, mode)
+      const runId = await start(request, mode, about)
       if (runId !== null && !left) await router.push(runPath(module, runId))
     } catch (e) {
       error.value = t('form.startFailed', { reason: e instanceof Error ? e.message : String(e) })

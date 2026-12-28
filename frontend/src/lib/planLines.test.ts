@@ -41,3 +41,12 @@ it('counts moves without header and comments', () => {
   expect(countMoves(`${HEADER}/a|/tv\n#/b|/tv\n# nur Text\n\n  /c|/tv\nohne Ziel\n`)).toEqual({ active: 2, disabled: 1 })
   expect(countMoves('')).toEqual({ active: 0, disabled: 0 })
 })
+
+it('knows a recording by its source, also with a corrected target', () => {
+  expect(addLines('/a.mkv|/tv/richtig\n# /b.mkv|/tv/richtig\n', '/a.mkv|/tv/falsch\n/b.mkv|/tv/falsch\n'))
+    .toEqual({ text: '/a.mkv|/tv/richtig\n# /b.mkv|/tv/richtig\n', added: 0, present: 2 })
+})
+
+it('takes over the header once', () => {
+  expect(addLines('', `${HEADER}\n${HEADER}/a|/tv\n`).text).toBe(`${HEADER}/a|/tv\n`)
+})

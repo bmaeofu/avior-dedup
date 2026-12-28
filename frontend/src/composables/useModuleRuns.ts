@@ -12,9 +12,9 @@ function runNumber(value: unknown): number {
 
 /** Actions on the runs of one module. */
 export function useModuleRuns(module: HistoryModule) {
-  /** Start a run; null when the user declined. */
-  async function start(request: object, mode = 'run'): Promise<number | null> {
-    if (!(await confirmStart(module, mode, request))) return null
+  /** Start a run; null when the user declined. `about` is only shown in the question. */
+  async function start(request: object, mode = 'run', about: object = {}): Promise<number | null> {
+    if (!(await confirmStart(module, mode, { ...request, ...about }))) return null
     const res = await fetch(`${MODULE_PATHS[module].api}/jobs`, { method: 'POST', ...jsonBody(request) })
     const answer = await readJson<{ job_id: string; run_id?: string }>(res)
     // the job id of a CLI run is its run id

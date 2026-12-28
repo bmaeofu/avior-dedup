@@ -178,3 +178,15 @@ it.each(['Hinzufügen', 'Nur diese verwenden'])('%s changes nothing when the cat
   expect(area('to_be_moved').element.value).toBe('/a|/tv\n')
   expect(wrapper.text()).toContain('Die Auswahl enthält keine Aufnahmen.')
 })
+
+it('keeps what is typed while the file is loaded again', async () => {
+  const api = mockFetch({ ...FILES })
+  await show()
+  let finish!: (value: unknown) => void
+  api.answers[`GET ${FILE}to_be_moved`] = () => new Promise((resolve) => { finish = resolve })
+  await press('Neu laden')
+  await area('to_be_moved').setValue('#/a|/tv')
+  finish({ name: 'to_be_moved', content: '/a|/tv\n' })
+  await flushPromises()
+  expect(area('to_be_moved').element.value).toBe('#/a|/tv')
+})

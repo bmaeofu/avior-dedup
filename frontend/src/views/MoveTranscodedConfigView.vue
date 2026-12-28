@@ -9,14 +9,25 @@ import { useConfirm } from '../composables/useConfirm'
 import { useMoveTranscoded } from '../composables/useMoveTranscoded'
 import { useStored } from '../composables/useStored'
 import { useUnsavedChanges } from '../composables/useUnsavedChanges'
+import { ApiError } from '../lib/api'
 import { applyConfigChanges } from '../lib/configYaml'
 import type { MoveTranscodedConfig } from '../types'
 
 const { t } = useI18n()
 const { confirm } = useConfirm()
 const { loadConfig, validateConfig, saveConfig } = useMoveTranscoded()
+/** The server refuses the content of the file. */
+const invalidFile = ref(false)
 const { data, loading, saving, error, saved, loaded, load, save } = useStored<MoveTranscodedConfig>({
-  load: loadConfig,
+  load: async () => {
+    invalidFile.value = false
+    try {
+      return await loadConfig()
+    } catch (e) {
+      invalidFile.value = e instanceof ApiError && e.status === 422
+      throw e
+    }
+  },
   save: ({ yaml }) => saveConfig(yaml),
 })
 
@@ -36,12 +47,13 @@ function resetEdits() {
   text.value = data.value?.yaml ?? ''
   check.value = null
 }
-async function reload() {
+const edits = () => JSON.stringify([form.value, text.value])
+/** Read the file again; a failed load and what is typed meanwhile keep the edits. */
+async function reload(before = edits()) {
   await load()
-  // a failed reload keeps the edits
-  if (!error.value) resetEdits()
+  if (!error.value && edits() === before) resetEdits()
 }
-onMounted(reload)
+onMounted(() => reload())
 
 const askDiscard = (reason: string) => confirm({
   title: t('confirm.discard.title'), text: t(reason), confirmLabel: t('confirm.discard.label'),
@@ -60,15 +72,21 @@ async function onMode(next: 'form' | 'yaml') {
 async function onSave() {
   if (!data.value) return
   check.value = null
+  let losesComments = false
   const yaml = mode.value === 'form'
-    ? applyConfigChanges(data.value.yaml, data.value.data, form.value)
+    ? applyConfigChanges(data.value.yaml, data.value.data, form.value, () => { losesComments = true })
     : text.value
+  if (losesComments && data.value.yaml.includes('#') && !(await confirm({
+    title: t('transcoded.settings.commentsTitle'),
+    text: t('transcoded.settings.commentsText'),
+    confirmLabel: t('common.save'),
+  }))) return
+  const sent = edits()
   await save({ data: data.value.data, yaml })
   if (error.value) return
   // the server reads the file again: form and text must show the same content
-  await load()
+  await reload(sent)
   if (error.value) loaded.value = false
-  else resetEdits()
 }
 
 const checking = ref(false)
@@ -109,8 +127,8 @@ async function onCheck() {
       </v-btn>
     </template>
 
-    <LoadState :loading="loading" :loaded="loaded" :error="error" @retry="reload" />
-    <p v-if="error && !loaded" class="text-body-2">{{ t('transcoded.settings.brokenHint') }}</p>
+    <LoadState :loading="loading" :loaded="loaded" :error="error" @retry="reload()" />
+    <p v-if="invalidFile && !loaded" class="text-body-2">{{ t('transcoded.settings.brokenHint') }}</p>
 
     <template v-if="loaded">
       <MoveTranscodedConfigEditor v-if="mode === 'form'" v-model="form" @invalid="invalid = $event" />

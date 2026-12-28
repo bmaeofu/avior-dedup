@@ -173,3 +173,52 @@ it('checks and saves YAML and shows the reason of the server', async () => {
   await press('Speichern')
   expect(sentYaml(api)).toBe('a: 1')
 })
+
+it('keeps what is typed while a save is on its way', async () => {
+  let finish!: (value: unknown) => void
+  const api = mockFetch({ ...API, [`PUT ${CONFIG}`]: () => new Promise((resolve) => { finish = resolve }) })
+  await show()
+  await field('media_root').setValue('/neu')
+  await press('Speichern')
+  await field('log_file').setValue('/spaeter')
+  api.answers[`GET ${CONFIG}`] = answer({ ...DATA, media_root: '/neu' })
+  finish({ status: 'saved' })
+  await flushPromises()
+  expect(field('log_file').element.value).toBe('/spaeter')
+  expect(button('Speichern').attributes('disabled')).toBeUndefined()
+  api.answers[`PUT ${CONFIG}`] = { status: 'saved' }
+  await press('Speichern')
+  expect(parse((api.sent('PUT')[1].body as { yaml: string }).yaml)).toEqual({ ...DATA, media_root: '/neu', log_file: '/spaeter' })
+})
+
+it('discards a number the file does not have', async () => {
+  const { pool_min_occurrences: _, ...without } = DATA
+  mockFetch({ ...API, [`GET ${CONFIG}`]: answer(without) })
+  await show()
+  await field('Mindestzahl im Pool').setValue('9')
+  await press('Verwerfen')
+  expect(field('Mindestzahl im Pool').element.value).toBe('')
+})
+
+it('asks before a save that cannot keep the comments', async () => {
+  const api = mockFetch({ ...API, [`GET ${CONFIG}`]: { data: DATA, yaml: `# Kommentar\n${stringify(DATA)}`.replace('- tatort', '- &x tatort').replace('- crime', '- *x') } })
+  await show()
+  await field('media_root').setValue('/neu')
+  await press('Speichern')
+  expect(current.value?.title).toBe('Ohne Kommentare speichern?')
+  settle(false)
+  await flushPromises()
+  expect(api.sent('PUT')).toEqual([])
+  expect(field('media_root').element.value).toBe('/neu')
+  await press('Speichern')
+  settle(true)
+  await flushPromises()
+  expect(parse(sentYaml(api))).toEqual({ ...DATA, media_root: '/neu' })
+})
+
+it('speaks of an invalid file only when the server says so', async () => {
+  mockFetch({ ...API, [`GET ${CONFIG}`]: 502 })
+  await show()
+  expect(wrapper.text()).toContain('HTTP 502')
+  expect(wrapper.text()).not.toContain('Eine ungültige Datei')
+})

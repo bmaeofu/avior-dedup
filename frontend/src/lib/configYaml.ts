@@ -7,7 +7,7 @@ const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 
 // The server reads YAML 1.1, where a bare `no` or `12:30` is not a text.
 const QUOTED = { lineWidth: 0, defaultStringType: 'QUOTE_DOUBLE' } as const
-const read = (yaml: string): Config => parse(yaml, { version: '1.1' })
+const read = (yaml: string): Config => parse(yaml, { version: '1.1', uniqueKeys: false })
 
 /** Write keys and lists in the notation (`[a, b]` or one per line) the file used before. */
 function copyStyle(from: unknown, to: unknown) {
@@ -33,15 +33,19 @@ function copyStyle(from: unknown, to: unknown) {
 /**
  * Bring edited settings into the existing file: only top-level keys whose
  * value changed are replaced, everything else, comments included, stays as it
- * is. Keys missing in `after` are removed.
+ * is. Keys missing in `after` are removed. Where that is not possible the file
+ * is written anew without its comments, and `onRewrite` is called.
  */
-export function applyConfigChanges(yaml: string, before: Config, after: Config): string {
+export function applyConfigChanges(yaml: string, before: Config, after: Config, onRewrite?: () => void): string {
   const keys = [...new Set([...Object.keys(before), ...Object.keys(after)])]
   const changed = keys.filter((key) => !same(before[key], after[key]))
   if (changed.length === 0) return yaml
-  const plain = () => stringify(after, QUOTED)
+  const plain = () => {
+    onRewrite?.()
+    return stringify(after, QUOTED)
+  }
 
-  const doc = parseDocument(yaml)
+  const doc = parseDocument(yaml, { uniqueKeys: false })
   let anchors = false
   visit(doc, { Alias: () => { anchors = true } })
   // a replaced anchor would change every place that refers to it

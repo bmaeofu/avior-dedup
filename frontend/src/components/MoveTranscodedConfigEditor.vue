@@ -54,7 +54,9 @@ function setKnownSeries(lines: string[]) {
 // kept as text: an emptied field has no number
 const occurrences = ref('')
 watch(() => form.value.pool_min_occurrences, (value) => {
-  if (value !== undefined && Number(occurrences.value || NaN) !== value) occurrences.value = String(value)
+  if (value === undefined) occurrences.value = ''
+  // null stands for an entry that is no number; its text stays
+  else if (value !== null && Number(occurrences.value || NaN) !== value) occurrences.value = String(value)
 }, { immediate: true })
 const occurrencesError = computed(() =>
   ('pool_min_occurrences' in form.value && !/^\d+$/.test(occurrences.value.trim()) ? t('form.countRequired') : ''))

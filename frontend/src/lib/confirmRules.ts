@@ -115,6 +115,7 @@ export async function confirmStart(
   const details = [
     // the dialog title already names the action in the other modules
     { label: t('confirm.action'), value: module === 'move_transcoded' ? transcodedKind(mode) : '' },
+    { label: t('transcoded.audit.approvals'), value: typeof values.approvals === 'number' ? String(values.approvals) : '' },
     { label: t('confirm.source'), value: text('source', 'source_dir') },
     { label: t('confirm.target'), value: mode === 'delete' ? '' : text('target', 'dest') },
     // the server filters merge runs only; older collapse runs may still store it

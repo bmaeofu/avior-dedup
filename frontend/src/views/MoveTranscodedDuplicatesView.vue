@@ -25,7 +25,7 @@ function collapse(kind: 'collapse_check' | 'collapse_apply') {
 
 <template>
   <div>
-    <ActiveRunNotice module="move_transcoded" />
+    <ActiveRunNotice module="move_transcoded" :recheck="error" />
     <PageCard :title="t('nav.duplicates')" :subtitle="t('transcoded.duplicates.subtitle')" :error="error">
       <v-alert type="info" variant="tonal" class="mb-6">{{ t('transcoded.duplicates.caseSensitive') }}</v-alert>
 

@@ -241,3 +241,30 @@ it('takes over approvals saved elsewhere when nothing was changed here', async (
   expect(box('d').element.checked).toBe(true)
   expect(locked(MOVE)).toBe(false)
 })
+
+it('does not move approvals that were saved elsewhere since the page was loaded', async () => {
+  const api = mockFetch({ ...AUDIT })
+  await show()
+  api.answers[`GET ${API}reclassify-report`] = report(['a', 'b', 'c'])
+  await press(MOVE)
+  expect(current.value).toBeNull()
+  expect(api.sent('POST')).toEqual([])
+  expect(wrapper.text()).toContain('Die Freigaben wurden inzwischen geändert.')
+  expect(buttons(MOVE)[0].text()).toBe('Moves ausführen (3)')
+  // now the page shows what would be moved
+  await press(MOVE)
+  expect(current.value?.details).toContainEqual({ label: 'Freigaben', value: '3' })
+  settle(true)
+  await flushPromises()
+  expect(api.sent('POST')[0].body).toEqual({ kind: 'reclassify_apply' })
+})
+
+it('does not start moves when a newer report has appeared', async () => {
+  const api = mockFetch({ ...AUDIT })
+  await show()
+  api.answers[`GET ${API}reclassify-report`] = report(['a', 'c'], { stale: true })
+  await press(MOVE)
+  expect(api.sent('POST')).toEqual([])
+  expect(locked(MOVE)).toBe(true)
+  expect(wrapper.text()).toContain('Der Bericht ist neuer als die gespeicherten Freigaben.')
+})

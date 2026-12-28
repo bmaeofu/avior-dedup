@@ -105,6 +105,19 @@ const locked = computed(() => {
   return savedCount.value === 0 ? t('transcoded.audit.locked.nothing') : ''
 })
 
+/** Approvals may have been saved elsewhere since; only what is shown here may start. */
+async function move() {
+  message.value = null
+  const shown = [...saved.value].sort().join()
+  await loadReport()
+  if (locked.value) return
+  if ([...saved.value].sort().join() !== shown) {
+    message.value = t('transcoded.audit.changed')
+    return
+  }
+  await submit({ kind: 'reclassify_apply' }, 'reclassify_apply', { approvals: savedCount.value })
+}
+
 // --- filter and sections ---
 
 const search = ref('')
@@ -170,7 +183,7 @@ const busy = computed(() => starting.value || saving.value)
 
 <template>
   <div>
-    <ActiveRunNotice module="move_transcoded" />
+    <ActiveRunNotice module="move_transcoded" :recheck="startError" />
     <PageCard :title="t('nav.audit')" :subtitle="t('transcoded.audit.subtitle')" :error="startError ?? saveError" :message="message">
       <template #actions>
         <v-btn size="small" variant="tonal" prepend-icon="mdi-refresh" :loading="loading" @click="reload">
@@ -208,8 +221,8 @@ const busy = computed(() => starting.value || saving.value)
           <v-btn
             color="warning"
             prepend-icon="mdi-folder-move"
-            :disabled="busy || !!locked"
-            @click="submit({ kind: 'reclassify_apply' }, 'reclassify_apply')"
+            :disabled="busy || loading || !!locked"
+            @click="move"
           >
             {{ t('transcoded.audit.move', { n: savedCount }) }}
           </v-btn>
@@ -265,10 +278,11 @@ const busy = computed(() => starting.value || saving.value)
       <h3>{{ t('transcoded.audit.after') }}</h3>
       <v-alert v-if="filesError" type="error" variant="tonal" class="mb-3">{{ filesError }}</v-alert>
       <p class="text-body-2">{{ t(canUndo ? 'transcoded.audit.undoText' : 'transcoded.audit.undoNone') }}</p>
+      <p v-for="file in undoFiles" :key="file" class="text-body-2 text-medium-emphasis path">{{ file }}</p>
       <v-btn
         color="warning"
         prepend-icon="mdi-undo"
-        class="mb-6"
+        class="mt-2 mb-6"
         :disabled="busy || !canUndo"
         @click="submit({ kind: 'reclassify_undo' }, 'reclassify_undo')"
       >
@@ -316,6 +330,10 @@ h3 {
   margin-bottom: 8px;
   font-size: 1rem;
   font-weight: 500;
+}
+.path {
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
 }
 .error-log {
   max-height: 320px;
