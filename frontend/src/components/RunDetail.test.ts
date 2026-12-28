@@ -126,3 +126,56 @@ it('reports a cancel request that failed', async () => {
   expect(wrapper.text()).toContain('Der Abbruch hat nicht geklappt')
   expect(wrapper.text()).toContain('Läuft')
 })
+
+it('keeps the visible output while a reconnect replays it', async () => {
+  vi.useFakeTimers()
+  mockFetch({ [RUN(4)]: { run: run(4, 'running'), lines: ['a', 'b', 'c'] } })
+  await show(4)
+  sockets[0].drop()
+  await vi.advanceTimersByTimeAsync(1000)
+  sockets[1].open()
+  const text = () => wrapper.find('pre').text()
+  for (const line of ['a', 'b']) {
+    sockets[1].send({ type: 'log', line })
+    await nextTick()
+    expect(text()).toBe('a\nb\nc')
+  }
+  sockets[1].send({ type: 'log', line: 'c' })
+  sockets[1].send({ type: 'log', line: 'd' })
+  await nextTick()
+  expect(text()).toBe('a\nb\nc\nd')
+})
+
+it('does not carry a pending cancel over to another run', async () => {
+  let answer!: (status: number) => void
+  const api = mockFetch({
+    [RUN(4)]: { run: run(4, 'running'), lines: [] },
+    [RUN(5)]: { run: run(5, 'running'), lines: [] },
+    'DELETE /api/scraper/runs/4': () => new Promise((resolve) => { answer = resolve }),
+    'DELETE /api/scraper/runs/5': 204,
+  })
+  await show(4)
+  await button('Abbrechen')!.trigger('click')
+  props.runId = 5
+  await flushPromises()
+  answer(500)
+  await flushPromises()
+  expect(wrapper.text()).not.toContain('Der Abbruch hat nicht geklappt')
+  await button('Abbrechen')!.trigger('click')
+  expect(api.sent('DELETE').at(-1)!.url).toBe('/api/scraper/runs/5')
+})
+
+it('does not pull the user back after the page was left', async () => {
+  let answer!: (body: unknown) => void
+  mockFetch({
+    [RUN(4)]: { run: run(4, 'completed'), lines: [] },
+    'POST /api/history/4/rerun': () => new Promise((resolve) => { answer = resolve }),
+  })
+  const router = await show(4)
+  await button('Wiederholen')!.trigger('click')
+  await router.push('/other')
+  answer({ job_id: '5', run_id: '5' })
+  await flushPromises()
+  await new Promise((resolve) => setTimeout(resolve, 20))
+  expect(router.currentRoute.value.path).toBe('/other')
+})

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, toRef, watch } from 'vue'
+import { computed, onUnmounted, ref, toRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useFormat } from '../composables/useFormat'
@@ -27,27 +27,37 @@ const busy = ref(false)
 const actionError = ref<string | null>(null)
 const isRunning = computed(() => run.value?.status === 'running')
 
-watch(() => props.runId, () => { actionError.value = null })
+// counts up when another run is shown or the page is left: late answers to an
+// action belong to the run it was started on
+let view = 0
+onUnmounted(() => { view++ })
+watch(() => props.runId, () => {
+  view++
+  busy.value = false
+  actionError.value = null
+})
 
-async function act(action: () => Promise<void>, failure: string) {
+async function act(action: (isCurrent: () => boolean) => Promise<void>, failure: string) {
   if (busy.value) return
+  const started = view
+  const isCurrent = () => view === started
   busy.value = true
   actionError.value = null
   try {
-    await action()
+    await action(isCurrent)
   } catch (e) {
-    actionError.value = t(failure, { reason: e instanceof Error ? e.message : String(e) })
+    if (isCurrent()) actionError.value = t(failure, { reason: e instanceof Error ? e.message : String(e) })
   } finally {
-    busy.value = false
+    if (isCurrent()) busy.value = false
   }
 }
 
 const onCancel = () => act(() => cancel(props.runId), 'run.cancelFailed')
 
-const onRepeat = () => act(async () => {
+const onRepeat = () => act(async (isCurrent) => {
   if (!run.value) return
   const runId = await repeat(run.value)
-  if (runId !== null) await router.push(runPath(props.module, runId))
+  if (runId !== null && isCurrent()) await router.push(runPath(props.module, runId))
 }, 'run.repeatFailed')
 </script>
 

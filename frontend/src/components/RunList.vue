@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useDisplay } from 'vuetify'
@@ -39,6 +39,10 @@ const actionError = ref<string | null>(null)
 const hasFinishedRuns = computed(() => runs.value.some((run) => run.status !== 'running'))
 const reasonOf = (e: unknown) => (e instanceof Error ? e.message : String(e))
 
+// a repeat that is answered after the list was left must not navigate
+let left = false
+onUnmounted(() => { left = true })
+
 function toggle(id: number) {
   expanded.value = expanded.value.includes(id)
     ? expanded.value.filter((entry) => entry !== id)
@@ -55,7 +59,7 @@ async function onRepeat(run: RunHistoryEntry, mode?: string) {
   actionError.value = null
   try {
     const runId = await repeat(run, mode)
-    if (runId !== null) await router.push(runPath(props.module, runId))
+    if (runId !== null && !left) await router.push(runPath(props.module, runId))
   } catch (e) {
     actionError.value = t('run.repeatFailed', { reason: reasonOf(e) })
   } finally {

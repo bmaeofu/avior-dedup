@@ -37,6 +37,9 @@ export function useRunDetailStream(
     const current = ++generation
     let timer: number | undefined
     let closeStream: (() => void) | undefined
+    // a (re)connected stream repeats the log from its start; the lines shown
+    // so far stay in place until the repetition has caught up with them
+    let replay: string[] | null = null
     onCleanup(() => {
       generation++
       window.clearTimeout(timer)
@@ -84,7 +87,16 @@ export function useRunDetailStream(
       closeStream = streamRun(
         id,
         (line) => {
-          if (current === generation) lines.value.push(line)
+          if (current !== generation) return
+          if (!replay) {
+            lines.value.push(line)
+            return
+          }
+          replay.push(line)
+          if (replay.length >= lines.value.length) {
+            lines.value = replay
+            replay = null
+          }
         },
         (state, message) => {
           if (current !== generation || !run.value) return
@@ -95,7 +107,7 @@ export function useRunDetailStream(
         () => {
           if (current !== generation) return
           reconnecting.value = false
-          lines.value = []
+          replay = lines.value.length > 0 ? [] : null
         },
         scheduleRecovery,
       )

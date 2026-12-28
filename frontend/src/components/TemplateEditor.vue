@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, onMounted, watch } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 import { useConfig } from '../composables/useConfig'
 import { useUnsavedChanges } from '../composables/useUnsavedChanges'
 import ListEditor from './ListEditor.vue'
@@ -15,19 +15,22 @@ const { data, loading, saving, error, saved, loaded, load, save } = useConfig('s
 const templates = ref<Template[]>([])
 const expandedPanels = ref<number[]>([])
 
-onMounted(() => { load() })
+onMounted(async () => {
+  await load()
+  resetEdits()
+})
+
+// an empty file is read as null
+const stored = computed(() => (data.value ?? []) as Template[])
 
 const dirty = computed(() =>
-  loaded.value && JSON.stringify(templates.value) !== JSON.stringify(data.value))
+  loaded.value && JSON.stringify(templates.value) !== JSON.stringify(stored.value))
 useUnsavedChanges(dirty)
 
 /** (Re)start editing from the stored templates. */
 function resetEdits() {
-  if (data.value !== null) templates.value = JSON.parse(JSON.stringify(data.value))
+  templates.value = JSON.parse(JSON.stringify(stored.value))
 }
-
-// sync: `dirty` must never compare new data with the previous working copy
-watch(data, resetEdits, { flush: 'sync' })
 
 function addTemplate() {
   templates.value.push({
@@ -139,7 +142,7 @@ function handleSave() {
       @save="handleSave"
       @discard="resetEdits"
     >
-      <v-btn variant="tonal" prepend-icon="mdi-plus" @click="addTemplate">Add Template</v-btn>
+      <v-btn variant="tonal" prepend-icon="mdi-plus" :disabled="!loaded" @click="addTemplate">Add Template</v-btn>
     </SaveBar>
   </div>
 </template>

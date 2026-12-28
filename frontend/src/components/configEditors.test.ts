@@ -24,10 +24,54 @@ it('cannot overwrite the templates after a failed load', async () => {
   const api = mockFetch({ [GET]: 500, [PUT]: 204 })
   ;({ wrapper } = await mountApp(TemplateEditor))
   expect(disabled('Speichern')).toBe(true)
-  await button('Add Template').trigger('click')
-  expect(disabled('Speichern')).toBe(true)
+  // an entry that could never be saved must not be started either
+  expect(disabled('Add Template')).toBe(true)
   await button('Speichern').trigger('click')
   expect(api.sent('PUT')).toEqual([])
+})
+
+it('keeps template edits made while a save is on its way', async () => {
+  let finish!: (status: number) => void
+  const api = mockFetch({ [GET]: TEMPLATES, [PUT]: () => new Promise((resolve) => { finish = resolve }) })
+  ;({ wrapper } = await mountApp(TemplateEditor))
+  await button('Add Template').trigger('click')
+  await button('Speichern').trigger('click')
+  await button('Add Template').trigger('click')
+  finish(204)
+  await flushPromises()
+  expect((api.sent('PUT')[0].body as { content: unknown[] }).content).toHaveLength(2)
+  expect(wrapper.text().match(/New template/g)).toHaveLength(2)
+  expect(disabled('Speichern')).toBe(false)
+  expect(wrapper.text()).not.toContain('Gespeichert')
+})
+
+it('keeps list entries added while a save is on its way', async () => {
+  let finish!: (status: number) => void
+  mockFetch({
+    'GET /api/config/ignored_dirs': ['a'],
+    'PUT /api/config/ignored_dirs': () => new Promise((resolve) => { finish = resolve }),
+  })
+  ;({ wrapper } = await mountApp(ConfigEditor, { props: { configName: 'ignored_dirs' } }))
+  const add = async (text: string) => {
+    await wrapper.find('input').setValue(text)
+    await wrapper.find('input').trigger('keydown', { key: 'Enter' })
+  }
+  await add('erster')
+  await button('Speichern').trigger('click')
+  await add('zweiter')
+  finish(204)
+  await flushPromises()
+  expect(wrapper.text()).toContain('zweiter')
+  expect(disabled('Speichern')).toBe(false)
+})
+
+it('treats an empty template file as an empty, unchanged list', async () => {
+  mockFetch({ [GET]: () => null })
+  ;({ wrapper } = await mountApp(TemplateEditor))
+  expect(disabled('Verwerfen')).toBe(true)
+  await button('Add Template').trigger('click')
+  await button('Verwerfen').trigger('click')
+  expect(wrapper.text()).not.toContain('New template')
 })
 
 it('saves edits once and is clean afterwards', async () => {

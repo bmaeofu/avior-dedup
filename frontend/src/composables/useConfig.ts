@@ -30,15 +30,17 @@ export function useConfig(name: string) {
     saving.value = true
     error.value = null
     saved.value = false
+    // the editor may change its working copy while the request is on its way
+    const snapshot = JSON.parse(JSON.stringify(content))
     try {
       const res = await fetch(`/api/config/${name}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content }),
+        body: JSON.stringify({ content: snapshot }),
       })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       // data always mirrors the stored content, so edits compare against it
-      data.value = JSON.parse(JSON.stringify(content))
+      data.value = snapshot
       saved.value = true
       setTimeout(() => { saved.value = false }, 3000)
     } catch (e: unknown) {

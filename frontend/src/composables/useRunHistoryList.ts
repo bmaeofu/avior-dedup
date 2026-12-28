@@ -16,6 +16,8 @@ export function useRunHistoryList(module: string) {
   const error = ref<string | null>(null)
   let timer: number | null = null
   let loadInFlight = false
+  // answers requested before the history was cleared are outdated
+  let epoch = 0
 
   async function load(manual = false) {
     // a slow response must not pile up overlapping loads
@@ -23,16 +25,20 @@ export function useRunHistoryList(module: string) {
     loadInFlight = true
     if (manual) loading.value = true
     error.value = null
+    const current = epoch
     try {
       const res = await fetch(`/api/history?module=${module}`)
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       const data: { runs: RunHistoryEntry[] } = await res.json()
-      runs.value = data.runs
+      if (current === epoch) runs.value = data.runs
     } catch (e) {
+      if (current !== epoch) return
       error.value = e instanceof Error ? e.message : 'Läufe konnten nicht geladen werden.'
     } finally {
-      loadInFlight = false
-      loading.value = false
+      if (current === epoch) {
+        loadInFlight = false
+        loading.value = false
+      }
     }
   }
 
@@ -44,6 +50,8 @@ export function useRunHistoryList(module: string) {
   async function clear() {
     const res = await fetch(`/api/history?module=${module}`, { method: 'DELETE' })
     if (!res.ok) await readJson(res)
+    epoch++
+    loadInFlight = false
     runs.value = runs.value.filter((run) => run.status === 'running')
     await load(true)
   }

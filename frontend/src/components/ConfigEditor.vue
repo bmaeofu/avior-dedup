@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref, computed, watch } from 'vue'
+import { onMounted, ref, computed } from 'vue'
 import { useConfig } from '../composables/useConfig'
 import { useUnsavedChanges } from '../composables/useUnsavedChanges'
 import ListEditor from './ListEditor.vue'
@@ -24,8 +24,9 @@ const localData = ref<any>(null)
 // but numbers and booleans must round-trip as numbers and booleans
 const originalTypes = ref<Record<string, string>>({})
 
-onMounted(() => {
-  load()
+onMounted(async () => {
+  await load()
+  resetEdits()
 })
 
 const dirty = computed(() =>
@@ -46,9 +47,6 @@ function resetEdits() {
     originalTypes.value = types
   }
 }
-
-// sync: `dirty` must never compare new data with the previous working copy
-watch(data, resetEdits, { flush: 'sync' })
 
 const isDict = computed(() =>
   localData.value !== null && typeof localData.value === 'object' && !Array.isArray(localData.value)

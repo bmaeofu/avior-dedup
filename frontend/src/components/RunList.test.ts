@@ -153,3 +153,34 @@ it('keeps the list when a refresh fails', async () => {
   expect(wrapper.text()).toContain('Die Läufe konnten nicht geladen werden: HTTP 500')
   expect(wrapper.text()).toContain('/media/a')
 })
+
+it('does not pull the user back after the list was left', async () => {
+  let answer!: (body: unknown) => void
+  mockFetch({
+    ...list([run()]),
+    'POST /api/history/4/rerun': () => new Promise((resolve) => { answer = resolve }),
+  })
+  await show()
+  await click('Lauf 4 wiederholen')
+  await router.push('/other')
+  answer({ job_id: '9', run_id: '9' })
+  await flushPromises()
+  await new Promise((resolve) => setTimeout(resolve, 20))
+  expect(router.currentRoute.value.path).toBe('/other')
+})
+
+it('ignores a refresh that was answered before the history was cleared', async () => {
+  let answer!: (body: unknown) => void
+  const api = mockFetch({ ...list([run()]), 'DELETE /api/history?module=scraper': { deleted: 1 } })
+  await show()
+  api.answers['GET /api/history?module=scraper'] = () => new Promise((resolve) => { answer = resolve })
+  await click('Aktualisieren')
+  const oldAnswer = answer
+  await click('Verlauf löschen')
+  Object.assign(api.answers, list([]))
+  settle(true)
+  await flushPromises()
+  oldAnswer({ runs: [run()] })
+  await flushPromises()
+  expect(wrapper.text()).toContain('Noch keine Läufe.')
+})
