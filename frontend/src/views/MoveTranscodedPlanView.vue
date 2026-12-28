@@ -1,213 +1,235 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
+import LoadState from '../components/LoadState.vue'
+import PageCard from '../components/PageCard.vue'
+import SaveBar from '../components/SaveBar.vue'
 import { useConfirm } from '../composables/useConfirm'
 import { useMoveTranscoded } from '../composables/useMoveTranscoded'
-import type { MoveTranscodedPlan } from '../types'
+import { usePlanFile } from '../composables/usePlanFile'
+import { useUnsavedChanges } from '../composables/useUnsavedChanges'
+import { addLines, countMoves, selectedLines } from '../lib/planLines'
 
-const { loadPlan, loadPlanFile, savePlanFile } = useMoveTranscoded()
-const { confirm } = useConfirm()
 const { t } = useI18n()
+const { confirm } = useConfirm()
+const { loadPlanFile } = useMoveTranscoded()
 
-const PLAN_GROUPS = [
-  'moveplan_serie',
-  'moveplan_dok',
-  'moveplan_krimi',
-  'moveplan_musikvideos',
-  'moveplan_unterhaltung',
-  'moveplan_org_krimi',
-  'moveplan_org_serie',
-]
+const {
+  text: applyText, dirty: applyDirty, loading: applyLoading, loaded: applyLoaded, error: applyError,
+  saving: applySaving, saved: applySaved, load: loadApply, save: saveApply, discard: discardApply,
+} = usePlanFile('to_be_moved')
+const {
+  text: scanText, dirty: scanDirty, loading: scanLoading, loaded: scanLoaded, error: scanError,
+  saving: scanSaving, saved: scanSaved, load: loadScan, save: saveScan, discard: discardScan,
+} = usePlanFile('moveplan')
+const dirty = computed(() => applyDirty.value || scanDirty.value)
+useUnsavedChanges(dirty)
 
-const plan = ref<MoveTranscodedPlan>({ entries: [], transfer: 0, organize: 0 })
-const moveplanText = ref('')
-const toBeMovedText = ref('')
-const selectedPlanGroups = ref<string[]>([])
-const sourceEditor = ref<{ $el?: HTMLElement } | null>(null)
-const error = ref<string | null>(null)
-const message = ref<string | null>(null)
-const loading = ref(true)
+const CATEGORIES = ['serie', 'dok', 'krimi', 'musikvideos', 'unterhaltung',
+  'org_serie', 'org_dok', 'org_krimi', 'org_unterhaltung']
+const categories = computed(() => CATEGORIES.map((key) => ({
+  value: `moveplan_${key}`, title: `${t(`transcoded.plan.category.${key}`)} (moveplan_${key})`,
+})))
+const chosen = ref<string[]>([])
+
+const noPlan = computed(() =>
+  applyLoaded.value && scanLoaded.value && !applyText.value.trim() && !scanText.value.trim())
+const counts = computed(() => countMoves(applyText.value))
+
 const busy = ref(false)
+const message = ref<string | null>(null)
+const error = ref<string | null>(null)
 
-const transferCount = computed(() => plan.value.transfer || 0)
-const organizeCount = computed(() => plan.value.organize || 0)
-
-// snapshots of the last loaded/saved texts — unsaved edits must not be
-// silently discarded by a reload
-const savedMoveplan = ref('')
-const savedToBeMoved = ref('')
-const moveplanDirty = computed(() => moveplanText.value !== savedMoveplan.value)
-const toBeMovedDirty = computed(() => toBeMovedText.value !== savedToBeMoved.value)
-
-async function confirmDiscard(): Promise<boolean> {
-  if (!moveplanDirty.value && !toBeMovedDirty.value) return true
-  return confirm({
+async function reload() {
+  if (dirty.value && !(await confirm({
     title: t('confirm.discard.title'),
     text: t('confirm.discard.textReload'),
     confirmLabel: t('confirm.discard.label'),
-  })
+  }))) return
+  message.value = null
+  await Promise.all([loadApply(), loadScan()])
 }
 
-async function loadPlanTexts() {
-  moveplanText.value = await loadPlanFile('moveplan')
-  toBeMovedText.value = await loadPlanFile('to_be_moved')
-  savedMoveplan.value = moveplanText.value
-  savedToBeMoved.value = toBeMovedText.value
+function add(source: string) {
+  const result = addLines(applyText.value, source)
+  applyText.value = result.text
+  report(result)
 }
 
-async function reloadTexts() {
-  if (!(await confirmDiscard())) return
-  try {
-    await loadPlanTexts()
-  } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Der Plan konnte nicht geladen werden.'
-  }
+async function replace(source: string) {
+  if (applyText.value.trim() && !(await confirm({
+    title: t('transcoded.plan.replaceTitle'),
+    text: t('transcoded.plan.replaceText'),
+    confirmLabel: t('transcoded.plan.replaceLabel'),
+  }))) return
+  const result = addLines('', source)
+  applyText.value = result.text
+  report(result)
 }
 
-async function refresh() {
-  if (!(await confirmDiscard())) return
-  error.value = null
-  try {
-    plan.value = await loadPlan()
-    await loadPlanTexts()
-  } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Der Plan konnte nicht geladen werden.'
-  } finally {
-    loading.value = false
-  }
+function report({ added, present }: { added: number; present: number }) {
+  message.value = [
+    t('transcoded.plan.added', added),
+    present > 0 ? t('transcoded.plan.present', { n: present }) : '',
+  ].filter(Boolean).join(', ') + '.' + (applyDirty.value ? ` ${t('transcoded.plan.notSaved')}` : '')
 }
 
-async function persistText(name: 'moveplan' | 'to_be_moved', content: string) {
-  const lines = await savePlanFile(name, content)
-  message.value = `${name}.txt gespeichert (${lines} Zeilen)`
-  await loadPlanTexts()
-}
-
-async function saveText(name: 'moveplan' | 'to_be_moved') {
-  if (busy.value) return
+async function useCategories(action: (source: string) => void | Promise<void>) {
   busy.value = true
+  message.value = null
   error.value = null
   try {
-    const content = name === 'moveplan' ? moveplanText.value : toBeMovedText.value
-    await persistText(name, content)
+    // read all of them first, so that a failure changes nothing
+    const contents = await Promise.all(chosen.value.map(loadPlanFile))
+    await action(contents.join('\n'))
   } catch (e) {
-    message.value = null
-    error.value = e instanceof Error ? e.message : 'Die Datei konnte nicht gespeichert werden.'
+    error.value = t('common.loadFailed', { reason: e instanceof Error ? e.message : String(e) })
   } finally {
     busy.value = false
   }
 }
 
-async function copyWholePlan() {
-  if (busy.value) return
-  toBeMovedText.value = moveplanText.value
-  await saveText('to_be_moved')
+const scanEditor = useTemplateRef<{ $el: HTMLElement }>('scanEditor')
+function addMarked() {
+  const area = scanEditor.value?.$el.querySelector<HTMLTextAreaElement>('textarea[aria-label]')
+  const lines = area ? selectedLines(scanText.value, area.selectionStart, area.selectionEnd) : ''
+  if (lines) add(lines)
+  else message.value = t('transcoded.plan.nothingMarked')
 }
-
-async function copySelectedPlanLines() {
-  if (busy.value) return
-  const textarea = sourceEditor.value?.$el?.querySelector('textarea') as HTMLTextAreaElement | undefined
-  if (!textarea) return
-  const start = textarea.selectionStart
-  const end = textarea.selectionEnd
-  if (start === end) {
-    message.value = 'Bitte Zeilen im moveplan markieren'
-    return
-  }
-  const lines = moveplanText.value.split('\n')
-  const startLine = moveplanText.value.slice(0, start).split('\n').length - 1
-  const endLine = Math.max(startLine, moveplanText.value.slice(0, end).split('\n').length - 1)
-  // the end position sits ON the last selected line — include it
-  const selected = lines.slice(startLine, endLine + 1).join('\n').trimEnd()
-  if (!selected) return
-  toBeMovedText.value = (toBeMovedText.value.trimEnd() + '\n' + selected).trimStart()
-  await saveText('to_be_moved')
-  message.value = 'Markierte Zeilen wurden nach to_be_moved übernommen'
-}
-
-async function copySelectedPlanGroups() {
-  if (busy.value) return
-  if (!selectedPlanGroups.value.length) {
-    message.value = 'Bitte mindestens eine Kategorie auswählen'
-    return
-  }
-  busy.value = true
-  try {
-    for (const name of selectedPlanGroups.value) {
-      const content = (await loadPlanFile(name)).trimEnd()
-      if (!content) continue
-      toBeMovedText.value = (toBeMovedText.value.trimEnd() + '\n' + content).trimStart()
-    }
-    await persistText('to_be_moved', toBeMovedText.value)
-    message.value = `Übernommen: ${selectedPlanGroups.value.join(', ')}`
-    selectedPlanGroups.value = []
-  } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Die Kategorien konnten nicht übernommen werden.'
-  } finally {
-    busy.value = false
-  }
-}
-
-onMounted(() => {
-  void refresh()
-})
 </script>
 
 <template>
-  <v-card>
-    <v-card-item>
-      <v-card-title class="text-none">Planbearbeitung</v-card-title>
-      <v-card-subtitle>Scan-Original und die anzuwendende Arbeitskopie.</v-card-subtitle>
-    </v-card-item>
-    <v-divider />
-
-    <v-card-text>
-      <v-alert v-if="error" type="error" variant="tonal" class="mb-3">{{ error }}</v-alert>
-      <v-alert v-if="message" type="info" variant="tonal" class="mb-3">{{ message }}</v-alert>
-
-      <div class="d-flex align-center flex-wrap ga-2 mb-4">
-        <v-chip size="small" variant="tonal">Transfer: {{ transferCount }}</v-chip>
-        <v-chip size="small" variant="tonal">Reorg: {{ organizeCount }}</v-chip>
-        <v-btn size="small" variant="tonal" prepend-icon="mdi-refresh" :loading="loading" @click="refresh">
-          Neu laden
-        </v-btn>
-      </div>
-
-      <div class="text-subtitle-2 text-medium-emphasis mb-1">moveplan.txt (Scan-Original)</div>
-      <v-textarea ref="sourceEditor" v-model="moveplanText" rows="15" />
-      <div class="d-flex flex-wrap ga-2 mb-4">
-        <v-btn size="small" variant="tonal" @click="reloadTexts">Beide neu laden</v-btn>
-        <v-btn size="small" variant="tonal" :loading="busy" @click="saveText('moveplan')">moveplan speichern</v-btn>
-        <v-btn size="small" variant="tonal" :loading="busy" @click="copyWholePlan">Komplett nach to_be_moved</v-btn>
-        <v-btn size="small" variant="tonal" :loading="busy" @click="copySelectedPlanLines">Markierte Zeilen kopieren</v-btn>
-      </div>
-
-      <v-select
-        v-model="selectedPlanGroups"
-        :items="PLAN_GROUPS"
-        label="Kategorien auswählen"
-        multiple
-        chips
-        class="mb-2"
-        style="max-width: 620px;"
-      />
+  <PageCard :title="t('nav.plan')" :subtitle="t('transcoded.plan.subtitle')" :error="error">
+    <template #actions>
       <v-btn
         size="small"
-        color="primary"
         variant="tonal"
-        class="mb-4"
-        :loading="busy"
-        @click="copySelectedPlanGroups"
+        prepend-icon="mdi-refresh"
+        :loading="applyLoading || scanLoading"
+        @click="reload"
       >
-        Kategorien übernehmen
+        {{ t('transcoded.plan.reload') }}
       </v-btn>
+    </template>
 
-      <div class="text-subtitle-2 text-medium-emphasis mb-1">to_be_moved.txt (Apply-Basis)</div>
-      <v-textarea v-model="toBeMovedText" rows="15" />
+    <v-alert v-if="noPlan" type="info" variant="tonal" class="mb-4">
+      {{ t('transcoded.plan.none') }}
+      <router-link to="/movetranscoded">{{ t('transcoded.scan.start') }}</router-link>
+    </v-alert>
+
+    <section>
+      <h3>{{ t('transcoded.plan.applyTitle') }} <code>to_be_moved.txt</code></h3>
+      <p class="text-body-2 text-medium-emphasis">{{ t('transcoded.plan.applyHint') }}</p>
+      <LoadState :loading="applyLoading" :loaded="applyLoaded" :error="applyError" @retry="loadApply" />
+      <v-textarea
+        v-model="applyText"
+        aria-label="to_be_moved.txt"
+        rows="12"
+        class="plan"
+        spellcheck="false"
+        hide-details
+        :disabled="!applyLoaded"
+      />
+      <SaveBar
+        :dirty="applyDirty"
+        :loaded="applyLoaded"
+        :saving="applySaving"
+        :saved="applySaved"
+        @save="saveApply"
+        @discard="discardApply"
+      >
+        <span v-if="applyLoaded" class="text-body-2">
+          {{ t('transcoded.plan.active', counts.active) }}<template v-if="counts.disabled">,
+            {{ t('transcoded.plan.disabled', { n: counts.disabled }) }}</template>
+        </span>
+      </SaveBar>
+    </section>
+
+    <section>
+      <h3>{{ t('transcoded.plan.takeTitle') }}</h3>
+      <v-alert v-if="message" type="info" variant="tonal" class="mb-3" role="status">{{ message }}</v-alert>
+      <v-select
+        v-model="chosen"
+        :items="categories"
+        :label="t('transcoded.plan.categories')"
+        multiple
+        chips
+        closable-chips
+        hide-details
+        class="categories mb-3"
+      />
       <div class="d-flex flex-wrap ga-2">
-        <v-btn size="small" variant="tonal" @click="reloadTexts">Beide neu laden</v-btn>
-        <v-btn size="small" variant="tonal" :loading="busy" @click="saveText('to_be_moved')">to_be_moved speichern</v-btn>
+        <v-btn
+          variant="tonal"
+          prepend-icon="mdi-plus"
+          :loading="busy"
+          :disabled="!applyLoaded || chosen.length === 0"
+          @click="useCategories(add)"
+        >
+          {{ t('transcoded.plan.add') }}
+        </v-btn>
+        <v-btn
+          variant="tonal"
+          prepend-icon="mdi-swap-horizontal"
+          :loading="busy"
+          :disabled="!applyLoaded || chosen.length === 0"
+          @click="useCategories(replace)"
+        >
+          {{ t('transcoded.plan.onlyThese') }}
+        </v-btn>
       </div>
-    </v-card-text>
-  </v-card>
+    </section>
+
+    <section>
+      <h3>{{ t('transcoded.plan.scanTitle') }} <code>moveplan.txt</code></h3>
+      <p class="text-body-2 text-medium-emphasis">{{ t('transcoded.plan.scanHint') }}</p>
+      <LoadState :loading="scanLoading" :loaded="scanLoaded" :error="scanError" @retry="loadScan" />
+      <v-textarea
+        ref="scanEditor"
+        v-model="scanText"
+        aria-label="moveplan.txt"
+        rows="12"
+        class="plan"
+        spellcheck="false"
+        hide-details
+        :disabled="!scanLoaded"
+      />
+      <SaveBar
+        :dirty="scanDirty"
+        :loaded="scanLoaded"
+        :saving="scanSaving"
+        :saved="scanSaved"
+        @save="saveScan"
+        @discard="discardScan"
+      >
+        <v-btn variant="tonal" :disabled="!applyLoaded || !scanLoaded" @click="addMarked">
+          {{ t('transcoded.plan.addMarked') }}
+        </v-btn>
+        <v-btn variant="tonal" :disabled="!applyLoaded || !scanText.trim()" @click="replace(scanText)">
+          {{ t('transcoded.plan.wholePlan') }}
+        </v-btn>
+      </SaveBar>
+    </section>
+  </PageCard>
 </template>
+
+<style scoped>
+section {
+  margin-bottom: 32px;
+}
+section > p {
+  margin: 4px 0 12px;
+}
+h3 {
+  margin-bottom: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.plan :deep(textarea) {
+  font-family: monospace;
+  font-size: 0.8rem;
+}
+.categories {
+  max-width: 620px;
+}
+</style>
