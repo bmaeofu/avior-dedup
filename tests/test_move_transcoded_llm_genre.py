@@ -773,7 +773,7 @@ class DecisionGenreTests(unittest.TestCase):
         self.assertTrue(any(line.startswith("LLM GENRE UNKNOWN:") for line in self.lines),
                         self.lines)
 
-    def test_transfer_sends_sidecar_context_to_decision(self):
+    def _prepare_transfer(self):
         media = os.path.join(self.tmp.name, "media")
         source = os.path.join(media, "transcoded", "HD720")
         os.makedirs(source)
@@ -787,6 +787,58 @@ class DecisionGenreTests(unittest.TestCase):
                 "Info=Unbekannt Deutschland 2024\n"
                 "Description=Eine merkwürdige Begegnung im Wald.\n"
             )
+        return media
+
+    def test_transfer_retries_each_decision_model_with_its_other_key_before_fallback(self):
+        media = self._prepare_transfer()
+        env = {}
+        for prefix, model in (("LLM_DECISION_", "primary"), ("LLM_DECISION_FALLBACK_", "secondary")):
+            env.update({
+                prefix + "API": "decisions",
+                prefix + "BASE_URL": "https://example.test",
+                prefix + "MODEL": model,
+                prefix + "API_KEY": model + "-secret-0",
+                prefix + "API_KEY_1": model + "-secret-1",
+            })
+        self._set_env(env)
+        calls = []
+
+        def post(url, *, json, headers, timeout):
+            model = json["model"]
+            key = headers["x-goog-api-key"]
+            calls.append((model, key))
+            if key.endswith("-0"):
+                return Mock(status_code=429, headers={"Retry-After": "60"})
+            # Only the secondary model is confident enough to route this recording.
+            response = Mock(status_code=200, headers={})
+            response.json.return_value = {
+                "answers": {"dok": {"type": "noul", "noul": 0.1 if model == "primary" else 0.9}},
+            }
+            return response
+
+        with patch("movie_metadata.llm_provider.requests.post", side_effect=post), \
+                patch("movie_metadata.llm_provider.time.sleep", side_effect=AssertionError("unexpected wait")), \
+                patch.object(llm_genre, "DECISION_ATTEMPTS", 1), \
+                patch.object(llm_genre, "_http_post") as chat:
+            summary = run_transfer(
+                self.cfg, self.lines.append,
+                os.path.join(media, "moveplan.txt"), set(self.cfg.genres),
+            )
+        self.assertEqual(calls, [
+            ("primary", "primary-secret-0"), ("primary", "primary-secret-1"),
+            ("secondary", "secondary-secret-0"), ("secondary", "secondary-secret-1"),
+        ])
+        chat.assert_not_called()
+        self.assertEqual(summary["planned"], 1, self.lines)
+        logs = "\n".join(self.lines)
+        self.assertIn("LLM GENRE: Rätselhaft - Teil 1 -> dok", logs)
+        self.assertIn("Key 0", logs)
+        self.assertIn("Key 1", logs)
+        for _, key in calls:
+            self.assertNotIn(key, logs)
+
+    def test_transfer_sends_sidecar_context_to_decision(self):
+        media = self._prepare_transfer()
         endpoint = FakeDecisionEndpoint(answers={
             "dok": {"type": "noul", "noul": 0.88},
         })

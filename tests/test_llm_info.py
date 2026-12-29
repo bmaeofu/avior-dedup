@@ -26,6 +26,10 @@ DECISION_FALLBACK = {
     "LLM_DECISION_FALLBACK_MODEL": "gemini-decision-1",
     "LLM_DECISION_FALLBACK_API_KEY": "another-secret",
 }
+SECOND_KEYS = {
+    "LLM_DECISION_API_KEY_1": "second-primary-secret",
+    "LLM_DECISION_FALLBACK_API_KEY_1": "second-fallback-secret",
+}
 OLLAMA = {"OLLAMA_BASE_URL": "http://127.0.0.1:1/v1", "OLLAMA_MODEL": "llama3"}
 OLLAMA_FALLBACK = {"OLLAMA_BASE_URL_FALLBACK": "http://127.0.0.1:2/v1", "OLLAMA_MODEL_FALLBACK": "gemma4"}
 
@@ -78,11 +82,12 @@ def test_partial_decision_configuration_is_reported_not_raised():
     assert info["error"]
 
 
-def test_both_modules_report_the_models(monkeypatch):
+@pytest.mark.parametrize("extra_keys", [{}, SECOND_KEYS], ids=["single-key", "two-keys"])
+def test_both_modules_report_the_models(monkeypatch, extra_keys):
     for key in list(os.environ):
         if key.startswith(("LLM_DECISION_", "OLLAMA_")):
             monkeypatch.delenv(key, raising=False)
-    for key, value in (DECISION | DECISION_FALLBACK | OLLAMA).items():
+    for key, value in (DECISION | DECISION_FALLBACK | OLLAMA | extra_keys).items():
         monkeypatch.setenv(key, value)
 
     from avior_dedup.server import addrating_routes, scraper_routes
@@ -92,4 +97,7 @@ def test_both_modules_report_the_models(monkeypatch):
     app.include_router(scraper_routes.router)
     client = TestClient(app)
     for module in ("addrating", "scraper"):
-        assert client.get(f"/api/{module}/info").json()["llm"] == {"models": [D2, D1, LLAMA], "error": None}
+        response = client.get(f"/api/{module}/info")
+        assert response.json()["llm"] == {"models": [D2, D1, LLAMA], "error": None}
+        for secret in extra_keys.values():
+            assert secret not in response.text

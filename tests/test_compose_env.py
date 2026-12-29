@@ -22,6 +22,7 @@ _LLM_DECISION_VARS = (
     "LLM_DECISION_BASE_URL",
     "LLM_DECISION_MODEL",
     "LLM_DECISION_API_KEY",
+    "LLM_DECISION_API_KEY_1",
     "LLM_DECISION_TIMEOUT_SECONDS",
     "LLM_DECISION_RPM",
     "LLM_DECISION_TPM",
@@ -30,6 +31,7 @@ _LLM_DECISION_VARS = (
     "LLM_DECISION_FALLBACK_BASE_URL",
     "LLM_DECISION_FALLBACK_MODEL",
     "LLM_DECISION_FALLBACK_API_KEY",
+    "LLM_DECISION_FALLBACK_API_KEY_1",
     "LLM_DECISION_FALLBACK_TIMEOUT_SECONDS",
     "LLM_DECISION_FALLBACK_RPM",
     "LLM_DECISION_FALLBACK_TPM",
@@ -57,7 +59,7 @@ def test_decision_endpoint_env_vars_are_forwarded_empty_by_default():
     environment = _environment()
     for name in _LLM_DECISION_VARS:
         assert environment.get(name) == f"${{{name}:-}}", (
-            f"compose.yaml must forward {name} (empty disables decision mode)"
+            f"compose.yaml must forward {name} with an empty default"
         )
 
 
