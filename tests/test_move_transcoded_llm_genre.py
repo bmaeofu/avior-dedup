@@ -88,6 +88,16 @@ class SettingsTests(unittest.TestCase):
         self.assertTrue(any(line.startswith("LLM PAID SELECTION: paid-model — configured")
                             for line in lines), lines)
 
+    def test_start_distinguishes_configured_from_eligible_paid_model(self):
+        env = {**ENV, "LLM_CHAT_PAID_API_KEY": "secret-key",
+               "LLM_CHAT_PAID_BASE_URL": "https://example.test/v1?token=hidden",
+               "LLM_CHAT_PAID_MODEL": ENV["LLM_CHAT_MODEL"]}
+        lines = []
+        llm_genre.describe_paid_fallback(lines.append, env)
+        self.assertIn("same model", lines[0])
+        self.assertNotIn("hidden", lines[0])
+        self.assertNotIn("secret-key", lines[0])
+
     def test_run_start_reports_disabled_paid_fallback(self):
         lines: list[str] = []
         choice = llm_genre.describe_paid_fallback(
@@ -770,6 +780,55 @@ class DecisionGenreTests(unittest.TestCase):
         self.assertEqual(secondary.calls, [])
         post.assert_not_called()
 
+    def test_preflight_explains_chain_and_routes_unresolved_items_to_each_model(self):
+        self._set_env({
+            **ENV,
+            "LLM_CHAT_PAID_BASE_URL": "https://paid.example/v1",
+            "LLM_CHAT_PAID_MODEL": ENV["LLM_CHAT_MODEL"],
+            "LLM_CHAT_PAID_API_KEY": "paid-secret",
+        })
+        low = {"dok": {"type": "noul", "noul": 0.2}}
+        primary = FakeDecisionEndpoint(low, model="first-classifier")
+        secondary = FakeDecisionEndpoint(low, model="next-classifier")
+        secondary.api = "systemone"
+        verdicts, post = self._run([("Doku", "", "")], primary, fallback=secondary)
+
+        self.assertEqual(verdicts[normalize_name("Doku")].genre, "dok")
+        self.assertEqual(len(primary.calls), 1)
+        self.assertEqual(len(secondary.calls), 1)
+        post.assert_called_once()
+        preflight = "\n".join(line for line in self.lines
+                              if line.startswith("LLM GENRE PREFLIGHT:"))
+        chat = ENV["LLM_CHAT_MODEL"]
+        self.assertLess(preflight.index(primary.model), preflight.index(secondary.model))
+        self.assertLess(preflight.index(secondary.model), preflight.index(chat))
+        self.assertIn("paid", preflight.lower())
+        self.assertIn("same model", preflight.lower())
+        routes = [line for line in self.lines if line.startswith("LLM GENRE ROUTE:")]
+        for model in (secondary.model, chat):
+            self.assertTrue(any(model in line and "unresolved" in line.lower()
+                                for line in routes), routes)
+        for secret in (ENV["LLM_CHAT_API_KEY"], "paid-secret"):
+            self.assertNotIn(secret, "\n".join(self.lines))
+
+    def test_invalid_decision_configuration_explains_chat_route_without_leaking_secret(self):
+        self._set_env({**ENV, "LLM_DECISION_API_KEY": "decision-secret"})
+        with patch.object(llm_genre, "load_configured_endpoints",
+                          side_effect=ValueError("Invalid key: decision-secret")), \
+                patch.object(llm_genre, "_http_post",
+                             return_value=(200, json.dumps(CHAT_ANSWER))) as post:
+            verdicts = llm_genre.suggest_genres(
+                [("Doku", "", "")], self.cfg, set(self.cfg.genres), self.lines.append,
+            )
+
+        self.assertEqual(verdicts[normalize_name("Doku")].genre, "dok")
+        post.assert_called_once()
+        self.assertTrue(any(line.startswith("LLM GENRE ROUTE:")
+                            and ENV["LLM_CHAT_MODEL"] in line
+                            and "configuration error" in line.lower()
+                            for line in self.lines), self.lines)
+        self.assertNotIn("decision-secret", "\n".join(self.lines))
+
     def test_low_decision_probability_is_not_a_verdict_and_chat_can_answer(self):
         endpoint = FakeDecisionEndpoint(answers={
             "kri": {"type": "noul", "noul": 0.1},
@@ -860,6 +919,7 @@ class DecisionGenreTests(unittest.TestCase):
         with patch("movie_metadata.llm_provider.requests.post", side_effect=post), \
                 patch.object(llm_genre, "_http_post") as chat:
             for _ in range(2):
+                self.lines.clear()
                 verdicts = llm_genre.suggest_genres(
                     items, self.cfg, {"dok", "krimi"}, self.lines.append,
                 )
@@ -869,6 +929,8 @@ class DecisionGenreTests(unittest.TestCase):
                 self.assertEqual([verdicts[normalize_name(name)].genre for name, _, _ in items],
                                  ["krimi", "dok", "dok"])
 
+        self.assertTrue(any(line.startswith("LLM GENRE ROUTE:") and "cache" in line.lower()
+                            for line in self.lines), self.lines)
         url, body, headers = calls[0 if primary == "systemone" else 1]
         self.assertEqual(url, urls["systemone"])
         self.assertEqual(headers["Authorization"], "Bearer systemone-secret")

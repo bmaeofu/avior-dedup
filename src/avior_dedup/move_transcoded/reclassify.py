@@ -448,9 +448,7 @@ def run_audit(
     roots = list(roots if roots is not None else cfg.organize_dirs)
     stats: dict[str, int] = {"failed_chunks": 0, "aborted": 0}
 
-    log(f"RECLASSIFY AUDIT: roots={roots} tv_root={os.path.join(media_root, 'tv')} "
-        f"chat_model={settings.model or '(not configured)'} "
-        "fallback=LLM_CHAT_PAID_* on quota")
+    log(f"RECLASSIFY AUDIT: roots={roots} tv_root={os.path.join(media_root, 'tv')}")
     samples_by_dir = _scan(cfg, media_root, roots, only)
     if only:
         names = [name.strip().casefold() for name in only if name.strip()]

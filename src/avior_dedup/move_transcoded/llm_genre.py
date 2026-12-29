@@ -206,12 +206,11 @@ def describe_paid_fallback(log: Callable[[str], None],
                            env: dict[str, str] | None = None) -> Settings:
     """Log whether the explicitly configured paid chat fallback is ready."""
     settings = Settings.for_paid(env)
-    if settings.fallback_ready():
-        log(f"LLM PAID SELECTION: {settings.model} — configured "
-            f"(base={settings.base_url})")
+    reason = _paid_skip_reason(Settings.from_env(env), settings)
+    if reason:
+        log(f"LLM PAID SELECTION: disabled ({reason})")
     else:
-        log("LLM PAID SELECTION: disabled (set LLM_CHAT_PAID_BASE_URL, "
-            "LLM_CHAT_PAID_MODEL and LLM_CHAT_PAID_API_KEY)")
+        log(f"LLM PAID SELECTION: {settings.model} — configured, standby only")
     return settings
 
 
@@ -300,13 +299,19 @@ class Settings:
         )
 
 
+def _paid_skip_reason(chat: Settings, paid: Settings) -> str:
+    if not paid.fallback_ready():
+        return "requires LLM_CHAT_PAID_BASE_URL, LLM_CHAT_PAID_MODEL and LLM_CHAT_PAID_API_KEY"
+    if paid.model == chat.model:
+        return f"same model as chat: {chat.model}"
+    return ""
+
+
 def fallback_settings(settings: Settings,
                       env: dict[str, str] | None = None) -> Settings | None:
     """Explicitly configured paid model when it differs from the current model."""
     paid = Settings.for_paid(env)
-    if paid.fallback_ready() and paid.model != settings.model:
-        return paid
-    return None
+    return None if _paid_skip_reason(settings, paid) else paid
 
 
 def aborted_seen(stats: dict[str, int] | None) -> bool:
@@ -456,7 +461,8 @@ class RequestError(RuntimeError):
     """A request that produced a non-2xx answer; ``status`` drives the retry."""
 
     def __init__(self, status: int, detail: str) -> None:
-        super().__init__(f"HTTP {status}: {detail[:1000]}")
+        # Keep the body for quota detection, never echo it into run history.
+        super().__init__(f"HTTP {status}")
         self.status = status
         self.detail = detail
 
@@ -610,6 +616,36 @@ def _decision_endpoints(
     if not endpoints:
         return [], None
     return [endpoint for endpoint in endpoints if endpoint.api in DECISION_PROTOCOLS], None
+
+
+def _genre_preflight(endpoints, chat: Settings, paid: Settings | None,
+                     use_paid: bool, log: Callable[[str], None]) -> None:
+    """Report configured routing without spending a request on cached items."""
+    chain = [f"decision {i}: {ep.model} ({ep.api})" for i, ep in enumerate(endpoints, 1)]
+    chain.append(f"chat: {chat.model} ({chat.api})" if chat.enabled() else "chat: disabled")
+    if not use_paid or not chat.enabled():
+        chain.append("paid: disabled")
+    elif paid is not None:
+        chain.append(f"paid: {paid.model} ({paid.api})")
+    else:
+        paid = Settings.for_paid()
+        reason = _paid_skip_reason(chat, paid)
+        chain.append(f"paid: disabled ({reason})" if reason else f"paid: {paid.model} ({paid.api})")
+    log("LLM GENRE PREFLIGHT: configured order (no network probe): " + " -> ".join(chain))
+
+
+def _decision_config_reason(exc: Exception) -> str:
+    # The loader names the invalid variable. Unexpected exceptions can contain
+    # URLs, credentials or provider data, so do not print their messages.
+    if str(exc).startswith("AUTH "):
+        return "invalid AUTH for decision protocol (expected bearer, x-api-key or x-goog-api-key)"
+    match = re.match(r"(LLM_DECISION_(?:FALLBACK_)?[A-Z0-9_]+) (must be|is required)", str(exc))
+    if not match:
+        return type(exc).__name__
+    field = match[1]
+    if field.endswith("_API"):
+        return f"{field} must be {', '.join(DECISION_PROTOCOLS)}, openai or ollama"
+    return f"{field} is required" if match[2] == "is required" else f"invalid {field}"
 
 
 def _decision_cache_identity(endpoint: Any) -> str:
@@ -769,8 +805,11 @@ def _suggest_genres_decisions(
         log(f"LLM GENRE CACHE: {len(verdicts)} verdict(s) reused "
             f"({', '.join(cache_ids)})")
     if not pending:
+        log("LLM GENRE ROUTE: all items resolved by decision cache; no model request")
         return verdicts
 
+    log(f"LLM GENRE ROUTE: model={endpoints[0].model} items={len(pending)} "
+        f"reason=first configured decision model, cache miss; threshold={DECISION_THRESHOLD:g}")
     max_chunk = max(1, DECISION_MAX_QUESTIONS // max(1, len(offered)))
     requested_chunk = int(getattr(settings, "chunk_size", 20) or 20)
     chunk_size = max(1, min(requested_chunk, max_chunk))
@@ -847,6 +886,9 @@ def _suggest_genres_decisions(
                 batch, backlog = backlog[:chunk_size], backlog[chunk_size:]
                 fallback_count += 1
                 label = f"fallback_chunk={fallback_count}"
+                with lock:
+                    log(f"LLM GENRE ROUTE: {label} model={endpoints[1].model} items={len(batch)} "
+                        f"reason=unresolved by {endpoints[0].model} (see UNKNOWN, REJECTED or ERROR)")
                 if worker is None:
                     classify(1, batch, label)
                 else:
@@ -908,6 +950,7 @@ def _suggest_genres_chat(
     if verdicts:
         log(f"LLM GENRE CACHE: {len(verdicts)} verdict(s) reused ({settings.model})")
     if not pending:
+        log(f"LLM GENRE ROUTE: model={settings.model} all items resolved by chat cache; no chat request")
         return verdicts
 
     chunks = [
@@ -961,7 +1004,8 @@ def _suggest_genres_chat(
                         f"model={settings.model}")
                     break
                 if exc.status in TRANSIENT_STATUS and attempt == 1:
-                    log(f"LLM GENRE RETRY: chunk={number}/{len(chunks)} {exc}")
+                    log(f"LLM GENRE RETRY: chunk={number}/{len(chunks)} model={settings.model} "
+                        f"{exc} — transient error, retrying same model")
                     # a rate limit needs at least one full interval, not just 2s
                     time.sleep(max(RETRY_DELAY_SECONDS, interval))
                     continue
@@ -969,16 +1013,16 @@ def _suggest_genres_chat(
                 failed_chunks += 1
                 if stats is not None:
                     stats["failed_chunks"] += 1
-                log(f"LLM GENRE ERROR: chunk={number}/{len(chunks)} {exc} — "
-                    f"{len(chunk)} recording(s) stay in the queue")
+                log(f"LLM GENRE ERROR: chunk={number}/{len(chunks)} model={settings.model} "
+                    f"{exc} — {len(chunk)} unresolved recording(s)")
                 break
             except Exception as exc:  # noqa: BLE001 - the queue is the safe fallback
                 assignments = {}
                 failed_chunks += 1
                 if stats is not None:
                     stats["failed_chunks"] += 1
-                log(f"LLM GENRE ERROR: chunk={number}/{len(chunks)} {exc} — "
-                    f"{len(chunk)} recording(s) stay in the queue")
+                log(f"LLM GENRE ERROR: chunk={number}/{len(chunks)} model={settings.model} "
+                    f"{type(exc).__name__} — {len(chunk)} unresolved recording(s)")
                 break
         elapsed = time.perf_counter() - started
         if quota_exhausted:
@@ -1028,7 +1072,7 @@ def _suggest_genres_chat(
             if normalize_name(item[0]) not in verdicts
         ]
         if paid is not None and remaining:
-            log(f"LLM GENRE FALLBACK: {settings.model} -> {paid.model} — "
+            log(f"LLM GENRE FALLBACK: {settings.model} -> {paid.model} after chat failure or quota stop — "
                 f"{len(remaining)} remaining item(s), cache "
                 f"{_fallback_cache_name(cache_name)}")
             paid_stats: dict[str, int] = {}
@@ -1098,8 +1142,10 @@ def suggest_genres(
         return contexts[key]
 
     endpoints, decision_error = _decision_endpoints()
+    _genre_preflight(endpoints, settings, fallback, use_paid_fallback, log)
     if decision_error is not None:
-        log(f"LLM GENRE DECISION CONFIG ERROR: {decision_error}")
+        log(f"LLM GENRE DECISION CONFIG ERROR: {_decision_config_reason(decision_error)}; "
+            "all decision endpoints skipped")
     verdicts: dict[str, Verdict] = {}
     if endpoints:
         verdicts.update(_suggest_genres_decisions(
@@ -1108,7 +1154,18 @@ def suggest_genres(
     remaining = [
         item for item in items if normalize_name(item[0]) not in verdicts
     ]
-    if remaining and settings.enabled():
+    if remaining:
+        if decision_error is not None:
+            reason = "decision configuration error"
+        elif endpoints:
+            reason = "unresolved after all decision models"
+        else:
+            reason = "no typed decision endpoint configured"
+        if not settings.enabled():
+            log(f"LLM GENRE ROUTE: {reason}; chat disabled, items={len(remaining)} unresolved")
+            return verdicts
+        log(f"LLM GENRE ROUTE: chat model={settings.model} items={len(remaining)} reason={reason}; "
+            "checking cache first")
         verdicts.update(_suggest_genres_chat(
             remaining, cfg, allowed, log, settings=settings,
             cache_name=cache_name, stats=stats, fallback=fallback,

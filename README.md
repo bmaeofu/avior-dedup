@@ -271,8 +271,8 @@ never moves anything: it writes `reclassify_report.md` and
 `reclassify_report.csv` to `/state`, with confident mismatches and uncertain
 cases in separate sections. LLM verdicts go into a separate
 `llm_genre_audit_cache.json`, so the production genre cache is untouched. The
-configured free model always runs first; on a quota stop the explicitly
-configured paid chat fallback answers the remaining items into a separate
+configured decision models run before chat. After a chat failure or quota stop,
+a configured paid fallback with a different model name can use the separate
 `llm_genre_audit_cache_paid.json`. Its selection is logged at LLM run start
 (`LLM PAID SELECTION:`). A re-run continues from both caches. A
 finished report with failed or rejected chunks is a successful job with
@@ -413,7 +413,7 @@ its comparison. Media and report writes stay in scan order. If the primary
 fails preflight, the scan uses the first working fallback instead. Limits are
 tracked per process, not shared between simultaneous jobs in different modules.
 Build-time only, set in the Komodo build configuration rather than the stack
-environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.16`, shown
+environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.17`, shown
 in the Add Rating header).
 
 ### Frontend development
@@ -557,6 +557,13 @@ the run at once — `LLM GENRE ABORT` names the skipped chunks and the cached
 verdicts — while a plain rate limit is retried once after a full interval, so a
 later scan simply continues where the cache left off.
 
+`LLM GENRE PREFLIGHT:` lists the configured models in order, not a network
+health check. `LLM GENRE ROUTE:` explains why a model was considered or skipped.
+A cache hit requires no API call. If the Decisions configuration is invalid,
+the entire decision chain is skipped and the log identifies the chat route.
+A paid chat endpoint with the same model name is not a second attempt.
+For Add Rating and Scraper, `LLM PREFLIGHT` reports the actual plot-comparison
+checks, reasons for failures and the first working model selected for the run.
 `LLM GENRE CACHE:` counts verdicts answered without a request, `REJECTED` names
 an answer outside the scope, `ERROR` an unusable answer (the recording stays
 queued), and the transfer summary repeats the counters as
