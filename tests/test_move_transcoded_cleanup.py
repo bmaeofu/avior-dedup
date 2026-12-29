@@ -11,12 +11,13 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from movie_metadata import llm_chat, llm_client
+
 from avior_dedup.move_transcoded import cleanup as cleanup_module
 from avior_dedup.move_transcoded.cleanup import (CONFLICT_DIR, collapse_episode_dirs,
                                      consolidate_single_movie_dirs, duplicate_groups,
                                      merge_duplicates, single_movie_dir_groups)
 from avior_dedup.move_transcoded.config import Config
-from avior_dedup.move_transcoded.llm_genre import RequestError, Settings as LlmSettings
 
 
 class MemFs:
@@ -859,8 +860,8 @@ class SingleMovieDirTests(unittest.TestCase):
                     reviews.append({"index": item["index"], "action": "keep", "target": "", "grund": ""})
             return json.dumps({"reviews": reviews}, ensure_ascii=False)
 
-        settings = LlmSettings(base_url="https://example.test/v1", model="test-model", rpm=0)
-        with patch.object(cleanup_module, "_ask", fake_ask):
+        settings = llm_chat.Settings(base_url="https://example.test/v1", model="test-model", rpm=0)
+        with patch.object(llm_chat, "_ask", fake_ask):
             optimized = cleanup_module.optimize_single_movie_groups_with_llm(
                 groups, self.cfg, self.lines.append, fs=self.fs, settings=settings
             )
@@ -871,6 +872,51 @@ class SingleMovieDirTests(unittest.TestCase):
         self.assertNotIn("Darauf baut die Welt", by_target)
         self.assertIn("Alpha", by_target)
         self.assertEqual(by_target["Alpha"]["llm_action"], "keep")
+
+    def test_service_review_uses_only_messages_and_logs_model(self):
+        for name in ("Alpha - Eins", "Alpha - Zwei"):
+            add_series_dir(self.fs, self.root, name, ["film.mkv"])
+        response = {
+            "answer": '{"reviews":[{"index":1,"action":"drop"}]}',
+            "model": "remote-review",
+            "logs": ["FALLBACK: quota"],
+        }
+        with patch.object(llm_client, "enabled", return_value=True), \
+                patch.object(llm_client, "request", return_value=response) as request, \
+                patch.object(llm_chat.Settings, "from_env", side_effect=AssertionError), \
+                patch.object(llm_chat, "ChatSession", side_effect=AssertionError):
+            result = single_movie_dir_groups(
+                self.cfg, fs=self.fs, llm_optimize=True, log=self.lines.append
+            )
+        self.assertEqual(result, [])
+        request.assert_called_once()
+        operation, payload = request.call_args.args
+        self.assertEqual(operation, "classify")
+        self.assertEqual(set(payload), {"task", "messages"})
+        self.assertEqual(payload["task"], "review")
+        system, user = payload["messages"]
+        self.assertEqual(system["role"], "system")
+        self.assertEqual(user["role"], "user")
+        self.assertIn("Alpha - Eins", user["content"])
+        self.assertNotIn(self.root, user["content"])
+        self.assertIn("SINGLE MOVIE LLM FALLBACK: quota", self.lines)
+        self.assertTrue(any("model=remote-review" in line for line in self.lines))
+
+    def test_service_failure_keeps_proposals_without_local_retry(self):
+        for name in ("Alpha - Eins", "Alpha - Zwei"):
+            add_series_dir(self.fs, self.root, name, ["film.mkv"])
+        groups = single_movie_dir_groups(self.cfg, fs=self.fs)
+        self.assertEqual(len(groups), 1)
+        with patch.object(llm_client, "enabled", return_value=True), \
+                patch.object(llm_client, "request", side_effect=RuntimeError("offline")) as request, \
+                patch.object(llm_chat.Settings, "from_env", side_effect=AssertionError), \
+                patch.object(llm_chat, "ChatSession", side_effect=AssertionError):
+            result = single_movie_dir_groups(
+                self.cfg, fs=self.fs, llm_optimize=True, log=self.lines.append
+            )
+        request.assert_called_once()
+        self.assertEqual(result, groups)
+        self.assertTrue(any("keeping algorithmic proposals" in line for line in self.lines))
 
     def test_llm_optimizer_falls_back_to_paid_after_quota(self):
         add_series_dir(self.fs, self.root, "Mit dem Zug durch", ["a.mkv", "b.mkv"])
@@ -884,20 +930,20 @@ class SingleMovieDirTests(unittest.TestCase):
         def fake_ask(settings, messages):
             seen.append(settings.model)
             if settings.model == "free":
-                raise RequestError(429, "You exceeded your current quota")
+                raise llm_chat.RequestError(429, "You exceeded your current quota")
             return json.dumps({"reviews": [
                 {"index": 1, "action": "keep", "target": "", "grund": ""}
             ]})
 
-        settings = LlmSettings(base_url="https://example.test/v1", model="free", rpm=0)
-        paid = LlmSettings(base_url="https://paid.test/v1", model="paid",
+        settings = llm_chat.Settings(base_url="https://example.test/v1", model="free", rpm=0)
+        paid = llm_chat.Settings(base_url="https://paid.test/v1", model="paid",
                            api_key="paid-key", rpm=0)
-        with patch.object(cleanup_module, "_ask", fake_ask), \
-                patch.object(cleanup_module, "fallback_settings", return_value=paid):
+        with patch.object(llm_chat, "_ask", fake_ask), \
+                patch.object(llm_chat, "fallback_settings", return_value=paid):
             optimized = cleanup_module.optimize_single_movie_groups_with_llm(
                 groups, self.cfg, self.lines.append, fs=self.fs, settings=settings
             )
-        self.assertEqual(seen, ["free", "free", "paid"])  # one transient retry
+        self.assertEqual(seen, ["free", "paid"])
         self.assertEqual(len(optimized), 1)
         self.assertTrue(any("SINGLE MOVIE LLM FALLBACK" in line for line in self.lines))
 

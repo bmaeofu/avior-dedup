@@ -25,6 +25,7 @@ from avior_dedup.dedup.planner import build_move_plan, execute_move_plan
 from avior_dedup.dedup.reporting import sort_and_finalize_log
 from avior_dedup.dedup.scanner import find_duplicates, make_media_probe
 from avior_dedup.permissions import apply_runtime_umask, ensure_output_permissions
+from avior_dedup.server.llm_info import llm_budgets
 from avior_dedup.server.progress import JobCancelled, ProgressReporter
 from avior_dedup.server.schemas import (
     AddRatingRequest,
@@ -87,6 +88,11 @@ app.include_router(scraper_router)
 app.include_router(movetranscoded_router)
 app.include_router(selection_routes.router)
 app.include_router(selection_settings.router)
+
+
+@app.get("/api/llm/budgets")
+def get_llm_budgets() -> dict[str, Any]:
+    return llm_budgets()
 
 
 # ---------------------------------------------------------------------------

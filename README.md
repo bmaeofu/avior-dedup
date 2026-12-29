@@ -153,10 +153,9 @@ uv run avior-add-rating /media/films /media/films/rating_output.txt --print-scor
 
 `--use-plot-similarity` is on by default in both the CLI and the web forms
 (--no-use-plot-similarity opts out); `ensure_llm_preflight()` requires a
-functional configured LLM model before a run starts. An explicit
-`LLM_DECISION_*` endpoint is primary; if its preflight request fails, the local
-`OLLAMA_*` primary and fallback are preflighted and used, and without any
-functional model the run aborts with an error. The relaxed-fallback plot
+functional configured LLM model before a run starts. The LLM service checks the
+primary and fallback before trying local Ollama. With no working model the
+run aborts with an error. The relaxed-fallback plot
 threshold is configurable with
 `--plot-llm-threshold` (default `0.80`, also exposed in both web forms).
 
@@ -172,11 +171,8 @@ recreated (truncated) on every run, so retries reuse the same name — and
 `run_history.sqlite` with `module='add_rating'`; only one add-rating job runs at
 a time.
 
-Required environment for add-rating jobs: `TMDB_API_KEY`. The optional
-`OMDB_API_KEY`, local `OLLAMA_*` variables and explicit `LLM_DECISION_*`
-plot-comparison endpoints are passed through to the library. Explicit
-`LLM_DECISION_*` endpoints are primary and fall back to the local `OLLAMA_*`
-instances only if neither explicit endpoint works. The run stops if all models fail.
+Add Rating uses `TMDB_API_KEY`, optional `OMDB_API_KEY` and the shared
+`LLM_SERVICE_URL` for plot comparisons. Keep all model credentials on the service.
 
 Agentenregeln des Ursprungs: `AGENTS.md` → Add Rating (`C:/repos/add_rating-ui`).
 
@@ -222,12 +218,9 @@ Nothing is written into the media tree. **Scraper → Ignored dirs** edits
 `<config_dir>/scraper/scraper_ignored_dirs.yaml` (separate from Dedup's
 `ignored_dirs.yaml`); the selection per run happens in the form.
 
-Environment for scraper jobs: `TMDB_API_KEY` (required at job start),
-`OMDB_API_KEY` (poster fallback) and the `OLLAMA_*` variables (legacy) or
-explicit `LLM_DECISION_*` plot-comparison endpoints —
-`--use-plot-similarity` is enabled by default, so a reachable configured LLM
-endpoint is required unless the job explicitly passes
-`--no-use-plot-similarity`.
+Scraper uses `TMDB_API_KEY`, optional `OMDB_API_KEY` for posters, and
+`LLM_SERVICE_URL`. Plot similarity is on by default and requires a working
+model unless the job passes `--no-use-plot-similarity`.
 
 Origin-Doku (superseded, aus `C:/repos/movie-scraper-ui/README.md`): `docs/archive/origin/readme-movie-scraper-ui.md`.
 
@@ -272,11 +265,10 @@ API first, `LLM_CHAT_*` as fallback). It
 never moves anything: it writes `reclassify_report.md` and
 `reclassify_report.csv` to `/state`, with confident mismatches and uncertain
 cases in separate sections. LLM verdicts go into a separate
-`llm_genre_audit_cache.json`, so the production genre cache is untouched. The
-configured decision models run before chat. After a chat failure or quota stop,
-a configured paid fallback with a different model name can use the separate
-`llm_genre_audit_cache_paid.json`. Its selection is logged at LLM run start
-(`LLM PAID SELECTION:`). A re-run continues from both caches. A
+`llm_genre_audit_cache.json`, so the transfer cache is untouched. The service
+tries configured decision models before chat. An eligible paid model can recover
+failed chat requests. Its results go to `llm_genre_audit_cache_paid.json`.
+A re-run continues from both caches. A
 finished report with failed or rejected chunks is a successful job with
 `RECLASSIFY AUDIT: completed with warnings` in the log; a quota abort still
 fails so the next start resumes. The report also has a structured
@@ -347,75 +339,35 @@ docker compose up -d
 | `AVIOR_GO_MONGO_URL` | `mongodb://192.168.178.75:27017` | avior-go MongoDB instance (`log_include` terms), reachable via the `local` network |
 | `TMDB_API_KEY` | – | Required to start Add Rating and Scraper jobs |
 | `OMDB_API_KEY` | – | Add Rating ratings from OMDb |
-| `OLLAMA_BASE_URL`, `OLLAMA_BASE_URL_FALLBACK`, `OLLAMA_MODEL`, `OLLAMA_MODEL_FALLBACK` | – | Local Add Rating / Scraper plot comparison (primary and fallback Ollama instance); also the fallback chain when explicit `LLM_DECISION_*` is configured |
-| `OLLAMA_REASONING_EFFORT`, `OLLAMA_NUM_CTX` | – | Legacy Ollama request options |
-| `LLM_DECISION_API`, `LLM_DECISION_BASE_URL`, `LLM_DECISION_MODEL`, `LLM_DECISION_API_KEY` | – | Plot comparison for Add Rating and Scraper: `decisions`, `systemone`, `openai` or `ollama`. The two typed decision protocols also support genre routing and audit. All except `ollama` require an API key. |
-| `LLM_DECISION_AUTH`, `LLM_DECISION_FALLBACK_AUTH` | protocol default | Optional authentication for typed decision endpoints: `bearer`, `x-api-key` or `x-goog-api-key`. |
-| `LLM_DECISION_TIMEOUT_SECONDS`, `LLM_DECISION_RPM`, `LLM_DECISION_TPM`, `LLM_DECISION_RPD` | `30`, – | Per-request timeout and optional process-local limits for the primary endpoint; provider quotas remain authoritative and are lost on restart |
-| `LLM_DECISION_FALLBACK_API`, `LLM_DECISION_FALLBACK_BASE_URL`, `LLM_DECISION_FALLBACK_MODEL`, `LLM_DECISION_FALLBACK_API_KEY` | – | Optional explicit fallback endpoint (same requirements as primary); tried before the local Ollama chain. All four are required once any fallback variable is set |
-| `LLM_DECISION_FALLBACK_TIMEOUT_SECONDS`, `LLM_DECISION_FALLBACK_RPM`, `LLM_DECISION_FALLBACK_TPM`, `LLM_DECISION_FALLBACK_RPD` | `30`, – | Fallback timeout and optional local per-endpoint limits |
-| `LLM_DECISION_API_KEY_1`, `LLM_DECISION_FALLBACK_API_KEY_1` | – | Optional second project key for each Decisions model. Use only with independent project quotas. Each key gets the model's configured RPM, TPM and RPD limits. |
-| `LLM_DECISION_INDEPENDENT_QUOTAS` | `0` | Enable only for independent model quotas. Add Rating and Scraper can overlap a fallback plot request with the next recording's primary request. Move Transcoded can send a genre batch to each endpoint concurrently. |
+| `LLM_SERVICE_URL` | `http://llm-service:8643` | Internal address of the shared LLM service. No provider keys are needed in this container. |
+| `AVIOR_DEDUP_API_TOKEN` | – | Optional shared secret for remote selection jobs, unrelated to the LLM service. |
 | `TRAKT_KEY` | – | Optional, passed through by the library |
 | `AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG` | `/config/move_transcoded/config.yaml` | Optional override of the Move Transcoded config path; leave unset in the stack so the bundled default is seeded |
-| `LLM_CHAT_BASE_URL`, `LLM_CHAT_MODEL` | – | Move Transcoded genre fallback after all typed decision endpoints, or primary if none are configured. |
-| `LLM_CHAT_API` | `openai` | `openai` posts to `/chat/completions`, `ollama` to the native `/api/chat` |
-| `LLM_CHAT_API_KEY` | – | Bearer token of an OpenAI-compatible host (Gemini AI Studio); a local Ollama needs none |
-| `LLM_CHAT_NUM_CTX`, `LLM_CHAT_REASONING_EFFORT` | –, `none` | Per-request context (native Ollama only) and thinking budget (`none` … `high`) |
-| `LLM_CHAT_TIMEOUT_SECONDS`, `LLM_CHAT_SLOW_TIMEOUT_SECONDS`, `LLM_CHAT_RESULT_CHARS` | `15`, `45`, `4000` | First attempt, one retry for a slow model, and a length warning threshold (the answer is never cut — 40 items produce ~5-6k chars) |
-| `LLM_CHAT_RPM` | `10` | Requests per minute; below the Gemini free-tier limit of 15 to leave headroom for retries and other consumers. The scan paces the chunks accordingly. `0` disables pacing |
-| `LLM_CHAT_CHUNK_SIZE` | `20` | Recordings per request; `40` halves the request count (and the daily quota use) at the cost of a larger prompt |
-| `LLM_CHAT_PAID_API_KEY` | – | Key of the paid fallback endpoint; **without it no fallback is used** |
-| `LLM_CHAT_PAID_BASE_URL` | – | Explicit OpenAI-compatible fallback base URL (e.g. `https://generativelanguage.googleapis.com/v1beta/openai`); required together with MODEL |
-| `LLM_CHAT_PAID_MODEL` | – | Explicit fallback model (e.g. `gemini-3.5-flash-lite`); required together with BASE_URL |
-| `LLM_CHAT_PAID_API`, `LLM_CHAT_PAID_NUM_CTX`, `LLM_CHAT_PAID_REASONING_EFFORT`, `LLM_CHAT_PAID_RESULT_CHARS` | `openai`, –, `none`, `4000` | API style and per-request overrides for the paid host |
-| `LLM_CHAT_PAID_RPM`, `LLM_CHAT_PAID_CHUNK_SIZE`, `LLM_CHAT_PAID_TIMEOUT_SECONDS`, `LLM_CHAT_PAID_SLOW_TIMEOUT_SECONDS` | `10`, `20`, `15`, `45` | Pacing/timeout for the paid host; empty values keep those defaults |
 
-The explicit `LLM_DECISION_*` endpoint is the primary Add Rating and Scraper
-plot-comparison model whenever any of those variables are non-empty; if its
-preflight fails, the explicit fallback is tried before local `OLLAMA_*` models are
-used. With `API=decisions` or `API=systemone` it is also a Move Transcoded genre model,
-with `LLM_CHAT_*` and its paid fallback as the chat backup. Leave all
-`LLM_DECISION_*` variables empty to use only the local Ollama
-configuration. A typed decision request sends both plot descriptions to the provider and
-uses the returned same-film probability directly as the 0–1 plot score
-(existing thresholds are not calibrated for it; previously stored NFO plot
-scores remain cached). The shared library does not
-read the DVBviewer-only `LLM_DECISION_*` names `NUM_CTX`,
-`REASONING_EFFORT`, `THINK` or `SLOW_TIMEOUT_SECONDS`, nor their
-`FALLBACK_` variants; see `movie_nfo_lib/docs/llm-decision.md` for the library
-contract.
+#### Shared LLM service
 
-Choose the protocol separately for each endpoint. Any compatible HTTPS host
-and model ID can be used. `decisions` uses `/decisions` and `x-goog-api-key`;
-`systemone` uses `/systemone` and Bearer authentication. Supply the base URL
-or the full route. For example, to keep a Decisions primary and use a
-[SystemOne fallback](https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b/apireference),
-set the following and supply `LLM_DECISION_FALLBACK_API_KEY` as a secret:
+Deploy the separate `llm-service` stack on the external Docker network `local`
+before updating Avior-Dedup. Keep it on a trusted network. Configure provider
+addresses, models, project keys, request limits and fallback order there only.
+Remove the old `LLM_DECISION_*`, `LLM_CHAT_*` and `OLLAMA_*` variables from the
+Avior-Dedup stack. The Compose default works when both stacks share that network.
 
-```env
-LLM_DECISION_FALLBACK_API=systemone
-LLM_DECISION_FALLBACK_BASE_URL=https://integrate.api.nvidia.com/v1/systemone
-LLM_DECISION_FALLBACK_MODEL=nvidia/nemotron-3.5-decision-8b
-```
+Add Rating and Scraper request preflight and plot comparisons. A valid low score
+is not a failure. Independent model quotas permit overlapping a fallback request
+with the next recording, while file writes remain ordered. Move Transcoded sends
+classification questions, metadata and its confidence threshold. Genre rules,
+report files, approvals, transfer and audit caches stay in Avior-Dedup. No media
+mount is needed on the service. When the service is unreachable, the client does
+not bypass it and send data directly to a provider.
 
-For Decisions preflight, plot comparison and genre routing, each model uses the
-least loaded project with enough remaining budget. Ties alternate. HTTP 429
-puts only the affected key on cooldown; an available second key is tried before
-switching models. Genre batches wait only when neither key can serve them.
-The counters are local to each process. Logs use `Key 0` and `Key 1`, not the
-credentials. An empty or identical second key keeps single-key behavior.
-This does not require enabling parallel requests between models.
-
-With `LLM_DECISION_INDEPENDENT_QUOTAS=1` and two Decisions endpoints, Add Rating
-and Scraper keep the primary model selected after a temporary failure. The
-secondary handles only errors or unavailable budget, never a low score or a
-busy primary. Once a fallback request starts, the next recording may begin
-its comparison. Media and report writes stay in scan order. If the primary
-fails preflight, the scan uses the first working fallback instead. Limits are
-tracked per process, not shared between simultaneous jobs in different modules.
+Open **LLM budgets** in the top bar to see remaining requests per minute (RPM),
+tokens per minute (TPM), daily requests (RPD) and cooldowns by model and key
+number. The service shares a persistent SQLite ledger across workers and both
+applications. Reservations count before the call; reported token usage corrects
+the estimate. These are rolling 60-second and 24-hour local measurements, not
+the provider's balance. Other applications bypassing the gateway are not counted.
 Build-time only, set in the Komodo build configuration rather than the stack
-environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.18`, shown
+environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.19`, shown
 in the Add Rating header).
 
 ### Frontend development
@@ -521,7 +473,7 @@ usable decision model go to chat. Full chat batches run as soon as they are
 ready. The next batch tries Decisions again, respecting key cooldowns and
 local limits. Transfer and reclassification use the same order. Model logs report
 request duration, token use, remaining local budgets and reasons for waits.
-These budgets are process-local, not the provider's account balance.
+These budgets come from the shared service ledger, not the provider's account balance.
 
 A configured chat endpoint (`LLM_CHAT_BASE_URL` + `LLM_CHAT_MODEL`) is the
 fallback for unresolved or failed Decisions requests; without a Decisions

@@ -38,18 +38,15 @@ from __future__ import annotations
 import json
 import os
 import re
-import time
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
 
+from movie_metadata import llm_chat, llm_client
 from movie_metadata.suffixes import VIDEO_SUFFIXES
+
 from .config import Config, version_label
-from .llm_genre import (
-    TRANSIENT_STATUS, RequestError, Settings as LlmSettings,
-    _ask, _pace, _request_interval, fallback_settings,
-)
 from .series import known_series_index, normalize_name, pick_canonical_spelling
 
 CONFLICT_DIR = ".merge_conflicts"
@@ -658,7 +655,7 @@ def single_movie_dir_groups(
     ignored. Targets can be an existing shorter sibling directory or a
     proposed new name derived from the directory names and their EPG
     ``Title=`` sidecars. With ``llm_optimize=True`` the algorithmic proposals
-    are additionally reviewed by the configured ``LLM_CHAT_MODEL`` (opt-in;
+    are additionally reviewed by the configured service or chat model (opt-in;
     failures keep the algorithmic result). Dry-run helper: it never changes
     the filesystem.
     """
@@ -782,9 +779,9 @@ def optimize_single_movie_groups_with_llm(
     cfg: Config,
     log: Callable[[str], None],
     fs: Any = FS,
-    settings: LlmSettings | None = None,
+    settings: llm_chat.Settings | None = None,
 ) -> list[dict[str, Any]]:
-    """Review algorithmic single-movie proposals with ``LLM_CHAT_MODEL``.
+    """Review proposals via the service or an explicitly configured chat session.
 
     Opt-in only: returns the input unchanged when no chat model is configured
     or the request fails. ``drop`` verdicts remove a group (the directories
@@ -793,14 +790,19 @@ def optimize_single_movie_groups_with_llm(
     """
     if not groups:
         return groups
-    settings = settings or LlmSettings.from_env()
-    if not settings.enabled():
-        log("SINGLE MOVIE LLM: disabled (LLM_CHAT_BASE_URL/LLM_CHAT_MODEL not set) — keeping algorithmic proposals")
-        return groups
-    chunk_size = max(1, min(10, int(settings.chunk_size or 10)))
-    interval = _request_interval(settings)
-    last_request = 0.0
-    log(f"SINGLE MOVIE LLM REQUEST: groups={len(groups)} chunk_size={chunk_size} model={settings.model}")
+    if settings is None and llm_client.enabled():
+        session = None
+        chunk_size = 10
+        model = "service"
+    else:
+        settings = settings or llm_chat.Settings.from_env()
+        if not settings.enabled():
+            log("SINGLE MOVIE LLM: disabled (LLM_CHAT_BASE_URL/LLM_CHAT_MODEL not set) — keeping algorithmic proposals")
+            return groups
+        chunk_size = max(1, min(10, int(settings.chunk_size or 10)))
+        session = llm_chat.ChatSession(settings)
+        model = settings.model
+    log(f"SINGLE MOVIE LLM REQUEST: groups={len(groups)} chunk_size={chunk_size} model={model}")
     optimized: list[dict[str, Any]] = []
     for chunk_start in range(0, len(groups), chunk_size):
         chunk = groups[chunk_start:chunk_start + chunk_size]
@@ -833,37 +835,27 @@ def optimize_single_movie_groups_with_llm(
             "Gruppen:\n" + json.dumps(payload, ensure_ascii=False, indent=1)
             + "\n\nAntworte mit dem JSON-Objekt aus der Anweisung."
         )
-        reviews: dict[int, tuple[str, str, str]] = {}
-        active = settings
-        for attempt in (1, 2, 3):
-            last_request = _pace(interval, last_request)
-            try:
-                answer = _ask(active, [
-                    {"role": "system", "content": _SINGLE_MOVIE_LLM_SYSTEM},
-                    {"role": "user", "content": user},
-                ])
-                reviews = _parse_single_movie_reviews(answer, len(chunk))
-                break
-            except RequestError as exc:
-                if exc.status in TRANSIENT_STATUS and attempt == 1:
-                    log(f"SINGLE MOVIE LLM RETRY: {exc}")
-                    time.sleep(max(2.0, interval))
-                    continue
-                paid = fallback_settings(settings) if attempt == 2 else None
-                if paid is not None:
-                    active = paid
-                    log(f"SINGLE MOVIE LLM FALLBACK: {paid.model} — {exc}")
-                    continue
-                log(f"SINGLE MOVIE LLM ERROR: {exc} — keeping algorithmic proposals")
-                break
-            except Exception as exc:  # noqa: BLE001 - proposals stay algorithmic
-                paid = fallback_settings(settings) if attempt == 2 else None
-                if paid is not None:
-                    active = paid
-                    log(f"SINGLE MOVIE LLM FALLBACK: {paid.model} — {exc}")
-                    continue
-                log(f"SINGLE MOVIE LLM ERROR: {exc} — keeping algorithmic proposals")
-                break
+        messages = [
+            {"role": "system", "content": _SINGLE_MOVIE_LLM_SYSTEM},
+            {"role": "user", "content": user},
+        ]
+        try:
+            if session is None:
+                response = llm_client.request("classify", {"task": "review", "messages": messages})
+                for message in response["logs"]:
+                    log(f"SINGLE MOVIE LLM {message}")
+                model = response["model"]
+                answer = response["answer"]
+                if not isinstance(answer, str):
+                    raise ValueError("invalid review answer")
+            else:
+                answer = session.ask(messages, lambda message: log(f"SINGLE MOVIE LLM {message}"))
+            reviews = _parse_single_movie_reviews(answer, len(chunk))
+        except (OSError, ValueError, LookupError, TypeError, RuntimeError) as exc:
+            detail = str(exc) if isinstance(exc, llm_chat.RequestError) else type(exc).__name__
+            log(f"SINGLE MOVIE LLM ERROR: {detail} — keeping algorithmic proposals")
+            optimized.extend(chunk)
+            continue
         for index, group in enumerate(chunk, start=1):
             action, target, reason = reviews.get(index, ("keep", "", ""))
             if action == "drop":
@@ -893,9 +885,9 @@ def optimize_single_movie_groups_with_llm(
                 if reason:
                     log(f"SINGLE MOVIE LLM KEEP: {group.get('id')} — {reason}")
             optimized.append(reviewed)
-    log(f"SINGLE MOVIE LLM SUMMARY: groups_in={len(groups)} groups_out={len(optimized)} "
-        f"model={active.model}"
-        + (f" (fallback from {settings.model})" if active is not settings else ""))
+    if session is not None and session.active is not settings:
+        model = f"{session.active.model} (fallback from {model})"
+    log(f"SINGLE MOVIE LLM SUMMARY: groups_in={len(groups)} groups_out={len(optimized)} model={model}")
     return optimized
 
 

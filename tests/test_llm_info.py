@@ -113,7 +113,7 @@ SYSTEMONE = {"name": SYSTEMONE_MODEL, "ollama": False}
 @pytest.mark.parametrize("extra_keys", [{}, SECOND_KEYS], ids=["single-key", "two-keys"])
 def test_both_modules_report_the_models(monkeypatch, extra_keys, overrides, models):
     for key in list(os.environ):
-        if key.startswith(("LLM_DECISION_", "OLLAMA_")):
+        if key.startswith(("LLM_", "OLLAMA_")):
             monkeypatch.delenv(key, raising=False)
     env = DECISION | DECISION_FALLBACK | OLLAMA | extra_keys | overrides
     for key, value in env.items():
@@ -131,3 +131,25 @@ def test_both_modules_report_the_models(monkeypatch, extra_keys, overrides, mode
         for key, value in env.items():
             if "API_KEY" in key:
                 assert value not in response.text
+
+
+@pytest.mark.parametrize("module", ["addrating", "scraper"])
+def test_service_header_only_exposes_remote_models(monkeypatch, module):
+    from movie_metadata import llm_client
+    from avior_dedup.server.server import app
+
+    monkeypatch.setenv("LLM_SERVICE_URL", "http://service.invalid")
+    for key, value in OLLAMA.items():
+        monkeypatch.setenv(key, value)
+
+    def request(operation):
+        assert operation == "models"
+        return {"models": [D2 | {"api_key": "secret"}], "error": None, "url": URL}
+
+    monkeypatch.setattr(llm_client, "request", request)
+    response = TestClient(app).get(f"/api/{module}/info")
+    assert response.status_code == 200
+    assert response.json() == {
+        "movie_nfo_lib": os.getenv("MOVIE_NFO_LIB_REF"),
+        "llm": {"models": [D2], "error": None},
+    }

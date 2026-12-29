@@ -10,7 +10,9 @@ from unittest.mock import patch
 
 from avior_dedup.move_transcoded import llm_genre, reclassify
 from avior_dedup.move_transcoded.config import Config
-from avior_dedup.move_transcoded.llm_genre import Settings, Verdict
+from movie_metadata import llm_chat
+from movie_metadata.llm_chat import Settings
+from avior_dedup.move_transcoded.llm_genre import Verdict
 from avior_dedup.move_transcoded.series import normalize_name
 
 
@@ -199,7 +201,7 @@ class ReclassifyTests(unittest.TestCase):
                                    reclassify.AUDIT_CACHE_NAME)
             answer = json.dumps({"assignments": [{"index": 1, "genre": "dok", "grund": "Test"}]})
             body = json.dumps({"choices": [{"message": {"content": answer}}]})
-            with patch.object(llm_genre, "_http_post", return_value=(200, body)):
+            with patch.object(llm_chat, "_http_post", return_value=(200, body)):
                 verdicts = llm_genre.suggest_genres(
                     [("Film A", "info=x", "plot")], self.cfg, set(self.cfg.genres),
                     self.log, settings=settings, cache_name=reclassify.AUDIT_CACHE_NAME,

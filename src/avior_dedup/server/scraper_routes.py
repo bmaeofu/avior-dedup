@@ -19,7 +19,7 @@ from avior_dedup import config
 from avior_dedup.server import history
 from avior_dedup.server import source_dirs
 from avior_dedup.server.atomic import atomic_write_text
-from avior_dedup.server.llm_info import llm_models
+from avior_dedup.server.llm_info import header_info
 from avior_dedup.server.schemas import (
     GenresUpdate,
     IgnoredDirsUpdate,
@@ -135,16 +135,9 @@ async def cancel_scraper_run(run_id: int) -> None:
 
 
 @router.get("/info")
-async def get_scraper_info() -> dict[str, Any]:
+def get_scraper_info() -> dict[str, Any]:
     """Return build/LLM information for the scraper header."""
-    model = os.getenv("OLLAMA_MODEL")
-    return {
-        "movie_nfo_lib": os.getenv("MOVIE_NFO_LIB_REF"),
-        "ollama_base_url": os.getenv("OLLAMA_BASE_URL"),
-        "ollama_model": model,
-        "ollama_model_fallback": os.getenv("OLLAMA_MODEL_FALLBACK"),
-        "llm": llm_models(),
-    }
+    return header_info()
 
 
 @router.get("/source-dirs")

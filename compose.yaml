@@ -8,26 +8,12 @@
 #   TMDB_API_KEY
 # Recommended for Add Rating:
 #   OMDB_API_KEY
-#   OLLAMA_BASE_URL, OLLAMA_MODEL
+#   LLM_SERVICE_URL (shared LLM service on the external local network)
 # Optional:
-#   OLLAMA_BASE_URL_FALLBACK, OLLAMA_MODEL_FALLBACK
-#   OLLAMA_NUM_CTX, OLLAMA_REASONING_EFFORT
-#   LLM_DECISION_* (primary plot-comparison endpoint for Add Rating and
-#   Scraper, and Move Transcoded genre endpoint for decisions or systemone;
-#   both explicit endpoints precede the local OLLAMA_* chain.
-#   Primary/fallback each require API, BASE_URL, MODEL and, except
-#   for API=ollama, API_KEY; supports decisions, systemone, openai, ollama. Optional
-#   per-endpoint TIMEOUT_SECONDS and local RPM/TPM/RPD limits.)
 #   TRAKT_KEY
 #   AVIOR_GO_MONGO_URL (defaults to the avior-go instance below)
 #   TZ (defaults to Europe/Berlin)
 #
-# Optional:
-#   LLM_CHAT_* (Move Transcoded chat genre fallback after Decisions or primary
-#   when no Decisions endpoint is configured; off when BASE_URL or MODEL is
-#   empty. API: openai (default) or ollama.)
-#   LLM_CHAT_PAID_* (second chat fallback; off unless API_KEY, BASE_URL and
-#   MODEL are all set explicitly. The free model always runs first.)
 # Optional override:
 #   AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG (defaults to
 #   /config/move_transcoded/config.yaml, seeded from the bundled default)
@@ -56,42 +42,7 @@ services:
       AVIOR_DEDUP_API_TOKEN: ${AVIOR_DEDUP_API_TOKEN:-}
       TMDB_API_KEY: ${TMDB_API_KEY:-}
       OMDB_API_KEY: ${OMDB_API_KEY:-}
-      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
-      OLLAMA_BASE_URL_FALLBACK: ${OLLAMA_BASE_URL_FALLBACK:-}
-      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
-      OLLAMA_MODEL_FALLBACK: ${OLLAMA_MODEL_FALLBACK:-}
-      OLLAMA_NUM_CTX: ${OLLAMA_NUM_CTX:-}
-      OLLAMA_REASONING_EFFORT: ${OLLAMA_REASONING_EFFORT:-}
-      # Plot comparison tries the explicit primary and optional fallback
-      # before the local OLLAMA_* endpoints above. Leaving all settings
-      # empty keeps the legacy Ollama configuration. Primary and optional
-      # fallback each require API, BASE_URL and MODEL (plus API_KEY unless
-      # API=ollama). API selects the protocol: decisions, systemone, openai or ollama.
-      # Optional typed decision AUTH: bearer, x-api-key or x-goog-api-key.
-      # TIMEOUT_SECONDS defaults to 30; RPM/TPM/RPD are optional process-local
-      # request/token limits.
-      LLM_DECISION_API: ${LLM_DECISION_API:-}
-      LLM_DECISION_AUTH: ${LLM_DECISION_AUTH:-}
-      LLM_DECISION_BASE_URL: ${LLM_DECISION_BASE_URL:-}
-      LLM_DECISION_MODEL: ${LLM_DECISION_MODEL:-}
-      LLM_DECISION_API_KEY: ${LLM_DECISION_API_KEY:-}
-      LLM_DECISION_API_KEY_1: ${LLM_DECISION_API_KEY_1:-}
-      LLM_DECISION_TIMEOUT_SECONDS: ${LLM_DECISION_TIMEOUT_SECONDS:-}
-      LLM_DECISION_RPM: ${LLM_DECISION_RPM:-}
-      LLM_DECISION_TPM: ${LLM_DECISION_TPM:-}
-      LLM_DECISION_RPD: ${LLM_DECISION_RPD:-}
-      LLM_DECISION_FALLBACK_API: ${LLM_DECISION_FALLBACK_API:-}
-      LLM_DECISION_FALLBACK_AUTH: ${LLM_DECISION_FALLBACK_AUTH:-}
-      LLM_DECISION_FALLBACK_BASE_URL: ${LLM_DECISION_FALLBACK_BASE_URL:-}
-      LLM_DECISION_FALLBACK_MODEL: ${LLM_DECISION_FALLBACK_MODEL:-}
-      LLM_DECISION_FALLBACK_API_KEY: ${LLM_DECISION_FALLBACK_API_KEY:-}
-      LLM_DECISION_FALLBACK_API_KEY_1: ${LLM_DECISION_FALLBACK_API_KEY_1:-}
-      LLM_DECISION_FALLBACK_TIMEOUT_SECONDS: ${LLM_DECISION_FALLBACK_TIMEOUT_SECONDS:-}
-      LLM_DECISION_FALLBACK_RPM: ${LLM_DECISION_FALLBACK_RPM:-}
-      LLM_DECISION_FALLBACK_TPM: ${LLM_DECISION_FALLBACK_TPM:-}
-      LLM_DECISION_FALLBACK_RPD: ${LLM_DECISION_FALLBACK_RPD:-}
-      # Add Rating, Scraper and Move Transcoded: only for independent model quotas.
-      LLM_DECISION_INDEPENDENT_QUOTAS: ${LLM_DECISION_INDEPENDENT_QUOTAS:-0}
+      LLM_SERVICE_URL: ${LLM_SERVICE_URL:-http://llm-service:8643}
       TRAKT_KEY: ${TRAKT_KEY:-}
       AVIOR_GO_MONGO_URL: ${AVIOR_GO_MONGO_URL:-mongodb://192.168.178.75:27017}
       # App runtime: config dir, module config override, server port.
@@ -100,37 +51,6 @@ services:
       AVIOR_DEDUP_CONFIG_DIR: ${AVIOR_DEDUP_CONFIG_DIR:-/config}
       AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG: ${AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG:-/config/move_transcoded/config.yaml}
       AVIOR_DEDUP_PORT: ${AVIOR_DEDUP_PORT:-8642}
-      # Move Transcoded: chat genre fallback for recordings no rule classifies
-      # (after typed decision endpoints, or primary when none are configured).
-      # Off unless LLM_CHAT_BASE_URL and LLM_CHAT_MODEL are set.
-      LLM_CHAT_API: ${LLM_CHAT_API:-openai}
-      LLM_CHAT_BASE_URL: ${LLM_CHAT_BASE_URL:-}
-      LLM_CHAT_MODEL: ${LLM_CHAT_MODEL:-}
-      LLM_CHAT_API_KEY: ${LLM_CHAT_API_KEY:-}
-      LLM_CHAT_NUM_CTX: ${LLM_CHAT_NUM_CTX:-}
-      LLM_CHAT_REASONING_EFFORT: ${LLM_CHAT_REASONING_EFFORT:-none}
-      LLM_CHAT_RESULT_CHARS: ${LLM_CHAT_RESULT_CHARS:-4000}
-      # Gemini free tier allows 15 RPM; 10 leaves headroom for retries/other
-      # consumers. 0 disables the pacing between chunks.
-      LLM_CHAT_RPM: ${LLM_CHAT_RPM:-10}
-      # Items per request; 40 halves the request count of a full scan.
-      LLM_CHAT_CHUNK_SIZE: ${LLM_CHAT_CHUNK_SIZE:-20}
-      LLM_CHAT_TIMEOUT_SECONDS: ${LLM_CHAT_TIMEOUT_SECONDS:-15}
-      LLM_CHAT_SLOW_TIMEOUT_SECONDS: ${LLM_CHAT_SLOW_TIMEOUT_SECONDS:-45}
-      # Second chat fallback for Move Transcoded LLM calls. The free model
-      # above is always tried first. The fallback stays off unless API_KEY,
-      # BASE_URL and MODEL are all set explicitly (e.g. an AI Studio model).
-      LLM_CHAT_PAID_API: ${LLM_CHAT_PAID_API:-openai}
-      LLM_CHAT_PAID_BASE_URL: ${LLM_CHAT_PAID_BASE_URL:-}
-      LLM_CHAT_PAID_MODEL: ${LLM_CHAT_PAID_MODEL:-}
-      LLM_CHAT_PAID_API_KEY: ${LLM_CHAT_PAID_API_KEY:-}
-      LLM_CHAT_PAID_NUM_CTX: ${LLM_CHAT_PAID_NUM_CTX:-}
-      LLM_CHAT_PAID_REASONING_EFFORT: ${LLM_CHAT_PAID_REASONING_EFFORT:-none}
-      LLM_CHAT_PAID_RESULT_CHARS: ${LLM_CHAT_PAID_RESULT_CHARS:-4000}
-      LLM_CHAT_PAID_RPM: ${LLM_CHAT_PAID_RPM:-10}
-      LLM_CHAT_PAID_CHUNK_SIZE: ${LLM_CHAT_PAID_CHUNK_SIZE:-20}
-      LLM_CHAT_PAID_TIMEOUT_SECONDS: ${LLM_CHAT_PAID_TIMEOUT_SECONDS:-15}
-      LLM_CHAT_PAID_SLOW_TIMEOUT_SECONDS: ${LLM_CHAT_PAID_SLOW_TIMEOUT_SECONDS:-45}
     volumes:
       - "/mnt/user/media:/media"
       - "/mnt/user/recording_pool:/mnt/user/recording_pool"

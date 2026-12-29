@@ -25,8 +25,9 @@ from movie_metadata.moves import move_set_atomic, safe_move_dir
 
 from . import classify
 from .config import Config, module_data_dir, version_label
+from movie_metadata import llm_client
+from movie_metadata.llm_chat import Settings
 from .llm_genre import (
-    Settings,
     Verdict,
     _fallback_cache_name,
     suggest_genres,
@@ -350,7 +351,7 @@ def _write_reports(report_dir: Path, summary: Summary, cfg: Config,
     csv_path = report_dir / "reclassify_report.csv"
     json_path = report_dir / REPORT_FILE
     counts = summary.counts()
-    model = settings.model if settings else ""
+    model = settings.model if settings else "LLM service"
     generated = datetime.now().isoformat(timespec="seconds")
     lines = [
         "# Reclassification audit",
@@ -440,7 +441,8 @@ def run_audit(
     only: Sequence[str] | None = None,
 ) -> dict[str, int]:
     """Audit the genre roots; write reports and return the summary counters."""
-    settings = settings or Settings.from_env()
+    if settings is None and not llm_client.enabled():
+        settings = Settings.from_env()
     media_root = media_root or cfg.media_root
     target_dir = Path(report_dir) if report_dir is not None else Path(cfg.log_file).parent
     if not target_dir.is_absolute():

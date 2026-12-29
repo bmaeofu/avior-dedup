@@ -14,32 +14,6 @@ _FORWARDED_VARS = {
     "AVIOR_DEDUP_PORT": "8642",
 }
 
-# Every env name that movie_metadata.llm_provider reads for plot comparison
-# (primary and fallback). DVBviewer-only names (NUM_CTX, THINK,
-# REASONING_EFFORT, SLOW_TIMEOUT_SECONDS) are intentionally not forwarded.
-_LLM_DECISION_VARS = (
-    "LLM_DECISION_API",
-    "LLM_DECISION_AUTH",
-    "LLM_DECISION_BASE_URL",
-    "LLM_DECISION_MODEL",
-    "LLM_DECISION_API_KEY",
-    "LLM_DECISION_API_KEY_1",
-    "LLM_DECISION_TIMEOUT_SECONDS",
-    "LLM_DECISION_RPM",
-    "LLM_DECISION_TPM",
-    "LLM_DECISION_RPD",
-    "LLM_DECISION_FALLBACK_API",
-    "LLM_DECISION_FALLBACK_AUTH",
-    "LLM_DECISION_FALLBACK_BASE_URL",
-    "LLM_DECISION_FALLBACK_MODEL",
-    "LLM_DECISION_FALLBACK_API_KEY",
-    "LLM_DECISION_FALLBACK_API_KEY_1",
-    "LLM_DECISION_FALLBACK_TIMEOUT_SECONDS",
-    "LLM_DECISION_FALLBACK_RPM",
-    "LLM_DECISION_FALLBACK_TPM",
-    "LLM_DECISION_FALLBACK_RPD",
-)
-
 
 def _environment() -> dict[str, str]:
     compose = _REPO / "compose.yaml"
@@ -57,12 +31,11 @@ def test_documented_app_env_vars_are_forwarded_with_safe_defaults():
         )
 
 
-def test_decision_endpoint_env_vars_are_forwarded_empty_by_default():
+def test_llm_configuration_only_forwards_the_service_url():
     environment = _environment()
-    for name in _LLM_DECISION_VARS:
-        assert environment.get(name) == f"${{{name}:-}}", (
-            f"compose.yaml must forward {name} with an empty default"
-        )
+    assert {k: v for k, v in environment.items() if k.startswith(("LLM_", "OLLAMA"))} == {
+        "LLM_SERVICE_URL": "${LLM_SERVICE_URL:-http://llm-service:8643}",
+    }
 
 
 def test_every_compose_env_var_is_documented_in_the_readme():

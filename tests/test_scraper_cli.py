@@ -24,6 +24,17 @@ def _invoke(monkeypatch, argv: list[str]) -> int:
 
 
 def test_completed_scan_with_zero_created_nfos_exits_zero(tmp_path, monkeypatch):
+    from movie_metadata import llm, llm_client
+
+    calls = []
+
+    def service(operation, payload):
+        calls.append(operation)
+        return {"ok": True, "client_key": llm.PREFERRED, "model": "offline", "logs": []}
+
+    monkeypatch.setenv("LLM_SERVICE_URL", "http://llm-service.invalid")
+    monkeypatch.setattr(llm, "_remote_preflight", None)
+    monkeypatch.setattr(llm_client, "request", service)
     source = tmp_path / "empty"
     source.mkdir()
     output = tmp_path / "scraper_output.txt"
@@ -31,6 +42,7 @@ def test_completed_scan_with_zero_created_nfos_exits_zero(tmp_path, monkeypatch)
     code = _invoke(monkeypatch, [str(source), str(output)])
 
     assert code == 0
+    assert calls == ["preflight"]
     text = output.read_text(encoding="utf-8")
     assert "SUMMARY:" in text
 

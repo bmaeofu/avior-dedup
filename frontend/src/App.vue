@@ -6,6 +6,7 @@ import { useDisplay, useTheme } from 'vuetify'
 import { setLocale, type Locale } from './i18n'
 import { MODULES } from './moduleNav'
 import ConfirmDialog from './components/ConfirmDialog.vue'
+import LlmBudgetsDialog from './components/LlmBudgetsDialog.vue'
 
 const gitHash = import.meta.env.VITE_GIT_HASH || 'dev'
 const libVersion = ref('')
@@ -108,6 +109,7 @@ onMounted(() => {
       <span v-if="!mobile" class="text-caption text-medium-emphasis mr-2">
         {{ gitHash }}<template v-if="libVersion"> · lib {{ libVersion }}</template>
       </span>
+      <LlmBudgetsDialog />
       <v-btn-toggle
         :model-value="locale"
         mandatory

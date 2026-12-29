@@ -9,6 +9,7 @@ import threading
 import unittest
 from unittest.mock import Mock, patch
 
+from movie_metadata import llm_chat, llm_classification, llm_router
 from avior_dedup.move_transcoded import llm_genre
 from avior_dedup.move_transcoded.series import normalize_name
 from avior_dedup.move_transcoded.config import Config
@@ -35,26 +36,26 @@ ENV = {
 
 class SettingsTests(unittest.TestCase):
     def test_disabled_without_base_url_or_model(self):
-        self.assertFalse(llm_genre.Settings.from_env({}).enabled())
+        self.assertFalse(llm_chat.Settings.from_env({}).enabled())
         self.assertFalse(
-            llm_genre.Settings.from_env({"LLM_CHAT_BASE_URL": "http://x"}).enabled()
+            llm_chat.Settings.from_env({"LLM_CHAT_BASE_URL": "http://x"}).enabled()
         )
-        self.assertTrue(llm_genre.Settings.from_env(ENV).enabled())
+        self.assertTrue(llm_chat.Settings.from_env(ENV).enabled())
 
     def test_chunk_size_from_env_is_bounded(self):
-        self.assertEqual(llm_genre.Settings.from_env({}).chunk_size, 20)
+        self.assertEqual(llm_chat.Settings.from_env({}).chunk_size, 20)
         self.assertEqual(
-            llm_genre.Settings.from_env({"LLM_CHAT_CHUNK_SIZE": "40"}).chunk_size, 40
+            llm_chat.Settings.from_env({"LLM_CHAT_CHUNK_SIZE": "40"}).chunk_size, 40
         )
         self.assertEqual(
-            llm_genre.Settings.from_env({"LLM_CHAT_CHUNK_SIZE": "500"}).chunk_size, 50
+            llm_chat.Settings.from_env({"LLM_CHAT_CHUNK_SIZE": "500"}).chunk_size, 50
         )
 
     def test_explicit_paid_base_url_and_model_are_used(self):
         env = {**ENV, "LLM_CHAT_PAID_API_KEY": "paid",
                "LLM_CHAT_PAID_BASE_URL": "https://generativelanguage.googleapis.com/v1beta/openai",
                "LLM_CHAT_PAID_MODEL": "gemini-3.5-flash-lite"}
-        paid = llm_genre.Settings.for_paid(env)
+        paid = llm_chat.Settings.for_paid(env)
         self.assertEqual(paid.base_url, env["LLM_CHAT_PAID_BASE_URL"])
         self.assertEqual(paid.model, "gemini-3.5-flash-lite")
         self.assertEqual(paid.api_key, "paid")
@@ -62,11 +63,11 @@ class SettingsTests(unittest.TestCase):
 
     def test_paid_fallback_requires_explicit_base_url_and_model(self):
         base = {**ENV, "LLM_CHAT_PAID_API_KEY": "paid"}
-        self.assertFalse(llm_genre.Settings.for_paid(base).fallback_ready())
-        self.assertFalse(llm_genre.Settings.for_paid(
+        self.assertFalse(llm_chat.Settings.for_paid(base).fallback_ready())
+        self.assertFalse(llm_chat.Settings.for_paid(
             {**base, "LLM_CHAT_PAID_BASE_URL": "https://paid.example/v1"}
         ).fallback_ready())
-        self.assertFalse(llm_genre.Settings.for_paid(
+        self.assertFalse(llm_chat.Settings.for_paid(
             {**base, "LLM_CHAT_PAID_MODEL": "paid-model"}
         ).fallback_ready())
 
@@ -74,7 +75,7 @@ class SettingsTests(unittest.TestCase):
         env = {**ENV,
                "LLM_CHAT_PAID_BASE_URL": "https://paid.example/v1",
                "LLM_CHAT_PAID_MODEL": "paid-model"}
-        paid = llm_genre.Settings.for_paid(env)
+        paid = llm_chat.Settings.for_paid(env)
         self.assertEqual(paid.api_key, "")
         self.assertFalse(paid.fallback_ready())
 
@@ -83,7 +84,7 @@ class SettingsTests(unittest.TestCase):
         env = {**ENV, "LLM_CHAT_PAID_API_KEY": "paid",
                "LLM_CHAT_PAID_BASE_URL": "https://paid.example/v1",
                "LLM_CHAT_PAID_MODEL": "paid-model"}
-        choice = llm_genre.describe_paid_fallback(lines.append, env)
+        choice = llm_chat.describe_paid_fallback(lines.append, env)
         self.assertEqual(choice.model, "paid-model")
         self.assertTrue(any(line.startswith("LLM PAID SELECTION: paid-model — configured")
                             for line in lines), lines)
@@ -93,24 +94,24 @@ class SettingsTests(unittest.TestCase):
                "LLM_CHAT_PAID_BASE_URL": "https://example.test/v1?token=hidden",
                "LLM_CHAT_PAID_MODEL": ENV["LLM_CHAT_MODEL"]}
         lines = []
-        llm_genre.describe_paid_fallback(lines.append, env)
+        llm_chat.describe_paid_fallback(lines.append, env)
         self.assertIn("same model", lines[0])
         self.assertNotIn("hidden", lines[0])
         self.assertNotIn("secret-key", lines[0])
 
     def test_run_start_reports_disabled_paid_fallback(self):
         lines: list[str] = []
-        choice = llm_genre.describe_paid_fallback(
+        choice = llm_chat.describe_paid_fallback(
             lines.append, {**ENV, "LLM_CHAT_PAID_API_KEY": "paid"})
         self.assertFalse(choice.fallback_ready())
         self.assertTrue(any(line.startswith("LLM PAID SELECTION: disabled")
                             for line in lines), lines)
 
     def test_default_rpm_leaves_headroom_below_gemini_free_tier(self):
-        self.assertEqual(llm_genre.Settings.from_env({}).rpm, 10)
+        self.assertEqual(llm_chat.Settings.from_env({}).rpm, 10)
 
     def test_defaults_and_overrides(self):
-        settings = llm_genre.Settings.from_env(ENV)
+        settings = llm_chat.Settings.from_env(ENV)
         self.assertEqual(settings.api, "openai")
         self.assertEqual(settings.reasoning, "none")
         self.assertEqual(settings.timeout, 15.0)
@@ -118,7 +119,7 @@ class SettingsTests(unittest.TestCase):
         self.assertEqual(settings.result_chars, 4000)
         self.assertIsNone(settings.num_ctx)
 
-        custom = llm_genre.Settings.from_env(
+        custom = llm_chat.Settings.from_env(
             {**ENV, "LLM_CHAT_API": "Ollama", "LLM_CHAT_NUM_CTX": "8192",
              "LLM_CHAT_TIMEOUT_SECONDS": "7"}
         )
@@ -145,7 +146,9 @@ class SuggestGenresTests(unittest.TestCase):
         self.lines: list[str] = []
 
     def _run(self, items, posts=None, env=None, stats=None):
-        llm_genre.RETRY_DELAY_SECONDS = 0
+        retry = patch.object(llm_chat, "RETRY_DELAY_SECONDS", 0)
+        retry.start()
+        self.addCleanup(retry.stop)
         if env:
             self.env.stop()
             self.env = patch.dict(os.environ, {
@@ -164,7 +167,7 @@ class SuggestGenresTests(unittest.TestCase):
                 return answer
             return 200, json.dumps(answer)
 
-        with patch.object(llm_genre, "_http_post", fake_post):
+        with patch.object(llm_chat, "_http_post", fake_post):
             verdicts = llm_genre.suggest_genres(
                 items, self.cfg, set(self.cfg.genres), self.lines.append, stats=stats
             )
@@ -334,7 +337,7 @@ class SuggestGenresTests(unittest.TestCase):
     def test_requests_are_paced_to_the_rpm_limit(self):
         # Gemini free tier allows 15 rpm -> one request every 4 s
         waits: list[float] = []
-        real_sleep = llm_genre.time.sleep
+        real_sleep = llm_chat.time.sleep
 
         def fake_sleep(seconds):
             waits.append(seconds)
@@ -343,12 +346,12 @@ class SuggestGenresTests(unittest.TestCase):
         answer = {"choices": [{"message": {"content": json.dumps(
             {"assignments": [{"index": 1, "genre": "dok"}]}
         )}}]}
-        llm_genre.time.sleep = fake_sleep
+        llm_chat.time.sleep = fake_sleep
         try:
             _verdicts, calls = self._run(items, posts=[answer],
                                          env={"LLM_CHAT_RPM": "15"})
         finally:
-            llm_genre.time.sleep = real_sleep
+            llm_chat.time.sleep = real_sleep
         self.assertEqual(len(calls), 3)
         # two gaps between three requests, each about 60/15 seconds
         self.assertEqual(len(waits), 2, waits)
@@ -403,10 +406,14 @@ class SuggestGenresTests(unittest.TestCase):
         answer = {"choices": [{"message": {"content": json.dumps(
             {"assignments": [{"index": 1, "genre": "dok"}]}
         )}}]}
-        verdicts, calls = self._run(
-            [("Fragwürdige Doku - Teil 1", "")],
-            posts=[(429, '{"error":{"message":"Resource exhausted: try again"}}'), answer],
-        )
+        clock = [1.0]
+        with patch("time.monotonic", side_effect=lambda: clock[0]), \
+                patch("time.sleep", side_effect=lambda delay: clock.__setitem__(0, clock[0] + delay)):
+            verdicts, calls = self._run(
+                [("Fragwürdige Doku - Teil 1", "")],
+                posts=[(429, '{"error":{"message":"Resource exhausted: try again"}}'), answer],
+            )
+        self.assertGreaterEqual(clock[0], 61)
         self.assertEqual(len(calls), 2)
         self.assertEqual(len(verdicts), 1)
 
@@ -420,7 +427,7 @@ class SuggestGenresTests(unittest.TestCase):
         ]
         answer = {"choices": [{"message": {"content": json.dumps(
             {"assignments": assignments})}}]}
-        clean = llm_genre.Settings.from_env({**ENV, "LLM_CHAT_RESULT_CHARS": "4000"})
+        clean = llm_chat.Settings.from_env({**ENV, "LLM_CHAT_RESULT_CHARS": "4000"})
         verdicts, calls = self._run(
             [(f"Sendung {i}", "") for i in range(1, 41)],
             posts=[answer], env={"LLM_CHAT_RESULT_CHARS": "4000",
@@ -515,9 +522,9 @@ class DecisionGenreTests(unittest.TestCase):
             return 200, json.dumps(posts[0])
 
         endpoints = [endpoint] if fallback is None else [endpoint, fallback]
-        with patch.object(llm_genre, "load_configured_endpoints",
+        with patch.object(llm_router, "load_configured_endpoints",
                           return_value=endpoints), \
-                patch.object(llm_genre, "_http_post", side_effect=fake_post) as post:
+                patch.object(llm_chat, "_http_post", side_effect=fake_post) as post:
             verdicts = llm_genre.suggest_genres(
                 items, self.cfg, set(self.cfg.genres), self.lines.append,
                 video_paths=video_paths,
@@ -826,7 +833,7 @@ class DecisionGenreTests(unittest.TestCase):
                 answer = Mock(status_code=200, headers={})
                 answer.json.return_value = {"answers": {"dok": {"type": "noul", "noul": 0.9}}}
                 with patch("movie_metadata.llm_provider.requests.post", return_value=answer) as decision, \
-                        patch.object(llm_genre, "_http_post") as chat:
+                        patch.object(llm_chat, "_http_post") as chat:
                     verdicts = llm_genre.suggest_genres([(valid, "", "")], self.cfg, {"dok"}, self.lines.append)
                 decision.assert_called_once()
                 self.assertEqual(decision.call_args.kwargs["json"]["model"], valid)
@@ -857,7 +864,7 @@ class DecisionGenreTests(unittest.TestCase):
             return 200, json.dumps(CHAT_ANSWER)
 
         with patch("movie_metadata.llm_provider.requests.post", side_effect=post), \
-                patch.object(llm_genre, "_http_post", side_effect=chat):
+                patch.object(llm_chat, "_http_post", side_effect=chat):
             verdicts = llm_genre.suggest_genres([("First", "", ""), ("Next", "", "")], self.cfg,
                                                set(self.cfg.genres), self.lines.append)
         self.assertEqual(calls[:5], ["primary-key0", "primary-key1", "fallback-key0", "fallback-key1", "chat"])
@@ -894,7 +901,7 @@ class DecisionGenreTests(unittest.TestCase):
         with patch("movie_metadata.llm_provider.requests.post", side_effect=post), \
                 patch("time.monotonic", side_effect=lambda: clock[0]), \
                 patch("time.sleep", side_effect=AssertionError("unexpected wait")) as sleep, \
-                patch.object(llm_genre, "_http_post", side_effect=chat):
+                patch.object(llm_chat, "_http_post", side_effect=chat):
             verdicts = llm_genre.suggest_genres(items, self.cfg, set(self.cfg.genres), self.lines.append)
         sleep.assert_not_called()
         self.assertEqual(calls[:6], ["primary-key0", "primary-key1", "fallback-key0", "fallback-key1", "chat", "chat"])
@@ -913,8 +920,8 @@ class DecisionGenreTests(unittest.TestCase):
             calls.append(now[0])
             return (200, json.dumps(CHAT_ANSWER)) if len(calls) == 1 else (429, "You exceeded your current quota")
 
-        with patch.object(llm_genre, "load_configured_endpoints", return_value=[primary]), \
-                patch.object(llm_genre, "_http_post", side_effect=chat), \
+        with patch.object(llm_router, "load_configured_endpoints", return_value=[primary]), \
+                patch.object(llm_chat, "_http_post", side_effect=chat), \
                 patch("time.monotonic", side_effect=lambda: now[0]), \
                 patch("time.sleep", side_effect=lambda seconds: now.__setitem__(0, now[0] + seconds)):
             llm_genre.suggest_genres([("A", ""), ("B", ""), ("C", "")], self.cfg,
@@ -925,9 +932,9 @@ class DecisionGenreTests(unittest.TestCase):
 
     def test_invalid_decision_configuration_explains_chat_route_without_leaking_secret(self):
         self._set_env({**ENV, "LLM_DECISION_API_KEY": "decision-secret"})
-        with patch.object(llm_genre, "load_configured_endpoints",
+        with patch.object(llm_router, "load_configured_endpoints",
                           side_effect=ValueError("Invalid key: decision-secret")), \
-                patch.object(llm_genre, "_http_post",
+                patch.object(llm_chat, "_http_post",
                              return_value=(200, json.dumps(CHAT_ANSWER))) as post:
             verdicts = llm_genre.suggest_genres(
                 [("Doku", "", "")], self.cfg, set(self.cfg.genres), self.lines.append,
@@ -1029,7 +1036,7 @@ class DecisionGenreTests(unittest.TestCase):
             return response
 
         with patch("movie_metadata.llm_provider.requests.post", side_effect=post), \
-                patch.object(llm_genre, "_http_post") as chat:
+                patch.object(llm_chat, "_http_post") as chat:
             for _ in range(2):
                 self.lines.clear()
                 verdicts = llm_genre.suggest_genres(
@@ -1082,8 +1089,8 @@ class DecisionGenreTests(unittest.TestCase):
 
         with patch("movie_metadata.llm_provider.requests.post", side_effect=post), \
                 patch("movie_metadata.llm_provider.time.sleep", side_effect=AssertionError("unexpected wait")), \
-                patch.object(llm_genre, "DECISION_ATTEMPTS", 1), \
-                patch.object(llm_genre, "_http_post") as chat:
+                patch.object(llm_router, "DECISION_ATTEMPTS", 1), \
+                patch.object(llm_chat, "_http_post") as chat:
             summary = run_transfer(
                 self.cfg, self.lines.append,
                 os.path.join(media, "moveplan.txt"), set(self.cfg.genres),
@@ -1108,7 +1115,7 @@ class DecisionGenreTests(unittest.TestCase):
         })
         self._set_env({})
         lines: list[str] = []
-        with patch.object(llm_genre, "load_configured_endpoints",
+        with patch.object(llm_router, "load_configured_endpoints",
                           return_value=[endpoint]):
             summary = run_transfer(
                 Config(media_root=media), lines.append,
@@ -1140,7 +1147,7 @@ class DecisionGenreTests(unittest.TestCase):
 
     def test_three_letter_codes_stay_unique_for_colliding_genres(self):
         offered = ["krimi", "krimi2", "dok"]
-        questions = llm_genre._decision_questions(offered, self.cfg, 1)
+        questions = llm_classification.questions_for(llm_genre._question_templates(offered, self.cfg), 1)
         self.assertEqual(set(questions), {"krimi", "krimi2", "dok"})
 
     def test_decision_verdict_is_cached_separately_from_chat(self):
@@ -1207,7 +1214,7 @@ class WeakKeywordTests(unittest.TestCase):
             self.requests.append(payload)
             return 200, json.dumps(answers[min(self.calls - 1, len(answers) - 1)])
 
-        with patch.object(llm_genre, "_http_post", fake_post):
+        with patch.object(llm_chat, "_http_post", fake_post):
             summary = run_transfer(self.cfg, self.lines.append, self.plan_path,
                                    set(self.cfg.genres))
         plan = [
@@ -1330,7 +1337,7 @@ class TransferIntegrationTests(unittest.TestCase):
 
         lines: list[str] = []
         with patch.object(
-            llm_genre, "_http_post",
+            llm_chat, "_http_post",
             lambda *args, **kwargs: (200, json.dumps(CHAT_ANSWER)),
         ):
             summary = run_transfer(
