@@ -346,16 +346,16 @@ docker compose up -d
 
 #### Shared LLM service
 
-Deploy the separate `llm-service` stack on the external Docker network `local`
-before updating Avior-Dedup. Keep it on a trusted network. Configure provider
-addresses, models, project keys, request limits and fallback order there only.
+Upgrade Avior-Dedup and the separate `llm-service` stack together on the trusted
+Docker network `local`. Configure providers, keys, limits, tasks and fallback
+order in the gateway HTTPS administration interface on LAN port 8644.
 Remove the old `LLM_DECISION_*`, `LLM_CHAT_*` and `OLLAMA_*` variables from the
 Avior-Dedup stack. The Compose default works when both stacks share that network.
 
-Add Rating and Scraper request preflight and plot comparisons. A valid low score
-is not a failure. Independent model quotas permit overlapping a fallback request
-with the next recording, while file writes remain ordered. Move Transcoded sends
-classification questions, metadata and its confidence threshold. Genre rules,
+Add Rating and Scraper run preflight and evaluate comparisons in the shared
+library. A valid low score is not a failure. Independent quotas allow overlap
+with the next recording while file writes remain ordered. Move Transcoded sends
+questions and metadata and applies its threshold locally. Genre rules,
 report files, approvals, transfer and audit caches stay in Avior-Dedup. No media
 mount is needed on the service. When the service is unreachable, the client does
 not bypass it and send data directly to a provider.

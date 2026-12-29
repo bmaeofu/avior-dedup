@@ -43,7 +43,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
 
-from movie_metadata import llm_chat, llm_client
+from movie_metadata import llm_chat, llm_client, llm_router
 from movie_metadata.suffixes import VIDEO_SUFFIXES
 
 from .config import Config, version_label
@@ -790,10 +790,20 @@ def optimize_single_movie_groups_with_llm(
     """
     if not groups:
         return groups
-    if settings is None and llm_client.enabled():
+    if llm_client.enabled():
         session = None
         chunk_size = 10
-        model = "service"
+        try:
+            catalog = llm_client.discover()
+        except (RuntimeError, ValueError):
+            log("SINGLE MOVIE LLM ERROR: service discovery failed — keeping algorithmic proposals")
+            return groups
+        route = llm_router.fixed_chat(catalog)
+        if route is None:
+            log("SINGLE MOVIE LLM: no fixed chat model — keeping algorithmic proposals")
+            return groups
+        model = route.model
+        refreshed = False
     else:
         settings = settings or llm_chat.Settings.from_env()
         if not settings.enabled():
@@ -841,11 +851,31 @@ def optimize_single_movie_groups_with_llm(
         ]
         try:
             if session is None:
-                response = llm_client.request("classify", {"task": "review", "messages": messages})
-                for message in response["logs"]:
-                    log(f"SINGLE MOVIE LLM {message}")
-                model = response["model"]
-                answer = response["answer"]
+                route = llm_router.fixed_chat(catalog)
+                if route is None:
+                    optimized.extend(groups[chunk_start:])
+                    break
+                using_paid = False
+                while True:
+                    try:
+                        response = route.complete(messages)
+                        break
+                    except llm_client.ServiceError as exc:
+                        if exc.status_code == 429 and not using_paid and catalog.paid is not None:
+                            log("SINGLE MOVIE LLM FALLBACK: quota")
+                            route = catalog.paid
+                            using_paid = True
+                        elif exc.status_code == 404 and not refreshed:
+                            refreshed = True
+                            catalog = llm_client.discover()
+                            replacement = catalog.paid if using_paid else llm_router.fixed_chat(catalog)
+                            if replacement is None or replacement.id == route.id:
+                                raise
+                            route = replacement
+                        else:
+                            raise
+                model = response.get("model", route.model)
+                answer = response["choices"][0]["message"]["content"]
                 if not isinstance(answer, str):
                     raise ValueError("invalid review answer")
             else:
@@ -854,6 +884,9 @@ def optimize_single_movie_groups_with_llm(
         except (OSError, ValueError, LookupError, TypeError, RuntimeError) as exc:
             detail = str(exc) if isinstance(exc, llm_chat.RequestError) else type(exc).__name__
             log(f"SINGLE MOVIE LLM ERROR: {detail} — keeping algorithmic proposals")
+            if isinstance(exc, llm_client.ServiceError) and exc.status_code in (404, 422, 429):
+                optimized.extend(groups[chunk_start:])
+                break
             optimized.extend(chunk)
             continue
         for index, group in enumerate(chunk, start=1):

@@ -28,9 +28,18 @@ def test_completed_scan_with_zero_created_nfos_exits_zero(tmp_path, monkeypatch)
 
     calls = []
 
-    def service(operation, payload):
+    def service(operation, payload=None):
         calls.append(operation)
-        return {"ok": True, "client_key": llm.PREFERRED, "model": "offline", "logs": []}
+        if operation == "tasks":
+            return {"revision": 1, "independent_quotas": False, "paid": None, "tasks": [{
+                "id": "decision", "name": "Decision", "kind": "decision", "steps": [{
+                    "id": "offline-route", "api": "decisions", "model": "offline", "typed": True,
+                    "timeout_seconds": 30, "parallelism": 1, "max_output_tokens": None, "allow_queries": False,
+                }],
+            }]}
+        assert payload["id"] == "offline-route" and payload["input_text"] == "preflight"
+        return {"model": "offline", "usage": {"total_tokens": 1},
+                "answers": {"same_movie": {"type": "noul", "noul": 0.6}}}
 
     monkeypatch.setenv("LLM_SERVICE_URL", "http://llm-service.invalid")
     monkeypatch.setattr(llm, "_remote_preflight", None)
@@ -42,7 +51,7 @@ def test_completed_scan_with_zero_created_nfos_exits_zero(tmp_path, monkeypatch)
     code = _invoke(monkeypatch, [str(source), str(output)])
 
     assert code == 0
-    assert calls == ["preflight"]
+    assert calls == ["tasks", "decisions"]
     text = output.read_text(encoding="utf-8")
     assert "SUMMARY:" in text
 

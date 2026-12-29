@@ -377,10 +377,15 @@ def suggest_genres(
         load_cache=_load_cache, store_cache=_store_cache, cache_name=cache_name,
         paid_cache_name=_fallback_cache_name(cache_name),
     )
+    catalog = None
     if llm_client.enabled():
-        return classification.classify_remote(
-            items, task=task, questions=templates, system=SYSTEM_PROMPT,
-            menu=menu, record=record, log=log, stats=stats,
-        )
+        try:
+            catalog = llm_client.discover()
+        except (RuntimeError, ValueError):
+            if stats is not None:
+                stats.update(failed_chunks=1, aborted=1)
+            log("LLM GENRE ERROR: service discovery failed; recordings stay unresolved")
+            return {}
     return llm_router.classify(items, task, log, settings=settings, stats=stats,
-                               fallback=fallback, use_paid_fallback=use_paid_fallback)
+                               fallback=fallback, use_paid_fallback=use_paid_fallback,
+                               remote_catalog=catalog)

@@ -876,24 +876,25 @@ class SingleMovieDirTests(unittest.TestCase):
     def test_service_review_uses_only_messages_and_logs_model(self):
         for name in ("Alpha - Eins", "Alpha - Zwei"):
             add_series_dir(self.fs, self.root, name, ["film.mkv"])
-        response = {
-            "answer": '{"reviews":[{"index":1,"action":"drop"}]}',
-            "model": "remote-review",
-            "logs": ["FALLBACK: quota"],
-        }
+        free = llm_client.RemoteRoute("free", "openai", "free")
+        paid = llm_client.RemoteRoute("paid", "openai", "remote-review")
+        catalog = llm_client.Catalog(1, False, {"chat": (free,)}, paid)
+        response = {"choices": [{"message": {"content": '{"reviews":[{"index":1,"action":"drop"}]}'}}],
+                    "model": "remote-review"}
         with patch.object(llm_client, "enabled", return_value=True), \
-                patch.object(llm_client, "request", return_value=response) as request, \
+                patch.object(llm_client, "discover", return_value=catalog), \
+                patch.object(llm_client, "request", side_effect=[
+                    llm_client.ServiceError(429, "quota"), response]) as request, \
                 patch.object(llm_chat.Settings, "from_env", side_effect=AssertionError), \
                 patch.object(llm_chat, "ChatSession", side_effect=AssertionError):
             result = single_movie_dir_groups(
                 self.cfg, fs=self.fs, llm_optimize=True, log=self.lines.append
             )
         self.assertEqual(result, [])
-        request.assert_called_once()
+        self.assertEqual([call.args[1]["model"] for call in request.call_args_list], ["free", "paid"])
         operation, payload = request.call_args.args
-        self.assertEqual(operation, "classify")
-        self.assertEqual(set(payload), {"task", "messages"})
-        self.assertEqual(payload["task"], "review")
+        self.assertEqual(operation, "chat/completions")
+        self.assertEqual(set(payload), {"model", "messages"})
         system, user = payload["messages"]
         self.assertEqual(system["role"], "system")
         self.assertEqual(user["role"], "user")
@@ -901,6 +902,41 @@ class SingleMovieDirTests(unittest.TestCase):
         self.assertNotIn(self.root, user["content"])
         self.assertIn("SINGLE MOVIE LLM FALLBACK: quota", self.lines)
         self.assertTrue(any("model=remote-review" in line for line in self.lines))
+
+    def test_service_review_requires_a_new_quota_failure_for_each_paid_chunk(self):
+        for name in ("Alpha - Eins", "Alpha - Zwei"):
+            add_series_dir(self.fs, self.root, name, ["film.mkv"])
+        groups = single_movie_dir_groups(self.cfg, fs=self.fs) * 11
+        free = llm_client.RemoteRoute("free", "openai", "free")
+        paid = llm_client.RemoteRoute("paid", "openai", "paid")
+        catalog = llm_client.Catalog(1, False, {"chat": (free,)}, paid)
+        reply = {"choices": [{"message": {"content": '{"reviews":[]}'}}]}
+        with patch.object(llm_client, "enabled", return_value=True), \
+                patch.object(llm_client, "discover", return_value=catalog), \
+                patch.object(llm_client, "request", side_effect=[
+                    llm_client.ServiceError(429, "quota"), reply, reply]) as request:
+            cleanup_module.optimize_single_movie_groups_with_llm(groups, self.cfg, self.lines.append, fs=self.fs)
+        self.assertEqual([call.args[1]["model"] for call in request.call_args_list], ["free", "paid", "free"])
+
+    def test_service_review_does_not_spend_paid_quota_for_invalid_or_failed_answers(self):
+        for name in ("Alpha - Eins", "Alpha - Zwei"):
+            add_series_dir(self.fs, self.root, name, ["film.mkv"])
+        groups = single_movie_dir_groups(self.cfg, fs=self.fs)
+        free = llm_client.RemoteRoute("free", "openai", "free")
+        paid = llm_client.RemoteRoute("paid", "openai", "paid")
+        catalog = llm_client.Catalog(1, False, {"chat": (free,)}, paid)
+        for response in ({"choices": [{"message": {"content": "not JSON"}}]},
+                         llm_client.ServiceError(422, "policy"), llm_client.ServiceError(503, "failed")):
+            with self.subTest(response=response), \
+                    patch.object(llm_client, "enabled", return_value=True), \
+                    patch.object(llm_client, "discover", return_value=catalog), \
+                    patch.object(llm_client, "request", side_effect=[response]) as request:
+                result = single_movie_dir_groups(
+                    self.cfg, fs=self.fs, llm_optimize=True, log=self.lines.append
+                )
+                request.assert_called_once()
+                self.assertEqual(request.call_args.args[1]["model"], "free")
+                self.assertEqual(result, groups)
 
     def test_service_failure_keeps_proposals_without_local_retry(self):
         for name in ("Alpha - Eins", "Alpha - Zwei"):

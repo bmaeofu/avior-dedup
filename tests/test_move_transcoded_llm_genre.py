@@ -851,8 +851,9 @@ class DecisionGenreTests(unittest.TestCase):
         self._set_env(env)
         calls = []
 
-        def post(url, *, json, headers, timeout):
-            calls.append(headers["x-goog-api-key"])
+        def post(url, *, json, headers, timeout, allow_redirects):
+            self.assertFalse(allow_redirects)
+            calls.append(("first" if "First" in json["input"] else "next", headers["x-goog-api-key"]))
             if "First" in json["input"]:
                 return Mock(status_code=503, headers={})
             result = Mock(status_code=200, headers={})
@@ -867,9 +868,13 @@ class DecisionGenreTests(unittest.TestCase):
                 patch.object(llm_chat, "_http_post", side_effect=chat):
             verdicts = llm_genre.suggest_genres([("First", "", ""), ("Next", "", "")], self.cfg,
                                                set(self.cfg.genres), self.lines.append)
-        self.assertEqual(calls[:5], ["primary-key0", "primary-key1", "fallback-key0", "fallback-key1", "chat"])
-        self.assertEqual(len(calls), 6)
-        self.assertTrue(calls[5].startswith("primary-"))
+        self.assertEqual(calls[-1], "chat")
+        first = [key for name, key in calls[:-1] if name == "first"]
+        self.assertCountEqual(first[:2], ["primary-key0", "primary-key1"])
+        self.assertEqual(first[2:], ["fallback-key0", "fallback-key1"])
+        recovered = [key for name, key in calls[:-1] if name == "next"]
+        self.assertEqual(len(recovered), 1)
+        self.assertTrue(recovered[0].startswith("primary-"))
         self.assertEqual(verdicts[normalize_name("First")].genre, "dok")
         self.assertEqual(verdicts[normalize_name("Next")].genre, "krimi")
 
@@ -883,7 +888,8 @@ class DecisionGenreTests(unittest.TestCase):
         calls = []
         clock = [1.0]
 
-        def post(url, *, json, headers, timeout):
+        def post(url, *, json, headers, timeout, allow_redirects):
+            self.assertFalse(allow_redirects)
             calls.append(headers["x-goog-api-key"])
             if clock[0] < 60:
                 return Mock(status_code=429, headers={"Retry-After": "60"})
@@ -904,7 +910,9 @@ class DecisionGenreTests(unittest.TestCase):
                 patch.object(llm_chat, "_http_post", side_effect=chat):
             verdicts = llm_genre.suggest_genres(items, self.cfg, set(self.cfg.genres), self.lines.append)
         sleep.assert_not_called()
-        self.assertEqual(calls[:6], ["primary-key0", "primary-key1", "fallback-key0", "fallback-key1", "chat", "chat"])
+        self.assertCountEqual(calls[:2], ["primary-key0", "primary-key1"])
+        self.assertCountEqual(calls[2:4], ["fallback-key0", "fallback-key1"])
+        self.assertEqual(calls[4:6], ["chat", "chat"])
         self.assertEqual(len(calls), 7)
         self.assertTrue(calls[6].startswith("primary-"))
         self.assertEqual(verdicts[normalize_name("Recovered")].genre, "krimi")
@@ -1022,7 +1030,8 @@ class DecisionGenreTests(unittest.TestCase):
         items = [("Alpha", "", ""), ("Bravo", "", ""), ("Charlie", "", "")]
         calls = []
 
-        def post(url, *, json, headers, timeout):
+        def post(url, *, json, headers, timeout, allow_redirects):
+            self.assertFalse(allow_redirects)
             calls.append((url, json, headers))
             # Bravo is settled; the fallback must reindex Alpha and Charlie.
             scores = ({"1_dok": 0.2, "2_dok": 0.97, "3_kri": 0.3}
@@ -1074,7 +1083,8 @@ class DecisionGenreTests(unittest.TestCase):
         self._set_env(env)
         calls = []
 
-        def post(url, *, json, headers, timeout):
+        def post(url, *, json, headers, timeout, allow_redirects):
+            self.assertFalse(allow_redirects)
             model = json["model"]
             key = headers["x-goog-api-key"]
             calls.append((model, key))
