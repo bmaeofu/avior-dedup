@@ -137,6 +137,9 @@ const en: Messages = {
     toEnd: 'Jump to end',
   },
   form: {
+    saveSelection: 'Save for selection',
+    directoryOnly: 'Directory runs only',
+    selectionHint: 'Applies to files selected in Mediamanagement and sets defaults for new runs. Paths and extra flags are not saved.',
     directories: 'Directories',
     search: 'Search',
     sourceRequired: 'Please enter a source.',

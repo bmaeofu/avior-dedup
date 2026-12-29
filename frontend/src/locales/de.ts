@@ -138,6 +138,9 @@ const de = {
     toEnd: 'Zum Ende',
   },
   form: {
+    saveSelection: 'Für Auswahl speichern',
+    directoryOnly: 'Nur für Verzeichnisläufe',
+    selectionHint: 'Gilt für die Dateiauswahl in Mediamanagement und als Vorgabe für neue Läufe. Pfade und weitere Flags werden nicht gespeichert.',
     directories: 'Verzeichnisse',
     search: 'Suche',
     sourceRequired: 'Bitte eine Quelle angeben.',

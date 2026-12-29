@@ -107,6 +107,36 @@ Agentenregeln in `AGENTS.md` → Search & Move.
 
 Origin-Doku (superseded, aus `C:/repos/sibling_search/README.md`): `docs/archive/origin/readme-sibling-search.md`.
 
+### Selected recordings from Avior Mediamanagement
+
+Set `AVIOR_DEDUP_API_TOKEN` to the same random secret in both stacks. An
+empty token disables the selection jobs API. Set `AVIOR_DEDUP_URL` in
+Mediamanagement to `http://avior-dedup:8642` on a shared Docker network or
+`http://<server>:10011` via the published port. Use a trusted network or
+HTTPS and mount the same recordings at identical paths below `/media`.
+
+Save the options for selected files in the Add Rating and Scraper forms.
+Each new job uses the saved options, or the module defaults before the first
+save. The Decision endpoints, fallback, quotas, API keys and metadata library
+are those of this service. The calling application cannot override them.
+Directory-only switches, extra CLI arguments and source/output paths are
+not saved. Selected NFOs are rechecked even with a previous check flag.
+A just-scraped NFO is rated immediately regardless of the minimum age;
+standalone Add Rating observes the configured age filter.
+
+Send `Authorization: Bearer <token>` with both requests:
+
+- `POST /api/selection/jobs` with `{"action":"add_rating","paths":["/media/tv/Film.mkv"]}`
+  updates the selected existing NFOs. Use `rescrape` to scrape and then run
+  Add Rating on the new NFOs. No directory scan is requested.
+- `GET /api/selection/jobs/{job_id}` returns progress, per-file results and
+  errors. A failed file keeps its original NFO. Check the run before
+  resubmitting if the client loses contact.
+
+Selection jobs appear in the module's run history. Start another selection
+from Mediamanagement, not from the directory run's repeat action. Selection
+jobs cannot be interrupted from the UI during file publication.
+
 ### Add Rating
 
 The Add Rating module updates `.nfo` files in a recording library: it verifies

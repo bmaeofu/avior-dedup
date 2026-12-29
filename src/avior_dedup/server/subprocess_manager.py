@@ -15,6 +15,7 @@ import os
 import subprocess
 import sys
 import threading
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Any
@@ -37,6 +38,8 @@ class SubprocessRun:
     error: str | None = None
     cancelled: bool = False
     queues: list[asyncio.Queue] = field(default_factory=list)
+    on_status: Callable[[str], None] | None = None
+    reserved: SubprocessRunManager | None = None
 
 
 class SubprocessRunManager:
@@ -76,6 +79,9 @@ class SubprocessRunManager:
     def cancel(self, run_id: int) -> None:
         with self.start_lock:
             run = self.runs[run_id]
+            # A selected job must not be killed during sidecar publication.
+            if run.reserved is not None:
+                raise KeyError(run_id)
             if run.state != "running":
                 raise RuntimeError("Run is not running")
             if run.cancelled:
@@ -103,6 +109,7 @@ class SubprocessRunManager:
                 full_env = {**os.environ, "PYTHONUNBUFFERED": "1", "PYTHONIOENCODING": "utf-8"}
                 if env:
                     full_env.update(env)
+                full_env.pop("AVIOR_DEDUP_API_TOKEN", None)
                 proc = subprocess.Popen(
                     argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                     text=True, encoding="utf-8", errors="replace", bufsize=1,
@@ -116,7 +123,11 @@ class SubprocessRunManager:
                         self._kill(proc)
                     for raw in proc.stdout or ():
                         line = raw.rstrip("\r\n")
-                        if not line or line.startswith(_STATUS_LINE_PREFIX):
+                        if not line:
+                            continue
+                        if line.startswith(_STATUS_LINE_PREFIX):
+                            if run.on_status is not None:
+                                run.on_status(line[len(_STATUS_LINE_PREFIX):])
                             continue
                         try:
                             history.append_run_log(run_id, line)
@@ -129,6 +140,9 @@ class SubprocessRunManager:
                 state = "completed" if proc.returncode == 0 else "failed"
                 if state == "failed":
                     error = f"exit code {proc.returncode}"
+                elif run.reserved is not None and summary and not summary["ok"]:
+                    state = "failed"
+                    error = summary.get("first_error") or "Worker returned no results"
         except Exception as exc:
             state, error = "failed", str(exc)
         finally:
@@ -145,7 +159,11 @@ class SubprocessRunManager:
                 pass
             self.broadcast(run, {"type": "status", "state": state, "error": run.error})
             with self.start_lock:
+                run.on_status = None
                 self.active_run_id = None
+            if run.reserved is not None:
+                with run.reserved.start_lock:
+                    run.reserved.active_run_id = None
 
     # -- streaming -----------------------------------------------------------
 

@@ -178,19 +178,8 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def main() -> None:
-    """CLI-Einstieg: parse args, verdrahte RunConfig, starte den Scan."""
-    apply_runtime_umask()
-    parser = _build_parser()
-    args = parser.parse_args()
-
-    source_dir = os.path.abspath(args.source_dir)
-    if not os.path.isdir(source_dir):
-        print(f"ERROR: source_dir is not a directory: {source_dir}")
-        sys.exit(1)
-
-    output_file = args.output_file
-
+def build_run_config(args: argparse.Namespace) -> RunConfig:
+    """Translate scraper CLI settings for both scans and explicit recordings."""
     cfg = RunConfig()
     cfg.create_missing_nfo = True
     cfg.create_missing_nfo_skip_series = args.skip_series
@@ -217,6 +206,20 @@ def main() -> None:
     cfg.runtime_lower_pct_mid = args.runtime_lower_pct_mid
     cfg.runtime_lower_pct_long = args.runtime_lower_pct_long
     cfg.update_missing_artwork = args.update_missing_artwork
+    return cfg
+
+
+def main() -> None:
+    """CLI-Einstieg: parse args, verdrahte RunConfig, starte den Scan."""
+    apply_runtime_umask()
+    args = _build_parser().parse_args()
+    source_dir = os.path.abspath(args.source_dir)
+    if not os.path.isdir(source_dir):
+        print(f"ERROR: source_dir is not a directory: {source_dir}")
+        sys.exit(1)
+
+    output_file = args.output_file
+    cfg = build_run_config(args)
 
     if args.use_plot_similarity:
         try:

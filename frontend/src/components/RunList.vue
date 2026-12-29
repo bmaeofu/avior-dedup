@@ -175,7 +175,7 @@ async function onClear() {
                   </v-list>
                 </v-menu>
                 <v-btn
-                  v-else
+                  v-else-if="run.mode !== 'selection'"
                   icon="mdi-repeat"
                   size="small"
                   variant="text"

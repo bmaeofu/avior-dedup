@@ -56,6 +56,7 @@ from avior_dedup.server.searchmove_routes import start_searchmove_job as _start_
 from avior_dedup.server import fs_browse
 from avior_dedup.server import history
 from avior_dedup.server import source_dirs
+from avior_dedup.server import selection_routes, selection_settings
 
 
 @dataclass
@@ -84,6 +85,8 @@ app.include_router(scraper_router)
 
 # Register Move Transcoded routes (independent job storage)
 app.include_router(movetranscoded_router)
+app.include_router(selection_routes.router)
+app.include_router(selection_settings.router)
 
 
 # ---------------------------------------------------------------------------
@@ -442,6 +445,8 @@ async def rerun_from_history(run_id: int, body: RerunRequest) -> dict[str, str]:
     if run is None:
         raise HTTPException(status_code=404, detail="Run not found")
 
+    if run["mode"] == "selection":
+        raise HTTPException(status_code=400, detail="Start selections via /api/selection/jobs")
     params = dict(run["params"])
     if body.mode:
         params["mode"] = body.mode

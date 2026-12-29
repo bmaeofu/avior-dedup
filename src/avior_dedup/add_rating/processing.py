@@ -9,6 +9,7 @@ import os
 import hashlib
 from dataclasses import dataclass, replace
 from datetime import datetime
+from enum import Enum
 import xml.etree.ElementTree as ET
 import re
 import time
@@ -155,7 +156,19 @@ def _invalidate_plot_similarity_cache_if_changed(root, previous_plot: str | None
     return True
 
 
-def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None):
+class RatingStatus(Enum):
+    PROCESSED = 'processed'
+    FILM_CHANGED = 'film changed'
+    SKIPPED = 'skipped'
+    FAILED = 'failed'
+
+
+IMAGE_SUFFIXES = sorted({
+    suffix for suffix in ALL_SUFFIXES if suffix.lower().endswith(('.jpg', '.jpeg', '.png'))
+} | {'.jpg', '.jpeg', '.png'})
+
+
+def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None) -> RatingStatus:
 
     """
     max_days: Maximale Anzahl Tage seit letzter Aktualisierung. 
@@ -178,8 +191,9 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None):
             original_xml_lines = None
     except Exception as e:
         print(f'XML parse error for {path}: {e}')
-        return
+        return RatingStatus.FAILED
 
+    outcome = RatingStatus.PROCESSED
     originaltitle = root.findtext('originaltitle')
     title = root.findtext('title')
     used_source = None
@@ -214,7 +228,7 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None):
                     outfile.write(msg + '\n')
                     log_file.write(msg + '\n')
                     print_existing_ratings(ratings_node, path, outfile, log_file)
-                    return
+                    return RatingStatus.SKIPPED
             except ValueError:
                 # Ungültiges Datumsformat, trotzdem verarbeiten
                 pass
@@ -287,7 +301,7 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None):
     else:
         if nfostatus is not None and "Check nfo file" in nfostatus and not cfg.update_nfo:
             print(f'Skipping: {filename} marked as "check nfo file"')
-            return
+            return RatingStatus.SKIPPED
         # Wenn plot_needs_update: fetch_ratings vorab, damit compare_nfo_with_external einen vollständigen Plot hat
         if plot_needs_update or cfg.update_nfo:
             ratings_result = fetch_ratings(nfo_path=path) or {}
@@ -467,17 +481,14 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None):
             rescrape_ok = bool(rescrape_result.get("ok"))
             rescrape_nfo_changed = bool(rescrape_result.get("nfo_changed"))
             rescrape_film_changed = bool(rescrape_result.get("film_changed"))
+            if not rescrape_ok:
+                outcome = RatingStatus.FAILED
 
             if rescrape_ok and rescrape_nfo_changed:
                 if rescrape_film_changed:
                     # Wenn sich der Film geändert hat, sollten auch alle Bilddateien gelöscht werden, da sie ja zum alten Film gehören
-                    image_suffixes = {
-                        suffix
-                        for suffix in ALL_SUFFIXES
-                        if suffix.lower().endswith((".jpg", ".jpeg", ".png"))
-                    }
-                    image_suffixes.update({".jpg", ".jpeg", ".png"})
-                    for suffix in sorted(image_suffixes):
+                    outcome = RatingStatus.FILM_CHANGED
+                    for suffix in IMAGE_SUFFIXES:
                         if suffix.startswith(('.', '-')):
                             candidate_path = f'{base_path}{suffix}'
                         else:
@@ -670,16 +681,17 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None):
 
                 if diff_lines:
                     try:
-                        persist_nfo_and_refresh(tree, path, base_path, root, outfile, log_file, cfg)
+                        if not persist_nfo_and_refresh(tree, path, base_path, root, outfile, log_file, cfg):
+                            return RatingStatus.FAILED
                     except Exception:
-                        pass
+                        return RatingStatus.FAILED
                     changed = True
 
                 msg = f'NFOSTATUS: {path} - {marker_text}'
                 print(msg)
                 outfile.write(msg + '\n')
                 log_file.write(msg + '\n')
-                return  # Ratings werden hier nicht abgefragt
+                return outcome  # Ratings werden hier nicht abgefragt
             else:
                 cleared, had = _clear_tags_if_present(root, tree, path, outfile, log_file, ('nfostatus', 'rescrape_status', 'rescrape_date'))
                 if cleared:
@@ -1038,13 +1050,13 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None):
                 etree_indent(root)
                 ok = persist_nfo_and_refresh(tree, path, base_path, root, outfile, log_file, cfg)
                 if not ok:
-                    return
+                    return RatingStatus.FAILED
             except Exception as e:
                 msg = f'ERROR writing {path}: {e}'
                 print(msg)
                 outfile.write(msg + '\n')
                 log_file.write(msg + '\n')
-                return
+                return RatingStatus.FAILED
 
             # Build status message: list created and updated entries
             parts = []
@@ -1092,22 +1104,21 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None):
                 if diff_lines:
                     try:
                         etree_indent(root)
-                        try:
-                            persist_nfo_and_refresh(tree, path, base_path, root, outfile, log_file, cfg)
-                        except Exception:
-                            pass
+                        if not persist_nfo_and_refresh(tree, path, base_path, root, outfile, log_file, cfg):
+                            return RatingStatus.FAILED
                     except Exception as e:
                         msg = f'ERROR writing {path}: {e}'
                         print(msg)
                         outfile.write(msg + '\n')
                         log_file.write(msg + '\n')
-                        return
+                        return RatingStatus.FAILED
                 msg = f'NO RATING FOUND: {path}'
             print(msg)
             outfile.write(msg + '\n')
             log_file.write(msg + '\n')
     
     print_existing_ratings(ratings_node, path, outfile, log_file)
+    return outcome
 
 
 

@@ -2,10 +2,12 @@
 import { computed, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRunStart } from '../composables/useRunStart'
-import { readJson } from '../lib/api'
+import { useStored } from '../composables/useStored'
+import { jsonBody, readJson } from '../lib/api'
 import { buildFlags, type NumberFlag, type SwitchFlag } from '../lib/flags'
 import { MODULE_PATHS } from '../lib/modules'
 import type { CliInfo, CliRunRequest } from '../types'
+import LoadState from './LoadState.vue'
 import PageCard from './PageCard.vue'
 import SavedPathField from './SavedPathField.vue'
 
@@ -35,6 +37,37 @@ const switchValues = ref<Record<string, boolean>>(
   Object.fromEntries(props.switches.map(({ flag, initial }) => [flag, initial ?? false])))
 const numberValues = ref<Record<string, string>>(
   Object.fromEntries(props.numbers.map(({ flag, initial }) => [flag, initial])))
+
+interface SelectionOptions {
+  switches: Record<string, boolean>
+  numbers: Record<string, string>
+}
+
+const settingsUrl = `/api/selection/settings/${props.module === 'scraper' ? 'rescrape' : 'add_rating'}`
+const { data, loading, loaded, saving, saved, error: settingsError, load, save } = useStored<SelectionOptions>({
+  load: async () => readJson(await fetch(settingsUrl)),
+  save: async (options) => {
+    await readJson(await fetch(settingsUrl, { method: 'PUT', ...jsonBody(options) }))
+  },
+})
+
+async function loadOptions() {
+  await load()
+  if (!data.value) return
+  Object.assign(switchValues.value, data.value.switches)
+  Object.assign(numberValues.value, data.value.numbers)
+}
+onMounted(loadOptions)
+
+function saveOptions() {
+  if (!data.value) return
+  // Only the server's selection fields, never paths, free text or directory operations.
+  const { switches, numbers } = data.value
+  return save({
+    switches: Object.fromEntries(Object.keys(switches).map((flag) => [flag, switchValues.value[flag]])),
+    numbers: Object.fromEntries(Object.keys(numbers).map((flag) => [flag, numberValues.value[flag].trim()])),
+  })
+}
 
 const info = ref<CliInfo | null>(null)
 const models = computed(() => {
@@ -116,8 +149,9 @@ async function submit() {
         <v-checkbox
           v-model="switchValues[option.flag]"
           :label="option.label"
-          :disabled="isBlocked(option)"
-          :hint="isBlocked(option) ? t('form.requires', { flag: option.requires }) : undefined"
+          :disabled="loading || isBlocked(option)"
+          :hint="isBlocked(option) ? t('form.requires', { flag: option.requires })
+            : data && !(option.flag in data.switches) ? t('form.directoryOnly') : undefined"
           persistent-hint
           hide-details="auto"
         />
@@ -129,6 +163,7 @@ async function submit() {
       <v-col v-for="option in numbers" :key="option.flag" cols="12" md="6" lg="4" class="pb-3">
         <v-text-field
           v-model="numberValues[option.flag]"
+          :disabled="loading"
           :label="option.label"
           :hint="option.hint"
           :placeholder="t('form.programDefault')"
@@ -140,6 +175,15 @@ async function submit() {
         />
       </v-col>
     </v-row>
+
+    <LoadState :loading="loading" :loaded="loaded" :error="settingsError" @retry="loadOptions" />
+    <div class="d-flex align-center flex-wrap ga-3 mt-2">
+      <v-btn variant="tonal" prepend-icon="mdi-content-save" :disabled="!loaded" :loading="saving" @click="saveOptions">
+        {{ t('form.saveSelection') }}
+      </v-btn>
+      <span v-if="saved" role="status" class="text-success">{{ t('common.saved') }}</span>
+      <span class="text-body-2 text-medium-emphasis">{{ t('form.selectionHint') }}</span>
+    </div>
 
     <slot />
 
@@ -172,7 +216,7 @@ async function submit() {
           color="primary"
           prepend-icon="mdi-play"
           :loading="starting"
-          :disabled="waiting"
+          :disabled="waiting || loading"
           @click="submit"
         >
           {{ t('form.start') }}

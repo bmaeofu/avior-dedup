@@ -81,7 +81,7 @@ const onRepeat = (mode?: string) => act(async (isCurrent) => {
       <RunStatus v-if="run" :status="run.status" />
       <v-spacer />
       <v-btn
-        v-if="isRunning"
+        v-if="isRunning && run?.mode !== 'selection'"
         color="error"
         variant="tonal"
         size="small"
@@ -91,7 +91,7 @@ const onRepeat = (mode?: string) => act(async (isCurrent) => {
       >
         {{ t('run.cancel') }}
       </v-btn>
-      <v-menu v-else-if="run && repeatModes">
+      <v-menu v-else-if="run && run.mode !== 'selection' && repeatModes">
         <template #activator="{ props: menu }">
           <v-btn
             v-bind="menu"
@@ -114,7 +114,7 @@ const onRepeat = (mode?: string) => act(async (isCurrent) => {
         </v-list>
       </v-menu>
       <v-btn
-        v-else-if="run"
+        v-else-if="run && run.mode !== 'selection'"
         variant="tonal"
         size="small"
         prepend-icon="mdi-repeat"

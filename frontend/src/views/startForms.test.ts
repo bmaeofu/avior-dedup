@@ -10,11 +10,17 @@ import ScraperView from './ScraperView.vue'
 
 const INFO = { movie_nfo_lib: '1.0.0', llm: { models: [{ name: 'm1', ollama: false }], error: null } }
 const RATING = {
+  'GET /api/selection/settings/add_rating': {
+    switches: { '--use-plot-similarity': true }, numbers: { '--max-days': '0' },
+  },
   'GET /api/addrating/info': INFO,
   'GET /api/addrating/source-dirs': { dirs: [{ id: 1, path: '/media/a' }] },
   'POST /api/addrating/jobs': { job_id: '7' },
 }
 const SCRAPER = {
+  'GET /api/selection/settings/rescrape': {
+    switches: { '--use-plot-similarity': true, '--skip-series': true }, numbers: { '--low-score-threshold': '12' },
+  },
   'GET /api/scraper/info': INFO,
   'GET /api/scraper/source-dirs': { dirs: [{ id: 1, path: '/media/a' }] },
   'GET /api/scraper/ignored-dirs': { dirs: ['x', 'y'] },
@@ -165,6 +171,50 @@ it('does not start without a source', async () => {
 })
 
 // --- behaviour of the shared form ---
+
+it('saves only selection options without starting a directory run', async () => {
+  const api = mockFetch({ ...RATING, 'PUT /api/selection/settings/add_rating': 204 })
+  await show(AddRatingView)
+  await field('Bewertungen entfernen').setValue(true)
+  await field('Weitere Flags').setValue('--log-file path')
+  await field('Plotvergleich per LLM').setValue(false)
+  await field('Maximales Alter').setValue('')
+  await button('Für Auswahl speichern').trigger('click')
+  await flushPromises()
+  expect(api.sent('POST')).toEqual([])
+  expect(api.sent('PUT').map((call) => call.body)).toEqual([{
+    switches: { '--use-plot-similarity': false }, numbers: { '--max-days': '' },
+  }])
+  expect(wrapper.text()).toContain('Gespeichert')
+})
+
+it('restores scraper options, leaving paths and ignored directories out of settings', async () => {
+  const options = { switches: { '--use-plot-similarity': false }, numbers: { '--low-score-threshold': '5' } }
+  const api = mockFetch({
+    ...SCRAPER, 'GET /api/selection/settings/rescrape': options, 'PUT /api/selection/settings/rescrape': 204,
+  })
+  await show(ScraperView)
+  expect(field('Schwellwert').element.value).toBe('5')
+  expect(field('Plotvergleich per LLM').element.checked).toBe(false)
+  await button('Für Auswahl speichern').trigger('click')
+  await flushPromises()
+  expect(api.sent('PUT')[0].body).toEqual(options)
+  await start()
+  expect(api.sent('POST')[0].body).toMatchObject({
+    flags: expect.arrayContaining(['--low-score-threshold=5', '--no-use-plot-similarity', '--ignored-dirs=x,y']),
+  })
+})
+
+it('cannot overwrite settings after a failed load and can retry', async () => {
+  const url = 'GET /api/selection/settings/add_rating'
+  const api = mockFetch({ ...RATING, [url]: 500 })
+  await show(AddRatingView)
+  expect(button('Für Auswahl speichern').attributes('disabled')).toBeDefined()
+  api.answers[url] = { switches: {}, numbers: { '--max-days': '6' } }
+  await button('Erneut laden').trigger('click')
+  await flushPromises()
+  expect(field('Maximales Alter').element.value).toBe('6')
+})
 
 it('asks before a run that removes ratings and sends nothing when declined', async () => {
   const api = mockFetch({ ...RATING })
