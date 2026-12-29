@@ -26,13 +26,14 @@
 #   /mnt/user/appdata/move_transcoded/state/*
 #     -> /mnt/user/appdata/avior-dedup/move_transcoded/state/
 #
-# Build-time only (not part of this file): GIT_TOKEN, MOVIE_NFO_LIB_REF.
+# Build the checked-out revision with the library tag pinned in Dockerfile.
 
 services:
   avior-dedup:
     image: avior-dedup
     container_name: avior-dedup
-    pull_policy: never
+    build: .
+    pull_policy: build
     ports:
       - 10011:8642
     restart: unless-stopped

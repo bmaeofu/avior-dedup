@@ -366,9 +366,10 @@ number. The service shares a persistent SQLite ledger across workers and both
 applications. Reservations count before the call; reported token usage corrects
 the estimate. These are rolling 60-second and 24-hour local measurements, not
 the provider's balance. Other applications bypassing the gateway are not counted.
-Build-time only, set in the Komodo build configuration rather than the stack
-environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.19`, shown
-in the Add Rating header).
+
+Compose builds `avior-dedup` from the checked-out repository on deployment.
+No separate Komodo build or `GIT_TOKEN` is required. The Dockerfile pins
+`MOVIE_NFO_LIB_REF`; the running version is shown in the Add Rating header.
 
 ### Frontend development
 
