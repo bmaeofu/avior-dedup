@@ -318,6 +318,7 @@ docker compose up -d
 | `LLM_DECISION_TIMEOUT_SECONDS`, `LLM_DECISION_RPM`, `LLM_DECISION_TPM`, `LLM_DECISION_RPD` | `30`, – | Per-request timeout and optional process-local limits for the primary endpoint; provider quotas remain authoritative and are lost on restart |
 | `LLM_DECISION_FALLBACK_API`, `LLM_DECISION_FALLBACK_BASE_URL`, `LLM_DECISION_FALLBACK_MODEL`, `LLM_DECISION_FALLBACK_API_KEY` | – | Optional explicit fallback endpoint (same requirements as primary); tried before the local Ollama chain. All four are required once any fallback variable is set |
 | `LLM_DECISION_FALLBACK_TIMEOUT_SECONDS`, `LLM_DECISION_FALLBACK_RPM`, `LLM_DECISION_FALLBACK_TPM`, `LLM_DECISION_FALLBACK_RPD` | `30`, – | Fallback timeout and optional local per-endpoint limits |
+| `LLM_DECISION_INDEPENDENT_QUOTAS` | `0` | Set to `1` only if the two Decisions endpoints have independent quotas. Move Transcoded can then send one genre batch per endpoint concurrently. |
 | `TRAKT_KEY` | – | Optional, passed through by the library |
 | `AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG` | `/config/move_transcoded/config.yaml` | Optional override of the Move Transcoded config path; leave unset in the stack so the bundled default is seeded |
 | `LLM_CHAT_BASE_URL`, `LLM_CHAT_MODEL` | – | Enable the Move Transcoded chat genre fallback for recordings no rule classifies, or the primary genre model when no `LLM_DECISION_API=decisions` endpoint is configured |
@@ -349,7 +350,7 @@ read the DVBviewer-only `LLM_DECISION_*` names `NUM_CTX`,
 contract.
 
 Build-time only, set in the Komodo build configuration rather than the stack
-environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.12`, shown
+environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.13`, shown
 in the Add Rating header).
 
 ### Frontend development
@@ -441,8 +442,12 @@ question per offered target genre. The questions name the actual target
 directory and, for excluded genres such as `filme`, state explicitly that the
 recording stays in the source directory. The highest probability `>= 0.5` wins;
 recordings below that threshold go to the second Decisions model, if configured.
-It receives only the unresolved recordings, or the whole batch if the primary
-request failed. Only recordings still unresolved then go to chat.
+Move Transcoded pools unresolved recordings across primary batches, including
+all recordings from failed requests. It sends full batches to the second model
+and flushes the remainder at the end. Only recordings still unresolved then go
+to chat. Transfer and reclassification use the same order. Model logs report
+request duration, token use, remaining local budgets and reasons for waits.
+These budgets are process-local, not the provider's account balance.
 
 A configured chat endpoint (`LLM_CHAT_BASE_URL` + `LLM_CHAT_MODEL`) is the
 fallback for unresolved or failed Decisions requests; without a Decisions

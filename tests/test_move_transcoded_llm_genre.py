@@ -5,8 +5,9 @@ from __future__ import annotations
 import json
 import os
 import tempfile
+import threading
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from avior_dedup.move_transcoded import llm_genre
 from avior_dedup.move_transcoded.series import normalize_name
@@ -437,7 +438,7 @@ class FakeDecisionEndpoint:
         self.fail = fail
         self.calls = []
 
-    def decisions_batch(self, input_text, questions, *, wait=False, attempts=1):
+    def decisions_batch(self, input_text, questions, *, wait=False, attempts=1, log=None):
         self.calls.append({
             "input_text": input_text,
             "questions": questions,
@@ -446,7 +447,7 @@ class FakeDecisionEndpoint:
         })
         if self.fail is not None:
             raise self.fail
-        return self.answers
+        return self.answers() if callable(self.answers) else self.answers
 
 
 class DecisionGenreTests(unittest.TestCase):
@@ -622,6 +623,102 @@ class DecisionGenreTests(unittest.TestCase):
         self.assertEqual(len(secondary.calls), 1)
         self.assertNotIn("Doku Eins", secondary.calls[0]["input_text"])
         self.assertIn("1. Aufnahme: Tatort Zwei", secondary.calls[0]["input_text"])
+
+    def test_secondary_pools_unknowns_and_failed_batch_then_caches_results(self):
+        self._set_env({**ENV, "LLM_CHAT_CHUNK_SIZE": "3"})
+        names = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot", "Golf", "Hotel"]
+        items = [(name, "", "") for name in names]
+        high = {"type": "noul", "noul": 0.9}
+        low = {"type": "noul", "noul": 0.1}
+        primary = FakeDecisionEndpoint(answers=Mock(side_effect=[
+            {"1_dok": high, "2_dok": low, "3_dok": high},
+            {"1_dok": high, "2_dok": high, "3_dok": low},
+            RuntimeError("primary unavailable"),
+        ]))
+        secondary = FakeDecisionEndpoint(model="gemini-decision-1", answers=Mock(side_effect=[
+            {"1_kri": high, "2_ser": high, "3_kri": high},
+            {"ser": high},
+        ]))
+        expected = dict(zip(map(normalize_name, names), [
+            "dok", "krimi", "dok", "dok", "dok", "serien", "krimi", "serien",
+        ]))
+
+        for _ in range(2):
+            verdicts, post = self._run(items, primary, fallback=secondary)
+            self.assertEqual(len(primary.calls), 3)
+            self.assertEqual(
+                [call["input_text"].splitlines() for call in secondary.calls],
+                [["1. Aufnahme: Bravo", "2. Aufnahme: Foxtrot", "3. Aufnahme: Golf"],
+                 ["1. Aufnahme: Hotel"]],
+            )
+            post.assert_not_called()
+            self.assertEqual({key: value.genre for key, value in verdicts.items()}, expected)
+
+    def test_real_transport_logs_model_and_remaining_budget(self):
+        from movie_metadata.llm_provider import ConfiguredEndpoint
+
+        endpoint = ConfiguredEndpoint("decisions", "https://example.test", "decision-test", "test-key",
+                                      rpm=190, tpm=48000, rpd=10000)
+        response = Mock(status_code=200, headers={})
+        response.json.return_value = {
+            "answers": {"dok": {"type": "noul", "noul": 0.9}},
+            "usage": {"total_tokens": 1750},
+        }
+        with patch("movie_metadata.llm_provider.requests.post", return_value=response):
+            verdicts, post = self._run([("Natur", "", "")], endpoint)
+        post.assert_not_called()
+        self.assertEqual(verdicts[normalize_name("Natur")].genre, "dok")
+        budget = next(line for line in self.lines if "TPM=46250" in line)
+        for field in ("model=decision-test", "chunk=1/1", "1750", "RPM=189", "RPD=9999"):
+            self.assertIn(field, budget)
+
+    def test_decision_requests_are_serial_by_default(self):
+        self._set_env({"LLM_CHAT_CHUNK_SIZE": "1"})
+        threads = set()
+
+        def answer(probability):
+            threads.add(threading.current_thread())
+            return {"dok": {"type": "noul", "noul": probability}}
+
+        primary = FakeDecisionEndpoint(answers=lambda: answer(0.1))
+        secondary = FakeDecisionEndpoint(model="gemini-decision-1", answers=lambda: answer(0.9))
+        items = [("Alpha", "", ""), ("Bravo", "", "")]
+        verdicts, post = self._run(items, primary, fallback=secondary)
+        post.assert_not_called()
+        self.assertEqual(len(verdicts), 2)
+        self.assertEqual((len(primary.calls), len(secondary.calls)), (2, 2))
+        self.assertEqual(len(threads), 1)
+
+    def test_independent_quotas_overlap_secondary_with_next_primary(self):
+        self._set_env({"LLM_CHAT_CHUNK_SIZE": "1", "LLM_DECISION_INDEPENDENT_QUOTAS": "1"})
+        next_primary = threading.Event()
+        first_secondary = threading.Event()
+        timeouts = []
+        high = {"type": "noul", "noul": 0.9}
+
+        def primary_answer():
+            if len(primary.calls) == 1:
+                return {"dok": {"type": "noul", "noul": 0.1}}
+            next_primary.set()
+            if not first_secondary.wait(timeout=2):
+                timeouts.append("primary finished before secondary started")
+            return {"dok": high}
+
+        def secondary_answer():
+            first_secondary.set()
+            if not next_primary.wait(timeout=2):
+                timeouts.append("secondary finished before next primary started")
+            return {"kri": high}
+
+        primary = FakeDecisionEndpoint(answers=primary_answer)
+        secondary = FakeDecisionEndpoint(model="gemini-decision-1", answers=secondary_answer)
+        verdicts, post = self._run([("Alpha", "", ""), ("Bravo", "", "")],
+                                   primary, fallback=secondary)
+        post.assert_not_called()
+        self.assertEqual(timeouts, [])
+        self.assertEqual((len(primary.calls), len(secondary.calls)), (2, 1))
+        self.assertEqual({key: value.genre for key, value in verdicts.items()},
+                         {normalize_name("Alpha"): "krimi", normalize_name("Bravo"): "dok"})
 
     def test_chat_only_after_both_decisions_are_inconclusive(self):
         self._set_env(ENV)

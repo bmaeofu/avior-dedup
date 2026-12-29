@@ -22,10 +22,13 @@ import math
 import os
 import re
 import socket
+import threading
 import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from dataclasses import dataclass
 from typing import Any, Callable, Mapping, Sequence
 
@@ -617,36 +620,13 @@ def _decision_cache_identity(endpoint: Any) -> str:
 def _decision_question_spec(genre: str, cfg: Config, index: int) -> dict[str, Any]:
     meaning = GENRE_MEANINGS.get(genre, genre)
     target = str(cfg.genres.get(genre, genre)).replace("\\", "/")
-    if genre in cfg.excluded_genres:
-        instructions = (
-            f"Eintrag {index}: Ist diese Aufnahme {meaning} und bleibt sie im "
-            f"Source-Verzeichnis (nicht nach '{target}' verschieben)?"
-        )
-        true_description = (
-            f"Der Eintrag {index} ist {meaning} und bleibt im Source-Verzeichnis."
-        )
-        false_description = (
-            f"Der Eintrag {index} ist nicht {meaning} und gehört nicht ins "
-            "Source-Verzeichnis."
-        )
-    else:
-        instructions = (
-            f"Eintrag {index}: Gehört diese Aufnahme in das Zielverzeichnis "
-            f"'{target}' ({meaning})?"
-        )
-        true_description = (
-            f"Der Eintrag {index} gehört eindeutig in das Zielverzeichnis "
-            f"'{target}' ({meaning})."
-        )
-        false_description = (
-            f"Der Eintrag {index} gehört nicht in das Zielverzeichnis '{target}'."
-        )
+    destination = "bleibt in Quelle" if genre in cfg.excluded_genres else f"Ziel: {target}"
     return {
         "type": "noul",
-        "instructions": instructions,
+        "instructions": f"Eintrag {index}: {meaning}? ({destination})",
         "criteria": {
-            "true_description": true_description,
-            "false_description": false_description,
+            "true_description": f"Eintrag {index} passt zum Genre.",
+            "false_description": f"Eintrag {index} passt nicht zum Genre.",
         },
     }
 
@@ -743,6 +723,7 @@ def _decision_request(
     context_for: Callable[[Sequence[str]], str | None],
     offered: Sequence[str],
     cfg: Config,
+    log: Callable[[str], None],
 ) -> dict[int, tuple[str, str]]:
     input_text = "\n".join(
         f"{index}. {_decision_item_context(item, context_for)}"
@@ -754,6 +735,7 @@ def _decision_request(
         questions,
         wait=True,
         attempts=DECISION_ATTEMPTS,
+        log=log,
     )
     return _decision_assignments(answers, len(chunk), offered)
 
@@ -770,12 +752,12 @@ def _suggest_genres_decisions(
 ) -> dict[str, Verdict]:
     verdicts: dict[str, Verdict] = {}
     cache_ids = [_decision_cache_identity(endpoint) for endpoint in endpoints]
-    caches = [_load_cache(identity, cache_name) for identity in cache_ids]
+    caches = {identity: _load_cache(identity, cache_name) for identity in dict.fromkeys(cache_ids)}
     pending: list[tuple[str, ...]] = []
     for item in items:
         key = normalize_name(item[0])
         cached = None
-        for cache in caches:
+        for cache in caches.values():
             candidate = cache.get(key)
             if candidate is not None and candidate.genre in offered:
                 cached = candidate
@@ -793,68 +775,86 @@ def _suggest_genres_decisions(
     max_chunk = max(1, DECISION_MAX_QUESTIONS // max(1, len(offered)))
     requested_chunk = int(getattr(settings, "chunk_size", 20) or 20)
     chunk_size = max(1, min(requested_chunk, max_chunk))
-    chunks = [
-        pending[index:index + chunk_size]
-        for index in range(0, len(pending), chunk_size)
-    ]
-    models = ", ".join(str(getattr(endpoint, "model", "?")) for endpoint in endpoints)
-    log(f"LLM GENRE REQUEST: items={len(pending)} chunks={len(chunks)} "
-        f"chunk_size={chunk_size} model={models} api=decisions genres={offered}")
-    unknown = 0
-    rejected = 0
-    failed_chunks = 0
-    for number, chunk in enumerate(chunks, start=1):
+    primary_count = math.ceil(len(pending) / chunk_size)
+    parallel = len(endpoints) > 1 and os.getenv("LLM_DECISION_INDEPENDENT_QUOTAS", "").strip().lower() in {
+        "1", "true", "yes", "on",
+    }
+    models = ", ".join(endpoint.model for endpoint in endpoints)
+    log(f"LLM GENRE REQUEST: items={len(pending)} chunks={primary_count} "
+        f"chunk_size={chunk_size} model={models} api=decisions parallel={parallel} genres={offered}")
+    unknown = rejected = failed_chunks = 0
+    # Only network/budget waits overlap. Serialize log output and cache writes:
+    # both models share one cache file and each update reads then replaces it.
+    lock = threading.Lock()
+
+    def classify(endpoint_index: int, chunk: list[tuple[str, ...]], label: str) -> list[tuple[str, ...]]:
+        nonlocal unknown, rejected, failed_chunks
+        endpoint = endpoints[endpoint_index]
+        cache_id = cache_ids[endpoint_index]
+
+        def emit(message: str) -> None:
+            with lock:
+                log(f"LLM GENRE BUDGET: {label} model={endpoint.model} {message}")
+
         started = time.perf_counter()
-        applied = False
-        for endpoint_index, endpoint in enumerate(endpoints):
-            model = str(getattr(endpoint, "model", "?"))
-            try:
-                assignments = _decision_request(
-                    endpoint, chunk, context_for, offered, cfg
-                )
-            except Exception as exc:  # noqa: BLE001 - chat fallback remains
-                log(f"LLM GENRE DECISION ERROR: chunk={number}/{len(chunks)} "
-                    f"model={model} {exc}")
-                continue
-            applied = True
-            chunk_unknown = 0
-            chunk_rejected = 0
+        try:
+            assignments = _decision_request(endpoint, chunk, context_for, offered, cfg, emit)
+        except Exception as exc:
+            with lock:
+                failed_chunks += 1
+                log(f"LLM GENRE DECISION ERROR: {label} model={endpoint.model} {exc}")
+            return chunk
+        elapsed = time.perf_counter() - started
+        unresolved = []
+        chunk_unknown = chunk_rejected = 0
+        with lock:
             for index, (genre, reason) in assignments.items():
-                stem = chunk[index - 1][0]
-                key = normalize_name(stem)
+                item = chunk[index - 1]
+                stem = item[0]
                 if genre == UNKNOWN:
-                    unknown += 1
                     chunk_unknown += 1
-                    log(f"LLM GENRE UNKNOWN: {stem} — {reason} ({model})")
-                    continue
-                if genre not in offered:
-                    rejected += 1
+                    unresolved.append(item)
+                    log(f"LLM GENRE UNKNOWN: {stem} — {reason} ({endpoint.model})")
+                elif genre not in offered:
                     chunk_rejected += 1
+                    unresolved.append(item)
                     log(f"LLM GENRE REJECTED: {stem} -> {genre!r} is not an offered genre")
-                    continue
-                verdict = Verdict(genre, reason)
-                verdicts[key] = verdict
-                caches[endpoint_index][key] = verdict
-                log(f"LLM GENRE: {stem} -> {verdict.label()} ({model})")
-            _store_cache(
-                cache_ids[endpoint_index],
-                dict(caches[endpoint_index]),
-                cache_name,
-            )
-            elapsed = time.perf_counter() - started
-            log(f"LLM GENRE RESPONSE: chunk={number}/{len(chunks)} {elapsed:.2f}s "
-                f"answers={len(assignments)} unknown={chunk_unknown} "
-                f"rejected={chunk_rejected} model={model}")
-            if not (chunk_unknown or chunk_rejected) or endpoint_index + 1 == len(endpoints):
-                break
-            # The next request numbers its own subset from one.
-            chunk = [item for item in chunk if normalize_name(item[0]) not in verdicts]
-            if not chunk:
-                break
-        if not applied:
-            failed_chunks += 1
-    log(f"LLM GENRE SUMMARY: chunks={len(chunks)} failed_chunks={failed_chunks} "
-        f"verdicts={len(verdicts)} unknown={unknown} rejected={rejected}")
+                else:
+                    key = normalize_name(stem)
+                    verdict = Verdict(genre, reason)
+                    verdicts[key] = verdict
+                    caches[cache_id][key] = verdict
+                    log(f"LLM GENRE: {stem} -> {verdict.label()} ({endpoint.model})")
+            if len(unresolved) < len(chunk):
+                _store_cache(cache_id, caches[cache_id], cache_name)
+            unknown += chunk_unknown
+            rejected += chunk_rejected
+            log(f"LLM GENRE RESPONSE: {label} {elapsed:.2f}s answers={len(assignments)} "
+                f"unknown={chunk_unknown} rejected={chunk_rejected} model={endpoint.model}")
+        return unresolved
+
+    fallback_count = 0
+    backlog: list[tuple[str, ...]] = []
+    with ThreadPoolExecutor(max_workers=1) if parallel else nullcontext() as worker:
+        futures = []
+        for number, start in enumerate(range(0, len(pending), chunk_size), 1):
+            chunk = pending[start:start + chunk_size]
+            unresolved = classify(0, chunk, f"chunk={number}/{primary_count}")
+            if len(endpoints) < 2:
+                continue
+            backlog.extend(unresolved)
+            while len(backlog) >= chunk_size or (backlog and number == primary_count):
+                batch, backlog = backlog[:chunk_size], backlog[chunk_size:]
+                fallback_count += 1
+                label = f"fallback_chunk={fallback_count}"
+                if worker is None:
+                    classify(1, batch, label)
+                else:
+                    futures.append(worker.submit(classify, 1, batch, label))
+        for future in futures:
+            future.result()
+    log(f"LLM GENRE SUMMARY: chunks={primary_count} fallback_chunks={fallback_count} "
+        f"failed_chunks={failed_chunks} verdicts={len(verdicts)} unknown={unknown} rejected={rejected}")
     return verdicts
 
 
