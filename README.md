@@ -317,7 +317,8 @@ docker compose up -d
 | `OMDB_API_KEY` | – | Add Rating ratings from OMDb |
 | `OLLAMA_BASE_URL`, `OLLAMA_BASE_URL_FALLBACK`, `OLLAMA_MODEL`, `OLLAMA_MODEL_FALLBACK` | – | Local Add Rating / Scraper plot comparison (primary and fallback Ollama instance); also the fallback chain when explicit `LLM_DECISION_*` is configured |
 | `OLLAMA_REASONING_EFFORT`, `OLLAMA_NUM_CTX` | – | Legacy Ollama request options |
-| `LLM_DECISION_API`, `LLM_DECISION_BASE_URL`, `LLM_DECISION_MODEL`, `LLM_DECISION_API_KEY` | – | Primary explicit plot-comparison endpoint for Add Rating and Scraper, and primary genre-routing endpoint for Move Transcoded when `API=decisions`; the optional explicit fallback precedes local `OLLAMA_*` for plot comparisons. `API` is `decisions` (Gemini Decision), `openai` or `ollama`; `API_KEY` is required unless `API=ollama`; plot preflight performs a small real request |
+| `LLM_DECISION_API`, `LLM_DECISION_BASE_URL`, `LLM_DECISION_MODEL`, `LLM_DECISION_API_KEY` | – | Plot comparison for Add Rating and Scraper: `decisions`, `systemone`, `openai` or `ollama`. The two typed decision protocols also support genre routing and audit. All except `ollama` require an API key. |
+| `LLM_DECISION_AUTH`, `LLM_DECISION_FALLBACK_AUTH` | protocol default | Optional authentication for typed decision endpoints: `bearer`, `x-api-key` or `x-goog-api-key`. |
 | `LLM_DECISION_TIMEOUT_SECONDS`, `LLM_DECISION_RPM`, `LLM_DECISION_TPM`, `LLM_DECISION_RPD` | `30`, – | Per-request timeout and optional process-local limits for the primary endpoint; provider quotas remain authoritative and are lost on restart |
 | `LLM_DECISION_FALLBACK_API`, `LLM_DECISION_FALLBACK_BASE_URL`, `LLM_DECISION_FALLBACK_MODEL`, `LLM_DECISION_FALLBACK_API_KEY` | – | Optional explicit fallback endpoint (same requirements as primary); tried before the local Ollama chain. All four are required once any fallback variable is set |
 | `LLM_DECISION_FALLBACK_TIMEOUT_SECONDS`, `LLM_DECISION_FALLBACK_RPM`, `LLM_DECISION_FALLBACK_TPM`, `LLM_DECISION_FALLBACK_RPD` | `30`, – | Fallback timeout and optional local per-endpoint limits |
@@ -325,7 +326,7 @@ docker compose up -d
 | `LLM_DECISION_INDEPENDENT_QUOTAS` | `0` | Enable only for independent model quotas. Add Rating and Scraper can overlap a fallback plot request with the next recording's primary request. Move Transcoded can send a genre batch to each endpoint concurrently. |
 | `TRAKT_KEY` | – | Optional, passed through by the library |
 | `AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG` | `/config/move_transcoded/config.yaml` | Optional override of the Move Transcoded config path; leave unset in the stack so the bundled default is seeded |
-| `LLM_CHAT_BASE_URL`, `LLM_CHAT_MODEL` | – | Enable the Move Transcoded chat genre fallback for recordings no rule classifies, or the primary genre model when no `LLM_DECISION_API=decisions` endpoint is configured |
+| `LLM_CHAT_BASE_URL`, `LLM_CHAT_MODEL` | – | Move Transcoded genre fallback after all typed decision endpoints, or primary if none are configured. |
 | `LLM_CHAT_API` | `openai` | `openai` posts to `/chat/completions`, `ollama` to the native `/api/chat` |
 | `LLM_CHAT_API_KEY` | – | Bearer token of an OpenAI-compatible host (Gemini AI Studio); a local Ollama needs none |
 | `LLM_CHAT_NUM_CTX`, `LLM_CHAT_REASONING_EFFORT` | –, `none` | Per-request context (native Ollama only) and thinking budget (`none` … `high`) |
@@ -341,10 +342,10 @@ docker compose up -d
 The explicit `LLM_DECISION_*` endpoint is the primary Add Rating and Scraper
 plot-comparison model whenever any of those variables are non-empty; if its
 preflight fails, the explicit fallback is tried before local `OLLAMA_*` models are
-used. With `API=decisions` it is also the primary Move Transcoded genre model,
+used. With `API=decisions` or `API=systemone` it is also a Move Transcoded genre model,
 with `LLM_CHAT_*` and its paid fallback as the chat backup. Leave all
 `LLM_DECISION_*` variables empty to use only the local Ollama
-configuration. `API=decisions` sends both plot descriptions to the provider and
+configuration. A typed decision request sends both plot descriptions to the provider and
 uses the returned same-film probability directly as the 0–1 plot score
 (existing thresholds are not calibrated for it; previously stored NFO plot
 scores remain cached). The shared library does not
@@ -352,6 +353,19 @@ read the DVBviewer-only `LLM_DECISION_*` names `NUM_CTX`,
 `REASONING_EFFORT`, `THINK` or `SLOW_TIMEOUT_SECONDS`, nor their
 `FALLBACK_` variants; see `movie_nfo_lib/docs/llm-decision.md` for the library
 contract.
+
+Choose the protocol separately for each endpoint. Any compatible HTTPS host
+and model ID can be used. `decisions` uses `/decisions` and `x-goog-api-key`;
+`systemone` uses `/systemone` and Bearer authentication. Supply the base URL
+or the full route. For example, to keep a Decisions primary and use a
+[SystemOne fallback](https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b/apireference),
+set the following and supply `LLM_DECISION_FALLBACK_API_KEY` as a secret:
+
+```env
+LLM_DECISION_FALLBACK_API=systemone
+LLM_DECISION_FALLBACK_BASE_URL=https://integrate.api.nvidia.com/v1/systemone
+LLM_DECISION_FALLBACK_MODEL=nvidia/nemotron-3.5-decision-8b
+```
 
 For Decisions preflight, plot comparison and genre routing, each model uses the
 least loaded project with enough remaining budget. Ties alternate. HTTP 429
@@ -369,7 +383,7 @@ its comparison. Media and report writes stay in scan order. If the primary
 fails preflight, the scan uses the first working fallback instead. Limits are
 tracked per process, not shared between simultaneous jobs in different modules.
 Build-time only, set in the Komodo build configuration rather than the stack
-environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.15`, shown
+environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.16`, shown
 in the Add Rating header).
 
 ### Frontend development
@@ -453,7 +467,7 @@ happens when there is no LLM answer at all (`rule` keeps the guess — set it to
 `queue` for a fully automatic, no-guessing pipeline).
 
 Recordings that no rule classifies land in the **review queue**. When an explicit
-Decisions API endpoint is configured (`LLM_DECISION_API=decisions`), it is the
+typed decision endpoint is configured (`decisions` or `systemone`), it is the
 primary genre model: one batched request sends dense factual labels per queued
 recording (title, Info, country, year, runtime, original title, description
 metadata, description, NFO title/year and NFO genres) and one typed `noul`
@@ -484,7 +498,7 @@ validated against the genres in the run's scope — films and shows included, so
 the model can name what a recording really is instead of forcing it into a
 concert — and logged as `LLM GENRE: …`, counted as `llm=N` in the summary and
 cached in `<config_dir>/move_transcoded/llm_genre_cache.json` per model and
-backend (Decisions cache keys start with `decisions:`, the short reason included),
+backend (typed decision cache keys start with `decisions:` or `systemone:`, the short reason included),
 so a re-scan is stable and free. Delete that file to force fresh verdicts (e.g.
 after changing the prompt); a model change invalidates it automatically.
 

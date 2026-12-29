@@ -13,10 +13,10 @@
 #   OLLAMA_BASE_URL_FALLBACK, OLLAMA_MODEL_FALLBACK
 #   OLLAMA_NUM_CTX, OLLAMA_REASONING_EFFORT
 #   LLM_DECISION_* (primary plot-comparison endpoint for Add Rating and
-#   Scraper, and primary Move Transcoded genre endpoint when API=decisions;
+#   Scraper, and Move Transcoded genre endpoint for decisions or systemone;
 #   both explicit endpoints precede the local OLLAMA_* chain.
 #   Primary/fallback each require API, BASE_URL, MODEL and, except
-#   for API=ollama, API_KEY; supports API=decisions|openai|ollama. Optional
+#   for API=ollama, API_KEY; supports decisions, systemone, openai, ollama. Optional
 #   per-endpoint TIMEOUT_SECONDS and local RPM/TPM/RPD limits.)
 #   TRAKT_KEY
 #   AVIOR_GO_MONGO_URL (defaults to the avior-go instance below)
@@ -64,10 +64,12 @@ services:
       # before the local OLLAMA_* endpoints above. Leaving all settings
       # empty keeps the legacy Ollama configuration. Primary and optional
       # fallback each require API, BASE_URL and MODEL (plus API_KEY unless
-      # API=ollama). API: decisions (Gemini Decision), openai or ollama.
+      # API=ollama). API selects the protocol: decisions, systemone, openai or ollama.
+      # Optional typed decision AUTH: bearer, x-api-key or x-goog-api-key.
       # TIMEOUT_SECONDS defaults to 30; RPM/TPM/RPD are optional process-local
       # request/token limits.
       LLM_DECISION_API: ${LLM_DECISION_API:-}
+      LLM_DECISION_AUTH: ${LLM_DECISION_AUTH:-}
       LLM_DECISION_BASE_URL: ${LLM_DECISION_BASE_URL:-}
       LLM_DECISION_MODEL: ${LLM_DECISION_MODEL:-}
       LLM_DECISION_API_KEY: ${LLM_DECISION_API_KEY:-}
@@ -77,6 +79,7 @@ services:
       LLM_DECISION_TPM: ${LLM_DECISION_TPM:-}
       LLM_DECISION_RPD: ${LLM_DECISION_RPD:-}
       LLM_DECISION_FALLBACK_API: ${LLM_DECISION_FALLBACK_API:-}
+      LLM_DECISION_FALLBACK_AUTH: ${LLM_DECISION_FALLBACK_AUTH:-}
       LLM_DECISION_FALLBACK_BASE_URL: ${LLM_DECISION_FALLBACK_BASE_URL:-}
       LLM_DECISION_FALLBACK_MODEL: ${LLM_DECISION_FALLBACK_MODEL:-}
       LLM_DECISION_FALLBACK_API_KEY: ${LLM_DECISION_FALLBACK_API_KEY:-}
@@ -96,7 +99,7 @@ services:
       AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG: ${AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG:-/config/move_transcoded/config.yaml}
       AVIOR_DEDUP_PORT: ${AVIOR_DEDUP_PORT:-8642}
       # Move Transcoded: chat genre fallback for recordings no rule classifies
-      # (after LLM_DECISION_API=decisions, or primary when Decisions is off).
+      # (after typed decision endpoints, or primary when none are configured).
       # Off unless LLM_CHAT_BASE_URL and LLM_CHAT_MODEL are set.
       LLM_CHAT_API: ${LLM_CHAT_API:-openai}
       LLM_CHAT_BASE_URL: ${LLM_CHAT_BASE_URL:-}

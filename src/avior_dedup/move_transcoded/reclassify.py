@@ -449,7 +449,7 @@ def run_audit(
     stats: dict[str, int] = {"failed_chunks": 0, "aborted": 0}
 
     log(f"RECLASSIFY AUDIT: roots={roots} tv_root={os.path.join(media_root, 'tv')} "
-        f"model={settings.model or '(not configured)'} "
+        f"chat_model={settings.model or '(not configured)'} "
         "fallback=LLM_CHAT_PAID_* on quota")
     samples_by_dir = _scan(cfg, media_root, roots, only)
     if only:

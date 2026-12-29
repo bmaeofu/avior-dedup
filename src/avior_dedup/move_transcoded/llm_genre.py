@@ -3,7 +3,7 @@
 The rule pipeline (existing series dirs -> known_series -> episode markers ->
 EPG title rules -> EPG genre words -> filename keywords) is deterministic and
 decides almost everything; whatever is left lands in the review queue. When
-explicit Decisions API endpoints are configured (``LLM_DECISION_API=decisions``),
+explicit typed decision endpoints are configured,
 one batched request per chunk sends rich factual metadata labels and one typed
 ``noul`` statement per offered target genre. The best probability >= 0.5 wins;
 unresolved entries try the next Decisions endpoint before ``LLM_CHAT_*`` and,
@@ -32,7 +32,7 @@ from contextlib import nullcontext
 from dataclasses import dataclass
 from typing import Any, Callable, Mapping, Sequence
 
-from movie_metadata.llm_provider import load_configured_endpoints
+from movie_metadata.llm_provider import DECISION_PROTOCOLS, load_configured_endpoints
 from movie_metadata.metadata import extract_txt_metadata
 from movie_metadata.suffixes import strip_to_stem
 
@@ -609,14 +609,11 @@ def _decision_endpoints(
         return [], exc
     if not endpoints:
         return [], None
-    return [
-        endpoint for endpoint in endpoints
-        if str(getattr(endpoint, "api", "")).lower() == "decisions"
-    ], None
+    return [endpoint for endpoint in endpoints if endpoint.api in DECISION_PROTOCOLS], None
 
 
 def _decision_cache_identity(endpoint: Any) -> str:
-    return f"decisions:{getattr(endpoint, 'model', '')}"
+    return f"{endpoint.api}:{endpoint.model}"
 
 
 def _decision_question_spec(genre: str, cfg: Config, index: int) -> dict[str, Any]:
@@ -782,8 +779,9 @@ def _suggest_genres_decisions(
         "1", "true", "yes", "on",
     }
     models = ", ".join(endpoint.model for endpoint in endpoints)
+    protocols = ",".join(dict.fromkeys(endpoint.api for endpoint in endpoints))
     log(f"LLM GENRE REQUEST: items={len(pending)} chunks={primary_count} "
-        f"chunk_size={chunk_size} model={models} api=decisions parallel={parallel} genres={offered}")
+        f"chunk_size={chunk_size} model={models} api={protocols} parallel={parallel} genres={offered}")
     unknown = rejected = failed_chunks = 0
     # Only network/budget waits overlap. Serialize log output and cache writes:
     # both models share one cache file and each update reads then replaces it.
@@ -1067,7 +1065,7 @@ def suggest_genres(
 ) -> dict[str, Verdict]:
     """Genre per queued recording: ``{normalized stem: Verdict}``.
 
-    Configured Decisions API endpoints (``LLM_DECISION_API=decisions``) run
+    Configured typed decision endpoints run
     first with rich factual labels and one typed statement per offered genre.
     Only items unresolved by all Decisions endpoints reach the configured
     ``LLM_CHAT_*`` model; its paid fallback still handles quota failures.

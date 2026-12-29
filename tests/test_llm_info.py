@@ -82,12 +82,31 @@ def test_partial_decision_configuration_is_reported_not_raised():
     assert info["error"]
 
 
+SYSTEMONE_MODEL = "nvidia/nemotron-3.5-decision-8b"
+SYSTEMONE_URL = "https://integrate.api.nvidia.com/v1/systemone"
+SYSTEMONE = {"name": SYSTEMONE_MODEL, "ollama": False}
+
+
+@pytest.mark.parametrize(("overrides", "models"), [
+    ({}, [D2, D1]),
+    ({
+        "LLM_DECISION_FALLBACK_API": "systemone",
+        "LLM_DECISION_FALLBACK_BASE_URL": SYSTEMONE_URL,
+        "LLM_DECISION_FALLBACK_MODEL": SYSTEMONE_MODEL,
+    }, [D2, SYSTEMONE]),
+    ({
+        "LLM_DECISION_API": "systemone",
+        "LLM_DECISION_BASE_URL": SYSTEMONE_URL,
+        "LLM_DECISION_MODEL": SYSTEMONE_MODEL,
+    }, [SYSTEMONE, D1]),
+], ids=["decisions", "systemone-fallback", "systemone-primary"])
 @pytest.mark.parametrize("extra_keys", [{}, SECOND_KEYS], ids=["single-key", "two-keys"])
-def test_both_modules_report_the_models(monkeypatch, extra_keys):
+def test_both_modules_report_the_models(monkeypatch, extra_keys, overrides, models):
     for key in list(os.environ):
         if key.startswith(("LLM_DECISION_", "OLLAMA_")):
             monkeypatch.delenv(key, raising=False)
-    for key, value in (DECISION | DECISION_FALLBACK | OLLAMA | extra_keys).items():
+    env = DECISION | DECISION_FALLBACK | OLLAMA | extra_keys | overrides
+    for key, value in env.items():
         monkeypatch.setenv(key, value)
 
     from avior_dedup.server import addrating_routes, scraper_routes
@@ -98,6 +117,7 @@ def test_both_modules_report_the_models(monkeypatch, extra_keys):
     client = TestClient(app)
     for module in ("addrating", "scraper"):
         response = client.get(f"/api/{module}/info")
-        assert response.json()["llm"] == {"models": [D2, D1, LLAMA], "error": None}
-        for secret in extra_keys.values():
-            assert secret not in response.text
+        assert response.json()["llm"] == {"models": [*models, LLAMA], "error": None}
+        for key, value in env.items():
+            if "API_KEY" in key:
+                assert value not in response.text

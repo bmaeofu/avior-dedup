@@ -817,6 +817,68 @@ class DecisionGenreTests(unittest.TestCase):
             )
         return media
 
+    def test_systemone_resolves_low_confidence_decisions_before_chat(self):
+        self._check_mixed_protocols("decisions", "systemone")
+
+    def test_decisions_resolve_low_confidence_systemone_before_chat(self):
+        self._check_mixed_protocols("systemone", "decisions")
+
+    def _check_mixed_protocols(self, primary, fallback):
+        models = {
+            "decisions": "gemini-decision-2",
+            "systemone": "nvidia/nemotron-3.5-decision-8b",
+        }
+        urls = {
+            "decisions": "https://generativelanguage.googleapis.com/v1beta",
+            "systemone": "https://integrate.api.nvidia.com/v1/systemone",
+        }
+        env = dict(ENV)
+        for prefix, api in (("LLM_DECISION_", primary), ("LLM_DECISION_FALLBACK_", fallback)):
+            env.update({
+                prefix + "API": api,
+                prefix + "BASE_URL": urls[api],
+                prefix + "MODEL": models[api],
+                prefix + "API_KEY": api + "-secret",
+            })
+        self._set_env(env)
+        items = [("Alpha", "", ""), ("Bravo", "", ""), ("Charlie", "", "")]
+        calls = []
+
+        def post(url, *, json, headers, timeout):
+            calls.append((url, json, headers))
+            # Bravo is settled; the fallback must reindex Alpha and Charlie.
+            scores = ({"1_dok": 0.2, "2_dok": 0.97, "3_kri": 0.3}
+                      if json["model"] == models[primary] else {"1_kri": 0.92, "2_dok": 0.91})
+            response = Mock(status_code=200, headers={})
+            response.json.return_value = {
+                "answers": {key: {"type": "noul", "noul": scores.get(key, 0.01)}
+                            for key in json["questions"]},
+                "usage": {"input_tokens": 90, "output_tokens": 12},
+            }
+            return response
+
+        with patch("movie_metadata.llm_provider.requests.post", side_effect=post), \
+                patch.object(llm_genre, "_http_post") as chat:
+            for _ in range(2):
+                verdicts = llm_genre.suggest_genres(
+                    items, self.cfg, {"dok", "krimi"}, self.lines.append,
+                )
+                chat.assert_not_called()
+                self.assertEqual([body["model"] for _, body, _ in calls],
+                                 [models[primary], models[fallback]], self.lines)
+                self.assertEqual([verdicts[normalize_name(name)].genre for name, _, _ in items],
+                                 ["krimi", "dok", "dok"])
+
+        url, body, headers = calls[0 if primary == "systemone" else 1]
+        self.assertEqual(url, urls["systemone"])
+        self.assertEqual(headers["Authorization"], "Bearer systemone-secret")
+        self.assertNotIn("input", body)
+        self.assertIn("Alpha", body["state"])
+        self.assertIn("Charlie", body["state"])
+        self.assertEqual("Bravo" in body["state"], primary == "systemone")
+        for question in body["questions"].values():
+            self.assertEqual(set(question["criteria"]), {"true", "false"})
+
     def test_transfer_retries_each_decision_model_with_its_other_key_before_fallback(self):
         media = self._prepare_transfer()
         env = {}
