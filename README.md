@@ -450,6 +450,11 @@ question per offered target genre. The questions name the actual target
 directory and, for excluded genres such as `filme`, state explicitly that the
 recording stays in the source directory. Both Decisions and chat classify short
 films, including animated shorts, as `filme` regardless of runtime.
+Cooking and baking shows, including competitions, belong to `unterhaltung`.
+Documentaries and reports about food production or regional food culture
+belong to `dok` when their focus is explaining the subject rather than cooking.
+The bundled rules also recognize shows such as *Zora kocht's einfach*,
+*Hessen à la carte* and *Das perfekte Dinner*.
 The highest Decisions probability `>= 0.5` wins;
 recordings below that threshold go to the second Decisions model, if configured.
 Move Transcoded pools unresolved recordings across primary batches, including

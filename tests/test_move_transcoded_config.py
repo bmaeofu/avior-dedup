@@ -106,6 +106,28 @@ class TestFixedPaths(unittest.TestCase):
             with self.assertRaises(ValueError):
                 load_config(path)
 
+    def test_seeded_cooking_rules_upgrade_without_rewriting_user_config(self):
+        previous = {
+            "series_genre_overrides": {"die 2010er - jahrzehnt der illusionen": "dok",
+                                       "zora kocht's einfach": "dok"},
+            "title_genre_rules": {"dok": ["zora kocht's einfach", "meine reportage"],
+                                  "unterhaltung": []},
+            "epg_genre_rules": {"unterhaltung": ["custom format"]},
+            "filename_keyword_rules": {"unterhaltung": ["comedy", "kabarett", "show", "zirkus",
+                "sketch", "quiz", "talk", "gala", "gipfeltreffen", "liveprogramm", "pratersterne",
+                "zirkusfestival", "weltfestival"]},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "config.yaml"
+            original = yaml.safe_dump(previous)
+            path.write_text(original, encoding="utf-8")
+            cfg = load_config(path)
+            self.assertEqual(cfg.series_genre_overrides["zora kocht's einfach"], "unterhaltung")
+            self.assertEqual(cfg.title_genre_rules["dok"], ["meine reportage"])
+            self.assertIn("hessen à la carte", cfg.filename_keyword_rules["unterhaltung"])
+            self.assertEqual(cfg.epg_genre_rules["unterhaltung"], ["custom format"])
+            self.assertEqual(path.read_text(encoding="utf-8"), original)
+
     def test_defaults_match_the_bundled_yaml(self):
         # a fresh Config() must behave like the bundled default_config.yaml —
         # drift between the two silently changes routing for new installs

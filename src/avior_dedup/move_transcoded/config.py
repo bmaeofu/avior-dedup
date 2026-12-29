@@ -63,11 +63,22 @@ _DEFAULT_GENRES = {
     "unterhaltung": "Unterhaltung, Kabarret & Comedy",
 }
 
+_COOKING_FORMATS = ["kochsendung", "backsendung", "kochwettbewerb", "backwettbewerb"]
+_COOKING_TITLES = [
+    "zora kocht's einfach", "kochkunst mit vincent klink", "hessen à la carte",
+    "das perfekte dinner", "das grosse backen",
+    "weihnachtszauber mit marcus fahn - kochen mit karpfen",
+]
+
 # normalized series name -> genre key; mirrors default_config.yaml so a fresh
 # Config() behaves like the bundled config even before any YAML is loaded
 _DEFAULT_SERIES_GENRE_OVERRIDES: dict[str, str] = {
     "die 2010er - jahrzehnt der illusionen": "dok",
-    "zora kocht's einfach": "dok",
+    "zora kocht's einfach": "unterhaltung",
+    "kochkunst mit vincent klink": "unterhaltung",
+    "hessen à la carte": "unterhaltung",
+    "das perfekte dinner": "unterhaltung",
+    "das grosse backen": "unterhaltung",
 }
 
 _DEFAULT_EPG_GENRE_RULES: dict[str, list[str]] = {
@@ -84,7 +95,8 @@ _DEFAULT_EPG_GENRE_RULES: dict[str, list[str]] = {
                "last night of the proms", "new pop festival", "musik festival", "crossroads", "jazzline", "schönsten hits der"],
     "unterhaltung": ["komödie", "komoedie", "kabarett", "comedy", "show",
                      "zirkus", "quiz", "talk", "gipfeltreffen", "liveprogramm",
-                     "pratersterne", "zirkusfestival", "weltfestival des zirkus"],
+                     "pratersterne", "zirkusfestival", "weltfestival des zirkus",
+                     *_COOKING_FORMATS],
 }
 
 _DEFAULT_FILENAME_KEYWORD_RULES: dict[str, list[str]] = {
@@ -123,7 +135,8 @@ _DEFAULT_FILENAME_KEYWORD_RULES: dict[str, list[str]] = {
                "orchestra", "orchester", "jazzwoche"],
     "unterhaltung": ["comedy", "kabarett", "show", "zirkus", "sketch", "quiz", "talk",
                      "gala", "gipfeltreffen",
-                     "liveprogramm", "pratersterne", "zirkusfestival", "weltfestival"],
+                     "liveprogramm", "pratersterne", "zirkusfestival", "weltfestival",
+                     *_COOKING_FORMATS, *_COOKING_TITLES],
     "filme": [],
 }
 
@@ -165,7 +178,6 @@ _DEFAULT_TITLE_GENRE_RULES: dict[str, list[str]] = {
         "mit dem zug", "mit dem rad", "medizin in fernen ländern", "leschs kosmos",
         "länder - menschen - abenteuer", "terra x", "stadt land kunst",
         "cirque du soleil", "da will ich hin", "welt-städte", "die antwort auf fast alles",
-        "zora kocht's einfach",
         "das schaffst du nie",
         "vertreibung - odsun",
     ],
@@ -262,7 +274,7 @@ _DEFAULT_TITLE_GENRE_RULES: dict[str, list[str]] = {
         # post-scraping step.
         "klassixs - die grossen dramen in jungen kurzfilmen",
     ],
-    "unterhaltung": [],
+    "unterhaltung": _COOKING_TITLES,
 }
 
 # Description-level rules: the ONLY tokens allowed to classify from the plot
@@ -410,6 +422,23 @@ def load_config(path: str) -> Config:
     cfg = Config()
     for key, value in data.items():
         setattr(cfg, key, value)
+
+    # Previously seeded YAML replaces whole rule tables. Upgrade only the old
+    # defaults in memory, leaving customized rules and the file untouched.
+    legacy_overrides = {"die 2010er - jahrzehnt der illusionen": "dok", "zora kocht's einfach": "dok"}
+    if (cfg.series_genre_overrides == legacy_overrides and "unterhaltung" in cfg.genres
+            and cfg.title_genre_rules.get("unterhaltung") == []
+            and "zora kocht's einfach" in cfg.title_genre_rules.get("dok", [])):
+        cfg.series_genre_overrides = dict(_DEFAULT_SERIES_GENRE_OVERRIDES)
+        cfg.title_genre_rules["dok"].remove("zora kocht's einfach")
+        cfg.title_genre_rules["unterhaltung"] = list(_COOKING_TITLES)
+        for rules, defaults, additions in (
+            (cfg.epg_genre_rules, _DEFAULT_EPG_GENRE_RULES, len(_COOKING_FORMATS)),
+            (cfg.filename_keyword_rules, _DEFAULT_FILENAME_KEYWORD_RULES,
+             len(_COOKING_FORMATS) + len(_COOKING_TITLES)),
+        ):
+            if rules.get("unterhaltung") == defaults["unterhaltung"][:-additions]:
+                rules["unterhaltung"] = list(defaults["unterhaltung"])
 
     for rules_name in ("epg_genre_rules", "filename_keyword_rules", "title_genre_rules", "description_genre_rules"):
         rules = getattr(cfg, rules_name)

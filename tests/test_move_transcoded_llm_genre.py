@@ -589,6 +589,19 @@ class DecisionGenreTests(unittest.TestCase):
             self.assertIn("Animationskurzfilm", text)
         self.assertIn("Kurzfilm", messages[0]["content"])
 
+    def test_cooking_shows_and_culinary_documentaries_have_distinct_prompts(self):
+        self._set_env(ENV)
+        endpoint = FakeDecisionEndpoint(answers={"dok": {"type": "noul", "noul": 0.1}})
+        _, post = self._run([("Kochkunst mit Vincent Klink - Fondue", "", "")], endpoint)
+        questions = endpoint.calls[0]["questions"]
+        system, user = [message["content"] for message in post.call_args.args[1]["messages"]]
+        menu = next(line for line in user.splitlines() if line.startswith("- unterhaltung:"))
+        for term in ("Kochsendung", "Kochshow", "Backshow", "Kochwettbewerb"):
+            self.assertIn(term, questions["unt"]["instructions"])
+            self.assertIn(term, menu)
+        self.assertIn("Esskultur", questions["dok"]["instructions"])
+        self.assertIn("Wissensvermittlung", system)
+
     def test_decisions_run_without_chat_settings(self):
         endpoint = FakeDecisionEndpoint(answers={
             "dok": {"type": "noul", "noul": 0.88},

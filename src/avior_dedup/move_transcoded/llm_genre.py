@@ -59,9 +59,9 @@ GENRE_MEANINGS: dict[str, str] = {
     "krimi": "Krimi-/Thriller-/Ermittlerserie (Tatort, SOKO, Polizeiruf, Mord …)",
     "serien": "fiktionale Serie, die in keine andere Kategorie passt "
               "(Drama, Familienserie, Sitcom, Arztserie)",
-    "dok": "Dokumentation, Reportage, Wissen, Natur, Geschichte, Wissenschaft",
+    "dok": "Dokumentation, Reportage, Wissen, Natur, Geschichte, Wissenschaft, Esskultur (keine Kochshow)",
     "musik": "Konzert, Oper, Ballett, Bigband, Jazz, Musiksendung",
-    "unterhaltung": "Show, Quiz, Comedy, Kabarett, Talk, Reality",
+    "unterhaltung": "Show, Quiz, Comedy, Kabarett, Talk, Reality, Kochsendung, Kochshow, Backshow, Kochwettbewerb, Backwettbewerb",
     "filme": "Spielfilm, Fernsehfilm, Kinofilm, Kurzfilm oder Animationskurzfilm jeder Länge",
 }
 _CONTEXT_ORDER = (
@@ -176,6 +176,8 @@ Aufnahmen werden NICHT verschoben, aber wir wollen den wahren Inhalt wissen, \
 statt sie in ein unpassendes Genre zu drängen.
 - Konzert, Oper, Ballett, Bigband, Jazz, Musikdokumentation → "musik".
 - Show, Quiz, Comedy, Kabarett, Talk → "unterhaltung".
+- Steht das Kochen oder Backen im Mittelpunkt, auch im Wettbewerb, wähle "unterhaltung".
+- Steht die Wissensvermittlung über Esskultur oder Lebensmittelproduktion im Mittelpunkt, wähle "dok".
 - Die EPG-Beschreibung (Plot) ist oft der einzige Hinweis auf eine \
 Dokureihe, ein Konzert oder eine Show — nutze sie, wenn der Dateiname \
 nichtssagend ist.

@@ -13,7 +13,7 @@ from avior_dedup.move_transcoded.classify import (
     has_episode_marker,
     marker_series_name,
 )
-from avior_dedup.move_transcoded.config import Config
+from avior_dedup.move_transcoded.config import BUNDLED_CONFIG, Config, load_config
 from avior_dedup.move_transcoded.series import known_series_index
 
 
@@ -463,9 +463,7 @@ class TestClassifyTransfer(unittest.TestCase):
         self.assertEqual(t.genre, "filme")
         self.assertTrue(t.dst_dir.endswith(os.path.join("FilmeHD", "FilmeHD7")), t.dst_dir)
 
-    def test_cooking_series_override_routes_to_dok_series_dir(self):
-        # 'Zora kocht's einfach' is documentary — the override must send it
-        # (and its episode variants) to its DokHD series dir.
+    def test_custom_cooking_series_override_is_respected(self):
         cfg = make_cfg(self.tmp.name, series_genre_overrides={
             "zora kocht's einfach": "dok",
         })
@@ -477,15 +475,35 @@ class TestClassifyTransfer(unittest.TestCase):
         self.assertTrue(
             t.dst_dir.endswith(os.path.join("DokHD", "Zora kocht's einfach")), t.dst_dir)
 
-    def test_cooking_series_title_rule(self):
-        # without an override, the title rule routes it to dok as well
-        t = self.classify(
-            "Zora kocht's einfach - Frischer Fisch mit Fenchel",
-            title="zora kocht's einfach - frischer fisch mit fenchel",
-        )
-        self.assertEqual(t.kind, "genre")
-        self.assertEqual(t.genre, "dok")
-        self.assertTrue(t.dst_dir.endswith(os.path.join("tv", "DokHD")), t.dst_dir)
+    def test_cooking_formats_and_titles_are_entertainment(self):
+        for cfg in (self.cfg, load_config(BUNDLED_CONFIG)):
+            for stem in (
+                "Zora kocht's einfach - Frischer Fisch mit Fenchel",
+                "Zora kocht's einfach (2_10) - Käse",
+                "Kochkunst mit Vincent Klink - Fondue",
+                "Cocktails, Sekt und Fingerfood - Aus der Reihe hessen à la carte",
+                "Weihnachtszauber mit Marcus Fahn - Kochen mit Karpfen",
+                "Das perfekte Dinner - Runde 2",
+                "Das große Backen (1_5) - Torten",
+            ):
+                with self.subTest(stem=stem):
+                    result = classify_transfer(stem, "", self.tv, {}, cfg)
+                    self.assertEqual(result.genre, "unterhaltung")
+                    self.assertIn(cfg.genres["unterhaltung"], result.dst_dir)
+            for label in ("Kochsendung", "Kochshow", "Backshow", "Kochwettbewerb", "Backwettbewerb"):
+                for stem, epg in (("Finale", label), (f"Finale - {label}", "")):
+                    with self.subTest(stem=stem, epg=epg):
+                        result = classify_transfer(stem, epg, self.tv, {}, cfg)
+                        self.assertEqual(result.genre, "unterhaltung")
+            for title in ("zora kocht's einfach", "hessen à la carte", "das perfekte dinner"):
+                result = classify_transfer("Aufnahme", "", self.tv, {}, cfg, title=title)
+                self.assertEqual(result.genre, "unterhaltung")
+
+    def test_culinary_documentaries_are_not_cooking_shows(self):
+        for stem, epg in (("Kochen in Hessen", "Reportage über regionale Esskultur"),
+                          ("Hinter den Kulissen der Kochshow", "Dokumentation über Lebensmittelproduktion")):
+            self.assertEqual(self.classify(stem, epg).genre, "dok")
+        self.assertEqual(self.classify("Kochen für Freunde", "Spielfilm Deutschland").genre, "filme")
 
     def test_title_rule_is_prefix_not_substring(self):
         # 'viens jouer avec nous' only fires when the TITLE STARTS with it
