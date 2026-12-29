@@ -440,8 +440,9 @@ metadata, description, NFO title/year and NFO genres) and one typed `noul`
 question per offered target genre. The questions name the actual target
 directory and, for excluded genres such as `filme`, state explicitly that the
 recording stays in the source directory. The highest probability `>= 0.5` wins;
-a lower result stays unresolved. The shared `LLM_DECISION_FALLBACK_*` endpoint
-is tried when the primary Decisions request fails.
+recordings below that threshold go to the second Decisions model, if configured.
+It receives only the unresolved recordings, or the whole batch if the primary
+request failed. Only recordings still unresolved then go to chat.
 
 A configured chat endpoint (`LLM_CHAT_BASE_URL` + `LLM_CHAT_MODEL`) is the
 fallback for unresolved or failed Decisions requests; without a Decisions

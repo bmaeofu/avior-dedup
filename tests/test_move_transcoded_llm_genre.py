@@ -494,14 +494,15 @@ class DecisionGenreTests(unittest.TestCase):
             )
         return video
 
-    def _run(self, items, endpoint, video_paths=None, chat_posts=None):
+    def _run(self, items, endpoint, video_paths=None, chat_posts=None, fallback=None):
         posts = list(chat_posts or [CHAT_ANSWER])
 
         def fake_post(*_args, **_kwargs):
             return 200, json.dumps(posts[0])
 
+        endpoints = [endpoint] if fallback is None else [endpoint, fallback]
         with patch.object(llm_genre, "load_configured_endpoints",
-                          return_value=[endpoint]), \
+                          return_value=endpoints), \
                 patch.object(llm_genre, "_http_post", side_effect=fake_post) as post:
             verdicts = llm_genre.suggest_genres(
                 items, self.cfg, set(self.cfg.genres), self.lines.append,
@@ -601,6 +602,48 @@ class DecisionGenreTests(unittest.TestCase):
         self.assertTrue(post.called)
         self.assertTrue(any(line.startswith("LLM GENRE DECISION ERROR:")
                             for line in self.lines), self.lines)
+
+    def test_second_decision_only_receives_unresolved_recordings(self):
+        self._set_env(ENV)
+        primary = FakeDecisionEndpoint(answers={
+            "1_dok": {"type": "noul", "noul": 0.9},
+            "2_kri": {"type": "noul", "noul": 0.2},
+        })
+        secondary = FakeDecisionEndpoint(model="gemini-decision-1", answers={
+            "kri": {"type": "noul", "noul": 0.8},
+        })
+        items = [("Doku Eins", "", ""), ("Tatort Zwei", "", "")]
+        for _ in range(2):
+            verdicts, post = self._run(items, primary, fallback=secondary)
+            post.assert_not_called()
+            self.assertEqual(verdicts[llm_genre.normalize_name("Doku Eins")].genre, "dok")
+            self.assertEqual(verdicts[llm_genre.normalize_name("Tatort Zwei")].genre, "krimi")
+        self.assertEqual(len(primary.calls), 1)
+        self.assertEqual(len(secondary.calls), 1)
+        self.assertNotIn("Doku Eins", secondary.calls[0]["input_text"])
+        self.assertIn("1. Aufnahme: Tatort Zwei", secondary.calls[0]["input_text"])
+
+    def test_chat_only_after_both_decisions_are_inconclusive(self):
+        self._set_env(ENV)
+        low = {"dok": {"type": "noul", "noul": 0.1}}
+        for i, failure in enumerate((None, RuntimeError("unavailable"))):
+            with self.subTest(failure=failure):
+                primary = FakeDecisionEndpoint(answers=low)
+                secondary = FakeDecisionEndpoint(model="gemini-decision-1", answers=low, fail=failure)
+                stem = f"Offene Aufnahme {i}"
+                verdicts, post = self._run([(stem, "", "")], primary, fallback=secondary)
+                self.assertEqual(len(secondary.calls), 1)
+                post.assert_called_once()
+                self.assertEqual(verdicts[llm_genre.normalize_name(stem)].genre, "dok")
+
+    def test_confident_primary_skips_second_decision_and_chat(self):
+        self._set_env(ENV)
+        primary = FakeDecisionEndpoint(answers={"dok": {"type": "noul", "noul": 0.5}})
+        secondary = FakeDecisionEndpoint(model="gemini-decision-1")
+        verdicts, post = self._run([("Doku", "", "")], primary, fallback=secondary)
+        self.assertEqual(verdicts[llm_genre.normalize_name("Doku")].genre, "dok")
+        self.assertEqual(secondary.calls, [])
+        post.assert_not_called()
 
     def test_low_decision_probability_is_not_a_verdict_and_chat_can_answer(self):
         endpoint = FakeDecisionEndpoint(answers={

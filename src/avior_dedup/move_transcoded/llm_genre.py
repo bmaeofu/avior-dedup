@@ -6,7 +6,7 @@ decides almost everything; whatever is left lands in the review queue. When
 explicit Decisions API endpoints are configured (``LLM_DECISION_API=decisions``),
 one batched request per chunk sends rich factual metadata labels and one typed
 ``noul`` statement per offered target genre. The best probability >= 0.5 wins;
-low-confidence entries fall through to the configured ``LLM_CHAT_*`` model and,
+unresolved entries try the next Decisions endpoint before ``LLM_CHAT_*`` and,
 when that hits a quota, to the explicitly configured paid chat fallback.
 Verdicts are cached per model and backend in the module config dir, so
 re-scans stay stable and cheap.
@@ -825,7 +825,7 @@ def _suggest_genres_decisions(
                 if genre == UNKNOWN:
                     unknown += 1
                     chunk_unknown += 1
-                    log(f"LLM GENRE UNKNOWN: {stem} — {reason} (stays in the queue)")
+                    log(f"LLM GENRE UNKNOWN: {stem} — {reason} ({model})")
                     continue
                 if genre not in offered:
                     rejected += 1
@@ -845,7 +845,12 @@ def _suggest_genres_decisions(
             log(f"LLM GENRE RESPONSE: chunk={number}/{len(chunks)} {elapsed:.2f}s "
                 f"answers={len(assignments)} unknown={chunk_unknown} "
                 f"rejected={chunk_rejected} model={model}")
-            break
+            if not (chunk_unknown or chunk_rejected) or endpoint_index + 1 == len(endpoints):
+                break
+            # The next request numbers its own subset from one.
+            chunk = [item for item in chunk if normalize_name(item[0]) not in verdicts]
+            if not chunk:
+                break
         if not applied:
             failed_chunks += 1
     log(f"LLM GENRE SUMMARY: chunks={len(chunks)} failed_chunks={failed_chunks} "
@@ -1062,7 +1067,7 @@ def suggest_genres(
 
     Configured Decisions API endpoints (``LLM_DECISION_API=decisions``) run
     first with rich factual labels and one typed statement per offered genre.
-    Low-confidence decisions stay unresolved and fall back to the configured
+    Only items unresolved by all Decisions endpoints reach the configured
     ``LLM_CHAT_*`` model; its paid fallback still handles quota failures.
     Without a Decisions endpoint the existing chat path is unchanged.
     """
