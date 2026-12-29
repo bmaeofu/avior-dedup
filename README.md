@@ -322,7 +322,7 @@ docker compose up -d
 | `LLM_DECISION_FALLBACK_API`, `LLM_DECISION_FALLBACK_BASE_URL`, `LLM_DECISION_FALLBACK_MODEL`, `LLM_DECISION_FALLBACK_API_KEY` | – | Optional explicit fallback endpoint (same requirements as primary); tried before the local Ollama chain. All four are required once any fallback variable is set |
 | `LLM_DECISION_FALLBACK_TIMEOUT_SECONDS`, `LLM_DECISION_FALLBACK_RPM`, `LLM_DECISION_FALLBACK_TPM`, `LLM_DECISION_FALLBACK_RPD` | `30`, – | Fallback timeout and optional local per-endpoint limits |
 | `LLM_DECISION_API_KEY_1`, `LLM_DECISION_FALLBACK_API_KEY_1` | – | Optional second project key for each Decisions model. Use only with independent project quotas. Each key gets the model's configured RPM, TPM and RPD limits. |
-| `LLM_DECISION_INDEPENDENT_QUOTAS` | `0` | Set to `1` only if the two Decisions endpoints have independent quotas. Move Transcoded can then send one genre batch per endpoint concurrently. |
+| `LLM_DECISION_INDEPENDENT_QUOTAS` | `0` | Enable only for independent model quotas. Add Rating and Scraper can overlap a fallback plot request with the next recording's primary request. Move Transcoded can send a genre batch to each endpoint concurrently. |
 | `TRAKT_KEY` | – | Optional, passed through by the library |
 | `AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG` | `/config/move_transcoded/config.yaml` | Optional override of the Move Transcoded config path; leave unset in the stack so the bundled default is seeded |
 | `LLM_CHAT_BASE_URL`, `LLM_CHAT_MODEL` | – | Enable the Move Transcoded chat genre fallback for recordings no rule classifies, or the primary genre model when no `LLM_DECISION_API=decisions` endpoint is configured |
@@ -360,8 +360,16 @@ switching models. Genre batches wait only when neither key can serve them.
 The counters are local to each process. Logs use `Key 0` and `Key 1`, not the
 credentials. An empty or identical second key keeps single-key behavior.
 This does not require enabling parallel requests between models.
+
+With `LLM_DECISION_INDEPENDENT_QUOTAS=1` and two Decisions endpoints, Add Rating
+and Scraper keep the primary model selected after a temporary failure. The
+secondary handles only errors or unavailable budget, never a low score or a
+busy primary. Once a fallback request starts, the next recording may begin
+its comparison. Media and report writes stay in scan order. If the primary
+fails preflight, the scan uses the first working fallback instead. Limits are
+tracked per process, not shared between simultaneous jobs in different modules.
 Build-time only, set in the Komodo build configuration rather than the stack
-environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.14`, shown
+environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.15`, shown
 in the Add Rating header).
 
 ### Frontend development

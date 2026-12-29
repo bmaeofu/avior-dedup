@@ -46,7 +46,7 @@ from movie_metadata.apis import (
     fetch_omdb_imdb_data,
 )
 from movie_metadata.llm import (
-    CLIENTS, PREFERRED, FALLBACK, client, active_client_key,
+    CLIENTS, PREFERRED, FALLBACK, client,
     ensure_llm_preflight, get_client_for_call, run_llm,
     run_llm_with_retries, smart_compare, smart_compare_cached,
     compare_nfo_with_external, has_meaningful_content,
@@ -282,6 +282,7 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None):
     # nfo and txt/log comparison and plot similarity check will be performed (nfostatus != "nfo file ok")
     ratings_result = None
     if nfostatus is not None and "nfo file ok" in nfostatus:
+        llm_runtime.before_plot_write()
         print(f'{filename} marked as \"nfo file ok\", continue to rating processing')
     else:
         if nfostatus is not None and "Check nfo file" in nfostatus and not cfg.update_nfo:
@@ -316,6 +317,7 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None):
         # Basis Pfad zur zugehörigen nfo-Datei
         base_path = os.path.splitext(path)[0]  # Pfad ohne Extension
         nfo_score, plot_sim_score, year_diff, plot_sim_status, plot_sim_explanation = compare_nfo_with_external(root, base_path, outfile, log_file, cfg)
+        llm_runtime.before_plot_write()
         plot_report_used_time = None
         if plot_sim_status == 'llm':
             time_match = re.search(r"Time deepcompare:\s*([0-9.]+s)", plot_sim_explanation or "")
@@ -324,7 +326,7 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None):
         plot_report_used_instance = None
         plot_report_used_model = None
         if plot_sim_status == 'llm':
-            plot_report_used_instance = llm_runtime.active_client_key
+            plot_report_used_instance = llm_runtime.comparison_client_key()
             plot_report_used_model = llm_runtime.model_for_client(
                 plot_report_used_instance, DEEPMODEL
             )
@@ -514,7 +516,7 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None):
                 )
                 # Score-Tags nach dem Rescrape-Refresh auf den finalen Stand aktualisieren.
                 refresh_plot_model = (
-                    llm_runtime.model_for_client(llm_runtime.active_client_key, DEEPMODEL)
+                    llm_runtime.model_for_client(llm_runtime.comparison_client_key(), DEEPMODEL)
                     if plot_sim_status == 'llm'
                     else None
                 )

@@ -85,7 +85,7 @@ services:
       LLM_DECISION_FALLBACK_RPM: ${LLM_DECISION_FALLBACK_RPM:-}
       LLM_DECISION_FALLBACK_TPM: ${LLM_DECISION_FALLBACK_TPM:-}
       LLM_DECISION_FALLBACK_RPD: ${LLM_DECISION_FALLBACK_RPD:-}
-      # Move Transcoded only: enable when the two Decisions quotas are independent.
+      # Add Rating, Scraper and Move Transcoded: only for independent model quotas.
       LLM_DECISION_INDEPENDENT_QUOTAS: ${LLM_DECISION_INDEPENDENT_QUOTAS:-0}
       TRAKT_KEY: ${TRAKT_KEY:-}
       AVIOR_GO_MONGO_URL: ${AVIOR_GO_MONGO_URL:-mongodb://192.168.178.75:27017}

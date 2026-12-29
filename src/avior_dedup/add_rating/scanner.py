@@ -73,6 +73,7 @@ from movie_metadata.candidates import (
 
 
 
+from avior_dedup.plot_scan import OrderedPlotScan
 from .processing import addrating2xmlfile
 from .helpers import _remove_xml_tags
 
@@ -267,7 +268,10 @@ def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file:
     try:
         with open(output_file, 'w', encoding='utf-8') as outfile:
             try:
-                with open(log_path, 'a', encoding='utf-8') as log_file:
+                with (
+                    open(log_path, 'a', encoding='utf-8') as log_file,
+                    OrderedPlotScan(cfg, outfile, log_file) as jobs,
+                ):
                     outfile.write(header)
                     log_file.write(header)
 
@@ -289,6 +293,23 @@ def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file:
                     
                     # Verarbeite .nfo Dateien
                     processed_count = 0
+
+                    def completed(path, result, error):
+                        nonlocal processed_count
+                        if error is None:
+                            processed_count += 1
+                            return
+                        if isinstance(error, APILimitReachedException):
+                            error_msg = f'API LIMIT ERREICHT: {error}\nScript wird beendet. Verarbeitete Dateien: {processed_count}\n'
+                            print(error_msg)
+                            outfile.write(error_msg)
+                            log_file.write(error_msg)
+                            sys.exit(1)
+                        error_msg = f'ERROR processing {path}: {error}\n'
+                        print(error_msg)
+                        outfile.write(error_msg)
+                        log_file.write(error_msg)
+
                     def raise_error(exc):
                         raise exc
 
@@ -310,6 +331,7 @@ def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file:
                         except StopIteration:
                             break
                         except OSError as exc:
+                            jobs.flush()
                             _emit(f'ERROR: Cannot list source directory {source_dir}: {exc}', outfile, log_file)
                             return False
                         if cfg.recursive and dirs:
@@ -322,6 +344,7 @@ def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file:
                                 else:
                                     kept_dirs.append(directory)
                             if skipped_dirs:
+                                jobs.flush()
                                 dirs[:] = kept_dirs
                                 for skipped_dir in skipped_dirs:
                                     msg = f'SKIP DIRECTORY: {skipped_dir} (ignored_dirs.yaml)'
@@ -339,6 +362,7 @@ def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file:
                                     if cleaned_stem:
                                         cleaned_name = cleaned_stem + ext
                                         if cleaned_name != old_name:
+                                            jobs.flush()
                                             # adopt the cleaned name only when the
                                             # whole set (nfo included) was renamed
                                             if _rename_cleaned_sibling_set(
@@ -360,6 +384,7 @@ def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file:
                                             dir_index = {name.casefold(): name
                                                          for name in os.listdir(root_dir)}
                                         except OSError as exc:
+                                            jobs.flush()
                                             _emit(f'ERROR: Cannot verify video siblings in {root_dir}: {exc}', outfile, log_file)
                                             return False
                                         dir_listing_cache[root_dir] = dir_index
@@ -379,6 +404,7 @@ def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file:
                                             # never delete the .nfo being processed
                                             if os.path.normcase(os.path.abspath(md_path)) == current_nfo_key:
                                                 continue
+                                            jobs.flush()
                                             if os.path.exists(md_path):
                                                 try:
                                                     os.remove(md_path)
@@ -391,26 +417,9 @@ def search_path(source_dir, output_file, cfg: RunConfig | None = None, log_file:
                                                     print(msg)
                                                     outfile.write(msg + '\n')
                                                     log_file.write(msg + '\n')
-                                try:
-                                    addrating2xmlfile(
-                                        nfo_path,
-                                        outfile,
-                                        log_file,
-                                        cfg
-                                    )
-                                    processed_count += 1
-                                except APILimitReachedException as e:
-                                    error_msg = f'API LIMIT ERREICHT: {e}\nScript wird beendet. Verarbeitete Dateien: {processed_count}\n'
-                                    print(error_msg)
-                                    outfile.write(error_msg)
-                                    log_file.write(error_msg)
-                                    sys.exit(1)
-                                except Exception as e:
-                                    error_msg = f'ERROR processing {nfo_path}: {e}\n'
-                                    print(error_msg)
-                                    outfile.write(error_msg)
-                                    log_file.write(error_msg)
+                                jobs.submit(nfo_path, addrating2xmlfile, completed)
 
+                    jobs.flush()
                     summary = f'\nProcessed {processed_count} .nfo files\n'
                     print(summary)
                     outfile.write(summary)

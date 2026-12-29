@@ -12,7 +12,9 @@ from __future__ import annotations
 import os
 import importlib.metadata
 import sys
+from collections.abc import Iterator
 from datetime import datetime
+from functools import partial
 from typing import TextIO
 
 from movie_metadata.config import RunConfig
@@ -21,6 +23,7 @@ from movie_metadata.apis import APILimitReachedException
 from movie_metadata.llm import ensure_llm_preflight, DEEPMODEL, LLM_TIMEOUT, describe_llm_models
 from movie_metadata.suffixes import VIDEO_SUFFIXES
 
+from avior_dedup.plot_scan import OrderedPlotScan
 from .logging_utils import emit
 from .models import FileStatus, ScanSummary
 from .filters import (
@@ -84,6 +87,20 @@ def _omdb_poster_fallback_label(cfg: RunConfig) -> str:
     if cfg.report_artwork or cfg.mark_artwork_problems:
         return "inaktiv (dieser Lauf schreibt kein Artwork)"
     return "aktiv (nur wenn TMDb kein Poster liefert)"
+
+
+def _video_paths(source_dir: str, recursive: bool, ignored_patterns: list[str]) -> Iterator[str]:
+    walker = os.walk(source_dir) if recursive else [(source_dir, [], os.listdir(source_dir))]
+    for root_dir, dirs, files in walker:
+        relative = os.path.relpath(root_dir, source_dir)
+        dirs[:] = [
+            d for d in dirs
+            if not is_ignored(d, os.path.join(relative, d), ignored_patterns)
+        ]
+        for fname in sorted(files):
+            lower = fname.lower()
+            if any(lower.endswith(suf) for suf in VIDEO_SUFFIXES):
+                yield os.path.join(root_dir, fname)
 
 
 def run_create_missing_nfo_scan(
@@ -166,27 +183,43 @@ def run_create_missing_nfo_scan(
                     emit(f"WARN DELETE SCRAPEFAIL: {os.path.join(marker_root, marker_name)}: {exc}", outfile, log_file)
         emit(f"DELETE SCRAPEFAIL: {marker_count} Marker gelöscht", outfile, log_file)
 
-    walker = os.walk(source_dir) if cfg.recursive else [(source_dir, [], os.listdir(source_dir))]
+    process = partial(create_missing_nfo_from_mkv, movie_genres=movie_genres)
 
-    for root_dir, dirs, files in walker:
-        # Ignorierte Verzeichnisse anwenden.
-        relative = os.path.relpath(root_dir, source_dir)
-        dirs[:] = [
-            d for d in dirs
-            if not is_ignored(d, os.path.join(relative, d), ignored_patterns)
-        ]
-        for fname in sorted(files):
-            lower = fname.lower()
-            if not any(lower.endswith(suf) for suf in VIDEO_SUFFIXES):
-                continue
+    def completed(path: str, status: FileStatus | None, error: Exception | None) -> None:
+        summary.scanned += 1
+        if isinstance(error, APILimitReachedException):
+            emit("API limit reached. Shutting down.", outfile, log_file)
+            emit(f"SUMMARY: {summary.formatted()}", outfile, log_file)
+            sys.exit(1)
+        if error is not None:
+            emit(f"ERROR processing {path}: {error}", outfile, log_file)
+            summary.failed += 1
+        elif status == FileStatus.CREATED:
+            summary.created += 1
+        elif status == FileStatus.EXISTS:
+            summary.exists += 1
+        elif status == FileStatus.SKIPPED_NONMOVIE:
+            summary.skipped_nonmovie += 1
+        elif status == FileStatus.SKIPPED:
+            summary.skipped += 1
+        elif status == FileStatus.SKIPPED_EXCLUDED:
+            summary.skipped_excluded += 1
+        elif status == FileStatus.FAILED:
+            summary.failed += 1
 
-            summary.scanned += 1
-
-            full_path = os.path.join(root_dir, fname)
+    artwork_mode = cfg.mark_artwork_problems or cfg.report_artwork or cfg.update_missing_artwork
+    previous_base = None
+    with OrderedPlotScan(cfg, outfile, log_file) as jobs:
+        for full_path in _video_paths(source_dir, cfg.recursive, ignored_patterns):
             base_path, _ = os.path.splitext(full_path)
             nfo_path = base_path + ".nfo"
-
+            # Artwork muss auch eine gerade für eine andere Videoendung erzeugte NFO sehen.
+            if artwork_mode and base_path == previous_base:
+                jobs.flush()
+            previous_base = base_path
             if os.path.exists(nfo_path):
+                jobs.flush()
+                summary.scanned += 1
                 if cfg.mark_artwork_problems:
                     if mark_artwork_problem(nfo_path, outfile, log_file, cfg):
                         summary.artwork_marked += 1
@@ -221,33 +254,14 @@ def run_create_missing_nfo_scan(
                 summary.exists += 1
                 continue
 
-            stem = os.path.splitext(fname)[0]
-            if cfg.create_missing_nfo_skip_series and is_probably_episode_filename(stem):
+            if cfg.create_missing_nfo_skip_series and is_probably_episode_filename(os.path.basename(base_path)):
+                jobs.flush()
+                summary.scanned += 1
                 emit(f"SKIP EPISODE: {full_path}", outfile, log_file)
                 summary.skipped_series += 1
                 continue
 
-            try:
-                status = create_missing_nfo_from_mkv(full_path, outfile, log_file, cfg, movie_genres=movie_genres)
-                if status == FileStatus.CREATED:
-                    summary.created += 1
-                elif status == FileStatus.EXISTS:
-                    summary.exists += 1
-                elif status == FileStatus.SKIPPED_NONMOVIE:
-                    summary.skipped_nonmovie += 1
-                elif status == FileStatus.SKIPPED:
-                    summary.skipped += 1
-                elif status == FileStatus.SKIPPED_EXCLUDED:
-                    summary.skipped_excluded += 1
-                elif status == FileStatus.FAILED:
-                    summary.failed += 1
-            except APILimitReachedException:
-                emit("API limit reached. Shutting down.", outfile, log_file)
-                emit(f"SUMMARY: {summary.formatted()}", outfile, log_file)
-                sys.exit(1)
-            except Exception as e:
-                emit(f"ERROR processing {full_path}: {e}", outfile, log_file)
-                summary.failed += 1
+            jobs.submit(full_path, process, completed)
 
     emit(f"SUMMARY: {summary.formatted()}", outfile, log_file)
     return summary

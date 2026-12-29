@@ -9,10 +9,14 @@ from __future__ import annotations
 
 import os
 import sys
+import threading
+import xml.etree.ElementTree as ET
+from contextlib import contextmanager
+from pathlib import Path
 
 import pytest
 
-from avior_dedup.add_rating import cli
+from avior_dedup.add_rating import cli, processing
 
 from movie_metadata.config import RunConfig
 
@@ -70,6 +74,79 @@ def test_scan_exit(tmp_path, monkeypatch, case, capsys):
         assert exc.value.code == 1
         if case == "recursive":
             assert "Cannot list source directory" in capsys.readouterr().out
+
+
+def test_fallback_overlaps_next_comparison_but_orders_writes(tmp_path, monkeypatch):
+    source = tmp_path / "source"
+    source.mkdir()
+    for title in ("First", "Second"):
+        (source / f"{title}.nfo").write_text(
+            f"<movie><title>{title}</title><plot>A longer plot</plot></movie>", encoding="utf-8"
+        )
+        (source / f"{title}.mkv").touch()
+    monkeypatch.setattr(
+        scanner_module.os, "walk",
+        lambda path, onerror: iter([(path, [], ["First.nfo", "Second.nfo"])]),
+    )
+    runtime = processing.llm_runtime
+    real_scope = runtime.plot_comparison_scope
+    local = threading.local()
+    second_ready = threading.Event()
+    writes = []
+
+    @contextmanager
+    def scope(on_fallback, before_write):
+        local.fallback = on_fallback
+
+        def ordered_write():
+            if local.key == "primary":
+                second_ready.set()
+            before_write()
+
+        with real_scope(on_fallback, ordered_write):
+            yield
+
+    def compare(root, base_path, outfile, log_file, cfg):
+        title = root.findtext("title")
+        if title == "First":
+            local.key = "secondary"
+            local.fallback()
+            assert second_ready.wait(3), "second primary did not reach its write barrier"
+        else:
+            local.key = "primary"
+        for stream in (outfile, log_file):
+            stream.write(f"Compared {title}\n")
+        return 1, 0.1, 0, "llm", ""
+
+    def persist(tree, path, *args):
+        writes.append(Path(path).stem)
+        tree.write(path, encoding="utf-8")
+        return True
+
+    monkeypatch.setattr(runtime, "independent_decisions_enabled", lambda: True)
+    monkeypatch.setattr(runtime, "plot_comparison_scope", scope)
+    monkeypatch.setattr(runtime, "comparison_client_key", lambda: local.key)
+    monkeypatch.setattr(runtime, "model_for_client", lambda key, model=None: f"{key}-model")
+    monkeypatch.setattr(processing, "compare_nfo_with_external", compare)
+    monkeypatch.setattr(processing, "persist_nfo_and_refresh", persist)
+    monkeypatch.setattr(processing, "fetch_ratings", lambda **kwargs: {})
+    cfg = RunConfig()
+    cfg.use_plot_similarity = cfg.recursive = True
+    cfg.remove_orphan_md = cfg.clean_nfo_filenames = True
+    cfg.enable_rescraping = cfg.update_nfo = False
+    cfg.plot_min_words = 1
+    cfg.low_score_threshold = 10
+    output = tmp_path / "out.txt"
+    log = tmp_path / "rating.log"
+    assert search_path(str(source), str(output), cfg, log_file=str(log))
+    assert writes == ["First", "Second"]
+    for title, model in (("First", "secondary-model"), ("Second", "primary-model")):
+        root = ET.parse(source / f"{title}.nfo").getroot()
+        assert root.findtext("plot_sim_score_model") == model
+        assert root.findtext("plot_sim_score") == "0.1000"
+    for path in (output, log):
+        text = path.read_text(encoding="utf-8")
+        assert text.index("Compared First") < text.index("Compared Second") < text.index("Processed 2")
 
 
 class TestCleanNfoFilenames:

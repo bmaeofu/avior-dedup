@@ -12,6 +12,7 @@ import os
 import xml.etree.ElementTree as ET
 from typing import Any, TextIO
 
+from movie_metadata import llm
 from movie_metadata.config import RunConfig
 from movie_metadata.metadata import extract_txt_metadata, has_recording_metadata
 from movie_metadata.text_utils import year_from_filename
@@ -255,6 +256,7 @@ def create_missing_nfo_from_mkv(
             outfile,
             log_file,
         )
+        llm.before_plot_write()
         mark_failed(base_path)
         return FileStatus.SKIPPED
 
@@ -263,9 +265,11 @@ def create_missing_nfo_from_mkv(
     tmdb_detail = (tmdb_bundle or {}).get("detail") or {}
     if not tmdb_detail:
         emit(f"CREATE NFO FAIL: {mkv_path} - could not fetch TMDB detail for id={best.get('id')}", outfile, log_file)
+        llm.before_plot_write()
         mark_failed(base_path)
         return FileStatus.FAILED
 
+    llm.before_plot_write()
     populate_and_persist_nfo(
         tmdb_bundle,
         best.get("id"),
