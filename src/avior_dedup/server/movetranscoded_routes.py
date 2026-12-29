@@ -361,6 +361,19 @@ async def get_move_transcoded_undo_history() -> dict[str, list[str]]:
     return {"files": files}
 
 
+@router.delete("/reclassify-cache")
+def delete_reclassify_cache() -> dict[str, int]:
+    """Exclude job startup while removing the audit model caches."""
+    from avior_dedup.move_transcoded.reclassify import clear_audit_cache
+
+    with _manager.start_lock:
+        if _manager.active_run_id is not None:
+            raise HTTPException(status_code=409, detail="A move_transcoded job is already running")
+        try:
+            return {"deleted": clear_audit_cache()}
+        except OSError as exc:
+            raise HTTPException(status_code=500, detail="Could not clear the audit cache") from exc
+
 @router.get("/reclassify-report")
 async def get_reclassify_report() -> dict[str, Any]:
     """Structured audit report, saved approvals and their staleness."""

@@ -26,6 +26,12 @@ export function useMoveTranscoded() {
     return data.lines
   }
 
+  async function clearAuditCache(): Promise<number> {
+    const res = await fetch('/api/movetranscoded/reclassify-cache', { method: 'DELETE' })
+    const data = await readJson<{ deleted: number }>(res)
+    return data.deleted
+  }
+
   async function loadReclassifyReport(): Promise<ReclassifyReportResponse> {
     const res = await fetch('/api/movetranscoded/reclassify-report')
     return readJson<ReclassifyReportResponse>(res)
@@ -104,6 +110,7 @@ export function useMoveTranscoded() {
     loadStatus,
     loadPlanFile,
     savePlanFile,
+    clearAuditCache,
     loadReclassifyReport,
     saveReclassifyApproval,
     loadReclassifyErrorLogs,

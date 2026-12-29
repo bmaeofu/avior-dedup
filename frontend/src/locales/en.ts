@@ -527,6 +527,13 @@ const en: Messages = {
       subtitle: 'Checks whether series are in the right genre folder.',
       reload: 'Reload',
       start: 'Start audit',
+      clearCache: 'Clear audit cache',
+      cacheTitle: 'Clear audit cache?',
+      cacheText: 'The next audit will ask the models to classify the recordings again. This may incur charges. The report, approvals and transfer cache will stay intact.',
+      cacheCleared: 'Audit cache cleared. Start a new audit to update the results.',
+      cacheEmpty: 'The audit cache is already empty.',
+      cacheBusy: 'Move Transcoded is running. Wait until the run finishes.',
+      cacheFailed: 'Could not clear the entire audit cache.',
       step: {
         audit: 'Audit: looks for folders in the wrong place. Nothing is moved.',
         approve: 'Approve: select below what may be moved, and save.',

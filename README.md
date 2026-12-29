@@ -251,6 +251,9 @@ fails so the next start resumes. The report also has a structured
 `reclassify_report.json` with stable row IDs. The
 design is in `docs/move_transcoded/superpowers/specs/2026-12-19-reclassify-audit-design.md`.
 
+Use **Clear audit cache** on the Audit page to discard both audit caches while
+Move Transcoded is idle. The current report, approvals, undo history and transfer
+cache remain intact. Start a new audit to request fresh classifications.
 Review and execution happen in the web UI under **Move Transcoded → Audit**:
 three separate tables (unambiguous directories, mixed directories with one row
 per movie, review list). Each table has its own "Select visible",

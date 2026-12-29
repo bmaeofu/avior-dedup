@@ -66,6 +66,30 @@ const MOVE = /^Moves ausführen/
 // the old page had the same label at the top
 const sectionOffset = () => (buttons(/^Alle Freigaben speichern/).length ? 0 : 1)
 
+it('clears only after confirmation and preserves unsaved selections', async () => {
+  const api = mockFetch({ ...AUDIT, [`DELETE ${API}reclassify-cache`]: { deleted: 2 } })
+  await show()
+  await box('b').setValue(true)
+  await press(/^Audit-Cache löschen$/, { agree: false })
+  expect(api.sent('DELETE')).toHaveLength(0)
+  await press(/^Audit-Cache löschen$/, { agree: true })
+  expect(api.sent('DELETE').map((call) => call.url)).toEqual([`${API}reclassify-cache`])
+  expect(wrapper.text()).toContain('Audit-Cache gelöscht')
+  expect(box('b').element.checked).toBe(true)
+  expect(api.sent('PUT')).toHaveLength(0)
+  expect(api.sent('POST')).toHaveLength(0)
+})
+
+it.each([
+  [{ deleted: 0 }, 'Audit-Cache ist bereits leer'],
+  [409, 'Move Transcoded läuft'],
+  [500, 'Audit-Cache konnte nicht vollständig gelöscht werden'],
+] as const)('reports cache deletion without an audit report: %s', async (answer, message) => {
+  mockFetch({ ...AUDIT, [`GET ${API}reclassify-report`]: 404, [`DELETE ${API}reclassify-cache`]: answer })
+  await show()
+  await press(/^Audit-Cache löschen$/, { agree: true })
+  expect(wrapper.text()).toContain(message)
+})
 it('saves all approvals as rows with ids', async () => {
   const api = mockFetch({ ...AUDIT })
   await show()

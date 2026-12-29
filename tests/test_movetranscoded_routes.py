@@ -307,6 +307,43 @@ def test_single_movie_dirs_preview_and_job_kinds(routes_env, tmp_path):
     assert _wait_finished(_history, run_id) == "completed"
 
 
+def test_clear_audit_cache_preserves_transfer_and_audit_state(routes_env):
+    client, tmp_path, *_ = routes_env
+    folder = tmp_path / "move_transcoded"
+    folder.mkdir(exist_ok=True)
+    audit = [folder / f"llm_genre_audit_cache{suffix}.json" for suffix in ("", "_paid")]
+    keep = [folder / "llm_genre_cache.json", folder / "llm_genre_cache_paid.json",
+            tmp_path / "reclassify_report.json", tmp_path / "reclassify_approved.json",
+            tmp_path / "reclassify_undo.txt"]
+    for path in audit + keep:
+        path.write_bytes(b"original")
+    url = "/api/movetranscoded/reclassify-cache"
+    assert client.delete(url).json() == {"deleted": 2}
+    assert not any(path.exists() for path in audit)
+    assert client.delete(url).json() == {"deleted": 0}
+    audit[1].touch()
+    assert client.delete(url).json() == {"deleted": 1}
+    assert not audit[1].exists()
+    assert all(path.read_bytes() == b"original" for path in keep)
+
+
+def test_clear_audit_cache_refuses_active_run(routes_env):
+    client, tmp_path, _, started, *_ = routes_env
+    folder = tmp_path / "move_transcoded"
+    folder.mkdir(exist_ok=True)
+    cache = folder / "llm_genre_audit_cache.json"
+    cache.write_bytes(b"original")
+    _start(client, kind="reclassify_audit")
+    assert started.wait(2)
+    assert client.delete("/api/movetranscoded/reclassify-cache").status_code == 409
+    assert cache.read_bytes() == b"original"
+
+
+def test_clear_audit_cache_reports_io_failure(routes_env):
+    client, tmp_path, *_ = routes_env
+    (tmp_path / "move_transcoded" / "llm_genre_audit_cache.json").mkdir(parents=True)
+    assert client.delete("/api/movetranscoded/reclassify-cache").status_code == 500
+
 def test_reclassify_report_and_approval_endpoints(routes_env):
     client, tmp_path, _release, _started, _history, _config = routes_env
     assert client.get('/api/movetranscoded/reclassify-report').status_code == 404

@@ -5,6 +5,7 @@ import ActiveRunNotice from '../components/ActiveRunNotice.vue'
 import AuditSection from '../components/AuditSection.vue'
 import LoadState from '../components/LoadState.vue'
 import PageCard from '../components/PageCard.vue'
+import { useConfirm } from '../composables/useConfirm'
 import { useFormat } from '../composables/useFormat'
 import { useMoveTranscoded } from '../composables/useMoveTranscoded'
 import { useRunStart } from '../composables/useRunStart'
@@ -15,7 +16,9 @@ import type { ReclassifyErrorLog, ReclassifyReport, ReclassifyRow } from '../typ
 
 const { t, locale } = useI18n()
 const { dateTime } = useFormat()
+const { confirm } = useConfirm()
 const {
+  clearAuditCache,
   loadReclassifyReport, saveReclassifyApproval, loadReclassifyErrorLogs, loadReclassifyErrorLog, loadReclassifyUndo,
 } = useMoveTranscoded()
 const { starting, error: startError, submit } = useRunStart('move_transcoded')
@@ -76,12 +79,12 @@ function select(ids: string[], on: boolean) {
 }
 
 const saving = ref(false)
-const saveError = ref<string | null>(null)
+const actionError = ref<string | null>(null)
 const message = ref<string | null>(null)
 async function save(section = rows.value) {
   if (saving.value) return
   saving.value = true
-  saveError.value = null
+  actionError.value = null
   message.value = null
   try {
     const ids = sectionApproval(rows.value, section, selected.value, saved.value)
@@ -90,7 +93,7 @@ async function save(section = rows.value) {
     saved.value = new Set(ids)
     await loadReport()
   } catch (e) {
-    saveError.value = t('common.saveFailed', { reason: reasonOf(e) })
+    actionError.value = t('common.saveFailed', { reason: reasonOf(e) })
   } finally {
     saving.value = false
   }
@@ -178,14 +181,43 @@ function reload() {
   void loadFiles()
 }
 onMounted(reload)
-const busy = computed(() => starting.value || saving.value)
+const clearing = ref(false)
+const busy = computed(() => starting.value || saving.value || clearing.value)
+
+async function clearCache() {
+  if (busy.value) return
+  const agreed = await confirm({
+    title: t('transcoded.audit.cacheTitle'),
+    text: t('transcoded.audit.cacheText'),
+    confirmLabel: t('transcoded.audit.clearCache'),
+    danger: true,
+  })
+  if (!agreed || busy.value) return
+  clearing.value = true
+  startError.value = null
+  actionError.value = null
+  message.value = null
+  try {
+    const count = await clearAuditCache()
+    message.value = count ? t('transcoded.audit.cacheCleared') : t('transcoded.audit.cacheEmpty')
+  } catch (e) {
+    actionError.value = e instanceof ApiError && e.status === 409
+      ? t('transcoded.audit.cacheBusy')
+      : t('transcoded.audit.cacheFailed')
+  } finally {
+    clearing.value = false
+  }
+}
 </script>
 
 <template>
   <div>
     <ActiveRunNotice module="move_transcoded" :recheck="startError" />
-    <PageCard :title="t('nav.audit')" :subtitle="t('transcoded.audit.subtitle')" :error="startError ?? saveError" :message="message">
+    <PageCard :title="t('nav.audit')" :subtitle="t('transcoded.audit.subtitle')" :error="startError ?? actionError" :message="message">
       <template #actions>
+        <v-btn size="small" variant="text" prepend-icon="mdi-delete-outline" :loading="clearing" :disabled="busy" @click="clearCache">
+          {{ t('transcoded.audit.clearCache') }}
+        </v-btn>
         <v-btn size="small" variant="tonal" prepend-icon="mdi-refresh" :loading="loading" @click="reload">
           {{ t('transcoded.audit.reload') }}
         </v-btn>

@@ -528,6 +528,13 @@ const de = {
       subtitle: 'Prüft, ob Serien im richtigen Genre-Verzeichnis liegen.',
       reload: 'Neu laden',
       start: 'Audit starten',
+      clearCache: 'Audit-Cache löschen',
+      cacheTitle: 'Audit-Cache löschen?',
+      cacheText: 'Beim nächsten Audit bewerten die Modelle die Aufnahmen erneut. Dabei können Kosten entstehen. Bericht, Freigaben und Transfer-Cache bleiben erhalten.',
+      cacheCleared: 'Audit-Cache gelöscht. Starte ein neues Audit, um die Bewertungen zu aktualisieren.',
+      cacheEmpty: 'Der Audit-Cache ist bereits leer.',
+      cacheBusy: 'Move Transcoded läuft. Warte, bis der Lauf beendet ist.',
+      cacheFailed: 'Der Audit-Cache konnte nicht vollständig gelöscht werden.',
       step: {
         audit: 'Audit: sucht falsch einsortierte Verzeichnisse. Verschoben wird nichts.',
         approve: 'Freigeben: unten auswählen, was verschoben werden darf, und speichern.',

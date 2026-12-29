@@ -28,6 +28,7 @@ from .config import Config, module_data_dir, version_label
 from .llm_genre import (
     Settings,
     Verdict,
+    _fallback_cache_name,
     suggest_genres,
 )
 from movie_metadata.suffixes import VIDEO_SUFFIXES
@@ -413,6 +414,19 @@ def _write_reports(report_dir: Path, summary: Summary, cfg: Config,
         }, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
     return str(markdown), str(csv_path), str(json_path)
+
+
+def clear_audit_cache() -> int:
+    """Remove only the audit verdicts, including paid chat fallbacks."""
+    folder = module_data_dir()
+    deleted = 0
+    for name in (AUDIT_CACHE_NAME, _fallback_cache_name(AUDIT_CACHE_NAME)):
+        try:
+            (folder / name).unlink()
+        except FileNotFoundError:
+            continue
+        deleted += 1
+    return deleted
 
 
 def run_audit(
