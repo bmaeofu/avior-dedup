@@ -1,4 +1,4 @@
-"""Authenticated, file-scoped jobs using the two existing metadata writers."""
+"""File-scoped jobs using the two existing metadata writers."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from avior_dedup.server.subprocess_manager import SubprocessRunManager, python_a
 def _authenticate(request: Request) -> None:
     token = os.environ.get("AVIOR_DEDUP_API_TOKEN", "").strip()
     if not token:
-        raise HTTPException(503, "Selection API is not configured")
+        return
     scheme, _, supplied = request.headers.get("authorization", "").partition(" ")
     if scheme.lower() != "bearer" or not secrets.compare_digest(supplied.encode(), token.encode()):
         raise HTTPException(401, "Invalid credentials", headers={"WWW-Authenticate": "Bearer"})

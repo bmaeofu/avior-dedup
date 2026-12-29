@@ -109,8 +109,10 @@ Origin-Doku (superseded, aus `C:/repos/sibling_search/README.md`): `docs/archive
 
 ### Selected recordings from Avior Mediamanagement
 
-Set `AVIOR_DEDUP_API_TOKEN` to the same random secret in both stacks. An
-empty token disables the selection jobs API. Set `AVIOR_DEDUP_URL` in
+`AVIOR_DEDUP_API_TOKEN` is optional. If unset or blank in Avior-Dedup,
+anyone who can reach the API can start and inspect selection jobs. Use this
+mode only on an isolated, trusted network. To require authentication, set
+the same random secret in both stacks. Set `AVIOR_DEDUP_URL` in
 Mediamanagement to `http://avior-dedup:8642` on a shared Docker network or
 `http://<server>:10011` via the published port. Use a trusted network or
 HTTPS and mount the same recordings at identical paths below `/media`.
@@ -124,7 +126,7 @@ not saved. Selected NFOs are rechecked even with a previous check flag.
 A just-scraped NFO is rated immediately regardless of the minimum age;
 standalone Add Rating observes the configured age filter.
 
-Send `Authorization: Bearer <token>` with both requests:
+When a token is configured, send `Authorization: Bearer <token>` with both requests:
 
 - `POST /api/selection/jobs` with `{"action":"add_rating","paths":["/media/tv/Film.mkv"]}`
   updates the selected existing NFOs. Use `rescrape` to scrape and then run

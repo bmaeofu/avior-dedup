@@ -45,17 +45,30 @@ def jobs(tmp_path, monkeypatch):
         manager.executor.shutdown()
 
 
-def test_authentication_fails_closed(jobs, monkeypatch):
+def test_configured_token_rejects_missing_or_wrong_credentials(jobs):
     client, video = jobs
     data = {'action': 'rescrape', 'paths': [str(video)]}
     for headers in ({}, {'Authorization': 'Bearer wrong'}, {'Authorization': 'Basic selection-test'}):
         assert client.post(URL, headers=headers, json=data).status_code == 401
         assert client.get(URL + '/1', headers=headers).status_code == 401
     assert client.delete(URL + '/1', headers=AUTH).status_code == 405
-    monkeypatch.delenv('AVIOR_DEDUP_API_TOKEN')
-    assert client.post(URL, headers=AUTH, json=data).status_code == 503
-    assert client.get(URL + '/1', headers=AUTH).status_code == 503
     assert history.list_runs() == []
+
+
+@pytest.mark.parametrize('token', [None, '', '  '])
+def test_unconfigured_token_allows_submission_and_polling(jobs, monkeypatch, token):
+    client, video = jobs
+    if token is None:
+        monkeypatch.delenv('AVIOR_DEDUP_API_TOKEN')
+    else:
+        monkeypatch.setenv('AVIOR_DEDUP_API_TOKEN', token)
+    manager = addrating_routes._manager
+    monkeypatch.setattr(manager.executor, 'submit', lambda *args: None)
+    response = client.post(URL, json={'action': 'add_rating', 'paths': [str(video)]})
+    assert response.status_code == 201
+    status = client.get(f"{URL}/{response.json()['job_id']}")
+    assert status.status_code == 200
+    assert status.json()['running'] and status.json()['total'] == 1
 
 
 def test_rejects_entire_invalid_selection(jobs):
