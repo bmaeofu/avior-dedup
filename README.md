@@ -348,7 +348,7 @@ docker compose up -d
 
 Upgrade Avior-Dedup and the separate `llm-service` stack together on the trusted
 Docker network `local`. Configure providers, keys, limits, tasks and fallback
-order in the gateway HTTPS administration interface on LAN port 10012.
+order in the gateway HTTP administration interface on LAN port 10012.
 Remove the old `LLM_DECISION_*`, `LLM_CHAT_*` and `OLLAMA_*` variables from the
 Avior-Dedup stack. The Compose default works when both stacks share that network.
 
