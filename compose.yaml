@@ -26,14 +26,13 @@
 #   /mnt/user/appdata/move_transcoded/state/*
 #     -> /mnt/user/appdata/avior-dedup/move_transcoded/state/
 #
-# Build the checked-out revision with the library tag pinned in Dockerfile.
+# The image is built separately in Komodo.
 
 services:
   avior-dedup:
     image: avior-dedup
     container_name: avior-dedup
-    build: .
-    pull_policy: build
+    pull_policy: never
     ports:
       - 10011:8642
     restart: unless-stopped

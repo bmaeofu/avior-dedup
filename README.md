@@ -367,9 +367,9 @@ applications. Reservations count before the call; reported token usage corrects
 the estimate. These are rolling 60-second and 24-hour local measurements, not
 the provider's balance. Other applications bypassing the gateway are not counted.
 
-Compose builds `avior-dedup` from the checked-out repository on deployment.
-No separate Komodo build or `GIT_TOKEN` is required. The Dockerfile pins
-`MOVIE_NFO_LIB_REF`; the running version is shown in the Add Rating header.
+Build the local `avior-dedup` image separately in Komodo before deploying the
+stack. Compose does not build or pull it. The Dockerfile pins `MOVIE_NFO_LIB_REF`
+and requires no `GIT_TOKEN`. The running version is shown in the Add Rating header.
 
 ### Frontend development
 
