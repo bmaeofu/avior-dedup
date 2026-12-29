@@ -448,7 +448,9 @@ recording (title, Info, country, year, runtime, original title, description
 metadata, description, NFO title/year and NFO genres) and one typed `noul`
 question per offered target genre. The questions name the actual target
 directory and, for excluded genres such as `filme`, state explicitly that the
-recording stays in the source directory. The highest probability `>= 0.5` wins;
+recording stays in the source directory. Both Decisions and chat classify short
+films, including animated shorts, as `filme` regardless of runtime.
+The highest Decisions probability `>= 0.5` wins;
 recordings below that threshold go to the second Decisions model, if configured.
 Move Transcoded pools unresolved recordings across primary batches, including
 all recordings from failed requests. It sends full batches to the second model

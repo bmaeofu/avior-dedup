@@ -574,6 +574,21 @@ class DecisionGenreTests(unittest.TestCase):
                 post.assert_not_called()
                 endpoint.answers = {"dok": answer}
 
+    def test_short_films_are_offered_as_films_to_decisions_and_chat(self):
+        self._set_env(ENV)
+        items = [("Geschwister - Ein letzter Wunsch - Animationskurzfilm,", "", ""),
+                 ("Meier-Schmidt passt sich an - Animationskurzfilm,", "", "")]
+        low = {"type": "noul", "noul": 0.2}
+        endpoint = FakeDecisionEndpoint(answers={"1_fil": low, "2_fil": low})
+        _, post = self._run(items, endpoint)
+        questions = endpoint.calls[0]["questions"]
+        messages = post.call_args.args[1]["messages"]
+        film_menu = next(line for line in messages[1]["content"].splitlines() if line.startswith("- filme:"))
+        for text in (questions["1_fil"]["instructions"], questions["2_fil"]["instructions"], film_menu):
+            self.assertIn("Kurzfilm", text)
+            self.assertIn("Animationskurzfilm", text)
+        self.assertIn("Kurzfilm", messages[0]["content"])
+
     def test_decisions_run_without_chat_settings(self):
         endpoint = FakeDecisionEndpoint(answers={
             "dok": {"type": "noul", "noul": 0.88},

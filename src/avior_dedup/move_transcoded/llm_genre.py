@@ -62,7 +62,7 @@ GENRE_MEANINGS: dict[str, str] = {
     "dok": "Dokumentation, Reportage, Wissen, Natur, Geschichte, Wissenschaft",
     "musik": "Konzert, Oper, Ballett, Bigband, Jazz, Musiksendung",
     "unterhaltung": "Show, Quiz, Comedy, Kabarett, Talk, Reality",
-    "filme": "Spielfilm / Fernsehfilm / Kinofilm",
+    "filme": "Spielfilm, Fernsehfilm, Kinofilm, Kurzfilm oder Animationskurzfilm jeder Länge",
 }
 _CONTEXT_ORDER = (
     "Titel", "Info", "Genre (Info)", "Land", "Jahr", "Laufzeit",
@@ -170,7 +170,7 @@ Regeln:
 Serie (krimi/dok/serien/musik), eine Einzelsendung ohne Serienbezug eher ihr \
 Sachgenre.
 - Eine Dokumentarserie ist "dok", auch wenn sie wie ein Spielfilm klingt. \
-"filme" nur bei einem echten Spielfilm/Fernsehfilm.
+Auch Kurzfilme und Animationskurzfilme gehören unabhängig von der Laufzeit zu "filme".
 - Nenne "filme" und "unterhaltung" ruhig dann, wenn sie zutreffen: solche \
 Aufnahmen werden NICHT verschoben, aber wir wollen den wahren Inhalt wissen, \
 statt sie in ein unpassendes Genre zu drängen.
