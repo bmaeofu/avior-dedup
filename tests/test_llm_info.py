@@ -44,7 +44,9 @@ CASES = [
     (OLLAMA | {"OLLAMA_BASE_URL_FALLBACK": "http://127.0.0.1:2/v1"}, [LLAMA, LLAMA]),
     (DECISION, [D2]),
     (DECISION | DECISION_FALLBACK, [D2, D1]),
-    (DECISION | DECISION_FALLBACK | OLLAMA | OLLAMA_FALLBACK, [D2, LLAMA, GEMMA, D1]),
+    (DECISION | OLLAMA, [D2, LLAMA]),
+    (DECISION | DECISION_FALLBACK | OLLAMA, [D2, D1, LLAMA]),
+    (DECISION | DECISION_FALLBACK | OLLAMA | OLLAMA_FALLBACK, [D2, D1, LLAMA, GEMMA]),
 ]
 
 
@@ -80,7 +82,7 @@ def test_both_modules_report_the_models(monkeypatch):
     for key in list(os.environ):
         if key.startswith(("LLM_DECISION_", "OLLAMA_")):
             monkeypatch.delenv(key, raising=False)
-    for key, value in DECISION.items():
+    for key, value in (DECISION | DECISION_FALLBACK | OLLAMA).items():
         monkeypatch.setenv(key, value)
 
     from avior_dedup.server import addrating_routes, scraper_routes
@@ -90,4 +92,4 @@ def test_both_modules_report_the_models(monkeypatch):
     app.include_router(scraper_routes.router)
     client = TestClient(app)
     for module in ("addrating", "scraper"):
-        assert client.get(f"/api/{module}/info").json()["llm"] == {"models": [D2], "error": None}
+        assert client.get(f"/api/{module}/info").json()["llm"] == {"models": [D2, D1, LLAMA], "error": None}

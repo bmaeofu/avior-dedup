@@ -274,7 +274,7 @@ const model = (name: string, ollama = false) => ({ name, ollama })
 it.each([
   ['de', { models: [model('d2'), model('d1')], error: null }, 'Sprachmodell: d2 · Ersatz: d1'],
   ['de', { models: [model('d2')], error: null }, 'Sprachmodell: d2'],
-  ['de', { models: [model('d2'), model('llama3', true), model('d1')], error: null }, 'Sprachmodell: d2 · Ersatz: llama3 (Ollama), d1'],
+  ['de', { models: [model('d2'), model('d1'), model('llama3', true)], error: null }, 'Sprachmodell: d2 · Ersatz: d1, llama3 (Ollama)'],
   ['de', { models: [], error: null }, 'Kein Sprachmodell eingerichtet'],
   ['de', { models: [], error: 'URL fehlt' }, 'Sprachmodell falsch eingerichtet: URL fehlt'],
   ['en', { models: [model('d2'), model('d1')], error: null }, 'Language model: d2 · Fallback: d1'],

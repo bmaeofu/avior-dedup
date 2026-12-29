@@ -14,8 +14,8 @@
 #   OLLAMA_NUM_CTX, OLLAMA_REASONING_EFFORT
 #   LLM_DECISION_* (primary plot-comparison endpoint for Add Rating and
 #   Scraper, and primary Move Transcoded genre endpoint when API=decisions;
-#   on a failed plot preflight the local OLLAMA_* primary/fallback chain
-#   is used. Primary/fallback each require API, BASE_URL, MODEL and, except
+#   both explicit endpoints precede the local OLLAMA_* chain.
+#   Primary/fallback each require API, BASE_URL, MODEL and, except
 #   for API=ollama, API_KEY; supports API=decisions|openai|ollama. Optional
 #   per-endpoint TIMEOUT_SECONDS and local RPM/TPM/RPD limits.)
 #   TRAKT_KEY
@@ -60,8 +60,8 @@ services:
       OLLAMA_MODEL_FALLBACK: ${OLLAMA_MODEL_FALLBACK:-}
       OLLAMA_NUM_CTX: ${OLLAMA_NUM_CTX:-}
       OLLAMA_REASONING_EFFORT: ${OLLAMA_REASONING_EFFORT:-}
-      # Explicit plot-comparison primary endpoint (Add Rating + Scraper). A
-      # failed preflight falls back to the local OLLAMA_* endpoints above; all
+      # Plot comparison tries the explicit primary and optional fallback
+      # before the local OLLAMA_* endpoints above. Leaving all settings
       # empty keeps the legacy Ollama configuration. Primary and optional
       # fallback each require API, BASE_URL and MODEL (plus API_KEY unless
       # API=ollama). API: decisions (Gemini Decision), openai or ollama.

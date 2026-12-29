@@ -144,7 +144,7 @@ Required environment for add-rating jobs: `TMDB_API_KEY`. The optional
 `OMDB_API_KEY`, local `OLLAMA_*` variables and explicit `LLM_DECISION_*`
 plot-comparison endpoints are passed through to the library. Explicit
 `LLM_DECISION_*` endpoints are primary and fall back to the local `OLLAMA_*`
-instances when their preflight fails; an unreachable model aborts the run.
+instances only if neither explicit endpoint works. The run stops if all models fail.
 
 Agentenregeln des Ursprungs: `AGENTS.md` → Add Rating (`C:/repos/add_rating-ui`).
 
@@ -314,9 +314,9 @@ docker compose up -d
 | `OMDB_API_KEY` | – | Add Rating ratings from OMDb |
 | `OLLAMA_BASE_URL`, `OLLAMA_BASE_URL_FALLBACK`, `OLLAMA_MODEL`, `OLLAMA_MODEL_FALLBACK` | – | Local Add Rating / Scraper plot comparison (primary and fallback Ollama instance); also the fallback chain when explicit `LLM_DECISION_*` is configured |
 | `OLLAMA_REASONING_EFFORT`, `OLLAMA_NUM_CTX` | – | Legacy Ollama request options |
-| `LLM_DECISION_API`, `LLM_DECISION_BASE_URL`, `LLM_DECISION_MODEL`, `LLM_DECISION_API_KEY` | – | Primary explicit plot-comparison endpoint for Add Rating and Scraper, and primary genre-routing endpoint for Move Transcoded when `API=decisions`; on a failed plot preflight the local `OLLAMA_*` chain is used. `API` is `decisions` (Gemini Decision), `openai` or `ollama`; `API_KEY` is required unless `API=ollama`; plot preflight performs a small real request |
+| `LLM_DECISION_API`, `LLM_DECISION_BASE_URL`, `LLM_DECISION_MODEL`, `LLM_DECISION_API_KEY` | – | Primary explicit plot-comparison endpoint for Add Rating and Scraper, and primary genre-routing endpoint for Move Transcoded when `API=decisions`; the optional explicit fallback precedes local `OLLAMA_*` for plot comparisons. `API` is `decisions` (Gemini Decision), `openai` or `ollama`; `API_KEY` is required unless `API=ollama`; plot preflight performs a small real request |
 | `LLM_DECISION_TIMEOUT_SECONDS`, `LLM_DECISION_RPM`, `LLM_DECISION_TPM`, `LLM_DECISION_RPD` | `30`, – | Per-request timeout and optional process-local limits for the primary endpoint; provider quotas remain authoritative and are lost on restart |
-| `LLM_DECISION_FALLBACK_API`, `LLM_DECISION_FALLBACK_BASE_URL`, `LLM_DECISION_FALLBACK_MODEL`, `LLM_DECISION_FALLBACK_API_KEY` | – | Optional explicit fallback endpoint (same requirements as primary); tried after the local Ollama fallback chain. All four are required once any fallback variable is set |
+| `LLM_DECISION_FALLBACK_API`, `LLM_DECISION_FALLBACK_BASE_URL`, `LLM_DECISION_FALLBACK_MODEL`, `LLM_DECISION_FALLBACK_API_KEY` | – | Optional explicit fallback endpoint (same requirements as primary); tried before the local Ollama chain. All four are required once any fallback variable is set |
 | `LLM_DECISION_FALLBACK_TIMEOUT_SECONDS`, `LLM_DECISION_FALLBACK_RPM`, `LLM_DECISION_FALLBACK_TPM`, `LLM_DECISION_FALLBACK_RPD` | `30`, – | Fallback timeout and optional local per-endpoint limits |
 | `TRAKT_KEY` | – | Optional, passed through by the library |
 | `AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG` | `/config/move_transcoded/config.yaml` | Optional override of the Move Transcoded config path; leave unset in the stack so the bundled default is seeded |
@@ -335,7 +335,7 @@ docker compose up -d
 
 The explicit `LLM_DECISION_*` endpoint is the primary Add Rating and Scraper
 plot-comparison model whenever any of those variables are non-empty; if its
-preflight fails, the local `OLLAMA_*` primary and fallback are preflighted and
+preflight fails, the explicit fallback is tried before local `OLLAMA_*` models are
 used. With `API=decisions` it is also the primary Move Transcoded genre model,
 with `LLM_CHAT_*` and its paid fallback as the chat backup. Leave all
 `LLM_DECISION_*` variables empty to use only the local Ollama
@@ -349,7 +349,7 @@ read the DVBviewer-only `LLM_DECISION_*` names `NUM_CTX`,
 contract.
 
 Build-time only, set in the Komodo build configuration rather than the stack
-environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.11`, shown
+environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.12`, shown
 in the Add Rating header).
 
 ### Frontend development

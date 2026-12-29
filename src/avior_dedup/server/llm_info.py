@@ -12,8 +12,8 @@ def llm_models(env: Mapping[str, str] | None = None) -> dict[str, Any]:
 
     Reuses the library's endpoint loader so explicit ``LLM_DECISION_*``
     configuration is detected and validated exactly as at run time. The order is
-    that of the library: decision endpoint, local Ollama and its fallback, then
-    the decision fallback. An invalid decision configuration is reported in
+    that of the library: both decision endpoints precede local Ollama and its
+    fallback. An invalid decision configuration is reported in
     ``error`` instead of breaking the server.
     """
     values = os.environ if env is None else env
@@ -35,4 +35,4 @@ def llm_models(env: Mapping[str, str] | None = None) -> dict[str, Any]:
         local.append({"name": model, "ollama": True})
     if value("OLLAMA_BASE_URL_FALLBACK") and fallback_model:
         local.append({"name": fallback_model, "ollama": True})
-    return {"models": [*decision[:1], *local, *decision[1:]], "error": None}
+    return {"models": decision + local, "error": None}
