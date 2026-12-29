@@ -15,7 +15,7 @@ dependencies = [
 
 [tool.uv.sources]
 # Keep the release tag in sync with the Dockerfile ARG.
-movie-metadata = { git = "https://github.com/bmaeofu/movie_nfo_lib", tag = "v1.2.20" }
+movie-metadata = { git = "https://github.com/bmaeofu/movie_nfo_lib", tag = "v1.2.21" }
 
 [project.scripts]
 avior-dedup = "avior_dedup.cli:main"
