@@ -415,7 +415,7 @@ its comparison. Media and report writes stay in scan order. If the primary
 fails preflight, the scan uses the first working fallback instead. Limits are
 tracked per process, not shared between simultaneous jobs in different modules.
 Build-time only, set in the Komodo build configuration rather than the stack
-environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.17`, shown
+environment: `GIT_TOKEN` and `MOVIE_NFO_LIB_REF` (image default `v1.2.18`, shown
 in the Add Rating header).
 
 ### Frontend development
@@ -516,8 +516,10 @@ The highest Decisions probability `>= 0.5` wins;
 recordings below that threshold go to the second Decisions model, if configured.
 Move Transcoded pools unresolved recordings across primary batches, including
 all recordings from failed requests. It sends full batches to the second model
-and flushes the remainder at the end. Only recordings still unresolved then go
-to chat. Transfer and reclassification use the same order. Model logs report
+and flushes the remainder at the end. Only recordings unresolved by every
+usable decision model go to chat. Full chat batches run as soon as they are
+ready. The next batch tries Decisions again, respecting key cooldowns and
+local limits. Transfer and reclassification use the same order. Model logs report
 request duration, token use, remaining local budgets and reasons for waits.
 These budgets are process-local, not the provider's account balance.
 
@@ -561,8 +563,11 @@ later scan simply continues where the cache left off.
 
 `LLM GENRE PREFLIGHT:` lists the configured models in order, not a network
 health check. `LLM GENRE ROUTE:` explains why a model was considered or skipped.
-A cache hit requires no API call. If the Decisions configuration is invalid,
-the entire decision chain is skipped and the log identifies the chat route.
+A cache hit requires no API call. Invalid primary or fallback settings disable
+only that endpoint. The log names the skipped role and the usable models.
+A second project key can recover from authentication and temporary provider
+errors before the request goes to the next model. Only if no typed decision
+endpoint is usable does the entire batch go directly to chat.
 A paid chat endpoint with the same model name is not a second attempt.
 For Add Rating and Scraper, `LLM PREFLIGHT` reports the actual plot-comparison
 checks, reasons for failures and the first working model selected for the run.

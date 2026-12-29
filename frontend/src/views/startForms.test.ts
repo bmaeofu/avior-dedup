@@ -327,6 +327,7 @@ it.each([
   ['de', { models: [model('d2'), model('d1'), model('llama3', true)], error: null }, 'Sprachmodell: d2 · Ersatz: d1, llama3 (Ollama)'],
   ['de', { models: [], error: null }, 'Kein Sprachmodell eingerichtet'],
   ['de', { models: [], error: 'URL fehlt' }, 'Sprachmodell falsch eingerichtet: URL fehlt'],
+  ['de', { models: [model('d2')], error: 'URL fehlt' }, 'Sprachmodell: d2 · Übersprungen: URL fehlt'],
   ['en', { models: [model('d2'), model('d1')], error: null }, 'Language model: d2 · Fallback: d1'],
 ] as const)('names the language models (%s, %#)', async (locale, llm, text) => {
   setLocale(locale)

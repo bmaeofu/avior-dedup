@@ -76,6 +76,16 @@ def test_openai_compatible_and_ollama_decision_endpoints():
     assert llm_models(env)["models"] == [LLAMA]
 
 
+@pytest.mark.parametrize("invalid,expected", [
+    ({"LLM_DECISION_FALLBACK_API": "broken"}, D2),
+    ({"LLM_DECISION_API": "broken"}, D1),
+])
+def test_valid_model_stays_visible_when_other_endpoint_is_invalid(invalid, expected):
+    info = llm_models(DECISION | DECISION_FALLBACK | OLLAMA | invalid)
+    assert info["models"] == [expected, LLAMA]
+    assert next(iter(invalid)) in info["error"]
+    assert "secret" not in info["error"]
+
 def test_partial_decision_configuration_is_reported_not_raised():
     info = llm_models({"LLM_DECISION_MODEL": "gemini-decision-2"})
     assert info["models"] == []

@@ -448,6 +448,9 @@ class FakeDecisionEndpoint:
         self.fail = fail
         self.calls = []
 
+    def available(self):
+        return True
+
     def decisions_batch(self, input_text, questions, *, wait=False, attempts=1, log=None):
         self.calls.append({
             "input_text": input_text,
@@ -810,6 +813,115 @@ class DecisionGenreTests(unittest.TestCase):
                                 for line in routes), routes)
         for secret in (ENV["LLM_CHAT_API_KEY"], "paid-secret"):
             self.assertNotIn(secret, "\n".join(self.lines))
+
+    def test_bad_endpoint_does_not_disable_healthy_decision_model(self):
+        for invalid, valid in (("primary", "fallback"), ("fallback", "primary")):
+            with self.subTest(invalid=invalid):
+                env = dict(ENV)
+                for name, prefix in (("primary", "LLM_DECISION_"), ("fallback", "LLM_DECISION_FALLBACK_")):
+                    env.update({prefix + "API": "unsupported" if name == invalid else "decisions",
+                                prefix + "MODEL": name, prefix + "API_KEY": "private-key",
+                                prefix + "BASE_URL": "https://example.test/v1"})
+                self._set_env(env)
+                answer = Mock(status_code=200, headers={})
+                answer.json.return_value = {"answers": {"dok": {"type": "noul", "noul": 0.9}}}
+                with patch("movie_metadata.llm_provider.requests.post", return_value=answer) as decision, \
+                        patch.object(llm_genre, "_http_post") as chat:
+                    verdicts = llm_genre.suggest_genres([(valid, "", "")], self.cfg, {"dok"}, self.lines.append)
+                decision.assert_called_once()
+                self.assertEqual(decision.call_args.kwargs["json"]["model"], valid)
+                self.assertEqual(verdicts[normalize_name(valid)].genre, "dok")
+                chat.assert_not_called()
+                self.assertTrue(any("CONFIG ERROR" in line and invalid in line for line in self.lines))
+                self.assertNotIn("private-key", "\n".join(self.lines))
+
+    def test_runtime_exhausts_keys_before_chat_and_recovers_on_next_batch(self):
+        env = {**ENV, "LLM_CHAT_CHUNK_SIZE": "1"}
+        for name, prefix in (("primary", "LLM_DECISION_"), ("fallback", "LLM_DECISION_FALLBACK_")):
+            env.update({prefix + "API": "decisions", prefix + "MODEL": name,
+                        prefix + "API_KEY": name + "-key0", prefix + "API_KEY_1": name + "-key1",
+                        prefix + "BASE_URL": "https://example.test/v1"})
+        self._set_env(env)
+        calls = []
+
+        def post(url, *, json, headers, timeout):
+            calls.append(headers["x-goog-api-key"])
+            if "First" in json["input"]:
+                return Mock(status_code=503, headers={})
+            result = Mock(status_code=200, headers={})
+            result.json.return_value = {"answers": {"kri": {"type": "noul", "noul": 0.9}}}
+            return result
+
+        def chat(*args):
+            calls.append("chat")
+            return 200, json.dumps(CHAT_ANSWER)
+
+        with patch("movie_metadata.llm_provider.requests.post", side_effect=post), \
+                patch.object(llm_genre, "_http_post", side_effect=chat):
+            verdicts = llm_genre.suggest_genres([("First", "", ""), ("Next", "", "")], self.cfg,
+                                               set(self.cfg.genres), self.lines.append)
+        self.assertEqual(calls[:5], ["primary-key0", "primary-key1", "fallback-key0", "fallback-key1", "chat"])
+        self.assertEqual(len(calls), 6)
+        self.assertTrue(calls[5].startswith("primary-"))
+        self.assertEqual(verdicts[normalize_name("First")].genre, "dok")
+        self.assertEqual(verdicts[normalize_name("Next")].genre, "krimi")
+
+    def test_throttled_projects_yield_to_chat_without_sleeping_or_skipping_later_recovery(self):
+        env = {**ENV, "LLM_CHAT_CHUNK_SIZE": "1"}
+        for name, prefix in (("primary", "LLM_DECISION_"), ("fallback", "LLM_DECISION_FALLBACK_")):
+            env.update({prefix + "API": "decisions", prefix + "MODEL": name,
+                        prefix + "API_KEY": name + "-key0", prefix + "API_KEY_1": name + "-key1",
+                        prefix + "BASE_URL": "https://example.test/v1"})
+        self._set_env(env)
+        calls = []
+        clock = [1.0]
+
+        def post(url, *, json, headers, timeout):
+            calls.append(headers["x-goog-api-key"])
+            if clock[0] < 60:
+                return Mock(status_code=429, headers={"Retry-After": "60"})
+            result = Mock(status_code=200, headers={})
+            result.json.return_value = {"answers": {"kri": {"type": "noul", "noul": 0.9}}}
+            return result
+
+        def chat(*args):
+            calls.append("chat")
+            if calls.count("chat") == 2:
+                clock[0] = 62.0
+            return 200, json.dumps(CHAT_ANSWER)
+
+        items = [(title, "", "") for title in ("First", "During cooldown", "Recovered")]
+        with patch("movie_metadata.llm_provider.requests.post", side_effect=post), \
+                patch("time.monotonic", side_effect=lambda: clock[0]), \
+                patch("time.sleep", side_effect=AssertionError("unexpected wait")) as sleep, \
+                patch.object(llm_genre, "_http_post", side_effect=chat):
+            verdicts = llm_genre.suggest_genres(items, self.cfg, set(self.cfg.genres), self.lines.append)
+        sleep.assert_not_called()
+        self.assertEqual(calls[:6], ["primary-key0", "primary-key1", "fallback-key0", "fallback-key1", "chat", "chat"])
+        self.assertEqual(len(calls), 7)
+        self.assertTrue(calls[6].startswith("primary-"))
+        self.assertEqual(verdicts[normalize_name("Recovered")].genre, "krimi")
+
+    def test_chat_quota_and_pacing_are_shared_across_fallback_batches(self):
+        self._set_env({**ENV, "LLM_CHAT_CHUNK_SIZE": "1", "LLM_CHAT_RPM": "10"})
+        primary = FakeDecisionEndpoint(fail=RuntimeError("down"))
+        stats = {}
+        now = [1.0]
+        calls = []
+
+        def chat(*args):
+            calls.append(now[0])
+            return (200, json.dumps(CHAT_ANSWER)) if len(calls) == 1 else (429, "You exceeded your current quota")
+
+        with patch.object(llm_genre, "load_configured_endpoints", return_value=[primary]), \
+                patch.object(llm_genre, "_http_post", side_effect=chat), \
+                patch("time.monotonic", side_effect=lambda: now[0]), \
+                patch("time.sleep", side_effect=lambda seconds: now.__setitem__(0, now[0] + seconds)):
+            llm_genre.suggest_genres([("A", ""), ("B", ""), ("C", "")], self.cfg,
+                                      set(self.cfg.genres), self.lines.append, stats=stats)
+        self.assertEqual(calls, [1.0, 7.0])
+        self.assertEqual(stats["aborted"], 1)
+        self.assertEqual(stats["failed_chunks"], 2)
 
     def test_invalid_decision_configuration_explains_chat_route_without_leaking_secret(self):
         self._set_env({**ENV, "LLM_DECISION_API_KEY": "decision-secret"})

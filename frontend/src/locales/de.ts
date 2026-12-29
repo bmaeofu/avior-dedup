@@ -169,6 +169,7 @@ const de = {
     modelFallback: 'Sprachmodell: {name} · Ersatz: {fallback}',
     modelNone: 'Kein Sprachmodell eingerichtet',
     modelError: 'Sprachmodell falsch eingerichtet: {reason}',
+    modelSkipped: '{chain} · Übersprungen: {reason}',
     start: 'Lauf starten',
     startFailed: 'Der Lauf konnte nicht gestartet werden: {reason}',
   },

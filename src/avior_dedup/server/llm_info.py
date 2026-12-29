@@ -17,12 +17,10 @@ def llm_models(env: Mapping[str, str] | None = None) -> dict[str, Any]:
     ``error`` instead of breaking the server.
     """
     values = os.environ if env is None else env
-    try:
-        from movie_metadata.llm_provider import load_configured_endpoints
+    from movie_metadata.llm_provider import load_configured_endpoints
 
-        endpoints = load_configured_endpoints(values) or []
-    except Exception as exc:
-        return {"models": [], "error": str(exc)}
+    errors: list[str] = []
+    endpoints = load_configured_endpoints(values, on_error=lambda role, reason: errors.append(reason)) or []
 
     def value(key: str) -> str:
         return (values.get(key) or "").strip()
@@ -35,4 +33,4 @@ def llm_models(env: Mapping[str, str] | None = None) -> dict[str, Any]:
         local.append({"name": model, "ollama": True})
     if value("OLLAMA_BASE_URL_FALLBACK") and fallback_model:
         local.append({"name": fallback_model, "ollama": True})
-    return {"models": decision + local, "error": None}
+    return {"models": decision + local, "error": "; ".join(errors) or None}

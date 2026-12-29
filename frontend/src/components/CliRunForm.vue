@@ -73,10 +73,10 @@ const info = ref<CliInfo | null>(null)
 const models = computed(() => {
   if (!info.value) return ''
   const { models, error } = info.value.llm
-  if (error) return t('form.modelError', { reason: error })
   const [name, ...rest] = models.map((m) => (m.ollama ? `${m.name} (Ollama)` : m.name))
-  if (!name) return t('form.modelNone')
-  return rest.length ? t('form.modelFallback', { name, fallback: rest.join(', ') }) : t('form.model', { name })
+  if (!name) return error ? t('form.modelError', { reason: error }) : t('form.modelNone')
+  const chain = rest.length ? t('form.modelFallback', { name, fallback: rest.join(', ') }) : t('form.model', { name })
+  return error ? t('form.modelSkipped', { chain, reason: error }) : chain
 })
 const sourceMissing = ref(false)
 const sourceSection = useTemplateRef<HTMLElement>('sourceSection')

@@ -168,6 +168,7 @@ const en: Messages = {
     modelFallback: 'Language model: {name} · Fallback: {fallback}',
     modelNone: 'No language model configured',
     modelError: 'Language model configured incorrectly: {reason}',
+    modelSkipped: '{chain} · Skipped: {reason}',
     start: 'Start run',
     startFailed: 'The run could not be started: {reason}',
   },
