@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import threading
+import time
 
 import pytest
 from fastapi import FastAPI
@@ -15,6 +16,7 @@ from avior_dedup.server import (
 )
 
 URL = '/api/selection/jobs'
+CANDIDATES = '/api/selection/candidates'
 AUTH = {'Authorization': 'Bearer selection-test'}
 
 
@@ -37,6 +39,8 @@ def jobs(tmp_path, monkeypatch):
         monkeypatch.setattr(module, '_manager', manager)
         managers.append(manager)
     app = FastAPI()
+    app.include_router(selection_routes.candidate_router)
+    monkeypatch.setattr(selection_routes, '_sessions', {})
     for module in (selection_routes, scraper_routes, addrating_routes):
         app.include_router(module.router)
     with TestClient(app) as client:
@@ -51,6 +55,9 @@ def test_configured_token_rejects_missing_or_wrong_credentials(jobs):
     for headers in ({}, {'Authorization': 'Bearer wrong'}, {'Authorization': 'Basic selection-test'}):
         assert client.post(URL, headers=headers, json=data).status_code == 401
         assert client.get(URL + '/1', headers=headers).status_code == 401
+        assert client.post(CANDIDATES, headers=headers, json={'op': 'search', 'path': str(video)}).status_code == 401
+        assert client.get(CANDIDATES + '/token', headers=headers).status_code == 401
+        assert client.delete(CANDIDATES + '/token', headers=headers).status_code == 401
     assert client.delete(URL + '/1', headers=AUTH).status_code == 405
     assert history.list_runs() == []
 
@@ -213,3 +220,223 @@ def test_failed_selection_is_visible_in_history(jobs, monkeypatch):
     assert run['status'] == 'failed'
     assert run['summary']['failed'] == 1
     assert run['summary']['error'] == failed['error']
+
+
+@pytest.fixture()
+def preview(jobs, monkeypatch):
+    from avior_dedup import selected_recordings
+    from avior_dedup.scraper import manual_candidates
+
+    client, video = jobs
+    video.with_suffix('.nfo').write_text('<movie/>')
+    monkeypatch.setattr(selected_recordings, 'MEDIA_ROOT', video.parent)
+
+    def search(ctx, page):
+        ctx['has_more'] = page == 1
+        rows = ctx.setdefault('rows', [])
+        if page == 1:
+            rows.append(dict(id='series', title='Serie', kind='series', seasons=[0, 1], tmdb_id=34))
+        rows.append(dict(id=f'm{page}', title='Film', kind='movie', tmdb_id=page,
+                         detail={'private': 'not public'}, score=0, assessed=False))
+        return rows
+
+    def episodes(ctx, series, season):
+        return [dict(id='ep', title='Episode', kind='episode', tmdb_series_id=series['tmdb_id'],
+                     season=season, episode=1, tmdb_id=56, assessed=True, score=12)]
+
+    def assess(ctx, rows, *, more=False):
+        for row in rows:
+            if more or row['id'] != 'm1':
+                row.update(assessed=True, fit=70, reason='Titel stimmt')
+
+    monkeypatch.setattr(manual_candidates, 'search_candidates', search)
+    monkeypatch.setattr(manual_candidates, 'episode_candidates', episodes)
+    monkeypatch.setattr(manual_candidates, 'rank_candidates', lambda ctx, rows: None)
+    monkeypatch.setattr(manual_candidates, 'assess_candidates', assess)
+    return client, video, manual_candidates
+
+
+def _step(client, video, op='search', **fields):
+    response = client.post(CANDIDATES, headers=AUTH, json=dict(path=str(video), op=op, **fields))
+    assert response.status_code == 202, response.text
+    token = response.json()['session']
+    if 'session' in fields:
+        assert token == fields['session']
+    deadline = time.monotonic() + 3
+    while time.monotonic() < deadline:
+        status = client.get(f'{CANDIDATES}/{token}', headers=AUTH).json()
+        if not status['running']:
+            assert status['stage'] == 'done', status
+            return status
+    pytest.fail('Preview did not finish')
+
+
+def test_preview_validation_and_expiry(preview, monkeypatch):
+    client, video, _ = preview
+    path = str(video)
+    for fields in (dict(op='search', session=None), dict(op='search', url='no'),
+                   dict(op='more'), dict(op='titles', session='x', season=0),
+                   dict(op='episodes', session='x', series_id='series', season=True)):
+        assert client.post(CANDIDATES, headers=AUTH, json=dict(path=path, **fields)).status_code == 422
+    for action in ('rescrape', 'add_rating', 'manual'):
+        for fields in (dict(session='x'), dict(candidate_id=None)):
+            data = dict(action=action, paths=[path], **fields)
+            assert client.post(URL, headers=AUTH, json=data).status_code == 422
+    now = 100
+    monkeypatch.setattr(selection_routes, 'monotonic', lambda: now)
+    token = _step(client, video)['session']
+    other = video.with_name('other.mkv')
+    other.touch()
+    data = dict(action='manual', paths=[str(other)], session=token, candidate_id='m1')
+    assert client.post(URL, headers=AUTH, json=data).status_code == 409
+    assert client.post(URL, headers=AUTH, json=dict(data, paths=[path, str(other)])).status_code == 422
+    now += 1801
+    assert client.get(f'{CANDIDATES}/{token}', headers=AUTH).status_code == 410
+    assert client.post(URL, headers=AUTH, json=dict(data, paths=[path])).status_code == 410
+    assert history.list_runs() == []
+
+
+def test_preview_navigation_and_stale_recording(preview):
+    client, video, _ = preview
+    status = _step(client, video)
+    token = status['session']
+    assert status['has_more'] and status['has_unassessed']
+    assert 'private' not in str(status)
+    query = dict(path=str(video), session=token, op='episodes', series_id='series', season=2)
+    assert client.post(CANDIDATES, headers=AUTH, json=query).status_code == 422
+    for bad in ('series', 'unknown', 'ep'):
+        data = dict(action='manual', paths=[str(video)], session=token, candidate_id=bad)
+        assert client.post(URL, headers=AUTH, json=data).status_code == 422
+    status = _step(client, video, 'episodes', session=token, series_id='series', season=0)
+    assert status['view'] == 'episodes' and not status['has_more']
+    assert status['candidates'][0]['season'] == 0
+    assert client.post(URL, headers=AUTH, json=dict(data, candidate_id='m1')).status_code == 422
+    assert _step(client, video, 'titles', session=token)['has_more']
+    status = _step(client, video, 'more', session=token)
+    assert [row['id'] for row in status['candidates']] == ['series', 'm1', 'm2']
+    assert not status['has_more']
+    assert not _step(client, video, 'assess', session=token)['has_unassessed']
+    video.with_suffix('.nfo').write_text('<movie><title>Changed</title></movie>')
+    assert client.post(CANDIDATES, headers=AUTH, json=dict(query, season=0)).status_code == 409
+    assert client.post(URL, headers=AUTH, json=dict(data, candidate_id='m1')).status_code == 409
+    assert history.list_runs() == []
+
+
+def test_preview_only_evicts_least_recently_used(preview, monkeypatch):
+    client, video, _ = preview
+    clock = iter(range(10000))
+    monkeypatch.setattr(selection_routes, 'monotonic', lambda: next(clock))
+    tokens = [_step(client, video)['session'] for _ in range(16)]
+    assert client.get(f'{CANDIDATES}/{tokens[0]}', headers=AUTH).is_success
+    _step(client, video)
+    assert client.get(f'{CANDIDATES}/{tokens[1]}', headers=AUTH).status_code == 410
+    assert client.get(f'{CANDIDATES}/{tokens[0]}', headers=AUTH).is_success
+
+
+def test_rejects_malformed_provider_identity(preview, monkeypatch):
+    client, video, api = preview
+    rows = [
+        dict(id='bad', kind='movie', title='Film', imdb_id='https://invalid/'),
+        dict(id='empty', kind='movie', title='Film'),
+        dict(id='incomplete', kind='episode', title='Episode', tmdb_id=1, season=0, episode=1),
+    ]
+    monkeypatch.setattr(api, 'search_candidates', lambda ctx, page: rows)
+    session = _step(client, video)['session']
+    for row in rows:
+        job = dict(action='manual', paths=[str(video)], session=session, candidate_id=row['id'])
+        assert client.post(URL, headers=AUTH, json=job).status_code == 422
+    assert history.list_runs() == []
+
+
+def test_more_keeps_previous_results_visible_until_complete(preview, monkeypatch):
+    client, video, api = preview
+    status = _step(client, video)
+    token = status['session']
+    started, release = threading.Event(), threading.Event()
+
+    def more(ctx, page):
+        ctx['rows'][0]['title'] = 'Unpublished'
+        started.set()
+        assert release.wait(3)
+        raise ValueError('https://private?api_key=SECRET')
+
+    monkeypatch.setattr(api, 'search_candidates', more)
+    data = dict(path=str(video), session=token, op='more')
+    assert client.post(CANDIDATES, headers=AUTH, json=data).status_code == 202
+    try:
+        assert started.wait(2)
+        during = client.get(f'{CANDIDATES}/{token}', headers=AUTH).json()
+        assert during['running'] and during['candidates'] == status['candidates']
+    finally:
+        release.set()
+    deadline = time.monotonic() + 3
+    while time.monotonic() < deadline:
+        after = client.get(f'{CANDIDATES}/{token}', headers=AUTH).json()
+        if not after['running']:
+            break
+    assert after['stage'] == 'error' and after['error']
+    assert after['candidates'] == status['candidates'] and 'SECRET' not in str(after)
+    assert client.post(CANDIDATES, headers=AUTH, json=data).status_code == 409
+
+
+def test_busy_preview_and_cancellation(preview, monkeypatch):
+    client, video, api = preview
+    started, release, cancelled = threading.Event(), threading.Event(), threading.Event()
+
+    def search(ctx, page):
+        ctx['stage']('details')
+        started.set()
+        assert release.wait(3)
+        if ctx['cancelled']():
+            cancelled.set()
+        return []
+
+    monkeypatch.setattr(api, 'search_candidates', search)
+    data = dict(path=str(video), op='search')
+    token = client.post(CANDIDATES, headers=AUTH, json=data).json()['session']
+    url = f'{CANDIDATES}/{token}'
+    try:
+        assert started.wait(2)
+        assert client.get(url, headers=AUTH).json()['stage'] == 'details'
+        more = dict(data, op='more', session=token)
+        assert client.post(CANDIDATES, headers=AUTH, json=more).status_code == 409
+        job = dict(action='manual', paths=[str(video)], session=token, candidate_id='m1')
+        assert client.post(URL, headers=AUTH, json=job).status_code == 409
+        assert client.delete(url, headers=AUTH).is_success
+        assert client.get(url, headers=AUTH).status_code == 410
+    finally:
+        release.set()
+    assert cancelled.wait(2)
+    assert history.list_runs() == []
+
+
+@pytest.mark.parametrize('candidate_id', ['m1', 'ep'])
+def test_manual_consumes_only_on_successful_start(preview, monkeypatch, candidate_id):
+    client, video, _ = preview
+    token = _step(client, video)['session']
+    if candidate_id == 'ep':
+        _step(client, video, 'episodes', session=token, series_id='series', season=0)
+    data = dict(action='manual', paths=[str(video)], session=token, candidate_id=candidate_id)
+    scraper, rating = scraper_routes._manager, addrating_routes._manager
+    rating.active_run_id = 42
+    assert client.post(URL, headers=AUTH, json=data).status_code == 409
+    rating.active_run_id = None
+    calls = []
+    monkeypatch.setattr(scraper.executor, 'submit', lambda fn, run_id, argv, *args: calls.append(argv))
+    result = client.post(URL, headers=AUTH, json=data)
+    assert result.status_code == 201
+    run_id = int(result.json()['job_id'])
+    assert rating.active_run_id == scraper.active_run_id == run_id
+    assert token not in str(history.get_run(run_id)) + str(calls)
+    argv, = calls
+    assert argv[3] == 'manual'
+    assert argv[5:] == [str(video), '--', '--rescrape', '--', '--add_rating']
+    choice = json.loads(argv[4])
+    assert set(choice) == {'kind', 'tmdb_id', 'imdb_id', 'tmdb_series_id', 'imdb_series_id',
+                           'season', 'episode', 'score', 'fingerprint'}
+    if candidate_id == 'ep':
+        assert (choice['tmdb_id'], choice['tmdb_series_id'], choice['season'], choice['episode']) == (56, 34, 0, 1)
+    else:
+        assert choice['tmdb_id'] == 1 and choice['score'] == 0
+    assert client.get(f'{CANDIDATES}/{token}', headers=AUTH).status_code == 410
+    assert client.post(URL, headers=AUTH, json=data).status_code == 410

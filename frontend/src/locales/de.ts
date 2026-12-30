@@ -438,7 +438,7 @@ const de = {
     },
     title: 'Neuen Scraper-Lauf starten',
     subtitle: 'Fehlende NFO-Dateien für .mkv/.mp4 erzeugen.',
-    excludeFailedHint: '0 schaltet die Wartezeit ab.',
+    excludeFailedHint: 'Nur für Verzeichnisläufe. 0 schaltet die Wartezeit ab.',
     runtimeHint: 'Um so viel darf der gefundene Film kürzer sein als die Aufnahme.',
     flags: {
       recursive: 'Unterverzeichnisse durchsuchen',

@@ -98,6 +98,8 @@ def test_discrepancy_rating_failure_keeps_original_and_continues(video, monkeypa
 
 
 def test_rating_only_change_keeps_disabled_plot_output(video, monkeypatch, capsys):
+    marker = video.with_suffix('.scrapefail')
+    marker.write_bytes(b'old')
     plot = video.with_suffix('.plot.txt')
     plot.write_text('existing')
 
@@ -111,6 +113,7 @@ def test_rating_only_change_keeps_disabled_plot_output(video, monkeypatch, capsy
     result = events(capsys)[1]['result']
     assert result['changed'] and result['before'] == result['after']
     assert plot.read_text() == 'existing'
+    assert marker.read_bytes() == b'old'
 
 
 def test_recent_nfo_skip_is_not_reported_as_success(video, capsys):
@@ -122,13 +125,64 @@ def test_recent_nfo_skip_is_not_reported_as_success(video, capsys):
     assert video.with_suffix('.nfo').read_bytes() == original
 
 
-def test_recent_scrapefail_excludes_only_selected_recording(video, monkeypatch, capsys):
+@pytest.mark.parametrize('recent', [False, True])
+@pytest.mark.parametrize('new_failure', [False, True])
+def test_explicit_retry(video, monkeypatch, capsys, recent, new_failure):
+    from avior_dedup.scraper.markers import is_recently_failed
+
     marker = video.with_suffix('.scrapefail')
-    marker.touch()
-    monkeypatch.setattr(worker, 'create_missing_nfo_from_mkv', lambda *args, **kwargs: pytest.fail('excluded'))
+    neighbor = video.with_name('Other.scrapefail')
+    neighbor.write_bytes(b'neighbor')
+    if recent:
+        marker.write_bytes(b'old')
+    assert is_recently_failed(str(video.with_suffix('')), 4) == recent
+
+    def scrape(path, *args, **kwargs):
+        assert not marker.exists()
+        if new_failure:
+            Path(path).with_suffix('.scrapefail').write_bytes(b'new')
+        return FileStatus.SKIPPED
+
+    monkeypatch.setattr(worker, 'create_missing_nfo_from_mkv', scrape)
     worker.run_selected('rescrape', [str(video)], [OFF, '--exclude-failed', '4', '--', OFF])
     result = events(capsys)[1]['result']
-    assert not result['ok'] and 'excluded' in result['error'].lower()
+    assert not result['ok'] and FileStatus.SKIPPED.value in result['error']
+    assert marker.exists() == new_failure
+    if new_failure:
+        assert marker.read_bytes() == b'new'
+    assert neighbor.read_bytes() == b'neighbor' and video.with_suffix('.nfo').read_bytes() == OLD
+
+
+@pytest.mark.parametrize('symlink', [True, False])
+def test_unsafe_marker_stops_retry(video, monkeypatch, capsys, symlink):
+    marker = video.with_suffix('.scrapefail')
+    if symlink:
+        try:
+            marker.symlink_to(video)
+        except OSError:
+            # Windows may deny symlink creation without developer mode.
+            import stat
+            from types import SimpleNamespace
+
+            marker.touch()
+            lstat = Path.lstat
+            monkeypatch.setattr(Path, 'lstat', lambda path: (
+                SimpleNamespace(st_mode=stat.S_IFLNK) if path == marker else lstat(path)
+            ))
+    else:
+        marker.touch()
+        unlink = Path.unlink
+
+        def deny(path, *args, **kwargs):
+            if path == marker:
+                raise PermissionError
+            return unlink(path, *args, **kwargs)
+
+        monkeypatch.setattr(Path, 'unlink', deny)
+    monkeypatch.setattr(worker, 'create_missing_nfo_from_mkv', lambda *a, **kw: pytest.fail('unsafe'))
+    worker.run_selected('rescrape', [str(video)], [OFF, '--', OFF])
+    result = events(capsys)[1]['result']
+    assert not result['ok'] and ('Symlink' if symlink else 'scrapefail') in result['error']
     assert marker.exists() and video.with_suffix('.nfo').read_bytes() == OLD
 
 
@@ -169,6 +223,66 @@ def test_failed_nfo_commit_restores_comparison_and_artwork(video, monkeypatch, c
     assert not events(capsys)[1]['result']['ok']
     assert plot.read_text() == 'old' and poster.read_bytes() == b'poster'
     assert nfo.read_bytes() == OLD
+
+
+@pytest.mark.parametrize('failure', [None, 'stale', 'year', 'id', 'edited', 'publish'])
+def test_manual_cli_exact_publication(video, monkeypatch, capsys, failure):
+    from types import SimpleNamespace
+    from avior_dedup.scraper import manual_candidates, manual_providers
+
+    txt = video.with_suffix('.txt')
+    txt.write_bytes(b'Title=Film\nDescription=Historienfilm, Deutschland 2020|Ein Abenteuer.\n')
+    ctx = manual_candidates.recording_context(video)
+    assert ctx['source_year'] == 2020
+    choice = dict(kind='movie', tmdb_id=42, imdb_id=None, season=None, episode=None,
+                  tmdb_series_id=None, imdb_series_id=None, score=2, fingerprint=ctx['fingerprint'])
+    marker = video.with_suffix('.scrapefail')
+    marker.write_bytes(b'old')
+    extras = [video.with_suffix('.plot.txt'), video.with_name(video.stem + '-poster.jpg')]
+    for extra in extras:
+        extra.write_bytes(b'keep')
+    if failure == 'stale':
+        video.write_bytes(b'new')
+    if failure == 'publish':
+        replace = Path.replace
+
+        def deny(path, target):
+            if target == video.with_suffix('.nfo'):
+                raise PermissionError
+            return replace(path, target)
+
+        monkeypatch.setattr(Path, 'replace', deny)
+
+    calls = []
+
+    def get(url, **kwargs):
+        calls.append(url)
+        if failure == 'edited':
+            txt.write_bytes(b'Title=Another film')
+        data = dict(id=41 if failure == 'id' else 42, title='Selected',
+                    release_date='2025-01-01' if failure == 'year' else '2024-01-01',
+                    vote_average=8, vote_count=0)
+        return SimpleNamespace(status_code=200, json=lambda: data)
+
+    monkeypatch.setattr(manual_providers.config, 'TMDB_API_KEY', 'test')
+    monkeypatch.setattr(manual_providers.requests, 'get', get)
+    for name in ('ensure_llm_preflight', 'create_missing_nfo_from_mkv', 'addrating2xmlfile'):
+        monkeypatch.setattr(worker, name, lambda *a, **kw: pytest.fail('automatic selection'))
+    monkeypatch.setattr(worker, 'apply_runtime_umask', lambda: None)
+    monkeypatch.setattr(worker.sys, 'argv', ['worker', 'manual', json.dumps(choice), str(video),
+                                             '--', '--skip-series', '--', '--enable-rescraping'])
+    worker.main()
+    result = events(capsys)[1]['result']
+    assert calls == ([] if failure == 'stale' else ['https://api.themoviedb.org/3/movie/42'])
+    assert all(extra.read_bytes() == b'keep' for extra in extras)
+    nfo = video.with_suffix('.nfo')
+    if failure:
+        assert not result['ok'] and result['error']
+        assert nfo.read_bytes() == OLD and marker.read_bytes() == b'old'
+    else:
+        assert result['ok'] and result['changed'] and not marker.exists()
+        assert result['before']['title'] == 'Old' and result['after']['title'] == 'Selected'
+        assert result['tmdb_id'] == 42 and result['after']['nfo_score'] == 2
 
 
 def test_preflight_failure_reports_every_file_without_provider_details(video, monkeypatch, capsys):

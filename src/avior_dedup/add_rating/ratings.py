@@ -104,10 +104,33 @@ def fetch_ratings(nfo_path=None):
         # --------------------------------------------------
 
         if nfo_path:
-            try:
-                nfo_tree = ET.parse(nfo_path)
-                nfo_root = nfo_tree.getroot()
+            nfo_root = ET.parse(nfo_path).getroot()
+            if nfo_root.findtext('avior_manual_match') == 'true':
+                from ..scraper.manual_nfo import manual_identity
+                from ..selection_files import SelectionError
 
+                try:
+                    identity = manual_identity(nfo_root)
+                    from ..scraper.manual_candidates import fetch_choice
+
+                    detail = fetch_choice(identity)
+                except SelectionError as exc:
+                    result['error'] = str(exc)
+                    return result
+
+                # tmdb_id in the regular rating result denotes a movie, never an episode.
+                result.update(
+                    tmdb_id=identity['tmdb_id'] if identity['kind'] == 'movie' else None,
+                    imdb_id=identity['imdb_id'],
+                    tmdb_rating=detail.get('vote_average'),
+                    tmdb_votes=detail.get('vote_count'),
+                    imdb_rating=detail.get('imdb_rating'),
+                    imdb_votes=detail.get('imdb_votes'),
+                    plot=detail.get('overview'),
+                )
+                return result
+
+            try:
                 title = nfo_root.findtext('title')
                 originaltitle = nfo_root.findtext('originaltitle')
                 nfo_plot = nfo_root.findtext('plot')

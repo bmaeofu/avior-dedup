@@ -437,7 +437,7 @@ const en: Messages = {
     },
     title: 'Start a new Scraper run',
     subtitle: 'Create missing NFO files for .mkv/.mp4.',
-    excludeFailedHint: '0 switches the waiting time off.',
+    excludeFailedHint: 'Directory runs only. Set to 0 to disable the wait.',
     runtimeHint: 'How much shorter the movie found may be than the recording.',
     flags: {
       recursive: 'Search subfolders',

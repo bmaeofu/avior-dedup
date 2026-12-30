@@ -236,7 +236,8 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None) -> 
             # Kein Datum vorhanden, trotzdem verarbeiten
             pass
 
-    nfostatus = root.findtext('nfostatus')
+    manual_match = root.findtext('avior_manual_match') == 'true'
+    nfostatus = 'nfo file ok' if manual_match else root.findtext('nfostatus')
 
     if cfg.remove_ratings:
         removed_count = 0
@@ -296,7 +297,8 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None) -> 
     # nfo and txt/log comparison and plot similarity check will be performed (nfostatus != "nfo file ok")
     ratings_result = None
     if nfostatus is not None and "nfo file ok" in nfostatus:
-        llm_runtime.before_plot_write()
+        if not manual_match:
+            llm_runtime.before_plot_write()
         print(f'{filename} marked as \"nfo file ok\", continue to rating processing')
     else:
         if nfostatus is not None and "Check nfo file" in nfostatus and not cfg.update_nfo:
@@ -714,8 +716,22 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None) -> 
         or (maxrating is not None and maxvotes is not None and maxvotes < 10)
         or plot_needs_update
     )
-    if rating_query:
-        # execute only if no imdb and no tmdb rating exists; otherwise we assume ratings are already present and valid 
+    if rating_query and manual_match:
+        from ..scraper.manual_nfo import apply_manual_ratings
+
+        ratings_result = fetch_ratings(nfo_path=path)
+        if ratings_result.get('error'):
+            msg = f"ERROR: {path} - {ratings_result['error']}"
+            print(msg)
+            outfile.write(msg + '\n')
+            log_file.write(msg + '\n')
+            return RatingStatus.FAILED
+        ratings_snapshot_before = ET.tostring(ratings_node, encoding='unicode')
+        apply_manual_ratings(
+            ratings_node, tmdb_rating=ratings_result['tmdb_rating'], tmdb_votes=ratings_result['tmdb_votes'],
+            imdb_rating=ratings_result['imdb_rating'], imdb_votes=ratings_result['imdb_votes'],
+        )
+    elif rating_query:
         if ratings_result is None:
             ratings_result = fetch_ratings(nfo_path=path) or {}
 
@@ -965,6 +981,8 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None) -> 
         and ET.tostring(ratings_node, encoding='unicode') != ratings_snapshot_before
     )
     
+    if manual_match:
+        changed |= ratings_changed_by_query
     if default_changed and default_rating:
         msg = f'CHANGED DEFAULT:\t{path}\tnew default:\t{default_rating}={default_value:.6f}\tvotes={default_votes}'
         print(msg)
@@ -1005,6 +1023,11 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None) -> 
         outfile.write(msg + '\n')
         log_file.write(msg + '\n')
 
+    no_ratings = (
+        ratings_node.find('rating') is None if manual_match else
+        not created_entries and not updated_entries and (imdb_val == 0 or imdb_elem is None)
+        and (tmdb_val == 0 or tmdb_elem is None)
+    )
     if changed:
         # Ein durch TMDb/OMDb-Abruf geänderter Rating-Eintrag wird mit dem
         # heutigen Datum dokumentiert.
@@ -1016,7 +1039,7 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None) -> 
         # Update nfo_updated date
         update_nfo_updated_date(root)
 
-        if not created_entries and not updated_entries and (def_val == 0 or def_elem is None) and (imdb_val == 0 or imdb_elem is None) and (tmdb_val == 0 or tmdb_elem is None):
+        if no_ratings and (def_val == 0 or def_elem is None):
             add_ratings_status_tag(root, ratings_node, "no ratings found")
         else:
             # Entferne den ratings_status Tag, wenn er existiert, da jetzt Bewertungen gefunden wurden
@@ -1048,8 +1071,9 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None) -> 
             # Persist changes mit ElementTree
             try:
                 etree_indent(root)
-                ok = persist_nfo_and_refresh(tree, path, base_path, root, outfile, log_file, cfg)
-                if not ok:
+                if manual_match:
+                    write_xml_tree(tree, path)
+                elif not persist_nfo_and_refresh(tree, path, base_path, root, outfile, log_file, cfg):
                     return RatingStatus.FAILED
             except Exception as e:
                 msg = f'ERROR writing {path}: {e}'
@@ -1087,7 +1111,7 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None) -> 
                     log_file.write(line + '\n')
     else:
         # Nur wenn keine IMDb und keine TMDB Ratings gefunden wurden
-        if not created_entries and not updated_entries and (imdb_val == 0 or imdb_elem is None) and (tmdb_val == 0 or tmdb_elem is None):
+        if no_ratings:
             if def_elem is not None and def_val > 0:
                 msg = f'NO NEW RATING: {path}'
             else:
@@ -1104,7 +1128,9 @@ def addrating2xmlfile(path, outfile, log_file, cfg: RunConfig | None = None) -> 
                 if diff_lines:
                     try:
                         etree_indent(root)
-                        if not persist_nfo_and_refresh(tree, path, base_path, root, outfile, log_file, cfg):
+                        if manual_match:
+                            write_xml_tree(tree, path)
+                        elif not persist_nfo_and_refresh(tree, path, base_path, root, outfile, log_file, cfg):
                             return RatingStatus.FAILED
                     except Exception as e:
                         msg = f'ERROR writing {path}: {e}'

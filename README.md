@@ -126,7 +126,7 @@ not saved. Selected NFOs are rechecked even with a previous check flag.
 A just-scraped NFO is rated immediately regardless of the minimum age;
 standalone Add Rating observes the configured age filter.
 
-When a token is configured, send `Authorization: Bearer <token>` with both requests:
+When a token is configured, send `Authorization: Bearer <token>` with all selection requests:
 
 - `POST /api/selection/jobs` with `{"action":"add_rating","paths":["/media/tv/Film.mkv"]}`
   updates the selected existing NFOs. Use `rescrape` to scrape and then run
@@ -138,6 +138,36 @@ When a token is configured, send `Authorization: Bearer <token>` with both reque
 Selection jobs appear in the module's run history. Start another selection
 from Mediamanagement, not from the directory run's repeat action. Selection
 jobs cannot be interrupted from the UI during file publication.
+
+An explicit `rescrape` removes the selected recording's `.scrapefail` just
+before scraping. A new failure can create a fresh marker. Add Rating and
+previews leave the marker alone.
+
+#### Manual matches
+
+`POST /api/selection/candidates` with `{"op":"search","path":"/media/tv/Film.mkv"}`
+returns a session (202). Poll `GET /api/selection/candidates/{session}`. Send
+the same path and session with `op` set to `more`, `assess`, `episodes`
+(with an offered `series_id` and `season`) or `titles`. `DELETE` the session
+to discard it. The server holds up to 16 previews in memory. Idle previews
+expire after 30 minutes and may be evicted sooner when space is needed.
+
+TMDb and OMDb results include TV movies and series. The production year
+comes from `.txt`, or from the classic EPG section of `.log` only when
+`.txt` is absent. Movies and individual episodes must fall within four
+years either side, inclusive, when both years are known. A series premiere
+does not restrict its episodes. The shared library score ranks results
+without plot similarity. Chat assesses the top ten including ties at the
+cutoff, then further groups on request. Its fit breaks score ties only.
+Provider and chat failures appear as warnings; available matches remain
+selectable even without a fit or score.
+
+Only `POST /api/selection/jobs` with `action: "manual"`, one path in `paths`,
+the `session` and the selected `candidate_id` replaces the NFO. Choose a
+movie or an episode, never a series. A changed recording requires a new
+preview. The worker rechecks the IDs, writes available ratings and clears
+the failure marker on success. Later Add Rating runs keep the chosen IDs.
+Use an explicit rescrape to search automatically again.
 
 ### Add Rating
 
@@ -198,7 +228,7 @@ The CLI accepts the same flags as the original movie-scraper app, including
 `--delete-scrapefail-marker` and `--plot-llm-threshold` (default `0.80`).
 `--nfo-template` is accepted but unused, matching
 the original. Files that fail permanently get a `.scrapefail` marker and are
-skipped for `--exclude-failed` days (default 60). When no `.txt`/`.log` exists,
+skipped on directory runs for `--exclude-failed` days (default 60). When no `.txt`/`.log` exists,
 the filename-only mode picks the closest TMDb hit filtered by the year in the
 filename.
 

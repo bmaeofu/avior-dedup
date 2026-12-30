@@ -6,7 +6,6 @@ import json
 import math
 import os
 import shutil
-import stat
 import sys
 import xml.etree.ElementTree as ET
 from contextlib import ExitStack, redirect_stdout
@@ -26,16 +25,12 @@ from .permissions import apply_runtime_umask
 from .scraper import cli as scraper_cli
 from .scraper.file_processor import create_missing_nfo_from_mkv
 from .scraper.filters import load_movie_genres
-from .scraper.markers import is_recently_failed
 from .scraper.models import FileStatus
+from .selection_files import SelectionError, _regular
 
 MEDIA_ROOT = Path('/media')
 # Same recording metadata probes as movie_metadata.metadata.extract_txt_metadata.
 _METADATA = ('.txt', '.log', '.mkv.log', '.mp2.log', '.ts.log', '.mpg.log')
-
-
-class SelectionError(Exception):
-    """An actionable, safe-to-display error without provider URLs or secrets."""
 
 
 def _snapshot(root: ET.Element) -> dict[str, Any]:
@@ -78,18 +73,6 @@ def _configs(action: str, flags: list[str]) -> tuple[RunConfig | None, RunConfig
     return scraper, rating
 
 
-def _regular(path: Path) -> bool:
-    try:
-        mode = path.lstat().st_mode
-    except FileNotFoundError:
-        return False
-    if stat.S_ISLNK(mode):
-        raise SelectionError('Symlinks are not supported')
-    if not stat.S_ISREG(mode):
-        raise SelectionError('Expected a regular file')
-    return True
-
-
 def _validate(video: Path) -> None:
     if (not video.is_relative_to(MEDIA_ROOT) or '..' in video.parts
             or video.suffix.lower() not in VIDEO_SUFFIXES
@@ -98,7 +81,7 @@ def _validate(video: Path) -> None:
 
 
 def _publish(video: Path, staged: Path, original: bytes, updated: bytes,
-             status: RatingStatus, scraped: bool, write_plot: bool) -> None:
+             status: RatingStatus, scraped: bool, write_plot: bool, *, manual: bool = False) -> None:
     """Commit the NFO last. Undo sidecar changes if publication fails."""
     _validate(video)
     nfo = video.with_suffix('.nfo')
@@ -109,7 +92,7 @@ def _publish(video: Path, staged: Path, original: bytes, updated: bytes,
     remove = set(IMAGE_SUFFIXES) if status == RatingStatus.FILM_CHANGED else set()
     if scraped:
         remove.add('.scrapefail')
-    outputs = {'-poster.jpg', '-fanart.jpg'} | remove
+    outputs = remove if manual else {'-poster.jpg', '-fanart.jpg'} | remove
     if write_plot:
         outputs.add('.plot.txt')
 
@@ -132,21 +115,47 @@ def _publish(video: Path, staged: Path, original: bytes, updated: bytes,
         rollback.pop_all()
 
 
+def _manual(video: Path, staged: Path, original: bytes, choice: dict, rating: RunConfig) -> bytes:
+    from .scraper.manual_candidates import fetch_choice, recording_context
+    from .scraper.manual_nfo import write_manual_nfo
+    from .scraper.manual_providers import in_range
+
+    def checked_context() -> dict:
+        ctx = recording_context(video)
+        if ctx['fingerprint'] != choice['fingerprint']:
+            raise SelectionError('Recording changed since preview')
+        return ctx
+
+    ctx = checked_context()
+    detail = fetch_choice(choice)
+    if not in_range(ctx, choice['kind'], detail['year']):
+        raise SelectionError('Release year outside the recording’s four-year tolerance')
+    write_manual_nfo(staged, choice, detail, rating)
+    updated = staged.read_bytes()
+    checked_context()
+    _publish(video, staged, original, updated, RatingStatus.PROCESSED,
+             scraped=True, write_plot=False, manual=True)
+    return updated
+
+
 def _process(video: Path, scraper: RunConfig | None, rating: RunConfig, log: TextIO,
-             result: dict[str, Any]) -> None:
+             result: dict[str, Any], *, choice: dict | None = None) -> None:
     _validate(video)
     nfo = video.with_suffix('.nfo')
     if not _regular(nfo):
         raise SelectionError('no .nfo beside the recording')
     original = nfo.read_bytes()
     result['before'] = _snapshot(ET.fromstring(original))
+    if choice is not None:
+        with TemporaryDirectory(dir=video.parent, prefix='.selection-') as tmp:
+            updated = _manual(video, Path(tmp) / nfo.name, original, choice, rating)
+        after = _snapshot(ET.fromstring(updated))
+        result.update(ok=True, tmdb_id=choice['tmdb_id'] if choice['kind'] == 'movie' else None,
+                      title=after['title'], year=after['year'], changed=original != updated, after=after)
+        return
     if scraper is not None:
         if scraper.create_missing_nfo_skip_series and is_probably_episode_filename(video.stem):
             raise SelectionError('Scraping skipped: episode filename')
-        if _regular(video.with_suffix('.scrapefail')) and is_recently_failed(
-            str(video.with_suffix('')), scraper.exclude_failed_days
-        ):
-            raise SelectionError('Scraping skipped: recent failure excluded by settings')
 
     # Keep the exact recording basename for matching. Neither pipeline reads
     # video bytes; only the named EPG inputs need to accompany the staged NFO.
@@ -160,13 +169,20 @@ def _process(video: Path, scraper: RunConfig | None, rating: RunConfig, log: Tex
             genre_file = video.parent / 'movie_genres.yaml'
             if genre_file.is_symlink():
                 raise SelectionError('Genre file must not be a symlink')
+            genres = load_movie_genres(str(video.parent))
+            marker = video.with_suffix('.scrapefail')
+            if _regular(marker):
+                try:
+                    marker.unlink(missing_ok=True)
+                except OSError as exc:
+                    raise SelectionError('Cannot remove .scrapefail marker') from exc
             status = create_missing_nfo_from_mkv(
                 str(staged.parent / video.name), log, log, scraper,
-                movie_genres=load_movie_genres(str(video.parent)),
+                movie_genres=genres,
             )
             if status != FileStatus.CREATED or not _regular(staged):
                 marker = staged.with_suffix('.scrapefail')
-                if status == FileStatus.FAILED and _regular(marker):
+                if _regular(marker):
                     _validate(video)
                     target = video.with_suffix('.scrapefail')
                     _regular(target)
@@ -199,11 +215,16 @@ def _emit(**event: Any) -> None:
     print('__STATUS__' + json.dumps(event), flush=True)
 
 
-def run_selected(action: str, paths: list[str], flags: list[str]) -> None:
-    scraper, rating = _configs(action, flags)
+def run_selected(action: str, paths: list[str], flags: list[str], *, choice: dict | None = None) -> None:
+    if action == 'manual':
+        if len(paths) != 1 or not isinstance(choice, dict):
+            raise ValueError('Manual selection requires one recording and one choice')
+    elif choice is not None:
+        raise ValueError('Unexpected manual choice')
+    scraper, rating = _configs('rescrape' if choice is not None else action, flags)
     with open(os.devnull, 'w', encoding='utf-8') as log:
         preflight_failed = False
-        if rating.use_plot_similarity or (scraper and scraper.use_plot_similarity):
+        if choice is None and (rating.use_plot_similarity or (scraper and scraper.use_plot_similarity)):
             try:
                 with redirect_stdout(log):
                     ensure_llm_preflight(DEEPMODEL, timeout=LLM_TIMEOUT)
@@ -218,7 +239,7 @@ def run_selected(action: str, paths: list[str], flags: list[str]) -> None:
                 # Provider logs may include untrusted metadata. Only our own
                 # machine-readable status lines belong on the progress channel.
                 with redirect_stdout(log):
-                    _process(Path(path), scraper, rating, log, result)
+                    _process(Path(path), scraper, rating, log, result, choice=choice)
             except SelectionError as exc:
                 result['error'] = str(exc)
             except ET.ParseError:
@@ -231,8 +252,9 @@ def run_selected(action: str, paths: list[str], flags: list[str]) -> None:
 def main() -> None:
     apply_runtime_umask()
     action, *args = sys.argv[1:]
+    choice = json.loads(args.pop(0)) if action == 'manual' else None
     split = args.index('--')
-    run_selected(action, args[:split], args[split + 1:])
+    run_selected(action, args[:split], args[split + 1:], choice=choice)
 
 
 if __name__ == '__main__':
