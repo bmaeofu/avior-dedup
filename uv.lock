@@ -62,7 +62,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.115" },
-    { name = "movie-metadata", git = "https://github.com/bmaeofu/movie_nfo_lib?tag=v1.2.24" },
+    { name = "movie-metadata", git = "https://github.com/bmaeofu/movie_nfo_lib?tag=v1.2.25" },
     { name = "pydantic", specifier = ">=2.0" },
     { name = "pymongo", specifier = ">=4.6" },
     { name = "pyyaml", specifier = ">=6.0" },
@@ -745,8 +745,8 @@ wheels = [
 
 [[package]]
 name = "movie-metadata"
-version = "1.2.24"
-source = { git = "https://github.com/bmaeofu/movie_nfo_lib?tag=v1.2.24#b852173411c70828e0f903d795aa54a90d309976" }
+version = "1.2.25"
+source = { git = "https://github.com/bmaeofu/movie_nfo_lib?tag=v1.2.25#b8ea0555cfdeb1c241ba92d2f4e4020f4c51359b" }
 dependencies = [
     { name = "httpx" },
     { name = "openai" },
