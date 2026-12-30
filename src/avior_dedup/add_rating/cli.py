@@ -10,11 +10,7 @@ import os
 import sys
 
 from movie_metadata.config import DEEPMODEL, LLM_TIMEOUT, RunConfig
-from movie_metadata.llm import (
-    describe_llm_models,
-    ensure_llm_preflight,
-    model_for_client,
-)
+from movie_metadata.llm import describe_llm_models, ensure_llm_preflight
 
 from .config import AddRatingConfig
 from .scanner import search_path, run_log_description_selftest
@@ -105,9 +101,7 @@ def main() -> None:
     # and the requested model must be available before any file processing starts.
     if cfg.use_plot_similarity:
         try:
-            selected_key = ensure_llm_preflight(DEEPMODEL, timeout=LLM_TIMEOUT)
-            selected_model = model_for_client(selected_key, DEEPMODEL)
-            print(f"LLM preflight OK: instance={selected_key} model={selected_model}")
+            ensure_llm_preflight(DEEPMODEL, timeout=LLM_TIMEOUT)
             print(f"LLM-Modelle: {describe_llm_models(DEEPMODEL)}")
         except Exception as e:
             print(f"LLM preflight FAILED: {e}")
