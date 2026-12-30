@@ -200,6 +200,8 @@ def run_create_missing_nfo_scan(
             summary.exists += 1
         elif status == FileStatus.SKIPPED_NONMOVIE:
             summary.skipped_nonmovie += 1
+        elif status == FileStatus.SKIPPED_SERIES:
+            summary.skipped_series += 1
         elif status == FileStatus.SKIPPED:
             summary.skipped += 1
         elif status == FileStatus.SKIPPED_EXCLUDED:

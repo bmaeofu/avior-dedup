@@ -106,3 +106,32 @@ def build_title_candidates(
                 add_title_candidate(variant_titles, variant)
 
     return base_titles, variant_titles
+
+
+def recovery_titles(titles: list[str]) -> list[str]:
+    """Broader queries only; never use a shortened title as identity evidence."""
+    seen = {title.casefold() for title in titles}
+    terms: list[str] = []
+
+    def add(value: str) -> None:
+        value = value.strip(' .,:;?!–-')
+        if len(value) >= 5 and value.casefold() not in seen and not value.isdecimal():
+            seen.add(value.casefold())
+            terms.append(value)
+
+    for title in titles:
+        add(re.sub(r'\bzuviel\b', 'zu viel', title, flags=re.I))
+        add(re.sub(r'\s+(?:op Platt|auf (?:Plattdeutsch|Deutsch)|Originalfassung|OmU)$', '', title, flags=re.I))
+        add(re.sub(r'^(?:der|die|das|ein|eine|the|a|an)\s+', '', title, flags=re.I))
+        parts = re.split(r'[,:?!]|\s[–-]\s', title, maxsplit=1)
+        if len(parts) == 2:
+            add(parts[0])
+            add(re.sub(r'^(?:der|die|das)\s+', '', parts[1].strip(), flags=re.I))
+        words = title.split()
+        if len(words) >= 2:
+            add(' '.join(words[:-1]))
+        # A long, distinctive word can survive a completely different broadcast title.
+        keywords = re.findall(r'\b[^\W\d_]{6,}\b', title)
+        if keywords:
+            add(max(keywords, key=len))
+    return terms[:6]

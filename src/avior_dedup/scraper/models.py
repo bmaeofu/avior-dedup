@@ -27,6 +27,7 @@ class FileStatus(str, Enum):
     SKIPPED = "skipped"
     FAILED = "failed"
     SKIPPED_NONMOVIE = "skipped_nonmovie"
+    SKIPPED_SERIES = "skipped_series"
     #: Übersprungen, weil ein früherer Scrape fehlschlug und der Ausschlusszeitraum
     #: (`exclude_failed_days`) noch nicht abgelaufen ist (.scrapefail-Marker vorhanden).
     SKIPPED_EXCLUDED = "skipped_excluded"

@@ -1,13 +1,7 @@
-"""NFO befüllen und persistieren aus einem TMDb-Detail-Bundle.
-
-Portiert aus dem bisherigen `C:\\repos\\scraper\\src\\scraper\\workflow.py`:
-nimmt das vom Kandidaten-Matcher gelieferte TMDb-Bundle, befüllt die NFO-
-Vorlage (Titel, uniqueids, Ratings TMDb+IMDb/OMDb) und schreibt sie auf Disk.
-"""
+"""NFO aus einem TMDb-Bundle oder einem geprüften OMDb-Film erstellen."""
 
 from __future__ import annotations
 
-import os
 import re
 import xml.etree.ElementTree as ET
 from typing import Any, TextIO
@@ -30,7 +24,7 @@ from .logging_utils import emit
 
 def populate_and_persist_nfo(
     tmdb_bundle: dict[str, Any],
-    tmdb_id: int,
+    tmdb_id: int | None,
     base_path: str,
     nfo_path: str,
     outfile: TextIO | None,
@@ -40,11 +34,11 @@ def populate_and_persist_nfo(
     txt_description: str | None,
     mkv_path: str,
 ) -> None:
-    """Befüllt die NFO-Vorlage aus dem TMDb-Bundle und persistiert sie.
+    """Befüllt die NFO-Vorlage aus dem Film-Bundle und persistiert sie.
 
     Args:
         tmdb_bundle: Bundle mit `detail`, `imdb_id`, `plot`, Ratings.
-        tmdb_id: TMDb-ID des Films (aus dem Kandidaten-Matcher).
+        tmdb_id: TMDb-ID oder None für einen geprüften OMDb-Film.
         base_path: Datei-Pfad ohne Endung (für .plot.txt/-Refresh).
         nfo_path: Zielpfad der `.nfo`-Datei.
         outfile/log_file: Log-Streams.
@@ -56,11 +50,18 @@ def populate_and_persist_nfo(
     if not tmdb_detail:
         return
 
-    imdb_id = (tmdb_bundle or {}).get("imdb_id")
-    search_title = (tmdb_detail.get("title") or "").strip()
-    search_year = (tmdb_detail.get("release_date") or "")[:4].strip()
-    omdb_result = fetch_omdb_imdb_data_with_fallback(imdb_id, search_title or None, search_year or None)
+    imdb_id = tmdb_bundle.get("imdb_id")
+    omdb_result = tmdb_bundle.get("omdb")
+    if tmdb_id is None:
+        if not re.fullmatch(r"tt[0-9]+", imdb_id or ""):
+            raise ValueError("OMDb movie requires an IMDb ID")
+    elif "omdb" not in tmdb_bundle:
+        search_title = (tmdb_detail.get("title") or "").strip()
+        search_year = (tmdb_detail.get("release_date") or "")[:4].strip()
+        omdb_result = fetch_omdb_imdb_data_with_fallback(imdb_id, search_title or None, search_year or None)
     if omdb_result and omdb_result.get("imdb_id"):
+        if imdb_id and imdb_id != omdb_result["imdb_id"] and "omdb" in tmdb_bundle:
+            raise ValueError("OMDb result belongs to a different movie")
         imdb_id = omdb_result["imdb_id"]
     if not tmdb_detail.get("poster_path") and omdb_result and omdb_result.get("poster_url"):
         tmdb_detail["omdb_poster_url"] = omdb_result["poster_url"]
@@ -74,30 +75,27 @@ def populate_and_persist_nfo(
 
     root = load_and_populate_nfo_from_template(tmdb_detail, imdb_id=imdb_id)
 
-
-    # --- uniqueids (tmdb + imdb) ---
-    tmdb_uid = next((uid for uid in root.findall("uniqueid") if uid.get("type") == "tmdb"), None)
-    if tmdb_uid is not None:
-        tmdb_uid.text = str(tmdb_id)
-        tmdb_uid.set("default", "true")
-    else:
-        tmdb_uid = ET.SubElement(root, "uniqueid", {"type": "tmdb", "default": "true"})
-        tmdb_uid.text = str(tmdb_id)
-
-    if imdb_id:
-        imdb_uid = next((uid for uid in root.findall("uniqueid") if uid.get("type") == "imdb"), None)
-        if imdb_uid is not None:
-            imdb_uid.text = str(imdb_id)
-        else:
-            imdb_uid = ET.SubElement(root, "uniqueid", {"type": "imdb"})
-            imdb_uid.text = str(imdb_id)
+    # Die Vorlage enthält auch für reine IMDb-Filme einen leeren TMDb-Platzhalter.
+    for provider, value in (("tmdb", tmdb_id), ("imdb", imdb_id)):
+        uid = root.find(f"uniqueid[@type='{provider}']")
+        if not value:
+            if uid is not None:
+                root.remove(uid)
+            continue
+        if uid is None:
+            uid = ET.SubElement(root, "uniqueid", {"type": provider})
+        uid.text = str(value)
+        if provider == "tmdb" or tmdb_id is None:
+            uid.set("default", "true")
+    if tmdb_id is None:
+        set_tag_text(root, "id", imdb_id)
 
     # --- Ratings (TMDb + IMDb via OMDb) ---
     ratings_node = root.find("ratings")
     if ratings_node is None:
         ratings_node = ET.SubElement(root, "ratings")
     tmdb_rating = (tmdb_bundle or {}).get("tmdb_rating")
-    if tmdb_rating is not None:
+    if tmdb_id is not None and tmdb_rating is not None:
         upsert_rating(
             ratings_node,
             name="themoviedb",

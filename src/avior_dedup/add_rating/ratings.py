@@ -164,7 +164,16 @@ def fetch_ratings(nfo_path=None):
         # Strategy 2: TMDB search
         # --------------------------------------------------
 
-        if not result["tmdb_id"] or result["tmdb_votes"]==0:
+        if imdb_id and not tmdb_id:
+            # An IMDb-only NFO already identifies the film. Never attach a
+            # similarly named TMDb movie when the exact external ID is absent.
+            resolved = fetch_tmdb_by_imdb_id(imdb_id, title or originaltitle, query_year)
+            if resolved and resolved.get("imdb_id") in (None, imdb_id):
+                for key in ("tmdb_id", "tmdb_rating", "tmdb_votes"):
+                    result[key] = resolved.get(key)
+                if not result["plot"]:
+                    result["plot"] = resolved.get("plot")
+        elif not result["tmdb_id"] or result["tmdb_votes"] == 0:
 
 
             for search_title in titles_to_try:

@@ -39,6 +39,7 @@ ARTWORK_PROBLEM_STATUS = "check nfo file poster tag"
 from .title_candidates import build_title_candidates
 from .nfo_builder import populate_and_persist_nfo
 from .markers import is_recently_failed, mark_failed, clear_marker
+from .recovery import recover
 
 
 def update_missing_artwork_from_nfo(
@@ -249,22 +250,38 @@ def create_missing_nfo_from_mkv(
         )
         best = _search(variant_titles)
 
-    if best is None:
-        emit(
-            f"CREATE NFO FAIL: {mkv_path} - no matching TMDB result "
-            f"for {base_titles} year={txt_year}",
-            outfile,
-            log_file,
-        )
-        llm.before_plot_write()
-        mark_failed(base_path)
-        return FileStatus.SKIPPED
+    if best is not None:
+        tmdb_bundle = fetch_tmdb_bundle(best['id'], media_type=best.get('media_type', 'movie'))
+        tmdb_id = best['id']
+    else:
+        def report(message: str) -> None:
+            emit(f"RECOVERY: {message}", outfile, log_file)
 
-    # --- TMDb-Detail laden + NFO befüllen/persistieren ---
-    tmdb_bundle: dict[str, Any] = fetch_tmdb_bundle(best.get("id"), media_type=best.get("media_type", "movie"))
+        tmdb_bundle = None
+        if not filename_only:
+            try:
+                tmdb_bundle, series = recover(base_titles, txt_meta, base_path, cfg, report)
+            except RuntimeError as error:
+                emit(f"CREATE NFO ERROR: {mkv_path} - recovery unavailable ({type(error).__name__})",
+                     outfile, log_file)
+                return FileStatus.FAILED
+            if series:
+                llm.before_plot_write()
+                clear_marker(base_path)
+                emit(f"SKIP SERIES: {mkv_path} - {series}", outfile, log_file)
+                return FileStatus.SKIPPED_SERIES
+        if not tmdb_bundle:
+            emit(f"CREATE NFO FAIL: {mkv_path} - no verified match for {base_titles} year={txt_year}",
+                 outfile, log_file)
+            llm.before_plot_write()
+            mark_failed(base_path)
+            return FileStatus.SKIPPED
+        tmdb_id = tmdb_bundle.get('tmdb_id')
+        report(f"Verified: TMDb={tmdb_id} IMDb={tmdb_bundle.get('imdb_id')}")
+
     tmdb_detail = (tmdb_bundle or {}).get("detail") or {}
     if not tmdb_detail:
-        emit(f"CREATE NFO FAIL: {mkv_path} - could not fetch TMDB detail for id={best.get('id')}", outfile, log_file)
+        emit(f"CREATE NFO FAIL: {mkv_path} - could not fetch TMDB detail for id={tmdb_id}", outfile, log_file)
         llm.before_plot_write()
         mark_failed(base_path)
         return FileStatus.FAILED
@@ -272,7 +289,7 @@ def create_missing_nfo_from_mkv(
     llm.before_plot_write()
     populate_and_persist_nfo(
         tmdb_bundle,
-        best.get("id"),
+        tmdb_id,
         base_path,
         nfo_path,
         outfile,
