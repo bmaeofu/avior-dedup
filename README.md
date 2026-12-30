@@ -369,7 +369,7 @@ docker compose up -d
 | `AVIOR_GO_MONGO_URL` | `mongodb://192.168.178.75:27017` | avior-go MongoDB instance (`log_include` terms), reachable via the `local` network |
 | `TMDB_API_KEY` | – | Required to start Add Rating and Scraper jobs |
 | `OMDB_API_KEY` | – | Add Rating ratings from OMDb |
-| `LLM_SERVICE_URL` | `http://llm-service:8643` | Internal address of the shared LLM service. No provider keys are needed in this container. |
+| `LLM_SERVICE_URL` | `http://llm-service:8643` | Internal address of the shared LLM service. No provider keys are needed in this container. When the Decision quota is empty, Add Rating, Scraper and Move Transcoded wait up to 5 minutes (`LLM QUOTA:` in the run log) before the next model answers. |
 | `AVIOR_DEDUP_API_TOKEN` | – | Optional shared secret for remote selection jobs, unrelated to the LLM service. |
 | `TRAKT_KEY` | – | Optional, passed through by the library |
 | `AVIOR_DEDUP_MOVE_TRANSCODED_CONFIG` | `/config/move_transcoded/config.yaml` | Optional override of the Move Transcoded config path; leave unset in the stack so the bundled default is seeded |
