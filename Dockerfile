@@ -43,7 +43,7 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
 
 # Install the public library release pinned in pyproject.toml.
-ARG MOVIE_NFO_LIB_REF=v1.2.21
+ARG MOVIE_NFO_LIB_REF=v1.2.24
 RUN pip install --no-cache-dir --progress-bar off "movie-metadata @ git+https://github.com/bmaeofu/movie_nfo_lib.git@${MOVIE_NFO_LIB_REF}"
 
 # Expose the pinned library ref to the running app (add_rating info header).
