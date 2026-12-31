@@ -128,11 +128,6 @@ const visibleIds = () => props.visible.map((row) => row.id)
 </template>
 
 <style scoped>
-h3 {
-  margin-bottom: 8px;
-  font-size: 1rem;
-  font-weight: 500;
-}
 .audit-table td {
   padding-top: 8px !important;
   padding-bottom: 8px !important;

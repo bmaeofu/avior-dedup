@@ -8,7 +8,7 @@ import { useFormat } from '../composables/useFormat'
 import { useModuleRuns } from '../composables/useModuleRuns'
 import { useRunHistoryList } from '../composables/useRunHistoryList'
 import type { HistoryModule } from '../lib/confirmRules'
-import { runPath } from '../lib/modules'
+import { MODULE_PATHS, runPath } from '../lib/modules'
 import type { RunHistoryEntry } from '../types'
 import RunStatus from './RunStatus.vue'
 
@@ -24,7 +24,7 @@ const props = defineProps<{
 }>()
 
 const { t } = useI18n()
-const { xs } = useDisplay()
+const { smAndDown } = useDisplay()
 const { dateTime } = useFormat()
 const { confirm } = useConfirm()
 const router = useRouter()
@@ -88,9 +88,9 @@ async function onClear() {
 </script>
 
 <template>
-  <v-card>
+  <v-card class="page-card">
     <div class="d-flex flex-wrap align-center ga-2 px-4 py-3">
-      <v-card-title class="pa-0 mr-auto">{{ t('nav.runs') }}</v-card-title>
+      <h2 class="card-title mr-auto">{{ t('nav.runs') }}</h2>
       <v-btn size="small" variant="tonal" prepend-icon="mdi-refresh" :loading="loading" @click="refresh">
         {{ t('run.refresh') }}
       </v-btn>
@@ -116,11 +116,14 @@ async function onClear() {
 
       <div v-if="runs.length === 0" class="text-medium-emphasis">
         {{ loading ? t('run.loadingList') : error ? '' : t('run.empty') }}
+        <div v-if="!loading && !error" class="mt-3">
+          <v-btn variant="tonal" prepend-icon="mdi-plus" :to="MODULE_PATHS[module].page || '/'">{{ t('nav.newRun') }}</v-btn>
+        </div>
       </div>
 
       <!-- one markup for both layouts: on a phone each row is shown as a card -->
-      <v-table v-else :class="{ 'run-cards': xs }">
-        <thead v-if="!xs">
+      <v-table v-else :class="{ 'run-cards': smAndDown }">
+        <thead v-if="!smAndDown">
           <tr>
             <th class="toggle-cell"><span class="d-sr-only">{{ t('run.parameters') }}</span></th>
             <th>{{ t('run.id') }}</th>
@@ -149,7 +152,7 @@ async function onClear() {
               <td><RunStatus :status="run.status" /></td>
               <td class="text-no-wrap time-cell">{{ dateTime(run.created_at) }}</td>
               <td v-for="column in columns" :key="column.key" class="value-cell">
-                <span v-if="xs" class="text-medium-emphasis">{{ column.title }}: </span>{{ column.value(run) || '–' }}
+                <span v-if="smAndDown" class="text-medium-emphasis">{{ column.title }}: </span>{{ column.value(run) || '–' }}
               </td>
               <td class="text-right repeat-cell" @click.stop>
                 <v-menu v-if="repeatModes" :disabled="run.status === 'running'">

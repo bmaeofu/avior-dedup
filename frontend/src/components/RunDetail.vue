@@ -33,7 +33,7 @@ const shownDetails = computed(() => (run.value ? props.details(run.value) : []))
     :cancel="() => cancel(runId)"
   >
     <template #default="{ running }">
-      <div class="text-subtitle-2 text-medium-emphasis mb-2">{{ t('run.log') }}</div>
+      <h3>{{ t('run.log') }}</h3>
       <!-- a new run starts at the end of its own log -->
       <RunLog :key="runId" :lines="lines" :running="running" />
     </template>

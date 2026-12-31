@@ -228,13 +228,8 @@ section {
 section > p {
   margin: 4px 0 12px;
 }
-h3 {
-  margin-bottom: 8px;
-  font-size: 1rem;
-  font-weight: 500;
-}
 .plan :deep(textarea) {
-  font-family: monospace;
+  font-family: var(--mono);
   font-size: 0.8rem;
 }
 .categories {

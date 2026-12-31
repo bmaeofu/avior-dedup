@@ -27,8 +27,8 @@ const activeTab = computed(() => {
 
 <template>
   <div v-if="mod">
-    <div class="d-flex align-baseline flex-wrap ga-3 mb-2">
-      <h2 class="text-h6">{{ mod.label }}</h2>
+    <div class="d-flex align-baseline flex-wrap module-head mb-2">
+      <h1 class="page-title">{{ mod.label }}</h1>
       <span class="text-body-2 text-medium-emphasis">{{ t(mod.subtitleKey) }}</span>
     </div>
 
@@ -54,3 +54,9 @@ const activeTab = computed(() => {
   </div>
   <router-view v-else />
 </template>
+
+<style scoped>
+.module-head {
+  column-gap: 12px;
+}
+</style>

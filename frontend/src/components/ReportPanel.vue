@@ -57,11 +57,6 @@ onMounted(load)
 </template>
 
 <style scoped>
-h4 {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
-}
 pre {
   max-height: 50vh;
   margin: 0;

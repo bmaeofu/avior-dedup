@@ -52,7 +52,7 @@ const more = computed(() =>
     number-style="equals"
     default-output="scraper_output.txt"
   >
-    <h3 class="text-subtitle-2 text-medium-emphasis mt-6 mb-2">{{ t('nav.ignoredDirs') }}</h3>
+    <h3 class="mt-8">{{ t('nav.ignoredDirs') }}</h3>
     <LoadState :loading="loading" :loaded="false" :error="loadError" @retry="loadIgnoredDirs" />
     <v-select
       v-if="!loadError"

@@ -159,6 +159,7 @@ const en: Messages = {
   form: {
     saveSelection: 'Save for selection',
     directoryOnly: 'Directory runs only',
+    directoryOnlyHint: 'Not saved for selected files.',
     selectionHint: 'Applies to files selected in Mediamanagement and sets defaults for new runs. Paths and extra flags are not saved.',
     directories: 'Directories',
     search: 'Search',
