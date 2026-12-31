@@ -160,6 +160,7 @@ const de = {
   form: {
     saveSelection: 'Für Auswahl speichern',
     directoryOnly: 'Nur für Verzeichnisläufe',
+    directoryOnlyHint: 'Werden nicht für die Dateiauswahl gespeichert.',
     selectionHint: 'Gilt für die Dateiauswahl in Mediamanagement und als Vorgabe für neue Läufe. Pfade und weitere Flags werden nicht gespeichert.',
     directories: 'Verzeichnisse',
     search: 'Suche',

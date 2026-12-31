@@ -155,7 +155,7 @@ async function onCheck() {
 
 <style scoped>
 .yaml :deep(textarea) {
-  font-family: monospace;
+  font-family: var(--mono);
   font-size: 0.8rem;
 }
 </style>

@@ -122,7 +122,7 @@ function commitEdit() {
 </script>
 
 <template>
-  <v-card variant="flat" rounded="lg" class="list-editor-card">
+  <v-card>
     <template v-if="label">
       <v-card-item>
         <v-card-title class="text-subtitle-1">
@@ -171,7 +171,7 @@ function commitEdit() {
         </template>
       </v-list-item>
       <v-list-item v-if="modelValue.length === 0">
-        <v-list-item-title class="text-body-2 text-disabled">{{ t('list.empty') }}</v-list-item-title>
+        <v-list-item-title class="text-body-2 text-medium-emphasis">{{ t('list.empty') }}</v-list-item-title>
       </v-list-item>
     </v-list>
     <v-divider />
@@ -199,9 +199,3 @@ function commitEdit() {
     </div>
   </v-card>
 </template>
-
-<style scoped>
-.list-editor-card {
-  background: rgba(var(--v-theme-on-surface), 0.04);
-}
-</style>

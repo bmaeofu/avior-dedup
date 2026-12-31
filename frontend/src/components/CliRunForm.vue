@@ -92,6 +92,15 @@ onMounted(async () => {
 watch(source, () => { sourceMissing.value = false })
 const isBlocked = (option: SwitchFlag) =>
   option.requires !== undefined && !switchValues.value[option.requires]
+/** Options that are not saved for selected files stand in a group of their own. */
+const groups = computed(() => {
+  const saved = data.value?.switches
+  if (!saved) return [{ title: '', options: props.switches }]
+  return [
+    { title: '', options: props.switches.filter(({ flag }) => flag in saved) },
+    { title: t('form.directoryOnly'), options: props.switches.filter(({ flag }) => !(flag in saved)) },
+  ].filter((group) => group.options.length > 0)
+})
 watch(switchValues, (values) => {
   for (const option of props.switches) {
     if (isBlocked(option) && values[option.flag]) values[option.flag] = false
@@ -134,7 +143,7 @@ async function submit() {
     </template>
 
     <section ref="sourceSection">
-      <h3 class="text-subtitle-2 text-medium-emphasis mb-3">{{ t('form.source') }}</h3>
+      <h3 class="mb-3">{{ t('form.source') }}</h3>
       <SavedPathField
         v-model="source"
         :module="module"
@@ -143,24 +152,35 @@ async function submit() {
       />
     </section>
 
-    <h3 class="text-subtitle-2 text-medium-emphasis mt-6 mb-2">{{ t('form.options') }}</h3>
-    <v-row dense>
-      <v-col v-for="option in switches" :key="option.flag" cols="12" md="6">
-        <v-checkbox
-          v-model="switchValues[option.flag]"
-          :label="option.label"
-          :disabled="loading || isBlocked(option)"
-          :hint="isBlocked(option) ? t('form.requires', { flag: option.requires })
-            : data && !(option.flag in data.switches) ? t('form.directoryOnly') : undefined"
-          persistent-hint
-          hide-details="auto"
-        />
-      </v-col>
-    </v-row>
+    <h3 class="mt-8">{{ t('form.options') }}</h3>
+    <div
+      v-for="group in groups"
+      :key="group.title"
+      :role="group.title ? 'group' : undefined"
+      :aria-label="group.title || undefined"
+      :class="{ 'mt-5': group.title }"
+    >
+      <template v-if="group.title">
+        <h4>{{ group.title }}</h4>
+        <p class="text-body-2 text-medium-emphasis mb-1">{{ t('form.directoryOnlyHint') }}</p>
+      </template>
+      <v-row dense>
+        <v-col v-for="option in group.options" :key="option.flag" cols="12" md="6" class="py-0">
+          <v-checkbox
+            v-model="switchValues[option.flag]"
+            :label="option.label"
+            :disabled="loading || isBlocked(option)"
+            :hint="isBlocked(option) ? t('form.requires', { flag: option.requires }) : undefined"
+            persistent-hint
+            hide-details="auto"
+          />
+        </v-col>
+      </v-row>
+    </div>
 
-    <h3 class="text-subtitle-2 text-medium-emphasis mt-6 mb-3">{{ t('form.numbers') }}</h3>
+    <h3 class="mt-8 mb-3">{{ t('form.numbers') }}</h3>
     <v-row dense>
-      <v-col v-for="option in numbers" :key="option.flag" cols="12" md="6" lg="4" class="pb-3">
+      <v-col v-for="option in numbers" :key="option.flag" cols="12" md="6" lg="4" class="pb-4">
         <v-text-field
           v-model="numberValues[option.flag]"
           :disabled="loading"
@@ -187,7 +207,7 @@ async function submit() {
 
     <slot />
 
-    <h3 class="text-subtitle-2 text-medium-emphasis mt-6 mb-3">{{ t('form.output') }}</h3>
+    <h3 class="mt-8 mb-3">{{ t('form.output') }}</h3>
     <v-row dense>
       <v-col cols="12" md="6">
         <v-text-field
@@ -209,9 +229,9 @@ async function submit() {
       </v-col>
     </v-row>
 
-    <template #footer>
-      <v-alert v-if="error" type="error" variant="tonal" class="mt-4">{{ error }}</v-alert>
-      <div class="d-flex justify-end mt-4">
+    <template #start>
+      <v-alert v-if="error" type="error" variant="tonal" class="mb-3">{{ error }}</v-alert>
+      <div class="d-flex justify-end">
         <v-btn
           color="primary"
           prepend-icon="mdi-play"

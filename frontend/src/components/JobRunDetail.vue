@@ -63,7 +63,7 @@ const headers = computed(() => [
       />
 
       <template v-if="outcome">
-        <div class="text-h6 mb-1">{{ outcome.text }}</div>
+        <h3 class="card-title mb-1">{{ outcome.text }}</h3>
         <div v-if="onlyLooked" class="text-body-2 text-medium-emphasis mb-3">{{ t(`${module}.onlyLooked`) }}</div>
         <ActionTable
           v-if="Object.keys(outcome.counts).length > 0"
@@ -73,7 +73,7 @@ const headers = computed(() => [
         />
 
         <template v-if="module === 'searchmove' && outcome.matched > 0">
-          <h3 class="text-subtitle-2 text-medium-emphasis mb-2">{{ t('searchmove.match.title') }}</h3>
+          <h3>{{ t('searchmove.match.title') }}</h3>
           <v-data-table
             v-if="result?.matches?.length"
             :headers="headers"
@@ -116,6 +116,11 @@ const headers = computed(() => [
 .log-path {
   margin-left: 8px;
   word-break: break-all;
+}
+/* the title lines up with the text above it */
+:deep(.v-expansion-panel-title),
+:deep(.v-expansion-panel-text__wrapper) {
+  padding-inline: 0;
 }
 .parameters {
   display: grid;

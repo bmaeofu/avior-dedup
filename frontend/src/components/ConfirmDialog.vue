@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { useConfirm, type ConfirmOptions } from '../composables/useConfirm'
@@ -10,9 +10,18 @@ const { t } = useI18n()
 
 // keeps the content in place while the dialog fades out
 const shown = ref<ConfirmOptions | null>(null)
-watch(current, (options) => {
-  if (options) shown.value = options as ConfirmOptions
-})
+// the dialog has no activator, so it cannot give the focus back by itself
+let asking: HTMLElement | null = null
+watch(current, async (options) => {
+  if (options) {
+    shown.value = options as ConfirmOptions
+    asking = document.activeElement as HTMLElement | null
+    return
+  }
+  await nextTick()
+  if (asking?.isConnected) asking.focus({ preventScroll: true })
+  asking = null
+}, { flush: 'sync' })
 
 // leaving the page (e.g. browser back) is not an agreement
 watch(() => route.fullPath, () => settle(false))

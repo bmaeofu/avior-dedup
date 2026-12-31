@@ -75,9 +75,9 @@ const onRepeat = (mode?: string) => act(async (isCurrent) => {
 </script>
 
 <template>
-  <v-card>
+  <v-card class="page-card">
     <div class="d-flex flex-wrap align-center ga-3 px-4 py-3">
-      <v-card-title class="pa-0">{{ t('run.title', { id: Number.isNaN(runId) ? '?' : runId }) }}</v-card-title>
+      <h2 class="card-title">{{ t('run.title', { id: Number.isNaN(runId) ? '?' : runId }) }}</h2>
       <RunStatus v-if="run" :status="run.status" />
       <v-spacer />
       <v-btn
@@ -159,7 +159,7 @@ const onRepeat = (mode?: string) => act(async (isCurrent) => {
       <div v-else-if="!error && !notFound" class="text-medium-emphasis">{{ t('run.loading') }}</div>
 
       <v-btn
-        class="mt-4"
+        class="mt-4 ml-n3"
         variant="text"
         size="small"
         prepend-icon="mdi-arrow-left"

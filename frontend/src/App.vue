@@ -14,7 +14,7 @@ const route = useRoute()
 const { t, locale } = useI18n()
 const theme = useTheme()
 
-// Modul › Seite aus den Route-Metadaten; auch im Rail-Modus sichtbar.
+// module › page for the browser tab; the page itself shows both as title and tab
 const crumb = computed(() => {
   const label = MODULES[route.meta.module ?? '']?.label
   return [label, route.meta.pageKey && t(route.meta.pageKey)].filter(Boolean).join(' › ')
@@ -28,9 +28,12 @@ const drawerModules = Object.entries(MODULES).map(([key, mod]) => ({
   icon: mod.icon,
   to: mod.items[0]?.to ?? '/',
 }))
-const { mobile } = useDisplay()
+const { mobile, lgAndUp } = useDisplay()
 const drawer = ref(!mobile.value)
-const collapsed = ref(true)
+// open where there is room, until the user decides otherwise
+const storedCollapsed = localStorage.getItem('navCollapsed')
+const collapsed = ref(storedCollapsed === null ? !lgAndUp.value : storedCollapsed === 'true')
+watch(collapsed, (value) => localStorage.setItem('navCollapsed', String(value)))
 // on a phone the drawer covers the page, so it always shows the module names
 const rail = computed(() => collapsed.value && !mobile.value)
 
@@ -96,14 +99,9 @@ onMounted(() => {
 
 <template>
   <v-app>
-    <v-app-bar density="compact" elevation="2">
+    <v-app-bar density="compact" elevation="0" border="b">
       <v-app-bar-nav-icon :aria-label="t('shell.toggleNavigation')" @click="toggleNavigation" />
-      <div class="pl-1 title-block">
-        <div class="text-body-2 text-truncate">Avior-tools</div>
-        <div class="text-caption text-medium-emphasis text-truncate" style="min-height: 14px;">
-          {{ crumb }}
-        </div>
-      </div>
+      <div class="pl-1 app-name text-truncate">Avior-tools</div>
       <v-spacer />
       <!-- no room next to the language switch on a phone -->
       <span v-if="!mobile" class="text-caption text-medium-emphasis mr-2">
@@ -130,7 +128,7 @@ onMounted(() => {
       />
     </v-app-bar>
 
-    <v-navigation-drawer v-model="drawer" :rail="rail">
+    <v-navigation-drawer v-model="drawer" :rail="rail" width="224">
       <v-list nav density="compact">
         <v-list-item
           v-for="mod in drawerModules"
@@ -138,13 +136,16 @@ onMounted(() => {
           :prepend-icon="mod.icon"
           :title="mod.label"
           :to="mod.to"
-          :active="mod.to === '/' ? route.path === '/' : route.path === mod.to || route.path.startsWith(mod.to + '/')"
-        />
+          :active="route.meta.module === mod.key"
+          color="primary"
+        >
+          <v-tooltip activator="parent" :disabled="!rail" :text="mod.label" />
+        </v-list-item>
       </v-list>
     </v-navigation-drawer>
 
     <v-main>
-      <v-container fluid>
+      <v-container fluid class="page">
         <router-view />
       </v-container>
     </v-main>
@@ -154,19 +155,16 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.title-block {
+.app-name {
   min-width: 0;
+  font-weight: 600;
+}
+/* longer lines are hard to follow; tables still have room */
+.page {
+  max-width: 1360px;
+  margin: 0;
 }
 .language-switch {
   overflow: hidden;
-}
-</style>
-
-<style>
-/* a locked button must not keep the colour that invites a click */
-.v-btn--disabled.v-btn--variant-elevated,
-.v-btn--disabled.v-btn--variant-flat {
-  background-color: rgb(var(--v-theme-surface)) !important;
-  color: rgba(var(--v-theme-on-surface), 0.38) !important;
 }
 </style>

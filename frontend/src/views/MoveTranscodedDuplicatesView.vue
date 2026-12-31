@@ -87,11 +87,6 @@ section > p {
   max-width: 70ch;
   margin-bottom: 12px;
 }
-h3 {
-  margin-bottom: 4px;
-  font-size: 1rem;
-  font-weight: 500;
-}
 .only {
   max-width: 620px;
 }

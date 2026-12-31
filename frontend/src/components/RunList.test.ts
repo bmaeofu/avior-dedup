@@ -184,3 +184,9 @@ it('ignores a refresh that was answered before the history was cleared', async (
   await flushPromises()
   expect(wrapper.text()).toContain('Noch keine Läufe.')
 })
+
+it('leads from an empty list to the start form', async () => {
+  mockFetch({ ...list([]) })
+  await show()
+  expect(wrapper.find('a[href="/scraper"]').text()).toBe('Neuer Lauf')
+})

@@ -343,3 +343,12 @@ it.each([
     expect(line.text().replace(/\s+/g, ' ')).toBe(`movie_nfo_lib 1.0.0 · ${text}`)
   }
 })
+
+it('names the options for directory runs once instead of at every option', async () => {
+  mockFetch({ ...RATING })
+  await show(AddRatingView)
+  expect(wrapper.text().split('Nur für Verzeichnisläufe')).toHaveLength(2)
+  const group = wrapper.findAll('[role=group]').find((g) => g.text().startsWith('Nur für Verzeichnisläufe'))!
+  expect(group.text()).toContain('Bewertungen entfernen')
+  expect(group.text()).not.toContain('Plotvergleich per LLM')
+})

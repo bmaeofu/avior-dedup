@@ -188,7 +188,7 @@ async function start() {
       <h3 class="section">{{ t('form.search') }}</h3>
       <v-row dense>
         <v-col cols="12" md="6">
-          <v-btn-toggle v-model="mode" mandatory color="primary" density="compact" :aria-label="t('run.mode')">
+          <v-btn-toggle v-model="mode" mandatory class="choice" density="compact" :aria-label="t('run.mode')">
             <v-btn v-for="entry in modes" :key="entry.value" :value="entry.value" class="mode">
               {{ entry.title }}
             </v-btn>
@@ -291,10 +291,10 @@ async function start() {
       </dl>
     </div>
 
-    <template #footer>
-      <v-alert v-if="ignoredError" type="warning" variant="tonal" class="mt-4">{{ ignoredError }}</v-alert>
-      <v-alert v-if="error" type="error" variant="tonal" class="mt-4">{{ error }}</v-alert>
-      <div class="d-flex justify-end mt-4">
+    <template #start>
+      <v-alert v-if="ignoredError" type="warning" variant="tonal" class="mb-3">{{ ignoredError }}</v-alert>
+      <v-alert v-if="error" type="error" variant="tonal" class="mb-3">{{ error }}</v-alert>
+      <div class="d-flex justify-end">
         <v-btn
           :color="LOOK[mode].color"
           :prepend-icon="LOOK[mode].icon"
@@ -310,20 +310,14 @@ async function start() {
 </template>
 
 <style scoped>
-/* room between a hint and the label of the field below it */
-.v-row > .v-col {
-  padding-bottom: 12px;
-}
 .section {
-  margin: 24px 0 12px;
+  margin: 32px 0 12px;
 }
 .section:first-child {
   margin-top: 0;
 }
-h3 {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+.heading {
+  margin: 0;
 }
 .template {
   max-width: 420px;
@@ -337,7 +331,6 @@ h3 {
 @media (max-width: 600px) {
   .mode {
     padding: 0 10px;
-    letter-spacing: normal;
   }
 }
 </style>

@@ -358,11 +358,6 @@ async function clearCache() {
 .steps p {
   margin-bottom: 8px;
 }
-h3 {
-  margin-bottom: 8px;
-  font-size: 1rem;
-  font-weight: 500;
-}
 .path {
   margin-bottom: 4px;
   overflow-wrap: anywhere;
