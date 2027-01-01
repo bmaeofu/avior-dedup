@@ -6,6 +6,7 @@ import asyncio
 import json
 import os
 import secrets
+import threading
 from dataclasses import dataclass, field
 from pathlib import Path
 from time import monotonic
@@ -31,6 +32,11 @@ def _authenticate(request: Request) -> None:
 
 router = APIRouter(prefix="/api/selection/jobs", tags=["selection"], dependencies=[Depends(_authenticate)])
 candidate_router = APIRouter(prefix="/api/selection/candidates", tags=["selection"], dependencies=[Depends(_authenticate)])
+episode_router = APIRouter(
+    prefix="/api/selection/episode-prefill/jobs",
+    tags=["selection"],
+    dependencies=[Depends(_authenticate)],
+)
 
 
 class _StrictRequest(BaseModel):
@@ -73,6 +79,19 @@ class _Suggest(_StrictRequest):
     session: str = Field(min_length=1)
     op: Literal["suggest"]
     series_id: str = Field(min_length=1)
+
+
+class _EpisodeHint(_StrictRequest):
+    season: int | None = Field(default=None, ge=0)
+    episode: int | None = Field(default=None, ge=1)
+
+
+class _EpisodePrefillRequest(_StrictRequest):
+    client_job_id: str = Field(pattern=r"^[A-Za-z0-9_-]{8,64}$")
+    series_name: str = Field(min_length=1, max_length=500)
+    timeout_seconds: int = Field(ge=15, le=600)
+    paths: list[str] = Field(min_length=1)
+    hints: dict[str, _EpisodeHint] = Field(default_factory=dict)
 
 
 class _Choice(_StrictRequest):
@@ -455,3 +474,167 @@ async def get_selection(job_id: int) -> dict[str, Any]:
             "failed": job.summary["failed"], "current": job.current if running else None,
             "error": error, "results": job.results.copy() if running else job.results,
         }
+
+
+# --- Persistent automatic episode-prefill jobs -----------------------------
+
+from avior_dedup.server import episode_prefill_jobs as _episode_jobs
+
+_episode_lock = threading.RLock()
+_episode_threads: dict[str, threading.Thread] = {}
+_episode_cancel: dict[str, threading.Event] = {}
+_episode_active_id: str | None = None
+_episode_sentinel: int | None = None
+
+
+def _validate_episode_paths(paths: list[str]) -> list[str]:
+    try:
+        root = fs_browse.MEDIA_ROOT.resolve(strict=True)
+        seen: set[str] = set()
+        result: list[str] = []
+        for raw in paths:
+            path = Path(raw)
+            if (not path.is_absolute() or not path.is_relative_to(fs_browse.MEDIA_ROOT)
+                    or ".." in path.parts
+                    or path.suffix.casefold() not in VIDEO_SUFFIXES
+                    or any(char in raw for char in "\r\n\x00")):
+                raise ValueError
+            resolved = path.resolve(strict=False)
+            if not resolved.is_relative_to(root) or str(path) in seen:
+                raise ValueError
+            if path.exists() and (path.is_symlink() or not path.is_file()):
+                raise ValueError
+            seen.add(str(path))
+            result.append(raw)
+        return result
+    except (OSError, RuntimeError, ValueError) as exc:
+        raise HTTPException(400, "Expected distinct existing video files under /media") from exc
+
+
+def _reserve_episode_workspace(client_job_id: str) -> int | None:
+    global _episode_active_id, _episode_sentinel
+    with _episode_lock:
+        if _episode_active_id is not None:
+            return None
+        with scraper_routes._manager.start_lock, addrating_routes._manager.start_lock:
+            if (scraper_routes._manager.active_run_id is not None
+                    or addrating_routes._manager.active_run_id is not None):
+                return None
+            sentinel = -int(abs(monotonic() * 1_000_000_000)) - 1
+            scraper_routes._manager.active_run_id = sentinel
+            addrating_routes._manager.active_run_id = sentinel
+            _episode_active_id = client_job_id
+            _episode_sentinel = sentinel
+            return sentinel
+
+
+def _release_episode_workspace(client_job_id: str) -> None:
+    global _episode_active_id, _episode_sentinel
+    with _episode_lock:
+        if _episode_active_id != client_job_id:
+            return
+        with scraper_routes._manager.start_lock, addrating_routes._manager.start_lock:
+            sentinel = _episode_sentinel
+            if sentinel is not None:
+                if scraper_routes._manager.active_run_id == sentinel:
+                    scraper_routes._manager.active_run_id = None
+                if addrating_routes._manager.active_run_id == sentinel:
+                    addrating_routes._manager.active_run_id = None
+            _episode_active_id = None
+            _episode_sentinel = None
+
+
+def _load_episode_job(client_job_id: str) -> dict[str, Any] | None:
+    job = _episode_jobs.load(client_job_id)
+    if job is None:
+        return None
+    if job.get("running") and client_job_id not in _episode_threads:
+        _episode_jobs.mark_interrupted(job)
+    return job
+
+
+def _run_episode_job(client_job_id: str, job: dict[str, Any], sentinel: int,
+                     cancel: threading.Event) -> None:
+    from avior_dedup.episode_prefill import run_episode_prefill_job
+
+    def progress(event: dict[str, Any]) -> None:
+        if "current" in event:
+            job["current"] = event["current"]
+            with _episode_lock:
+                _episode_jobs.save(job)
+        elif "result" in event:
+            _episode_jobs.update_result(job, event["result"])
+
+    try:
+        run_episode_prefill_job(
+            job, progress=progress, cancel_requested=cancel.is_set,
+        )
+        if cancel.is_set():
+            job["cancelled"] = True
+        _episode_jobs.finish(job)
+    except Exception:  # noqa: BLE001 - never expose provider/process details
+        _episode_jobs.finish(job, "Episode prefill failed")
+    finally:
+        with _episode_lock:
+            _episode_threads.pop(client_job_id, None)
+            _episode_cancel.pop(client_job_id, None)
+        _release_episode_workspace(client_job_id)
+
+
+@episode_router.post("", status_code=202)
+async def start_episode_prefill(req: _EpisodePrefillRequest) -> dict[str, Any]:
+    payload = req.model_dump()
+    _validate_episode_paths(payload["paths"])
+    if any(key not in payload["paths"] for key in payload["hints"]):
+        raise HTTPException(400, "Hints must belong to requested paths")
+    normalized, digest = _episode_jobs.canonical_payload(payload)
+    existing = _load_episode_job(req.client_job_id)
+    if existing is not None:
+        if existing.get("payload_hash") != digest:
+            raise HTTPException(409, "Job identifier already used with another payload")
+        return _episode_jobs.public_status(existing)
+    sentinel = _reserve_episode_workspace(req.client_job_id)
+    if sentinel is None:
+        raise HTTPException(409, "A metadata job is already running")
+    try:
+        job = _episode_jobs.new_job(normalized, digest)
+        _episode_jobs.save(job)
+        cancel = threading.Event()
+        with _episode_lock:
+            _episode_cancel[req.client_job_id] = cancel
+            thread = threading.Thread(
+                target=_run_episode_job,
+                args=(req.client_job_id, job, sentinel, cancel),
+                name="episode-prefill-" + req.client_job_id[:8],
+                daemon=True,
+            )
+            _episode_threads[req.client_job_id] = thread
+        thread.start()
+    except Exception:
+        _release_episode_workspace(req.client_job_id)
+        raise HTTPException(500, "Cannot store episode prefill job") from None
+    return _episode_jobs.public_status(job)
+
+
+@episode_router.get("/{client_job_id}")
+async def get_episode_prefill(client_job_id: str) -> dict[str, Any]:
+    job = _load_episode_job(client_job_id)
+    if job is None:
+        raise HTTPException(404, "Episode prefill job not found")
+    return _episode_jobs.public_status(job)
+
+
+@episode_router.delete("/{client_job_id}", status_code=202)
+async def cancel_episode_prefill(client_job_id: str) -> dict[str, Any]:
+    job = _load_episode_job(client_job_id)
+    if job is None:
+        raise HTTPException(404, "Episode prefill job not found")
+    if job.get("running"):
+        job["cancel_requested"] = True
+        job["cancelled"] = True
+        _episode_jobs.save(job)
+        with _episode_lock:
+            event = _episode_cancel.get(client_job_id)
+            if event is not None:
+                event.set()
+    return _episode_jobs.public_status(job)

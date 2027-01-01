@@ -41,12 +41,95 @@ def jobs(tmp_path, monkeypatch):
     app = FastAPI()
     app.include_router(selection_routes.candidate_router)
     monkeypatch.setattr(selection_routes, '_sessions', {})
+    monkeypatch.setenv('AVIOR_DEDUP_JOB_DIR', str(tmp_path / 'episode-jobs'))
+    monkeypatch.setattr(selection_routes, '_episode_threads', {})
+    monkeypatch.setattr(selection_routes, '_episode_cancel', {})
+    monkeypatch.setattr(selection_routes, '_episode_active_id', None)
+    monkeypatch.setattr(selection_routes, '_episode_sentinel', None)
+    app.include_router(selection_routes.episode_router)
     for module in (selection_routes, scraper_routes, addrating_routes):
         app.include_router(module.router)
     with TestClient(app) as client:
         yield client, video
     for manager in managers:
         manager.executor.shutdown()
+
+
+def _wait_episode_job(client, client_job_id):
+    for _ in range(100):
+        response = client.get(
+            f'/api/selection/episode-prefill/jobs/{client_job_id}', headers=AUTH,
+        )
+        if response.status_code != 200 or not response.json()['running']:
+            return response
+        time.sleep(0.02)
+    raise AssertionError('episode prefill job did not finish')
+
+
+def test_episode_prefill_job_validation_idempotency_and_status(jobs, monkeypatch):
+    import avior_dedup.episode_prefill as worker
+
+    client, video = jobs
+    identifier = 'client-job-123456'
+    payload = {
+        'client_job_id': identifier, 'series_name': 'Show', 'timeout_seconds': 60,
+        'paths': [str(video)], 'hints': {str(video): {'season': 1, 'episode': 2}},
+    }
+    seen = []
+
+    def fake(payload, *, progress=None, cancel_requested=None):
+        seen.append(payload)
+        result = {
+            'path': payload['paths'][0], 'status': 'skipped', 'reason': 'no_title',
+            'ok': False, 'afterworks': [],
+        }
+        progress({'current': payload['paths'][0]})
+        progress({'result': result})
+        return [result]
+
+    monkeypatch.setattr(worker, 'run_episode_prefill_job', fake)
+    response = client.post('/api/selection/episode-prefill/jobs', headers=AUTH, json=payload)
+    assert response.status_code == 202
+    final = _wait_episode_job(client, identifier)
+    data = final.json()
+    assert (data['done'], data['ok'], data['skipped'], data['failed']) == (1, 0, 1, 0)
+    assert data['results'][0]['reason'] == 'no_title'
+    assert client.post('/api/selection/episode-prefill/jobs', headers=AUTH, json=payload).status_code == 202
+    changed = dict(payload, timeout_seconds=61)
+    assert client.post('/api/selection/episode-prefill/jobs', headers=AUTH, json=changed).status_code == 409
+    assert client.get('/api/selection/episode-prefill/jobs/missing-job-id', headers=AUTH).status_code == 404
+    assert client.delete(f'/api/selection/episode-prefill/jobs/{identifier}', headers=AUTH).status_code == 202
+    assert len(seen) == 1
+    for bad in (
+        dict(payload, timeout_seconds=14),
+        dict(payload, hints={'/other/file.mkv': {'season': 1, 'episode': 1}}),
+        dict(payload, paths=['/outside/Film.mkv']),
+        dict(payload, client_job_id=''),
+    ):
+        assert client.post('/api/selection/episode-prefill/jobs', headers=AUTH, json=bad).status_code in (400, 422)
+
+
+def test_episode_prefill_job_busy_and_cancel_semantics(jobs, monkeypatch):
+    import avior_dedup.episode_prefill as worker
+
+    client, video = jobs
+    payload = {
+        'client_job_id': 'busy-job-123456', 'series_name': 'Show', 'timeout_seconds': 60,
+        'paths': [str(video)], 'hints': {},
+    }
+    seen = []
+
+    def fake(payload, *, progress=None, cancel_requested=None):
+        seen.append(payload)
+        return []
+
+    monkeypatch.setattr(worker, 'run_episode_prefill_job', fake)
+    scraper_routes._manager.active_run_id = 99
+    try:
+        assert client.post('/api/selection/episode-prefill/jobs', headers=AUTH, json=payload).status_code == 409
+    finally:
+        scraper_routes._manager.active_run_id = None
+    assert not seen
 
 
 def test_preview_suggests_episode_and_falls_back_to_titles(preview, monkeypatch):

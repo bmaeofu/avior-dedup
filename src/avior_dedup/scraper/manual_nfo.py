@@ -1,5 +1,6 @@
 """Write and recover a confirmed identity without an automatic title search."""
 
+from io import BytesIO
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
@@ -18,6 +19,18 @@ from ..selection_files import SelectionError
 
 _IDENTITY = ('kind', 'tmdb_id', 'imdb_id', 'tmdb_series_id', 'imdb_series_id', 'season', 'episode')
 _EPISODE_FIELDS = ('tmdb_series_id', 'imdb_series_id', 'season', 'episode')
+
+
+class NfoPreserveError(SelectionError):
+    """An existing NFO cannot be extended without losing its content."""
+
+
+def _identity_from(choice: dict, detail: dict) -> dict:
+    identity = {key: choice.get(key) for key in _IDENTITY}
+    _validate(identity)
+    if any(detail.get(key) != value for key, value in identity.items()):
+        raise SelectionError('Die abgerufenen Anbieterdaten passen nicht zur Auswahl.')
+    return identity
 
 
 def _validate(identity: dict) -> None:
@@ -97,10 +110,7 @@ def apply_manual_ratings(ratings: ET.Element, *, tmdb_rating, tmdb_votes, imdb_r
 
 def write_manual_nfo(staged: Path, choice: dict, detail: dict, rating_cfg: RunConfig) -> None:
     """Write the staged NFO only; automatic rating/rescrape flags do not apply."""
-    identity = {key: choice.get(key) for key in _IDENTITY}
-    _validate(identity)
-    if any(detail.get(key) != value for key, value in identity.items()):
-        raise SelectionError('Die abgerufenen Anbieterdaten passen nicht zur Auswahl.')
+    identity = _identity_from(choice, detail)
     episode = identity['kind'] == 'episode'
     title = _title(detail.get('title'))
     show = _title(detail.get('series_title')) if episode else None
@@ -156,3 +166,190 @@ def write_manual_nfo(staged: Path, choice: dict, detail: dict, rating_cfg: RunCo
             or saved.findtext('avior_manual_match') != 'true'
             or len(saved.findall('uniqueid[@default="true"]')) != 1):
         raise SelectionError('Die geschriebene NFO passt nicht zur Auswahl.')
+
+
+def _parse_preserving_original(original: bytes) -> ET.Element:
+    parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True, insert_pis=True))
+    return ET.fromstring(original, parser=parser)
+
+
+def _original_prolog(original: bytes) -> list[bytes]:
+    text = original.decode('utf-8-sig')
+    tokens: list[str] = []
+    index = 0
+    while index < len(text):
+        while index < len(text) and text[index].isspace():
+            index += 1
+        if text.startswith('<?xml', index):
+            end = text.find('?>', index) + 2
+            if end < 2:
+                break
+            index = end
+        elif text.startswith('<!--', index):
+            end = text.find('-->', index) + 3
+            if end < 3:
+                break
+            tokens.append(text[index:end])
+            index = end
+        elif text.startswith('<?', index):
+            end = text.find('?>', index) + 2
+            if end < 2:
+                break
+            tokens.append(text[index:end])
+            index = end
+        elif text.startswith('<!DOCTYPE', index):
+            end = text.find('>', index) + 1
+            if end < 1:
+                break
+            tokens.append(text[index:end])
+            index = end
+        else:
+            break
+    return [token.encode('utf-8') for token in tokens]
+
+
+def _write_preserving_prolog(staged: Path, root: ET.Element, prolog: list[bytes]) -> None:
+    ET.indent(root)
+    buffer = BytesIO()
+    ET.ElementTree(root).write(buffer, encoding='utf-8', xml_declaration=True)
+    data = buffer.getvalue()
+    if prolog:
+        split = data.find(b'\n') + 1 if data.startswith(b'<?xml') else 0
+        data = data[:split] + b'\n'.join(prolog) + b'\n' + data[split:]
+    staged.write_bytes(data)
+
+
+def _preserve_canonical(element: ET.Element, *, skip_tags: set[str], drop_rating_names: set[str],
+                        root: bool = False):
+    tag = 'root' if root else element.tag
+    if not isinstance(tag, str):
+        return (tag, (element.text or '').strip())
+    attrs = tuple(sorted(element.attrib.items()))
+    text = (element.text or '').strip()
+    children = []
+    for child in element:
+        if child.tag in skip_tags:
+            continue
+        if (element.tag == 'ratings' and child.tag == 'rating'
+                and (child.get('name') or '').strip().casefold() in drop_rating_names):
+            continue
+        children.append(_preserve_canonical(child, skip_tags=skip_tags,
+                                            drop_rating_names=drop_rating_names))
+    return (tag, attrs, text, tuple(children))
+
+
+def _add_missing_rating(ratings: ET.Element, name: str, value, votes) -> None:
+    if any((node.get('name') or '').strip().casefold() == name.casefold()
+           for node in ratings.findall('rating')):
+        return
+    rating = ET.SubElement(ratings, 'rating', {'name': name, 'max': '10'})
+    ET.SubElement(rating, 'value').text = f'{float(value):.6f}'
+    if votes is not None:
+        ET.SubElement(rating, 'votes').text = str(int(votes))
+
+
+def merge_manual_nfo(staged: Path, original: bytes, choice: dict, detail: dict,
+                     rating_cfg: RunConfig) -> None:
+    """Extend an existing NFO without replacing its existing content.
+
+    Only the root tag, explicit episode identity and missing provider ratings
+    may change.  Any ambiguity or loss of existing XML raises
+    :class:`NfoPreserveError` and leaves no output behind.
+    """
+    identity = _identity_from(choice, detail)
+    if identity['kind'] != 'episode':
+        raise NfoPreserveError('Nur Episoden können automatisch ergänzt werden.')
+    try:
+        root = _parse_preserving_original(original)
+    except (ET.ParseError, ValueError) as exc:
+        raise NfoPreserveError('Bestehende NFO ist nicht lesbar oder nicht parsbar.') from exc
+    if root.tag not in ('movie', 'episodedetails'):
+        raise NfoPreserveError('Unerwartetes Wurzelelement in der NFO.')
+    ratings_before = root.find('ratings')
+    existing_rating_names = {
+        (node.get('name') or '').strip().casefold()
+        for node in (ratings_before.findall('rating') if ratings_before is not None else ())
+    }
+    created_ratings = ratings_before is None
+
+    uniqueids = root.findall('uniqueid')
+    seen_types: set[str] = set()
+    for node in uniqueids:
+        provider = (node.get('type') or '').strip()
+        if provider not in ('tmdb_episode', 'imdb'):
+            raise NfoPreserveError('Unerwartete Identität in der bestehenden NFO.')
+        if provider in seen_types:
+            raise NfoPreserveError('Doppelte Identität in der bestehenden NFO.')
+        seen_types.add(provider)
+        expected = identity['tmdb_id'] if provider == 'tmdb_episode' else identity['imdb_id']
+        if expected is None or (node.text or '').strip() != str(expected):
+            raise NfoPreserveError('Bestehende Identität passt nicht zur Zuordnung.')
+    for provider, expected in (('imdb', identity['imdb_id']), ('tmdb_episode', identity['tmdb_id'])):
+        if expected is None or provider in seen_types:
+            continue
+        node = ET.SubElement(root, 'uniqueid', {'type': provider})
+        node.text = str(expected)
+        if not any(n.get('default') == 'true' for n in root.findall('uniqueid')):
+            if provider == 'imdb' or identity['imdb_id'] is None:
+                node.set('default', 'true')
+
+    for key in _EPISODE_FIELDS:
+        nodes = root.findall(key)
+        if len(nodes) > 1:
+            raise NfoPreserveError('Mehrdeutige Folgenangaben in der bestehenden NFO.')
+        expected = identity[key]
+        if nodes:
+            if expected is None or (nodes[0].text or '').strip() != str(expected):
+                raise NfoPreserveError('Bestehende Folgenangabe passt nicht zur Zuordnung.')
+        elif expected is not None:
+            ET.SubElement(root, key).text = str(expected)
+
+    if root.tag == 'movie':
+        root.tag = 'episodedetails'
+
+    ratings = ratings_before
+    if ratings is None:
+        ratings = ET.SubElement(root, 'ratings')
+    added_rating_names: set[str] = set()
+    for name, value, votes in (
+        ('themoviedb', detail.get('vote_average') if identity['tmdb_id'] else None,
+         detail.get('vote_count') if identity['tmdb_id'] else None),
+        ('imdb', detail.get('imdb_rating') if identity['imdb_id'] else None,
+         detail.get('imdb_votes') if identity['imdb_id'] else None),
+    ):
+        if value is not None and name not in existing_rating_names:
+            _add_missing_rating(ratings, name, value, votes)
+            added_rating_names.add(name)
+    try:
+        prolog = _original_prolog(original)
+        _write_preserving_prolog(staged, root, prolog)
+        saved = ET.parse(staged).getroot()
+        saved_bytes = staged.read_bytes()
+        if any(token not in saved_bytes for token in prolog):
+            raise NfoPreserveError('Kommentare oder Verarbeitungsanweisungen gingen verloren.')
+    except (OSError, ET.ParseError, UnicodeError) as exc:
+        raise NfoPreserveError('Die ergänzte NFO konnte nicht geschrieben oder gelesen werden.') from exc
+    try:
+        saved_identity = manual_identity(saved)
+    except SelectionError as exc:
+        raise NfoPreserveError('Die ergänzte NFO hat keine gültige Identität.') from exc
+    if saved_identity != identity:
+        raise NfoPreserveError('Die ergänzte NFO passt nicht zur Auswahl.')
+    skip_tags = {'uniqueid', *_EPISODE_FIELDS}
+    before = _preserve_canonical(
+        _parse_preserving_original(original), skip_tags=skip_tags,
+        drop_rating_names=added_rating_names, root=True,
+    )
+    after = _preserve_canonical(saved, skip_tags=skip_tags, drop_rating_names=added_rating_names, root=True)
+    if created_ratings:
+        def drop_empty_ratings(canonical):
+            tag, attrs, text, children = canonical
+            if not isinstance(tag, str):
+                return canonical
+            return (tag, attrs, text, tuple(child for child in children
+                                            if not (isinstance(child[0], str) and child[0] == 'ratings'
+                                                    and not child[3])))
+        before = drop_empty_ratings(before)
+        after = drop_empty_ratings(after)
+    if before != after:
+        raise NfoPreserveError('Bestehende NFO-Inhalte konnten nicht erhalten werden.')

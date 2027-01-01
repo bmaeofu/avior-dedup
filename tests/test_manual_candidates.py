@@ -276,3 +276,25 @@ def test_unavailable_chat_preserves_list_and_422_stops(manual, video, monkeypatc
     assert [r['id'] for r in rows] == ['best', 'weak']
     assert all(r['fit'] is None and r['reason'] is None for r in rows)
     assert ctx['warnings'] == ['KI-Bewertung nicht verfügbar']
+
+
+def test_recording_context_without_nfo_has_distinct_fingerprint_state(manual, video):
+    with_nfo = manual.recording_context(video)['fingerprint']
+    nfo = video.with_suffix('.nfo')
+    saved = nfo.read_bytes()
+    nfo.unlink()
+    with pytest.raises(selected_recordings.SelectionError):
+        manual.recording_context(video)
+    missing = manual.recording_context(video, require_nfo=False)
+    assert missing['fingerprint'] != with_nfo
+    assert missing['source'] == 'none' and missing['recording_title'] == video.stem
+    nfo.write_bytes(saved)
+    assert manual.recording_context(video, require_nfo=False)['fingerprint'] == with_nfo
+
+
+def test_facade_exports_resolver_and_runtime(manual):
+    from avior_dedup.scraper import manual_providers as providers
+
+    assert manual.resolve_episode_match is providers.resolve_episode_match
+    assert manual.new_provider_runtime is providers.new_provider_runtime
+    assert {'resolve_episode_match', 'new_provider_runtime', 'fetch_choice'} <= set(manual.__all__)

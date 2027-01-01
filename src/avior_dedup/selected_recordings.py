@@ -27,6 +27,7 @@ from .scraper.file_processor import create_missing_nfo_from_mkv
 from .scraper.filters import load_movie_genres
 from .scraper.models import FileStatus
 from .selection_files import SelectionError, _regular
+from .nfo_lock import recording_lock
 
 MEDIA_ROOT = Path('/media')
 # Same recording metadata probes as movie_metadata.metadata.extract_txt_metadata.
@@ -81,8 +82,14 @@ def _validate(video: Path) -> None:
 
 
 def _publish(video: Path, staged: Path, original: bytes, updated: bytes,
-             status: RatingStatus, scraped: bool, write_plot: bool, *, manual: bool = False) -> None:
+             status: RatingStatus, scraped: bool, write_plot: bool, *,
+             manual: bool = False, locked: bool = False) -> None:
     """Commit the NFO last. Undo sidecar changes if publication fails."""
+    if not locked:
+        with recording_lock(video):
+            _publish(video, staged, original, updated, status, scraped, write_plot,
+                     manual=manual, locked=True)
+        return
     _validate(video)
     nfo = video.with_suffix('.nfo')
     if not _regular(nfo) or nfo.read_bytes() != original:
@@ -130,11 +137,13 @@ def _manual(video: Path, staged: Path, original: bytes, choice: dict, rating: Ru
     detail = fetch_choice(choice)
     if not in_range(ctx, choice['kind'], detail['year']):
         raise SelectionError('Release year outside the recording’s four-year tolerance')
-    write_manual_nfo(staged, choice, detail, rating)
-    updated = staged.read_bytes()
-    checked_context()
-    _publish(video, staged, original, updated, RatingStatus.PROCESSED,
-             scraped=True, write_plot=False, manual=True)
+    with recording_lock(video):
+        checked_context()
+        write_manual_nfo(staged, choice, detail, rating)
+        updated = staged.read_bytes()
+        checked_context()
+        _publish(video, staged, original, updated, RatingStatus.PROCESSED,
+                 scraped=True, write_plot=False, manual=True, locked=True)
     return updated
 
 

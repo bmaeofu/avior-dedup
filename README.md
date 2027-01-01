@@ -175,6 +175,47 @@ preview. The worker rechecks the IDs, writes available ratings and clears
 the failure marker on success. Later Add Rating runs keep the chosen IDs.
 Use an explicit rescrape to search automatically again.
 
+#### Automatic episode prefill
+
+Mediamanagement submits an ordered series path list to the authenticated
+`POST /api/selection/episode-prefill/jobs` endpoint:
+
+```json
+{
+  "client_job_id": "uuid-from-mediamanagement",
+  "series_name": "Series title",
+  "timeout_seconds": 60,
+  "paths": ["/media/tv/Show/Episode.mkv"],
+  "hints": {"<path>": {"season": 1, "episode": 2}}
+}
+```
+
+`client_job_id` is durable and idempotent: the same id and payload returns
+the current status; a different payload returns `409`. The workspace is
+exclusive with scraper, add-rating and manual jobs; a busy workspace returns
+`409`. Poll `GET /api/selection/episode-prefill/jobs/{client_job_id}` for
+`running`, `cancelled`, `total`, `done`, `ok`, `skipped`, `failed`, `current`,
+`error`, `results` and `pending_afterworks`. `DELETE` requests a durable
+cancel; the current episode finishes before the job stops.
+
+The worker searches the exact series identity and only the season supplied by
+the hint. It never scans all seasons, never asks the LLM or plot similarity,
+and writes only when exactly one exact episode identity is confirmed from all
+configured providers. For an existing NFO it preserves the existing XML,
+identity fields and ratings, adding only missing identity and provider
+ratings; missing NFOs are created. Unparseable or conflicting NFOs are skipped
+with `nfo_not_preservable`. A per-episode `timeout_seconds` (15–600) bounds
+provider calls, retries, waits, NFO preparation and lock wait up to the commit;
+a timeout before the commit skips the write with `failed` / `search_timeout`.
+The NFO commit is atomic; marker removal and index refresh are reported as
+separate afterworks.
+
+NFO writers in Avior-Dedup and Avior-Mediamanagement coordinate through
+cooperative lock files in `/media/tv/.avior-nfo-locks` (override with
+`AVIOR_NFO_LOCK_DIR` for tests), keyed by the SHA-256 of the canonical video
+path. The lock directory must be writable and shared; if it is unavailable or
+the lock cannot be acquired, no NFO is written.
+
 ### Add Rating
 
 The Add Rating module updates `.nfo` files in a recording library: it verifies

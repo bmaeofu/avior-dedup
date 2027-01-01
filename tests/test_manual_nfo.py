@@ -178,6 +178,81 @@ def test_manual_refresh_preserves_zero_and_unknown_counts_without_comparing(tmp_
     assert root.find('ratings_status') is None
 
 
+def test_merge_episode_keeps_existing_content_and_adds_only_missing_identity(tmp_path):
+    from avior_dedup.scraper.manual_nfo import merge_manual_nfo
+
+    choice = _choice('episode')
+    original = (
+        b'<?xml version="1.0" encoding="UTF-8"?>'
+        b'\n<!-- keep me -->'
+        b'<movie custom="yes"><title>Alt</title><plot>Bestehend</plot>'
+        b'<nfostatus>Check nfo file</nfostatus>'
+        b'<ratings><rating name="imdb" max="10"><value>9.000000</value>'
+        b'<votes>12</votes></rating><rating name="other" foo="bar">x</rating></ratings>'
+        b'<extra><nested a="1">Text</nested></extra></movie>'
+    )
+    staged = tmp_path / 'episode.nfo'
+    merge_manual_nfo(staged, original, choice, _detail(choice), RunConfig())
+    root = ET.parse(staged).getroot()
+    assert root.tag == 'episodedetails'
+    assert root.get('custom') == 'yes'
+    assert root.findtext('title') == 'Alt'
+    assert root.findtext('plot') == 'Bestehend'
+    assert root.findtext('nfostatus') == 'Check nfo file'
+    assert root.findtext('extra/nested') == 'Text'
+    assert root.find('extra/nested').get('a') == '1'
+    assert root.findtext('season') == '0' and root.findtext('episode') == '3'
+    assert root.findtext('tmdb_series_id') == '456'
+    assert root.findtext('imdb_series_id') == 'tt7654321'
+    assert {u.get('type'): u.text for u in root.findall('uniqueid')} == {
+        'tmdb_episode': '123', 'imdb': 'tt1234567',
+    }
+    ratings = {r.get('name'): r for r in root.findall('ratings/rating')}
+    assert ratings['imdb'].findtext('value') == '9.000000'
+    assert ratings['imdb'].findtext('votes') == '12'
+    assert ratings['other'].get('foo') == 'bar'
+    assert ratings['themoviedb'].findtext('value') == '0.000000'
+    assert root.findtext('ratings/rating[@name="imdb"]/value') == '9.000000'
+    assert b'<!-- keep me -->' in staged.read_bytes()
+
+
+@pytest.mark.parametrize('original', [
+    b'<movie><uniqueid type="imdb">tt9999999</uniqueid></movie>',
+    b'<movie><uniqueid type="tmdb">99</uniqueid></movie>',
+    b'<movie><uniqueid type="imdb">tt1234567</uniqueid><uniqueid type="imdb">tt1234567</uniqueid></movie>',
+    b'<movie><season>1</season><season>2</season></movie>',
+    b'<movie><ratings><rating name="imdb">1</rating>',
+    b'<other><title>Alt</title></other>',
+])
+def test_merge_rejects_conflicting_or_unreadable_nfo(tmp_path, original):
+    from avior_dedup.scraper.manual_nfo import NfoPreserveError, merge_manual_nfo
+
+    choice = _choice('episode')
+    staged = tmp_path / 'episode.nfo'
+    with pytest.raises(NfoPreserveError):
+        merge_manual_nfo(staged, original, choice, _detail(choice), RunConfig())
+    assert not staged.exists()
+
+
+def test_merge_leaves_valid_episode_identity_assignment_intact(tmp_path):
+    from avior_dedup.scraper.manual_nfo import merge_manual_nfo
+
+    choice = _choice('episode')
+    original = (
+        b'<episodedetails><title>Alt</title>'
+        b'<uniqueid type="tmdb_episode">123</uniqueid>'
+        b'<uniqueid type="imdb">tt1234567</uniqueid>'
+        b'<tmdb_series_id>456</tmdb_series_id><imdb_series_id>tt7654321</imdb_series_id>'
+        b'<season>0</season><episode>3</episode></episodedetails>'
+    )
+    staged = tmp_path / 'episode.nfo'
+    merge_manual_nfo(staged, original, choice, _detail(choice), RunConfig())
+    root = ET.parse(staged).getroot()
+    assert root.findtext('title') == 'Alt'
+    assert root.findtext('nfostatus') is None
+    assert root.find('ratings/rating[@name="imdb"]') is not None
+
+
 def test_missing_optional_ratings_do_not_trigger_plot_review(tmp_path, monkeypatch):
     path = tmp_path / 'movie.nfo'
     choice = _choice(imdb_id=None)

@@ -18,10 +18,14 @@ from movie_metadata.text_utils import extract_description, read_text
 
 from ..selected_recordings import _validate
 from ..selection_files import SelectionError, _regular
-from .manual_providers import episode_candidates, fetch_choice, search_candidates, suggest_episode
+from .manual_providers import (
+    episode_candidates, fetch_choice, new_provider_runtime, resolve_episode_match,
+    search_candidates, suggest_episode,
+)
 
 __all__ = ['recording_context', 'search_candidates', 'episode_candidates', 'suggest_episode',
-           'rank_candidates', 'assess_candidates', 'fetch_choice']
+           'rank_candidates', 'assess_candidates', 'fetch_choice',
+           'resolve_episode_match', 'new_provider_runtime']
 
 _AIRTIME = re.compile(r'\d{1,2}:\d{2}\.\.\d{1,2}:\d{2}')
 _TECHNICAL = re.compile(
@@ -83,15 +87,19 @@ def _comparison_base(video: Path, source: str, sidecar: bytes | None):
         yield base
 
 
-def recording_context(video: Path) -> dict:
+def recording_context(video: Path, *, require_nfo: bool = True) -> dict:
     """Snapshot exactly the metadata used for this recording, never the video contents."""
     try:
         _validate(video)
         stat = video.stat()
         nfo = video.with_suffix('.nfo')
-        if not _regular(nfo):
+        if _regular(nfo):
+            nfo_state = hashlib.sha256(nfo.read_bytes()).hexdigest()
+        elif require_nfo:
             raise SelectionError('no .nfo beside the recording')
-        identity = [str(video), stat.st_size, stat.st_mtime_ns, hashlib.sha256(nfo.read_bytes()).hexdigest()]
+        else:
+            nfo_state = None
+        identity = [str(video), stat.st_size, stat.st_mtime_ns, nfo_state]
         source, sidecar, meta = 'none', None, {}
         for suffix in ('.txt', '.log'):
             path = video.with_suffix(suffix)

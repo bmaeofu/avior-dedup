@@ -45,6 +45,7 @@ def api(monkeypatch):
         return SimpleNamespace(status_code=data if isinstance(data, int) else 200, json=lambda: data)
 
     monkeypatch.setattr(requests, 'get', get)
+    monkeypatch.setattr(providers.time, 'sleep', lambda seconds: None)
     ctx = dict(video=Path('Echo.mkv'), meta={'title': 'Echo'}, source_year=2020,
                warnings=[], stage=lambda _: None, cancelled=lambda: False)
     return ctx, responses, calls
@@ -210,7 +211,7 @@ def test_provider_quota_does_not_stop_other_source_or_leak_details(api, error):
     data['movie/12'] = dict(id=12, title='Echo', imdb_id='tt3')
     assert providers.search_candidates(ctx, 1)[0]['title'] == 'Echo'
     assert ctx['warnings'] and 'private-' not in str(ctx['warnings'])
-    assert len([c for c in calls if c[0] == 'omdb']) == 1
+    assert len([c for c in calls if c[0] == 'omdb']) == (3 if error == 429 else 1)
 
 
 def test_variants_only_if_no_base_hit_and_case_insensitive_dedup(api, monkeypatch):
@@ -269,7 +270,7 @@ def test_repeated_unavailable_detail_is_requested_only_once_and_failure_is_sanit
     data['tmdb', 'movie', 'Echo', 1] = {'results': [{'id': 42}, {'id': 42}]}
     data['movie/42'] = requests.Timeout('https://api.themoviedb.org/?api_key=private-tmdb')
     assert providers.search_candidates(ctx, 1) == []
-    assert calls.count('movie/42') == 1
+    assert calls.count('movie/42') == 3
     assert ctx['warnings'] and 'private-' not in str(ctx['warnings']) and 'https:' not in str(ctx['warnings'])
 
 
@@ -285,3 +286,348 @@ def test_cancel_stops_requests_between_providers(api):
     ctx['cancelled'] = lambda: bool(calls)
     providers.search_candidates(ctx, 1)
     assert len(calls) == 1
+
+
+def test_runtime_retry_backoff_retry_after_and_error_cache(monkeypatch):
+    monkeypatch.setattr(config, 'TMDB_API_KEY', 'secret-tmdb')
+    monkeypatch.setattr(config, 'OMDB_API_KEY', 'secret-omdb')
+    runtime = providers.new_provider_runtime()
+    assert isinstance(runtime, dict) and runtime['deadline'] is None
+    assert runtime['configured'] == {'TMDb', 'OMDb'} and runtime['blocked'] == set()
+    sleeps, calls = [], []
+    responses = [
+        SimpleNamespace(status_code=500, headers={'Retry-After': '20'}),
+        SimpleNamespace(status_code=503, headers={}),
+        SimpleNamespace(status_code=200, headers={},
+                        json=lambda: {'results': [], 'total_pages': 0, 'total_results': 0, 'page': 1}),
+    ]
+
+    def get(url, *, params, timeout, allow_redirects):
+        calls.append((params.get('api_key') or params.get('apikey'), timeout))
+        item = responses.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+    monkeypatch.setattr(requests, 'get', get)
+    monkeypatch.setattr(providers.time, 'sleep', lambda seconds: sleeps.append(seconds))
+    ctx = {'warnings': [], 'provider_runtime': runtime}
+    assert providers._Step(ctx).get('TMDb', 'search/tv', query='Show', page=1)['results'] == []
+    assert len(calls) == 3 and sleeps == [10, 2]
+    assert len(runtime['cache']) == 1
+    assert 'secret-' not in str(runtime['cache'])
+    assert providers._Step(ctx).get('TMDb', 'search/tv', query='Show', page=1)['results'] == []
+    assert len(calls) == 3
+
+    # Timeouts are retried, then the provider is blocked for the job; nothing failed is cached.
+    responses[:] = [requests.Timeout('https://private') for _ in range(3)]
+    sleeps.clear()
+    assert providers._Step(ctx).get('OMDb', i='tt1', plot='full') is None
+    assert len(calls) == 6 and sleeps == [1, 2]
+    assert 'OMDb' in runtime['blocked'] and len(runtime['cache']) == 1
+    assert providers._Step(ctx).get('OMDb', i='tt2', plot='full') is None
+    assert len(calls) == 6
+    assert 'private' not in str(ctx['warnings']) and 'https:' not in str(ctx['warnings'])
+
+
+def test_deadline_limits_waits_and_skips_expired_access(monkeypatch):
+    monkeypatch.setattr(config, 'TMDB_API_KEY', 'secret-tmdb')
+    monkeypatch.setattr(config, 'OMDB_API_KEY', '')
+    runtime = providers.new_provider_runtime()
+    runtime['deadline'] = 1.5
+    clock, sleeps, calls = [0.0], [], []
+
+    def get(url, *, params, timeout, allow_redirects):
+        calls.append(timeout)
+        return SimpleNamespace(status_code=500, headers={})
+
+    def sleep(seconds):
+        sleeps.append(seconds)
+        clock[0] += seconds
+
+    monkeypatch.setattr(requests, 'get', get)
+    monkeypatch.setattr(providers.time, 'monotonic', lambda: clock[0])
+    monkeypatch.setattr(providers.time, 'sleep', sleep)
+    ctx = {'warnings': [], 'provider_runtime': runtime}
+    assert providers._Step(ctx).get('TMDb', 'search/tv', query='Show', page=1) is None
+    assert len(calls) == 2 and sleeps == [1.0] and calls[0] == 1.5
+    assert any('Zeitlimit' in warning for warning in ctx['warnings'])
+    runtime['deadline'] = clock[0]
+    assert providers._Step(ctx).get('TMDb', 'search/tv', query='Other', page=1) is None
+    assert len(calls) == 2
+
+
+def test_response_cache_is_lru_and_key_excludes_secrets(monkeypatch):
+    monkeypatch.setattr(config, 'TMDB_API_KEY', 'secret-tmdb')
+    monkeypatch.setattr(config, 'OMDB_API_KEY', '')
+    runtime = providers.new_provider_runtime()
+    ctx = {'warnings': [], 'provider_runtime': runtime}
+    seen = []
+
+    def get(url, *, params, timeout, allow_redirects):
+        seen.append(params['query'])
+        number = len(seen)
+        return SimpleNamespace(status_code=200, headers={}, json=lambda: {
+            'page': 1, 'total_pages': 0, 'total_results': 0, 'results': [],
+            'marker': number,
+        })
+
+    monkeypatch.setattr(requests, 'get', get)
+    for index in range(513):
+        assert providers._Step(ctx).get('TMDb', 'search/tv', query=f'q{index}', page=1)['marker'] == index + 1
+    assert len(runtime['cache']) == 512
+    assert 'secret-tmdb' not in str(runtime['cache']) and 'TMDB_API_KEY' not in str(runtime['cache'])
+    assert providers._Step(ctx).get('TMDb', 'search/tv', query='q0', page=1)['marker'] == 514
+    assert len(seen) == 514 and len(runtime['cache']) == 512
+    assert providers._Step(ctx).get('TMDb', 'search/tv', query='q512', page=1)['marker'] == 513
+    assert len(seen) == 514
+
+
+def test_fetch_choice_reuses_supplied_runtime_cache(api):
+    ctx, data, calls = api
+    data['movie/12'] = dict(id=12, title='Echo', imdb_id='tt3')
+    data['tt3'] = omdb(3)
+    choice = dict(kind='movie', tmdb_id=12, imdb_id='tt3')
+    assert providers.fetch_choice(choice, ctx=ctx)['tmdb_id'] == 12
+    assert providers.fetch_choice(choice, ctx=ctx)['tmdb_id'] == 12
+    assert calls.count('movie/12') == 1 and calls.count('tt3') == 1
+
+
+def _tmdb_show(data, *, episode_name='Pilot', air_date='2020-06-05', external_imdb=None,
+               episode_external=None, episodes=None):
+    data['tmdb', 'tv', 'Show', 1] = {
+        'page': 1, 'total_pages': 1, 'total_results': 1,
+        'results': [{'id': 12, 'name': 'Show', 'original_name': 'Show'}],
+    }
+    detail = {
+        'id': 12, 'name': 'Show', 'original_name': 'Show', 'first_air_date': '1990-01-01',
+        'seasons': [{'season_number': 1}],
+    }
+    if external_imdb:
+        detail['external_ids'] = {'imdb_id': external_imdb}
+    data['tv/12'] = detail
+    items = episodes if episodes is not None else [{
+        'id': 33, 'episode_number': 3, 'name': episode_name, 'air_date': air_date,
+    }]
+    data['tv/12/season/1'] = {'season_number': 1, 'episodes': items}
+    if episodes is None:
+        episode = {
+            'id': 33, 'name': episode_name, 'air_date': air_date,
+            'season_number': 1, 'episode_number': 3,
+        }
+        if episode_external:
+            episode['external_ids'] = {'imdb_id': episode_external}
+        data['tv/12/season/1/episode/3'] = episode
+
+
+def _omdb_show(data, *, episode=3, episode_title='Pilot', episode_imdb='tt9', released='5 Jun 2020'):
+    data['omdb', 'series', 'Show', 1] = {
+        'Search': [{'Title': 'Show', 'imdbID': 'tt1', 'Type': 'series', 'Year': '1990–'}],
+        'totalResults': '1',
+    }
+    data['tt1'] = {
+        'Response': 'True', 'Title': 'Show', 'imdbID': 'tt1', 'Type': 'series',
+        'totalSeasons': '1', 'Plot': 'Serie',
+    }
+    data[('tt1', 1)] = {
+        'Season': '1', 'Episodes': [{
+            'Episode': str(episode), 'Title': episode_title,
+            'Released': released, 'imdbID': episode_imdb,
+        }],
+    }
+    data[episode_imdb] = {
+        'Response': 'True', 'Title': episode_title, 'imdbID': episode_imdb, 'Type': 'episode',
+        'SeriesID': 'tt1', 'Season': '1', 'Episode': str(episode),
+        'Released': released, 'imdbRating': '8.1', 'imdbVotes': '1,000',
+    }
+
+
+def _resolver_ctx(ctx):
+    ctx['video'] = Path('Show - Pilot.mkv')
+    ctx['meta'] = {'title': 'Show', 'series': 'Show'}
+    return ctx
+
+
+def test_resolver_unique_episode_with_both_providers_and_final_validation(api):
+    ctx, data, calls = api
+    _resolver_ctx(ctx)
+    _tmdb_show(data, external_imdb='tt1', episode_external='tt9')
+    _omdb_show(data)
+    result = providers.resolve_episode_match(ctx, series_name='Show', season=1, episode_hint=3)
+    assert result['status'] == 'unique' and result['reason'] is None
+    assert result['checked'] == ['TMDb', 'OMDb'] and result['not_checked'] == []
+    assert result['series']['tmdb_id'] == 12 and result['series']['imdb_id'] == 'tt1'
+    assert result['choice'] == {
+        'kind': 'episode', 'tmdb_id': 33, 'imdb_id': 'tt9',
+        'tmdb_series_id': 12, 'imdb_series_id': 'tt1',
+        'season': 1, 'episode': 3, 'score': None,
+    }
+    assert result['matches'][0]['source'] == 'TMDb'
+    assert result['matches'][0]['sources'] == ['TMDb', 'OMDb']
+    assert (result['matches'][0]['season'], result['matches'][0]['episode']) == (1, 3)
+    assert result['matches'][0]['exact'] is True
+    assert result['detail']['year'] == 2020 and result['detail']['imdb_rating'] == 8.1
+    assert not any(isinstance(call, str) and ('/season/0' in call or '/season/2' in call)
+                   for call in calls)
+    before = list(calls)
+    again = providers.resolve_episode_match(ctx, series_name='Show', season=1, episode_hint=3)
+    assert again['status'] == 'unique' and calls == before
+
+
+def test_resolver_unconfigured_provider_is_not_checked(api, monkeypatch):
+    ctx, data, calls = api
+    monkeypatch.setattr(providers.config, 'OMDB_API_KEY', '')
+    _resolver_ctx(ctx)
+    _tmdb_show(data, external_imdb='tt1', episode_external='tt9')
+    result = providers.resolve_episode_match(ctx, series_name='Show', season=1)
+    assert result['status'] == 'unique'
+    assert result['checked'] == ['TMDb'] and result['not_checked'] == ['OMDb']
+    assert not any(isinstance(call, tuple) and call[0] == 'omdb' for call in calls)
+    assert not result['warnings']
+
+
+def test_resolver_omdb_only_episode(api, monkeypatch):
+    ctx, data, calls = api
+    monkeypatch.setattr(providers.config, 'TMDB_API_KEY', '')
+    _resolver_ctx(ctx)
+    _omdb_show(data)
+    result = providers.resolve_episode_match(ctx, series_name='Show', season=1)
+    assert result['status'] == 'unique'
+    assert result['checked'] == ['OMDb'] and result['not_checked'] == ['TMDb']
+    assert result['choice']['tmdb_id'] is None and result['choice']['tmdb_series_id'] is None
+    assert result['choice']['imdb_id'] == 'tt9' and result['choice']['imdb_series_id'] == 'tt1'
+    assert result['detail']['year'] == 2020 and result['detail']['imdb_rating'] == 8.1
+    assert not any(isinstance(call, tuple) and call[0] == 'tmdb' for call in calls)
+
+
+def test_resolver_multiple_series_and_unproven_merge_are_ambiguous_series(api, monkeypatch):
+    ctx, data, calls = api
+    monkeypatch.setattr(providers.config, 'OMDB_API_KEY', '')
+    _resolver_ctx(ctx)
+    data['tmdb', 'tv', 'Show', 1] = {
+        'page': 1, 'total_pages': 1, 'total_results': 2,
+        'results': [{'id': 12, 'name': 'Show'}, {'id': 13, 'name': 'Show'}],
+    }
+    for tid in (12, 13):
+        data[f'tv/{tid}'] = {
+            'id': tid, 'name': 'Show', 'first_air_date': '1990-01-01',
+            'seasons': [{'season_number': 1}],
+        }
+    result = providers.resolve_episode_match(ctx, series_name='Show', season=1)
+    assert result['status'] == 'ambiguous' and result['reason'] == 'ambiguous_series'
+    assert result['matches'] == [] and len(result['series_matches']) == 2
+    assert not any(isinstance(call, str) and '/season/' in call for call in calls)
+
+
+def test_resolver_cross_provider_identities_need_shared_id(api):
+    ctx, data, calls = api
+    _resolver_ctx(ctx)
+    _tmdb_show(data, external_imdb=None)
+    _omdb_show(data)
+    result = providers.resolve_episode_match(ctx, series_name='Show', season=1)
+    assert result['status'] == 'ambiguous' and result['reason'] == 'ambiguous_series'
+    assert not any(isinstance(call, str) and '/season/' in call for call in calls)
+
+
+def test_resolver_requires_configured_provider_match_and_no_network_error_for_missing_season(api):
+    ctx, data, calls = api
+    _resolver_ctx(ctx)
+    _tmdb_show(data, external_imdb='tt1', episode_external='tt9')
+    _omdb_show(data, episode_title='Andere')
+    data['omdb', 'series', 'Show', 1] = {'Response': 'False', 'Error': 'Movie not found!'}
+    result = providers.resolve_episode_match(ctx, series_name='Show', season=1)
+    assert result['status'] == 'unavailable' and result['reason'] == 'provider_unavailable'
+    # OMDb was still asked for the one requested season after the TMDb hit.
+    assert ('tt1', 1) in calls
+    assert not any(isinstance(call, str) and call.endswith('/season/2') for call in calls)
+
+
+def test_resolver_missing_season_confirmed_is_no_episode_not_unavailable(api, monkeypatch):
+    ctx, data, calls = api
+    monkeypatch.setattr(providers.config, 'OMDB_API_KEY', '')
+    _resolver_ctx(ctx)
+    _tmdb_show(data, external_imdb='tt1', episode_external='tt9')
+    data['tv/12/season/1'] = {'season_number': 1, 'episodes': []}
+    result = providers.resolve_episode_match(ctx, series_name='Show', season=1)
+    assert result['status'] == 'none' and result['reason'] == 'no_episode'
+    assert result['choice'] is None
+
+
+def test_resolver_provider_conflict_between_episode_numbers(api):
+    ctx, data, calls = api
+    _resolver_ctx(ctx)
+    _tmdb_show(data, external_imdb='tt1', episode_external=None)
+    _omdb_show(data, episode=4)
+    result = providers.resolve_episode_match(ctx, series_name='Show', season=1)
+    assert result['status'] == 'ambiguous' and result['reason'] == 'provider_conflict'
+
+
+def test_resolver_multiple_matching_episodes_are_ambiguous_episode_without_detail_calls(api, monkeypatch):
+    ctx, data, calls = api
+    monkeypatch.setattr(providers.config, 'OMDB_API_KEY', '')
+    _resolver_ctx(ctx)
+    _tmdb_show(data, external_imdb='tt1', episodes=[
+        {'id': 33, 'episode_number': 3, 'name': 'Pilot', 'air_date': '2020-06-05'},
+        {'id': 34, 'episode_number': 4, 'name': 'Pilot', 'air_date': '2020-06-06'},
+    ])
+    result = providers.resolve_episode_match(ctx, series_name='Show', season=1)
+    assert result['status'] == 'ambiguous' and result['reason'] == 'ambiguous_episode'
+    assert len([m for m in result['matches'] if m['exact']]) == 2
+    assert not any(isinstance(call, str) and call.endswith('/episode/3') for call in calls)
+
+
+def test_resolver_partial_title_is_never_accepted_for_automation(api, monkeypatch):
+    ctx, data, calls = api
+    monkeypatch.setattr(providers.config, 'OMDB_API_KEY', '')
+    _resolver_ctx(ctx)
+    ctx['recording_info'] = 'Pilot Returns'
+    _tmdb_show(data, episode_name='The Pilot Returns', external_imdb='tt1')
+    result = providers.resolve_episode_match(ctx, series_name='Show', season=1)
+    assert result['status'] == 'none' and result['reason'] == 'no_episode'
+    assert result['choice'] is None
+    assert result['matches'] and all(m['exact'] is False for m in result['matches'])
+    assert not any(isinstance(call, str) and call.endswith('/episode/3') for call in calls)
+
+
+def test_resolver_episode_year_out_of_range_and_conflicting_hint(api, monkeypatch):
+    ctx, data, _ = api
+    monkeypatch.setattr(providers.config, 'OMDB_API_KEY', '')
+    _resolver_ctx(ctx)
+    _tmdb_show(data, air_date='2010-01-01', external_imdb='tt1')
+    out_of_range = providers.resolve_episode_match(ctx, series_name='Show', season=1)
+    assert out_of_range['status'] == 'none' and out_of_range['reason'] == 'no_episode'
+    assert out_of_range['choice'] is None
+    conflict = providers.resolve_episode_match(ctx, series_name='Show', season=1, episode_hint=9)
+    assert conflict['status'] == 'ambiguous' and conflict['reason'] == 'provider_conflict'
+
+
+def test_resolver_none_unknown_and_invalid_inputs(api, monkeypatch):
+    ctx, data, calls = api
+    _resolver_ctx(ctx)
+    monkeypatch.setattr(providers.config, 'OMDB_API_KEY', '')
+    assert providers.resolve_episode_match(ctx, series_name='', season=1)['reason'] == 'no_title'
+    assert providers.resolve_episode_match(ctx, series_name='Show', season=None)['reason'] == 'season_unknown'
+    no_series = providers.resolve_episode_match(ctx, series_name='Show', season=1)
+    assert (no_series['status'], no_series['reason']) == ('none', 'no_series')
+    with pytest.raises(SelectionError):
+        providers.resolve_episode_match(ctx, series_name='Show', season=-1)
+    with pytest.raises(SelectionError):
+        providers.resolve_episode_match(ctx, series_name='Show', season=1, episode_hint=0)
+
+
+def test_resolver_deadline_and_provider_timeout_are_safe(api, monkeypatch):
+    ctx, data, calls = api
+    _resolver_ctx(ctx)
+    runtime = providers.new_provider_runtime()
+    runtime['deadline'] = -1
+    ctx['provider_runtime'] = runtime
+    timeout = providers.resolve_episode_match(ctx, series_name='Show', season=1)
+    assert (timeout['status'], timeout['reason']) == ('unavailable', 'search_timeout')
+    assert not calls
+    ctx.pop('provider_runtime')
+    data['tmdb', 'tv', 'Show', 1] = requests.Timeout('https://private')
+    failed = providers.resolve_episode_match(ctx, series_name='Show', season=1)
+    assert (failed['status'], failed['reason']) == ('unavailable', 'provider_unavailable')
+    assert calls.count(('tmdb', 'tv', 'Show', 1)) == 3
+    assert len(calls) == 6
+    assert 'private' not in str(failed['warnings']) and 'https:' not in str(failed['warnings'])

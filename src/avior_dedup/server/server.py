@@ -88,6 +88,7 @@ app.include_router(scraper_router)
 app.include_router(movetranscoded_router)
 app.include_router(selection_routes.router)
 app.include_router(selection_routes.candidate_router)
+app.include_router(selection_routes.episode_router)
 app.include_router(selection_settings.router)
 
 
