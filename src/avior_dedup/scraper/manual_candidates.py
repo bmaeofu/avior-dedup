@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 from collections import Counter
 from contextlib import contextmanager
@@ -142,20 +143,39 @@ def rank_candidates(ctx: dict, rows: list[dict]) -> None:
         return
     ctx['stage']('score')
     cfg = RunConfig(use_plot_similarity=False, write_plot_comparison_data=False, print_score=False)
+    plot_cfg = RunConfig(
+        use_plot_similarity=True, write_plot_comparison_data=False, print_score=False,
+        max_days_plot=None, low_score_threshold=1000, llm_candidate_min_score=0,
+    )
     with _comparison_base(ctx['video'], ctx['source'], ctx['sidecar']) as base:
         for row in rows:
             if ctx['cancelled']():
                 return
-            if row.get('score') is not None:
-                continue
-            root = nfo_xml.build_nfo_root_from_tmdb_detail(row['detail'])
-            if row['kind'] == 'series':
-                root.find('year').text = ''
-            score, _, _, status, _ = llm.compare_nfo_with_external(root, base, StringIO(), StringIO(), cfg=cfg)
-            if status == 'error':
-                _warn(ctx, 'Bibliotheks-Score nicht verfügbar')
-                score = None
-            row['score'] = score
+            if row.get('score') is None or not row.get('_plot_checked'):
+                root = nfo_xml.build_nfo_root_from_tmdb_detail(row['detail'])
+                if row['kind'] == 'series':
+                    root.find('year').text = ''
+                if row.get('score') is None:
+                    score, _, _, status, _ = llm.compare_nfo_with_external(
+                        root, base, StringIO(), StringIO(), cfg=cfg,
+                    )
+                    if status == 'error':
+                        _warn(ctx, 'Bibliotheks-Score nicht verfügbar')
+                        score = None
+                    row['score'] = score
+                if not row.get('_plot_checked'):
+                    row['_plot_checked'] = True
+                    try:
+                        _, similarity, _, _, _ = llm.compare_nfo_with_external(
+                            root, base, StringIO(), StringIO(), cfg=plot_cfg,
+                        )
+                        if not isinstance(similarity, (int, float)) or not math.isfinite(similarity):
+                            similarity = None
+                    except Exception:
+                        similarity = None
+                    row['plot_sim_score'] = similarity
+                    if similarity is None and row['score'] is not None:
+                        _warn(ctx, 'Plot-Ähnlichkeit nicht verfügbar')
     rows.sort(key=_order)
 
 

@@ -310,6 +310,7 @@ def test_preview_navigation_and_stale_recording(preview):
     status = _step(client, video, 'episodes', session=token, series_id='series', season=0)
     assert status['view'] == 'episodes' and not status['has_more']
     assert status['candidates'][0]['season'] == 0
+    assert 'plot_sim_score' in status['candidates'][0]
     assert client.post(URL, headers=AUTH, json=dict(data, candidate_id='m1')).status_code == 422
     assert _step(client, video, 'titles', session=token)['has_more']
     status = _step(client, video, 'more', session=token)

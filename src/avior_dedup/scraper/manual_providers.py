@@ -274,7 +274,7 @@ def _rows(ctx, step, hits, rows, series=None, season=None):
         row.update(id=previous['id'] if previous else f'{kind}:{tid or iid}', year=year, plot=detail['overview'],
                    cast=[p['name'] for p in detail['credits']['cast']],
                    countries=[p['name'] for p in detail['production_countries']],
-                   score=None, fit=None, reason=None, assessed=False, detail=detail)
+                   score=None, plot_sim_score=None, fit=None, reason=None, assessed=False, detail=detail)
         if previous:
             rows.remove(previous)
         rows.append(row)

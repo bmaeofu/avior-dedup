@@ -101,7 +101,7 @@ def _validate_paths(paths: list[str]) -> None:
 
 _PUBLIC_FIELDS = (
     "id", "kind", "title", "original_title", "year", "runtime", "plot", "tmdb_id", "imdb_id",
-    "series_title", "season", "episode", "score", "fit", "reason",
+    "series_title", "season", "episode", "score", "plot_sim_score", "fit", "reason",
 )
 _RECORDING_FIELDS = ("source", "source_year", "recording_title", "recording_info", "recording_plot")
 

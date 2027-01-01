@@ -157,10 +157,12 @@ comes from `.txt`, or from the classic EPG section of `.log` only when
 `.txt` is absent. Movies and individual episodes must fall within four
 years either side, inclusive, when both years are known. A series premiere
 does not restrict its episodes. The shared library score ranks results
-without plot similarity. Chat assesses the top ten including ties at the
-cutoff, then further groups on request. Its fit breaks score ties only.
-Provider and chat failures appear as warnings; available matches remain
-selectable even without a fit or score.
+excluding plot similarity. The shared library plot similarity is displayed
+separately for every candidate without changing that score. Chat assesses
+the top ten including ties at the cutoff, then further groups on request.
+Its fit breaks score ties only.
+Provider, plot-comparison and chat failures appear as warnings; available
+matches remain selectable even without a plot similarity, fit or score.
 
 Only `POST /api/selection/jobs` with `action: "manual"`, one path in `paths`,
 the `session` and the selected `candidate_id` replaces the NFO. Choose a

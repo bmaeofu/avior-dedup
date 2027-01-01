@@ -135,12 +135,19 @@ def test_score_is_unmodified_without_series_year_and_error_is_not_zero(manual, v
     video.with_suffix('.log').write_text(LOG)
     ctx = manual.recording_context(video)
     rows = [_row('bad', None), _row('series', None, 'series'), _row('zero', None)]
-    roots = []
+    roots, plot_roots = [], []
 
     def compare(root, base, out, log, *, cfg):
-        assert not cfg.use_plot_similarity and not cfg.write_plot_comparison_data and not cfg.print_score
+        assert not cfg.write_plot_comparison_data and not cfg.print_score
         assert Path(base).name == video.stem and Path(base).parent != video.parent
         assert Path(base + '.txt').exists() and not Path(base + '.log').exists()
+        if cfg.use_plot_similarity:
+            assert cfg.low_score_threshold == 1000 and cfg.llm_candidate_min_score == 0
+            assert cfg.max_days_plot is None
+            plot_roots.append(root)
+            return [(80, 0.8, None, None, ''), (80, 0.0, None, None, ''),
+                    (80, None, None, None, '')][len(plot_roots) - 1]
+        assert not cfg.use_plot_similarity
         roots.append(root)
         return [(0, None, None, 'error', 'private'), (3.125, None, None, None, ''),
                 (0, None, None, None, '')][len(roots) - 1]
@@ -148,9 +155,13 @@ def test_score_is_unmodified_without_series_year_and_error_is_not_zero(manual, v
     monkeypatch.setattr(llm, 'compare_nfo_with_external', compare)
     manual.rank_candidates(ctx, rows)
     assert [r['score'] for r in rows] == [3.125, 0, None]
+    assert [r['plot_sim_score'] for r in rows] == [0.0, None, 0.8]
+    manual.rank_candidates(ctx, [rows[0]])
+    assert len(plot_roots) == 3
     assert not roots[1].findtext('year') and roots[0].findtext('year') == '1990'
     assert rows[0]['year'] == 1990 and rows[0]['detail']['release_date'] == '1990-01-01'
     assert 'private' not in str(ctx['warnings'])
+    assert 'Plot-Ähnlichkeit nicht verfügbar' in ctx['warnings']
 
 
 def _chat(monkeypatch, *handlers):
