@@ -12,5 +12,6 @@ const { t } = useI18n()
     :required="t('scraper.genres.required')"
     url="/api/scraper/genres"
     field="genres"
+    :help="t('scraper.help.genresList')"
   />
 </template>

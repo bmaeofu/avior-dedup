@@ -2,9 +2,10 @@
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DirectoryPicker from './DirectoryPicker.vue'
+import HelpButton from './HelpButton.vue'
 
 /** A path that can be typed, taken from suggestions or picked as a folder. */
-defineProps<{ label: string; suggestions: string[]; icon?: string; error?: string; placeholder?: string; hint?: string }>()
+defineProps<{ label: string; suggestions: string[]; icon?: string; error?: string; placeholder?: string; hint?: string; help?: string }>()
 const path = defineModel<string>({ required: true })
 
 const { t } = useI18n()
@@ -26,7 +27,11 @@ const pickerOpen = ref(false)
       hide-details="auto"
       class="flex-grow-1"
       @update:model-value="path = $event ?? ''"
-    />
+    >
+      <template v-if="help" #append>
+        <HelpButton :title="label" :help="help" />
+      </template>
+    </v-combobox>
     <v-btn
       icon="mdi-folder-open"
       size="small"

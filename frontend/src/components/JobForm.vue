@@ -6,6 +6,7 @@ import { useJobRunFields } from '../composables/useJobRunFields'
 import { useRunStart } from '../composables/useRunStart'
 import { readJson } from '../lib/api'
 import type { JobRequest, SelectionPriority } from '../types'
+import HelpButton from './HelpButton.vue'
 import LoadState from './LoadState.vue'
 import PageCard from './PageCard.vue'
 import PathField from './PathField.vue'
@@ -129,6 +130,7 @@ async function start() {
             :label="t('run.source')"
             :suggestions="sourceSuggestions"
             :error="problem('source')"
+            :help="t('dedup.help.source')"
             icon="mdi-folder"
           />
         </v-col>
@@ -138,6 +140,7 @@ async function start() {
             :label="t('run.target')"
             :suggestions="targetSuggestions"
             :error="problem('target')"
+            :help="t('dedup.help.target')"
             icon="mdi-folder-move"
           />
         </v-col>
@@ -155,19 +158,30 @@ async function start() {
             clearable
             hide-details="auto"
             autocomplete="off"
-          />
+          >
+            <template #append>
+              <HelpButton :title="t('dedup.field.ignored_directories')" :help="t('dedup.help.ignored_directories')" />
+            </template>
+          </v-combobox>
         </v-col>
       </v-row>
 
       <h3 class="section">{{ t('form.search') }}</h3>
       <v-row dense>
         <v-col cols="12" md="4">
-          <v-btn-toggle v-model="form.mode" mandatory class="choice" density="compact" :aria-label="t('run.mode')">
-            <v-btn v-for="mode in modes" :key="mode.value" :value="mode.value">{{ mode.title }}</v-btn>
-          </v-btn-toggle>
+          <div class="d-flex align-center ga-1">
+            <v-btn-toggle v-model="form.mode" mandatory class="choice" density="compact" :aria-label="t('run.mode')">
+              <v-btn v-for="mode in modes" :key="mode.value" :value="mode.value">{{ mode.title }}</v-btn>
+            </v-btn-toggle>
+            <HelpButton :title="t('run.mode')" :help="t('dedup.help.mode')" />
+          </div>
         </v-col>
         <v-col cols="12" md="4">
-          <v-select v-model="form.duptype" :items="dupTypes" :label="t('dedup.field.duptype')" hide-details />
+          <v-select v-model="form.duptype" :items="dupTypes" :label="t('dedup.field.duptype')" hide-details>
+            <template #append>
+              <HelpButton :title="t('dedup.field.duptype')" :help="t('dedup.help.duptype')" />
+            </template>
+          </v-select>
         </v-col>
         <v-col cols="12" md="4">
           <v-text-field
@@ -176,7 +190,11 @@ async function start() {
             :hint="t('form.logHint')"
             persistent-hint
             hide-details="auto"
-          />
+          >
+            <template #append>
+              <HelpButton :title="t('dedup.field.logname')" :help="t('dedup.help.logname')" />
+            </template>
+          </v-text-field>
         </v-col>
       </v-row>
 
@@ -193,7 +211,11 @@ async function start() {
             step="1"
             persistent-hint
             hide-details="auto"
-          />
+          >
+            <template #append>
+              <HelpButton :title="t(`dedup.field.${key}`)" :help="t(`dedup.help.${key}`)" />
+            </template>
+          </v-text-field>
         </v-col>
         <v-col cols="12" md="6">
           <PathField
@@ -201,6 +223,7 @@ async function start() {
             :label="t('dedup.field.error_target')"
             :suggestions="targetSuggestions"
             :hint="t('dedup.hint.error_target')"
+            :help="t('dedup.help.error_target')"
             icon="mdi-folder-alert"
           />
         </v-col>
@@ -210,6 +233,7 @@ async function start() {
             :label="t('dedup.field.novideo_target')"
             :suggestions="targetSuggestions"
             :hint="t('dedup.hint.novideo_target')"
+            :help="t('dedup.help.novideo_target')"
             icon="mdi-folder-question"
           />
         </v-col>
@@ -224,6 +248,7 @@ async function start() {
           </template>
           <v-list-item-title>{{ t(`dedup.priority.${priority}`) }}</v-list-item-title>
           <template #append>
+            <HelpButton :title="t(`dedup.priority.${priority}`)" :help="t(`dedup.help.priority.${priority}`)" />
             <v-btn
               icon="mdi-arrow-up"
               size="x-small"
@@ -247,7 +272,14 @@ async function start() {
         v-model="form.keep_resolution_audio_variants"
         :label="t('dedup.field.keep_resolution_audio_variants')"
         hide-details
-      />
+      >
+        <template #append>
+          <HelpButton
+            :title="t('dedup.field.keep_resolution_audio_variants')"
+            :help="t('dedup.help.keep_resolution_audio_variants')"
+          />
+        </template>
+      </v-checkbox>
 
       <h3 class="section">{{ t('dedup.section.semantic') }}</h3>
       <p class="text-body-2 text-medium-emphasis mb-2">
@@ -259,7 +291,11 @@ async function start() {
             v-model="form[key]"
             :label="t(`dedup.field.${key}`)"
             hide-details
-          />
+          >
+            <template #append>
+              <HelpButton :title="t(`dedup.field.${key}`)" :help="t(`dedup.help.${key}`)" />
+            </template>
+          </v-checkbox>
         </v-col>
         <v-col cols="12" md="6">
           <v-checkbox
@@ -271,7 +307,14 @@ async function start() {
               : t('dedup.hint.needsEpisodeNumbers', { option: t('dedup.field.remove_episode_nos') })"
             persistent-hint
             hide-details="auto"
-          />
+          >
+            <template #append>
+              <HelpButton
+                :title="t('dedup.field.discard_groups_with_distinct_episodes')"
+                :help="t('dedup.help.discard_groups_with_distinct_episodes')"
+              />
+            </template>
+          </v-checkbox>
         </v-col>
         <v-col cols="12">
           <v-combobox
@@ -286,7 +329,11 @@ async function start() {
             clearable
             hide-details="auto"
             autocomplete="off"
-          />
+          >
+            <template #append>
+              <HelpButton :title="t('dedup.field.semantic_prefixes')" :help="t('dedup.help.semantic_prefixes')" />
+            </template>
+          </v-combobox>
         </v-col>
       </v-row>
 
@@ -299,7 +346,11 @@ async function start() {
             :hint="OPTION_HINTS[key] ? t(OPTION_HINTS[key]) : undefined"
             persistent-hint
             hide-details="auto"
-          />
+          >
+            <template #append>
+              <HelpButton :title="t(`dedup.field.${key}`)" :help="t(`dedup.help.${key}`)" />
+            </template>
+          </v-checkbox>
         </v-col>
       </v-row>
     </div>

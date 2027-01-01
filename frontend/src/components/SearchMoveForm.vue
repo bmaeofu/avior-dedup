@@ -6,6 +6,7 @@ import { useJobRunFields } from '../composables/useJobRunFields'
 import { useRunStart } from '../composables/useRunStart'
 import { readJson } from '../lib/api'
 import type { SearchMoveRequest } from '../types'
+import HelpButton from './HelpButton.vue'
 import LoadState from './LoadState.vue'
 import PageCard from './PageCard.vue'
 import PathField from './PathField.vue'
@@ -154,6 +155,7 @@ async function start() {
             :label="t('run.source')"
             :suggestions="sourceSuggestions"
             :error="problem('source')"
+            :help="t('searchmove.help.source')"
             icon="mdi-folder"
           />
         </v-col>
@@ -164,6 +166,7 @@ async function start() {
             :suggestions="destSuggestions"
             :error="problem('dest')"
             :hint="destHint"
+            :help="t('searchmove.help.dest')"
             icon="mdi-folder-move"
           />
         </v-col>
@@ -181,18 +184,28 @@ async function start() {
             clearable
             hide-details="auto"
             autocomplete="off"
-          />
+          >
+            <template #append>
+              <HelpButton
+                :title="t('searchmove.field.ignored_directories')"
+                :help="t('searchmove.help.ignored_directories')"
+              />
+            </template>
+          </v-combobox>
         </v-col>
       </v-row>
 
       <h3 class="section">{{ t('form.search') }}</h3>
       <v-row dense>
         <v-col cols="12" md="6">
-          <v-btn-toggle v-model="mode" mandatory class="choice" density="compact" :aria-label="t('run.mode')">
-            <v-btn v-for="entry in modes" :key="entry.value" :value="entry.value" class="mode">
-              {{ entry.title }}
-            </v-btn>
-          </v-btn-toggle>
+          <div class="d-flex align-center ga-1">
+            <v-btn-toggle v-model="mode" mandatory class="choice" density="compact" :aria-label="t('run.mode')">
+              <v-btn v-for="entry in modes" :key="entry.value" :value="entry.value" class="mode">
+                {{ entry.title }}
+              </v-btn>
+            </v-btn-toggle>
+            <HelpButton :title="t('run.mode')" :help="t('searchmove.help.mode')" />
+          </div>
         </v-col>
         <v-col cols="12" md="6">
           <v-text-field
@@ -201,7 +214,11 @@ async function start() {
             :hint="t('form.logHint')"
             persistent-hint
             hide-details="auto"
-          />
+          >
+            <template #append>
+              <HelpButton :title="t('searchmove.field.logname')" :help="t('searchmove.help.logname')" />
+            </template>
+          </v-text-field>
         </v-col>
         <v-col cols="12" md="6">
           <v-combobox
@@ -212,21 +229,34 @@ async function start() {
             chips
             closable-chips
             hide-details
-          />
+          >
+            <template #append>
+              <HelpButton :title="t('searchmove.field.extensions')" :help="t('searchmove.help.extensions')" />
+            </template>
+          </v-combobox>
         </v-col>
         <v-col cols="12" md="6">
-          <v-checkbox v-model="recursive" :label="t('searchmove.field.recursive')" hide-details />
+          <v-checkbox v-model="recursive" :label="t('searchmove.field.recursive')" hide-details>
+            <template #append>
+              <HelpButton :title="t('searchmove.field.recursive')" :help="t('searchmove.help.recursive')" />
+            </template>
+          </v-checkbox>
           <v-checkbox
             v-model="preserveDirs"
             :label="t('searchmove.field.preserve_dirs')"
             :disabled="!recursive"
             hide-details
-          />
+          >
+            <template #append>
+              <HelpButton :title="t('searchmove.field.preserve_dirs')" :help="t('searchmove.help.preserve_dirs')" />
+            </template>
+          </v-checkbox>
         </v-col>
       </v-row>
 
       <div class="d-flex flex-wrap align-center ga-3 section">
         <h3 class="heading">{{ t('searchmove.field.search_expressions') }}</h3>
+        <HelpButton :title="t('searchmove.field.search_expressions')" :help="t('searchmove.help.expressions')" />
         <v-spacer />
         <v-btn
           :prepend-icon="asText ? 'mdi-format-list-bulleted' : 'mdi-code-tags'"
@@ -247,7 +277,11 @@ async function start() {
         clearable
         class="mb-3 template"
         @update:model-value="applyTemplate"
-      />
+      >
+        <template #append>
+          <HelpButton :title="t('searchmove.template')" :help="t('searchmove.help.template')" />
+        </template>
+      </v-select>
 
       <v-textarea
         v-if="asText"
@@ -257,7 +291,11 @@ async function start() {
         rows="4"
         auto-grow
         hide-details="auto"
-      />
+      >
+        <template #append>
+          <HelpButton :title="t('searchmove.perLine')" :help="t('searchmove.help.expressions')" />
+        </template>
+      </v-textarea>
       <template v-else>
         <v-text-field
           v-for="(_, index) in list"
@@ -276,6 +314,9 @@ async function start() {
               :aria-label="t('searchmove.removeExpression', { n: index + 1 })"
               @click="removeExpression(index)"
             />
+          </template>
+          <template v-if="index === 0" #append>
+            <HelpButton :title="t('searchmove.field.search_expressions')" :help="t('searchmove.help.expressions')" />
           </template>
         </v-text-field>
         <v-btn prepend-icon="mdi-plus" size="small" variant="tonal" @click="list.push('')">

@@ -7,6 +7,7 @@ import { jsonBody, readJson } from '../lib/api'
 import { buildFlags, type NumberFlag, type SwitchFlag } from '../lib/flags'
 import { MODULE_PATHS } from '../lib/modules'
 import type { CliInfo, CliRunRequest } from '../types'
+import HelpButton from './HelpButton.vue'
 import LoadState from './LoadState.vue'
 import PageCard from './PageCard.vue'
 import SavedPathField from './SavedPathField.vue'
@@ -149,6 +150,7 @@ async function submit() {
         :module="module"
         :label="t('form.sourceDir')"
         :error="sourceMissing ? t('form.sourceMissing') : undefined"
+        :help="t('form.help.sourceDir')"
       />
     </section>
 
@@ -173,7 +175,11 @@ async function submit() {
             :hint="isBlocked(option) ? t('form.requires', { flag: option.requires }) : undefined"
             persistent-hint
             hide-details="auto"
-          />
+          >
+            <template v-if="option.help" #append>
+              <HelpButton :title="option.label" :help="option.help" />
+            </template>
+          </v-checkbox>
         </v-col>
       </v-row>
     </div>
@@ -192,7 +198,11 @@ async function submit() {
           persistent-placeholder
           persistent-hint
           hide-details="auto"
-        />
+        >
+          <template v-if="option.help" #append>
+            <HelpButton :title="option.label" :help="option.help" />
+          </template>
+        </v-text-field>
       </v-col>
     </v-row>
 
@@ -216,7 +226,11 @@ async function submit() {
           :hint="t('form.outputHint')"
           persistent-hint
           hide-details="auto"
-        />
+        >
+          <template #append>
+            <HelpButton :title="t('form.outputName')" :help="t('form.help.outputName')" />
+          </template>
+        </v-text-field>
       </v-col>
       <v-col cols="12" md="6">
         <v-text-field
@@ -225,7 +239,11 @@ async function submit() {
           :hint="t('form.extraHint')"
           persistent-hint
           hide-details="auto"
-        />
+        >
+          <template #append>
+            <HelpButton :title="t('form.extraFlags')" :help="t('form.help.extraFlags')" />
+          </template>
+        </v-text-field>
       </v-col>
     </v-row>
 

@@ -6,7 +6,7 @@ import { ApiError } from '../lib/api'
 import PathField from './PathField.vue'
 
 /** Source path of a CLI module with its remembered paths as suggestions. */
-const props = defineProps<{ module: 'add_rating' | 'scraper'; label: string; error?: string }>()
+const props = defineProps<{ module: 'add_rating' | 'scraper'; label: string; error?: string; help?: string }>()
 const path = defineModel<string>({ required: true })
 
 const { t } = useI18n()
@@ -66,7 +66,7 @@ async function onRemove() {
 
 <template>
   <div>
-    <PathField v-model="path" :label="label" :suggestions="suggestions" :error="error" />
+    <PathField v-model="path" :label="label" :suggestions="suggestions" :error="error" :help="help" />
     <div class="d-flex flex-wrap ga-2 mt-2">
       <v-btn
         size="small"

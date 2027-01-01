@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import HelpButton from './HelpButton.vue'
 
 const props = defineProps<{
   modelValue: string[]
   label?: string
+  help?: string
 }>()
 
 const { t } = useI18n()
@@ -123,12 +125,16 @@ function commitEdit() {
 
 <template>
   <v-card>
-    <template v-if="label">
+    <template v-if="label || help">
       <v-card-item>
-        <v-card-title class="text-subtitle-1">
-          {{ displayLabel }}
-          <!-- the key to look for in the config file -->
-          <code v-if="label !== displayLabel" class="text-body-2 text-medium-emphasis ml-1">{{ label }}</code>
+        <v-card-title class="text-subtitle-1 d-flex flex-wrap align-center ga-1">
+          <template v-if="label">
+            {{ displayLabel }}
+            <!-- the key to look for in the config file -->
+            <code v-if="label !== displayLabel" class="text-body-2 text-medium-emphasis ml-1">{{ label }}</code>
+          </template>
+          <v-spacer v-if="label" />
+          <HelpButton v-if="help" :title="displayLabel || t('list.options')" :help="help" />
         </v-card-title>
       </v-card-item>
       <v-divider />

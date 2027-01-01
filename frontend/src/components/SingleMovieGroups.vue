@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, reactive, ref, useTemplateRef } from 'vu
 import { useI18n } from 'vue-i18n'
 import { useMoveTranscoded } from '../composables/useMoveTranscoded'
 import type { MoveTranscodedSingleMovieGroup as Group } from '../types'
+import HelpButton from './HelpButton.vue'
 import LoadState from './LoadState.vue'
 
 /** Suggestions for folders that hold one movie each and belong together. */
@@ -114,7 +115,11 @@ const moviesOf = (dir: Group['directories'][number]) => (dir.movies?.length ? di
           hide-details="auto"
           autocomplete="off"
           class="mb-2"
-        />
+        >
+          <template #append>
+            <HelpButton :title="t('transcoded.single.target')" :help="t('transcoded.single.targetHelp')" />
+          </template>
+        </v-combobox>
         <ul class="text-body-2">
           <li v-for="dir in group.directories" :key="dir.name">
             {{ dir.name }}

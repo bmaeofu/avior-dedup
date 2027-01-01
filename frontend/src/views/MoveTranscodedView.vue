@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ActiveRunNotice from '../components/ActiveRunNotice.vue'
+import HelpButton from '../components/HelpButton.vue'
 import LoadState from '../components/LoadState.vue'
 import PageCard from '../components/PageCard.vue'
 import { useMoveTranscoded } from '../composables/useMoveTranscoded'
@@ -97,7 +98,11 @@ function undo() {
           hide-details="auto"
           clearable
           class="undo-file mb-3"
-        />
+        >
+          <template #append>
+            <HelpButton :title="t('confirm.undoFile')" :help="t('transcoded.help.undoFile')" />
+          </template>
+        </v-select>
         <v-btn color="warning" prepend-icon="mdi-undo" :disabled="starting || !undoFiles?.length" @click="undo">
           {{ t('transcoded.undo.start') }}
         </v-btn>

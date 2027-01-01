@@ -6,6 +6,7 @@ import { useDisplay, useTheme } from 'vuetify'
 import { setLocale, type Locale } from './i18n'
 import { MODULES } from './moduleNav'
 import ConfirmDialog from './components/ConfirmDialog.vue'
+import HelpDialog from './components/HelpDialog.vue'
 import LlmBudgetsDialog from './components/LlmBudgetsDialog.vue'
 
 const gitHash = import.meta.env.VITE_GIT_HASH || 'dev'
@@ -151,6 +152,7 @@ onMounted(() => {
     </v-main>
 
     <ConfirmDialog />
+    <HelpDialog />
   </v-app>
 </template>
 

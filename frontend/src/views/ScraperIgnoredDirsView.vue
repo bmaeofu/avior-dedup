@@ -11,5 +11,6 @@ const { t } = useI18n()
     :subtitle="t('scraper.ignoredDirs.subtitle')"
     url="/api/scraper/ignored-dirs"
     field="dirs"
+    :help="t('scraper.help.ignoredDirsList')"
   />
 </template>

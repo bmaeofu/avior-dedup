@@ -1,5 +1,5 @@
 /** Options of a CLI module as its start form shows them. */
-export interface NumberFlag { flag: string; label: string; initial: string; hint?: string }
+export interface NumberFlag { flag: string; label: string; initial: string; hint?: string; help?: string }
 export interface SwitchFlag {
   flag: string
   label: string
@@ -8,6 +8,8 @@ export interface SwitchFlag {
   requires?: string
   /** Sent while switched off, for options the program enables by itself. */
   off?: string
+  /** Detailed explanation shown by the info button. */
+  help?: string
 }
 
 /** Command line of a run: switches, numbers, `more`, then free text. */

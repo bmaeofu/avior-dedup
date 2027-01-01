@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import HelpButton from './HelpButton.vue'
 
 /** A list edited as text, one entry per line. */
-const props = defineProps<{ label: string; modelValue: string[]; hint?: string; rows?: number }>()
+const props = defineProps<{ label: string; modelValue: string[]; hint?: string; rows?: number; help?: string }>()
 const emit = defineEmits<{ 'update:modelValue': [lines: string[]] }>()
 
 const linesOf = (value: string) => value.split('\n').map((line) => line.trim()).filter(Boolean)
@@ -39,5 +40,9 @@ function onBlur() {
     @update:model-value="onInput"
     @focus="focused = true"
     @blur="onBlur"
-  />
+  >
+    <template v-if="help" #append>
+      <HelpButton :title="label" :help="help" />
+    </template>
+  </v-textarea>
 </template>

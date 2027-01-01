@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import HelpButton from './HelpButton.vue'
 import LinesField from './LinesField.vue'
 
 /** The settings as a form; edits a copy that the page compares and saves. */
@@ -14,6 +15,7 @@ const label = (key: string) => t(`transcoded.settings.key.${key}`)
 const name = (key: string) => `${label(key)} (${key})`
 /** Below a field, where a long key also fits on a phone. */
 const hint = (key: string, text = '') => [key, missingHint(key) ?? text].filter(Boolean).join(' · ')
+const help = (key: string) => t(`transcoded.settings.help.${key}`)
 
 const genreKeys = computed(() => Object.keys(form.value.genres ?? {}))
 const sourceKeys = computed(() => Object.keys(form.value.source_dirs ?? {}))
@@ -78,10 +80,18 @@ watch(occurrencesError, (reason) => emit('invalid', reason), { immediate: true }
           :hint="hint('media_root', t('transcoded.settings.mediaRootHint'))"
           persistent-hint
           class="mb-4"
-        />
+        >
+          <template #append>
+            <HelpButton :title="label('media_root')" :help="help('media_root')" />
+          </template>
+        </v-text-field>
         <v-row dense>
           <v-col v-for="key in ['log_file', 'plan_file', 'undo_file']" :key="key" cols="12" md="4">
-            <v-text-field v-model="form[key]" :label="label(key)" :hint="hint(key)" persistent-hint class="mb-4" />
+            <v-text-field v-model="form[key]" :label="label(key)" :hint="hint(key)" persistent-hint class="mb-4">
+              <template #append>
+                <HelpButton :title="label(key)" :help="help(key)" />
+              </template>
+            </v-text-field>
           </v-col>
         </v-row>
         <p class="text-body-2 text-medium-emphasis">
@@ -97,8 +107,16 @@ watch(occurrencesError, (reason) => emit('invalid', reason), { immediate: true }
           :key="key"
           v-model="form.source_dirs[key]"
           :label="t('transcoded.settings.sourcePath', { name: key })"
-        />
-        <v-select v-model="form.active_sources" :items="sourceKeys" :label="label('active_sources')" :hint="hint('active_sources')" persistent-hint multiple chips class="mb-4" />
+        >
+          <template #append>
+            <HelpButton :title="t('transcoded.settings.sourcePath', { name: key })" :help="help('source_dirs')" />
+          </template>
+        </v-text-field>
+        <v-select v-model="form.active_sources" :items="sourceKeys" :label="label('active_sources')" :hint="hint('active_sources')" persistent-hint multiple chips class="mb-4">
+          <template #append>
+            <HelpButton :title="label('active_sources')" :help="help('active_sources')" />
+          </template>
+        </v-select>
       </v-expansion-panel-text>
     </v-expansion-panel>
 
@@ -109,7 +127,11 @@ watch(occurrencesError, (reason) => emit('invalid', reason), { immediate: true }
           :key="key"
           v-model="form.genres[key]"
           :label="t('transcoded.settings.genrePath', { name: key })"
-        />
+        >
+          <template #append>
+            <HelpButton :title="t('transcoded.settings.genrePath', { name: key })" :help="help('genres')" />
+          </template>
+        </v-text-field>
         <v-select
           v-model="form.organize_dirs"
           :items="genreDirs"
@@ -119,9 +141,21 @@ watch(occurrencesError, (reason) => emit('invalid', reason), { immediate: true }
           multiple
           chips
           class="mb-4"
-        />
-        <v-select v-model="form.flat_series_genres" :items="genreKeys" :label="label('flat_series_genres')" :hint="hint('flat_series_genres')" persistent-hint multiple chips class="mb-4" />
-        <v-select v-model="form.excluded_genres" :items="genreKeys" :label="label('excluded_genres')" :hint="hint('excluded_genres')" persistent-hint multiple chips class="mb-4" />
+        >
+          <template #append>
+            <HelpButton :title="label('organize_dirs')" :help="help('organize_dirs')" />
+          </template>
+        </v-select>
+        <v-select v-model="form.flat_series_genres" :items="genreKeys" :label="label('flat_series_genres')" :hint="hint('flat_series_genres')" persistent-hint multiple chips class="mb-4">
+          <template #append>
+            <HelpButton :title="label('flat_series_genres')" :help="help('flat_series_genres')" />
+          </template>
+        </v-select>
+        <v-select v-model="form.excluded_genres" :items="genreKeys" :label="label('excluded_genres')" :hint="hint('excluded_genres')" persistent-hint multiple chips class="mb-4">
+          <template #append>
+            <HelpButton :title="label('excluded_genres')" :help="help('excluded_genres')" />
+          </template>
+        </v-select>
         <v-text-field
           :model-value="occurrences"
           :label="label('pool_min_occurrences')"
@@ -131,7 +165,11 @@ watch(occurrencesError, (reason) => emit('invalid', reason), { immediate: true }
           min="0"
           persistent-hint
           @update:model-value="setOccurrences"
-        />
+        >
+          <template #append>
+            <HelpButton :title="label('pool_min_occurrences')" :help="help('pool_min_occurrences')" />
+          </template>
+        </v-text-field>
       </v-expansion-panel-text>
     </v-expansion-panel>
 
@@ -142,6 +180,7 @@ watch(occurrencesError, (reason) => emit('invalid', reason), { immediate: true }
           :label="label('known_series')"
           :hint="hint('known_series', t('transcoded.settings.knownHint'))"
           :rows="8"
+          :help="help('known_series')"
           @update:model-value="setKnownSeries"
         />
       </v-expansion-panel-text>
@@ -156,7 +195,11 @@ watch(occurrencesError, (reason) => emit('invalid', reason), { immediate: true }
           v-model="form.series_genre_overrides[series]"
           :items="genreKeys"
           :label="String(series)"
-        />
+        >
+          <template #append>
+            <HelpButton :title="String(series)" :help="help('series_genre_overrides')" />
+          </template>
+        </v-select>
       </v-expansion-panel-text>
     </v-expansion-panel>
 
@@ -168,6 +211,7 @@ watch(occurrencesError, (reason) => emit('invalid', reason), { immediate: true }
           :model-value="list(form[key])"
           :label="label(key)"
           :hint="hint(key, t('transcoded.settings.perLine'))"
+          :help="help(key)"
           @update:model-value="form[key] = $event"
         />
       </v-expansion-panel-text>
@@ -184,6 +228,7 @@ watch(occurrencesError, (reason) => emit('invalid', reason), { immediate: true }
           :model-value="list(form[rules]?.[genre])"
           :label="genre"
           :rows="3"
+          :help="help(rules)"
           @update:model-value="setRule(rules, genre, $event)"
         />
       </v-expansion-panel-text>

@@ -3,6 +3,7 @@ import { h, type Component } from 'vue'
 import { createMemoryHistory, createRouter, RouterView, type Router } from 'vue-router'
 import { VApp } from 'vuetify/components'
 import ConfirmDialog from '../components/ConfirmDialog.vue'
+import HelpDialog from '../components/HelpDialog.vue'
 import { i18n } from '../i18n'
 import { vuetify } from '../vuetify'
 
@@ -29,7 +30,7 @@ export async function mountApp(
   })
   await router.push(at)
   const wrapper = mount(
-    { render: () => h(VApp, null, { default: () => [h(RouterView), h(ConfirmDialog)] }) },
+    { render: () => h(VApp, null, { default: () => [h(RouterView), h(ConfirmDialog), h(HelpDialog)] }) },
     { attachTo: document.body, global: { plugins: [i18n, vuetify, router] } },
   )
   await flushPromises()

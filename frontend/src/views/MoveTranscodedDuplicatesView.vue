@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ActiveRunNotice from '../components/ActiveRunNotice.vue'
+import HelpButton from '../components/HelpButton.vue'
 import PageCard from '../components/PageCard.vue'
 import ReportPanel from '../components/ReportPanel.vue'
 import SingleMovieGroups from '../components/SingleMovieGroups.vue'
@@ -40,7 +41,11 @@ function collapse(kind: 'collapse_check' | 'collapse_apply') {
           clearable
           hide-details="auto"
           class="only mb-3"
-        />
+        >
+          <template #append>
+            <HelpButton :title="t('transcoded.duplicates.only')" :help="t('transcoded.duplicates.onlyHelp')" />
+          </template>
+        </v-text-field>
         <div class="d-flex flex-wrap ga-2">
           <v-btn color="primary" prepend-icon="mdi-magnify" :disabled="starting" @click="merge('merge_check')">
             {{ t('transcoded.kind.merge_check') }}

@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useConfig } from '../composables/useConfig'
 import { useConfirm } from '../composables/useConfirm'
 import { useUnsavedChanges } from '../composables/useUnsavedChanges'
+import HelpButton from './HelpButton.vue'
 import ListEditor from './ListEditor.vue'
 import LoadState from './LoadState.vue'
 import SaveBar from './SaveBar.vue'
@@ -104,7 +105,14 @@ function handleSave() {
                 v-model="tmpl.name"
                 :label="t('searchmove.templates.name')"
                 hide-details
-              />
+              >
+                <template #append>
+                  <HelpButton
+                    :title="t('searchmove.templates.name')"
+                    :help="t('searchmove.help.templateName')"
+                  />
+                </template>
+              </v-text-field>
             </v-col>
             <v-col cols="12" md="6">
               <v-combobox
@@ -115,7 +123,14 @@ function handleSave() {
                 chips
                 closable-chips
                 :items="['.nfo', '.mkv', '.txt', '.log']"
-              />
+              >
+                <template #append>
+                  <HelpButton
+                    :title="t('searchmove.field.extensions')"
+                    :help="t('searchmove.help.templateExtensions')"
+                  />
+                </template>
+              </v-combobox>
             </v-col>
           </v-row>
 
@@ -123,6 +138,7 @@ function handleSave() {
             v-model="tmpl.search_expressions"
             @update:pending="pending[i] = $event"
             :label="t('searchmove.field.search_expressions')"
+            :help="t('searchmove.help.expressions')"
           />
           <div class="text-caption text-medium-emphasis mt-2">
             {{ t('searchmove.templates.examples') }} <code>sibling:.nfo:exists</code>, <code>sibling:.nfo:!exists</code>,

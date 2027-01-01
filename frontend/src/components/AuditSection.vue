@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useDisplay } from 'vuetify'
 import type { ReclassifyRow } from '../types'
+import HelpButton from './HelpButton.vue'
 
 /** One group of audit rows with its selection. */
 const props = defineProps<{
@@ -76,7 +77,11 @@ const visibleIds = () => props.visible.map((row) => row.id)
     <template v-else>
       <!-- the cards on a phone have no column heads to click on -->
       <div v-if="xs" class="d-flex align-center ga-2 mb-2">
-        <v-select v-model="sortKey" :items="columns" item-value="key" :label="t('transcoded.audit.sortBy')" hide-details />
+        <v-select v-model="sortKey" :items="columns" item-value="key" :label="t('transcoded.audit.sortBy')" hide-details>
+          <template #append>
+            <HelpButton :title="t('transcoded.audit.sortBy')" :help="t('transcoded.audit.sortByHelp')" />
+          </template>
+        </v-select>
         <v-btn
           :icon="descending ? 'mdi-sort-descending' : 'mdi-sort-ascending'"
           variant="tonal"

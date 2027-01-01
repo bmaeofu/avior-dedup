@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useStored } from '../composables/useStored'
 import { useUnsavedChanges } from '../composables/useUnsavedChanges'
 import { jsonBody, readJson } from '../lib/api'
+import HelpButton from './HelpButton.vue'
 import ListEditor from './ListEditor.vue'
 import LoadState from './LoadState.vue'
 import PageCard from './PageCard.vue'
@@ -17,6 +18,8 @@ const props = defineProps<{
   field: string
   /** Why the list must not be empty; without it an empty list may be saved. */
   required?: string
+  /** Explanation shown above the list. */
+  help?: string
 }>()
 
 const { t } = useI18n()
@@ -53,6 +56,9 @@ onMounted(reload)
 <template>
   <PageCard :title="title" :subtitle="subtitle">
     <LoadState :loading="loading" :loaded="loaded" :error="error" @retry="reload" />
+    <div v-if="loaded && help" class="d-flex justify-end mb-1">
+      <HelpButton :title="title" :help="help" />
+    </div>
     <ListEditor v-if="loaded" v-model="items" @update:pending="pending = $event" />
     <template #footer>
       <SaveBar

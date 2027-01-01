@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { onMounted, ref, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useConfig } from '../composables/useConfig'
 import { useUnsavedChanges } from '../composables/useUnsavedChanges'
+import HelpButton from './HelpButton.vue'
 import ListEditor from './ListEditor.vue'
 import LoadState from './LoadState.vue'
 import SaveBar from './SaveBar.vue'
@@ -10,6 +12,48 @@ const props = defineProps<{
   configName: string
   columns?: number
 }>()
+
+const { t } = useI18n()
+
+const HELP_KEYS: Record<string, string> = {
+  ignored_files: 'dedup.help.ignored_files',
+  ignored_dirs: 'dedup.help.ignored_dirs',
+  semantic_prefixes: 'dedup.help.semantic_prefixes',
+  episode_keywords: 'dedup.help.episode_keywords',
+  path_suggestions: 'dedup.help.path_suggestions',
+  searchmove_paths: 'searchmove.help.paths',
+  searchmove_ignored_dirs: 'searchmove.help.ignoredDirs',
+}
+const TITLE_KEYS: Record<string, string> = {
+  ignored_files: 'dedup.settings.ignoredFiles',
+  ignored_dirs: 'nav.ignoredDirs',
+  semantic_prefixes: 'dedup.field.semantic_prefixes',
+  episode_keywords: 'dedup.settings.episodes',
+  path_suggestions: 'path.suggestions',
+  searchmove_paths: 'searchmove.help.pathsTitle',
+  searchmove_ignored_dirs: 'searchmove.help.ignoredDirsTitle',
+}
+const FIELD_HELP_KEYS: Record<string, Record<string, string>> = {
+  episode_keywords: {
+    series_keep_episode_nos: 'list.help.seriesKeepEpisodeNos',
+    episode_keep_keywords: 'list.help.episodeKeepKeywords',
+    episode_keep_keywords_years: 'list.help.episodeKeepKeywordsYears',
+  },
+  path_suggestions: {
+    source_paths: 'list.help.sourcePaths',
+    target_paths: 'list.help.targetPaths',
+  },
+  searchmove_paths: {
+    source_paths: 'list.help.sourcePaths',
+    dest_paths: 'list.help.targetPaths',
+  },
+}
+const helpKey = computed(() => HELP_KEYS[props.configName])
+const titleKey = computed(() => TITLE_KEYS[props.configName] ?? 'nav.settings')
+function fieldHelp(key: string): string | undefined {
+  const path = FIELD_HELP_KEYS[props.configName]?.[key] ?? helpKey.value
+  return path ? t(path) : undefined
+}
 
 const dictKeys = computed(() => {
   if (!localData.value || !isDict.value) return []
@@ -89,6 +133,9 @@ function handleSave() {
     <LoadState :loading="loading" :loaded="loaded" :error="error" @retry="reload" />
 
     <template v-if="localData !== null && isList">
+      <div v-if="helpKey" class="d-flex justify-end mb-1">
+        <HelpButton :title="t(titleKey)" :help="t(helpKey)" />
+      </div>
       <ListEditor :model-value="localData" @update:model-value="updateList" @update:pending="pending.list = $event" />
     </template>
 
@@ -102,13 +149,18 @@ function handleSave() {
               @update:model-value="(v: string[]) => updateDictKey(key, v)"
               @update:pending="pending[key] = $event"
               :label="key"
+              :help="fieldHelp(key)"
             />
             <v-text-field
               v-else
               :model-value="localData[key]"
               :label="key"
               @update:model-value="(v: unknown) => setDictValue(String(key), v)"
-            />
+            >
+              <template v-if="fieldHelp(key)" #append>
+                <HelpButton :title="String(key)" :help="fieldHelp(key)!" />
+              </template>
+            </v-text-field>
           </div>
         </div>
         <div class="flex-1-1-0">
@@ -119,13 +171,18 @@ function handleSave() {
               @update:model-value="(v: string[]) => updateDictKey(key, v)"
               @update:pending="pending[key] = $event"
               :label="key"
+              :help="fieldHelp(key)"
             />
             <v-text-field
               v-else
               :model-value="localData[key]"
               :label="key"
               @update:model-value="(v: unknown) => setDictValue(String(key), v)"
-            />
+            >
+              <template v-if="fieldHelp(key)" #append>
+                <HelpButton :title="String(key)" :help="fieldHelp(key)!" />
+              </template>
+            </v-text-field>
           </div>
         </div>
       </div>
@@ -139,13 +196,18 @@ function handleSave() {
           @update:model-value="(v: string[]) => updateDictKey(String(key), v)"
           @update:pending="pending[key] = $event"
           :label="String(key)"
+          :help="fieldHelp(String(key))"
         />
             <v-text-field
               v-else
               :model-value="localData[key]"
               :label="String(key)"
               @update:model-value="(v: unknown) => setDictValue(String(key), v)"
-            />
+            >
+              <template v-if="fieldHelp(String(key))" #append>
+                <HelpButton :title="String(key)" :help="fieldHelp(String(key))!" />
+              </template>
+            </v-text-field>
       </div>
     </template>
 
