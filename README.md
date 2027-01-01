@@ -148,9 +148,13 @@ previews leave the marker alone.
 `POST /api/selection/candidates` with `{"op":"search","path":"/media/tv/Film.mkv"}`
 returns a session (202). Poll `GET /api/selection/candidates/{session}`. Send
 the same path and session with `op` set to `more`, `assess`, `episodes`
-(with an offered `series_id` and `season`) or `titles`. `DELETE` the session
-to discard it. The server holds up to 16 previews in memory. Idle previews
-expire after 30 minutes and may be evicted sooner when space is needed.
+(with an offered `series_id` and `season`), `suggest` (with an offered
+`series_id`) or `titles`. `suggest` searches the series' seasons for an
+episode title matching the recording's `.txt` `Info=` field or file name,
+loads that season's episodes and returns `suggested_id`; when nothing
+matches it returns the title list. `DELETE` the session to discard it.
+The server holds up to 16 previews in memory. Idle previews expire after
+30 minutes and may be evicted sooner when space is needed.
 
 TMDb and OMDb results include TV movies and series. The production year
 comes from `.txt`, or from the classic EPG section of `.log` only when

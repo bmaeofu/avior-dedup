@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from datetime import date
+from pathlib import Path
 
 import requests
 from movie_metadata import config
@@ -284,6 +285,133 @@ def _rows(ctx, step, hits, rows, series=None, season=None):
             by_imdb[kind, iid] = row
 
 
+_TITLE_SPLIT = re.compile(r'\s+[-–—:]\s+|\s*[|]\s*')
+
+
+def _title_key(value) -> str:
+    return ' '.join(re.findall(r'[^\W_]+', str(value).casefold())) if isinstance(value, str) else ''
+
+
+def _episode_title_candidates(ctx: dict, series_row: dict) -> list[str]:
+    meta = ctx.get('meta') or {}
+    series_keys = {
+        key for key in (
+            _title_key(series_row.get('title')),
+            _title_key(series_row.get('original_title')),
+            _title_key(meta.get('series')),
+        ) if key
+    }
+    candidates: list[str] = []
+
+    def add(value) -> None:
+        key = _title_key(value)
+        if key and key not in series_keys and key not in candidates:
+            candidates.append(key)
+
+    add(ctx.get('recording_info'))
+    add(meta.get('bracketed_text_from_infoline'))
+    add(ctx.get('recording_title'))
+    video = ctx.get('video')
+    if video is not None:
+        stem = Path(str(video)).stem
+        for part in _TITLE_SPLIT.split(stem):
+            add(part)
+        add(stem)
+    return candidates
+
+
+def _title_match_score(episode_title, candidates: list[str]) -> int:
+    key = _title_key(episode_title)
+    if not key:
+        return 0
+    words = key.split()
+    best = 0
+    for candidate in candidates:
+        if key == candidate:
+            best = max(best, 1000 + len(words))
+            continue
+        if len(words) < 2 or len(candidate.split()) < 2:
+            continue
+        if f' {key} ' in f' {candidate} ' or f' {candidate} ' in f' {key} ':
+            best = max(best, 500 + min(len(words), len(candidate.split())))
+    return best
+
+
+def _season_source_hits(ctx: dict, step: _Step, series_row: dict, season: int, source: str) -> list:
+    ident = series_row.get('tmdb_id' if source == _TMDB else 'imdb_id')
+    if not ident:
+        return []
+    cache = ctx.setdefault('_provider_season_hits', {})
+    key = series_row['id'], season, source
+    if key in cache:
+        return cache[key]
+    if source == _TMDB:
+        data = step.get(source, f'tv/{ident}/season/{season}')
+        season_key, episodes_key = 'season_number', 'episodes'
+    else:
+        data = step.get(source, i=ident, Season=season)
+        season_key, episodes_key = 'Season', 'Episodes'
+    hits = []
+    if data:
+        if _number(data.get(season_key, season)) != season:
+            step.warn(_MISMATCH)
+        else:
+            hits = [(source, 'episode', item) for item in _records(data.get(episodes_key))]
+    cache[key] = hits
+    return hits
+
+
+def suggest_episode(ctx: dict, series_row: dict) -> tuple[int, int] | None:
+    """Suggest one episode of a selected series from the recording's title."""
+    if series_row.get('kind') != 'series':
+        return None
+    cache = ctx.setdefault('_provider_suggestions', {})
+    key = series_row['id']
+    if key in cache:
+        return cache[key]
+    candidates = _episode_title_candidates(ctx, series_row)
+    if not candidates:
+        cache[key] = None
+        return None
+    seasons = sorted(
+        (season for season in series_row.get('seasons') or [] if type(season) is int),
+        key=lambda season: (season == 0, season),
+    )
+    step = _Step(ctx)
+    best = None
+    for source, ident in ((_TMDB, series_row.get('tmdb_id')), (_OMDB, series_row.get('imdb_id'))):
+        if not ident:
+            continue
+        for season in seasons:
+            if ctx.get('cancelled', lambda: False)():
+                break
+            ctx['stage']('search')
+            for _, kind, hit in _season_source_hits(ctx, step, series_row, season, source):
+                if kind != 'episode':
+                    continue
+                title = _text(hit.get('name')) if source == _TMDB else _text(hit.get('Title'))
+                episode = _number(hit.get('episode_number')) if source == _TMDB else _number(hit.get('Episode'))
+                if not episode:
+                    continue
+                score = _title_match_score(title, candidates)
+                if not score:
+                    continue
+                released = hit.get('air_date') if source == _TMDB else _omdb_date(hit)
+                year = _year(released)
+                reference = ctx.get('source_year')
+                distance = abs(year - int(reference)) if year and reference else 9999
+                rank = -score, distance, season, episode
+                if best is None or rank < best[0]:
+                    best = (rank, season, episode, score, source)
+            if best and best[3] >= 1000 and best[4] == source:
+                break
+        if best and best[3] >= 1000:
+            break
+    result = (best[1], best[2]) if best and best[3] >= 500 else None
+    cache[key] = result
+    return result
+
+
 def _queries(ctx):
     meta = ctx['meta']
     base, variants = build_title_candidates(ctx['video'].stem, meta.get('title'), meta.get('bracketed_text_from_infoline'))
@@ -365,21 +493,8 @@ def episode_candidates(ctx: dict, series_row: dict, season: int) -> list[dict]:
         return cache[key]
     ctx['stage']('search')
     hits = []
-    for source, ident in ((_TMDB, series_row['tmdb_id']), (_OMDB, series_row['imdb_id'])):
-        if not ident:
-            continue
-        if source == _TMDB:
-            data = step.get(source, f'tv/{ident}/season/{season}')
-            season_key, episodes_key = 'season_number', 'episodes'
-        else:
-            data = step.get(source, i=ident, Season=season)
-            season_key, episodes_key = 'Season', 'Episodes'
-        if not data:
-            continue
-        if _number(data.get(season_key, season)) != season:
-            step.warn(_MISMATCH)
-            continue
-        hits.extend((source, 'episode', item) for item in _records(data.get(episodes_key)))
+    for source in (_TMDB, _OMDB):
+        hits.extend(_season_source_hits(ctx, step, series_row, season, source))
     ctx['stage']('details')
     rows = []
     _rows(ctx, step, hits, rows, series_row, season)

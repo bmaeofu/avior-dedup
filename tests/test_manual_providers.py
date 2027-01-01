@@ -95,6 +95,54 @@ def test_filtered_page_can_advance_and_no_reference_year_keeps_old_films(api):
     assert not ctx['has_more']
 
 
+def test_suggest_episode_from_title_across_seasons_and_caches(api):
+    ctx, data, calls = api
+    ctx['video'] = Path('The Killer Inside - Rache.mkv')
+    ctx['recording_title'] = 'The Killer Inside'
+    ctx['recording_info'] = 'Rache'
+    ctx['source_year'] = 2015
+    series = dict(id='series:12', kind='series', title='The Killer Inside',
+                  original_title='Mensonges', seasons=[1, 2], tmdb_id=12, imdb_id=None)
+    data['tv/12/season/1'] = {'season_number': 1, 'episodes': [
+        {'episode_number': 1, 'name': 'Andere', 'air_date': '2014-01-01'}]}
+    data['tv/12/season/2'] = {'season_number': 2, 'episodes': [
+        {'id': 33, 'episode_number': 3, 'name': 'Rache', 'air_date': '2015-02-01'}]}
+    data['tv/12/season/2/episode/3'] = dict(
+        id=33, name='Rache', air_date='2015-02-01', season_number=2, episode_number=3,
+    )
+    assert providers.suggest_episode(ctx, series) == (2, 3)
+    assert providers.suggest_episode(ctx, series) == (2, 3)
+    assert calls.count('tv/12/season/1') == calls.count('tv/12/season/2') == 1
+    episodes = providers.episode_candidates(ctx, series, 2)
+    assert [episode['episode'] for episode in episodes] == [3]
+    assert calls.count('tv/12/season/2') == 1
+
+
+def test_suggest_episode_uses_omdb_when_tmdb_is_absent(api):
+    ctx, data, _ = api
+    ctx['video'] = Path('Show - Echo.mkv')
+    ctx['recording_title'] = 'Show'
+    ctx['recording_info'] = 'Echo'
+    ctx['source_year'] = 2020
+    series = dict(id='series:1', kind='series', title='Show', original_title=None,
+                  seasons=[1], tmdb_id=None, imdb_id='tt1')
+    data[('tt1', 1)] = {'Season': '1', 'Episodes': [
+        {'Episode': '4', 'Title': 'Echo', 'Released': '5 Jun 2020'}]}
+    assert providers.suggest_episode(ctx, series) == (1, 4)
+
+
+def test_suggest_episode_returns_none_without_title_match(api):
+    ctx, data, _ = api
+    ctx['video'] = Path('Show - Unknown.mkv')
+    ctx['recording_title'] = 'Show'
+    ctx['recording_info'] = 'Unknown'
+    series = dict(id='series:1', kind='series', title='Show', original_title=None,
+                  seasons=[1], tmdb_id=12, imdb_id=None)
+    data['tv/12/season/1'] = {'season_number': 1, 'episodes': [
+        {'episode_number': 1, 'name': 'Echo', 'air_date': '2020-01-01'}]}
+    assert providers.suggest_episode(ctx, series) is None
+
+
 def test_old_series_specials_exact_episode_details_and_season_cache(api):
     ctx, data, calls = api
     ctx['meta']['series'] = 'Show'

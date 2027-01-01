@@ -49,6 +49,25 @@ def jobs(tmp_path, monkeypatch):
         manager.executor.shutdown()
 
 
+def test_preview_suggests_episode_and_falls_back_to_titles(preview, monkeypatch):
+    client, video, manual_candidates = preview
+    status = _step(client, video)
+    token = status['session']
+    assert status['suggested_id'] is None
+    suggested = _step(client, video, 'suggest', session=token, series_id='series')
+    assert suggested['view'] == 'episodes'
+    assert suggested['suggested_id'] == 'ep'
+    assert suggested['candidates'][0]['episode'] == 1
+    monkeypatch.setattr(manual_candidates, 'suggest_episode', lambda ctx, series: None)
+    fallback = _step(client, video, 'suggest', session=token, series_id='series')
+    assert fallback['view'] == 'titles'
+    assert fallback['suggested_id'] is None
+    assert fallback['candidates'][0]['id'] == 'series'
+    assert client.post(CANDIDATES, headers=AUTH, json=dict(
+        path=str(video), op='suggest', session=token, series_id='unknown',
+    )).status_code == 422
+
+
 def test_configured_token_rejects_missing_or_wrong_credentials(jobs):
     client, video = jobs
     data = {'action': 'rescrape', 'paths': [str(video)]}
@@ -244,6 +263,9 @@ def preview(jobs, monkeypatch):
         return [dict(id='ep', title='Episode', kind='episode', tmdb_series_id=series['tmdb_id'],
                      season=season, episode=1, tmdb_id=56, assessed=True, score=12)]
 
+    def suggest(ctx, series):
+        return (0, 1)
+
     def assess(ctx, rows, *, more=False):
         for row in rows:
             if more or row['id'] != 'm1':
@@ -251,6 +273,7 @@ def preview(jobs, monkeypatch):
 
     monkeypatch.setattr(manual_candidates, 'search_candidates', search)
     monkeypatch.setattr(manual_candidates, 'episode_candidates', episodes)
+    monkeypatch.setattr(manual_candidates, 'suggest_episode', suggest)
     monkeypatch.setattr(manual_candidates, 'rank_candidates', lambda ctx, rows: None)
     monkeypatch.setattr(manual_candidates, 'assess_candidates', assess)
     return client, video, manual_candidates

@@ -68,6 +68,13 @@ class _Episodes(_StrictRequest):
     season: int = Field(ge=0)
 
 
+class _Suggest(_StrictRequest):
+    path: str
+    session: str = Field(min_length=1)
+    op: Literal["suggest"]
+    series_id: str = Field(min_length=1)
+
+
 class _Choice(_StrictRequest):
     kind: Literal["movie", "episode"]
     tmdb_id: int | None = Field(gt=0)
@@ -123,19 +130,21 @@ class _Session:
     episodes: dict[tuple[str, int], list[dict]] = field(default_factory=dict)
     current: list[dict] = field(default_factory=list)
     public: dict = field(default_factory=lambda: {
-        "view": "titles", "has_more": False, "has_unassessed": False, "candidates": [], "warnings": [],
+        "view": "titles", "has_more": False, "has_unassessed": False, "candidates": [],
+        "warnings": [], "suggested_id": None,
     })
     task: asyncio.Task | None = None
     cancelled: bool = False
     stage: str = "search"
     error: str | None = None
 
-    def update(self, req: _Search | _Continue | _Episodes, series: dict | None) -> dict:
+    def update(self, req: _Search | _Continue | _Episodes | _Suggest, series: dict | None) -> dict:
         from avior_dedup.scraper import manual_candidates as api
 
         ctx = self.ctx
         view = self.public["view"]
         rows = self.current
+        suggested = None
         load = req.op in ("search", "more")
         if load:
             self.page += 1
@@ -147,6 +156,24 @@ class _Session:
             if load:
                 self.episodes[key] = api.episode_candidates(ctx, series, req.season)
             rows = self.episodes[key]
+        elif isinstance(req, _Suggest):
+            found = api.suggest_episode(ctx, series)
+            if found is None:
+                view, rows = "titles", self.titles
+            else:
+                season, episode = found
+                view = "episodes"
+                key = (req.series_id, season)
+                load = key not in self.episodes
+                if load:
+                    self.episodes[key] = api.episode_candidates(ctx, series, season)
+                rows = self.episodes[key]
+                row = next((item for item in rows
+                            if item.get("season") == season and item.get("episode") == episode), None)
+                if row is None:
+                    view, rows = "titles", self.titles
+                else:
+                    suggested = row["id"]
         elif req.op == "titles":
             view, rows = "titles", self.titles
 
@@ -162,6 +189,7 @@ class _Session:
             "view": view, "has_more": view == "titles" and ctx["has_more"],
             "has_unassessed": any(not row.get("assessed") for row in rows),
             "candidates": [_public_row(row) for row in rows], "warnings": list(ctx["warnings"]),
+            "suggested_id": suggested,
         }
 
 
@@ -225,7 +253,8 @@ def _checked_session(token: str, path: str, ctx: dict) -> _Session:
     return state
 
 
-async def _update(token: str, state: _Session, req: _Search | _Continue | _Episodes, series: dict | None) -> None:
+async def _update(token: str, state: _Session, req: _Search | _Continue | _Episodes | _Suggest,
+                  series: dict | None) -> None:
     from avior_dedup.selection_files import SelectionError
 
     try:
@@ -251,7 +280,7 @@ async def _update(token: str, state: _Session, req: _Search | _Continue | _Episo
 
 
 @candidate_router.post("", status_code=202)
-async def preview(req: _Search | _Continue | _Episodes) -> dict[str, str]:
+async def preview(req: _Search | _Continue | _Episodes | _Suggest) -> dict[str, str]:
     series = None
     if isinstance(req, _Search):
         token, state = _new_session(req.path, await asyncio.to_thread(_context, req.path, False))
@@ -264,6 +293,10 @@ async def preview(req: _Search | _Continue | _Episodes) -> dict[str, str]:
             series = next((row for row in state.titles if row["kind"] == "series" and row["id"] == req.series_id), None)
             if series is None or req.season not in series["seasons"]:
                 raise HTTPException(422, "Unknown series or season")
+        elif isinstance(req, _Suggest):
+            series = next((row for row in state.titles if row["kind"] == "series" and row["id"] == req.series_id), None)
+            if series is None:
+                raise HTTPException(422, "Unknown series")
         elif ((req.op == "more" and not state.public["has_more"])
               or (req.op == "assess" and not state.public["has_unassessed"])
               or (req.op == "titles" and state.public["view"] != "episodes")):

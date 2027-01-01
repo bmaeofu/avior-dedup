@@ -18,10 +18,10 @@ from movie_metadata.text_utils import extract_description, read_text
 
 from ..selected_recordings import _validate
 from ..selection_files import SelectionError, _regular
-from .manual_providers import episode_candidates, fetch_choice, search_candidates
+from .manual_providers import episode_candidates, fetch_choice, search_candidates, suggest_episode
 
-__all__ = ['recording_context', 'search_candidates', 'episode_candidates', 'rank_candidates',
-           'assess_candidates', 'fetch_choice']
+__all__ = ['recording_context', 'search_candidates', 'episode_candidates', 'suggest_episode',
+           'rank_candidates', 'assess_candidates', 'fetch_choice']
 
 _AIRTIME = re.compile(r'\d{1,2}:\d{2}\.\.\d{1,2}:\d{2}')
 _TECHNICAL = re.compile(
