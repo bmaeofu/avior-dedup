@@ -35,6 +35,10 @@ class _SearchTimeout(Exception):
     pass
 
 
+class _Cancelled(Exception):
+    pass
+
+
 def _rating_config() -> RunConfig:
     return RunConfig(use_plot_similarity=False, write_plot_comparison_data=False, print_score=False)
 
@@ -151,7 +155,8 @@ def _write_nfo(video: Path, original: bytes | None, choice: dict, detail: dict,
 
 def process_episode(video: Path, *, series_name: str, season: int | None,
                     episode_hint: int | None, timeout_seconds: int,
-                    runtime: dict[str, Any]) -> dict[str, Any]:
+                    runtime: dict[str, Any],
+                    cancel_requested: Callable[[], bool] | None = None) -> dict[str, Any]:
     """Process one episode; provider/runtime state is shared by the job."""
     from .scraper import manual_candidates as api
     from .scraper.manual_providers import in_range
@@ -159,7 +164,14 @@ def process_episode(video: Path, *, series_name: str, season: int | None,
     started = time.monotonic()
     deadline = started + float(timeout_seconds)
     runtime['deadline'] = deadline
+    cancelled = cancel_requested or (lambda: False)
+
+    def check_cancelled() -> None:
+        if cancelled():
+            raise _Cancelled
+
     path = video
+    check_cancelled()
     if not video.exists():
         return _result(path, 'skipped', 'missing_file')
     try:
@@ -170,7 +182,7 @@ def process_episode(video: Path, *, series_name: str, season: int | None,
         return _result(path, 'failed', 'write_failed')
     ctx['provider_runtime'] = runtime
     ctx['deadline'] = deadline
-    ctx['cancelled'] = lambda: False
+    ctx['cancelled'] = cancelled
     ctx['stage'] = lambda _name: None
     try:
         original = _nfo_bytes(video)
@@ -196,9 +208,11 @@ def process_episode(video: Path, *, series_name: str, season: int | None,
             ctx, series_name=series_name, season=hint_season, episode_hint=hint_episode,
         )
     except SelectionError:
+        check_cancelled()
         if time.monotonic() >= deadline:
             return _result(path, 'failed', 'search_timeout')
         return _result(path, 'failed', 'provider_unavailable')
+    check_cancelled()
     status = resolved.get('status')
     if status != 'unique':
         if status == 'unavailable':
@@ -211,6 +225,7 @@ def process_episode(video: Path, *, series_name: str, season: int | None,
     choice['fingerprint'] = ctx.get('fingerprint')
     if time.monotonic() >= deadline:
         return _result(path, 'failed', 'search_timeout')
+    check_cancelled()
     try:
         afterworks = _write_nfo(video, original, choice, detail, deadline, ctx)
     except _SearchTimeout:
@@ -249,10 +264,16 @@ def run_episode_prefill_job(payload: dict[str, Any], *,
         hint = hints.get(raw) if isinstance(hints, dict) else None
         season = hint.get('season') if isinstance(hint, dict) else None
         episode_hint = hint.get('episode') if isinstance(hint, dict) else None
-        result = process_episode(
-            video, series_name=series_name, season=season, episode_hint=episode_hint,
-            timeout_seconds=timeout_seconds, runtime=runtime,
-        )
+        try:
+            result = process_episode(
+                video, series_name=series_name, season=season, episode_hint=episode_hint,
+                timeout_seconds=timeout_seconds, runtime=runtime,
+                cancel_requested=cancel_requested,
+            )
+        except _Cancelled:
+            break
+        if cancel_requested is not None and cancel_requested():
+            break
         results.append(result)
         if progress is not None:
             progress({'result': result})

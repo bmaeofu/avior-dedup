@@ -151,6 +151,44 @@ def test_ambiguous_or_timeout_is_reported_without_write(video, monkeypatch):
     assert calls
 
 
+def test_cancel_during_episode_stops_without_writing_or_reporting(tmp_path, monkeypatch):
+    from avior_dedup.scraper import manual_candidates as api
+
+    first = tmp_path / 'Serie - Eins.mkv'
+    second = tmp_path / 'Serie - Zwei.mkv'
+    first.write_bytes(b'video')
+    second.write_bytes(b'video')
+    cancelled = {'value': False}
+    calls = []
+
+    def resolve(ctx, *, series_name, season, episode_hint=None):
+        calls.append(series_name)
+        assert ctx['cancelled']() is False
+        cancelled['value'] = True
+        return {
+            'status': 'unique', 'choice': dict(CHOICE), 'detail': dict(DETAIL),
+            'matches': [dict(CHOICE)], 'reason': None,
+        }
+
+    monkeypatch.setattr(api, 'recording_context', lambda path, require_nfo=True: _context(path))
+    monkeypatch.setattr(api, 'resolve_episode_match', resolve)
+    events = []
+    paths = [str(first), str(second)]
+    results = episode_prefill.run_episode_prefill_job(
+        {
+            'series_name': 'Serie', 'timeout_seconds': 60, 'paths': paths,
+            'hints': {path: {'season': 1, 'episode': 2} for path in paths},
+        },
+        progress=events.append,
+        cancel_requested=lambda: cancelled['value'],
+    )
+    assert results == []
+    assert calls == ['Serie']
+    assert not first.with_suffix('.nfo').exists()
+    assert not second.with_suffix('.nfo').exists()
+    assert [event for event in events if 'result' in event] == []
+
+
 def test_missing_video_is_skipped(tmp_path):
     result = episode_prefill.process_episode(
         tmp_path / 'missing.mkv', series_name='Serie', season=1, episode_hint=2,

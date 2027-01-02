@@ -196,7 +196,8 @@ exclusive with scraper, add-rating and manual jobs; a busy workspace returns
 `409`. Poll `GET /api/selection/episode-prefill/jobs/{client_job_id}` for
 `running`, `cancelled`, `total`, `done`, `ok`, `skipped`, `failed`, `current`,
 `error`, `results` and `pending_afterworks`. `DELETE` requests a durable
-cancel; the current episode finishes before the job stops.
+cancel; the worker checks it between provider requests and skips the current
+episode without writing its NFO before the job stops.
 
 The worker searches the exact series identity and only the season supplied by
 the hint. It never scans all seasons, never asks the LLM or plot similarity,
