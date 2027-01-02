@@ -208,19 +208,19 @@ provider warnings when one was unavailable. `DELETE` requests a durable
 cancel; the worker checks it between provider requests and skips the current
 episode without writing its NFO before the job stops.
 
-The worker searches the exact series identity and only the season supplied by
-the hint. It never scans all seasons and never asks the LLM or plot similarity.
-An exact localized episode title can establish the episode number; the other
-configured provider then confirms the same season and episode number, with
-matching series and episode IDs when both provide them. Localized titles from
-TMDb and OMDb may differ. If no provider title matches, a supplied episode
-hint selects the episode only when every configured provider lists that number
-and the provider details agree. Multiple matching titles, conflicting episode
-numbers or conflicting provider IDs skip the episode; partial title matches
-are never used without a confirmed episode number. For an existing NFO it
-preserves the existing XML,
-identity fields and ratings, adding only missing identity and provider
-ratings; missing NFOs are created. Unparseable or conflicting NFOs are skipped
+The worker first searches the exact series identity in the season supplied by
+the hint. If that finds no episode (for example a guide starts at season 0
+while the providers start at season 1), it searches all seasons for an exact
+title candidate from the recording. A supplied episode hint selects an episode
+only when every configured provider lists that number and the provider details
+agree. Multiple provider-confirmed seasons are ranked with the shared library
+score, plot similarity and LLM assessment; ties or conflicting provider IDs
+still skip the episode. Partial title matches are never used without a
+confirmed episode number. Localized TMDb and OMDb titles may differ when the
+season/episode number and IDs agree. For an existing NFO it preserves the
+existing XML, identity fields and ratings, adding only missing identity and
+provider ratings; missing NFOs are created. Unparseable or conflicting NFOs
+are skipped
 with `nfo_not_preservable`. A per-episode `timeout_seconds` (15–600) bounds
 provider calls, retries, waits, NFO preparation and lock wait up to the commit;
 a timeout before the commit skips the write with `failed` / `search_timeout`.

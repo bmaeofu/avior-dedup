@@ -653,6 +653,58 @@ def test_resolver_none_unknown_and_invalid_inputs(api, monkeypatch):
         providers.resolve_episode_match(ctx, series_name='Show', season=1, episode_hint=0)
 
 
+def test_resolver_falls_back_to_other_season_by_exact_title(api, monkeypatch):
+    ctx, data, _ = api
+    _resolver_ctx(ctx)
+    ctx['recording_info'] = 'Pilot'
+    _tmdb_show(data, external_imdb='tt1', episode_external='tt9')
+    data['tv/12']['seasons'] = [{'season_number': 0}, {'season_number': 1}]
+    data['tv/12/season/0'] = {'season_number': 0, 'episodes': []}
+    _omdb_show(data)
+    data[('tt1', 0)] = {'Season': '0', 'Episodes': []}
+    result = providers.resolve_episode_match(ctx, series_name='Show', season=0, episode_hint=1)
+    assert result['status'] == 'unique' and result['choice']['season'] == 1
+    assert result['choice']['episode'] == 3
+
+
+def test_resolver_fallback_uses_scores_for_multiple_seasons(api, monkeypatch):
+    ctx, data, _ = api
+    _resolver_ctx(ctx)
+    ctx['recording_info'] = 'Pilot'
+    _tmdb_show(data, external_imdb='tt1', episode_external='tt9')
+    data['tv/12']['seasons'] = [{'season_number': 0}, {'season_number': 1}, {'season_number': 2}]
+    data['tv/12/season/0'] = {'season_number': 0, 'episodes': []}
+    data['tv/12/season/1'] = {'season_number': 1, 'episodes': [
+        {'id': 33, 'episode_number': 3, 'name': 'Pilot', 'air_date': '2020-06-05'}]}
+    data['tv/12/season/2'] = {'season_number': 2, 'episodes': [
+        {'id': 34, 'episode_number': 4, 'name': 'Pilot', 'air_date': '2021-06-05'}]}
+    data['tv/12/season/1/episode/3'] = {
+        'id': 33, 'name': 'Pilot', 'air_date': '2020-06-05',
+        'season_number': 1, 'episode_number': 3, 'external_ids': {'imdb_id': 'tt9'}}
+    data['tv/12/season/2/episode/4'] = {
+        'id': 34, 'name': 'Pilot', 'air_date': '2021-06-05',
+        'season_number': 2, 'episode_number': 4, 'external_ids': {'imdb_id': 'tt10'}}
+    _omdb_show(data)
+    data['tt1']['totalSeasons'] = '2'
+    data[('tt1', 0)] = {'Season': '0', 'Episodes': []}
+    data[('tt1', 1)] = {'Season': '1', 'Episodes': [
+        {'Episode': '3', 'Title': 'Pilot', 'Released': '5 Jun 2020', 'imdbID': 'tt9'}]}
+    data[('tt1', 2)] = {'Season': '2', 'Episodes': [
+        {'Episode': '4', 'Title': 'Pilot', 'Released': '5 Jun 2021', 'imdbID': 'tt10'}]}
+    data['tt9'] = {**omdb(9, 'episode', SeriesID='tt1', Season='1', Episode='3'), 'Title': 'Pilot'}
+    data['tt10'] = {**omdb(10, 'episode', SeriesID='tt1', Season='2', Episode='4'), 'Title': 'Pilot'}
+    from avior_dedup.scraper import manual_candidates as manual
+    def rank(_ctx, rows):
+        for row in rows:
+            row['score'] = 90 if row['season'] == 2 else 50
+        rows.sort(key=lambda row: row['score'], reverse=True)
+    monkeypatch.setattr(manual, 'rank_candidates', rank)
+    monkeypatch.setattr(manual, 'assess_candidates', lambda _ctx, _rows: None)
+    result = providers.resolve_episode_match(ctx, series_name='Show', season=0, episode_hint=1)
+    assert result['status'] == 'unique'
+    assert (result['choice']['season'], result['choice']['episode']) == (2, 4)
+
+
 def test_resolver_deadline_and_provider_timeout_are_safe(api, monkeypatch):
     ctx, data, calls = api
     _resolver_ctx(ctx)

@@ -528,6 +528,7 @@ def _episode_title_candidates(ctx: dict, series_row: dict) -> list[str]:
         if key and key not in series_keys and key not in candidates:
             candidates.append(key)
 
+    add(ctx.get('hint_episode_title'))
     add(ctx.get('recording_info'))
     add(meta.get('bracketed_text_from_infoline'))
     add(ctx.get('recording_title'))
@@ -632,6 +633,38 @@ def suggest_episode(ctx: dict, series_row: dict) -> tuple[int, int] | None:
     result = (best[1], best[2]) if best and best[3] >= 500 else None
     cache[key] = result
     return result
+
+
+def _episode_candidate_pairs(ctx: dict, series_row: dict) -> list[tuple[int, int]]:
+    """Exact-title candidates across every provider season (fallback only)."""
+    if series_row.get('kind') != 'series':
+        return []
+    candidates = _episode_title_candidates(ctx, series_row)
+    if not candidates:
+        return []
+    seasons = sorted(
+        (season for season in series_row.get('seasons') or [] if type(season) is int),
+        key=lambda season: (season == 0, season),
+    )
+    step = _Step(ctx)
+    pairs: list[tuple[int, int]] = []
+    for source, ident in ((_TMDB, series_row.get('tmdb_id')), (_OMDB, series_row.get('imdb_id'))):
+        if not ident:
+            continue
+        for season in seasons:
+            if _cancelled(ctx):
+                return pairs
+            for _, kind, hit in _season_source_hits(ctx, step, series_row, season, source):
+                if kind != 'episode':
+                    continue
+                title = _text(hit.get('name')) if source == _TMDB else _text(hit.get('Title'))
+                episode = _number(hit.get('episode_number')) if source == _TMDB else _number(hit.get('Episode'))
+                if not episode or _title_match_score(title, candidates) < 1000:
+                    continue
+                pair = (season, episode)
+                if pair not in pairs:
+                    pairs.append(pair)
+    return pairs
 
 
 def _queries(ctx):
@@ -1626,13 +1659,99 @@ def _resolve_episode_flow(ctx: dict, runtime: dict, *, series_name: str,
                             choice=choice, detail=detail, episode_hint=episode_hint)
 
 
+def _fallback_episode_match(ctx: dict, runtime: dict, *, series_name: str,
+                           original: dict, checked: list[str]) -> dict | None:
+    """Resolve a failed season hint through exact title candidates in all seasons."""
+    series = original.get('series')
+    if not isinstance(series, dict):
+        return None
+    pairs = _episode_candidate_pairs(ctx, series)
+    if not pairs:
+        return None
+    if _deadline_passed(runtime):
+        return _resolver_result(ctx, runtime, 'unavailable', 'search_timeout',
+                                series=series, episode_hint=original.get('episode_hint'))
+    verified: list[dict] = []
+    for season, episode in pairs:
+        if _deadline_passed(runtime):
+            return _resolver_result(ctx, runtime, 'unavailable', 'search_timeout',
+                                    series=series, episode_hint=original.get('episode_hint'))
+        result = _resolve_episode_flow(
+            ctx, runtime, series_name=series_name, season=season,
+            episode_hint=episode, checked=checked,
+        )
+        if result.get('status') == 'unique':
+            verified.append(result)
+    if not verified:
+        return None
+    if len(verified) == 1:
+        return verified[0]
+    # Same-season duplicates remain ambiguous: title/LLM scores cannot prove
+    # which of two identically titled episodes the recording contains.
+    if len({result['choice']['season'] for result in verified}) == 1:
+        return None
+    from . import manual_candidates as manual_api
+
+    rows: list[dict] = []
+    by_id: dict[str, dict] = {}
+    for result in verified:
+        choice = result['choice']
+        detail = result['detail']
+        series_row = result.get('series') or series
+        row_id = (f"episode:{choice.get('tmdb_id') or choice.get('imdb_id')}:"
+                  f"{choice['season']}:{choice['episode']}")
+        row = {
+            'id': row_id, 'kind': 'episode',
+            'title': detail.get('title') or '',
+            'original_title': detail.get('original_title'),
+            'tmdb_id': choice.get('tmdb_id'), 'imdb_id': choice.get('imdb_id'),
+            'tmdb_series_id': choice.get('tmdb_series_id'),
+            'imdb_series_id': choice.get('imdb_series_id'),
+            'series_title': detail.get('series_title') or series_row.get('title'),
+            'season': choice['season'], 'episode': choice['episode'],
+            'year': detail.get('year'), 'runtime': detail.get('runtime'),
+            'plot': detail.get('overview'),
+            'cast': [item.get('name') for item in (detail.get('credits') or {}).get('cast') or []],
+            'countries': [item.get('name') for item in detail.get('production_countries') or []],
+            'detail': detail, 'score': None, 'plot_sim_score': None,
+            'fit': None, 'reason': None, 'assessed': False,
+        }
+        rows.append(row)
+        by_id[row_id] = result
+    try:
+        manual_api.rank_candidates(ctx, rows)
+        manual_api.assess_candidates(ctx, rows)
+    except Exception:
+        return None
+    def rank_value(row: dict) -> tuple:
+        score, fit = row.get('score'), row.get('fit')
+        return (
+            score is not None, score if isinstance(score, (int, float)) else -1,
+            fit is not None, fit if isinstance(fit, (int, float)) else -1,
+        )
+    rows.sort(key=rank_value, reverse=True)
+    if len(rows) > 1 and rank_value(rows[0]) == rank_value(rows[1]):
+        return None
+    if rank_value(rows[0])[0] is False and rank_value(rows[0])[2] is False:
+        return None
+    return by_id.get(rows[0]['id'])
+
+
 def resolve_episode_match(ctx: dict, *, series_name: str, season: int | None,
                           episode_hint: int | None = None) -> dict:
     """Strictly resolve exactly one episode of one series for automatic writing."""
     runtime = _runtime(ctx)
     configured = runtime.get('configured') or ()
     checked = [source for source in _SOURCES if source in configured]
-    return _resolve_episode_flow(
+    result = _resolve_episode_flow(
         ctx, runtime, series_name=series_name, season=season,
         episode_hint=episode_hint, checked=checked,
     )
+    if (result.get('reason') in ('no_episode', 'ambiguous_episode')
+            and result.get('series')):
+        fallback = _fallback_episode_match(
+            ctx, runtime, series_name=series_name, original=result, checked=checked,
+        )
+        if fallback is not None:
+            return fallback
+    return result
