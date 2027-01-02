@@ -1262,8 +1262,15 @@ def _episode_match_entry(source: str, identity: dict, season: int, episode: int,
     }
 
 
+def _episode_item_detail(step: _Step, source: str, identity: dict, season: int, item: dict):
+    if source == _TMDB:
+        return _tmdb_episode_detail(step, identity, season, item)
+    return _omdb_episode_detail(step, identity, season, item)
+
+
 def _match_source_items(step: _Step, source: str, identity: dict, season: int,
-                        items: list[dict], candidates: list[str]):
+                        items: list[dict], candidates: list[str],
+                        target_episode: int | None = None):
     titled = [item for item in items if item.get('title') is not None]
     untitled = [item for item in items if item.get('title') is None]
     exact: list[tuple[dict, dict | None]] = []
@@ -1277,33 +1284,31 @@ def _match_source_items(step: _Step, source: str, identity: dict, season: int,
             partial.append(_episode_match_entry(
                 source, identity, season, item['episode'], item['title'], False,
                 tmdb_id=item.get('tmdb_id'), imdb_id=item.get('imdb_id')))
-    for item in untitled:
-        if _cancelled(step.ctx):
-            return 'cancelled', [], []
-        if source == _TMDB:
-            status, detail = _tmdb_episode_detail(step, identity, season, item)
-        else:
-            status, detail = _omdb_episode_detail(step, identity, season, item)
-        if status in ('deadline', 'cancelled'):
-            return status, [], []
-        if status == 'conflict':
-            outcome_error = 'conflict'
-            continue
-        if status != 'ok' or not detail:
-            outcome_error = outcome_error or 'unavailable'
-            continue
-        title = detail.get('title')
-        score = _title_match_score(title, candidates)
-        if score >= 1000:
-            exact.append((
-                {'source': source, 'episode': detail.get('episode') or item['episode'],
-                 'title': title, 'air_date': detail.get('release_date'),
-                 'tmdb_id': detail.get('tmdb_id'), 'imdb_id': detail.get('imdb_id')},
-                detail))
-        elif score >= 500:
-            partial.append(_episode_match_entry(
-                source, identity, season, item['episode'], title, False,
-                tmdb_id=detail.get('tmdb_id'), imdb_id=detail.get('imdb_id')))
+    if target_episode is None:
+        for item in untitled:
+            if _cancelled(step.ctx):
+                return 'cancelled', [], []
+            status, detail = _episode_item_detail(step, source, identity, season, item)
+            if status in ('deadline', 'cancelled'):
+                return status, [], []
+            if status == 'conflict':
+                outcome_error = 'conflict'
+                continue
+            if status != 'ok' or not detail:
+                outcome_error = outcome_error or 'unavailable'
+                continue
+            title = detail.get('title')
+            score = _title_match_score(title, candidates)
+            if score >= 1000:
+                exact.append((
+                    {'source': source, 'episode': detail.get('episode') or item['episode'],
+                     'title': title, 'air_date': detail.get('release_date'),
+                     'tmdb_id': detail.get('tmdb_id'), 'imdb_id': detail.get('imdb_id')},
+                    detail))
+            elif score >= 500:
+                partial.append(_episode_match_entry(
+                    source, identity, season, item['episode'], title, False,
+                    tmdb_id=detail.get('tmdb_id'), imdb_id=detail.get('imdb_id')))
     if outcome_error and not exact:
         return outcome_error, [], partial
     if len(exact) > 1:
@@ -1311,27 +1316,44 @@ def _match_source_items(step: _Step, source: str, identity: dict, season: int,
             source, identity, season, item['episode'], item.get('title'), True,
             tmdb_id=item.get('tmdb_id'), imdb_id=item.get('imdb_id')) for item, _ in exact]
         return 'ambiguous', listing, partial
-    if not exact:
-        return 'ok', [], partial
-    item, prefetched = exact[0]
-    detail = prefetched
-    if detail is None:
-        if source == _TMDB:
-            status, detail = _tmdb_episode_detail(step, identity, season, item)
-        else:
-            status, detail = _omdb_episode_detail(step, identity, season, item)
+    if exact:
+        item, prefetched = exact[0]
+        if target_episode is not None and item['episode'] != target_episode:
+            return 'conflict', [], partial
+        detail = prefetched
+        if detail is None:
+            status, detail = _episode_item_detail(step, source, identity, season, item)
+            if status in ('deadline', 'cancelled', 'conflict', 'unavailable'):
+                return status, [], partial
+            if not detail:
+                return 'unavailable', [], partial
+        if _title_match_score(detail.get('title'), candidates) < 1000:
+            return 'conflict', [], partial
+        if detail.get('season') != season or detail.get('episode') != item['episode']:
+            return 'conflict', [], partial
+        entry = _episode_match_entry(
+            source, identity, season, detail['episode'], detail.get('title'), True,
+            tmdb_id=detail.get('tmdb_id'), imdb_id=detail.get('imdb_id'), sources=(source,))
+        return 'ok', [(entry, detail)], partial
+    if target_episode is not None:
+        matched = [item for item in items if item.get('episode') == target_episode]
+        if len(matched) > 1:
+            return 'conflict', [], partial
+        if not matched:
+            return 'ok', [], partial
+        item = matched[0]
+        status, detail = _episode_item_detail(step, source, identity, season, item)
         if status in ('deadline', 'cancelled', 'conflict', 'unavailable'):
             return status, [], partial
         if not detail:
             return 'unavailable', [], partial
-    if _title_match_score(detail.get('title'), candidates) < 1000:
-        return 'conflict', [], partial
-    if detail.get('season') != season or detail.get('episode') != item['episode']:
-        return 'conflict', [], partial
-    entry = _episode_match_entry(
-        source, identity, season, detail['episode'], detail.get('title'), True,
-        tmdb_id=detail.get('tmdb_id'), imdb_id=detail.get('imdb_id'), sources=(source,))
-    return 'ok', [(entry, detail)], partial
+        if detail.get('season') != season or detail.get('episode') != target_episode:
+            return 'conflict', [], partial
+        entry = _episode_match_entry(
+            source, identity, season, target_episode, detail.get('title'), True,
+            tmdb_id=detail.get('tmdb_id'), imdb_id=detail.get('imdb_id'), sources=(source,))
+        return 'ok', [(entry, detail)], partial
+    return 'ok', [], partial
 
 
 def _resolve_episode_flow(ctx: dict, runtime: dict, *, series_name: str,
@@ -1456,13 +1478,85 @@ def _resolve_episode_flow(ctx: dict, runtime: dict, *, series_name: str,
         return _resolver_result(ctx, runtime, 'unavailable', 'provider_unavailable',
                                 series=series, matches=[entry for entry, _ in resolved.values()],
                                 episode_hint=episode_hint)
-    if not resolved:
+
+    events = list(resolved.values())
+    numbers = {detail.get('episode') for _, detail in events}
+    if len(numbers) > 1:
+        return _resolver_result(ctx, runtime, 'ambiguous', 'provider_conflict',
+                                series=series,
+                                matches=[entry for entry, _ in events] + partial_matches,
+                                episode_hint=episode_hint)
+    target_episode = None
+    if numbers:
+        target_episode = next(iter(numbers))
+        if type(target_episode) is not int or target_episode < 1:
+            return _resolver_result(ctx, runtime, 'ambiguous', 'provider_conflict',
+                                    series=series,
+                                    matches=[entry for entry, _ in events] + partial_matches,
+                                    episode_hint=episode_hint)
+        if episode_hint is not None and target_episode != episode_hint:
+            return _resolver_result(ctx, runtime, 'ambiguous', 'provider_conflict',
+                                    series=series,
+                                    matches=[entry for entry, _ in events] + partial_matches,
+                                    episode_hint=episode_hint)
+    elif episode_hint is not None:
+        target_episode = episode_hint
+    if target_episode is None:
         return _resolver_result(ctx, runtime, 'none', 'no_episode', series=series,
                                 matches=partial_matches, episode_hint=episode_hint)
-    if len(resolved) != len(checked):
-        return _resolver_result(ctx, runtime, 'unavailable', 'provider_unavailable',
-                                series=series, matches=[entry for entry, _ in resolved.values()],
-                                episode_hint=episode_hint)
+
+    unresolved = [source for source in checked if source not in resolved]
+    if unresolved:
+        failed = conflict = deadline = ambiguous = False
+        for source in unresolved:
+            _, items = season_outcomes[source]
+            status, exact, _partial = _match_source_items(
+                step, source, identity, season, items, candidates,
+                target_episode=target_episode,
+            )
+            if status == 'deadline':
+                deadline = True
+                break
+            if status == 'cancelled':
+                failed = True
+                continue
+            if status == 'unavailable':
+                failed = True
+                continue
+            if status == 'conflict':
+                conflict = True
+                continue
+            if status == 'ambiguous':
+                ambiguous = True
+                ambiguous_matches.extend(exact)
+                continue
+            if exact:
+                resolved[source] = exact[0]
+        if deadline:
+            return _resolver_result(ctx, runtime, 'unavailable', 'search_timeout',
+                                    series=series, episode_hint=episode_hint)
+        if conflict:
+            return _resolver_result(ctx, runtime, 'ambiguous', 'provider_conflict',
+                                    series=series,
+                                    matches=[entry for entry, _ in resolved.values()] + partial_matches,
+                                    episode_hint=episode_hint)
+        if ambiguous:
+            matches = ambiguous_matches + [entry for entry, _ in resolved.values()] + partial_matches
+            return _resolver_result(ctx, runtime, 'ambiguous', 'ambiguous_episode',
+                                    series=series, matches=matches, episode_hint=episode_hint)
+        if failed:
+            return _resolver_result(ctx, runtime, 'unavailable', 'provider_unavailable',
+                                    series=series,
+                                    matches=[entry for entry, _ in resolved.values()] + partial_matches,
+                                    episode_hint=episode_hint)
+        if not resolved:
+            return _resolver_result(ctx, runtime, 'none', 'no_episode', series=series,
+                                    matches=partial_matches, episode_hint=episode_hint)
+        if len(resolved) != len(checked):
+            return _resolver_result(ctx, runtime, 'ambiguous', 'provider_conflict',
+                                    series=series,
+                                    matches=[entry for entry, _ in resolved.values()] + partial_matches,
+                                    episode_hint=episode_hint)
 
     entries = [resolved[source][0] for source in checked if source in resolved]
     details = {source: resolved[source][1] for source in resolved}

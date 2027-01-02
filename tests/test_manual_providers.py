@@ -572,7 +572,7 @@ def test_resolver_requires_configured_provider_match_and_no_network_error_for_mi
     _resolver_ctx(ctx)
     _tmdb_show(data, external_imdb='tt1', episode_external='tt9')
     _omdb_show(data, episode_title='Andere')
-    data['omdb', 'series', 'Show', 1] = {'Response': 'False', 'Error': 'Movie not found!'}
+    data[('tt1', 1)] = requests.Timeout('https://private')
     result = providers.resolve_episode_match(ctx, series_name='Show', season=1)
     assert result['status'] == 'unavailable' and result['reason'] == 'provider_unavailable'
     # OMDb was still asked for the one requested season after the TMDb hit.
@@ -669,3 +669,44 @@ def test_resolver_deadline_and_provider_timeout_are_safe(api, monkeypatch):
     assert calls.count(('tmdb', 'tv', 'Show', 1)) == 3
     assert len(calls) == 6
     assert 'private' not in str(failed['warnings']) and 'https:' not in str(failed['warnings'])
+
+
+def test_resolver_accepts_localized_episode_title_by_number_and_id(api):
+    ctx, data, _ = api
+    _resolver_ctx(ctx)
+    _tmdb_show(data, episode_name='Pilot', external_imdb='tt1', episode_external='tt9')
+    _omdb_show(data, episode_title='Pilote')
+    result = providers.resolve_episode_match(ctx, series_name='Show', season=1)
+    assert result['status'] == 'unique' and result['reason'] is None
+    assert result['choice']['tmdb_id'] == 33 and result['choice']['imdb_id'] == 'tt9'
+    assert result['matches'][0]['sources'] == ['TMDb', 'OMDb']
+    assert (result['matches'][0]['season'], result['matches'][0]['episode']) == (1, 3)
+
+
+def test_resolver_uses_episode_hint_when_titles_differ(api):
+    ctx, data, _ = api
+    _resolver_ctx(ctx)
+    ctx['recording_info'] = 'Andere Beschreibung'
+    _tmdb_show(data, episode_name='Deutscher Titel', external_imdb='tt1', episode_external='tt9')
+    _omdb_show(data, episode_title='Titre')
+    result = providers.resolve_episode_match(ctx, series_name='Show', season=1, episode_hint=3)
+    assert result['status'] == 'unique' and result['reason'] is None
+    assert result['choice']['episode'] == 3 and result['choice']['imdb_id'] == 'tt9'
+
+
+def test_resolver_provider_conflict_when_same_episode_has_different_imdb_ids(api):
+    ctx, data, _ = api
+    _resolver_ctx(ctx)
+    _tmdb_show(data, episode_name='Pilot', external_imdb='tt1', episode_external='tt9')
+    _omdb_show(data, episode_title='Pilote', episode_imdb='tt10')
+    result = providers.resolve_episode_match(ctx, series_name='Show', season=1, episode_hint=3)
+    assert result['status'] == 'ambiguous' and result['reason'] == 'provider_conflict'
+
+
+def test_resolver_conflicts_when_number_missing_in_other_provider(api):
+    ctx, data, _ = api
+    _resolver_ctx(ctx)
+    _tmdb_show(data, episode_name='Pilot', external_imdb='tt1', episode_external='tt9')
+    _omdb_show(data, episode=4, episode_title='Pilote')
+    result = providers.resolve_episode_match(ctx, series_name='Show', season=1)
+    assert result['status'] == 'ambiguous' and result['reason'] == 'provider_conflict'
