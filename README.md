@@ -173,7 +173,9 @@ the `session` and the selected `candidate_id` replaces the NFO. Choose a
 movie or an episode, never a series. A changed recording requires a new
 preview. The worker rechecks the IDs, writes available ratings and clears
 the failure marker on success. Later Add Rating runs keep the chosen IDs.
-Use an explicit rescrape to search automatically again.
+Use an explicit rescrape to search automatically again. Selected rescrape and
+manual matching create a missing NFO. Only marking an NFO as OK requires an
+existing NFO, because it writes the status into that file.
 
 #### Automatic episode prefill
 

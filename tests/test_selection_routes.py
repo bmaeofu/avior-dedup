@@ -377,6 +377,25 @@ def _step(client, video, op='search', **fields):
     pytest.fail('Preview did not finish')
 
 
+def test_preview_accepts_missing_nfo(jobs, monkeypatch):
+    from avior_dedup import selected_recordings
+    from avior_dedup.scraper import manual_candidates
+
+    client, video = jobs
+    monkeypatch.setattr(selected_recordings, 'MEDIA_ROOT', video.parent)
+    monkeypatch.setattr(manual_candidates, 'search_candidates', lambda ctx, page: [])
+    response = client.post(CANDIDATES, headers=AUTH, json={'op': 'search', 'path': str(video)})
+    assert response.status_code == 202, response.text
+    token = response.json()['session']
+    for _ in range(100):
+        status = client.get(f'{CANDIDATES}/{token}', headers=AUTH).json()
+        if not status['running']:
+            assert status['stage'] == 'done' and status['error'] is None
+            return
+        time.sleep(0.01)
+    pytest.fail('missing-NFO preview did not finish')
+
+
 def test_preview_validation_and_expiry(preview, monkeypatch):
     client, video, _ = preview
     path = str(video)

@@ -81,7 +81,7 @@ def _validate(video: Path) -> None:
         raise SelectionError('Invalid or missing recording under /media')
 
 
-def _publish(video: Path, staged: Path, original: bytes, updated: bytes,
+def _publish(video: Path, staged: Path, original: bytes | None, updated: bytes,
              status: RatingStatus, scraped: bool, write_plot: bool, *,
              manual: bool = False, locked: bool = False) -> None:
     """Commit the NFO last. Undo sidecar changes if publication fails."""
@@ -92,9 +92,12 @@ def _publish(video: Path, staged: Path, original: bytes, updated: bytes,
         return
     _validate(video)
     nfo = video.with_suffix('.nfo')
-    if not _regular(nfo) or nfo.read_bytes() != original:
+    if original is None:
+        if _regular(nfo):
+            raise SelectionError('NFO changed during processing')
+    elif not _regular(nfo) or nfo.read_bytes() != original:
         raise SelectionError('NFO changed during processing')
-    if updated != original:
+    if updated != original and original is not None:
         shutil.copymode(nfo, staged)
     remove = set(IMAGE_SUFFIXES) if status == RatingStatus.FILM_CHANGED else set()
     if scraped:
@@ -122,13 +125,13 @@ def _publish(video: Path, staged: Path, original: bytes, updated: bytes,
         rollback.pop_all()
 
 
-def _manual(video: Path, staged: Path, original: bytes, choice: dict, rating: RunConfig) -> bytes:
+def _manual(video: Path, staged: Path, original: bytes | None, choice: dict, rating: RunConfig) -> bytes:
     from .scraper.manual_candidates import fetch_choice, recording_context
     from .scraper.manual_nfo import write_manual_nfo
     from .scraper.manual_providers import in_range
 
     def checked_context() -> dict:
-        ctx = recording_context(video)
+        ctx = recording_context(video, require_nfo=False)
         if ctx['fingerprint'] != choice['fingerprint']:
             raise SelectionError('Recording changed since preview')
         return ctx
@@ -151,10 +154,10 @@ def _process(video: Path, scraper: RunConfig | None, rating: RunConfig, log: Tex
              result: dict[str, Any], *, choice: dict | None = None) -> None:
     _validate(video)
     nfo = video.with_suffix('.nfo')
-    if not _regular(nfo):
+    original = nfo.read_bytes() if _regular(nfo) else None
+    if original is None and choice is None and scraper is None:
         raise SelectionError('no .nfo beside the recording')
-    original = nfo.read_bytes()
-    result['before'] = _snapshot(ET.fromstring(original))
+    result['before'] = _snapshot(ET.fromstring(original)) if original is not None else None
     if choice is not None:
         with TemporaryDirectory(dir=video.parent, prefix='.selection-') as tmp:
             updated = _manual(video, Path(tmp) / nfo.name, original, choice, rating)
@@ -197,8 +200,10 @@ def _process(video: Path, scraper: RunConfig | None, rating: RunConfig, log: Tex
                     _regular(target)
                     marker.replace(target)
                 raise SelectionError(f'Scraping failed: {status.value}')
-        else:
+        elif original is not None:
             staged.write_bytes(original)
+        else:
+            raise SelectionError('no .nfo beside the recording')
 
         outcome = addrating2xmlfile(str(staged), log, log, rating)
         if outcome == RatingStatus.SKIPPED:
@@ -211,7 +216,7 @@ def _process(video: Path, scraper: RunConfig | None, rating: RunConfig, log: Tex
             tmdb_id = int(after['tmdb_id'] or '')
         except ValueError:
             tmdb_id = None
-        previous_id = result['before']['tmdb_id']
+        previous_id = (result['before'] or {}).get('tmdb_id')
         if scraper and previous_id and tmdb_id and previous_id != str(tmdb_id):
             outcome = RatingStatus.FILM_CHANGED
         _publish(video, staged, original, updated, outcome, scraper is not None,

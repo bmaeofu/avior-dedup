@@ -285,6 +285,49 @@ def test_manual_cli_exact_publication(video, monkeypatch, capsys, failure):
         assert result['tmdb_id'] == 42 and result['after']['nfo_score'] == 2
 
 
+def test_rescrape_creates_missing_nfo(video, monkeypatch, capsys):
+    video.with_suffix('.nfo').unlink()
+
+    def scrape(path, out, log, cfg, movie_genres):
+        Path(path).with_suffix('.nfo').write_bytes(NEW)
+        return FileStatus.CREATED
+
+    monkeypatch.setattr(worker, 'create_missing_nfo_from_mkv', scrape)
+    monkeypatch.setattr(worker, 'addrating2xmlfile', lambda *a, **kw: RatingStatus.PROCESSED)
+    worker.run_selected('rescrape', [str(video)], [OFF, '--', OFF])
+    result = events(capsys)[1]['result']
+    assert result['ok'] and result['before'] is None and result['after']['title'] == 'New'
+    assert video.with_suffix('.nfo').read_bytes() == NEW
+
+
+def test_manual_cli_creates_missing_nfo(video, monkeypatch, capsys):
+    from types import SimpleNamespace
+    from avior_dedup.scraper import manual_candidates, manual_providers
+
+    video.with_suffix('.nfo').unlink()
+    video.with_suffix('.txt').write_bytes(
+        b'Title=Film\nDescription=Historienfilm, Deutschland 2020|Ein Abenteuer.\n'
+    )
+    ctx = manual_candidates.recording_context(video, require_nfo=False)
+    choice = dict(
+        kind='movie', tmdb_id=42, imdb_id=None, season=None, episode=None,
+        tmdb_series_id=None, imdb_series_id=None, score=2, fingerprint=ctx['fingerprint'],
+    )
+
+    def get(url, **kwargs):
+        return SimpleNamespace(
+            status_code=200,
+            json=lambda: dict(id=42, title='Selected', release_date='2024-01-01', vote_average=8, vote_count=0),
+        )
+
+    monkeypatch.setattr(manual_providers.config, 'TMDB_API_KEY', 'test')
+    monkeypatch.setattr(manual_providers.requests, 'get', get)
+    worker.run_selected('manual', [str(video)], [OFF, '--', OFF], choice=choice)
+    result = events(capsys)[1]['result']
+    assert result['ok'] and result['before'] is None and result['after']['title'] == 'Selected'
+    assert video.with_suffix('.nfo').exists()
+
+
 def test_preflight_failure_reports_every_file_without_provider_details(video, monkeypatch, capsys):
     def fail(*args, **kwargs):
         raise RuntimeError('secret')

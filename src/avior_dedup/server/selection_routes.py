@@ -256,7 +256,7 @@ def _context(path: str, existing: bool) -> dict:
 
     try:
         _validate_paths([path])
-        return recording_context(Path(path))
+        return recording_context(Path(path), require_nfo=False)
     except (HTTPException, SelectionError, OSError) as exc:
         if existing:
             raise HTTPException(409, "Recording no longer available") from exc
