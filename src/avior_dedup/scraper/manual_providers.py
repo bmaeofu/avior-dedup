@@ -14,7 +14,7 @@ import requests
 from movie_metadata import config
 
 from ..selection_files import SelectionError
-from .title_candidates import build_title_candidates
+from .title_candidates import build_title_candidates, recovery_titles
 
 _TMDB = 'TMDb'
 _OMDB = 'OMDb'
@@ -639,18 +639,34 @@ def _queries(ctx):
     base, variants = build_title_candidates(ctx['video'].stem, meta.get('title'), meta.get('bracketed_text_from_infoline'))
     seen = set()
     groups = []
-    for terms in (base, variants):
+
+    def group_for(terms, *, series_only_extra=()):
         group = []
         for kind in ('movie', 'series'):
-            titles = terms
-            if terms is base and kind == 'series' and meta.get('series'):
-                titles = [*terms, meta['series']]
+            titles = [*terms, *(series_only_extra if kind == 'series' else ())]
             for title in titles:
                 key = kind, title.casefold()
                 if key not in seen:
                     seen.add(key)
                     group.extend((source, kind, title) for source in (_TMDB, _OMDB))
-        groups.append(group)
+        return group
+
+    groups.append(group_for(base, series_only_extra=(meta['series'],) if meta.get('series') else ()))
+    groups.append(group_for(variants))
+    # Without sidecars there is no .txt title or series hint. Keep the exact
+    # file name first, then fall back to the folder name and broader title
+    # variants so a recording can still be matched manually.
+    fallback = []
+    parent = ctx['video'].parent.name.strip()
+    if len(parent) >= 2 and not parent.isdecimal():
+        fallback.append(parent)
+    for title in recovery_titles([*base, *variants]):
+        if title.casefold() not in {item.casefold() for item in fallback}:
+            fallback.append(title)
+    for title in fallback:
+        group = group_for([title])
+        if group:
+            groups.append(group)
     return groups
 
 

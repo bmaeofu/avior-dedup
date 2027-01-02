@@ -223,6 +223,31 @@ def test_variants_only_if_no_base_hit_and_case_insensitive_dedup(api, monkeypatc
     assert [c[2] for c in calls if isinstance(c, tuple)] == ['Echo'] * 4 + ['Alias'] * 4
 
 
+def test_manual_search_without_sidecar_falls_back_to_series_folder(api):
+    ctx, data, calls = api
+    ctx['video'] = Path('/media/tv/KrimiHD/Schimanski/Schimanski Schuld und Sühne.mkv')
+    ctx['meta'] = {}
+    data['tmdb', 'tv', 'Schimanski', 1] = {
+        'results': [{'id': 12, 'first_air_date': '1981-01-01'}],
+    }
+    data['tv/12'] = dict(id=12, name='Schimanski', first_air_date='1981-01-01')
+    rows = providers.search_candidates(ctx, 1)
+    assert [(row['kind'], row['title']) for row in rows] == [('series', 'Schimanski')]
+    assert ('tmdb', 'tv', 'Schimanski', 1) in calls
+
+
+def test_manual_search_without_sidecar_falls_back_to_broad_title(api):
+    ctx, data, _ = api
+    ctx['video'] = Path('/media/tv/KrimiHD/Schimanski Schuld und Sühne.mkv')
+    ctx['meta'] = {}
+    data['tmdb', 'tv', 'Schimanski', 1] = {
+        'results': [{'id': 12, 'first_air_date': '1981-01-01'}],
+    }
+    data['tv/12'] = dict(id=12, name='Schimanski', first_air_date='1981-01-01')
+    rows = providers.search_candidates(ctx, 1)
+    assert [(row['kind'], row['title']) for row in rows] == [('series', 'Schimanski')]
+
+
 def test_tmdb_detail_with_bad_response_isolated_from_omdb(api):
     ctx, data, _ = api
     data['tmdb', 'movie', 'Echo', 1] = {'results': [{'id': 1}]}

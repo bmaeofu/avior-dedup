@@ -156,6 +156,12 @@ matches it returns the title list. `DELETE` the session to discard it.
 The server holds up to 16 previews in memory. Idle previews expire after
 30 minutes and may be evicted sooner when space is needed.
 
+When no `.txt` or `.log` is present, the manual preview searches the file
+name first. If that has no results, it also tries the parent folder name
+and broader title variants, so a recording such as
+`Schimanski/Schimanski Schuld und Sühne.mkv` can still offer the series
+`Schimanski` for manual episode selection.
+
 TMDb and OMDb results include TV movies and series. The production year
 comes from `.txt`, or from the classic EPG section of `.log` only when
 `.txt` is absent. Movies and individual episodes must fall within four
