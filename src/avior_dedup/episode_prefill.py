@@ -78,13 +78,15 @@ def _filename_hint(video: Path, meta: dict) -> tuple[int | None, int | None]:
 
 
 def _result(path: Path, status: str, reason: str | None = None,
-            afterworks: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+            afterworks: list[dict[str, Any]] | None = None,
+            warnings: list[str] | None = None) -> dict[str, Any]:
     return {
         'path': str(path),
         'status': status,
         'reason': reason,
         'ok': status == 'applied',
         'afterworks': afterworks or [],
+        'warnings': list(warnings or ()),
     }
 
 
@@ -209,19 +211,22 @@ def process_episode(video: Path, *, series_name: str, season: int | None,
         )
     except SelectionError:
         check_cancelled()
+        warnings = list(ctx.get('warnings') or ())
         if time.monotonic() >= deadline:
-            return _result(path, 'failed', 'search_timeout')
-        return _result(path, 'failed', 'provider_unavailable')
+            return _result(path, 'failed', 'search_timeout', warnings=warnings)
+        return _result(path, 'failed', 'provider_unavailable', warnings=warnings)
     check_cancelled()
     status = resolved.get('status')
+    warnings = list(resolved.get('warnings') or ctx.get('warnings') or ())
     if status != 'unique':
         if status == 'unavailable':
-            return _result(path, 'failed', resolved.get('reason') or 'provider_unavailable')
-        return _result(path, 'skipped', resolved.get('reason') or 'no_episode')
+            return _result(path, 'failed', resolved.get('reason') or 'provider_unavailable',
+                           warnings=warnings)
+        return _result(path, 'skipped', resolved.get('reason') or 'no_episode', warnings=warnings)
     choice = dict(resolved.get('choice') or {})
     detail = resolved.get('detail') or {}
     if not in_range(ctx, 'episode', detail.get('year')):
-        return _result(path, 'skipped', 'no_episode')
+        return _result(path, 'skipped', 'no_episode', warnings=warnings)
     choice['fingerprint'] = ctx.get('fingerprint')
     if time.monotonic() >= deadline:
         return _result(path, 'failed', 'search_timeout')

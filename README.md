@@ -195,7 +195,8 @@ the current status; a different payload returns `409`. The workspace is
 exclusive with scraper, add-rating and manual jobs; a busy workspace returns
 `409`. Poll `GET /api/selection/episode-prefill/jobs/{client_job_id}` for
 `running`, `cancelled`, `total`, `done`, `ok`, `skipped`, `failed`, `current`,
-`error`, `results` and `pending_afterworks`. `DELETE` requests a durable
+`error`, `results` and `pending_afterworks`. Each result carries safe
+provider warnings when one was unavailable. `DELETE` requests a durable
 cancel; the worker checks it between provider requests and skips the current
 episode without writing its NFO before the job stops.
 

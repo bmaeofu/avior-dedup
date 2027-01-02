@@ -189,6 +189,20 @@ def test_cancel_during_episode_stops_without_writing_or_reporting(tmp_path, monk
     assert [event for event in events if 'result' in event] == []
 
 
+def test_provider_warnings_are_preserved_for_failed_results(video, monkeypatch):
+    video.with_suffix('.nfo').write_bytes(b'<movie><title>Alt</title></movie>')
+    _fake(monkeypatch, resolved={
+        'status': 'unavailable', 'reason': 'provider_unavailable',
+        'warnings': ['OMDb: Anfrage fehlgeschlagen.'], 'matches': [],
+    })
+    result = episode_prefill.process_episode(
+        video, series_name='Serie', season=1, episode_hint=2,
+        timeout_seconds=60, runtime={},
+    )
+    assert result['status'] == 'failed' and result['reason'] == 'provider_unavailable'
+    assert result['warnings'] == ['OMDb: Anfrage fehlgeschlagen.']
+
+
 def test_missing_video_is_skipped(tmp_path):
     result = episode_prefill.process_episode(
         tmp_path / 'missing.mkv', series_name='Serie', season=1, episode_hint=2,
