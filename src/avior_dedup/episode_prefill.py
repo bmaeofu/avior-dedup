@@ -17,7 +17,7 @@ from .scraper.manual_nfo import (
     NfoPreserveError,
     manual_identity,
     merge_manual_nfo,
-    write_manual_nfo,
+    write_episode_prefill_nfo,
 )
 from .selection_files import SelectionError, _regular
 
@@ -123,7 +123,7 @@ def _write_nfo(video: Path, original: bytes | None, choice: dict, detail: dict,
             with TemporaryDirectory(dir=video.parent, prefix='.episode-prefill-') as tmp:
                 staged = Path(tmp) / nfo.name
                 if original is None:
-                    write_manual_nfo(staged, choice, detail, _rating_config())
+                    write_episode_prefill_nfo(staged, choice, detail, _rating_config())
                 else:
                     merge_manual_nfo(staged, original, choice, detail, _rating_config())
                 if time.monotonic() >= deadline:

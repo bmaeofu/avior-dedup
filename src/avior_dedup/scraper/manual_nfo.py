@@ -109,6 +109,16 @@ def apply_manual_ratings(ratings: ET.Element, *, tmdb_rating, tmdb_votes, imdb_r
 
 
 def write_manual_nfo(staged: Path, choice: dict, detail: dict, rating_cfg: RunConfig) -> None:
+    """Write a manually confirmed NFO; mark it as manual and checked."""
+    _write_new_nfo(staged, choice, detail, rating_cfg, manual=True)
+
+
+def write_episode_prefill_nfo(staged: Path, choice: dict, detail: dict, rating_cfg: RunConfig) -> None:
+    """Write an automatically matched episode NFO without manual markers."""
+    _write_new_nfo(staged, choice, detail, rating_cfg, manual=False)
+
+
+def _write_new_nfo(staged: Path, choice: dict, detail: dict, rating_cfg: RunConfig, *, manual: bool) -> None:
     """Write the staged NFO only; automatic rating/rescrape flags do not apply."""
     identity = _identity_from(choice, detail)
     episode = identity['kind'] == 'episode'
@@ -151,8 +161,14 @@ def write_manual_nfo(staged: Path, choice: dict, detail: dict, rating_cfg: RunCo
         imdb_rating=detail.get('imdb_rating') if imdb else None, imdb_votes=detail.get('imdb_votes'),
     )
     set_default_to_highest_votes(ratings)
-    set_tag_text(root, 'avior_manual_match', 'true')
-    set_tag_text(root, 'nfostatus', 'nfo file ok')
+    if manual:
+        set_tag_text(root, 'avior_manual_match', 'true')
+        set_tag_text(root, 'nfostatus', 'nfo file ok')
+    else:
+        marker = root.find('avior_manual_match')
+        if marker is not None:
+            root.remove(marker)
+        set_tag_text(root, 'nfostatus', 'created')
     if choice.get('score') is not None:
         set_tag_text(root, 'nfo_score', str(choice['score']))
     update_nfo_updated_date(root)
@@ -163,7 +179,9 @@ def write_manual_nfo(staged: Path, choice: dict, detail: dict, rating_cfg: RunCo
         raise SelectionError('Die neue NFO konnte nicht geschrieben oder gelesen werden.') from exc
     if (manual_identity(saved) != identity or saved.findtext('title') != title
             or saved.findtext('showtitle') != show or saved.findtext('id') != root.findtext('id')
-            or saved.findtext('avior_manual_match') != 'true'
+            or (saved.findtext('avior_manual_match') != 'true' if manual
+                else saved.find('avior_manual_match') is not None
+                or saved.findtext('nfostatus') != 'created')
             or len(saved.findall('uniqueid[@default="true"]')) != 1):
         raise SelectionError('Die geschriebene NFO passt nicht zur Auswahl.')
 

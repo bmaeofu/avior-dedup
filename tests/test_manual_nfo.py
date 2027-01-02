@@ -57,6 +57,19 @@ def test_fresh_movie_keeps_zero_votes_and_only_selected_ids(tmp_path):
     assert list(tmp_path.iterdir()) == [path]
 
 
+def test_automatic_episode_nfo_is_not_marked_as_manual(tmp_path):
+    from avior_dedup.scraper.manual_nfo import manual_identity, write_episode_prefill_nfo
+
+    choice = _choice('episode')
+    path = tmp_path / 'episode.nfo'
+    write_episode_prefill_nfo(path, choice, _detail(choice), RunConfig())
+    root = ET.parse(path).getroot()
+    assert root.tag == 'episodedetails'
+    assert root.findtext('nfostatus') == 'created'
+    assert root.find('avior_manual_match') is None
+    assert manual_identity(root)['kind'] == 'episode'
+
+
 def test_imdb_only_movie_omits_unknown_votes_and_score(tmp_path):
     root = _write(tmp_path / 'movie.nfo', _choice(tmdb_id=None, score=None),
                   vote_average=None, vote_count=None, imdb_votes=None)

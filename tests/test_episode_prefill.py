@@ -74,6 +74,8 @@ def test_missing_nfo_creates_identity_and_removes_marker_only_on_success(video, 
     assert root.findtext('uniqueid') or root.findtext('uniqueid[@type="tmdb_episode"]')
     assert root.findtext('season') == '1' and root.findtext('episode') == '2'
     assert root.findtext('title') == 'Folgentitel'
+    assert root.findtext('nfostatus') == 'created'
+    assert root.find('avior_manual_match') is None
     assert not marker.exists()
     assert result['afterworks'][0]['status'] == 'done'
 
