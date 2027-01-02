@@ -474,6 +474,19 @@ def test_resolver_unique_episode_with_both_providers_and_final_validation(api):
     assert again['status'] == 'unique' and calls == before
 
 
+def test_resolver_accepts_tmdb_empty_auxiliary_terms(api):
+    ctx, data, _ = api
+    _resolver_ctx(ctx)
+    _tmdb_show(data, external_imdb='tt1', episode_external='tt9')
+    _omdb_show(data)
+    for term in ('Show - Pilot', 'Pilot'):
+        data['tmdb', 'tv', term, 1] = {
+            'page': 1, 'total_pages': 1, 'total_results': 0, 'results': [],
+        }
+    result = providers.resolve_episode_match(ctx, series_name='Show', season=1, episode_hint=3)
+    assert result['status'] == 'unique' and result['reason'] is None
+
+
 def test_resolver_unconfigured_provider_is_not_checked(api, monkeypatch):
     ctx, data, calls = api
     monkeypatch.setattr(providers.config, 'OMDB_API_KEY', '')

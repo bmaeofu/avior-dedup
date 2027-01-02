@@ -812,6 +812,13 @@ def _tmdb_search_pages(step: _Step, term: str):
             return 'ok', []
         if total_pages > _TMDB_PAGE_LIMIT:
             return 'unavailable', []
+        # TMDb reports an empty search as total_results=0 with total_pages=1.
+        if type(total_results) is int and total_results == 0:
+            if results or total_pages != 1:
+                return 'unavailable', []
+            if expected_pages not in (None, 0, 1):
+                return 'unavailable', []
+            return 'ok', []
         if type(total_results) is not int or total_results <= 0:
             return 'unavailable', []
         if total_results > _TMDB_RESULT_LIMIT or total_results > total_pages * 20:
