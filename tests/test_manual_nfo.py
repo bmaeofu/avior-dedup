@@ -44,7 +44,7 @@ def test_fresh_movie_keeps_zero_votes_and_only_selected_ids(tmp_path):
     root = _write(path, _choice())
     assert root.tag == 'movie'
     assert root.findtext('plot') == 'Neuer Plot'
-    assert root.findtext('nfostatus') == 'nfo file ok'
+    assert root.find('nfostatus') is None
     assert root.findtext('avior_manual_match') == 'true'
     assert root.findtext('nfo_score') == '4.25'
     assert root.findtext('nfo_updated')
@@ -65,7 +65,7 @@ def test_automatic_episode_nfo_is_not_marked_as_manual(tmp_path):
     write_episode_prefill_nfo(path, choice, _detail(choice), RunConfig())
     root = ET.parse(path).getroot()
     assert root.tag == 'episodedetails'
-    assert root.findtext('nfostatus') == 'created'
+    assert root.find('nfostatus') is None
     assert root.find('avior_manual_match') is None
     assert manual_identity(root)['kind'] == 'episode'
 

@@ -180,8 +180,9 @@ movie or an episode, never a series. A changed recording requires a new
 preview. The worker rechecks the IDs, writes available ratings and clears
 the failure marker on success. Later Add Rating runs keep the chosen IDs.
 Use an explicit rescrape to search automatically again. Selected rescrape and
-manual matching create a missing NFO. Only marking an NFO as OK requires an
-existing NFO, because it writes the status into that file.
+manual matching create a missing NFO without marking it as OK. Only the
+explicit NFO-in-order action writes `nfostatus = nfo file ok`, and it requires
+an existing NFO.
 
 #### Automatic episode prefill
 
@@ -219,10 +220,10 @@ still skip the episode. Partial title matches are never used without a
 confirmed episode number. Localized TMDb and OMDb titles may differ when the
 season/episode number and IDs agree. For an existing NFO it preserves the
 existing XML, identity fields and ratings, adding only missing identity and
-provider ratings; missing NFOs are created with `nfostatus = created` and no
-`avior_manual_match` marker. Only manual matching marks an NFO as
-`nfo file ok`; automatic prefill never does. Unparseable or conflicting NFOs
-are skipped
+provider ratings; missing NFOs are created without `nfostatus` or
+`avior_manual_match`. Scraping, automatic prefill and manual matching never
+write `nfo file ok`; only the explicit NFO-in-order action or Add Rating's
+`--all-nfo-ok` option does. Unparseable or conflicting NFOs are skipped
 with `nfo_not_preservable`. A per-episode `timeout_seconds` (15–600) bounds
 provider calls, retries, waits, NFO preparation and lock wait up to the commit;
 a timeout before the commit skips the write with `failed` / `search_timeout`.

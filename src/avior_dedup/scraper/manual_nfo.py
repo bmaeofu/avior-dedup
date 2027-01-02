@@ -161,14 +161,15 @@ def _write_new_nfo(staged: Path, choice: dict, detail: dict, rating_cfg: RunConf
         imdb_rating=detail.get('imdb_rating') if imdb else None, imdb_votes=detail.get('imdb_votes'),
     )
     set_default_to_highest_votes(ratings)
+    status = root.find('nfostatus')
+    if status is not None:
+        root.remove(status)
     if manual:
         set_tag_text(root, 'avior_manual_match', 'true')
-        set_tag_text(root, 'nfostatus', 'nfo file ok')
     else:
         marker = root.find('avior_manual_match')
         if marker is not None:
             root.remove(marker)
-        set_tag_text(root, 'nfostatus', 'created')
     if choice.get('score') is not None:
         set_tag_text(root, 'nfo_score', str(choice['score']))
     update_nfo_updated_date(root)
@@ -180,8 +181,8 @@ def _write_new_nfo(staged: Path, choice: dict, detail: dict, rating_cfg: RunConf
     if (manual_identity(saved) != identity or saved.findtext('title') != title
             or saved.findtext('showtitle') != show or saved.findtext('id') != root.findtext('id')
             or (saved.findtext('avior_manual_match') != 'true' if manual
-                else saved.find('avior_manual_match') is not None
-                or saved.findtext('nfostatus') != 'created')
+                else saved.find('avior_manual_match') is not None)
+            or saved.find('nfostatus') is not None
             or len(saved.findall('uniqueid[@default="true"]')) != 1):
         raise SelectionError('Die geschriebene NFO passt nicht zur Auswahl.')
 
